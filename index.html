@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="id" data-type="software" data-radius="round" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-en="Dermaga Harapan: interest and thinking-style assessment for Indonesian students">Dermaga Harapan: asesmen minat dan gaya berpikir untuk pelajar Indonesia</title>
+<meta name="description" content="Tes eksplorasi potensi gratis untuk pelajar SMP, SMA, SMK dan gap year: 30 pertanyaan adaptif, lalu laporan refleksi tentang kekuatan, cara belajar, ide karier, dan arah jurusan.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dermaga Harapan: asesmen minat dan gaya berpikir untuk pelajar Indonesia">
+<meta property="og:description" content="30 pertanyaan adaptif, 8–12 menit, gratis. Hasilnya peta potensi untuk direfleksikan, bukan vonis jurusan.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Dermaga Harapan">
+<meta name="theme-color" content="#fdf8f0">
+<!-- <link rel="canonical" href="https://[domain Dermaga Harapan]/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..700&family=Inter:wght@400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<script src="assets/backgrounds/backgrounds.js"></script>
+<style>
+:root {
+  --p-bg: #fdf8f0; --p-surface: #f3eadb; --p-ink: #18212f; --p-muted: #4a5363;
+  --p-accent: #b4521c; --p-accent-ink: #ffffff; --p-action: #1d5c8f; --p-action-ink: #ffffff;
+  --p-inv-bg: #0f2f4d; --p-inv-surface: #173f63; --p-inv-ink: #fdf8f0; --p-inv-muted: #b6c4d3;
+  --p-inv-accent: #f08a4b; --p-inv-accent-ink: #18212f; --p-inv-action: #f08a4b; --p-inv-action-ink: #18212f;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-text: "Inter", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 760;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+  --ly-scale: 0.98;
+}
+</style>
+<link rel="stylesheet" href="assets/app/app.css?v=67">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<style>
+  #cara .appframe { margin-top: 0; }
+  @media (max-width: 639px) { #mulai { --hm: 2; } #cara { --hm: 2; } }
+  @media (min-width: 640px) and (max-width: 1023px) { #mulai { --h: 2; } #cara { --h: 2; } #contoh { --h: 2; } }
+</style>
+</head>
+<body>
+<!-- type: software (an assessment web app for students)
+     deal: hero photo (the 3D render as its full-bleed layer; the dealer printed "product", an object on a bare
+     stage, which cannot hold the sky, mountains and sea the brief asks for), nav nav-split (dealt nav-cards; no
+     photographs, so dealt again without them), close close-word, footer footer-statement, rhythm surface-pairs,
+     buttons arrow, mark dots, grounds none (the render is the page's one effect)
+     palette: brand colours from the render (start.mjs brand): paper #f6f2ea, harbour ink #13202b, lamp ember #b4440f
+     type: funnel (Funnel Display / Funnel Sans + DM Mono)
+     moments: word-highlight on #pegangan -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top" data-en="Skip to content">Lompat ke isi</a>
+    <a class="nav__logo" href="index.html" aria-label="Dermaga Harapan, beranda" data-en-aria-label="Dermaga Harapan, home"><span class="mark" data-mark="dots" aria-hidden="true"></span><span class="logo__words">Dermaga Harapan <span class="logo__sub" data-en="Student Potential Exploration">Eksplorasi Potensi Pelajar</span></span></a>
+    <nav class="nav__links" aria-label="Utama" data-en-aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="kampus.html" data-en="Campus Info">Info Kampus</a></div>
+      <div class="nav__item"><a class="nav__link" href="tentang.html" data-en="About Us">Tentang Kami</a></div>
+      <div class="nav__item"><a class="nav__link" href="ai-labs.html">AI Labs</a></div>
+    </nav>
+    <div class="nav__actions">
+      <div class="lang" role="group" aria-label="Bahasa" data-en-aria-label="Language"><button type="button" data-set-lang="id" aria-pressed="true">ID</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+      <a class="btn btn--primary" href="#mulai" data-en="Set Sail">Mulai Berlayar</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Adegan 01: senja di dermaga. The live 3D harbour (or its poster) fills the screen; the title sits on the dark water. -->
+  <section class="hero dhero harbour" data-enter data-tone="dark" aria-labelledby="hero-h">
+    <canvas class="hero__bg dhero__gl harbour__gl" data-harbour aria-hidden="true"></canvas>
+    <div class="dhero__shade" aria-hidden="true"></div>
+    <div class="dhero__bars" aria-hidden="true"><i></i><i></i></div>
+    <div class="wrap dhero__wrap">
+      <div class="dhero__text">
+        <p class="slate" data-rise><span class="slate__n">01</span><span data-en="Dusk at Dermaga Harapan">Senja di Dermaga Harapan</span></p>
+        <h1 id="hero-h" class="dhero__h"><span data-en="Before you pick a direction,">Sebelum pilih arah,</span> <em data-en="know your compass.">kenali kompasmu.</em></h1>
+        <p class="dhero__lead" data-en="You are the passenger. A study path that fits you is the port. 30 adaptive questions, 8 to 12 minutes, for grades 7 to 12 and gap year. Not an exam, not a verdict on your major.">Kamu penumpangnya, jurusan yang cocok adalah pelabuhan tujuannya. 30 pertanyaan adaptif, 8–12 menit, untuk kelas 7–12 dan gap year. Bukan ujian, bukan vonis jurusan.</p>
+        <div class="dhero__acts">
+          <a class="btn btn--primary dhero__cta" href="#mulai"><span data-en="Board the ship">Naik ke Kapal</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#rute" data-en="See the voyage route">Lihat rute pelayaran</a>
+        </div>
+      </div>
+      <dl class="board-sign" aria-label="Papan keberangkatan" data-en-aria-label="Departure board">
+        <div><dt data-en="Departs">Berangkat</dt><dd data-en="Now">Sekarang</dd></div>
+        <div><dt data-en="Duration">Durasi</dt><dd data-en="8–12 min">8–12 menit</dd></div>
+        <div><dt data-en="Stops">Pos</dt><dd data-en="30 questions">30 soal</dd></div>
+        <div><dt data-en="Destination">Tujuan</dt><dd data-en="Your study path">Jurusan yang cocok</dd></div>
+      </dl>
+      <a class="dhero__cue" href="#rute"><span data-en="Scroll to set sail">Gulir untuk berlayar</span><i aria-hidden="true"></i></a>
+      <button class="harbour__toggle" type="button" data-harbour-toggle aria-pressed="false" aria-label="Jeda atau putar animasi kapal" data-en-aria-label="Pause or play the ship animation"><svg class="ic-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2h2v8H3zM7 2h2v8H7z" fill="currentColor"/></svg><svg class="ic-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg><span data-label>Jeda</span></button>
+    </div>
+  </section>
+
+  <!-- Adegan 02: the route. The line draws itself while this scene scrolls past; the ship follows it. -->
+  <section class="scene scene--sea" id="rute" aria-labelledby="rute-h" data-route>
+    <div class="scene__wave" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="route-stage">
+        <div class="route-stage__head">
+          <p class="slate" data-rise><span class="slate__n">02</span><span data-en="The voyage route">Rute Pelayaran</span></p>
+          <h2 id="rute-h" data-rise data-en="30 stops, three islands, one port. <span class=&quot;muted&quot;>From question 11 the ship steers by your answers.</span>">30 pos, tiga pulau, satu pelabuhan. <span class="muted">Mulai soal ke-11, kapal berbelok mengikuti jawabanmu.</span></h2>
+        </div>
+        <div class="chart" data-rise>
+          <svg class="chart__svg chart__svg--wide" viewBox="0 0 1200 520" role="img" aria-label="Peta rute: Dermaga Harapan, Pulau Minat soal 1 sampai 10, Pulau Petualangan soal 11 sampai 23, Pulau Arah soal 24 sampai 30, lalu Pelabuhan Tujuan" data-en-aria-label="Route map: Dermaga Harapan, Interest Island questions 1 to 10, Adventure Island 11 to 23, Direction Island 24 to 30, then the destination port">
+            <defs><radialGradient id="sunglow" cx="0.88" cy="0.2" r="0.5"><stop offset="0" stop-color="#f08a4b" stop-opacity=".55"/><stop offset="1" stop-color="#f08a4b" stop-opacity="0"/></radialGradient></defs>
+            <rect width="1200" height="520" fill="url(#sunglow)"/>
+            <g class="chart__grid" aria-hidden="true"><path d="M0 60H1200"/><path d="M0 140H1200"/><path d="M0 220H1200"/><path d="M0 300H1200"/><path d="M0 380H1200"/><path d="M0 460H1200"/><path d="M100 0V520"/><path d="M240 0V520"/><path d="M380 0V520"/><path d="M520 0V520"/><path d="M660 0V520"/><path d="M800 0V520"/><path d="M940 0V520"/><path d="M1080 0V520"/></g>
+            <path class="chart__route chart__route--ghost" d="M90 430 C 170 420 220 330 300 312 S 520 410 620 384 S 820 250 900 236 S 1060 168 1108 140"/>
+            <path class="chart__route chart__route--live" data-path d="M90 430 C 170 420 220 330 300 312 S 520 410 620 384 S 820 250 900 236 S 1060 168 1108 140"/>
+            <g class="chart__lamps" data-lamps></g>
+            <g class="isle" data-at="0"><path d="M50 446h80l-6 10H56z" class="isle__dock"/><text x="70" y="486" class="isle__t" data-en="Dermaga Harapan">Dermaga Harapan</text><text x="70" y="508" class="isle__s" data-en="Depart">Berangkat</text></g>
+            <g class="isle" data-at="0.2"><ellipse cx="300" cy="330" rx="62" ry="16"/><path d="M262 328c12-30 30-42 44-40 14 2 26 18 32 40z" class="isle__hill"/><text x="300" y="372" class="isle__t" data-en="Interest Island">Pulau Minat</text><text x="300" y="394" class="isle__s" data-en="Questions 1–10">Soal 1–10</text></g>
+            <g class="isle" data-at="0.55"><ellipse cx="620" cy="402" rx="70" ry="17"/><path d="M576 400c10-26 26-40 42-38 18 2 30 16 40 38z" class="isle__hill"/><text x="620" y="446" class="isle__t" data-en="Adventure Island">Pulau Petualangan</text><text x="620" y="468" class="isle__s" data-en="Questions 11–23">Soal 11–23</text></g>
+            <g class="isle" data-at="0.8"><ellipse cx="900" cy="254" rx="60" ry="15"/><path d="M864 252c10-24 24-36 38-34 14 2 24 14 32 34z" class="isle__hill"/><text x="900" y="296" class="isle__t" data-en="Direction Island">Pulau Arah</text><text x="900" y="318" class="isle__s" data-en="Questions 24–30">Soal 24–30</text></g>
+            <g class="isle isle--port" data-at="1"><path d="M1080 150h56l-4 8h-48z" class="isle__dock"/><circle cx="1108" cy="120" r="9" class="isle__lamp"/><text x="1108" y="96" class="isle__t" data-en="Destination port">Pelabuhan Tujuan</text><text x="1108" y="74" class="isle__s" data-en="Your study path">Jurusan yang cocok</text></g>
+            <g class="chart__ship" data-ship><path d="M-22 4h44l-7 10h-30z"/><path d="M-1 -26v28M-1 -25 13 -2H-1M-1 -20-13 -2h12" fill="none" stroke-width="3" stroke-linejoin="round"/></g>
+          </svg>
+          <svg class="chart__svg chart__svg--tall" viewBox="0 0 360 760" role="img" aria-label="Peta rute: Dermaga Harapan, Pulau Minat soal 1 sampai 10, Pulau Petualangan soal 11 sampai 23, Pulau Arah soal 24 sampai 30, lalu Pelabuhan Tujuan" data-en-aria-label="Route map: Dermaga Harapan, Interest Island questions 1 to 10, Adventure Island 11 to 23, Direction Island 24 to 30, then the destination port">
+            <path class="chart__route chart__route--ghost" d="M70 720 C 70 640 250 620 250 540 S 80 430 90 380 S 280 290 270 220 S 110 120 120 50"/>
+            <path class="chart__route chart__route--live" data-path d="M70 720 C 70 640 250 620 250 540 S 80 430 90 380 S 280 290 270 220 S 110 120 120 50"/>
+            <g class="chart__lamps" data-lamps></g>
+            <g class="isle" data-at="0"><path d="M40 730h60l-5 9H45z" class="isle__dock"/><text x="120" y="728" class="isle__t" text-anchor="start" data-en="Dermaga Harapan">Dermaga Harapan</text><text x="120" y="748" class="isle__s" text-anchor="start" data-en="Depart">Berangkat</text></g>
+            <g class="isle" data-at="0.22"><ellipse cx="250" cy="556" rx="46" ry="12"/><path d="M222 554c8-22 22-30 32-28 10 2 18 12 24 28z" class="isle__hill"/><text x="170" y="560" class="isle__t" text-anchor="end" data-en="Interest Island">Pulau Minat</text><text x="170" y="580" class="isle__s" text-anchor="end" data-en="Questions 1–10">Soal 1–10</text></g>
+            <g class="isle" data-at="0.5"><ellipse cx="90" cy="396" rx="46" ry="12"/><path d="M62 394c8-22 22-30 32-28 10 2 18 12 24 28z" class="isle__hill"/><text x="160" y="392" class="isle__t" text-anchor="start" data-en="Adventure Island">Pulau Petualangan</text><text x="160" y="412" class="isle__s" text-anchor="start" data-en="Questions 11–23">Soal 11–23</text></g>
+            <g class="isle" data-at="0.78"><ellipse cx="270" cy="236" rx="44" ry="11"/><path d="M244 234c8-20 20-28 30-26 10 2 16 12 22 26z" class="isle__hill"/><text x="200" y="238" class="isle__t" text-anchor="end" data-en="Direction Island">Pulau Arah</text><text x="200" y="258" class="isle__s" text-anchor="end" data-en="Questions 24–30">Soal 24–30</text></g>
+            <g class="isle isle--port" data-at="1"><path d="M96 58h48l-4 8h-40z" class="isle__dock"/><circle cx="120" cy="36" r="8" class="isle__lamp"/><text x="160" y="40" class="isle__t" text-anchor="start" data-en="Destination port">Pelabuhan Tujuan</text><text x="160" y="60" class="isle__s" text-anchor="start" data-en="Your study path">Jurusan yang cocok</text></g>
+            <g class="chart__ship" data-ship><path d="M-18 3h36l-6 8h-24z"/><path d="M-1 -22v24M-1 -21 11 -2H-1M-1 -17-11 -2h10" fill="none" stroke-width="2.6" stroke-linejoin="round"/></g>
+          </svg>
+        </div>
+        <ol class="legs">
+          <li data-leg="0.2"><span class="legs__n">01–10</span><b data-en="Core interest foundations">Fondasi Minat Inti</b><span data-en="The same ten questions for every passenger.">Sepuluh soal yang sama untuk semua penumpang.</span></li>
+          <li data-leg="0.55"><span class="legs__n">11–23</span><b data-en="Adaptive exploration">Eksplorasi Adaptif</b><span data-en="Picked from your earlier answers.">Dipilih dari jawabanmu sebelumnya.</span></li>
+          <li data-leg="0.8"><span class="legs__n">24–30</span><b data-en="Sharpening your field">Penajaman Jurusan</b><span data-en="Points at fields of study and work.">Mengarah ke rumpun ilmu dan bidang kerja.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Adegan 03: on deck. One question, eight cards. -->
+  <section class="scene" id="cara" aria-labelledby="cara-h">
+    <div class="wrap">
+      <div class="grid grid--top deck">
+        <div class="span-5 stack-5">
+          <p class="slate" data-rise><span class="slate__n">03</span><span data-en="On deck">Di Atas Kapal</span></p>
+          <h2 id="cara-h" data-rise data-en="One question, eight cards. <span class=&quot;muted&quot;>Unsure? Turn the card over.</span>">Satu soal, delapan kartu. <span class="muted">Bingung? Balik kartunya.</span></h2>
+          <p class="scene__lead" data-rise data-en="Every choice has a small picture and a What does it mean? button that turns the card over to explain it. There are no wrong answers: pick what is closest to your habits.">Setiap pilihan punya gambar ringan dan tombol <b>Apa maksudnya?</b> yang membalik kartu untuk menjelaskan artinya. Tidak ada jawaban salah: pilih yang paling mirip kebiasaanmu.</p>
+          <ul class="chlist" aria-label="Enam bab perjalanan" data-en-aria-label="Six chapters of the voyage" data-rise>
+            <li><span class="num">1</span><span data-en="Natural interests">Minat Alami</span></li>
+            <li><span class="num">2</span><span data-en="Thinking style">Gaya Berpikir</span></li>
+            <li><span class="num">3</span><span data-en="Resilience">Resiliensi</span></li>
+            <li><span class="num">4</span><span data-en="People and teams">Sosial &amp; Tim</span></li>
+            <li><span class="num">5</span><span data-en="Making things">Karya &amp; Cipta</span></li>
+            <li><span class="num">6</span><span data-en="Choosing a field">Penajaman Jurusan</span></li>
+          </ul>
+        </div>
+        <div class="span-7 start-6" data-rise>
+          <div class="appframe" role="img" aria-label="Tampilan satu soal asesmen dengan delapan kartu pilihan" data-en-aria-label="One assessment question with its eight choice cards">
+            <div class="appframe__bar"><span class="bar__dots"><i></i><i></i><i></i></span><span data-en="Question 1 of 30 · Chapter 01">Pertanyaan 1 dari 30 · Bab 01</span></div>
+            <div class="appframe__body">
+              <div class="prog__bar" aria-hidden="true"><span style="width: 3.3%"></span></div>
+              <p class="qhead"><span data-en="Core stage (1–10)">Tahap Inti (1–10)</span></p>
+              <p class="mini-q" data-mini-q></p>
+              <div class="mini-opts" data-mini-opts></div>
+              <div class="mini-drawer" data-mini-drawer></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Adegan 04: the passenger manifest, sample reports. -->
+  <section class="scene scene--sand" id="contoh" aria-labelledby="contoh-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="slate" data-rise><span class="slate__n">04</span><span data-en="Passenger manifest">Manifes Penumpang</span></p>
+        <h2 id="contoh-h" data-rise data-en="These passengers have docked. <span class=&quot;muted&quot;>Open a full report without taking the test.</span>">Penumpang ini sudah berlabuh. <span class="muted">Buka laporan lengkapnya tanpa mengisi tes.</span></h2>
+      </div>
+      <div class="profiles" data-profiles data-rise></div>
+    </div>
+  </section>
+
+  <!-- Adegan 05: the rules on board. -->
+  <section class="scene" id="pegangan" data-moment="word-highlight" aria-labelledby="pegangan-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-6">
+          <p class="slate" data-rise><span class="slate__n">05</span><span data-en="Rules on board">Aturan di Kapal</span></p>
+          <h2 id="pegangan-h" class="sr-only" data-en="Dermaga Harapan principles">Prinsip Dermaga Harapan</h2>
+          <p class="mo-wh__text statement" data-en="Dermaga Harapan is <strong>not an exam</strong> and not a verdict on your major. There are no wrong answers: what you get is material for reflection, to talk over with your parents and your school counsellor.">Dermaga Harapan <strong>bukan ujian</strong> dan bukan vonis jurusan. Tidak ada jawaban salah: hasilmu adalah bahan refleksi untuk dibicarakan bersama orang tua dan Guru BK.</p>
+        </div>
+        <div class="span-6 start-7 frame frame--photo still" data-rise>
+          <img class="frame__img" src="assets/app/harbour-stern.jpg" alt="Buritan kapal dengan jendela-jendela yang menyala dan untaian lampu di atas laut senja" data-en-alt="The ship’s stern with lit windows and strings of lamps above the evening sea" loading="lazy" data-source="shoot" data-subject="the harbour render, stern">
+        </div>
+      </div>
+      <ul class="points">
+        <li><b data-en="No science-versus-humanities split">Bebas Dikotomi Jurusan</b><span data-en="Every field of study is weighed, not just IPA or IPS.">Semua rumpun ilmu ditimbang, bukan hanya IPA atau IPS.</span></li>
+        <li><b data-en="Based on your choices">Berbasis Bukti Pilihan</b><span data-en="Each strength shows the answers behind it.">Setiap kekuatan menunjukkan jawaban yang mendasarinya.</span></li>
+        <li><b data-en="No wrong answers">Tanpa Jawaban Salah</b><span data-en="Pick what is closest to your habits.">Pilih yang paling mirip kebiasaanmu.</span></li>
+        <li><b data-en="30 questions · 8 choices each">30 Pertanyaan • 8 Pilihan</b><span data-en="Every choice has a Detail drawer.">Setiap pilihan punya laci Detail.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Adegan 06: boarding. The ticket is the form; its button is the departure. -->
+  <section class="scene scene--dusk" id="mulai" aria-labelledby="mulai-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-5 boarding">
+          <p class="slate" data-rise><span class="slate__n">06</span><span data-en="Boarding">Naik Kapal</span></p>
+          <h2 id="mulai-h" data-rise data-en="Your ticket is ready. <span class=&quot;muted&quot;>Write your details and set sail.</span>">Tiketmu sudah siap. <span class="muted">Isi data penumpang, lalu berangkat.</span></h2>
+          <p class="scene__lead" data-rise data-en="Step 1 of 2: a short profile, then five quick tips before the first question. Your answers stay in this browser.">Langkah 1 dari 2: identitas singkat, lalu lima tips cepat sebelum soal pertama. Jawabanmu tersimpan di browser ini.</p>
+          <div class="resume" data-resume hidden>
+            <p data-resume-text></p>
+            <div class="btn-row" style="margin:0"><a class="btn btn--primary btn--sm" href="tes.html?lanjut=1" data-en="Continue the voyage">Lanjutkan pelayaran</a><button class="btn btn--secondary btn--sm" type="button" data-start-over data-en="Start over">Mulai dari awal</button></div>
+          </div>
+          <div class="frame frame--photo still still--sm" data-rise><img class="frame__img" src="assets/app/harbour-pier.jpg" alt="Dermaga kayu dengan lentera menyala mengarah ke kapal yang bersandar saat senja" data-en-alt="A timber pier with lit lanterns leading to the moored ship at dusk" loading="lazy" data-source="shoot" data-subject="the harbour render, pier"></div>
+          <p><a class="link" href="tentang.html" data-en="Read our mission and research">Baca misi dan riset kami</a></p>
+        </div>
+        <div class="span-7 start-6" data-rise>
+          <form class="form-card ticket" id="bio-form" novalidate>
+            <div class="form-card__head">
+              <div><p class="ticket__kicker" data-en="Boarding pass · DH-2026">Tiket Pelayaran · DH-2026</p><h3 data-en="Passenger details">Data penumpang</h3></div>
+              <div class="btn-row" style="margin:0;align-items:center;gap:8px">
+                <button type="button" class="btn--ghostish" data-clear hidden data-en="Clear">Kosongkan</button>
+                <div class="lang" role="group" aria-label="Bahasa formulir" data-en-aria-label="Form language"><button type="button" data-set-lang="id" aria-pressed="true">ID</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+              </div>
+            </div>
+            <div class="fields">
+              <div class="field">
+                <label for="f-name" data-en="Name (optional)">Nama (opsional)</label>
+                <input id="f-name" name="name" autocomplete="nickname" maxlength="60" placeholder="Siswa Penjelajah" data-en-placeholder="Explorer Student">
+              </div>
+              <div class="field">
+                <label for="f-school"><span data-en="School">Asal sekolah</span> <span class="req" aria-hidden="true">*</span></label>
+                <input id="f-school" name="school" autocomplete="organization" maxlength="80" required aria-describedby="e-school">
+                <p class="field__error" id="e-school"></p>
+              </div>
+              <div class="field">
+                <label for="f-grade" data-en="Grade">Kelas</label>
+                <select id="f-grade" name="grade">
+                  <option value="7" data-en="Grade 7 (SMP)">Kelas 7 (SMP)</option>
+                  <option value="8" data-en="Grade 8 (SMP)">Kelas 8 (SMP)</option>
+                  <option value="9" data-en="Grade 9 (SMP)">Kelas 9 (SMP)</option>
+                  <option value="10" data-en="Grade 10 (SMA/SMK)">Kelas 10 (SMA/SMK)</option>
+                  <option value="11" data-en="Grade 11 (SMA/SMK)">Kelas 11 (SMA/SMK)</option>
+                  <option value="12" selected data-en="Grade 12 (SMA/SMK)">Kelas 12 (SMA/SMK)</option>
+                  <option value="gap">Gap Year</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-level" data-en="School level">Jenjang pendidikan</label>
+                <select id="f-level" name="level">
+                  <option value="SMP">SMP</option>
+                  <option value="SMA" selected>SMA</option>
+                  <option value="SMK">SMK</option>
+                  <option value="Lainnya" data-en="Other">Lainnya</option>
+                </select>
+              </div>
+              <div class="field field--full">
+                <label for="f-dream" data-en="Aspiration or dream, in short (optional)">Aspirasi / cita-cita singkat (opsional)</label>
+                <textarea id="f-dream" name="dream" maxlength="300" aria-describedby="c-dream"></textarea>
+                <p class="field__hint"><span></span><span id="c-dream" class="mono" data-count>0/300</span></p>
+              </div>
+            </div>
+            <div class="privacy">
+              <p><b data-en="What we record and why.">Data yang dicatat dan untuk apa.</b> <span data-en="Your name, school, grade, level, aspiration and answers are kept in this browser to build your report and certificate. When you finish, your name, school, grade, a summary of your result and your answers are also sent to the Dermaga Harapan team's records, to see how widely the tool is used and to support counselling at your school. They are never shown publicly.">Nama, sekolah, kelas, jenjang, aspirasi, dan jawabanmu disimpan di peramban ini untuk menyusun laporan dan sertifikatmu. Saat tes selesai, nama, sekolah, kelas, ringkasan hasil, dan jawabanmu juga dikirim ke catatan tim Dermaga Harapan untuk melihat sebaran pemakai dan mendukung pendampingan BK di sekolahmu. Data ini tidak pernah ditampilkan secara publik.</span></p>
+              <p data-en="This is a reflection tool, not a psychological diagnosis or a decision on your future.">Ini alat refleksi, bukan diagnosis psikologis atau keputusan masa depanmu.</p>
+            </div>
+            <label class="check"><input type="checkbox" id="f-ok" name="consent" aria-describedby="e-ok"><span data-en="I have read the privacy note above and agree.">Saya sudah membaca pemberitahuan privasi di atas dan setuju.</span></label>
+            <p class="field__error" id="e-ok"></p>
+            <div class="form__foot">
+              <button class="board" type="submit" data-board><span class="board__ship" aria-hidden="true"><svg viewBox="0 0 48 32"><path d="M6 22h36l-5 7H11z" fill="currentColor"/><path d="M23 3v17M23 4l11 14H23M23 7 14 18h9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span class="board__txt"><b data-en="Board &amp; set sail">Naik Kapal &amp; Berangkat</b><small data-en="Your ticket opens the first of 30 questions">Tiketmu membuka soal pertama dari 30 soal</small></span><span class="board__wave" aria-hidden="true"></span></button>
+              <p class="form__status" role="status" data-form-status></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- the departure: shown for a moment after the ticket is accepted -->
+<div class="depart" data-depart hidden aria-hidden="true">
+  <div class="depart__sky"></div><div class="depart__sun"></div>
+  <svg class="depart__ship" viewBox="0 0 220 200" aria-hidden="true"><g fill="none" stroke="#18212f" stroke-width="5" stroke-linejoin="round"><path d="M110 18v130M110 22l58 88h-58M110 40 60 110h50" fill="#fdf8f0"/><path d="M22 148h176l-22 34H44z" fill="#18212f"/></g><g fill="#ffd27a"><circle cx="56" cy="164" r="4"/><circle cx="74" cy="164" r="4"/><circle cx="92" cy="164" r="4"/><circle cx="110" cy="164" r="4"/><circle cx="128" cy="164" r="4"/><circle cx="146" cy="164" r="4"/><circle cx="164" cy="164" r="4"/></g></svg>
+  <div class="depart__sea"><i></i><i></i><i></i></div>
+  <p class="depart__t" data-depart-text></p>
+</div>
+
+<footer class="sitefoot">
+  <div class="wrap">
+    <div class="sitefoot__top">
+      <div class="sitefoot__brand">
+        <a class="nav__logo" href="index.html"><span class="mark" data-mark="dots" aria-hidden="true"></span>Dermaga Harapan</a>
+        <p data-en="Not a verdict on your future, but a reflection tool for it.">Bukan vonis masa depan, tapi alat refleksi untuk masa depanmu.</p>
+        <a class="btn btn--primary btn--sm" href="index.html#mulai" data-en="Set sail">Mulai Berlayar</a>
+      </div>
+      <nav class="sitefoot__cols" aria-label="Tautan bawah" data-en-aria-label="Footer links">
+        <div><p class="sitefoot__h" data-en="Assessment">Asesmen</p><ul><li><a href="index.html#mulai" data-en="Start the test">Mulai tes</a></li><li><a href="index.html#rute" data-en="The voyage route">Rute pelayaran</a></li><li><a href="index.html#contoh" data-en="Sample results">Contoh hasil</a></li></ul></div>
+        <div><p class="sitefoot__h" data-en="Guides">Panduan</p><ul><li><a href="kampus.html" data-en="Campus info and tuition">Info Kampus &amp; Biaya Kuliah</a></li><li><a href="tentang.html" data-en="About us and PISA research">Tentang Kami &amp; Riset PISA</a></li><li><a href="ai-labs.html">AI Labs</a></li></ul></div>
+        <div><p class="sitefoot__h" data-en="Your data">Datamu</p><ul><li><a href="tentang.html#data" data-en="Data protection">Perlindungan data</a></li><li><a href="index.html?verify=" data-verify-link data-en="Check a certificate">Cek sertifikat</a></li></ul></div>
+      </nav>
+    </div>
+    <div class="sitefoot__legal"><span>2026 Dermaga Harapan - All Rights Reserved</span><span class="mono" data-en="30 QUESTIONS • 8 CHOICES • BILINGUAL">30 SOAL • 8 PILIHAN • BILINGUAL</span></div>
+  </div>
+</footer>
+
+<script src="assets/app/config.js"></script>
+<script src="assets/data/samples.js?v=67"></script>
+<script src="assets/data/option-art.js?v=67"></script>
+<script src="assets/data/questions.js"></script>
+<script src="assets/app/core.js?v=67"></script>
+<script src="assets/app/home.js?v=67"></script>
+<script src="assets/app/voyage-landing.js?v=67"></script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/app/harbour.js?v=67"></script>
+</body>
+</html>

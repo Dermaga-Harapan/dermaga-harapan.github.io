@@ -1,0 +1,315 @@
+/* Dermaga Harapan: shared runtime for every page. Language, storage, toasts, the scoring and the
+   adaptive order, the certificate register and its check, and the downloads (PNG and PDF). */
+(function () {
+  const DH = window.DH = {};
+  const LS = DH.LS = {
+    get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+    del(k) { try { localStorage.removeItem(k); } catch {} }
+  };
+  const esc = DH.esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* ---------- language ---------- */
+  DH.lang = LS.get('dh_lang', 'id') === 'en' ? 'en' : 'id';
+  DH.t = o => o == null ? '' : typeof o === 'string' ? o : (o[DH.lang] ?? o.id ?? '');
+  DH.L = (id, en) => DH.lang === 'en' ? en : id;
+  const ATTRS = ['placeholder', 'aria-label', 'title', 'alt', 'content'];
+  function applyStatic(root = document) {
+    root.querySelectorAll('[data-en]').forEach(el => {
+      if (el.dataset.id == null) el.dataset.id = el.innerHTML;
+      el.innerHTML = DH.lang === 'en' ? el.dataset.en : el.dataset.id;
+    });
+    ATTRS.forEach(a => root.querySelectorAll(`[data-en-${a}]`).forEach(el => {
+      const keep = `data-id-${a}`;
+      if (!el.hasAttribute(keep)) el.setAttribute(keep, el.getAttribute(a) || '');
+      el.setAttribute(a, DH.lang === 'en' ? el.getAttribute(`data-en-${a}`) : el.getAttribute(keep));
+    }));
+    document.querySelectorAll('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLang === DH.lang)));
+    document.documentElement.lang = DH.lang;
+    const tt = document.querySelector('title');
+    if (tt && tt.dataset.en) { if (!tt.dataset.id) tt.dataset.id = tt.textContent; tt.textContent = DH.lang === 'en' ? tt.dataset.en : tt.dataset.id; }
+  }
+  DH.applyStatic = applyStatic;
+  DH.setLang = l => {
+    DH.lang = l === 'en' ? 'en' : 'id'; LS.set('dh_lang', DH.lang); applyStatic();
+    document.dispatchEvent(new CustomEvent('dh:lang'));
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-set-lang]');
+    if (b) { e.preventDefault(); DH.setLang(b.dataset.setLang); }
+  });
+
+  /* ---------- toasts ---------- */
+  DH.toast = (msg, kind) => {
+    let box = document.querySelector('.toasts');
+    if (!box) { box = document.createElement('div'); box.className = 'toasts'; box.setAttribute('role', 'status'); box.setAttribute('aria-live', 'polite'); document.body.appendChild(box); }
+    const el = document.createElement('div'); el.className = 'toast' + (kind ? ' toast--' + kind : ''); el.textContent = msg;
+    box.appendChild(el); requestAnimationFrame(() => el.classList.add('is-in'));
+    setTimeout(() => { el.classList.remove('is-in'); setTimeout(() => el.remove(), 400); }, 3600);
+  };
+
+  /* ---------- state ---------- */
+  DH.bio = () => LS.get('dh_bio', null);
+  DH.run = () => LS.get('dh_run', null);
+  DH.result = () => LS.get('dh_result', null);
+  DH.clearAll = () => { ['dh_bio', 'dh_run', 'dh_result', 'dh_rating', 'dh_draft'].forEach(LS.del); };
+  DH.gradeBand = g => (g === '7' || g === '8' || g === '9') ? 'smp' : (g === '10' || g === '11') ? 'mid' : 'top';
+  DH.gradeLabel = g => g === 'gap' ? DH.L('Gap Year', 'Gap year') : DH.L('Kelas ' + g, 'Grade ' + g);
+
+  /* the logo only goes home: nothing is erased by a click on it (a "Start over" button does that, after asking) */
+  DH.confirm = (title, body, ok, cancel) => new Promise(res => {
+    let d = document.getElementById('dh-confirm');
+    if (!d) { d = document.createElement('dialog'); d.id = 'dh-confirm'; d.className = 'dlg'; d.setAttribute('aria-labelledby', 'dh-confirm-h'); document.body.appendChild(d); }
+    d.innerHTML = `<div class="dlg__body"><h2 id="dh-confirm-h" class="dlg__title">${esc(title)}</h2><p>${esc(body)}</p>
+      <div class="btn-row" style="margin-top:20px"><button class="btn btn--primary" type="button" data-ok>${esc(ok)}</button><button class="btn btn--secondary" type="button" data-no>${esc(cancel)}</button></div></div>`;
+    const done = v => { d.close(); res(v); };
+    d.querySelector('[data-ok]').onclick = () => done(true); d.querySelector('[data-no]').onclick = () => done(false);
+    d.onclose = () => res(false); d.showModal(); d.querySelector('[data-no]').focus();
+  });
+  DH.startOver = async () => {
+    const ok = await DH.confirm(DH.L('Mulai dari awal?', 'Start over?'), DH.L('Semua jawaban dan biodatamu di perangkat ini akan dihapus. Sertifikat yang sudah terbit tetap tercatat.', 'All your answers and your profile on this device will be erased. Certificates already issued stay on record.'), DH.L('Ya, hapus dan mulai lagi', 'Yes, erase and start again'), DH.L('Batal', 'Cancel'));
+    if (ok) { DH.clearAll(); location.href = 'index.html#mulai'; }
+  };
+  document.addEventListener('click', e => { const b = e.target.closest('[data-start-over]'); if (b) { e.preventDefault(); DH.startOver(); } });
+
+  /* ---------- sound and touch feedback (off until the student turns it on) ---------- */
+  let actx = null;
+  DH.sfxOn = () => LS.get('dh_sfx', false);
+  DH.setSfx = v => LS.set('dh_sfx', !!v);
+  DH.sfx = kind => {
+    if (!DH.sfxOn()) return;
+    try { if (navigator.vibrate) navigator.vibrate(kind === 'big' ? [20, 40, 30] : 12); } catch {}
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      const notes = { pick: [660], step: [520, 780], big: [523, 659, 784, 1046] }[kind] || [600];
+      notes.forEach((f, i) => {
+        const o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + i * 0.09;
+        o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.12, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.22);
+        o.connect(g).connect(actx.destination); o.start(t0); o.stop(t0 + 0.25);
+      });
+    } catch {}
+  };
+
+  /* ---------- questions, chapters, the adaptive order and the scoring ----------
+     The questions and their texts come from assets/data/questions.js; the adaptive order, the
+     sufficiency check, the scoring, the badges and every recommendation come from the app's own
+     engine (assets/data/engine.js, window.DHE), loaded on the test and results pages. */
+  const QS = () => window.DH_QS || [];
+  const b = DH.b = s => { const [id, en] = s.split('|'); return { id, en: en || id }; };
+  /* the bilingual field of an engine object: o.key in Indonesian, o.key_en in English */
+  DH.x = (o, k) => o == null ? '' : DH.lang === 'en' ? (o[k + '_en'] ?? o[k] ?? o[k + '_id'] ?? '') : (o[k] ?? o[k + '_id'] ?? '');
+  DH.q = id => QS().find(q => q.id === id);
+  DH.chapter = n => (window.DH_CHAPTERS || []).find(c => c.n === n);
+  DH.CH_SHORT = [null, 'Minat Alami|Natural interests', 'Gaya Berpikir|Thinking style', 'Resiliensi|Resilience', 'Sosial & Tim|People and teams', 'Karya & Cipta|Making things', 'Penajaman Jurusan|Choosing a field'].map(s => s && b(s));
+  DH.MAX = 30;
+  DH.stageOf = pos => pos <= 10 ? 1 : pos <= 23 ? 2 : 3;
+  DH.STAGES = [null, 'Fondasi Minat Inti|Core interest foundations', 'Eksplorasi Adaptif|Adaptive exploration', 'Penajaman Jurusan|Sharpening your field'].map(s => s && b(s));
+  const E = () => window.DHE;
+  const KEYS = 'ABCDEFGH';
+  DH.optId = (qid, k) => `${qid}_opt${KEYS.indexOf(k)}`;
+  DH.responses = (order, answers) => order.filter(id => answers[id]).map(id => ({ questionId: id, selectedOptionIds: [DH.optId(id, answers[id])], timestamp: 0 }));
+  DH.nextQuestion = (order, answers) => {
+    if (order.length >= DH.MAX) return null;
+    const path = order.map(id => E().ALL_CANONICAL_QUESTIONS.find(x => x.question.id === id)).filter(Boolean);
+    const n = E().selectNextAdaptiveQuestion(DH.responses(order, answers), path);
+    return n && !order.includes(n.question.id) ? n.question.id : null;
+  };
+  /* the early finish: from question 24, when the engine says the picture is clear enough */
+  DH.enough = (order, answers) => order.filter(id => answers[id]).length >= E().MIN_ADAPTIVE_QUESTIONS && E().evaluateAdaptiveSufficiency(DH.responses(order, answers)).isSufficient;
+
+  /* the profile form's grade, in the engine's terms (the app's onboarding: Kelas 7-9 SMP, 10-12 SMA, Gap Year) */
+  const GRADE = { 7: 'SMP', 8: 'SMP', 9: 'SMP', 10: 'SMA-10', 11: 'SMA-11', 12: 'SMA-12', gap: 'Gap Year / Mahasiswa' };
+  DH.profileOf = bio => ({ name: bio.name, schoolName: bio.school, educationLevel: bio.level, gradeLevel: GRADE[bio.grade] || 'SMA-12', className: bio.grade === 'gap' ? 'Gap Year' : 'Kelas ' + bio.grade, aspiration: bio.dream || undefined, language: DH.lang });
+  const gradeFrom = p => { const g = String(p.gradeLevel || ''); const m = g.match(/SMA-(\d+)/); return m ? m[1] : /SMP/i.test(g) ? (String(p.className || '').match(/\d+/) || ['9'])[0] : /gap|mahasiswa/i.test(g) ? 'gap' : '12'; };
+  /* a sample student: the app's own demo profile and its preset answers */
+  DH.sample = id => {
+    const d = (window.DHE ? E().DEMO_ARCHETYPES : window.DH_SAMPLES || []).find(s => s.id === id); if (!d) return null;
+    const p = d.profile; const grade = /Kelas 9|SMP/i.test(d.name + p.gradeLevel) ? '9' : gradeFrom(p);
+    const answers = {}; (d.presetResponses || []).forEach(r => { answers[r.questionId] = KEYS[+String(r.selectedOptionIds[0]).split('_opt')[1]]; });
+    return { demo: d, bio: { name: p.name, school: p.schoolName || DH.L('Profil contoh', 'Sample profile'), grade, level: p.educationLevel || (grade === 'gap' ? 'Lainnya' : +grade <= 9 ? 'SMP' : 'SMA'), dream: '' }, answers, order: Object.keys(answers) };
+  };
+  /* the whole result, as the app computes it (memoised per answer set and language) */
+  const memo = new Map();
+  DH.compute = R => {
+    const key = JSON.stringify([R.sampleId || '', R.order, R.answers, R.bio && R.bio.grade, R.bio && R.bio.level, R.bio && R.bio.name]);
+    if (memo.has(key)) return memo.get(key);
+    const prof = R.sampleId ? E().DEMO_ARCHETYPES.find(d => d.id === R.sampleId).profile : DH.profileOf(R.bio);
+    const res = E().calculateAssessmentResult(prof, DH.responses(R.order, R.answers));
+    res.badge = (E().getEarnedNavigationBadges(res) || [])[0] || null;
+    memo.set(key, res); return res;
+  };
+  /* the few lines other pages (AI Labs) need, saved with the result so they need no engine */
+  DH.brief = res => {
+    const top = Object.values(res.scores).sort((a, c) => c.normalizedScore - a.normalizedScore).slice(0, 3).map(s => ({ id: E().COMPETENCIES[s.id].name, en: E().COMPETENCIES[s.id].name_en || E().COMPETENCIES[s.id].name }));
+    const pf = res.curatedPathways && res.curatedPathways.primaryFit;
+    return { badge: res.badge ? { id: res.badge.title_id, en: res.badge.title_en } : null, dna: res.dna[0] ? { id: res.dna[0].name, en: res.dna[0].name_en } : null, top,
+      learn: res.learningPreference ? { id: res.learningPreference.title, en: res.learningPreference.title_en } : null,
+      career: res.careerPathways[0] ? { id: res.careerPathways[0].title, en: res.careerPathways[0].title_en } : null,
+      major: pf ? { id: pf.majorName, en: pf.majorName_en } : null, phase: res.stageGuidance && res.stageGuidance.phase };
+  };
+
+  /* one row for the team's spreadsheet (Form Responses 1), sent once when a real test finishes.
+     The columns follow the sheet: time, name, school, grade, learning, field, major, badge, strength,
+     submission id, then each answer as its option id and its words. Needs sheetEndpoint in config.js. */
+  DH.sendToSheet = (res, out) => {
+    const ep = window.DH_CONFIG && window.DH_CONFIG.sheetEndpoint; if (!ep || !out) return;
+    try {
+      const majors = out.allIndonesianMajorMatches || [];
+      const field = E().DISCIPLINE_CLUSTERS.filter(c => c.id !== 'all').map(c => {
+        const t = majors.filter(m => m.disciplineCluster === c.name).sort((a, b) => b.matchScore - a.matchScore).slice(0, 3);
+        return { name: c.name, score: t.length ? t.reduce((s, m) => s + m.matchScore, 0) / t.length * 0.75 + t[0].matchScore * 0.25 : 0 };
+      }).sort((a, b) => b.score - a.score)[0];
+      const pf = out.curatedPathways && out.curatedPathways.primaryFit;
+      const qs = E().ALL_CANONICAL_QUESTIONS.map(x => x.question);
+      const ans = res.order.filter(id => res.answers[id]).map(id => { const oid = DH.optId(id, res.answers[id]); const o = ((qs.find(q => q.id === id) || {}).options || []).find(o => o.id === oid); return [oid, o ? o.label : '']; });
+      const off = -new Date().getTimezoneOffset(), pad = n => String(Math.floor(Math.abs(n))).padStart(2, '0');
+      const d = new Date(res.at), iso = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}${off >= 0 ? '+' : '-'}${pad(off / 60)}:${pad(off % 60)}`;
+      const row = { timestamp: iso, name: res.bio.name, school: res.bio.school, grade: DH.gradeLabel(res.bio.grade),
+        learning: out.learningPreference ? out.learningPreference.title : '', field: field ? field.name : '',
+        major: pf ? `${pf.majorName} (${pf.matchScore}%)` : '', badge: out.badge ? `${out.badge.title_id}${out.badge.title_en ? ` (${out.badge.title_en})` : ''}` : '',
+        strength: out.insight || (out.dna[0] && out.dna[0].description) || '', id: 'dh_sub_' + res.cert.replace(/\W/g, '') + '_' + Math.random().toString(16).slice(2, 10), answers: ans };
+      fetch(ep, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(row) }).catch(() => {});
+    } catch (e) { console.warn(e); }
+  };
+
+  /* ---------- certificates ---------- */
+  DH.newCertNo = () => {
+    const d = new Date(); const reg = LS.get('dh_certs', {});
+    const pre = `DH/EKS/${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/`;
+    let n = 1; while (reg[pre + String(n).padStart(4, '0')]) n++;
+    return pre + String(n).padStart(4, '0');
+  };
+  DH.registerCert = (no, rec) => { const reg = LS.get('dh_certs', {}); reg[no] = rec; LS.set('dh_certs', reg); };
+  DH.findCert = no => LS.get('dh_certs', {})[no] || null;
+
+  function verifyModal(no) {
+    let dlg = document.getElementById('verify-dlg');
+    if (!dlg) {
+      dlg = document.createElement('dialog'); dlg.id = 'verify-dlg'; dlg.className = 'dlg';
+      dlg.setAttribute('aria-labelledby', 'verify-h'); document.body.appendChild(dlg);
+      dlg.addEventListener('close', () => { const u = new URL(location.href); if (u.searchParams.has('verify')) { u.searchParams.delete('verify'); history.replaceState(null, '', u); } });
+    }
+    const paint = state => {
+      const rec = state === 'ok' ? DH.findCert(no) : null;
+      dlg.innerHTML = `<div class="dlg__body">
+        <p class="t-label muted">${DH.L('Verifikasi resmi keaslian', 'Official verification')}</p>
+        <h2 id="verify-h" class="dlg__title">${DH.L('Keabsahan Sertifikat Asesmen', 'Certificate Authenticity')}</h2>
+        <p class="dlg__no">${esc(no)}</p>
+        ${state === 'load' ? `<p class="state state--load"><span class="spin" aria-hidden="true"></span>${DH.L('Memverifikasi keabsahan sertifikat...', 'Verifying certificate authenticity...')}</p>` : ''}
+        ${state === 'ok' ? `<p class="state state--ok">${DH.L('Dokumen Terverifikasi Sah di Basis Data', 'Authentic & Verified in Dermaga Harapan Database')}</p>
+          <dl class="kv"><div><dt>${DH.L('Nama Siswa', 'Student Name')}</dt><dd>${esc(rec.name)}</dd></div>
+          <div><dt>${DH.L('Sekolah / Kelas', 'School & Grade')}</dt><dd>${esc(rec.school)} · ${esc(DH.gradeLabel(rec.grade))}</dd></div>
+          <div><dt>${DH.L('Profil Potensi Diri', 'Potential Profile')}</dt><dd>${esc(DH.t(rec.arch))}</dd></div>
+          <div><dt>${DH.L('Penandatangan Resmi', 'Authorized Signatories')}</dt><dd>Muhammad Jodi Avansyah, Founder<br>Muhammad Haykal Ardiaz, Co-Founder</dd></div></dl>` : ''}
+        ${state === 'none' ? `<p class="state state--err">${DH.L('Data sertifikat tidak ditemukan atau belum tercatat.', 'Certificate record not found or format unrecognized.')}</p>
+          <p class="t-small muted">${DH.L('Pemeriksaan ini membaca catatan sertifikat yang tersimpan di perangkat tempat sertifikat diterbitkan.', 'This check reads the certificate records saved on the device where the certificate was issued.')}</p>` : ''}
+        <div class="btn-row"><button class="btn btn--secondary" type="button" data-close>${DH.L('Tutup Verifikasi', 'Close Verification')}</button></div>
+      </div>`;
+      dlg.querySelector('[data-close]').onclick = () => dlg.close();
+    };
+    paint('load'); if (!dlg.open) dlg.showModal();
+    setTimeout(() => paint(/^DH\/EKS\/\d{4}\/\d{2}\/\d{4}$/.test(no) && DH.findCert(no) ? 'ok' : 'none'), 900);
+  }
+  DH.verify = verifyModal;
+  /* "Check a certificate": ask for the number, then run the same check */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-verify-link]'); if (!a) return;
+    e.preventDefault();
+    let dlg = document.getElementById('verify-ask');
+    if (!dlg) { dlg = document.createElement('dialog'); dlg.id = 'verify-ask'; dlg.className = 'dlg'; dlg.setAttribute('aria-labelledby', 'verify-ask-h'); document.body.appendChild(dlg); }
+    dlg.innerHTML = `<form class="dlg__body" method="dialog">
+      <p class="t-label muted">${DH.L('Verifikasi resmi keaslian', 'Official verification')}</p>
+      <h2 id="verify-ask-h" class="dlg__title">${DH.L('Cek nomor sertifikat', 'Check a certificate number')}</h2>
+      <label class="t-small" for="verify-no">${DH.L('Nomor sertifikat, contoh DH/EKS/2026/10/0001', 'Certificate number, for example DH/EKS/2026/10/0001')}</label>
+      <div class="verify-form"><input id="verify-no" autocomplete="off" spellcheck="false" placeholder="DH/EKS/2026/10/0001"><button class="btn btn--primary" type="submit">${DH.L('Cek keaslian', 'Check it')}</button></div>
+      <button class="btn btn--secondary" type="button" data-x>${DH.L('Tutup', 'Close')}</button></form>`;
+    dlg.querySelector('[data-x]').onclick = () => dlg.close();
+    dlg.querySelector('form').onsubmit = ev => { ev.preventDefault(); const no = dlg.querySelector('input').value.trim().toUpperCase(); if (!no) return; dlg.close(); const u = new URL(location.href); u.searchParams.set('verify', no); history.replaceState(null, '', u); verifyModal(no); };
+    dlg.showModal(); dlg.querySelector('input').focus();
+  });
+
+  /* ---------- downloads ---------- */
+  DH.download = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
+  /* a minimal PDF of JPEG pages (A4 portrait or landscape by each canvas's shape) */
+  DH.pdf = async canvases => {
+    const enc = new TextEncoder(); const parts = []; const offs = []; let len = 0;
+    const push = x => { const u = typeof x === 'string' ? enc.encode(x) : x; parts.push(u); len += u.length; };
+    const obj = (n, body) => { offs[n] = len; push(`${n} 0 obj\n`); body.forEach(push); push('\nendobj\n'); };
+    push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+    const imgs = [];
+    for (const c of canvases) { const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.9)); imgs.push(new Uint8Array(await blob.arrayBuffer())); }
+    const n = canvases.length; const kids = [];
+    for (let i = 0; i < n; i++) kids.push(`${3 + i * 3} 0 R`);
+    obj(1, ['<< /Type /Catalog /Pages 2 0 R >>']);
+    obj(2, [`<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${n} >>`]);
+    canvases.forEach((c, i) => {
+      const land = c.width > c.height; const W = land ? 842 : 595, H = land ? 595 : 842;
+      const p = 3 + i * 3;
+      obj(p, [`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im${i} ${p + 2} 0 R >> >> /Contents ${p + 1} 0 R >>`]);
+      const cs = `q ${W} 0 0 ${H} 0 0 cm /Im${i} Do Q`;
+      obj(p + 1, [`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`]);
+      obj(p + 2, [`<< /Type /XObject /Subtype /Image /Width ${c.width} /Height ${c.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgs[i].length} >>\nstream\n`, imgs[i], '\nendstream']);
+    });
+    const xref = len; const count = 3 + n * 3;
+    let x = `xref\n0 ${count}\n0000000000 65535 f \n`;
+    for (let i = 1; i < count; i++) x += String(offs[i]).padStart(10, '0') + ' 00000 n \n';
+    push(x + `trailer\n<< /Size ${count} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+    return new Blob(parts, { type: 'application/pdf' });
+  };
+
+  /* ---------- radar (SVG) ---------- */
+  DH.radar = (vals, labels, opts = {}) => {
+    const n = vals.length, S = opts.size || 420, c = S / 2, R = S / 2 - (opts.pad ?? 70);
+    const pt = (i, r) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [c + Math.cos(a) * r, c + Math.sin(a) * r]; };
+    let g = '';
+    [0.25, 0.5, 0.75, 1].forEach(f => { g += `<polygon class="rd__ring" points="${vals.map((_, i) => pt(i, R * f).join(',')).join(' ')}"/>`; });
+    vals.forEach((_, i) => { const [x, y] = pt(i, R); g += `<line class="rd__spoke" x1="${c}" y1="${c}" x2="${x}" y2="${y}"/>`; });
+    g += `<polygon class="rd__area" points="${vals.map((v, i) => pt(i, R * Math.max(0.04, v / 100)).join(',')).join(' ')}"/>`;
+    vals.forEach((v, i) => { const [x, y] = pt(i, R * Math.max(0.04, v / 100)); g += `<circle class="rd__dot" cx="${x}" cy="${y}" r="3.5"/>`; });
+    labels.forEach((l, i) => {
+      const [x, y] = pt(i, R + 14); const anchor = Math.abs(x - c) < 8 ? 'middle' : x > c ? 'start' : 'end';
+      g += `<text class="rd__lbl" x="${x}" y="${y}" text-anchor="${anchor}" dominant-baseline="middle">${esc(l)}</text>`;
+    });
+    return `<svg class="rd" viewBox="0 0 ${S} ${S}" role="img" aria-label="${esc(opts.label || '')}">${g}</svg>`;
+  };
+
+  /* ---------- boot ---------- */
+  /* ---------- works offline, installs like an app ---------- */
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+  let installEvt = null;
+  function installButtons() {
+    document.querySelectorAll('.footer__col ul').forEach((ul, i) => {
+      if (i || ul.querySelector('[data-install]') || !installEvt) return;
+      const li = document.createElement('li');
+      li.innerHTML = `<button type="button" class="link" data-install>${DH.L('Pasang sebagai aplikasi', 'Install as an app')}</button>`;
+      li.firstChild.onclick = async () => { const e = installEvt; installEvt = null; li.remove(); e.prompt(); const r = await e.userChoice; if (r.outcome === 'accepted') DH.toast(DH.L('Dermaga Harapan terpasang. Bisa dibuka tanpa internet.', 'Dermaga Harapan is installed. It opens without internet.'), 'ok'); };
+      ul.appendChild(li);
+    });
+  }
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; installButtons(); });
+  addEventListener('offline', () => DH.toast(DH.L('Kamu sedang offline. Tes dan hasil tetap jalan; AI Labs dan pencarian kampus butuh internet.', 'You are offline. The test and results still work; AI Labs and campus search need internet.')));
+  addEventListener('online', () => DH.toast(DH.L('Tersambung lagi ke internet.', 'Back online.'), 'ok'));
+
+  document.addEventListener('DOMContentLoaded', () => {
+    applyStatic();
+    const v = new URL(location.href).searchParams.get('verify');
+    if (v) verifyModal(v);
+    document.querySelectorAll('[data-has-result]').forEach(el => { el.hidden = !DH.result(); });
+  });
+})();
+
+/* a water ripple from the pointer on the main cards */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const SEL = '.profile, .pcard, .hlc, .portal, .bkcard, .letter, .majors5 > *, .tl__card, .chartcard, .ailab__side, .archcard';
+  document.addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse' || document.documentElement.dataset.motion === 'off') return;
+    const el = e.target instanceof Element && e.target.closest(SEL); if (!el || el.contains(e.relatedTarget)) return;
+    if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+    const r = el.getBoundingClientRect(); const w = document.createElement('span'); w.className = 'rpl'; w.setAttribute('aria-hidden', 'true');
+    w.innerHTML = `<i style="left:${e.clientX - r.left}px;top:${e.clientY - r.top}px"></i><i style="left:${e.clientX - r.left}px;top:${e.clientY - r.top}px"></i>`;
+    el.appendChild(w); setTimeout(() => w.remove(), 1200);
+  });
+})();

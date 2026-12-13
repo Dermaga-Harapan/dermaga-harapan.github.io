@@ -1,0 +1,717 @@
+/* Dermaga Harapan: results. The chest, the five-slide story (Kilas Cerita), the student's own
+   summary, the full report in five cards, the downloads (infographic, certificate, PDF) and the
+   accuracy rating. Every finding, label and recommendation here comes from the app's own engine
+   (window.DHE: calculateAssessmentResult, the navigation badges, the majors catalogue, the target
+   check); this file only lays them out. */
+(function () {
+  const { t, L, LS } = DH; const E = window.DHE; const X = DH.x;
+  /* the engine's texts carry a little markdown emphasis (*why*): show it as emphasis */
+  const esc = v => DH.esc(v).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*\s][^*]*)\*/g, '<em>$1</em>');
+  const root = document.querySelector('[data-app]');
+  const url = new URL(location.href);
+  const sampleId = url.searchParams.get('profil');
+  let R, sample = null;
+  if (sampleId) {
+    sample = DH.sample(sampleId);
+    if (!sample) { location.replace('index.html#contoh'); return; }
+    R = { sampleId, bio: sample.bio, answers: sample.answers, order: sample.order, at: Date.now(), cert: null, sample: true };
+  } else {
+    R = DH.result();
+    if (!R) { location.replace('index.html#mulai'); return; }
+  }
+  const P = DH.compute(R);
+  let view = url.searchParams.get('peti') ? 'chest' : url.searchParams.get('kilas') ? 'story' : 'report';
+  let slide = 0, card = 0, clScope = 'all', clPick = null, catCat = 'all', catSort = 'match', mode = LS.get('dh_mode', 'tab'), careerTab = 0, targetSrc = 'self', target = null, talkTo = 'parent', catFilter = 'all', badgePick = null;
+  const subTab = [0, 0, 0];
+
+  const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>';
+  const icon = (n, cls = '') => { const p = (window.DH_ICON_SVG || {})[n]; return p ? `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>` : ''; };
+  const name = R.bio.name;
+  const phase = (P.stageGuidance && P.stageGuidance.phase) || 'sma_final';
+  const C = id => E.COMPETENCIES[id];
+  const EV = id => E.EVERYDAY_COMPETENCY_TRANSLATIONS[id];
+  const top = Object.values(P.scores).filter(s => C(s.id)).sort((a, b) => b.normalizedScore - a.normalizedScore)
+    .map(s => ({ id: s.id, v: Math.round(s.normalizedScore), s, meta: C(s.id), ev: EV(s.id) }));
+  const badge = P.badge;
+  const dna = P.dna || [];
+  const learn = P.learningPreference || {};
+  const careers = P.careerPathways || [];
+  const cp = P.curatedPathways || {};
+  const tiers = [cp.primaryFit, cp.alternativePathway, cp.exploratoryPathway].filter(Boolean);
+  const primary = tiers[0];
+  const kampusLink = q => `kampus.html?q=${encodeURIComponent(q)}`;
+  const n2 = n => String(n).padStart(2, '0');
+  const mk = s => `<mark class="mk">${s}</mark>`;
+  const langSwitch = () => `<div class="lang" role="group" aria-label="${L('Bahasa', 'Language')}"><button type="button" data-set-lang="id" aria-pressed="${DH.lang === 'id'}">ID</button><button type="button" data-set-lang="en" aria-pressed="${DH.lang === 'en'}">EN</button></div>`;
+
+  /* the stage-aware fourth highlight, as the app's story names it */
+  const stage = P.stageGuidance || {};
+  const stageLabel = () => phase === 'smp' ? L('Arah SMA / SMK', 'Best High School Track') : phase === 'sma_early' ? L('Mapel Penguat', 'Key Elective Focus') : L('Jurusan Cocok', 'Top Major');
+  const stageValue = () => phase === 'smp' && stage.smpTrack ? (DH.lang === 'en' ? stage.smpTrack.recommendedTrack_en : `Jalur ${stage.smpTrack.recommendedTrack}`)
+    : phase === 'sma_early' && stage.smaEarly && stage.smaEarly.recommendedSubjects[0] ? X(stage.smaEarly.recommendedSubjects[0], 'subject')
+    : primary ? X(primary, 'majorName') : L('Eksplorasi Lintas Bidang', 'Multidisciplinary Exploration');
+
+  /* ---------------- the story ---------------- */
+  const SLIDES = () => [L('Gaya pikir', 'Thinking style'), L('Kebiasaan terkuat', 'Strongest habits'), L('Cara belajar', 'How you learn'), L('Arah sesuai jenjang', 'Your next step'), L('Kartu kilas', 'Snapshot card')];
+  const SLIDE_BG = ['sky', 'sun', 'leaf', 'coral', 'teal'];
+  function story() {
+    const s = slide; const segs = [0, 1, 2, 3, 4].map(i => `<i class="${i < s ? 'is-done' : i === s ? 'is-on' : ''}"></i>`).join('');
+    let body = '';
+    if (s === 0) body = `<p class="eyebrow">${L('Kilas 1', 'Snapshot 1')}</p><h2>${L(`Hai ${esc(name)}, ini gaya pikirmu`, `Hi ${esc(name)}, this is how you think`)}</h2>
+      <p class="big">${mk(esc(X(dna[0], 'name')))}</p><p class="story__lead">${esc(X(dna[0], 'description'))}</p>
+      <div class="story__grid">${dna.slice(1, 4).map((a, i) => `<div class="scard"><span class="n">${L('Pendukung', 'Supporting')} ${n2(i + 1)}</span><h3>${esc(X(a, 'name'))}</h3><p>${esc(X(a, 'description'))}</p></div>`).join('')}</div>`;
+    if (s === 1) body = `<p class="eyebrow">${L('Kilas 2', 'Snapshot 2')}</p><h2>${L('3 kebiasaan terkuatmu', 'Your 3 strongest habits')}</h2>
+      <div class="story__grid">${top.slice(0, 3).map((a, i) => `<div class="scard"><span class="n">${n2(i + 1)} · ${esc(X(a.meta, 'name'))}</span><h3>${esc(X(a.ev, 'everydayName'))}</h3><p>${esc(X(a.ev, 'dailyHabit'))}</p></div>`).join('')}</div>`;
+    if (s === 2) body = `<p class="eyebrow">${L('Kilas 3', 'Snapshot 3')}</p><h2>${L('Cara paling nyambung buatmu belajar', 'The way of learning that clicks for you')}</h2>
+      <p class="big">${mk(esc(X(learn, 'title')))}</p><p class="story__lead">${esc(X(learn, 'shortDescription'))}</p>
+      <div class="story__grid story__grid--2">${(DH.lang === 'en' ? learn.studyTips_en || learn.studyTips : learn.studyTips || []).slice(0, 2).map((tp, i) => `<div class="scard"><span class="n">${L('Coba minggu ini', 'Try this week')} ${n2(i + 1)}</span><h3>${esc(tp)}</h3></div>`).join('')}</div>`;
+    if (s === 3) {
+      let inner = '';
+      if (phase === 'smp' && stage.smpTrack) { const st = stage.smpTrack; inner = `<p class="big">${mk(esc(stageValue()))}</p><p class="story__lead">${esc(X(st, 'trackHeadline'))} ${esc(X(st, 'trackReasoning'))}</p>
+        <div class="story__grid">${st.smkMajors.slice(0, 3).map((m, i) => `<div class="scard"><span class="n">SMK ${n2(i + 1)} · ${m.matchScore}%</span><h3>${esc(X(m, 'name'))}</h3><p>${esc(X(m, 'whyFit'))}</p></div>`).join('')}</div>`; }
+      else if (phase === 'sma_early' && stage.smaEarly) { const se = stage.smaEarly; inner = `<p class="big">${mk(esc(stageValue()))}</p><p class="story__lead">${esc(X(se, 'headline'))}</p>
+        <div class="story__grid">${se.recommendedSubjects.slice(0, 3).map((m, i) => `<div class="scard"><span class="n">${L('Mapel', 'Subject')} ${n2(i + 1)}</span><h3>${esc(X(m, 'subject'))}</h3><p>${esc(X(m, 'reason'))}</p></div>`).join('')}</div>
+        ${careers[0] ? `<p class="story__foot">${L('Gambaran awal karier', 'An early career picture')}: <b>${esc(X(careers[0], 'title'))}</b>${primary ? ` · ${L('jurusan', 'major')} <b>${esc(X(primary, 'majorName'))}</b>` : ''}</p>` : ''}`; }
+      else inner = `<div class="story__grid story__grid--2">
+        ${careers[0] ? `<div class="scard"><span class="n">${L('Ide Karier #1', 'Career idea #1')}</span><h3>${esc(careers[0].icon || '')} ${esc(X(careers[0], 'title'))}</h3><p>${esc(X(careers[0], 'exploratoryReason'))}</p></div>` : ''}
+        ${primary ? `<div class="scard"><span class="n">${L('Jurusan #1', 'Major #1')} · ${primary.matchScore}%</span><h3>${esc(X(primary, 'majorName'))}</h3><p>${esc(X(primary, 'matchReason'))}</p></div>` : ''}</div>`;
+      body = `<p class="eyebrow">${L('Kilas 4', 'Snapshot 4')} · ${esc(X(stage, 'phaseLabel') || DH.gradeLabel(R.bio.grade))}</p><h2>${L('Arah sesuai jenjangmu', 'A direction for your stage')}</h2>${inner}`;
+    }
+    if (s === 4) body = `<p class="eyebrow">${L('Kilas 5', 'Snapshot 5')}</p>
+      <div class="kartu"><div class="kartu__card">
+        <div class="kartu__top"><span class="t-label">Dermaga Harapan</span>${badge ? `<span class="kartu__badge" aria-hidden="true">${esc(badge.icon)}</span>` : ''}</div>
+        <h2>${L(`Kartu Kilas Potensi ${esc(name)}`, `${esc(name)}'s potential snapshot`)}</h2>
+        ${badge ? `<p class="kartu__role">${esc(X(badge, 'title'))} · ${esc(X(badge, 'role'))}</p>` : ''}
+        <dl><div><dt>${L('Kebiasaan Utama', 'Main habit')}</dt><dd>${esc(X(dna[0], 'name'))}</dd></div><div><dt>${L('Kekuatan #1', 'Strength #1')}</dt><dd>${esc(X(top[0].meta, 'name'))}</dd></div><div><dt>${L('Cara Belajar Pas', 'Best way to learn')}</dt><dd>${esc(X(learn, 'title'))}</dd></div><div><dt>${esc(stageLabel())}</dt><dd>${esc(stageValue())}</dd></div></dl></div>
+        <div class="stack-5">${rateHtml('s')}
+          <button class="btn btn--primary" type="button" data-to-report>${L('Buka Hasil Lengkap', 'Open the full results')}${arrow}</button>
+          <div class="btn-row"><button class="btn btn--secondary" type="button" data-dl="info">${L('Unduh Infografis', 'Download infographic')}</button>${R.cert ? `<button class="btn btn--secondary" type="button" data-dl="cert">${L('Unduh Sertifikat', 'Download certificate')}</button>` : ''}<a class="btn btn--secondary" href="tes.html" data-retake>${L('Ulangi Tes', 'Retake the test')}</a></div></div></div>`;
+    root.innerHTML = `<section class="story story--${SLIDE_BG[s]}" aria-roledescription="${L('cerita', 'story')}" aria-label="${L('Kilas Cerita', 'Story snapshots')}">
+      <div class="wrap"><div class="story__segs" aria-hidden="true">${segs}</div>
+        <div class="story__meta"><span class="t-label">${L(`Kilas ${s + 1} dari 5`, `Snapshot ${s + 1} of 5`)} · ${esc(SLIDES()[s])}</span>
+        <div class="btn-row" style="margin:0;align-items:center">${langSwitch()}<button class="link" type="button" data-to-report>${L('Lewati ke hasil lengkap', 'Skip to the full results')}</button></div></div></div>
+      <div class="wrap story__slide" aria-live="polite">${body}</div>
+      <div class="wrap story__nav"><button class="btn btn--secondary" type="button" data-prev ${s === 0 ? 'disabled' : ''}>← ${L('Sebelumnya', 'Previous')}</button><button class="btn btn--primary" type="button" data-next>${s === 4 ? L('Buka hasil lengkap', 'Open the full results') : L('Lanjut', 'Next')}${arrow}</button></div>
+    </section>`;
+    root.querySelector('[data-prev]').onclick = () => { if (slide > 0) { slide--; story(); } };
+    root.querySelector('[data-next]').onclick = () => { if (slide < 4) { slide++; story(); } else toReport(); };
+    root.querySelectorAll('[data-to-report]').forEach(b => b.onclick = toReport);
+    wireCommon();
+  }
+  function toReport() { view = 'report'; card = 0; history.replaceState(null, '', location.pathname + (sampleId ? `?profil=${sampleId}` : '')); render(); window.scrollTo(0, 0); }
+  document.addEventListener('keydown', e => {
+    if (view !== 'story' || (e.target instanceof Element && e.target.closest('input, textarea'))) return;
+    if (e.key === 'ArrowRight' && slide < 4) { slide++; story(); } else if (e.key === 'ArrowLeft' && slide > 0) { slide--; story(); }
+  });
+  /* a sideways swipe turns a story slide or a report card; an up-down move is left to the page */
+  let sx = null, sy = null;
+  document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { sx = e.clientX; sy = e.clientY; } });
+  document.addEventListener('pointerup', e => {
+    if (sx == null) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = sy = null;
+    if (Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * 0.6) return;
+    if (e.target instanceof Element && e.target.closest('input, .tabs, .ctabs, .scroller')) return;
+    if (view === 'story') { if (dx < 0 && slide < 4) slide++; else if (dx > 0 && slide > 0) slide--; else return; story(); }
+    else if (view === 'report' && mode === 'tab' && e.target instanceof Element && e.target.closest('.rcard')) { if (dx < 0 && card < 4) card++; else if (dx > 0 && card > 0) card--; else return; report(); window.scrollTo({ top: root.querySelector('.cardnav').offsetTop - 80 }); }
+  });
+
+  /* ---------------- rating ---------------- */
+  const lvl = x => x < 40 ? L('Agak meleset', 'A bit off') : x < 75 ? L('Cukup sesuai', 'Fairly accurate') : L('Tepat banget', 'Spot on');
+  function rateHtml(id) {
+    const saved = LS.get('dh_rating', null); const v = saved ? saved.v : 80;
+    return `<div class="rate" data-rate="${id}"><label class="t-label" for="rate-${id}">${L('Seberapa akurat hasil yang diberikan?', 'How accurate are these results?')}</label>
+      <div class="rate__row"><button class="rate__step" type="button" data-step="-1" aria-label="${L('Kurangi 1 persen', 'Minus 1 percent')}">−</button><input type="range" id="rate-${id}" min="0" max="100" value="${v}"><button class="rate__step" type="button" data-step="1" aria-label="${L('Tambah 1 persen', 'Plus 1 percent')}">+</button></div>
+      <div class="rate__row"><span class="rate__val" data-val>${v}%</span><span class="rate__lbl" data-lvl>${lvl(v)}</span><button class="btn btn--secondary btn--sm" type="button" data-send>${L('Kirim penilaian', 'Send rating')}</button></div>
+      <p class="t-small" data-sent role="status">${saved ? L(`Penilaian tersimpan di perangkat ini: ${saved.v}%.`, `Rating saved on this device: ${saved.v}%.`) : ''}</p></div>`;
+  }
+  function wireRate() {
+    document.querySelectorAll('[data-rate]').forEach(box => {
+      const r = box.querySelector('input'), val = box.querySelector('[data-val]'), lv = box.querySelector('[data-lvl]');
+      const upd = () => { val.textContent = r.value + '%'; lv.textContent = lvl(+r.value); };
+      r.oninput = upd;
+      box.querySelectorAll('[data-step]').forEach(b => b.onclick = () => { r.value = Math.max(0, Math.min(100, +r.value + +b.dataset.step)); upd(); });
+      box.querySelector('[data-send]').onclick = async () => {
+        const st = box.querySelector('[data-sent]'); const b = box.querySelector('[data-send]');
+        b.disabled = true; st.textContent = L('Mengirim...', 'Sending...');
+        const ep = window.DH_CONFIG && window.DH_CONFIG.ratingEndpoint; let remote = false;
+        if (ep) { try { const res = await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ v: +r.value, badge: badge && badge.id, sample: !!sample }) }); remote = res.ok; } catch {} }
+        LS.set('dh_rating', { v: +r.value, at: Date.now() });
+        st.textContent = remote ? L(`Terima kasih. Skor terkirim: ${r.value}%.`, `Thank you. Score sent: ${r.value}%.`) : L(`Penilaian tersimpan di perangkat ini: ${r.value}%.`, `Rating saved on this device: ${r.value}%.`);
+        b.disabled = false;
+      };
+    });
+  }
+
+  /* ---------------- the report ---------------- */
+  const CARDS = () => [
+    [L('Ringkasan & Ortu', 'Summary & parents'), L('Ringkasan Utama & Panduan Orang Tua', 'Main summary and a guide for parents'), 'sun'],
+    [L('Kebiasaan & Bukti', 'Habits & evidence'), L('Kebiasaan Kuat, Jejak Bukti & Cara Belajar', 'Strong habits, your evidence and how you learn'), 'sky'],
+    [L('Ide Karier', 'Career ideas'), L('Ide Bidang Kerja & Pilihan Jalurnya', 'Fields of work and the paths into them'), 'coral'],
+    [L('Jurusan & Target', 'Majors & targets'), phase === 'smp' ? L('Arah Sekolah Lanjutan & Cek Target', 'Next school and target check') : phase === 'sma_early' ? L('Mapel Pilihan, Jurusan & Cek Target', 'Electives, majors and target check') : L('Jurusan Kuliah & Cek Target', 'University majors and target check'), 'leaf'],
+    [L('Aksi & Diskusi', 'Actions & talk'), L('3 Eksperimen Mandiri, Refleksi & Kartu Diskusi', '3 small experiments, reflection and a talk card'), 'teal']
+  ];
+
+  /* each chapter is an island: its own name, colour, promise and drawing */
+  const ISLES = () => [
+    [L('Dermaga Awal', 'The First Pier'), L('siapa kamu dalam satu menit: kebiasaan utama, gaya belajar, arah karier, dan lencanamu.', 'who you are in one minute: your main habit, learning style, career direction and badge.'), 'anchor'],
+    [L('Pulau Kebiasaan', 'Habit Island'), L('kekuatanmu, bukti dari jawabanmu sendiri, dan cara belajar yang paling nyaman.', 'your strengths, the evidence from your own answers, and the way you learn best.'), 'brain'],
+    [L('Pulau Karier', 'Career Island'), L('bidang kerja yang memakai kekuatanmu, dan jurusan-jurusan yang bisa mengantarmu ke sana.', 'the fields of work that use your strengths, and the majors that can take you there.'), 'briefcase'],
+    [L('Pulau Jurusan', 'Study Island'), phase === 'smp' ? L('sekolah lanjutan yang paling pas, dan cara mengecek pilihan incaranmu.', 'the next school that fits best, and how to check a choice you have in mind.') : L('jurusan yang paling cocok, 13 rumpun keilmuan, dan cara mengecek pilihan incaranmu.', 'the majors that fit best, the 13 fields of study, and how to check a choice you have in mind.'), 'graduation-cap'],
+    [L('Pelabuhan Aksi', 'Action Harbour'), L('tiga eksperimen kecil untuk minggu ini, SWOT dirimu, dan kartu untuk mulai mengobrol.', 'three small experiments for this week, your SWOT, and a card to start a conversation.'), 'flag']
+  ];
+  const ISLE_ART = [
+    '<path d="M18 92h52V74h-6v-9h-5v9H18z" fill="var(--ch-d)"/><path d="M24 92v12M38 92v12M52 92v12M66 92v12" stroke="var(--ch-d)" stroke-width="4"/>',
+    '<circle cx="64" cy="58" r="20" fill="var(--ch-d)"/><path d="M64 78v14" stroke="var(--ch-d)" stroke-width="6"/><circle cx="84" cy="66" r="13" fill="var(--ch-d)" opacity=".7"/>',
+    '<path d="M60 92V40" stroke="var(--ch-d)" stroke-width="4"/><path d="M62 42h30l-8 10 8 10H62z" fill="var(--ch-d)"/>',
+    '<path d="M40 92V66l26-16 26 16v26z" fill="var(--ch-d)"/><rect x="58" y="74" width="16" height="18" fill="var(--ch-l)"/>',
+    '<path d="M58 92l4-56h12l4 56z" fill="var(--ch-d)"/><path d="M60 50h16M59 66h18" stroke="var(--ch-l)" stroke-width="4"/><path d="M56 34h24l-4-8H60z" fill="var(--ch-d)"/><path class="chap__beam" d="M80 30l40-12v20z" fill="var(--ch)" opacity=".55"/>'
+  ];
+  const isle = i => `<header class="chap"><span class="chap__n" aria-hidden="true">${n2(i + 1)}</span>
+      <div class="chap__txt"><p class="chap__k">${icon(ISLES()[i][2])}${L('Pulau', 'Island')} ${i + 1} ${L('dari', 'of')} 5 · ${esc(ISLES()[i][0])}</p><h2 id="rh-${i}">${esc(CARDS()[i][1])}</h2><p class="chap__lead"><b>${L('Di bab ini kamu akan tahu', 'In this chapter you will find')}</b> ${esc(ISLES()[i][1])}</p></div>
+      <svg class="chap__art" viewBox="0 0 140 120" aria-hidden="true"><ellipse cx="66" cy="100" rx="60" ry="14" fill="var(--ch)"/>${ISLE_ART[i]}<path class="chap__sea" d="M0 108q10-6 20 0t20 0 20 0 20 0 20 0 20 0 20 0v12H0z" fill="var(--ch-d)" opacity=".35"/></svg></header>`;
+
+  function report() {
+    const head = banner() + `<div class="toolbar"><div class="btn-row" style="margin:0"><button class="btn btn--secondary btn--sm" type="button" data-replay>↺ ${L('Putar Ulang Kilas Cerita', 'Replay the story')}</button></div>
+        <div class="seg" role="group" aria-label="${L('Tampilan', 'View')}"><button type="button" data-mode="tab" aria-pressed="${mode === 'tab'}">${L('Per Tab (Fokus)', 'One tab (focus)')}</button><button type="button" data-mode="all" aria-pressed="${mode === 'all'}">${L('Semua Bab (Scroll)', 'All chapters (scroll)')}</button></div>
+        ${langSwitch()}</div>`;
+    const nav = mode === 'tab' ? `<div class="cardnav"><div class="cardnav__top"><div><p class="t-label muted" style="margin:0">${L(`Kartu ${card + 1} dari 5`, `Card ${card + 1} of 5`)}</p></div>
+        <div class="btn-row" style="margin:0;align-items:center"><span class="mono">${(card + 1) * 20}%</span><button class="btn btn--secondary btn--sm" type="button" data-card="${card - 1}" ${card === 0 ? 'disabled' : ''} aria-label="${L('Kartu sebelumnya', 'Previous card')}">←</button><button class="btn btn--secondary btn--sm" type="button" data-card="${card + 1}" ${card === 4 ? 'disabled' : ''} aria-label="${L('Kartu berikutnya', 'Next card')}">→</button></div></div>
+        <div class="prog__bar" aria-hidden="true"><span style="width:${(card + 1) * 20}%"></span></div>
+        <div class="tabs ctabs" role="tablist" aria-label="${L('Kartu laporan', 'Report cards')}">${CARDS().map((c, i) => `<button role="tab" type="button" class="ctab ctab--${c[2]}" data-ch="${i + 1}" id="tab-${i}" aria-controls="card-${i}" aria-selected="${i === card}" tabindex="${i === card ? 0 : -1}" data-card="${i}"><span class="num">${n2(i + 1)}</span>${esc(c[0])}</button>`).join('')}</div></div>` : '';
+    const cards = [c1, c2, c3, c4, c5];
+    const foot = `<nav class="cardfoot" aria-label="${L('Pindah kartu', 'Move between cards')}">${card > 0 ? `<button class="btn btn--secondary" type="button" data-card="${card - 1}">← ${esc(CARDS()[card - 1][0])}</button>` : '<span></span>'}${card < 4 ? `<button class="btn btn--primary" type="button" data-card="${card + 1}" data-scrolltop>${L(`Lanjut ke Kartu ${card + 2}`, `On to card ${card + 2}`)}: ${esc(CARDS()[card + 1][0])}${arrow}</button>` : `<button class="btn btn--secondary" type="button" data-mode="all">${L('Lihat semua kartu sekaligus', 'See every card at once')}</button>`}</nav>`;
+    const body = mode === 'tab' ? `<section class="rcard" data-ch="${card + 1}" id="card-${card}" role="tabpanel" aria-labelledby="rh-${card}">${isle(card)}${cards[card]()}${foot}</section>`
+      : cards.map((f, i) => `<section class="rcard" data-ch="${i + 1}" id="card-${i}" aria-labelledby="rh-${i}">${isle(i)}${f()}</section>`).join('');
+    const bar = `<nav class="chapbar" data-ch="${card + 1}" aria-label="${L('Penanda bab', 'Chapter marker')}"><div class="wrap chapbar__in"><p class="chapbar__now"><span class="chapbar__n mono" data-chapbar-n>${card + 1}/5</span><b data-chapbar-t>${esc(ISLES()[card][0])}</b><span class="chapbar__sub" data-chapbar-s>${esc(CARDS()[card][1])}</span></p>
+        <ol class="chapbar__dots">${ISLES().map((s, i) => `<li><button type="button" data-ch="${i + 1}" data-chjump="${i}" aria-label="${L('Ke', 'Go to')} ${esc(s[0])}"><span aria-hidden="true">${i + 1}</span></button></li>`).join('')}</ol></div><span class="chapbar__prog" aria-hidden="true"><i></i></span></nav>`;
+    root.innerHTML = `<div class="app">${bar}<div class="wrap">${head}${nav}${body}<div class="ratebox"><div><h2 class="cardnav__title" style="margin:0 0 6px">${L('Seberapa akurat hasil yang diberikan?', 'How accurate are these results?')}</h2><p class="muted" style="margin:0">${L('Penilaianmu membantu kami memperbaiki asesmen ini.', 'Your rating helps us improve this assessment.')}</p></div>${rateHtml('r')}</div></div></div>`;
+    wireReport(); wireCommon();
+  }
+  const sub = (h, ic, col = '') => `<h3 class="rsub">${ic ? `<span class="rsub__ic${col ? ' rsub__ic--' + col : ''}">${icon(ic)}</span>` : ''}${h}</h3>`;
+  const list = arr => `<ul class="dots">${(arr || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  const arrX = (o, k) => (DH.lang === 'en' ? o[k + '_en'] || o[k] : o[k]) || [];
+  const meter = v => `<span class="meter" aria-hidden="true"><i style="--v:${Math.max(4, Math.min(100, v))}%"></i></span>`;
+
+  /* card 1: the summary, the parents' minute, the badge, the route */
+  function c1() {
+    const ps = P.parentSummary || {};
+    const B = E.ALL_NAVIGATION_BADGES; const picked = B.find(b => b.id === badgePick);
+    const hl = [
+      [L('Kebiasaan Berpikir Utama', 'Main thinking habit'), X(dna[0], 'name'), 'brain', 'sky'],
+      [L('Gaya Belajar', 'Learning style'), X(learn, 'title'), 'book-open', 'leaf'],
+      [L('Arah Karier', 'Career direction'), careers[0] ? X(careers[0], 'title') : '–', 'briefcase', 'coral'],
+      [stageLabel(), stageValue(), 'compass', 'sun']
+    ];
+    return `<div class="pass"><p class="pass__strip"><span>${L('Tiket Penjelajah', 'Explorer ticket')}</span><span class="mono">${L('Tujuan: masa depanmu', 'Bound for: your future')}</span></p><div class="welcome">
+        <div><p class="eyebrow">${L('Peta Potensi & Karier', 'Potential & career map')}</p><h3 class="welcome__h">${esc(name)}, ${L('ini peta awalmu', 'this is your first map')}</h3><p>${esc(X(dna[0], 'description'))}</p></div>
+        ${badge ? `<div class="badge-mini badge-mini--${esc(badge.id)}"><span class="badge-mini__ic" aria-hidden="true">${esc(badge.icon)}</span><div><span class="t-label">${L('Lencana kamu', 'Your badge')}</span><b>${esc(X(badge, 'title'))}</b></div></div>` : ''}
+      </div>
+      <div class="hls">${hl.map(([k, v, ic, col]) => `<div class="hlc hlc--${col}"><span class="hlc__ic">${icon(ic)}</span><span class="t-label">${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div></div>
+      <details class="fold fold--parent" open><summary><span class="sticker sticker--coral">${L('1 menit', '1 minute')}</span>${L('Ringkasan 1 Menit Khusus Orang Tua', 'A one-minute summary for parents')}</summary>
+        <div class="fold__body">
+          <div class="pgrid">
+            <div><h4>${icon('heart')}${L('Kebiasaan alami yang paling menonjol', 'The natural habits that stand out')}</h4><p>${esc(X(ps, 'whoChildIs'))}</p></div>
+            <div><h4>${icon('compass')}${L('Arah sekolah atau jurusan yang nyambung', 'School or study directions that fit')}</h4><p>${esc(X(ps, 'fittingDirection'))}</p></div>
+            <div><h4>${icon('hand-heart')}${L('Cara mendukung dengan tenang di rumah', 'Calm ways to support at home')}</h4>${list(arrX(ps, 'howToSupportAtHome'))}</div>
+          </div>
+          ${X(ps, 'parentReassurance') ? `<p class="callout callout--leaf">${icon('heart')}<span>${esc(X(ps, 'parentReassurance'))}</span></p>` : ''}
+          <p><button class="link" type="button" data-goto="3" data-anchor="cek-target">${L('Punya harapan jurusan tertentu? Buka Cek Target', 'Have a particular major in mind? Open the target check')}</button></p>
+        </div></details>
+      ${badge ? `${sub(L('Lencana pencapaianmu', 'Your achievement badge'), 'award', 'sun')}
+      <div class="badge-big badge-big--${esc(badge.id)}"><span class="badge-big__ic" aria-hidden="true">${esc(badge.icon)}</span>
+        <div><span class="chip chip--ink">${esc(X(badge, 'role'))}</span><h4>${esc(X(badge, 'title'))}</h4><p class="badge-big__sub">${esc(X(badge, 'subtitle'))}</p><p>${esc(X(badge, 'description'))}</p><p class="t-small muted"><b>${L('Kriteria', 'Criteria')}:</b> ${esc(X(badge, 'criteria'))}</p></div></div>` : ''}
+      <details class="fold"><summary>${L('Lihat 9 Arketipe Lencana', 'See all 9 badge archetypes')}</summary><div class="fold__body">
+        <div class="achs">${B.map(b => `<button type="button" class="achb${badge && b.id === badge.id ? ' is-mine' : ''}" data-badge="${b.id}" aria-pressed="${b.id === badgePick}"><span aria-hidden="true">${esc(b.icon)}</span><b>${esc(X(b, 'title'))}</b><small>${esc(X(b, 'role'))}</small></button>`).join('')}</div>
+        ${picked ? `<div class="ach-read" role="status"><h4>${esc(picked.icon)} ${esc(X(picked, 'title'))}</h4><p>${esc(X(picked, 'description'))}</p><p class="t-small muted"><b>${L('Kriteria', 'Criteria')}:</b> ${esc(X(picked, 'criteria'))}</p></div>` : `<p class="t-small muted">${L('Ketuk satu lencana untuk membaca maknanya.', 'Tap a badge to read what it means.')}</p>`}
+      </div></details>
+      ${sub(L('Rute Penjelajahan Hasilmu', 'Your route through the results'), 'route', 'teal')}
+      <ol class="route">${[1, 2, 3, 4].map(i => `<li><button type="button" data-goto="${i}"><span class="num">${n2(i + 1)}</span><b>${esc(CARDS()[i][1])}</b>${arrow}</button></li>`).join('')}</ol>
+      <div class="dlcard"><span class="dlcard__ic">${icon('download')}</span><div><h4>${L('Unduh Ringkasan Asesmen (Laporan PDF)', 'Download the assessment summary (PDF report)')}</h4><p class="muted">${L('Format A4, enak dicetak dan dibawa ke sesi BK.', 'A4 pages, easy to print and bring to a counselling session.')}</p></div><button class="btn btn--primary" type="button" data-dl="pdf">${L('Unduh PDF', 'Download PDF')}</button></div>`;
+  }
+
+  /* card 2: strengths, evidence, RIASEC, reading scores, the 17-aspect web, learning */
+  function c2() {
+    const hy = P.hybridInsight || {}; const tr = P.evidenceTrail || {};
+    const COLS = ['sun', 'sky', 'coral', 'leaf'];
+    return `<div class="sonar"><div class="sonar__lead"><p class="chap__k">${icon('radar')}${L('Peta utama pulau ini', "This island's main map")}</p><h3 class="sonar__h">${L('Jaring Potensi: 17 aspek dalam satu gambar', 'Potential web: 17 aspects in one picture')}</h3><p>${L('Makin jauh titiknya dari tengah, makin sering kebiasaan itu muncul di pilihanmu. Empat teratas dibahas satu per satu di bawah.', 'The further a point sits from the centre, the more often that habit showed up in your choices. The top four are explained below.')}</p></div>
+      <div class="radarbox">${DH.radar(top.map(a => a.v), top.map(a => X(a.meta, 'name').split(/ [&(]/)[0]), { size: 520, pad: 96, label: L(`Jaring 17 aspek ${name}`, `${name}'s 17-aspect web`) })}
+        <ol class="radarlist">${top.map(a => `<li><span>${esc(X(a.meta, 'name'))}</span>${meter(a.v)}<b class="mono">${a.v}</b></li>`).join('')}</ol></div></div>
+      ${sub(L('4 Kekuatan Utamamu', 'Your 4 main strengths'), 'sparkles', 'sun')}
+      <div class="grid4">${top.slice(0, 4).map((a, i) => `<div class="pcard pcard--${COLS[i]}"><span class="pcard__n">${n2(i + 1)}</span><span class="t-label">${esc(X(a.meta, 'name'))}</span><h4>${esc(X(a.ev, 'everydayName'))}</h4><p>${esc(X(a.ev, 'dailyHabit'))}</p><div class="pcard__score">${meter(a.v)}<span class="mono">${a.v}</span></div></div>`).join('')}</div>
+      ${sub(L('Kenapa Hasilmu Begini? Ini Bukti Pilihanmu', 'Why these results? Here is the evidence from your choices'), 'search', 'sky')}
+      ${X(tr, 'plainSummary') ? `<p class="callout callout--sky">${icon('info')}<span>${esc(X(tr, 'plainSummary'))}</span></p>` : ''}
+      <div class="grid2 quotes">${top.slice(0, 4).map(a => { const pts = (a.s.evidencePoints || []).filter(p => p.signalWeight > 0).slice(0, 3); return `<div class="ev"><h4>${esc(X(a.ev, 'everydayName'))}</h4><ul>${pts.map(p => `<li><span class="chip">${L('Soal', 'Q')} ${esc(p.questionId.slice(1))}</span>“${esc(p.chosenLabel)}”</li>`).join('') || `<li class="muted">${L('Belum ada bukti kuat dari pilihanmu.', 'No strong evidence from your choices yet.')}</li>`}</ul></div>`; }).join('')}</div>
+      ${sub(L('3 Jenis Aktivitas yang Bikin Kamu Paling Hidup', '3 kinds of activity that make you come alive'), 'zap', 'coral')}
+      <div class="grid3">${(hy.riasecTop || []).map((r, i) => `<div class="pcard pcard--${['coral', 'sun', 'teal'][i]}"><span class="pcard__n">${esc(r.code)}</span><h4>${esc(X(r, 'label'))}</h4><p>${esc(X(r, 'everydayMeaning'))}</p><div class="pcard__score">${meter(r.score)}<span class="mono">${r.score}</span></div></div>`).join('')}</div>
+      ${hy.workValue ? `<div class="callout callout--sun">${icon('heart')}<span><b>${L('Yang paling bikin kamu betah', 'What keeps you going')}: ${esc(X(hy.workValue, 'title'))}.</b> ${esc(X(hy.workValue, 'description'))}</span></div>` : ''}
+      ${sub(L('Cara Membaca Skor yang Sehat', 'How to read the scores in a healthy way'), 'info', 'leaf')}
+      <div class="note note--tape"><span><b>${esc(X(hy, 'scoreBalanceHeadline'))}</b> ${esc(X(hy, 'scoreBalanceNote'))} ${esc(X(hy, 'lowScoreGuidance'))}</span></div>
+      ${(tr.avoidedOrLessChosen || []).length ? `<h4 class="minor">${L('Yang jarang kamu pilih (bukan berarti tidak mampu)', 'What you chose less often (not a lack of ability)')}</h4><div class="grid2">${tr.avoidedOrLessChosen.map(a => `<div class="soft"><b>${esc(X(a, 'competencyName'))}</b><p>${esc(X(a, 'everydayNote'))}</p></div>`).join('')}</div>` : ''}
+      ${sub(L('Gaya Belajar & Trik Belajar Nyaman', 'Learning style and comfortable study tricks'), 'book-open', 'leaf')}
+      <div class="learn"><div class="pcard pcard--leaf"><span class="t-label">${esc(X(learn, 'primaryMode'))}</span><h4>${esc(X(learn, 'title'))}</h4><p>${esc(X(learn, 'shortDescription'))}</p></div>
+        <div><h4 class="minor">${L('Trik belajar', 'Study tricks')}</h4>${list(arrX(learn, 'studyTips'))}
+        <h4 class="minor">${L('Kesesuaian dengan aktivitas kerja', 'How it matches work activities')}</h4><p>${esc(X(learn, 'workActivityAlignment'))}</p>
+        <p class="callout callout--leaf">${icon('lightbulb')}<span>${esc(X(learn, 'reflectiveNote'))}</span></p></div></div>`;
+  }
+
+  /* card 3: careers and the several majors that lead to each */
+  function c3() {
+    const c = careers[careerTab] || careers[0]; if (!c) return '';
+    return `${sub(L('Cara Menentukan Ide Karier Buatmu', 'How your career ideas are chosen'), 'route', 'coral')}
+      <ol class="flow"><li><span class="num">1</span>${L('Pilihanmu di 30 situasi', 'Your choices in 30 situations')}</li><li><span class="num">2</span>${L('Kebiasaan & kompetensi yang paling sering muncul', 'The habits and competencies that show up most')}</li><li><span class="num">3</span>${L('Bidang kerja yang memakai kombinasi itu', 'Fields of work that use that mix')}</li><li><span class="num">4</span>${L('Beberapa jurusan yang bisa mengantarmu ke sana', 'Several majors that can lead you there')}</li></ol>
+      ${sub(L('Bidang Pekerjaan yang Relevan', 'Relevant fields of work'), 'briefcase', 'coral')}
+      <div class="tabs ctabs ctabs--cards" role="tablist" aria-label="${L('Bidang karier', 'Career fields')}">${careers.map((x, i) => `<button role="tab" type="button" class="ctab ctab--${['coral', 'sun', 'sky'][i % 3]}" aria-selected="${i === careerTab}" tabindex="${i === careerTab ? 0 : -1}" data-career="${i}"><span aria-hidden="true">${esc(x.icon || '')}</span>${esc(X(x, 'title'))}<small>${x.matchScore}%</small></button>`).join('')}</div>
+      ${hub(c)}
+      <div class="career">
+        <div class="career__head"><span class="career__ic" aria-hidden="true">${esc(c.icon || '')}</span><div><span class="t-label">${esc(X(c, 'cluster'))}</span><h4>${esc(X(c, 'title'))}</h4><p>${esc(X(c, 'headline'))}</p></div><span class="sticker sticker--sun">${c.matchScore}%</span></div>
+        <p class="callout callout--coral">${icon('sparkles')}<span>${esc(X(c, 'exploratoryReason'))}</span></p>
+        <div class="grid2"><div><h4 class="minor">${L('Lingkungan & gaya kerja', 'Environment and work style')}</h4><p>${esc(X(c, 'workStyleAndEnvironment'))}</p></div><div><h4 class="minor">${L('Kompetensi kunci', 'Key competencies')}</h4><ul class="chips">${arrX(c, 'coreCompetencies').map(k => `<li class="chip">${esc(k)}</li>`).join('')}</ul></div></div>
+        <h4 class="minor">${L('Multijalur jurusan: beberapa jurusan menuju pekerjaan ini', 'Several majors that lead to this work')}</h4>
+        <div class="paths">${(c.supportingMajors || []).map((m, k) => `<details class="path" id="path-${k}"><summary><b>${esc(X(m, 'majorName'))}</b><span class="chip">${esc(X(m, 'relevanceTier'))}</span></summary><div class="path__body">
+          <p><b>${L('Konteks keselarasan', 'Why it fits')}:</b> ${esc(X(m, 'relevanceReason'))}</p>
+          <p><b>${L('Fokus unik', 'Its own focus')}:</b> ${esc(X(m, 'uniqueFocus'))}</p>
+          <div class="grid2"><div><h5>${L('Sudut pandang khas', 'Distinctive strengths')}</h5>${list(arrX(m, 'keyStrengths'))}</div><div><h5>${L('Aktivitas kerja yang dekat', 'Typical activities')}</h5>${list(arrX(m, 'typicalActivities'))}</div></div>
+          <p class="t-small"><b>${L('Kompetensi tambahan yang disarankan', 'Extra competencies worth building')}:</b> ${esc(arrX(m, 'additionalCompetenciesNeeded').join(', '))}</p>
+          <a class="link t-small" href="${kampusLink(X(m, 'majorName'))}">${L('Cari info kampus untuk jurusan ini', 'Find campus info for this major')}</a></div></details>`).join('')}</div>
+        ${X(c, 'alternativePathways') ? `<p class="t-small muted">${esc(X(c, 'alternativePathways'))}</p>` : ''}
+      </div>
+      <p class="callout callout--sun">${icon('route')}<span>${L('Ingat: satu pekerjaan bisa dicapai dari banyak jurusan. Pilih jalur yang paling cocok dengan cara belajarmu.', 'Remember: one job can be reached from many majors. Pick the path that suits how you learn.')}</span></p>`;
+  }
+
+  /* the career at the centre, the majors that lead to it around it */
+  function hub(c) {
+    const ms = (c.supportingMajors || []).slice(0, 6); const n = ms.length; if (!n) return '';
+    const pos = ms.map((m, k) => { const a = (-90 + (360 / n) * k + (n % 2 ? 0 : 180 / n)) * Math.PI / 180; return [50 + 38 * Math.cos(a), 50 + 38 * Math.sin(a)]; });
+    return `<div class="chub" aria-label="${L(`${n} jurusan menuju ${X(c, 'title')}`, `${n} majors leading to ${X(c, 'title')}`)}" role="group">
+      <svg class="chub__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${pos.map(([x, y]) => `<line x1="50" y1="50" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`).join('')}</svg>
+      <div class="chub__core"><span class="chub__ic" aria-hidden="true">${esc(c.icon || '')}</span><b>${esc(X(c, 'title'))}</b><span class="mono">${c.matchScore}% ${L('cocok', 'match')}</span></div>
+      ${ms.map((m, k) => `<button type="button" class="chub__node" style="left:${pos[k][0].toFixed(1)}%;top:${pos[k][1].toFixed(1)}%" data-path="${k}"><b>${esc(X(m, 'majorName'))}</b><small>${esc(X(m, 'relevanceTier'))}</small></button>`).join('')}
+    </div><p class="t-small muted chub__note">${L('Ketuk satu jurusan untuk membaca kenapa ia mengarah ke pekerjaan ini.', 'Tap a major to read why it leads to this work.')}</p>`;
+  }
+
+  /* card 4: the stage guide, the target check, the 13 fields, three majors, the catalogue */
+  const affinity = a => a === 'high' ? [L('Selaras Kuat', 'Strong Alignment'), 'leaf'] : a === 'moderate' ? [L('Bisa Dijembatani', 'Good Bridge Available'), 'sun'] : [L('Butuh Penyesuaian Bertahap', 'New Exploration Stretch'), 'coral'];
+  let TARGETS = null; const targets = () => TARGETS || (TARGETS = E.getAllTargetChoiceOptions());
+  const SHORT = { alam_matematika: ['MIPA & Sains', 'Math & Science'], komputer_ti: ['Komputer & TI', 'Computer & IT'], teknik_rekayasa: ['Teknik', 'Engineering'], kesehatan_kedokteran: ['Kesehatan', 'Health & Med'], pertanian_hayati: ['Pertanian', 'Agri & Bio'], lingkungan_kebumian: ['Lingkungan', 'Earth & Env'], sosial_politik: ['Sosial & Politik', 'Social & Policy'], psikologi_perilaku: ['Psikologi', 'Psychology'], ekonomi_bisnis: ['Bisnis & Eko', 'Business & Econ'], hukum_tatakelola: ['Hukum & Tata', 'Law & Gov'], pendidikan_keguruan: ['Pendidikan', 'Education'], bahasa_sastra: ['Bahasa & Sastra', 'Language & Lit'], seni_kreatif: ['Seni & Desain', 'Arts & Creative'] };
+  /* the cluster score, as the app's DisciplineClusterRadarChart computes it */
+  const clusters = () => E.DISCIPLINE_CLUSTERS.filter(c => c.id !== 'all').map(c => {
+    const top3 = (P.allIndonesianMajorMatches || []).filter(m => m.disciplineCluster === c.name || m.disciplineCluster_en === c.name_en).sort((a, b) => b.matchScore - a.matchScore).slice(0, 3);
+    const score = top3.length ? Math.min(98, Math.max(30, Math.round(top3.reduce((s, m) => s + m.matchScore, 0) / top3.length * 0.75 + top3[0].matchScore * 0.25))) : 35;
+    const level = score >= 80 ? L('Sangat Tinggi (Prioritas Utama)', 'Very High (Primary Alignment)') : score >= 65 ? L('Tinggi (Potensi Kuat)', 'High (Strong Potential)') : score >= 50 ? L('Sedang (Alternatif Terbuka)', 'Moderate (Open Alternative)') : L('Eksploratif', 'Exploratory');
+    return { ...c, score, level, top3, short: SHORT[c.id] ? SHORT[c.id][DH.lang === 'en' ? 1 : 0] : c.name };
+  });
+  function stageGuide() {
+    if (phase === 'smp' && stage.smpTrack) { const st = stage.smpTrack; return `<div class="stagecard"><span class="sticker sticker--sky">${esc(X(stage, 'phaseLabel'))}</span><h4>${esc(X(st, 'trackHeadline'))}</h4><p>${esc(X(st, 'trackReasoning'))}</p>
+      <p class="callout callout--sky">${icon('school')}<span><b>${L('Kalau nanti kamu memilih SMA…', 'If you choose a general high school…')}</b> ${esc(X(st, 'smaFocusNote'))}</span></p>
+      <h4 class="minor">${L('3 jurusan SMK paling cocok', 'The 3 best-fitting SMK programmes')}</h4>
+      <div class="grid3">${st.smkMajors.map((m, i) => `<div class="pcard pcard--${['sun', 'leaf', 'coral'][i % 3]}"><span class="pcard__n">${m.matchScore}%</span><span class="t-label">${esc(X(m, 'cluster'))}</span><h4>${esc(X(m, 'name'))}</h4><p>${esc(X(m, 'whyFit'))}</p><p class="t-small"><b>${L('Praktik harian', 'Daily practice')}:</b> ${esc(X(m, 'dailyPractice'))}</p><p class="t-small"><b>${L('Pekerjaan terkait', 'Related work')}:</b> ${esc(arrX(m, 'relatedWork').join(', '))}</p></div>`).join('')}</div></div>`; }
+    if (phase === 'sma_early' && stage.smaEarly) { const se = stage.smaEarly; return `<div class="stagecard"><span class="sticker sticker--sky">${esc(X(stage, 'phaseLabel'))}</span><h4>${esc(X(se, 'headline'))}</h4>
+      <h4 class="minor">${L('Mapel pilihan Kurikulum Merdeka yang mendukung', 'Kurikulum Merdeka electives that support you')}</h4>
+      <div class="grid2">${se.recommendedSubjects.map(m => `<div class="soft"><b>${esc(X(m, 'subject'))}</b><p>${esc(X(m, 'reason'))}</p></div>`).join('')}</div>
+      <h4 class="minor">${L('Ide ekstrakurikuler', 'Extracurricular ideas')}</h4>${list(arrX(se, 'extracurricularIdeas'))}
+      <p class="callout callout--sky">${icon('graduation-cap')}<span>${esc(X(se, 'earlyCollegeBridge'))}</span></p></div>`; }
+    const sf = stage.smaFinalNote; return sf ? `<div class="stagecard"><span class="sticker sticker--sky">${esc(X(stage, 'phaseLabel'))}</span><h4>${esc(X(sf, 'headline'))}</h4>
+      <div class="grid3">${sf.pathOptions.map((o, i) => `<div class="pcard pcard--${['sky', 'sun', 'leaf'][i % 3]}"><h4>${esc(X(o, 'title'))}</h4><p>${esc(X(o, 'desc'))}</p></div>`).join('')}</div></div>` : '';
+  }
+  function targetBox() {
+    const tg = target && targets().find(x => x.id === target);
+    let res = '';
+    if (tg) {
+      const b = E.evaluateTargetChoiceBridge(tg, P, targetSrc === 'self' ? 'self' : 'parent'); const [lab, col] = affinity(b.affinityLevel);
+      res = `<div class="tres"><div class="tres__head"><div><span class="t-label">${esc(X(tg, 'kind'))} · ${esc(X(tg, 'cluster'))}</span><h4>${esc(X(tg, 'name'))}</h4></div><span class="sticker sticker--${col}">${esc(lab)} · ${b.fitScore}%</span></div>
+        <p>${esc(X(b, 'headline'))}</p>
+        <div class="grid2"><div class="soft soft--leaf"><h5>${icon('check')}${L('Modal diri yang sudah mendukung', 'Strengths that already support it')}</h5><ul>${b.supportingPoints.map(p => `<li><b>${esc(X(p, 'competencyName'))} (${p.score})</b>: ${esc(X(p, 'whyItHelps'))}</li>`).join('') || `<li>–</li>`}</ul></div>
+        <div class="soft soft--sun"><h5>${icon('sunrise')}${L('Yang perlu disiapkan pelan-pelan', 'What to build up slowly')}</h5><ul>${b.adaptationPoints.map(p => `<li><b>${esc(X(p, 'competencyName'))} (${p.score})</b>: ${esc(X(p, 'gentleAdvice'))}</li>`).join('') || `<li>–</li>`}</ul></div></div>
+        ${b.bridgingAlternatives.length ? `<h5>${L('Alternatif jembatan', 'Bridging alternatives')}</h5><div class="grid2">${b.bridgingAlternatives.slice(0, 2).map(a => `<div class="soft"><b>${esc(X(a, 'name'))} · ${a.matchScore}%</b><p>${esc(X(a, 'whyBridge'))}</p></div>`).join('')}</div>` : ''}
+        <p><button class="link" type="button" data-target="">${L('Cek jurusan lain', 'Check another choice')}</button></p></div>`;
+    }
+    const quick = ['Kedokteran', 'Informatika', 'Psikologi', 'Akuntansi', 'Arsitektur', 'Desain Komunikasi Visual', 'Hukum', 'Teknik Mesin'].map(q => targets().find(x => x.kind.startsWith('Kuliah') && x.name.startsWith(q))).filter(Boolean).slice(0, 6);
+    return `<div class="target" id="cek-target">${sub(L('Cek Pilihan Incaran (opsional)', 'Check a target choice (optional)'), 'target', 'coral')}
+      <div class="seg" role="group" aria-label="${L('Sumber target', 'Whose target')}"><button type="button" data-src="self" aria-pressed="${targetSrc === 'self'}">${L('Incaran Sendiri', 'My own target')}</button><button type="button" data-src="parent" aria-pressed="${targetSrc === 'parent'}">${L('Harapan Orang Tua', "My parents' hope")}</button></div>
+      <div class="combo"><label class="t-label" for="target-q">${L('Cari jurusan kuliah atau SMK', 'Search a university major or SMK programme')}</label>
+        <input id="target-q" role="combobox" aria-expanded="false" aria-controls="target-list" aria-autocomplete="list" autocomplete="off" placeholder="${L('Contoh: Informatika, Keperawatan, Tata Boga', 'For example: Informatics, Nursing, Culinary')}">
+        <ul id="target-list" role="listbox" hidden></ul></div>
+      ${tg ? '' : `<p class="t-small muted">${L('Contoh cepat', 'Quick examples')}:</p><div class="chips">${quick.map(q => `<button type="button" class="chip chip--btn" data-target="${esc(q.id)}">${esc(X(q, 'name'))}</button>`).join('')}</div>`}
+      ${res}</div>`;
+  }
+  /* the 13 fields, as the app's DisciplineClusterRadarChart shows them: all 13 or the 6 strongest */
+  function clusterSection() {
+    const cl = clusters(); const sorted = [...cl].sort((a, b) => b.score - a.score); const top6 = sorted.slice(0, 6);
+    const shown = clScope === 'top6' ? top6 : cl; const act = cl.find(c => c.id === clPick) || sorted[0];
+    const t0 = act.top3[0];
+    const reason = t0 ? L(`Kesesuaian di rumpun ini didorong oleh minat kuat pada jurusan ${t0.majorName} (${t0.matchScore}%).`, `Alignment in this cluster is anchored by strong resonance with ${t0.majorName_en || t0.majorName} (${t0.matchScore}%).`)
+      : L('Rumpun alternatif yang dapat dieksplorasi sesuai minat lanjutan.', 'An exploratory alternative cluster for future multidisciplinary study.');
+    return `${sub(L('Radar Kecenderungan Rumpun Keilmuan', 'Your tendency across the fields of study'), 'target', 'leaf')}
+      <div class="clhead"><p class="muted">${L('Kesesuaian alamimu di 13 rumpun keilmuan pendidikan tinggi Indonesia. Pilih satu rumpun untuk melihat jurusan teratasnya.', 'Your natural fit across the 13 higher-education fields in Indonesia. Pick a field to see its top majors.')}</p>
+        <div class="seg" role="group" aria-label="${L('Rumpun yang ditampilkan', 'Fields shown')}"><button type="button" data-scope="all" aria-pressed="${clScope === 'all'}">${L('Semua 13 Rumpun', 'All 13 fields')}</button><button type="button" data-scope="top6" aria-pressed="${clScope === 'top6'}">${L('Top 6 Rumpun Terkuat', 'Top 6 strongest')}</button></div></div>
+      <div class="radarbox">${DH.radar(shown.map(c => c.score), shown.map(c => c.short), { size: 520, pad: 96, label: clScope === 'top6' ? L('Radar 6 rumpun terkuat', 'The 6 strongest fields') : L('Radar 13 rumpun keilmuan', '13 fields of study') })}
+        <ol class="cllist">${(clScope === 'top6' ? top6 : sorted).map((c, i) => `<li><button type="button" data-cl="${c.id}" aria-pressed="${c.id === act.id}"><span class="cllist__n mono">${n2(i + 1)}</span><span class="cllist__name">${esc(c.icon)} ${esc(c.short)}</span>${meter(c.score)}<b class="mono">${c.score}%</b></button></li>`).join('')}</ol></div>
+      <div class="clsel" aria-live="polite">
+        <div class="clsel__head"><span class="clsel__ic" aria-hidden="true">${esc(act.icon)}</span><div><span class="t-label">${L('Rumpun pilihan', 'Selected field')}</span><h4>${esc(X(act, 'name'))}</h4></div><b class="clsel__score">${act.score}%</b></div>
+        <p><span class="chip">${esc(act.level)}</span></p><p>${esc(reason)}</p>
+        ${act.top3.length ? `<h5>${L('Jurusan teratas di rumpun ini', 'Top majors in this field')}</h5><ol class="mlist">${act.top3.map(m => `<li><span>${esc(X(m, 'majorName'))}</span><b class="mono">${m.matchScore}%</b></li>`).join('')}</ol>` : ''}
+        <button class="btn btn--primary btn--sm" type="button" data-catalog data-catalog-cl="${act.id}">${L(`Buka Jurusan ${esc(act.short)} di Katalog`, `Open ${esc(act.short)} majors in the catalogue`)}</button></div>`;
+  }
+  /* the standings: the best-fitting majors (SMP: SMK programmes) as a ranked board */
+  function standings() {
+    const smp = phase === 'smp' && stage.smpTrack;
+    const rows = smp ? stage.smpTrack.smkMajors.map(m => [X(m, 'name'), X(m, 'cluster'), m.matchScore])
+      : [...(P.allIndonesianMajorMatches || [])].sort((a, b) => b.matchScore - a.matchScore).slice(0, 5).map(m => [X(m, 'majorName'), X(m, 'disciplineCluster'), m.matchScore]);
+    if (!rows.length) return '';
+    return `<div class="stand"><div class="stand__head"><p class="chap__k">${icon('trophy')}${L('Papan klasemen', 'Standings')}</p><h3 class="sonar__h">${smp ? L('Jurusan SMK yang paling cocok denganmu', 'The SMK programmes that fit you best') : L(`${rows.length} jurusan teratas untukmu`, `Your top ${rows.length} majors`)}</h3></div>
+      <ol class="stand__list">${rows.map(([nm, cl, sc], i) => `<li class="stand__row${i === 0 ? ' is-top' : ''}"><span class="stand__rank">${i + 1}</span><span class="stand__name"><b>${esc(nm)}</b><small>${esc(cl || '')}</small></span><span class="stand__bar" aria-hidden="true"><i style="--v:${Math.max(4, Math.min(100, sc))}%"></i></span><b class="stand__pct mono">${sc}%</b></li>`).join('')}</ol>
+      <p class="t-small muted" style="margin:10px 0 0">${L('Persentase menunjukkan seberapa sering kebiasaanmu cocok dengan kegiatan di jurusan itu, bukan peluang diterima.', 'The percentage shows how often your habits match the work of that major, not your chance of being admitted.')}</p></div>`;
+  }
+  function c4() {
+        const tabs = [L('Kurikulum & Studi', 'Curriculum & study'), L('Dimensi & Kompetensi', 'Dimensions & competencies'), L('Peluang & Kampus', 'Prospects & campuses')];
+    const COLS = ['sun', 'sky', 'leaf'];
+    return `${standings()}${sub(L('Panduan sesuai jenjangmu', 'Guidance for your stage'), 'compass', 'sky')}${stageGuide()}
+      ${targetBox()}
+      ${clusterSection()}
+      ${sub(L('3 Jalur Jurusan untukmu', 'Three study paths for you'), 'graduation-cap', 'sun')}
+      <div class="majors">${tiers.map((m, i) => `<article class="majorcard majorcard--${COLS[i]}"><span class="sticker sticker--${COLS[i]}">${esc(X(m, 'tierLabel'))}</span>
+        <h4>${esc(X(m, 'majorName'))}</h4><p class="t-small muted">${esc(X(m, 'category'))} · ${esc(X(m, 'disciplineCluster'))} · ${m.matchScore}%</p>
+        <p>${esc(X(m, 'matchReason'))}</p>
+        <a class="btn btn--secondary btn--sm" href="${kampusLink(X(m, 'majorName'))}">${L('Cari info jadwal seleksi, UKT & skor UTBK', 'Find admissions dates, fees and UTBK scores')}</a>
+        <div class="subtabs" role="tablist" aria-label="${esc(X(m, 'majorName'))}">${tabs.map((tl, k) => `<button role="tab" type="button" aria-selected="${subTab[i] === k}" data-sub="${i}:${k}">${esc(tl)}</button>`).join('')}</div>
+        <div class="subpanel">${subTab[i] === 0 ? `<p>${esc(X(m, 'whatIsStudied'))}</p><p class="t-small"><b>${L('Hal untuk dijelajahi', 'Things to explore')}:</b> ${esc(X(m, 'thingsToExplore'))}</p>`
+          : subTab[i] === 1 ? `<h5>${L('Dimensi profil yang mendukung', 'Profile dimensions behind it')}</h5>${list(arrX(m, 'supportingProfileDimensions'))}<h5>${L('Kompetensi yang akan terasah', 'Competencies you would build')}</h5>${list(arrX(m, 'developedCompetencies'))}`
+          : `<h5>${L('Peluang kerja', 'Job prospects')}</h5>${list(arrX(m, 'careerOpportunities'))}<h5>${L('Kampus (klik untuk riset)', 'Campuses (tap to research)')}</h5><ul class="chips">${(m.topInstitutions || []).map(u => `<li><a class="chip chip--btn" href="${kampusLink(u)}">${esc(u)}</a></li>`).join('')}</ul>`}</div>
+        ${X(m, 'reflectiveDisclaimer') ? `<p class="t-small muted">${esc(X(m, 'reflectiveDisclaimer'))}</p>` : ''}</article>`).join('')}</div>
+      ${sub(L('Kelompok Jurusan', 'Groups of majors'), 'layout-grid', 'coral')}
+      <div class="grid3">${[['Saintek', P.recommendedSaintek, 'sky'], ['Soshum', P.recommendedSoshum, 'coral'], [L('Interdisipliner', 'Interdisciplinary'), P.recommendedInterdisciplinary, 'leaf']].map(([h, arr, col]) => `<div class="pcard pcard--${col}"><h4>${esc(h)}</h4><ol class="mlist">${(arr || []).map(m => `<li><span>${esc(X(m, 'name'))}</span><b class="mono">${m.matchScore}%</b></li>`).join('')}</ol></div>`).join('')}</div>
+      <div class="dlcard"><span class="dlcard__ic">${icon('search')}</span><div><h4>${L('Katalog Eksplorasi', 'Exploration catalogue')}</h4><p class="muted">${L(`Semua ${(P.allIndonesianMajorMatches || []).length} jurusan dengan persentase kecocokanmu, 6 rumpun terkuatmu, dan filter 13 rumpun keilmuan.`, `All ${(P.allIndonesianMajorMatches || []).length} majors with your match percentage, your 6 strongest fields and a filter for all 13.`)}</p></div><button class="btn btn--primary" type="button" data-catalog>${L('Buka katalog', 'Open the catalogue')}</button></div>`;
+  }
+
+  /* card 5: SWOT, what we notice, growth, the three experiments, the talk card */
+  const TALK = {
+    parent: [b2('Orang Tua', 'Parents'), b2('Ayah / Ibu,', 'Hi Mom & Dad,'), [b2('Dari kebiasaan kuat di hasil ini, mana yang paling mirip dengan keseharianku di rumah menurut Ayah/Ibu?', 'Which part of these habits feels closest to what you see in me at home?'), b2('Boleh nggak aku coba 1 eksperimen kecil minggu ini buat nguji rasa minatku?', 'Can I try 1 small activity from my weekly experiments for the next two weeks?'), b2('Kalau Ayah/Ibu punya harapan jurusan tertentu, yuk kita cocokkan titik temunya bareng data ini.', 'What are your hopes for my next school/major step so we can find common ground?')]],
+    bk: [b2('Guru BK', 'Counselor (BK)'), b2('Yth. Bapak/Ibu Guru BK,', 'Dear Counseling Teacher (Guru BK),'), [b2('Melihat 2 kebiasaan utamaku dan cara belajarku, kegiatan atau mapel apa di sekolah yang paling pas buat kuuji?', 'Based on my top two habits and study style, which school activities help me test them?'), b2('Kalau pilihanku agak beda dari harapan orang tua, bagaimana cara menjembataninya secara objektif?', 'If my choice differs from my parents’ expectation, how can we bridge both objectively?')]],
+    homeroom: [b2('Wali Kelas', 'Homeroom Teacher'), b2('Yth. Bapak/Ibu Wali Kelas,', 'Dear Homeroom Teacher,'), [b2('Di tugas kelas atau kelompok, peran apa yang paling cocok untuk mengasah kebiasaanku ini?', 'In class projects, which role helps me grow most given my top strengths?'), b2('Adakah ekskul atau lomba di sekolah yang nyambung dengan arah minat ini?', 'Are there school clubs or competitions aligned with this direction?')]],
+    mentor: [b2('Kakak / Mentor', 'Senior / Mentor'), b2('Halo Kak / Mentor,', 'Hi Senior / Mentor,'), [b2('Waktu pertama kali masuk jurusan/bidang itu, hal apa yang paling nggak terduga di kesehariannya?', 'What surprised you most day-to-day when you entered this major/work field?'), b2('Dari kebiasaan utamaku di sini, mana yang paling kepakai di bidangmu?', 'Which habit from my profile looks most helpful in your field?')]]
+  };
+  function b2(id, en) { return { id, en }; }
+  const targetDirection = () => phase === 'smp' && stage.smpTrack ? (DH.lang === 'en' ? `${stage.smpTrack.recommendedTrack_en}${stage.smpTrack.smkMajors[0] ? ` (SMK highlight: ${stage.smpTrack.smkMajors[0].name_en})` : ''}` : `Jalur ${stage.smpTrack.recommendedTrack}${stage.smpTrack.smkMajors[0] ? ` (contoh jurusan SMK cocok: ${stage.smpTrack.smkMajors[0].name})` : ''}`)
+    : phase === 'sma_early' && stage.smaEarly ? (DH.lang === 'en' ? `Key electives: ${stage.smaEarly.recommendedSubjects.slice(0, 2).map(s => s.subject_en).join(' & ')}` : `Mapel penguat: ${stage.smaEarly.recommendedSubjects.slice(0, 2).map(s => s.subject).join(' & ')}`)
+    : primary ? X(primary, 'majorName') : '-';
+  /* the app's own share text (OptionalDiscussionCard) */
+  function summaryText() {
+    const tl = TALK[talkTo]; const grade = R.bio.grade ? DH.gradeLabel(R.bio.grade) : '-';
+    const h1 = dna[0] ? X(dna[0], 'name') : '-', h2 = dna[1] ? X(dna[1], 'name') : '-'; const mode = X(learn, 'primaryMode') || '-';
+    const qs = tl[2].map(q => `- ${t(q)}`).join('\n');
+    return DH.lang === 'en'
+      ? `${t(tl[1])}\n\nHere is my brief self-discovery summary from Dermaga Harapan (${name} · ${grade}):\n• Top 2 Habits: ${h1} & ${h2}\n• Best Study Mode: ${mode}\n• Current Stage Direction: ${targetDirection()}\n\nQuestions I would love to discuss:\n${qs}`
+      : `${t(tl[1])}\n\nIni ringkasan singkat hasil refleksi diriku dari Dermaga Harapan (${name} · ${grade}):\n• 2 Kebiasaan Terkuat: ${h1} & ${h2}\n• Cara Belajar Paling Masuk: ${mode}\n• Arah Tahap Saat Ini: ${targetDirection()}\n\nHal yang ingin aku obrolkan:\n${qs}\n\n(Catatan: Ini peta awal berbasis pola pilihanku, bukan keputusan kaku.)`;
+  }
+  function c5() {
+    const sw = P.swotAnalysis || {};
+    const box = (cls, h, ic, items, extra) => `<div class="swot__box swot__box--${cls}"><h4>${icon(ic)}${h}</h4>${(items || []).map(it => `<div class="swot__it"><b>${esc(X(it, 'title'))}</b><p>${esc(X(it, 'explanation'))}</p>${extra ? extra(it) : ''}</div>`).join('')}</div>`;
+    const tl = TALK[talkTo];
+    const xs = stage.weeklyExperiments || []; const done = LS.get('dh_exp', []); const nDone = xs.filter(x => done.includes(x.title)).length;
+    return `<div class="logbook"><div class="logbook__head"><div><p class="chap__k">${icon('list-checks')}${L('Buku log kapal', "Ship's logbook")}</p><h3 class="sonar__h">${L('3 eksperimen kecil minggu ini', '3 small experiments this week')}</h3></div><span class="logbook__count" role="status"><b>${nDone}</b>/${xs.length} ${L('selesai', 'done')}</span></div>
+      <ol class="logbook__list">${xs.map((x, i) => `<li class="logbook__it${done.includes(x.title) ? ' is-done' : ''}"><label class="logbook__check"><input type="checkbox" data-exp="${esc(x.title)}"${done.includes(x.title) ? ' checked' : ''}><span class="logbook__box" aria-hidden="true">${icon('check')}</span><span class="sr-only">${L('Tandai selesai', 'Mark as done')}: ${esc(X(x, 'title'))}</span></label>
+        <div><p class="logbook__meta"><span class="mono">${n2(i + 1)}</span>${esc(X(x, 'duration'))}</p><h4>${esc(X(x, 'title'))}</h4><p>${esc(X(x, 'howToDoIt'))}</p><p class="ask">${icon('circle-help')}<span><b>${L('Cek rasamu sendiri', 'Check in with yourself')}:</b> ${esc(X(x, 'selfCheckQuestion'))}</span></p></div></li>`).join('')}</ol>
+      <p class="t-small muted" style="margin:12px 0 0">${L('Centangmu hanya tersimpan di perangkat ini.', 'Your ticks are only saved on this device.')}</p></div>
+      ${sub(L('Analisis SWOT Individual', 'Your personal SWOT'), 'layout-grid', 'teal')}
+      <div class="swot">${box('leaf', L('Kekuatan', 'Strengths'), 'sparkles', sw.strengths)}
+        ${box('sun', L('Area Pengembangan', 'Areas to develop'), 'sunrise', sw.weaknesses, it => `<p class="t-small"><b>${L('Langkah', 'Next step')}:</b> ${esc(X(it, 'development_action'))}</p>`)}
+        ${box('sky', L('Peluang Eksplorasi', 'Opportunities to explore'), 'telescope', sw.opportunities, it => `<p class="t-small"><b>${L('Eksperimen', 'Experiments')}:</b> ${esc(arrX(it, 'suggested_experiments').join(' · '))}</p>`)}
+        ${box('coral', L('Tantangan & Cara Mengatasinya', 'Challenges and how to handle them'), 'life-buoy', sw.threats, it => `<p class="t-small">${esc(X(it, 'mitigation'))}</p>`)}</div>
+      ${X(sw, 'disclaimer') ? `<p class="t-small muted">${esc(X(sw, 'disclaimer'))}</p>` : ''}
+      <div class="grid2"><div>${sub(L('Yang Kami Amati', 'What we notice'), 'search', 'sky')}${list(arrX(P, 'whatWeNotice'))}</div><div>${sub(L('Pola Unik Berpikirmu', 'Your distinctive thinking pattern'), 'lightbulb', 'sun')}<p>${esc(X(P, 'insight'))}</p></div></div>
+      <div class="grid2"><div>${sub(L('Ruang Bertumbuhmu', 'Your room to grow'), 'sprout', 'leaf')}<p>${esc(X(P, 'growthEdge'))}</p></div><div>${sub(L('Topik Eksplorasi Lanjutan', 'Topics to explore next'), 'map', 'coral')}<ul class="chips">${arrX(P, 'areasToExplore').map(a => `<li class="chip">${esc(a)}</li>`).join('')}</ul></div></div>
+      ${sub(L('Kartu Ringkas untuk Bahan Diskusi', 'A short card to start a conversation'), 'message-square-heart', 'teal')}
+      <p class="muted">${L('Opsional, hanya jika kamu ingin.', 'Optional, only if you want to.')}</p>
+      <div class="seg seg--wrap" role="group" aria-label="${L('Lawan bicara', 'Who you talk to')}">${Object.entries(TALK).map(([k, v]) => `<button type="button" data-talk="${k}" aria-pressed="${k === talkTo}">${esc(t(v[0]))}</button>`).join('')}</div>
+      <div class="talk"><span class="talk__stamp" aria-hidden="true">${icon('mail-check')}<b>DH</b></span><ol>${tl[2].map(q => `<li>${esc(t(q))}</li>`).join('')}</ol><pre class="talk__txt">${esc(summaryText())}</pre>
+        <div class="btn-row"><button class="btn btn--primary" type="button" data-copy>${icon('copy')}${L('Salin Ringkasan untuk Chat / WhatsApp', 'Copy the summary for chat / WhatsApp')}</button><span class="t-small" data-copied role="status"></span></div></div>`;
+  }
+
+  /* the chapter marker: a slim bar under the header once a chapter opener has scrolled away */
+  let chapTick = null;
+  function wireChapbar() {
+    if (chapTick) { removeEventListener('scroll', chapTick); removeEventListener('resize', chapTick); }
+    let raf = 0;
+    const run = () => {
+      raf = 0; const bar = root.querySelector('.chapbar'); if (!bar) return;
+      const navH = (document.querySelector('.nav')?.offsetHeight || 64) + bar.offsetHeight + 8;
+      const secs = [...root.querySelectorAll('.rcard')]; if (!secs.length) return;
+      let cur = secs[0]; for (const s of secs) if (s.getBoundingClientRect().top <= navH + 40) cur = s;
+      const r = cur.getBoundingClientRect(), op = cur.querySelector('.chap')?.getBoundingClientRect();
+      const last = secs[secs.length - 1].getBoundingClientRect();
+      const on = !!op && op.bottom < navH && last.bottom > navH + 80;
+      if (bar.classList.contains('is-on') !== on) { bar.classList.toggle('is-on', on); bar.toggleAttribute('inert', !on); }
+      const n = +cur.dataset.ch;
+      if (+bar.dataset.ch !== n) {
+        bar.dataset.ch = n;
+        bar.querySelector('[data-chapbar-n]').textContent = `${n}/5`;
+        bar.querySelector('[data-chapbar-t]').textContent = ISLES()[n - 1][0];
+        bar.querySelector('[data-chapbar-s]').textContent = CARDS()[n - 1][1];
+      }
+      bar.querySelectorAll('[data-chjump]').forEach(b => b.toggleAttribute('aria-current', +b.dataset.chjump === n - 1));
+      const p = Math.max(0, Math.min(1, (navH - r.top) / Math.max(1, r.height - innerHeight + navH)));
+      bar.style.setProperty('--p', p.toFixed(3));
+    };
+    chapTick = () => { if (!raf) raf = requestAnimationFrame(run); };
+    addEventListener('scroll', chapTick, { passive: true }); addEventListener('resize', chapTick);
+    root.querySelector('.chapbar')?.setAttribute('inert', '');
+    run();
+    root.querySelectorAll('[data-chjump]').forEach(b => b.onclick = () => {
+      const n = +b.dataset.chjump; const off = (document.querySelector('.nav')?.offsetHeight || 64) + 12;
+      if (mode === 'tab') { card = n; report(); }
+      const el = mode === 'tab' ? root.querySelector('.cardnav') : document.getElementById(`card-${n}`);
+      el && window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - off });
+      document.getElementById(`rh-${n}`)?.setAttribute('tabindex', '-1'); document.getElementById(`rh-${n}`)?.focus({ preventScroll: true });
+    });
+  }
+  function wireReport() {
+    wireChapbar();
+    root.querySelectorAll('[data-card]').forEach(b => b.onclick = () => { const n = +b.dataset.card; if (n < 0 || n > 4) return; const fromFoot = !!b.closest('.cardfoot'); card = n; report(); if (fromFoot) { const nav = root.querySelector('.cardnav'); nav && window.scrollTo({ top: nav.getBoundingClientRect().top + scrollY - 80 }); } document.getElementById(`tab-${card}`)?.focus({ preventScroll: fromFoot }); });
+    const tl = root.querySelector('[role="tablist"].tabs:not(.ctabs--cards)');
+    if (tl && mode === 'tab') tl.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); card = (card + d + 5) % 5; report(); document.getElementById(`tab-${card}`).focus(); });
+    root.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => { const n = +b.dataset.goto; const anchor = b.dataset.anchor;
+      if (mode === 'tab') { card = n; report(); } const el = document.getElementById(anchor || (mode === 'tab' ? '' : `card-${n}`)) || root.querySelector('.cardnav'); el && window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 90 }); });
+    root.querySelectorAll('[data-path]').forEach(b => b.onclick = () => { const d = document.getElementById(`path-${b.dataset.path}`); if (!d) return; d.open = true; d.scrollIntoView({ block: 'center' }); d.querySelector('summary')?.focus({ preventScroll: true }); });
+    root.querySelectorAll('[data-exp]').forEach(b => b.onchange = () => { const k = b.dataset.exp; let d = LS.get('dh_exp', []).filter(x => x !== k); if (b.checked) d.push(k); LS.set('dh_exp', d); b.closest('.logbook__it').classList.toggle('is-done', b.checked); const c = root.querySelector('.logbook__count b'); if (c) c.textContent = root.querySelectorAll('[data-exp]:checked').length; });
+    root.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { mode = b.dataset.mode; LS.set('dh_mode', mode); report(); });
+    root.querySelector('[data-replay]').onclick = () => { view = 'story'; slide = 0; render(); window.scrollTo(0, 0); };
+    root.querySelectorAll('[data-badge]').forEach(b => b.onclick = () => { badgePick = badgePick === b.dataset.badge ? null : b.dataset.badge; const y = scrollY; report(); window.scrollTo(0, y); const d = root.querySelector('.achs')?.closest('details'); if (d) d.open = true; root.querySelector(`[data-badge="${b.dataset.badge}"]`)?.focus({ preventScroll: true }); });
+    root.querySelectorAll('[data-career]').forEach(b => b.onclick = () => { careerTab = +b.dataset.career; const y = scrollY; report(); window.scrollTo(0, y); root.querySelector(`[data-career="${careerTab}"]`).focus({ preventScroll: true }); });
+    const ct = root.querySelector('.ctabs--cards'); if (ct) ct.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); careerTab = (careerTab + d + careers.length) % careers.length; const y = scrollY; report(); window.scrollTo(0, y); root.querySelector(`[data-career="${careerTab}"]`).focus({ preventScroll: true }); });
+    root.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => { const [i, k] = b.dataset.sub.split(':').map(Number); subTab[i] = k; const y = scrollY; report(); window.scrollTo(0, y); root.querySelector(`[data-sub="${i}:${k}"]`).focus({ preventScroll: true }); });
+    root.querySelectorAll('[data-src]').forEach(b => b.onclick = () => { targetSrc = b.dataset.src; const y = scrollY; report(); window.scrollTo(0, y); });
+    root.querySelectorAll('[data-target]').forEach(b => b.onclick = () => { target = b.dataset.target || null; report(); const el = document.getElementById('cek-target'); el && window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 90 }); if (!target) document.getElementById('target-q')?.focus({ preventScroll: true }); });
+    root.querySelectorAll('[data-talk]').forEach(b => b.onclick = () => { talkTo = b.dataset.talk; const y = scrollY; report(); window.scrollTo(0, y); root.querySelector(`[data-talk="${talkTo}"]`).focus({ preventScroll: true }); });
+    const cp2 = root.querySelector('[data-copy]'); if (cp2) cp2.onclick = async () => { const st = root.querySelector('[data-copied]'); try { await navigator.clipboard.writeText(summaryText()); st.textContent = L('Tersalin.', 'Copied.'); } catch { st.textContent = L('Gagal menyalin. Pilih teks dan salin manual.', 'Could not copy. Select the text and copy it.'); } };
+    root.querySelectorAll('[data-catalog]').forEach(b => b.onclick = () => { catFilter = b.dataset.catalogCl || 'all'; catalog(); });
+    root.querySelectorAll('[data-scope]').forEach(b => b.onclick = () => { clScope = b.dataset.scope; const y = scrollY; report(); window.scrollTo(0, y); root.querySelector(`[data-scope="${clScope}"]`)?.focus({ preventScroll: true }); });
+    root.querySelectorAll('[data-cl]').forEach(b => b.onclick = () => { clPick = b.dataset.cl; const y = scrollY; report(); window.scrollTo(0, y); root.querySelector(`[data-cl="${clPick}"]`)?.focus({ preventScroll: true }); });
+    const vc = root.querySelector('[data-verify-cert]'); if (vc) vc.onclick = () => DH.verify(R.cert);
+    /* the target combobox over the app's list of university majors and SMK programmes */
+    const inp = root.querySelector('#target-q'), lst = root.querySelector('#target-list');
+    if (inp) {
+      let act = -1, items = [];
+      const close = () => { lst.hidden = true; inp.setAttribute('aria-expanded', 'false'); };
+      const paint = () => { const q = inp.value.trim().toLowerCase(); items = q ? targets().filter(x => x.searchKeywords.includes(q) || X(x, 'name').toLowerCase().includes(q)).slice(0, 8) : []; act = -1;
+        lst.innerHTML = items.map((x, i) => `<li role="option" id="opt-${i}" data-id="${esc(x.id)}">${esc(X(x, 'name'))}<span>${esc(X(x, 'kind'))} · ${esc(X(x, 'cluster'))}</span></li>`).join('') || (q ? `<li role="option" aria-disabled="true">${L('Tidak ada yang cocok', 'No match')}</li>` : '');
+        lst.hidden = !q; inp.setAttribute('aria-expanded', String(!!q)); };
+      const choose = id => { if (!id) return; target = id; close(); report(); const el = document.getElementById('cek-target'); el && window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 90 }); };
+      inp.oninput = paint;
+      inp.onkeydown = e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); act = Math.max(0, Math.min(items.length - 1, act + (e.key === 'ArrowDown' ? 1 : -1))); [...lst.children].forEach((li, i) => li.setAttribute('aria-selected', String(i === act))); inp.setAttribute('aria-activedescendant', `opt-${act}`); }
+        else if (e.key === 'Enter') { e.preventDefault(); choose(items[act >= 0 ? act : 0]?.id); } else if (e.key === 'Escape') close(); };
+      lst.onclick = e => { const li = e.target.closest('li[data-id]'); if (li) choose(li.dataset.id); };
+    }
+    wireRate();
+  }
+
+  /* the exploration catalogue: every major with the engine's match score for this student (allIndonesianMajorMatches),
+     the 6 strongest fields first, the app's five categories, all 13 fields, search and sort */
+  function catalog() {
+    let dlg = document.getElementById('catalog-dlg');
+    if (!dlg) { dlg = document.createElement('dialog'); dlg.id = 'catalog-dlg'; dlg.className = 'dlg dlg--wide dlg--catalog'; dlg.setAttribute('aria-labelledby', 'cat-h'); document.body.appendChild(dlg); }
+    const all = P.allIndonesianMajorMatches || []; const cls = clusters(); const top6 = [...cls].sort((a, b) => b.score - a.score).slice(0, 6);
+    const lo = Math.min(...all.map(m => m.matchScore)), hi = Math.max(...all.map(m => m.matchScore));
+    const CATS = [['all', L('Semua Kategori', 'All categories')], ['Saintek', 'Saintek'], ['Soshum', 'Soshum'], ['Lintas Disiplin', L('Lintas Disiplin', 'Interdisciplinary')], ['Kependidikan & Seni', L('Kependidikan & Seni', 'Education & Arts')], ['Vokasi', L('Vokasi D-4', 'Vocational D-4')]];
+    const paint = () => {
+      const q = (dlg.querySelector('#cat-q').value || '').toLowerCase().trim(); const cl = cls.find(c => c.id === catFilter);
+      let items = all.filter(m => (catCat === 'all' || m.category === catCat) && (!cl || m.disciplineCluster === cl.name || m.disciplineCluster_en === cl.name_en)
+        && (!q || [m.majorName, m.majorName_en, m.cluster, m.disciplineCluster, m.whatIsStudied].join(' ').toLowerCase().includes(q)));
+      items = items.sort(catSort === 'az' ? (a, b) => X(a, 'majorName').localeCompare(X(b, 'majorName')) : catSort === 'low' ? (a, b) => a.matchScore - b.matchScore : (a, b) => b.matchScore - a.matchScore);
+      dlg.querySelector('.catalog__list').innerHTML = items.map(m => `<article class="catm"><div class="catm__top"><span class="catm__cat">${esc(X(m, 'category'))} · ${esc(X(m, 'disciplineCluster') || X(m, 'cluster'))}</span><b class="catm__pct">${m.matchScore}%</b></div>
+        <h4>${esc(X(m, 'majorName'))}</h4>${meter(m.matchScore)}<p class="catm__txt">${esc(X(m, 'whatIsStudied'))}</p>
+        ${arrX(m, 'careerOpportunities').length ? `<p class="catm__job">${icon('briefcase')}<span>${esc(arrX(m, 'careerOpportunities').slice(0, 2).join(', '))}</span></p>` : ''}
+        <div class="catm__foot"><span>${esc((m.topInstitutions || [])[0] || '')}</span><a class="link" href="${kampusLink(X(m, 'majorName'))}">${L('Info kampus', 'Campus info')}</a></div></article>`).join('') || `<p class="muted">${L('Tidak ada jurusan yang cocok dengan filter ini.', 'No major matches these filters.')}</p>`;
+      dlg.querySelector('[data-count]').textContent = L(`${items.length} jurusan ditampilkan`, `${items.length} majors shown`);
+      dlg.querySelectorAll('[data-rf]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.rf === catFilter)));
+      dlg.querySelectorAll('[data-cc]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cc === catCat)));
+      dlg.querySelector('#cat-cl').value = catFilter;
+    };
+    dlg.innerHTML = `<div class="dlg__body catalog">
+      <div class="catalog__head"><div><p class="eyebrow">${L('Katalog Eksplorasi', 'Exploration catalogue')}</p><h2 id="cat-h" class="dlg__title">${L(`${all.length} jurusan kuliah dengan persentase kecocokanmu`, `${all.length} university majors with your match percentage`)}</h2>
+        <p class="muted">${L(`Kecocokanmu berkisar ${lo}% sampai ${hi}%. Persentase ini estimasi keselarasan profilmu, bukan batas: jurusan dengan angka kecil tetap boleh kamu jelajahi, misalnya kalau ingin pindah dari teknik ke soshum atau sebaliknya.`, `Your matches range from ${lo}% to ${hi}%. Each figure estimates how well your profile fits, not a limit: majors with low figures are still open to you, for example if you want to move from engineering to the social sciences or the other way round.`)}</p></div>
+        <button class="dlg__x" type="button" data-x aria-label="${L('Tutup katalog', 'Close the catalogue')}">✕</button></div>
+      <div class="catalog__block"><p class="t-label">${L('6 rumpun terkuatmu', 'Your 6 strongest fields')}</p>
+        <div class="catalog__filters"><button type="button" data-rf="all">${L('Semua rumpun', 'All fields')}</button>${top6.map(c => `<button type="button" data-rf="${c.id}">${esc(c.icon)} ${esc(c.short)} <span class="mono">${c.score}%</span></button>`).join('')}</div></div>
+      <div class="catalog__tools">
+        <div class="field"><label for="cat-cl">${L('13 rumpun keilmuan', 'All 13 fields')}</label><select id="cat-cl"><option value="all">${L('Semua 13 rumpun', 'All 13 fields')}</option>${[...cls].sort((a, b) => b.score - a.score).map(c => `<option value="${c.id}">${esc(c.icon)} ${esc(X(c, 'name'))} (${c.score}%)</option>`).join('')}</select></div>
+        <div class="field"><label for="cat-q">${L('Cari jurusan atau bidang', 'Search a major or topic')}</label><input id="cat-q" type="search" autocomplete="off"></div>
+        <div class="field"><label for="cat-sort">${L('Urutkan', 'Sort')}</label><select id="cat-sort"><option value="match">${L('Kecocokan tertinggi', 'Highest match')}</option><option value="low">${L('Kecocokan terendah', 'Lowest match')}</option><option value="az">${L('Nama A–Z', 'Name A–Z')}</option></select></div></div>
+      <div class="seg seg--wrap" role="group" aria-label="${L('Kategori', 'Category')}">${CATS.map(([k, v]) => `<button type="button" data-cc="${k}">${esc(v)}</button>`).join('')}</div>
+      <p class="t-small muted" data-count role="status"></p><div class="catalog__list"></div>
+      <div class="btn-row catalog__foot"><button class="btn btn--secondary" type="button" data-x>${L('Tutup Katalog', 'Close the catalogue')}</button></div></div>`;
+    dlg.querySelector('#cat-q').oninput = paint;
+    dlg.querySelector('#cat-cl').onchange = e => { catFilter = e.target.value; paint(); };
+    dlg.querySelector('#cat-sort').value = catSort; dlg.querySelector('#cat-sort').onchange = e => { catSort = e.target.value; paint(); };
+    dlg.querySelectorAll('[data-rf]').forEach(b => b.onclick = () => { catFilter = b.dataset.rf; paint(); });
+    dlg.querySelectorAll('[data-cc]').forEach(b => b.onclick = () => { catCat = b.dataset.cc; paint(); });
+    dlg.querySelectorAll('[data-x]').forEach(b => b.onclick = () => dlg.close());
+    paint(); dlg.showModal(); dlg.querySelector('.catalog__list').scrollTop = 0;
+  }
+
+  /* ---------------- downloads ---------------- */
+  const K = { bg: '#fff6e6', ink: '#1d2340', muted: '#4b5272', acc: '#c43c1f', dark: '#1d2340', sun: '#ffd23f', coral: '#ff6a4d', sky: '#4cb2ff', leaf: '#43c26b', teal: '#14b8a6' };
+  const F = (w, s, fam) => `${w} ${s}px ${fam === 'd' ? '"Plus Jakarta Sans"' : fam === 'm' ? '"DM Mono"' : '"Inter"'}, system-ui, sans-serif`;
+  function wrap(x, text, Xp, Y, maxW, lh, maxLines = 99) { const words = String(text || '').replace(/\*/g, '').split(' '); let line = '', y = Y, n = 0; for (const w of words) { const tt = line ? line + ' ' + w : w; if (x.measureText(tt).width > maxW && line) { if (++n >= maxLines) { x.fillText(line + '…', Xp, y); return y + lh; } x.fillText(line, Xp, y); line = w; y += lh; } else line = tt; } if (line) x.fillText(line, Xp, y); return y + lh; }
+  function img(src) { return new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; }); }
+  const rrect = (x, X0, Y0, w, h, r) => { x.beginPath(); x.roundRect ? x.roundRect(X0, Y0, w, h, r) : x.rect(X0, Y0, w, h); };
+  async function infographic() {
+    await document.fonts.ready; const W = 1080, H = 1350; const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+    x.fillStyle = K.dark; x.fillRect(0, 0, W, H);
+    const rs = window.DHMap && R.order && R.order.length ? DHMap.stateOf(R.order, R.answers, 0) : null;
+    if (rs) { const h = 460, m = document.createElement('canvas'); m.width = W; m.height = h; DHMap.still(m, rs, 1.2); x.drawImage(m, 0, 0);
+      const g = x.createLinearGradient(0, h - 160, 0, h); g.addColorStop(0, 'rgba(29,35,64,0)'); g.addColorStop(1, K.dark); x.fillStyle = g; x.fillRect(0, h - 160, W, 160);
+      x.fillStyle = 'rgba(255,255,255,.8)'; x.font = F(500, 20, 't'); x.fillText(L(`Rute pelayaranku · ${rs.lit} lampu menyala`, `My voyage · ${rs.lit} lamps lit`), 64, 120); }
+    else { const im = await img('assets/app/harbour-poster.jpg'); if (im) { const h = 460; x.drawImage(im, im.width * 0.18, 0, im.width * 0.82, im.height, 0, 0, W, h); const g = x.createLinearGradient(0, h - 200, 0, h); g.addColorStop(0, 'rgba(29,35,64,0)'); g.addColorStop(1, K.dark); x.fillStyle = g; x.fillRect(0, h - 200, W, 200); } }
+    x.fillStyle = K.sun; x.font = F(700, 22, 't'); x.fillText('DERMAGA HARAPAN · ' + L('Infografis Eksplorasi Diri', 'Self-exploration infographic').toUpperCase(), 64, 80);
+    x.fillStyle = '#fff'; x.font = F(800, 64, 'd'); x.fillText(name, 64, 520);
+    x.fillStyle = '#c9cce0'; x.font = F(500, 24, 't'); x.fillText(`${R.bio.school} · ${DH.gradeLabel(R.bio.grade)}`, 64, 562);
+    if (badge) { rrect(x, 64, 596, W - 128, 92, 46); x.fillStyle = K.sun; x.fill(); x.fillStyle = K.ink; x.font = F(400, 46, 't'); x.fillText(badge.icon, 92, 658); x.font = F(800, 34, 'd'); x.fillText(X(badge, 'title'), 160, 640); x.font = F(500, 20, 't'); x.fillText(X(badge, 'role'), 160, 670); }
+    x.fillStyle = K.sun; x.font = F(700, 20, 't'); x.fillText(L('GAYA PIKIR UTAMA', 'MAIN THINKING STYLE'), 64, 740);
+    x.fillStyle = '#fff'; x.font = F(800, 40, 'd'); let y = wrap(x, X(dna[0], 'name'), 64, 788, W - 128, 46, 2);
+    x.fillStyle = '#d7d9e8'; x.font = F(400, 22, 't'); y = wrap(x, X(dna[0], 'description'), 64, y + 4, W - 128, 32, 3);
+    y += 18; x.fillStyle = K.sun; x.font = F(700, 20, 't'); x.fillText(L('3 KEBIASAAN TERKUAT', '3 STRONGEST HABITS'), 64, y); y += 18;
+    const bars = [K.coral, K.sky, K.leaf];
+    top.slice(0, 3).forEach((a, i) => { const yy = y + i * 58; x.fillStyle = '#fff'; x.font = F(700, 25, 'd'); wrap(x, `${i + 1}. ${X(a.ev, 'everydayName')}`, 64, yy + 34, 560, 30, 1); rrect(x, 660, yy + 18, 356, 14, 7); x.fillStyle = 'rgba(255,255,255,.18)'; x.fill(); rrect(x, 660, yy + 18, 356 * a.v / 100, 14, 7); x.fillStyle = bars[i]; x.fill(); });
+    y += 3 * 58 + 34;
+    [[L('CARA BELAJAR', 'LEARNING STYLE'), X(learn, 'title')], [L('IDE KARIER', 'CAREER IDEA'), careers[0] ? X(careers[0], 'title') : '–'], [stageLabel().toUpperCase(), stageValue()]].forEach(([k, v], i) => { x.fillStyle = K.sun; x.font = F(700, 17, 't'); x.fillText(k, 64 + i * 330, y); x.fillStyle = '#fff'; x.font = F(700, 23, 'd'); wrap(x, v, 64 + i * 330, y + 34, 300, 29, 3); });
+    x.fillStyle = '#9ea3c2'; x.font = F(500, 18, 't'); x.fillText(L('Bahan refleksi, bukan vonis jurusan.', 'Material for reflection, not a verdict on a major.') + (R.cert ? '  ·  ' + R.cert : ''), 64, H - 56);
+    /* the boarding-ticket frame: a port stamp, a torn-off stub line with two notches, a sand mat */
+    x.save(); x.translate(W - 176, 196); x.rotate(-0.21); x.strokeStyle = K.sun; x.fillStyle = K.sun; x.globalAlpha = 0.92;
+    x.lineWidth = 5; x.beginPath(); x.arc(0, 0, 92, 0, Math.PI * 2); x.stroke(); x.lineWidth = 2; x.beginPath(); x.arc(0, 0, 78, 0, Math.PI * 2); x.stroke();
+    x.textAlign = 'center'; x.font = F(700, 15, 't'); x.fillText('DERMAGA HARAPAN', 0, -34); x.font = F(800, 30, 'd'); x.fillText(L('BERLABUH', 'DOCKED'), 0, 10);
+    x.font = F(600, 15, 'm'); x.fillText(new Date(R.at).toLocaleDateString(DH.lang === 'en' ? 'en-GB' : 'id-ID', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase(), 0, 40); x.restore();
+    const ins = 22, ny = 452, nr = 26;
+    x.save(); x.globalCompositeOperation = 'destination-in'; rrect(x, ins, ins, W - ins * 2, H - ins * 2, 36); x.fill();
+    x.globalCompositeOperation = 'destination-out'; [ins, W - ins].forEach(cx => { x.beginPath(); x.arc(cx, ny, nr, 0, Math.PI * 2); x.fill(); });
+    x.globalCompositeOperation = 'destination-over'; const sg = x.createLinearGradient(0, 0, W, H); sg.addColorStop(0, '#f7efe2'); sg.addColorStop(1, '#e9d9bf'); x.fillStyle = sg; x.fillRect(0, 0, W, H); x.restore();
+    x.save(); x.strokeStyle = 'rgba(255,255,255,.38)'; x.lineWidth = 3; x.setLineDash([14, 12]); x.beginPath(); x.moveTo(ins + nr + 12, ny); x.lineTo(W - ins - nr - 12, ny); x.stroke(); x.restore();
+    return c;
+  }
+  async function certificate() {
+    await document.fonts.ready; const W = 1754, H = 1240; const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+    x.fillStyle = K.bg; x.fillRect(0, 0, W, H); x.strokeStyle = K.ink; x.lineWidth = 6; x.strokeRect(48, 48, W - 96, H - 96); x.lineWidth = 2; x.strokeRect(66, 66, W - 132, H - 132);
+    const im = await img('assets/app/harbour-poster.jpg'); if (im) { x.save(); x.beginPath(); x.rect(66, 66, W - 132, 300); x.clip(); x.drawImage(im, 0, im.height * 0.12, im.width, im.width * 300 / (W - 132), 66, 66, W - 132, 300); x.restore(); }
+    x.fillStyle = K.acc; x.font = F(700, 26, 't'); x.fillText(L('SERTIFIKAT ASESMEN EKSPLORASI POTENSI', 'POTENTIAL EXPLORATION ASSESSMENT CERTIFICATE'), 120, 440);
+    x.fillStyle = K.muted; x.font = F(500, 28, 't'); x.fillText(L('Diberikan kepada', 'Presented to'), 120, 500);
+    x.fillStyle = K.ink; x.font = F(800, 96, 'd'); x.fillText(name, 120, 600);
+    x.fillStyle = K.muted; x.font = F(500, 30, 't'); x.fillText(`${R.bio.school} · ${DH.gradeLabel(R.bio.grade)}`, 120, 652);
+    x.fillStyle = K.ink; x.font = F(400, 30, 't'); wrap(x, L(`telah menyelesaikan asesmen minat dan gaya berpikir Dermaga Harapan dengan ${R.order.length} jawaban, dengan profil potensi diri:`, `has completed the Dermaga Harapan interest and thinking-style assessment with ${R.order.length} answers, with the potential profile:`), 120, 720, 1300, 42);
+    x.fillStyle = K.acc; x.font = F(800, 60, 'd'); x.fillText(`${badge ? badge.icon + ' ' + X(badge, 'title') : X(dna[0], 'name')}`, 120, 850);
+    const d = new Date(R.at); x.fillStyle = K.muted; x.font = F(400, 24, 'm'); x.fillText(`No. ${R.cert || '—'}  ·  ${d.toLocaleDateString(DH.lang === 'en' ? 'en-GB' : 'id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}`, 120, 905);
+    x.fillText(L('Verifikasi: ', 'Verify: ') + location.origin + location.pathname.replace(/[^/]*$/, '') + '?verify=' + (R.cert || ''), 120, 938);
+    const sigs = await Promise.all(['assets/art/ttd/jodi.png', 'assets/art/ttd/haykal.png'].map(img));
+    sigs.forEach((s, i) => { if (!s) return; const h = [134, 108][i], w = Math.min(380, s.width * h / s.height); x.save(); x.globalCompositeOperation = 'multiply'; x.drawImage(s, 120 + i * 560 + 30, 1076 - h, w, h); x.restore(); });
+    [['Muhammad Jodi Avansyah', 'Founder'], ['Muhammad Haykal Ardiaz', 'Co-Founder']].forEach(([n, r], i) => { const X0 = 120 + i * 560; x.strokeStyle = K.ink; x.lineWidth = 2; x.beginPath(); x.moveTo(X0, 1080); x.lineTo(X0 + 440, 1080); x.stroke(); x.fillStyle = K.ink; x.font = F(700, 28, 'd'); x.fillText(n, X0, 1120); x.fillStyle = K.muted; x.font = F(500, 22, 't'); x.fillText(r, X0, 1152); });
+    x.fillStyle = K.muted; x.font = F(400, 20, 't'); x.fillText(L('Bahan refleksi, bukan diagnosis atau vonis masa depan.', 'Material for reflection, not a diagnosis or a verdict on the future.'), 1180, 1152);
+    return c;
+  }
+  async function a4pages() {
+    await document.fonts.ready; const W = 1240, H = 1754; const pages = []; let x, y;
+    const pg = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.fillStyle = K.ink; x.font = F(700, 18, 't'); x.fillText('Dermaga Harapan · ' + L('Ringkasan Asesmen', 'Assessment summary'), 96, 80); x.fillStyle = K.muted; x.font = F(500, 18, 't'); x.fillText(`${name} · ${R.bio.school} · ${DH.gradeLabel(R.bio.grade)}`, 96, 106); x.fillStyle = K.ink; x.fillRect(96, 124, W - 192, 3); pages.push(c); y = 190; };
+    const room = h => { if (y + h > H - 120) pg(); };
+    const sec = h => { room(90); x.fillStyle = K.acc; x.font = F(700, 20, 't'); x.fillText(h.toUpperCase(), 96, y); y += 34; };
+    const body = (s, size = 22) => { room(size * 3); x.fillStyle = K.ink; x.font = F(400, size, 't'); y = wrap(x, s, 96, y, W - 192, size * 1.45); };
+    pg();
+    x.fillStyle = K.ink; x.font = F(800, 50, 'd'); y = wrap(x, badge ? `${badge.icon} ${X(badge, 'title')}` : X(dna[0], 'name'), 96, y + 20, W - 192, 58); y += 4;
+    body(`${L('Gaya pikir utama', 'Main thinking style')}: ${X(dna[0], 'name')}. ${X(dna[0], 'description')}`); y += 14;
+    sec(L('Kekuatan utama', 'Main strengths')); top.slice(0, 4).forEach(a => body(`• ${X(a.ev, 'everydayName')} (${X(a.meta, 'name')}, ${a.v}): ${X(a.ev, 'dailyHabit')}`)); y += 14;
+    sec(L('Cara belajar', 'Learning style')); body(`${X(learn, 'title')}. ${X(learn, 'shortDescription')}`); arrX(learn, 'studyTips').forEach(tp => body('– ' + tp)); y += 14;
+    sec(L('Aktivitas yang bikin hidup (RIASEC)', 'Activities that energise you (RIASEC)')); body(((P.hybridInsight || {}).riasecTop || []).map(r => `${r.code} ${X(r, 'label')}`).join(' · ')); y += 14;
+    sec(L('Ide bidang kerja', 'Fields of work')); careers.forEach(c => body(`• ${X(c, 'title')} (${c.matchScore}%): ${X(c, 'headline')}`)); y += 14;
+    sec(L('Jurusan untuk dijelajahi', 'Majors to explore')); tiers.forEach(m => body(`• ${X(m, 'tierLabel')}: ${X(m, 'majorName')} (${m.matchScore}%)`)); y += 14;
+    sec(L('Arah sesuai jenjang', 'Next step for your stage')); body(`${X(stage, 'phaseLabel')}: ${stageValue()}. ${targetDirection()}`); y += 14;
+    const sw = P.swotAnalysis || {}; sec('SWOT');
+    [[L('Kekuatan', 'Strengths'), sw.strengths], [L('Area pengembangan', 'To develop'), sw.weaknesses], [L('Peluang', 'Opportunities'), sw.opportunities], [L('Tantangan', 'Challenges'), sw.threats]].forEach(([k, arr]) => body(`${k}: ${(arr || []).map(it => X(it, 'title')).join(', ')}`)); y += 14;
+    sec(L('3 eksperimen minggu ini', '3 experiments this week')); (stage.weeklyExperiments || []).forEach((e, i) => body(`${i + 1}. ${X(e, 'title')}: ${X(e, 'howToDoIt')}`)); y += 14;
+    const ps = P.parentSummary || {}; sec(L('Untuk orang tua', 'For parents')); body(X(ps, 'whoChildIs')); body(X(ps, 'fittingDirection')); arrX(ps, 'howToSupportAtHome').forEach(s => body('– ' + s)); y += 14;
+    body(X(sw, 'disclaimer') || L('Hasil ini bahan refleksi, bukan vonis jurusan.', 'These results are for reflection, not a verdict on a major.'), 18);
+    pages.forEach(c => { const g = c.getContext('2d'); g.fillStyle = K.muted; g.font = F(400, 18, 'm'); g.fillText((R.cert ? 'No. ' + R.cert + ' · ' : '') + new Date(R.at).toISOString().slice(0, 10), 96, H - 80); });
+    return pages;
+  }
+  async function a4wrap(src) { const W = 1240, H = 1754; const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.fillStyle = K.dark; x.fillRect(0, 0, W, H); const s = Math.min((W - 120) / src.width, (H - 120) / src.height); x.drawImage(src, (W - src.width * s) / 2, (H - src.height * s) / 2, src.width * s, src.height * s); return c; }
+  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'siswa';
+  async function doDownload(kind, btn) {
+    const label = btn.innerHTML; btn.disabled = true; btn.innerHTML = `<span class="spin" aria-hidden="true"></span>${L('Menyiapkan...', 'Preparing...')}`;
+    try {
+      if (kind === 'info') { const c = await infographic(); DH.download(await new Promise(r => c.toBlob(r, 'image/png')), `dermaga-harapan-infografis-${slug}.png`); }
+      if (kind === 'cert') { const c = await certificate(); DH.download(await new Promise(r => c.toBlob(r, 'image/png')), `dermaga-harapan-sertifikat-${slug}.png`); }
+      if (kind === 'pdf') DH.download(await DH.pdf(await a4pages()), `dermaga-harapan-laporan-${slug}.pdf`);
+      if (kind === 'all') { const lst = [await a4wrap(await infographic())]; if (R.cert) lst.push(await certificate()); lst.push(...await a4pages()); DH.download(await DH.pdf(lst), `dermaga-harapan-lengkap-${slug}.pdf`); }
+      DH.toast(L('Dokumen berhasil diunduh.', 'Document downloaded.'), 'ok');
+    } catch (e) { console.warn(e); DH.toast(L('Gagal menyiapkan dokumen. Coba lagi.', 'Could not prepare the document. Try again.')); }
+    btn.disabled = false; btn.innerHTML = label;
+  }
+  DH.reportDocs = { infographic, certificate, a4pages };
+
+  /* ---------------- shared: the banner ---------------- */
+  function banner() {
+    const certLine = R.cert ? `<p class="cert"><span>${L('No. sertifikat', 'Certificate no.')} ${esc(R.cert)}</span><button type="button" data-verify-cert>${L('Verifikasi Keaslian', 'Verify authenticity')}</button></p>`
+      : `<p class="cert">${L('Profil contoh: tidak ada sertifikat.', 'Sample profile: no certificate.')}</p>`;
+    return `<div class="banner"><span class="banner__orn" aria-hidden="true"><i class="orn-compass"></i><i class="banner__waves"></i></span>
+        <div><p class="slate slate--port"><span class="slate__n">⚓</span><span>${L(`Pelabuhan Tujuan · tiba setelah ${R.order.length} pos`, `Destination port · arrived after ${R.order.length} stops`)}</span></p><p class="eyebrow">${esc(name)} · ${esc(/^(Profil contoh|Sample profile)$/.test(R.bio.school) ? L('Profil contoh', 'Sample profile') : R.bio.school)} · ${esc(DH.gradeLabel(R.bio.grade))}</p><h1>${L('Perjalanan Eksplorasimu Dimulai!', 'Your exploration journey begins!')}</h1>
+        <p>${badge ? L(`Lencanamu: ${esc(badge.icon)} <b>${esc(badge.title_id)}</b>. Dibaca dari ${R.order.length} jawaban.`, `Your badge: ${esc(badge.icon)} <b>${esc(badge.title_en)}</b>. Read from ${R.order.length} answers.`) : ''}</p>${certLine}</div>
+        <div class="dlbtns"><button class="btn btn--primary" type="button" data-dl="info">${L('Unduh Infografis Eksplorasi Dirimu', 'Download your exploration infographic')}</button>
+          ${R.cert ? `<button class="btn btn--secondary" type="button" data-dl="cert">${L('Unduh Sertifikat', 'Download certificate')}</button>` : ''}
+          <button class="btn btn--secondary" type="button" data-dl="all">${L('Unduh Semua sebagai PDF', 'Download everything as PDF')}</button></div></div>`;
+  }
+
+  /* ---------------- the chest: the end of the voyage ---------------- */
+  function chest() {
+    root.innerHTML = `<section class="chest" aria-labelledby="chest-h">
+      <div class="chest__sky" aria-hidden="true"></div>
+      <div class="chest__rays" aria-hidden="true"></div>
+      <div class="chest__lh" aria-hidden="true"><span class="chest__beam"></span><svg viewBox="0 0 60 160"><path d="M18 150 22 40h16l4 110z" fill="#1c3049"/><path d="M20.5 96h19l.6 14H19.9zM21.6 62h16.8l.5 12H21.1z" fill="#2b4664"/><rect x="21" y="26" width="18" height="14" rx="2" fill="#ffd48a"/><path d="M17 27 30 12l13 15z" fill="#1c3049"/><rect x="6" y="148" width="48" height="12" rx="2" fill="#1c3049"/></svg></div>
+      <div class="chest__sea" aria-hidden="true"><i></i><i></i></div>
+      <div class="wrap chest__inner">
+        <p class="eyebrow">${L(`${R.order.length} lampu menyala · tiba di Pelabuhan Tujuan`, `${R.order.length} lamps lit · arrived at the destination port`)}</p>
+        <h1 id="chest-h">${L('Kapalmu sudah merapat.', 'Your ship has docked.')}</h1>
+        <p class="chest__lead">${L('Di dalam peti ini ada lencana pelayaranmu dan gaya pikir yang paling sering muncul dari pilihanmu.', 'Inside this chest are your voyage badge and the thinking style that showed up most in your choices.')}</p>
+        <div class="chest__stage" data-stage>
+          <button type="button" class="chest__box" data-open aria-label="${L('Buka peti hasil', 'Open the results chest')}">
+            <svg viewBox="0 0 200 150" aria-hidden="true"><g class="chest__lid"><path d="M20 62 Q100 0 180 62 Z" fill="#ff8a3d" stroke="#1d2340" stroke-width="5"/><rect x="20" y="56" width="160" height="12" fill="#ffd23f" stroke="#1d2340" stroke-width="3"/></g><rect x="20" y="66" width="160" height="72" rx="8" fill="#e8582f" stroke="#1d2340" stroke-width="5"/><rect x="20" y="92" width="160" height="10" fill="#ffd23f"/><rect x="88" y="80" width="24" height="30" rx="4" fill="#ffd23f" stroke="#1d2340" stroke-width="4"/></svg>
+            <span class="chest__glow"></span>
+          </button>
+          <p class="chest__tap">${L('Ketuk peti untuk membuka', 'Tap the chest to open it')}</p>
+        </div>
+        <article class="archcard" data-card hidden aria-live="polite">
+          ${badge ? `<span class="archcard__mark" aria-hidden="true">${esc(badge.icon)}</span><p class="t-label">${L('Lencana pelayaranmu', 'Your voyage badge')}</p><h2>${esc(X(badge, 'title'))}</h2><p class="archcard__role">${esc(X(badge, 'role'))}</p>` : `<h2>${esc(X(dna[0], 'name'))}</h2>`}
+          <p>${L('Gaya pikir utamamu', 'Your main thinking style')}: <b>${esc(X(dna[0], 'name'))}</b>. ${esc(X(dna[0], 'description'))}</p>
+          <ol>${top.slice(0, 3).map(a => `<li>${esc(X(a.ev, 'everydayName'))}</li>`).join('')}</ol>
+          ${window.DHMap && R.order && R.order.length ? `<div class="archcard__route"><p class="t-label">${L('Rute pelayaranmu', 'Your voyage route')}</p><canvas data-route aria-hidden="true"></canvas></div>` : ''}
+          <div class="btn-row"><button class="btn btn--primary" type="button" data-to-story>${L('Lihat Kilas Cerita', 'See the story')}${arrow}</button><button class="btn btn--secondary" type="button" data-share>${L('Bagikan kartu', 'Share the card')}</button></div>
+          <p class="t-small" data-share-st role="status"></p>
+        </article>
+      </div></section>`;
+    const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const open = () => {
+      DH.sfx('big');
+      const sec = root.querySelector('.chest'), box = root.querySelector('[data-open]').getBoundingClientRect(), sr = sec.getBoundingClientRect();
+      sec.classList.add('is-open');
+      if (window.DHSparks) DHSparks.burst(sec, { kind: 'chest', x: box.left - sr.left + box.width / 2, y: box.top - sr.top + box.height * 0.42 });
+      setTimeout(() => { const rc = root.querySelector('[data-route]'); if (!rc) return; const d = Math.min(2, devicePixelRatio || 1); rc.width = rc.clientWidth * d; rc.height = rc.clientHeight * d; DHMap.still(rc, DHMap.stateOf(R.order, R.answers, 0), d); }, rm ? 10 : 950);
+      setTimeout(() => { root.querySelector('[data-stage]').hidden = true; const c = root.querySelector('[data-card]'); c.hidden = false; c.querySelector('h2').setAttribute('tabindex', '-1'); c.querySelector('h2').focus(); }, rm ? 0 : 900);
+    };
+    root.querySelector('[data-open]').onclick = open;
+    root.querySelector('[data-to-story]').onclick = () => { view = 'story'; slide = 0; history.replaceState(null, '', location.pathname + (sampleId ? `?profil=${sampleId}&kilas=1` : '?kilas=1')); render(); window.scrollTo(0, 0); };
+    root.querySelector('[data-share]').onclick = async () => {
+      const st = root.querySelector('[data-share-st]'); st.textContent = L('Menyiapkan kartu...', 'Preparing the card...');
+      try {
+        const c = await infographic(); const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+        const file = new File([blob], `dermaga-harapan-${slug}.png`, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Dermaga Harapan', text: badge ? L(`Lencanaku: ${badge.title_id}`, `My badge: ${badge.title_en}`) : 'Dermaga Harapan' }); st.textContent = ''; }
+        else { DH.download(blob, file.name); st.textContent = L('Kartu terunduh. Bagikan dari galeri atau file-mu.', 'Card downloaded. Share it from your gallery or files.'); }
+      } catch (e) { st.textContent = e && e.name === 'AbortError' ? '' : L('Gagal menyiapkan kartu. Coba lagi.', 'Could not prepare the card. Try again.'); }
+    };
+    root.querySelector('[data-open]').focus();
+  }
+
+  function wireCommon() {
+    root.querySelectorAll('[data-dl]').forEach(b => b.onclick = () => doDownload(b.dataset.dl, b));
+    wireRate();
+  }
+  /* "Ulangi Tes": keep the profile, clear the run and the result, go to the guide */
+  document.addEventListener('click', e => { const a = e.target.closest('[data-retake]'); if (!a) return; if (!sample) { LS.del('dh_run'); LS.del('dh_result'); } if (!DH.bio()) { e.preventDefault(); location.href = 'index.html#mulai'; } });
+
+  function render() { view === 'chest' ? chest() : view === 'story' ? story() : report(); }
+  document.addEventListener('DOMContentLoaded', render);
+  document.addEventListener('dh:lang', render);
+})();

@@ -1,0 +1,95 @@
+/* Dermaga Harapan: the home page. Sample profiles, the live question slice, the profile form. */
+(function () {
+  const { t, L, esc, LS } = DH;
+
+  /* the sample students are the app's own demo profiles (assets/data/samples.js) with their portraits */
+  const PORTRAIT = { demo_founder_baseline: 1, demo_saintek_tinkerer: 1, demo_creative_spatial: 1, demo_science_explorer: 1, demo_soshum_advocate: 1 };
+  const COLS = ['sun', 'sky', 'coral', 'leaf', 'pink', 'teal'];
+  const icon = n => { const p = (window.DH_ICON_SVG || {})[n]; return p ? `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>` : ''; };
+  /* the founder's test profile and Dira (SMP) stay in the data but are not offered on the home page */
+  const HIDE = ['demo_founder_baseline', 'demo_smp_explorer'];
+  function paintSamples() {
+    const box = document.querySelector('[data-profiles]'); if (!box) return;
+    box.innerHTML = (window.DH_SAMPLES || []).filter(s => !HIDE.includes(s.id)).map((s, i) => {
+      const sm = DH.sample(s.id); const founder = s.id === 'demo_founder_baseline';
+      const nm = founder ? L('Profil Uji Pendiri', 'Founder test profile') : s.name.replace(/\s*\(.*\)$/, '');
+      return `<a class="profile profile--${COLS[i % COLS.length]}" href="hasil.html?profil=${s.id}">
+        <span class="profile__pic">${PORTRAIT[s.id] ? `<img src="assets/art/people/${s.id}.jpg" width="640" height="640" alt="" loading="lazy" decoding="async">` : `<span class="profile__ava">${icon('compass')}</span>`}</span>
+        <span class="profile__body">${founder ? `<span class="profile__badge">${L('Uji Pendiri', 'Founder test')}</span>` : ''}<span class="profile__name">${esc(nm)}</span><span class="profile__meta">${esc(DH.gradeLabel(sm.bio.grade))}</span>
+        <span class="profile__label">${esc(DH.x(s, 'label'))}</span><span class="profile__tag">${esc(DH.x(s, 'tagline'))}</span>
+        <span class="profile__go">${L('Buka laporannya', 'Open the report')} →</span></span>
+      </a>`;
+    }).join('');
+  }
+
+  const PAL = [['#ffe27a', '#8a5200'], ['#ffb9a8', '#a1301c'], ['#b6ecc6', '#1d6b3a'], ['#b5dcff', '#1b4f8a']];
+  function paintMini() {
+    const q = DH.q('q01'); const qEl = document.querySelector('[data-mini-q]'); const oEl = document.querySelector('[data-mini-opts]');
+    if (!q || !qEl) return;
+    qEl.textContent = t(q.q);
+    const ics = (window.DH_OPT_ICON || {}).q01 || [];
+    const e = q.opts[2]; const dr = document.querySelector('[data-mini-drawer]');
+    if (dr) dr.innerHTML = `<p class="mini-drawer__h">${icon('rotate-ccw')}${L('Kartu C dibalik: apa maksudnya?', 'Card C turned over: what does it mean?')}</p><p>${esc(t(e.d.mean))}</p>`;
+    oEl.innerHTML = q.opts.slice(0, 4).map((o, i) => `<div class="mini-card${i === 2 ? ' is-on' : ''}" style="--tc:${PAL[i][0]};--ti:${PAL[i][1]}"><span class="mini-card__art">${icon(ics[i])}</span><b>${o.k}</b><span>${esc(t(o.t))}</span></div>`).join('');
+  }
+
+  function resume() {
+    const run = DH.run(), el = document.querySelector('[data-resume]'); if (!el) return;
+    if (run && run.order && run.order.length && !DH.result()) {
+      const n = Object.keys(run.answers || {}).filter(k => run.order.includes(k)).length;
+      el.hidden = false;
+      el.querySelector('[data-resume-text]').textContent = L(`Tes tersimpan: ${n} dari 30 jawaban. Lanjutkan dari soal terakhir.`, `Saved test: ${n} of 30 answers. Continue where you left off.`);
+    } else el.hidden = true;
+  }
+
+  function form() {
+    const f = document.getElementById('bio-form'); if (!f) return;
+    const $ = id => document.getElementById(id);
+    const grade = $('f-grade'), level = $('f-level'), dream = $('f-dream'), clear = f.querySelector('[data-clear]');
+    const fields = ['f-name', 'f-school', 'f-grade', 'f-level', 'f-dream'];
+    const draft = LS.get('dh_draft', null) || DH.bio();
+    if (draft) { $('f-name').value = draft.name || ''; $('f-school').value = draft.school || ''; if (draft.grade) grade.value = draft.grade; if (draft.level) level.value = draft.level; dream.value = draft.dream || ''; }
+    const count = () => { f.querySelector('[data-count]').textContent = `${dream.value.length}/300`; };
+    const dirty = () => { clear.hidden = !($('f-name').value || $('f-school').value || dream.value); };
+    const save = () => LS.set('dh_draft', { name: $('f-name').value.trim(), school: $('f-school').value.trim(), grade: grade.value, level: level.value, dream: dream.value.trim() });
+    grade.addEventListener('change', () => {
+      const g = grade.value;
+      level.value = ['7', '8', '9'].includes(g) ? 'SMP' : g === 'gap' ? 'Lainnya' : (level.value === 'SMK' ? 'SMK' : 'SMA');
+      save();
+    });
+    fields.forEach(id => $(id).addEventListener('input', () => { count(); dirty(); save(); }));
+    level.addEventListener('change', save);
+    clear.addEventListener('click', () => { f.reset(); grade.value = '12'; level.value = 'SMA'; LS.del('dh_draft'); count(); dirty(); clearErr(); $('f-name').focus(); });
+    count(); dirty();
+    const clearErr = () => { ['f-school', 'f-ok'].forEach(id => $(id).removeAttribute('aria-invalid')); $('e-school').textContent = ''; $('e-ok').textContent = ''; f.querySelector('[data-form-status]').textContent = ''; };
+    f.addEventListener('submit', e => {
+      e.preventDefault(); clearErr();
+      const errs = [];
+      if (!$('f-school').value.trim()) { $('f-school').setAttribute('aria-invalid', 'true'); $('e-school').textContent = L('Mohon isi nama asal sekolahmu terlebih dahulu.', 'Please write the name of your school first.'); errs.push('f-school'); }
+      if (!$('f-ok').checked) { $('f-ok').setAttribute('aria-invalid', 'true'); $('e-ok').textContent = L('Harap setujui pemberitahuan privasi data untuk melanjutkan.', 'Please agree to the data privacy note to continue.'); errs.push('f-ok'); }
+      const st = f.querySelector('[data-form-status]');
+      if (errs.length) { st.textContent = L(`${errs.length} isian perlu diperbaiki.`, `${errs.length} ${errs.length > 1 ? 'fields need' : 'field needs'} fixing.`); $(errs[0]).focus(); return; }
+      const bio = { name: $('f-name').value.trim() || L('Siswa Penjelajah', 'Explorer Student'), school: $('f-school').value.trim(), grade: grade.value, level: level.value, dream: dream.value.trim(), consent: true, at: Date.now() };
+      LS.set('dh_bio', bio); LS.del('dh_result');
+      st.textContent = L('Menyimpan identitas...', 'Saving your profile...');
+      const go = () => { location.href = 'tes.html'; };
+      if (window.DHDepart) window.DHDepart(bio, go); else go();
+    });
+  }
+
+  /* the hero speaks to a returning student: their lamps, and the way back to their voyage */
+  function heroShip() {
+    const hero = document.querySelector('.harbour'); if (!hero) return;
+    const run = DH.run(), res = DH.LS.get('dh_result', null);
+    const n = res ? 30 : run && run.answers ? Object.keys(run.answers).length : 0;
+    if (!n) return;
+    const note = hero.querySelector('.hero-notice'), sec = hero.querySelector('a.btn--secondary');
+    [note, sec].forEach(el => { if (el) { el.removeAttribute('data-en'); delete el.dataset.id; } });
+    if (note) note.textContent = res ? L('30 lampu menyala di kapalmu. Pelayaranmu sudah merapat.', 'All 30 lamps are lit on your ship. Your voyage has docked.')
+      : L(`Kapalmu sudah menyalakan ${n} dari 30 lampu.`, `Your ship has lit ${n} of 30 lamps.`);
+    if (sec) { sec.href = res ? 'hasil.html' : 'tes.html?lanjut=1'; sec.textContent = res ? L('Lihat hasil pelayaranmu', 'See your voyage results') : L(`Lanjutkan pelayaran (${n}/30)`, `Continue the voyage (${n}/30)`); }
+  }
+  function paint() { paintSamples(); paintMini(); resume(); heroShip(); }
+  document.addEventListener('DOMContentLoaded', () => { paint(); form(); });
+  document.addEventListener('dh:lang', paint);
+})();

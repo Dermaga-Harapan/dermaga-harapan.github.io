@@ -1,0 +1,1029 @@
+import { CHAPTERS } from '../data/assessmentData';
+import { COMPETENCIES } from '../data/competenciesMeta';
+import {
+  AssessmentResult,
+  CompetencyId,
+  CompetencyScore,
+  EvidencePoint,
+  SignalLevel,
+  UserProfile,
+  UserResponse,
+  CareerRecommendation,
+  LearningPreferenceResult,
+  CuratedPathwayItem,
+  CuratedPathwayRecommendations
+} from '../types';
+import { SPECIFIC_MAJORS } from '../data/recommendationsData';
+import { LEARNING_STYLES } from '../data/learningPreferencesData';
+import { CAREER_PATHWAYS } from '../data/careerPathwaysData';
+import { INDONESIAN_MAJORS_CATALOG, MajorCatalogItem } from '../data/indonesianMajorsCatalog';
+import {
+  buildHybridInsight,
+  buildParentSummary,
+  buildStageGuidance,
+  EVERYDAY_COMPETENCY_TRANSLATIONS,
+} from '../data/indonesianEducationGuidance';
+
+export function calculateAssessmentResult(
+  profile: UserProfile,
+  responses: UserResponse[]
+): AssessmentResult {
+  const competencyIds = Object.keys(COMPETENCIES) as CompetencyId[];
+
+  const rawScores: Record<CompetencyId, number> = {} as any;
+  const maxPossibleScores: Record<CompetencyId, number> = {} as any;
+  const maxAchievableScores: Record<CompetencyId, number> = {} as any;
+  const evidenceMap: Record<CompetencyId, EvidencePoint[]> = {} as any;
+
+  competencyIds.forEach((id) => {
+    rawScores[id] = 0;
+    maxPossibleScores[id] = 0;
+    maxAchievableScores[id] = 0;
+    evidenceMap[id] = [];
+  });
+
+  CHAPTERS.forEach((chap) => {
+    chap.questions.forEach((q) => {
+      const questionMax: Partial<Record<CompetencyId, number>> = {};
+      q.options.forEach((opt) => {
+        Object.entries(opt.weights).forEach(([cid, w]) => {
+          const compId = cid as CompetencyId;
+          const currentMax = questionMax[compId] || 0;
+          if ((w as number) > currentMax) {
+            questionMax[compId] = w as number;
+          }
+        });
+      });
+      Object.entries(questionMax).forEach(([cid, w]) => {
+        const compId = cid as CompetencyId;
+        maxPossibleScores[compId] = (maxPossibleScores[compId] || 0) + (w as number);
+      });
+    });
+  });
+
+  const questionMap = new Map<string, { q: any; chap: any }>();
+  CHAPTERS.forEach((chap) => {
+    chap.questions.forEach((q) => {
+      questionMap.set(q.id, { q, chap });
+    });
+  });
+
+  // Calculate max achievable score ONLY for the questions actually answered by the student
+  // This ensures unasked/unanswered questions are never penalized as zero or negative
+  competencyIds.forEach((cid) => {
+    let best = 0;
+    responses.forEach((resp) => {
+      const qData = questionMap.get(resp.questionId);
+      if (!qData) return;
+      let qBest = 0;
+      qData.q.options.forEach((opt: any) => {
+        if (opt.weights[cid] && (opt.weights[cid] as number) > qBest) {
+          qBest = opt.weights[cid] as number;
+        }
+      });
+      best += qBest;
+    });
+    maxAchievableScores[cid] = Math.max(best, 1);
+  });
+
+  // Probing metrics accumulator
+  const probingDimensionTotals: Record<string, number> = {
+    interest: 0,
+    ability: 0,
+    experience: 0,
+    thinking_style: 0,
+    learning_preference: 0,
+    curiosity: 0,
+    collaboration: 0,
+    adaptability: 0,
+    persistence: 0,
+    initiative: 0,
+    problem_solving: 0
+  };
+
+  let frequentContextCount = 0;
+  let occasionalContextCount = 0;
+  let rareContextCount = 0;
+  let uninterestedContextCount = 0;
+  let curiousContextCount = 0;
+
+  responses.forEach((resp) => {
+    const qData = questionMap.get(resp.questionId);
+    if (!qData) return;
+    const { q, chap } = qData;
+
+    // Track user-chosen probing reflection
+    // Decoupling: experience frequency vs exploratory curiosity vs tested ability
+    if (resp.probingContext === 'frequent' || resp.probingContext === 'proven') {
+      frequentContextCount++;
+      probingDimensionTotals.experience += 2;
+    } else if (resp.probingContext === 'occasional' || resp.probingContext === 'experience') {
+      occasionalContextCount++;
+      probingDimensionTotals.experience += 1;
+    } else if (resp.probingContext === 'rare') {
+      rareContextCount++;
+      probingDimensionTotals.experience += 0.5;
+    } else if (resp.probingContext === 'uninterested') {
+      uninterestedContextCount++;
+    } else if (resp.probingContext === 'curious' || resp.probingContext === 'curiosity') {
+      curiousContextCount++;
+      probingDimensionTotals.curiosity += 2;
+      probingDimensionTotals.interest += 1;
+    } else if (resp.probingContext === 'inspired') {
+      curiousContextCount++;
+      probingDimensionTotals.curiosity += 1;
+      probingDimensionTotals.collaboration += 1;
+    }
+
+    resp.selectedOptionIds.forEach((optId) => {
+      const opt = q.options.find((o: any) => o.id === optId);
+      if (!opt) return;
+
+      // Accumulate probing indicators from option
+      if (opt.indicators) {
+        Object.entries(opt.indicators).forEach(([indKey, indVal]) => {
+          if (probingDimensionTotals[indKey] !== undefined) {
+            probingDimensionTotals[indKey] += (indVal as number) || 0;
+          }
+        });
+      }
+
+      // Base weight represents chosen competency without distortion
+      Object.entries(opt.weights).forEach(([cid, w]) => {
+        const compId = cid as CompetencyId;
+        const weightNum = w as number;
+        rawScores[compId] = (rawScores[compId] || 0) + weightNum;
+
+        if ((w as number) >= 2) {
+          const promptText = q.contextPrompt || q.title || '';
+          evidenceMap[compId].push({
+            questionId: q.id,
+            chapterNumber: chap.id,
+            chapterTitle: chap.title,
+            scenarioTitle: q.title || '',
+            scenarioSnippet: promptText.length > 75 ? promptText.slice(0, 75) + '...' : promptText,
+            chosenLabel: opt.label || '',
+            signalImpact: `+${Math.round(weightNum)}`,
+            signalWeight: Math.round(weightNum),
+            competencyId: compId,
+          });
+        }
+      });
+    });
+  });
+
+  let maxUserRatio = 0;
+  competencyIds.forEach((id) => {
+    const raw = rawScores[id] || 0;
+    const achievable = maxAchievableScores[id] || 1;
+    const r = raw / achievable;
+    if (r > maxUserRatio) maxUserRatio = r;
+  });
+
+  const scores: Record<CompetencyId, CompetencyScore> = {} as any;
+  competencyIds.forEach((id) => {
+    const raw = rawScores[id] || 0;
+    const max = maxPossibleScores[id] || 1;
+    const achievable = maxAchievableScores[id] || 1;
+    const r = raw / achievable;
+
+    let normalized = 0;
+    if (maxUserRatio > 0 && r > 0) {
+      const scaled = (r / maxUserRatio) * 92;
+      normalized = Math.min(98, Math.max(10, Math.round(scaled + (r > 0.08 ? 3 : 0))));
+    }
+
+    let level: SignalLevel = 'untested';
+    const evidenceCount = (evidenceMap[id] || []).length;
+    if (evidenceCount === 0 || raw === 0) {
+      level = 'untested';
+    } else if (normalized >= 75) {
+      level = 'strong';
+    } else if (normalized >= 50) {
+      level = 'emerging';
+    } else if (normalized >= 25) {
+      level = 'exploring';
+    } else {
+      level = 'untested';
+    }
+
+    scores[id] = {
+      id,
+      competencyId: id,
+      rawScore: raw,
+      maxPossibleScore: max,
+      normalizedScore: normalized,
+      signalLevel: level,
+      level,
+      evidencePoints: evidenceMap[id] || [],
+    };
+  });
+
+  const sortedCompetencies = [...competencyIds]
+    .filter((id) => scores[id].rawScore > 0)
+    .sort((a, b) => scores[b].normalizedScore - scores[a].normalizedScore);
+
+  const topN = sortedCompetencies.slice(0, Math.min(4, sortedCompetencies.length));
+  
+  const dna = topN.map(id => {
+    const everyday = EVERYDAY_COMPETENCY_TRANSLATIONS[id];
+    return {
+      id,
+      name: everyday ? everyday.everydayName : COMPETENCIES[id].name,
+      name_en: everyday ? everyday.everydayName_en : (COMPETENCIES[id].name_en || COMPETENCIES[id].name),
+      description: everyday
+        ? everyday.dailyHabit
+        : "Jawabanmu menunjukkan kecenderungan kuat pada " + COMPETENCIES[id].shortDesc.toLowerCase(),
+      description_en: everyday
+        ? everyday.dailyHabit_en
+        : "Your responses show a strong natural tendency toward " + (COMPETENCIES[id].shortDesc_en || COMPETENCIES[id].shortDesc).toLowerCase()
+    };
+  });
+
+  const whatWeNotice = topN.slice(0, 3).map(id => {
+    if (id === 'social' || id === 'collaboration' || id === 'communication') {
+      return "Kamu terlihat sangat natural saat harus melibatkan orang lain dalam menghadapi situasi baru. Alih-alih bekerja sendiri di ruang tertutup, kamu memandang diskusi, pertukaran ide, dan empati sebagai kunci untuk menemukan solusi terbaik. Ini adalah fondasi luar biasa untuk kepemimpinan masa depan.";
+    }
+    if (id === 'analytical' || id === 'scientific' || id === 'curiosity') {
+      return "Kami melihat adanya dorongan kuat dari dirimu untuk selalu mencari tahu alasan terdalam di balik suatu fenomena. Kamu tidak mudah puas dengan jawaban di permukaan ('apa'), tetapi selalu ingin membongkar fakta untuk menemukan akar masalahnya ('kenapa' dan 'bagaimana').";
+    }
+    if (id === 'spatial' || id === 'creative') {
+      return "Kamu sangat bersinar ketika diberi kebebasan untuk membayangkan, merancang, atau menciptakan sesuatu yang sama sekali baru. Pilihan-pilihanmu menunjukkan gaya berpikir yang menolak pola usang, di mana kamu melihat setiap tantangan sebagai kanvas kosong untuk inovasi.";
+    }
+    if (id === 'systems' || id === 'structured' || id === 'problem_solving') {
+      return "Terdapat pola pikir yang sangat sistematis dalam caramu mengambil keputusan. Kamu memiliki kemampuan untuk melihat gambaran besar (helicopter view), namun tetap tajam dalam memecahnya menjadi langkah-langkah penyelesaian yang taktis dan terencana.";
+    }
+    if (id === 'quantitative') {
+      return "Angka, data, dan probabilitas tampaknya menjadi instrumen yang nyaman bagimu. Kamu secara naluriah tahu cara menggunakan metrik yang terukur untuk membuktikan asumsi, serta menyederhanakan situasi yang tampak berantakan menjadi lebih rasional.";
+    }
+    if (id === 'initiative' || id === 'adaptability' || id === 'persistence') {
+      return "Daya dorong internal (drive) yang kamu miliki sangat menonjol. Kamu tidak takut untuk mengambil langkah pertama meski risikonya ada, memiliki kelenturan saat rencana awal gagal, dan menunjukkan daya juang yang menolak untuk sekadar 'menyerah' pada keadaan.";
+    }
+    return "Pola unik yang kuat terlihat dalam pendekatanmu yang selalu mengedepankan " + COMPETENCIES[id].name.toLowerCase() + ". Ini memberimu perspektif spesial yang jarang dimiliki oleh orang pada umumnya.";
+  });
+
+  const whatWeNotice_en = topN.slice(0, 3).map(id => {
+    if (id === 'social' || id === 'collaboration' || id === 'communication') {
+      return "You appear very natural when engaging others in new challenges. Rather than working in isolation, you view dialogue, perspective-sharing, and empathy as the core keys to unlocking superior outcomes. This is an exceptional foundation for future leadership.";
+    }
+    if (id === 'analytical' || id === 'scientific' || id === 'curiosity') {
+      return "We observe a relentless drive to uncover the root mechanisms behind every phenomenon. You rarely settle for surface-level answers ('what'), consistently probing deeper to unpack underlying causal truths ('why' and 'how').";
+    }
+    if (id === 'spatial' || id === 'creative') {
+      return "You thrive when granted creative freedom to envision, conceptualize, and produce something novel. Your selections demonstrate an exploratory mindset that treats complex obstacles as open canvases for inventive iteration.";
+    }
+    if (id === 'systems' || id === 'structured' || id === 'problem_solving') {
+      return "There is a deeply methodical architecture to how you approach decisions. You retain an overarching helicopter view of systemic connections while dissecting goals into sharp, structured, and tactical milestones.";
+    }
+    if (id === 'quantitative') {
+      return "Numbers, empirical trends, and probabilities serve as your natural compass. You intuitively rely on measurable indicators to test assumptions, bringing rational clarity and order to ambiguous challenges.";
+    }
+    if (id === 'initiative' || id === 'adaptability' || id === 'persistence') {
+      return "Your internal proactive drive is unmistakable. You step forward even in the presence of uncertainty, pivot fluidly when initial approaches stall, and demonstrate gritty perseverance through adversity.";
+    }
+    return "A distinctive pattern emerges in your consistent prioritization of " + (COMPETENCIES[id].name_en || COMPETENCIES[id].name).toLowerCase() + ". This equips you with a refined lens that sets you apart.";
+  });
+  
+  const uniqueNotices = [...new Set(whatWeNotice)];
+  const uniqueNotices_en = [...new Set(whatWeNotice_en)];
+
+  let insight = "Banyak orang hanya mengandalkan satu cara baku dalam bekerja, tetapi pola jawabanmu memperlihatkan profil yang jauh lebih dinamis. Ketika situasinya mendesak atau menuntut sudut pandang baru, kamu secara intuitif mampu melepaskan 'zona nyaman' dan mengintegrasikan pendekatan yang berbeda secara mulus. Kemampuanmu menavigasi kompleksitas tanpa kehilangan arah adalah keunggulan nyata.";
+  let insight_en = "Many people rely on a single rigid playbook, but your pattern reveals an agile cognitive profile. When scenarios demand fresh angles, you naturally step out of comfort zones and integrate complementary methods seamlessly. Your poise navigating complexity without losing direction is a genuine asset.";
+
+  if (sortedCompetencies.indexOf('structured') < 4 && (sortedCompetencies.indexOf('creative') < 4 || sortedCompetencies.indexOf('spatial') < 4)) {
+    insight = "Kombinasi langka yang kami temukan: Kamu adalah seorang konseptor sekaligus perencana. Daya imajinasimu yang kaya (kreatif) diimbangi dengan kemampuan untuk menyusun tahapan nyatanya (terstruktur). Ide-idemu merupakan cetak biru bernas yang siap dieksplorasi lebih jauh.";
+    insight_en = "A rare synthesis: You are simultaneously an imaginative conceptor and a methodical planner. Your generative vision is grounded by the capacity to architect concrete execution phases. Your ideas are viable blueprints ready for impactful realization.";
+  } else if (sortedCompetencies.indexOf('social') < 4 && sortedCompetencies.indexOf('analytical') < 4) {
+    insight = "Ada harmoni luar biasa antara logika dan empatimu. Meski kamu terlihat sangat analitis dan mengutamakan fakta/data dalam membedah masalah, kamu tidak melupakan faktor kemanusiaan (human factor) di dalamnya. Kamu sadar bahwa sebaik apa pun sebuah sistem, ia tetap dijalankan oleh dan untuk manusia.";
+    insight_en = "There is exceptional harmony between your analytical logic and human empathy. While you dissect problems using empirical facts and structured rigor, you never overlook the human factors at play. You recognize that great systems succeed only through and for people.";
+  }
+
+  const growthEdgeId = sortedCompetencies.length > 5 ? sortedCompetencies[5] : (sortedCompetencies[0] || 'reflective');
+  const growthEdge = "Setiap orang senantiasa memiliki ruang untuk bertumbuh. Berdasarkan petamu, ada area yang sangat menarik untuk dieksplorasi di ranah " + (COMPETENCIES[growthEdgeId]?.name.toUpperCase() || 'PENGEMBANGAN DIRI') + ". \n\nIni bukan tentang menambal kelemahan, melainkan peluang memperluas cakrawala berpikir. Tantangan Eksplorasi: Luangkan waktu sejenak untuk mengamati atau membaca topik terkait area ini di luar kebiasaanmu sehari-hari.";
+  const growthEdge_en = "Every explorer has rich room for ongoing evolution. Based on your compass, an exciting growth arena lies within " + (COMPETENCIES[growthEdgeId]?.name_en?.toUpperCase() || COMPETENCIES[growthEdgeId]?.name.toUpperCase() || 'SELF-DEVELOPMENT') + ". \n\nThis is not about remediating a flaw, but expanding your cognitive horizon. Exploration Challenge: Dedicate moments to observe or read about topics in this area beyond your daily routines.";
+
+  const areasToExplore: string[] = [];
+  const areasToExplore_en: string[] = [];
+
+  if (topN.includes('creative') || topN.includes('spatial')) {
+    areasToExplore.push('Desain & Industri Kreatif');
+    areasToExplore_en.push('Design & Creative Industries');
+  }
+  if (topN.includes('communication') || topN.includes('social')) {
+    areasToExplore.push('Komunikasi, Riset Sosial & Kebijakan');
+    areasToExplore_en.push('Communications, Social Research & Policy');
+  }
+  if (topN.includes('quantitative') || topN.includes('systems') || topN.includes('leadership')) {
+    areasToExplore.push('Bisnis, Data & Tata Kelola');
+    areasToExplore_en.push('Business Strategy, Data & Governance');
+  }
+  if (topN.includes('systems') || topN.includes('problem_solving') || topN.includes('analytical')) {
+    areasToExplore.push('Teknologi Rekayasa & Komputasi');
+    areasToExplore_en.push('Engineering & Computational Systems');
+  }
+  if (topN.includes('scientific') || topN.includes('curiosity')) {
+    areasToExplore.push('Sains, Medis & Riset Hayati');
+    areasToExplore_en.push('Natural Sciences, Medicine & Life Research');
+  }
+  if (areasToExplore.length === 0) {
+    areasToExplore.push('Komunikasi & Relasi', 'Teknologi Informasi', 'Sains & Lingkungan');
+    areasToExplore_en.push('Communications & Relations', 'Information Technology', 'Science & Environment');
+  }
+
+  // 1. Learning Preference calculation (Point 4)
+  const q10Resp = responses.find(r => r.questionId === 'q10');
+  let learningOptionIndex = 0;
+  if (q10Resp && q10Resp.selectedOptionIds.length > 0) {
+    const selectedOptId = q10Resp.selectedOptionIds[0];
+    const match = selectedOptId.match(/opt(\d+)/);
+    if (match) {
+      learningOptionIndex = parseInt(match[1], 10);
+    }
+  }
+  const learningStyleData = LEARNING_STYLES[learningOptionIndex] || LEARNING_STYLES[0];
+  const learningPreference: LearningPreferenceResult = {
+    optionId: `q10_opt${learningOptionIndex}`,
+    label: learningStyleData.label,
+    label_en: learningStyleData.label_en,
+    title: learningStyleData.title,
+    title_en: learningStyleData.title_en,
+    primaryMode: learningStyleData.primaryMode,
+    primaryMode_en: learningStyleData.primaryMode_en,
+    shortDescription: learningStyleData.shortDescription,
+    shortDescription_en: learningStyleData.shortDescription_en,
+    studyTips: learningStyleData.studyTips,
+    studyTips_en: learningStyleData.studyTips_en,
+    reflectiveNote: learningStyleData.reflectiveNote,
+    reflectiveNote_en: learningStyleData.reflectiveNote_en,
+    workActivityAlignment: learningStyleData.workActivityAlignment,
+    workActivityAlignment_en: learningStyleData.workActivityAlignment_en,
+  };
+
+  // 2. Comprehensive Indonesian Majors Scoring & Multi-Tier Explorative Recommendations
+  const chosenTagsSet = new Set<string>();
+  let teachingMentoringSignals = 0;
+  let indonesianCultureLiteratureSignals = 0;
+  let worldLiteratureGeneralSignals = 0;
+  let computingSoftwareSignals = 0;
+  let socialPolicySignals = 0;
+  let environmentGeospatialSignals = 0;
+
+  responses.forEach((resp) => {
+    const qData = questionMap.get(resp.questionId);
+    if (!qData) return;
+    resp.selectedOptionIds.forEach((optId) => {
+      const opt = qData.q.options.find((o: any) => o.id === optId);
+      if (opt?.tags && Array.isArray(opt.tags)) {
+        opt.tags.forEach((t: string) => chosenTagsSet.add(t));
+      }
+
+      // 1) Teaching, mentoring, guiding, explaining (Pedagogical focus):
+      if (
+        opt?.tags?.some((t: string) => ['educator', 'mentor', 'teaching', 'pedagogy'].includes(t)) ||
+        (resp.questionId === 'q04' && opt?.id.endsWith('opt7')) ||
+        (resp.questionId === 'q17' && (opt?.id.endsWith('opt0') || opt?.id.endsWith('opt2') || opt?.id.endsWith('opt6'))) ||
+        (resp.questionId === 'q18' && opt?.id.endsWith('opt4')) ||
+        (resp.questionId === 'q30' && opt?.id.endsWith('opt6'))
+      ) {
+        teachingMentoringSignals += 1.5;
+      }
+
+      // 2) Indonesian language, national literature, local writing, cultural narratives:
+      if (
+        opt?.tags?.some((t: string) => ['indonesian_literature', 'indonesian_literary_canon', 'cerita_budaya_id', 'reflective'].includes(t)) ||
+        (resp.questionId === 'q01' && opt?.id.endsWith('opt6')) ||
+        (resp.questionId === 'q05' && opt?.id.endsWith('opt6')) ||
+        (resp.questionId === 'q21' && (opt?.id.endsWith('opt3') || opt?.id.endsWith('opt6')))
+      ) {
+        indonesianCultureLiteratureSignals += 1.5;
+      }
+
+      // 3) General world literature, cross-cultural comparative texts, creative storytelling:
+      if (
+        opt?.tags?.some((t: string) => ['world_literature', 'narrative_translation', 'cross_cultural_analysis', 'creative', 'curiosity'].includes(t)) ||
+        (resp.questionId === 'q03' && (opt?.id.endsWith('opt2') || opt?.id.endsWith('opt6'))) ||
+        (resp.questionId === 'q26' && opt?.id.endsWith('opt4')) ||
+        (resp.questionId === 'q29' && opt?.id.endsWith('opt3'))
+      ) {
+        worldLiteratureGeneralSignals += 1.2;
+      }
+
+      // 4) Computing, software, algorithmic thinking, and digital systems:
+      if (
+        opt?.tags?.some((t: string) => ['software', 'algorithms', 'software_architecture', 'algorithmic_thinking', 'ai_engineering', 'decomposition', 'data_integrity', 'pure_computation', 'formal_logic'].includes(t)) ||
+        (resp.questionId === 'q01' && opt?.id.endsWith('opt4')) ||
+        (resp.questionId === 'q02' && (opt?.id.endsWith('opt0') || opt?.id.endsWith('opt4'))) ||
+        (resp.questionId === 'q28' && opt?.id.endsWith('opt2'))
+      ) {
+        computingSoftwareSignals += 1.5;
+      }
+
+      // 5) Social structures, public policy, governance, diplomacy:
+      if (
+        opt?.tags?.some((t: string) => ['public_policy', 'governance', 'diplomacy', 'social_structures', 'sociology', 'legal_reasoning'].includes(t)) ||
+        (resp.questionId === 'q01' && opt?.id.endsWith('opt3')) ||
+        (resp.questionId === 'q03' && opt?.id.endsWith('opt3')) ||
+        (resp.questionId === 'q05' && opt?.id.endsWith('opt3')) ||
+        (resp.questionId === 'q19' && opt?.id.endsWith('opt0'))
+      ) {
+        socialPolicySignals += 1.5;
+      }
+
+      // 6) Environmental, geospatial, earth, and planetary systems:
+      if (
+        opt?.tags?.some((t: string) => ['environment', 'geography', 'sustainability', 'spatial_gis', 'ecology', 'nature', 'conservation'].includes(t)) ||
+        (resp.questionId === 'q01' && opt?.id.endsWith('opt5')) ||
+        (resp.questionId === 'q05' && opt?.id.endsWith('opt7')) ||
+        (resp.questionId === 'q14' && opt?.id.endsWith('opt3'))
+      ) {
+        environmentGeospatialSignals += 1.5;
+      }
+    });
+  });
+
+  const rankedIndonesianMajors: CuratedPathwayItem[] = INDONESIAN_MAJORS_CATALOG.map((m) => {
+    // 1) Primary Competency Alignment (focusing on student's leading strength in this major)
+    const primaryScores = m.primaryCompetencies.map((cid) => scores[cid]?.normalizedScore || 0);
+    const sortedPrim = [...primaryScores].sort((a, b) => b - a);
+    const bestPrim = sortedPrim[0] || 0;
+    const secondPrim = sortedPrim[1] || 0;
+    const thirdPrim = sortedPrim[2] || 0;
+    const primaryFitScore = (bestPrim * 0.55) + (secondPrim * 0.30) + (thirdPrim * 0.15);
+
+    // 2) Secondary Competency Alignment
+    const secondaryScores = (m.secondaryCompetencies || []).map((cid) => scores[cid]?.normalizedScore || 0);
+    const secondaryFitScore = secondaryScores.length > 0
+      ? secondaryScores.reduce((a, b) => a + b, 0) / secondaryScores.length
+      : primaryFitScore * 0.75;
+
+    // 3) Category & SubCluster Psychological Alignment (15% weight)
+    let domainDimensionScore = 50;
+    if (m.category === 'Saintek') {
+      domainDimensionScore = (
+        (scores.analytical?.normalizedScore || 0) * 0.3 +
+        (scores.systems?.normalizedScore || 0) * 0.25 +
+        (scores.scientific?.normalizedScore || 0) * 0.25 +
+        (scores.quantitative?.normalizedScore || 0) * 0.2
+      );
+    } else if (m.category === 'Soshum') {
+      domainDimensionScore = (
+        (scores.social?.normalizedScore || 0) * 0.35 +
+        (scores.communication?.normalizedScore || 0) * 0.25 +
+        (scores.leadership?.normalizedScore || 0) * 0.2 +
+        (scores.collaboration?.normalizedScore || 0) * 0.2
+      );
+    } else if (m.category === 'Kependidikan & Seni') {
+      domainDimensionScore = (
+        (scores.creative?.normalizedScore || 0) * 0.35 +
+        (scores.communication?.normalizedScore || 0) * 0.25 +
+        (scores.social?.normalizedScore || 0) * 0.2 +
+        (scores.reflective?.normalizedScore || 0) * 0.2
+      );
+    } else if (m.category === 'Vokasi') {
+      domainDimensionScore = (
+        (scores.structured?.normalizedScore || 0) * 0.3 +
+        (scores.problem_solving?.normalizedScore || 0) * 0.3 +
+        (scores.adaptability?.normalizedScore || 0) * 0.2 +
+        (scores.persistence?.normalizedScore || 0) * 0.2
+      );
+    } else if (m.category === 'Lintas Disiplin') {
+      domainDimensionScore = (
+        (scores.analytical?.normalizedScore || 0) * 0.25 +
+        (scores.systems?.normalizedScore || 0) * 0.25 +
+        (scores.reflective?.normalizedScore || 0) * 0.25 +
+        (scores.adaptability?.normalizedScore || 0) * 0.25
+      );
+    }
+
+    // 4) Probing Context Synergy (up to +6 points)
+    let probingSynergy = 0;
+    if (frequentContextCount >= 3 && primaryFitScore >= 50) {
+      probingSynergy += 3;
+    }
+    if ((occasionalContextCount + frequentContextCount) >= 3 && (m.category === 'Vokasi' || m.subCluster.includes('Teknik') || m.subCluster.includes('Seni') || m.subCluster.includes('Kedokteran') || m.subCluster.includes('Pertanian'))) {
+      probingSynergy += 3.5;
+    }
+    if (curiousContextCount >= 3 && (m.category === 'Kependidikan & Seni' || m.id.includes('biotek') || m.id.includes('pwk') || m.id.includes('lingkungan') || m.subCluster.includes('Kehutanan') || m.id.includes('digital'))) {
+      probingSynergy += 3.5;
+    }
+
+    // 5) Direct Probing Tag Alignment (up to +5 points)
+    let tagMatches = 0;
+    m.probingTags.forEach((t) => {
+      if (chosenTagsSet.has(t)) tagMatches++;
+    });
+    let tagSynergy = Math.min(5, tagMatches * 1.5);
+
+    // 6) Nuanced Literature & Language Holistic Differentiation:
+    let literatureSynergy = 0;
+    if (m.id === 'edu_pend_bhs_asing') {
+      if (teachingMentoringSignals > 0) {
+        literatureSynergy += Math.min(5, teachingMentoringSignals * 1.5);
+      }
+    } else if (m.id === 'hum_sastra_indonesia') {
+      if (indonesianCultureLiteratureSignals > 0) {
+        literatureSynergy += Math.min(5, indonesianCultureLiteratureSignals * 1.5);
+      }
+    } else if (m.id === 'hum_sastra') {
+      if (worldLiteratureGeneralSignals > 0) {
+        literatureSynergy += Math.min(4, worldLiteratureGeneralSignals * 1.2);
+      }
+    }
+
+    let clusterSignalSynergy = 0;
+    if (m.disciplineCluster.includes('Komputer') || m.disciplineCluster.includes('Teknologi Informasi')) {
+      if (computingSoftwareSignals > 0) {
+        clusterSignalSynergy += Math.min(6, computingSoftwareSignals * 1.5);
+      }
+    } else if (m.disciplineCluster.includes('Sosial') || m.disciplineCluster.includes('Politik') || m.disciplineCluster.includes('Hukum')) {
+      if (socialPolicySignals > 0) {
+        clusterSignalSynergy += Math.min(5, socialPolicySignals * 1.2);
+      }
+    } else if (m.disciplineCluster.includes('Bahasa') || m.disciplineCluster.includes('Sastra') || m.disciplineCluster.includes('Linguistik')) {
+      if (indonesianCultureLiteratureSignals > 0 || worldLiteratureGeneralSignals > 0) {
+        clusterSignalSynergy += Math.min(5, (indonesianCultureLiteratureSignals + worldLiteratureGeneralSignals) * 1.2);
+      }
+    } else if (m.disciplineCluster.includes('Lingkungan') || m.disciplineCluster.includes('Geografi') || m.disciplineCluster.includes('Kebumian')) {
+      if (environmentGeospatialSignals > 0) {
+        clusterSignalSynergy += Math.min(6, environmentGeospatialSignals * 1.5);
+      }
+    }
+
+    // Composite Weighted Fit Score (normalized smoothly to realistic 35-98% range)
+    const baseWeightedFit = (primaryFitScore * 0.60) + (secondaryFitScore * 0.25) + (domainDimensionScore * 0.15);
+    const rawMatch = baseWeightedFit + probingSynergy + tagSynergy + literatureSynergy + clusterSignalSynergy;
+    const calculatedMatchScore = Math.min(98, Math.max(35, Math.round(rawMatch)));
+
+    // Generate contextual reason tied to user answers
+    const topCompNamesId = m.primaryCompetencies
+      .slice(0, 2)
+      .map((c) => COMPETENCIES[c]?.name || c)
+      .join(' dan ');
+    const topCompNamesEn = m.primaryCompetencies
+      .slice(0, 2)
+      .map((c) => COMPETENCIES[c]?.name_en || COMPETENCIES[c]?.name || c)
+      .join(' and ');
+
+    let matchReason = `Pola jawabanmu memperlihatkan kekuatan dominan pada ${topCompNamesId}. Disiplin ${m.name} (${m.subCluster}) menyediakan wadah belajar yang sangat tepat untuk mengaplikasikan cara berpikirmu ini secara terarah menuju karier masa depan.`;
+    let matchReason_en = `Your responses demonstrate prominent strengths in ${topCompNamesEn}. The ${m.name_en} curriculum within ${m.subCluster_en} provides an optimal learning environment to apply these cognitive instincts toward meaningful real-world challenges.`;
+
+    if (m.id === 'hum_sastra') {
+      matchReason = `Pola jawabanmu memperlihatkan apresiasi tinggi terhadap kesusastraan, cerita, pemaknaan teks, dan wawasan lintas budaya dunia tanpa membatasi pada satu bahasa asing tertentu. Disiplin Sastra menyediakan wadah komprehensif untuk mengeksplorasi estetika bahasa dan peradaban global.`;
+      matchReason_en = `Your responses demonstrate a strong appreciation for world literature, narrative hermeneutics, and cross-cultural perspectives without restricting you to a single foreign language. The general Literature discipline provides a comprehensive platform for aesthetic and global civilizational inquiry.`;
+    } else if (m.id === 'hum_sastra_indonesia') {
+      matchReason = `Pola jawabanmu menunjukkan ketertarikan pada kekayaan bahasa, tradisi menulis cerita, dan karya sastra Indonesia. Disiplin Sastra Indonesia (Sasindo) menjadi wahana tepat untuk mengasah kepekaan narasi dan pemahaman budaya tanah air.`;
+      matchReason_en = `Your responses reflect deep interest in Indonesian linguistics, storytelling, and national literature. Indonesian Literature (Sasindo) provides an authentic environment to nurture your narrative sensitivity and national cultural insight.`;
+    } else if (m.id === 'edu_pend_bhs_asing') {
+      matchReason = `Pola jawabanmu memperlihatkan kombinasi kecakapan komunikasi berbahasa dan dorongan alami untuk menjelaskan serta mendampingi orang lain belajar. Disiplin Pendidikan Bahasa Asing menyediakan ruang belajar yang tepat untuk memadukan kemahiran bahasa dengan seni mendidik.`;
+      matchReason_en = `Your responses reflect a strong combination of language communication skills and a natural inclination to explain, mentor, and guide others. Foreign Language Education offers the ideal platform to unite linguistic proficiency with pedagogical leadership.`;
+    }
+
+    const supportingProfileDimensions = [
+      COMPETENCIES[m.primaryCompetencies[0]]?.name || 'Penalaran Utama',
+      m.primaryCompetencies[1] ? (COMPETENCIES[m.primaryCompetencies[1]]?.name || 'Analisis Pendukung') : 'Pola Berpikir Kritis',
+      'Refleksi & Konfirmasi Probing Pilihan'
+    ];
+
+    const supportingProfileDimensions_en = [
+      COMPETENCIES[m.primaryCompetencies[0]]?.name_en || 'Primary Strength',
+      m.primaryCompetencies[1] ? (COMPETENCIES[m.primaryCompetencies[1]]?.name_en || 'Complementary Skill') : 'Critical Inquiry',
+      'Probing Reflection Signals'
+    ];
+
+    const reflectiveDisclaimer = 'Rekomendasi ini adalah pintu masuk eksplorasi awal berdasarkan pola responmu saat ini, bukan keputusan final mengenai masa depanmu. Tetaplah terbuka untuk terus belajar dan menemukan hal baru!';
+    const reflectiveDisclaimer_en = 'This recommendation serves as an initial exploratory doorway based on your current response patterns, not a definitive decree on your life direction. Stay curious, adaptable, and open to continuous discovery!';
+
+    return {
+      tier: 'primary' as const,
+      tierLabel: 'Rekomendasi 1 — Kesesuaian Utama (Primary Fit)',
+      tierLabel_en: 'Recommendation 1 — Primary Fit',
+      tierDescription: 'Jurusan yang paling dekat dengan kombinasi minat, pola berpikir, dan kemampuan yang kamu tunjukkan.',
+      tierDescription_en: 'The academic major aligning closest with your dominant combination of interests, cognitive habits, and demonstrated abilities.',
+      majorName: m.name,
+      majorName_en: m.name_en,
+      category: m.category,
+      category_en: m.category_en,
+      disciplineCluster: m.disciplineCluster,
+      disciplineCluster_en: m.disciplineCluster_en,
+      cluster: m.subCluster,
+      cluster_en: m.subCluster_en,
+      whatIsStudied: m.whatIsStudied,
+      whatIsStudied_en: m.whatIsStudied_en,
+      topInstitutions: m.topInstitutions,
+      matchScore: calculatedMatchScore,
+      matchReason,
+      matchReason_en,
+      supportingProfileDimensions,
+      supportingProfileDimensions_en,
+      developedCompetencies: m.keyCompetenciesDeveloped,
+      developedCompetencies_en: m.keyCompetenciesDeveloped_en,
+      careerOpportunities: m.careerOpportunities,
+      careerOpportunities_en: m.careerOpportunities_en,
+      thingsToExplore: m.thingsToExplore,
+      thingsToExplore_en: m.thingsToExplore_en,
+      reflectiveDisclaimer,
+      reflectiveDisclaimer_en
+    };
+  }).sort((a, b) => b.matchScore - a.matchScore);
+
+  // 1) Primary Fit: Highest score overall
+  const primaryMajorRaw = rankedIndonesianMajors[0];
+  const primaryFit: CuratedPathwayItem = {
+    ...primaryMajorRaw,
+    tier: 'primary',
+    tierLabel: 'Rekomendasi 1 — Kesesuaian Utama',
+    tierLabel_en: 'Recommendation 1 — Primary Fit',
+    tierDescription: 'Jurusan yang paling dekat dengan kombinasi minat, pola berpikir, dan kemampuan yang kamu tunjukkan.',
+    tierDescription_en: 'The major aligning closest with your dominant combination of interests, cognitive habits, and demonstrated abilities.'
+  };
+
+  // 2) Alternative Pathway: Cross-disciplinary candidate from a DIFFERENT category or distinct cluster
+  const alternativeCandidate = rankedIndonesianMajors.find(
+    (m) => m.category !== primaryFit.category && m.cluster !== primaryFit.cluster && m.majorName !== primaryFit.majorName
+  ) || rankedIndonesianMajors.find(
+    (m) => m.category !== primaryFit.category && m.majorName !== primaryFit.majorName
+  ) || rankedIndonesianMajors.find(
+    (m) => m.cluster !== primaryFit.cluster && m.majorName !== primaryFit.majorName
+  ) || rankedIndonesianMajors[1];
+
+  const altTopCompNamesId = (INDONESIAN_MAJORS_CATALOG.find(x => x.name === alternativeCandidate.majorName)?.primaryCompetencies || [])
+    .slice(0, 2)
+    .map((c) => COMPETENCIES[c]?.name || c)
+    .join(' serta ');
+  const altTopCompNamesEn = (INDONESIAN_MAJORS_CATALOG.find(x => x.name === alternativeCandidate.majorName)?.primaryCompetencies || [])
+    .slice(0, 2)
+    .map((c) => COMPETENCIES[c]?.name_en || COMPETENCIES[c]?.name || c)
+    .join(' and ');
+
+  const alternativePathway: CuratedPathwayItem = {
+    ...alternativeCandidate,
+    tier: 'alternative',
+    tierLabel: 'Rekomendasi 2 — Jalur Alternatif',
+    tierLabel_en: 'Recommendation 2 — Alternative Pathway',
+    tierDescription: 'Jurusan dari rumpun disiplin yang berbeda yang tetap memiliki hubungan kuat dengan profil kemampuanmu.',
+    tierDescription_en: 'A major from a distinctly different discipline that nonetheless shares deep synergy with your secondary strengths.',
+    matchReason: `Sebagai jalur lintas disiplin dari rumpun ${alternativeCandidate.category}, jurusan ${alternativeCandidate.majorName} memanfaatkan kekuatan pendukungmu pada ${altTopCompNamesId}. Memilih jalur ini memungkinkanmu mengombinasikan keunggulan analitis/kreatif dengan pemahaman multidimensi yang bernilai tinggi di dunia kerja.`,
+    matchReason_en: `As a cross-disciplinary pathway from the ${alternativeCandidate.category_en} discipline, ${alternativeCandidate.majorName_en} leverages your secondary strengths in ${altTopCompNamesEn}. Choosing this path lets you combine your cognitive foundation with multi-sector agility highly prized by top employers.`
+  };
+
+  // 3) Exploratory Pathway: Emerging, interdisciplinary, or applied vocational pathway
+  const exploratoryCandidate = rankedIndonesianMajors.find(
+    (m) =>
+      m.majorName !== primaryFit.majorName &&
+      m.majorName !== alternativePathway.majorName &&
+      m.cluster !== primaryFit.cluster &&
+      m.cluster !== alternativePathway.cluster &&
+      (m.category === 'Vokasi' ||
+       m.cluster.includes('Arsitektur') ||
+       m.cluster.includes('Kehutanan') ||
+       m.cluster.includes('Pertanian') ||
+       m.cluster.includes('Pendidikan') ||
+       m.cluster.includes('Seni') ||
+       m.majorName.toLowerCase().includes('biotek') ||
+       m.majorName.toLowerCase().includes('digital') ||
+       m.majorName.toLowerCase().includes('lingkungan') ||
+       m.majorName.toLowerCase().includes('kebakaran') ||
+       m.majorName.toLowerCase().includes('pangan') ||
+       m.majorName.toLowerCase().includes('agro'))
+  ) || rankedIndonesianMajors.find(
+    (m) =>
+      m.majorName !== primaryFit.majorName &&
+      m.majorName !== alternativePathway.majorName &&
+      (m.category === 'Vokasi' || m.category !== primaryFit.category)
+  ) || rankedIndonesianMajors.find(
+    (m) => m.majorName !== primaryFit.majorName && m.majorName !== alternativePathway.majorName
+  ) || rankedIndonesianMajors[2];
+
+  const expTopCompNamesId = (INDONESIAN_MAJORS_CATALOG.find(x => x.name === exploratoryCandidate.majorName)?.primaryCompetencies || [])
+    .slice(0, 2)
+    .map((c) => COMPETENCIES[c]?.name || c)
+    .join(' dan ');
+  const expTopCompNamesEn = (INDONESIAN_MAJORS_CATALOG.find(x => x.name === exploratoryCandidate.majorName)?.primaryCompetencies || [])
+    .slice(0, 2)
+    .map((c) => COMPETENCIES[c]?.name_en || COMPETENCIES[c]?.name || c)
+    .join(' and ');
+
+  const exploratoryPathway: CuratedPathwayItem = {
+    ...exploratoryCandidate,
+    tier: 'exploratory',
+    tierLabel: 'Rekomendasi 3 — Jalur Eksplorasi',
+    tierLabel_en: 'Recommendation 3 — Exploratory Pathway',
+    tierDescription: 'Jurusan yang mungkin belum terpikirkan olehmu, tetapi memiliki keterkaitan erat dengan potensi tersembunyi atau pola jawaban tertentu.',
+    tierDescription_en: 'A pathway you might not have previously considered, yet possesses profound synergy with your latent potentials and response patterns.',
+    matchReason: `Jalur eksplorasi ini dirancang berdasarkan rasa ingin tahu dan kelenturan belajarmu. Jurusan ${exploratoryCandidate.majorName} (${exploratoryCandidate.category}) di bidang ${exploratoryCandidate.cluster} membuka kesempatan karier aplikatif masa depan yang memadukan ${expTopCompNamesId}.`,
+    matchReason_en: `This exploratory pathway is designed around your intellectual curiosity and cognitive flexibility. Majoring in ${exploratoryCandidate.majorName_en} (${exploratoryCandidate.category_en}) within ${exploratoryCandidate.cluster_en} unlocks applied future-facing careers integrating ${expTopCompNamesEn}.`
+  };
+
+  const curatedPathways: CuratedPathwayRecommendations = {
+    primaryFit,
+    alternativePathway,
+    exploratoryPathway
+  };
+
+  // 3. Career Pathways calculation with Primary Major Alignment & 3-Tier Multi-Pathway Prioritization
+  const scoredCareers = CAREER_PATHWAYS.map((cp) => {
+    let totalScore = 0;
+    cp.relevantCompetencies.forEach((cid) => {
+      totalScore += scores[cid]?.normalizedScore || 0;
+    });
+    const avgScore = totalScore / (cp.relevantCompetencies.length || 1);
+
+    // Check synergy with top DNA competencies
+    let synergyBonus = 0;
+    topN.forEach((topId) => {
+      if (cp.relevantCompetencies.includes(topId)) {
+        synergyBonus += 4;
+      }
+    });
+
+    // Check alignment with primary curated major fit
+    let majorAlignmentBonus = 0;
+    const primCluster = primaryFit?.disciplineCluster || '';
+    const primMajorName = (primaryFit?.majorName || '').toLowerCase();
+
+    // 1. Direct supporting major presence in this career
+    const hasDirectMajor = cp.supportingMajors.some((sm) => {
+      const sName = sm.majorName.toLowerCase();
+      return primMajorName.includes(sName) || sName.includes(primMajorName);
+    });
+    if (hasDirectMajor) {
+      majorAlignmentBonus += 15;
+    }
+
+    // 2. Discipline cluster alignment
+    if (primCluster.includes('Bahasa') || primCluster.includes('Sastra') || primCluster.includes('Linguistik')) {
+      if (cp.id === 'career_language_media') majorAlignmentBonus += 25;
+      else if (cp.id === 'career_people_ops') majorAlignmentBonus -= 12; // Prevent HR from displacing language/media
+    } else if (primCluster.includes('Komputer') || primCluster.includes('Teknologi Informasi')) {
+      if (cp.id === 'career_data_ai') majorAlignmentBonus += 22;
+      else if (cp.id === 'career_creative_experience') majorAlignmentBonus += 12;
+    } else if (primCluster.includes('Lingkungan') || primCluster.includes('Geografi') || primCluster.includes('Kebumian')) {
+      if (cp.id === 'career_urban_environment') majorAlignmentBonus += 25;
+    } else if (primCluster.includes('Ekonomi') || primCluster.includes('Bisnis') || primCluster.includes('Manajemen')) {
+      if (cp.id === 'career_fintech_strategy') majorAlignmentBonus += 25;
+    } else if (primCluster.includes('Kesehatan') || primCluster.includes('Kedokteran') || primCluster.includes('Hayati') || primCluster.includes('Pertanian')) {
+      if (cp.id === 'career_health_tech') majorAlignmentBonus += 25;
+    } else if (primCluster.includes('Seni') || primCluster.includes('Desain')) {
+      if (cp.id === 'career_creative_experience') majorAlignmentBonus += 25;
+    } else if (primCluster.includes('Hukum') || primCluster.includes('Sosial') || primCluster.includes('Politik') || primCluster.includes('Tata Kelola')) {
+      if (cp.id === 'career_public_policy') majorAlignmentBonus += 25;
+    } else if (primCluster.includes('Psikologi') || primCluster.includes('Perilaku')) {
+      if (cp.id === 'career_people_ops') majorAlignmentBonus += 25;
+    } else if (primCluster.includes('Teknik') || primCluster.includes('Rekayasa')) {
+      if (cp.id === 'career_urban_environment' || cp.id === 'career_data_ai') majorAlignmentBonus += 16;
+    } else if (primCluster.includes('Alam') || primCluster.includes('Matematika')) {
+      if (cp.id === 'career_data_ai') majorAlignmentBonus += 20;
+      else if (cp.id === 'career_health_tech') majorAlignmentBonus += 14;
+    }
+
+    const matchScore = Math.min(99, Math.max(30, Math.round(avgScore + synergyBonus + majorAlignmentBonus)));
+
+    return {
+      id: cp.id,
+      title: cp.title,
+      title_en: cp.title_en || cp.title,
+      cluster: cp.cluster,
+      cluster_en: cp.cluster_en || cp.cluster,
+      icon: cp.icon,
+      headline: cp.headline,
+      headline_en: cp.headline_en || cp.headline,
+      exploratoryReason: cp.exploratoryReason,
+      exploratoryReason_en: cp.exploratoryReason_en || cp.exploratoryReason,
+      coreCompetencies: cp.coreCompetencies,
+      coreCompetencies_en: cp.coreCompetencies_en || cp.coreCompetencies,
+      workStyleAndEnvironment: cp.workStyleAndEnvironment,
+      workStyleAndEnvironment_en: cp.workStyleAndEnvironment_en || cp.workStyleAndEnvironment,
+      supportingMajors: cp.supportingMajors,
+      alternativePathways: cp.alternativePathways,
+      alternativePathways_en: cp.alternativePathways_en || cp.alternativePathways,
+      matchScore
+    };
+  });
+
+  const sortedCareers: CareerRecommendation[] = scoredCareers.sort((a, b) => b.matchScore - a.matchScore).slice(0, 3);
+
+  // Categorized specific majors for the multi-cluster catalog section
+  const recommendedSaintek = rankedIndonesianMajors
+    .filter((m) => m.category === 'Saintek')
+    .slice(0, 3)
+    .map((m) => ({ id: m.majorName, name: m.majorName, name_en: m.majorName_en, matchScore: m.matchScore }));
+
+  const recommendedSoshum = rankedIndonesianMajors
+    .filter((m) => m.category === 'Soshum')
+    .slice(0, 3)
+    .map((m) => ({ id: m.majorName, name: m.majorName, name_en: m.majorName_en, matchScore: m.matchScore }));
+
+  const recommendedInterdisciplinary = rankedIndonesianMajors
+    .filter((m) => m.category === 'Kependidikan & Seni' || m.category === 'Vokasi' || m.category === 'Lintas Disiplin')
+    .slice(0, 3)
+    .map((m) => ({ id: m.majorName, name: m.majorName, name_en: m.majorName_en, matchScore: m.matchScore }));
+
+  // 4. Individual SWOT Analysis Generation (Section 9)
+  const swotStrengths = topN.slice(0, 3).map((cid) => {
+    const comp = COMPETENCIES[cid];
+    const evPoints = evidenceMap[cid] || [];
+    const evQids = [...new Set(evPoints.map((e) => e.questionId))].slice(0, 3);
+    const chosenLabels = evPoints.slice(0, 2).map((e) => `"${e.chosenLabel}"`).join(', ');
+
+    return {
+      title: `${comp.name}`,
+      title_en: `${comp.name_en || comp.name}`,
+      explanation: `Jawabanmu menunjukkan kecenderungan kuat pada ${comp.shortDesc.toLowerCase()} Hal ini terlihat konsisten dari caramu memilih pendekatan saat menghadapi situasi baru atau pemecahan masalah.`,
+      explanation_en: `Your responses demonstrate a strong and natural inclination toward ${(comp.shortDesc_en || comp.shortDesc).toLowerCase()} This pattern appeared consistently when evaluating new scenarios or problem-solving approaches.`,
+      evidence: evQids.length > 0 ? evQids : ['q01', 'q07'],
+      development_action: `Dasar analisis: Terpilih pada ${chosenLabels || 'sejumlah pertanyaan'}. Saran pengembangan: Manfaatkan kekuatan ini sebagai jangkar utama dalam proyek mandiri maupun peran tim.`,
+      development_action_en: `Analytical basis: Observed across multiple scenario choices. Growth advice: Leverage this competency as your primary anchor in projects and team responsibilities.`
+    };
+  });
+
+  // Weaknesses (Constructive Areas to Grow / Untested Aspects)
+  const lowestCompetencies = [...competencyIds]
+    .filter((id) => !topN.includes(id))
+    .sort((a, b) => scores[a].normalizedScore - scores[b].normalizedScore);
+
+  const growthCandidate1 = lowestCompetencies[0] || 'persistence';
+  const growthCandidate2 = lowestCompetencies[1] || 'structured';
+
+  const swotWeaknesses = [
+    {
+      title: `Pengembangan Eksplorasi: ${COMPETENCIES[growthCandidate1].name}`,
+      title_en: `Exploration Growth Area: ${COMPETENCIES[growthCandidate1].name_en || COMPETENCIES[growthCandidate1].name}`,
+      explanation: `Berdasarkan pola pilihan saat ini, aspek ${COMPETENCIES[growthCandidate1].name.toLowerCase()} belum banyak kamu eksplorasi atau bukan merupakan pendekatan pertamamu. Ini bukan tanda ketidakmampuan, melainkan area yang masih sangat terbuka untuk dilatih.`,
+      explanation_en: `Based on your current selections, ${(COMPETENCIES[growthCandidate1].name_en || COMPETENCIES[growthCandidate1].name).toLowerCase()} has not yet been extensively explored or chosen as your primary instinct. This is not a deficiency, but an open horizon to cultivate.`,
+      evidence: ['q11', 'q15'],
+      development_action: `Saran latihan: Cobalah membiasakan diri menghadapi aktivitas yang membutuhkan ${COMPETENCIES[growthCandidate1].shortDesc.toLowerCase()} secara bertahap dalam proyek kecil.`,
+      development_action_en: `Practice tip: Gradually engage in small-scale exercises or challenges requiring ${(COMPETENCIES[growthCandidate1].shortDesc_en || COMPETENCIES[growthCandidate1].shortDesc).toLowerCase()}.`
+    },
+    {
+      title: `Menyeimbangkan Ritme: ${COMPETENCIES[growthCandidate2].name}`,
+      title_en: `Pacing Balance: ${COMPETENCIES[growthCandidate2].name_en || COMPETENCIES[growthCandidate2].name}`,
+      explanation: `Kamu mungkin perlu melatih keseimbangan antara kecepatan mengeksplorasi ide dengan ${COMPETENCIES[growthCandidate2].shortDesc.toLowerCase()}, terutama saat menghadapi proses bertahap yang membutuhkan ketekunan sistematis.`,
+      explanation_en: `You may benefit from balancing rapid exploratory ideation with ${(COMPETENCIES[growthCandidate2].shortDesc_en || COMPETENCIES[growthCandidate2].shortDesc).toLowerCase()}, especially when navigating multi-phase tasks that demand sustained methodical patience.`,
+      evidence: ['q07', 'q13'],
+      development_action: `Saran pengembangan: Buat daftar tahapan kecil atau gunakan bantuan pengingat visual agar tidak merasa terbebani di tengah jalan.`,
+      development_action_en: `Growth advice: Deconstruct large objectives into small milestone checklists or visual cues to prevent mid-journey friction.`
+    }
+  ];
+
+  // Opportunities: Real-world practical arenas matching their profile
+  const swotOpportunities = [
+    {
+      title: `Proyek Portofolio & Mini-Riset Mandiri`,
+      title_en: `Portfolio Projects & Independent Mini-Research`,
+      explanation: `Karakter berpikirmu sangat cocok untuk diuji dalam proyek nyata di luar jam sekolah, seperti membuat portofolio karya, menulis ulasan kritis, atau eksperimen kecil berbasis komunitas.`,
+      explanation_en: `Your thinking profile thrives when applied to tangible self-directed initiatives, such as crafting a personal portfolio, publishing critical essays, or piloting community micro-projects.`,
+      related_fields: sortedCareers.map((c) => c.title),
+      related_fields_en: sortedCareers.map((c) => c.title_en || c.title),
+      suggested_experiments: [
+        'Mewawancarai seorang mahasiswa atau profesional di bidang yang kamu minati',
+        'Mengikuti kursus daring pengantar singkat untuk mencicipi mata kuliah terkait',
+        'Membuat satu purwarupa atau karya sederhana yang dipublikasikan ke teman sebaya'
+      ],
+      suggested_experiments_en: [
+        'Interview an undergraduate student or practitioner in your target domain',
+        'Take a short introductory online course to experience sample coursework',
+        'Build and showcase a simple prototype or small project to peers'
+      ]
+    },
+    {
+      title: `Aktivitas Organisasi & Forum Kolaborasi Pemuda`,
+      title_en: `Student Organizations & Collaborative Youth Forums`,
+      explanation: `Lingkungan ekstrakurikuler, kepanitiaan sekolah, atau forum pemuda merupakan tempat yang ideal untuk mempraktikkan sinergi antara ide konseptual dan dinamika kerja tim nyata.`,
+      explanation_en: `Extracurricular clubs, student councils, and youth forums provide an optimal proving ground to synthesize conceptual ideas with real team dynamics.`,
+      related_fields: ['Kepemimpinan Sosial', 'Komunikasi Publik', 'Manajemen Inisiatif'],
+      related_fields_en: ['Social Leadership', 'Public Communications', 'Initiative Governance'],
+      suggested_experiments: [
+        'Bergabung dalam kepanitiaan acara sekolah di divisi yang belum pernah kamu coba',
+        'Menginisiasi kelompok diskusi kecil untuk mendiskusikan buku atau isu hangat'
+      ],
+      suggested_experiments_en: [
+        'Join a school event committee in a role or division you have never tried before',
+        'Initiate a casual peer book club or discussion circle around current issues'
+      ]
+    }
+  ];
+
+  // Threats: External factors, social pressures, FOMO, information gaps
+  const swotThreats = [
+    {
+      title: `Tekanan Tren Populer & Ekspektasi Eksternal (FOMO)`,
+      title_en: `External Hype & Social Expectations (FOMO)`,
+      explanation: `Faktor yang mungkin perlu diperhatikan adalah godaan memilih jurusan atau karier hanya karena sedang ramai dibicarakan teman atau dianggap bergengsi oleh lingkungan sekitar, tanpa mencocokkannya dengan kompas diri.`,
+      explanation_en: `A critical external factor to navigate is the temptation to pursue paths solely driven by peer trends, social prestige, or hype, without anchoring them in your genuine compass.`,
+      mitigation: `Strategi mitigasi: Gunakan hasil peta potensi ini untuk berdialog terbuka dengan orang tua dan Guru BK. Bandingkan kurikulum nyata jurusan, bukan sekadar gengsi namanya.`,
+      mitigation_en: `Mitigation strategy: Use this exploration compass to facilitate transparent dialogues with parents and BK counselors. Investigate actual curricula rather than brand prestige alone.`
+    },
+    {
+      title: `Keterbatasan Akses Informasi & Asumsi Sempit tentang Karier`,
+      title_en: `Information Bottlenecks & Rigid Career Stereotypes`,
+      explanation: `Banyak siswa terjebak dalam mitos bahwa satu jurusan hanya bisa mengarah ke satu pekerjaan tertentu. Keterbatasan gambaran tentang dunia kerja modern dapat membuat pilihan terasa sangat terbatas.`,
+      explanation_en: `Many students encounter rigid myths that a specific major leads exclusively to one narrow career. Limited exposure to dynamic modern professions can artificially constrain your perceived options.`,
+      mitigation: `Strategi mitigasi: Pelajari tabel multijalur di hasil asesmen ini. Ingat bahwa satu profesi dapat dimasuki dari berbagai latar belakang jurusan yang saling melengkapi.`,
+      mitigation_en: `Mitigation strategy: Consult the multi-pathway career maps in these results. Remember that modern professions welcome complementary backgrounds.`
+    }
+  ];
+
+  const swotAnalysis = {
+    strengths: swotStrengths,
+    weaknesses: swotWeaknesses,
+    opportunities: swotOpportunities,
+    threats: swotThreats,
+    disclaimer: 'Hasil ini adalah cermin awal berdasarkan jawabanmu hari ini—bukan vonis mutlak. Minat dan kemampuan selalu bisa bertumbuh seiring pengalaman dan obrolan bersama orang-orang yang mendukungmu.',
+    disclaimer_en: 'This result is a starting mirror based on your choices today—not a final verdict. Your interests and skills keep growing through real experience and supportive conversations.'
+  };
+
+  // 5. Hybrid Insight, Transparent Evidence Trail, Grade-Level Stage Guidance & 1-Min Parent Summary
+  const hybridInsight = buildHybridInsight(scores, sortedCompetencies);
+
+  const topChosenBehaviors = topN
+    .flatMap((cid) => {
+      const evList = evidenceMap[cid] || [];
+      const picked = evList[0];
+      if (!picked) return [];
+      const trans = EVERYDAY_COMPETENCY_TRANSLATIONS[cid];
+      return [
+        {
+          questionId: picked.questionId,
+          chapterTitle: picked.chapterTitle,
+          chosenLabel: picked.chosenLabel,
+          everydayMeaning: trans?.dailyHabit || COMPETENCIES[cid].shortDesc,
+          everydayMeaning_en: trans?.dailyHabit_en || COMPETENCIES[cid].shortDesc_en || COMPETENCIES[cid].shortDesc,
+          competencyId: cid,
+          competencyName: trans?.everydayName || COMPETENCIES[cid].name,
+          competencyName_en: trans?.everydayName_en || COMPETENCIES[cid].name_en || COMPETENCIES[cid].name,
+        },
+      ];
+    })
+    .slice(0, 4);
+
+  const avoidedOrLessChosen = lowestCompetencies.slice(0, 2).map((cid) => {
+    const trans = EVERYDAY_COMPETENCY_TRANSLATIONS[cid];
+    return {
+      competencyId: cid,
+      competencyName: trans?.everydayName || COMPETENCIES[cid].name,
+      competencyName_en: trans?.everydayName_en || COMPETENCIES[cid].name_en || COMPETENCIES[cid].name,
+      everydayNote:
+        trans?.whenDrained ||
+        'Area ini jarang kamu pilih sebagai cara pertama, bukan berarti tidak mampu—hanya butuh energi ekstra.',
+      everydayNote_en:
+        trans?.whenDrained_en ||
+        'You picked this less often as your first instinct—not inability, just an area needing extra energy.',
+    };
+  });
+
+  const evidenceTrail = {
+    topChosenBehaviors,
+    avoidedOrLessChosen,
+    plainSummary: `Dari ${responses.length} situasi yang kamu jawab, pilihanmu paling konsisten mengarah ke "${EVERYDAY_COMPETENCY_TRANSLATIONS[topN[0] || 'curiosity'].everydayName}" dan "${EVERYDAY_COMPETENCY_TRANSLATIONS[topN[1] || 'analytical'].everydayName}".`,
+    plainSummary_en: `Across ${responses.length} scenarios you answered, your choices most consistently pointed toward "${EVERYDAY_COMPETENCY_TRANSLATIONS[topN[0] || 'curiosity'].everydayName_en}" and "${EVERYDAY_COMPETENCY_TRANSLATIONS[topN[1] || 'analytical'].everydayName_en}".`,
+  };
+
+  const stageGuidance = buildStageGuidance(
+    profile,
+    scores,
+    sortedCompetencies,
+    primaryFit.majorName,
+    primaryFit.majorName_en,
+    learningPreference.primaryMode
+  );
+
+  const parentSummary = buildParentSummary(
+    profile,
+    sortedCompetencies,
+    learningPreference.primaryMode,
+    stageGuidance,
+    primaryFit.majorName,
+    primaryFit.majorName_en
+  );
+
+  return {
+    completedAt: new Date().toISOString(),
+    userProfile: profile,
+    assessmentVersion: "v2_30_questions_8_options_bilingual",
+    scores,
+    dna,
+    whatWeNotice: uniqueNotices,
+    whatWeNotice_en: uniqueNotices_en,
+    insight,
+    insight_en,
+    growthEdge,
+    growthEdge_en,
+    areasToExplore: [...new Set(areasToExplore)],
+    areasToExplore_en: [...new Set(areasToExplore_en)],
+    totalResponsesCount: responses.length,
+    learningPreference,
+    careerPathways: sortedCareers,
+    curatedPathways,
+    allIndonesianMajorMatches: rankedIndonesianMajors,
+    recommendedSaintek,
+    recommendedSoshum,
+    recommendedInterdisciplinary,
+    swotAnalysis,
+    fieldRecommendations: [],
+    interdisciplinaryDiscoveries: [],
+    hybridInsight,
+    parentSummary,
+    evidenceTrail,
+    stageGuidance,
+  };
+}
