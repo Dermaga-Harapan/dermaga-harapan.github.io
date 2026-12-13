@@ -2277,6 +2277,8 @@ html[data-theme="dark"] :is(.tcards, .mini-opts, .story, .namecard, .letter, .ka
   --paper: #fff; --on-ink: #fff; --p-bg: #fdf8f0; --p-surface: #f3eadb;
   --c-primary: #1d5c8f; --c-primary-l: #e2eef8; --c-primary-soft: #a9cbe6; --c-accent-l: #fde6d5; --c-accent-d: #b4521c; --c-sand: #f3eadb;
   --pop: 4px 4px 0 #1d2340; --pop-lg: 6px 6px 0 #1d2340;
+  --c-sun-l: #fde6d5; --c-coral-l: #fde6d5; --c-sky-l: #e2eef8; --c-teal-l: #e2eef8; --c-leaf-l: #f3eadb; --c-pink-l: #f3eadb;
+  --ok: #2f6b3c; --err: #a3261b;
 }
 
 /* the theme button in the nav */
@@ -2320,3 +2322,24 @@ html[data-theme="dark"] .sonar { background: radial-gradient(circle at 30% 60%, 
 html[data-theme="dark"] .chub { background: radial-gradient(circle at 50% 50%, var(--ch-l) 0 22%, var(--paper) 60%); }
 .catalog__meta .link { appearance: none; background: none; border: 0; padding: 4px 0; cursor: pointer; font: 700 var(--fs-small)/1.2 var(--font-text); color: var(--c-accent-d); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 767px) { html[data-theme="dark"] .chub { background: var(--paper); } }
+/* dark: readable accents on the night ground */
+html[data-theme="dark"] { --ok: #86d69a; --err: #ff9a8a; }
+html[data-theme="dark"] :is(.slate, .chartcard__k) { color: #f6ad7f; }
+html[data-theme="dark"] .vision { color: #e8edf5 !important; }
+html[data-theme="dark"] .statfig__big[style*="#1d5c8f"] { color: #8cc4f2 !important; }
+/* readable text on the bright chapter colours (light and dark) */
+.ctab[class*="ctab--"][aria-selected="true"], .ctab[class*="ctab--"][aria-selected="true"] :is(.num, small, span) { color: #1d2340 !important; }
+.ctab[class*="ctab--"][aria-selected="true"] small { background: rgb(255 255 255 / .5); }
+.pass__strip { color: #1d2340; }
+.rcard[data-ch] .flow .num { color: #1d2340; }
+html[data-theme="dark"] .chub__core { color: #1d2340; --p-ink: #1d2340; }
+html[data-theme="dark"] .stand__row.is-top .stand__rank { color: #0f1726; }
+html[data-theme="dark"] .link { color: #8cc4f2 !important; }
+html[data-theme="dark"] :is(.tcards, .mini-opts, .namecard, .letter, .kartu, .crew) .link { color: #1d5c8f !important; }
+.chapbar__n, .chapbar__dots button[aria-current] { color: #1d2340; }
+html[data-theme="dark"] .story .link { color: var(--p-ink) !important; }
+/* dark: anything painted with the bright orange gradient keeps dark ink */
+html[data-theme="dark"] :is(.ailab__n, .slate__n, .sticker, .profile__badge, .voyage__tag, .stages3 li.is-on, .badge-big__ic, .badge-mini, .kartu__badge, .archcard__mark, .enough__ic, .banner .eyebrow, .chest .eyebrow, .archcard .eyebrow, .chapters__n, .chip--glow, .dhero .btn--primary, .banner .btn--primary, .chest .btn--primary, .isle-card .btn--primary, .enough .btn--primary, .sitefoot__brand .btn--primary, .aclose .btn--primary) {
+  --p-ink: #1d2340; --p-muted: #3a3f55; color: #1d2340 !important;
+}
+html[data-theme="dark"] .stages3 li.is-on :is(b, .isle, .n) { color: #1d2340 !important; }

@@ -3,7 +3,7 @@
    timeline work without signal. Pages: network first, then the saved copy, then offline.html.
    Site files: the saved copy at once when its version matches, refreshed in the background. Fonts and three.js from their CDNs:
    saved on first use. Posts (AI Labs, search, rating) always go to the network. */
-const VERSION = '5a220c057e';
+const VERSION = 'ca4bfc203f';
 const SITE = 'dh-site-' + VERSION, CDN = 'dh-cdn-1';
 const FILES = [
   './',
@@ -108,24 +108,24 @@ const FILES = [
   'assets/ui/base.css',
   'assets/ui/cards.css',
   'assets/ui/ui.js',
-  'assets/app/app.css?v=74',
-  'assets/app/config.js?v=74',
-  'assets/app/core.js?v=74',
-  'assets/app/cinema.js?v=74',
-  'assets/app/ailabs.js?v=74',
-  'assets/data/engine.js?v=74',
-  'assets/data/option-art.js?v=74',
-  'assets/app/voyage-map.js?v=74',
-  'assets/app/sparks.js?v=74',
-  'assets/app/report.js?v=74',
-  'assets/data/samples.js?v=74',
-  'assets/app/home.js?v=74',
-  'assets/app/voyage-landing.js?v=74',
-  'assets/app/harbour.js?v=74',
-  'assets/data/campus.js?v=74',
-  'assets/data/college.js?v=74',
-  'assets/app/campus.js?v=74',
-  'assets/app/quiz.js?v=74'
+  'assets/app/app.css?v=81',
+  'assets/app/config.js?v=81',
+  'assets/app/core.js?v=81',
+  'assets/app/cinema.js?v=81',
+  'assets/app/ailabs.js?v=81',
+  'assets/data/engine.js?v=81',
+  'assets/data/option-art.js?v=81',
+  'assets/app/voyage-map.js?v=81',
+  'assets/app/sparks.js?v=81',
+  'assets/app/report.js?v=81',
+  'assets/data/samples.js?v=81',
+  'assets/app/home.js?v=81',
+  'assets/app/voyage-landing.js?v=81',
+  'assets/app/harbour.js?v=81',
+  'assets/data/campus.js?v=81',
+  'assets/data/college.js?v=81',
+  'assets/app/campus.js?v=81',
+  'assets/app/quiz.js?v=81'
 ];
 
 self.addEventListener('install', e => {

@@ -34,9 +34,9 @@ def page(name, title_id, title_en, desc, body, scripts, current=None, results=Fa
 {nav(current, results)}
 {body}
 {FOOT}
-<script src="assets/app/config.js?v=74"></script>
+<script src="assets/app/config.js?v=81"></script>
 <script src="assets/data/questions.js"></script>
-<script src="assets/app/core.js?v=74"></script>
+<script src="assets/app/core.js?v=81"></script>
 {scripts}
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
@@ -44,26 +44,31 @@ def page(name, title_id, title_en, desc, body, scripts, current=None, results=Fa
 </html>
 '''
     out = '\n'.join(l for l in out.split('\n') if 'type="importmap"' not in l)
+    if name == 'tes.html':   # inside the test the student has already set sail: no "Set sail" buttons
+        for btn in ['<a class="btn btn--primary" href="index.html#mulai" data-en="Set Sail">Mulai Berlayar</a>',
+                    '<a class="btn btn--primary btn--sm" href="index.html#mulai" data-en="Set sail">Mulai Berlayar</a>']:
+            assert btn in out, btn
+            out = out.replace(btn, '')
     open(os.path.join(ROOT, name), 'w').write(out)
 
 # ---------------- tes.html ----------------
 page('tes.html', 'Tes Dermaga Harapan: 30 pertanyaan minat dan gaya berpikir', 'Dermaga Harapan test: 30 questions on interests and thinking style',
      'Panduan singkat dan asesmen adaptif 30 pertanyaan dengan 8 pilihan, dalam bahasa Indonesia dan Inggris.',
      '<main class="app" id="top"><div class="wrap" data-app></div></main>',
-     '<script src="assets/data/engine.js?v=74"></script>\n<script src="assets/data/option-art.js?v=74"></script>\n<script src="assets/app/voyage-map.js?v=74"></script>\n<script src="assets/app/sparks.js?v=74"></script>\n<script src="assets/app/quiz.js?v=74"></script>')
+     '<script src="assets/data/engine.js?v=81"></script>\n<script src="assets/data/option-art.js?v=81"></script>\n<script src="assets/app/voyage-map.js?v=81"></script>\n<script src="assets/app/sparks.js?v=81"></script>\n<script src="assets/app/quiz.js?v=81"></script>')
 
 # ---------------- hasil.html ----------------
 page('hasil.html', 'Hasil Dermaga Harapan: peta potensi, cara belajar, karier dan jurusan', 'Dermaga Harapan results: potential map, learning style, careers and majors',
      'Kilas cerita lima slide dan laporan lengkap: kekuatan, bukti pilihan, ide karier multijalur, jurusan, SWOT, dan kartu diskusi.',
      '<main id="top" data-app></main>',
-     '<script src="assets/data/engine.js?v=74"></script>\n<script src="assets/data/option-art.js?v=74"></script>\n<script src="assets/app/voyage-map.js?v=74"></script>\n<script src="assets/app/sparks.js?v=74"></script>\n<script src="assets/app/report.js?v=74"></script>', results=True)
+     '<script src="assets/data/engine.js?v=81"></script>\n<script src="assets/data/option-art.js?v=81"></script>\n<script src="assets/app/voyage-map.js?v=81"></script>\n<script src="assets/app/sparks.js?v=81"></script>\n<script src="assets/app/report.js?v=81"></script>', results=True)
 
 # ---------------- kampus.html ----------------
 page('kampus.html', 'Info Kampus Dermaga Harapan: linimasa seleksi PTN dan beasiswa 2026', 'Dermaga Harapan campus info: 2026 admissions and scholarship timeline',
      'Linimasa SNBP, UTBK-SNBT, seleksi mandiri, KIP Kuliah dan beasiswa 2026, pencarian tautan resmi, dan direktori portal kampus.',
      '''<main class="app app--campus" id="top">
 <section class="hero chero" data-enter data-tone="dark" aria-labelledby="kampus-h">
-  <img class="ahero__img chero__img" src="assets/art/canva/kampus-ruang-peta.jpg" width="1376" height="768" alt="" aria-hidden="true">
+  <img class="ahero__img chero__img" src="assets/art/canva/kampus-ruang-peta.jpg" width="1600" height="903" alt="" aria-hidden="true">
   <div class="ahero__shade" aria-hidden="true"></div>
   <div class="dhero__bars" aria-hidden="true"><i></i><i></i></div>
   <div class="wrap ahero__wrap">
@@ -80,7 +85,7 @@ page('kampus.html', 'Info Kampus Dermaga Harapan: linimasa seleksi PTN dan beasi
   </div>
 </section>
 <div class="wrap" data-app></div></main>''',
-     '<script src="assets/app/cinema.js?v=74"></script>\n<script src="assets/data/campus.js?v=74"></script>\n<script src="assets/data/college.js?v=74"></script>\n<script src="assets/app/campus.js?v=74"></script>', current='kampus.html')
+     '<script src="assets/app/cinema.js?v=81"></script>\n<script src="assets/data/campus.js?v=81"></script>\n<script src="assets/data/college.js?v=81"></script>\n<script src="assets/app/campus.js?v=81"></script>', current='kampus.html')
 
 # ---------------- ai-labs.html ----------------
 page('ai-labs.html', 'AI Labs Dermaga Harapan: Guru BK AI', 'Dermaga Harapan AI Labs: AI counsellor',
@@ -104,7 +109,7 @@ page('ai-labs.html', 'AI Labs Dermaga Harapan: Guru BK AI', 'Dermaga Harapan AI 
   </div>
 </section>
 <div class="wrap" data-app></div></main>''',
-     '<script src="assets/app/cinema.js?v=74"></script>\n<script src="assets/app/ailabs.js?v=74"></script>', current='ai-labs.html')
+     '<script src="assets/app/cinema.js?v=81"></script>\n<script src="assets/app/ailabs.js?v=81"></script>', current='ai-labs.html')
 
 # ---------------- tentang.html (Appendix B, word for word) ----------------
 b = BRIEF[BRIEF.find('## Lampiran B'):BRIEF.find('## Lampiran C')]

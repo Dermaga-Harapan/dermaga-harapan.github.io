@@ -12,7 +12,7 @@
   const params = new URL(location.href).searchParams;
   let view = (params.get('lanjut') && DH.run()) ? 'quiz' : 'guide';
   let warn = '', info = '', advTimer = null, justPicked = null, sailIn = false, trackP = null;
-  const auto = () => LS.get('dh_auto', true);
+  const auto = () => true;   /* a chosen card always moves on by itself; Kembali goes back */
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const sentence = s => s.charAt(0) + s.slice(1).toLowerCase();
@@ -119,8 +119,6 @@
         <div class="qcard__top">
           <div class="qcard__ch"><b>${L('BAB', 'CHAPTER')} 0${q.ch} · ${esc(t(DH.CH_SHORT[q.ch]))}</b><span>${esc(sentence(t(ch.title)))}</span></div>
           <div class="qcard__tools">
-            <label class="tgl"><input type="checkbox" data-auto ${auto() ? 'checked' : ''}><span>${L('Lanjut otomatis', 'Auto-continue')}</span></label>
-            <label class="tgl"><input type="checkbox" data-sound ${DH.sfxOn() ? 'checked' : ''}><span>${L('Suara', 'Sound')}</span></label>
             <button class="btn btn--secondary btn--sm" type="button" data-pause>${L('Jeda', 'Pause')}</button>
           </div>
         </div>
@@ -215,8 +213,6 @@
       const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return;
       e.preventDefault(); btns[(i + d + btns.length) % btns.length].focus();
     });
-    root.querySelector('[data-auto]').onchange = e => LS.set('dh_auto', e.target.checked);
-    root.querySelector('[data-sound]').onchange = e => { DH.setSfx(e.target.checked); DH.sfx('pick'); };
     root.querySelector('[data-pause]').onclick = () => { clearTimeout(advTimer); DH.toast(L('Perjalanan dijeda. Lanjutkan kapan saja dari beranda.', 'Voyage paused. Continue any time from the home page.'), 'ok'); setTimeout(() => location.href = 'index.html#mulai', 900); };
     const back = root.querySelector('[data-back]'); if (back) back.onclick = () => { clearTimeout(advTimer); const r = DH.run(); r.idx--; LS.set('dh_run', r); warn = info = ''; quiz(); focusTop(); };
     root.querySelector('[data-next]').onclick = () => { clearTimeout(advTimer); next(); };

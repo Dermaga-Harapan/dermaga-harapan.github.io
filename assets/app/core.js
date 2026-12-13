@@ -89,7 +89,7 @@
 
   /* ---------- sound and touch feedback (off until the student turns it on) ---------- */
   let actx = null;
-  DH.sfxOn = () => LS.get('dh_sfx', false);
+  DH.sfxOn = () => false;   /* the sound switch was removed from the test; the site stays quiet */
   DH.setSfx = v => LS.set('dh_sfx', !!v);
   DH.sfx = kind => {
     if (!DH.sfxOn()) return;

@@ -45,7 +45,7 @@
   --ly-scale: 0.98;
 }
 </style>
-<link rel="stylesheet" href="assets/app/app.css?v=74">
+<link rel="stylesheet" href="assets/app/app.css?v=81">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
@@ -259,8 +259,9 @@
             </div>
             <div class="fields">
               <div class="field">
-                <label for="f-name" data-en="Name (optional)">Nama (opsional)</label>
-                <input id="f-name" name="name" autocomplete="nickname" maxlength="60" placeholder="Siswa Penjelajah" data-en-placeholder="Explorer Student">
+                <label for="f-name"><span data-en="Name">Nama</span> <span class="req" aria-hidden="true">*</span></label>
+                <input id="f-name" name="name" autocomplete="nickname" maxlength="60" required aria-describedby="e-name">
+                <p class="field__error" id="e-name"></p>
               </div>
               <div class="field">
                 <label for="f-school"><span data-en="School">Asal sekolah</span> <span class="req" aria-hidden="true">*</span></label>
@@ -268,25 +269,29 @@
                 <p class="field__error" id="e-school"></p>
               </div>
               <div class="field">
-                <label for="f-grade" data-en="Grade">Kelas</label>
-                <select id="f-grade" name="grade">
+                <label for="f-grade"><span data-en="Grade">Kelas</span> <span class="req" aria-hidden="true">*</span></label>
+                <select id="f-grade" name="grade" required aria-describedby="e-grade">
+                  <option value="" selected disabled data-en="Choose your grade">Pilih kelas</option>
                   <option value="7" data-en="Grade 7 (SMP)">Kelas 7 (SMP)</option>
                   <option value="8" data-en="Grade 8 (SMP)">Kelas 8 (SMP)</option>
                   <option value="9" data-en="Grade 9 (SMP)">Kelas 9 (SMP)</option>
                   <option value="10" data-en="Grade 10 (SMA/SMK)">Kelas 10 (SMA/SMK)</option>
                   <option value="11" data-en="Grade 11 (SMA/SMK)">Kelas 11 (SMA/SMK)</option>
-                  <option value="12" selected data-en="Grade 12 (SMA/SMK)">Kelas 12 (SMA/SMK)</option>
+                  <option value="12" data-en="Grade 12 (SMA/SMK)">Kelas 12 (SMA/SMK)</option>
                   <option value="gap">Gap Year</option>
                 </select>
+                <p class="field__error" id="e-grade"></p>
               </div>
               <div class="field">
-                <label for="f-level" data-en="School level">Jenjang pendidikan</label>
-                <select id="f-level" name="level">
+                <label for="f-level"><span data-en="School level">Jenjang pendidikan</span> <span class="req" aria-hidden="true">*</span></label>
+                <select id="f-level" name="level" required aria-describedby="e-level">
+                  <option value="" selected disabled data-en="Choose your level">Pilih jenjang</option>
                   <option value="SMP">SMP</option>
-                  <option value="SMA" selected>SMA</option>
+                  <option value="SMA">SMA</option>
                   <option value="SMK">SMK</option>
                   <option value="Lainnya" data-en="Other">Lainnya</option>
                 </select>
+                <p class="field__error" id="e-level"></p>
               </div>
               <div class="field field--full">
                 <label for="f-dream" data-en="Aspiration or dream, in short (optional)">Aspirasi / cita-cita singkat (opsional)</label>
@@ -338,16 +343,16 @@
   </div>
 </footer>
 
-<script src="assets/app/config.js?v=74"></script>
-<script src="assets/data/samples.js?v=74"></script>
-<script src="assets/data/option-art.js?v=74"></script>
+<script src="assets/app/config.js?v=81"></script>
+<script src="assets/data/samples.js?v=81"></script>
+<script src="assets/data/option-art.js?v=81"></script>
 <script src="assets/data/questions.js"></script>
-<script src="assets/app/core.js?v=74"></script>
-<script src="assets/app/home.js?v=74"></script>
-<script src="assets/app/voyage-landing.js?v=74"></script>
+<script src="assets/app/core.js?v=81"></script>
+<script src="assets/app/home.js?v=81"></script>
+<script src="assets/app/voyage-landing.js?v=81"></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="assets/app/harbour.js?v=74"></script>
+<script type="module" src="assets/app/harbour.js?v=81"></script>
 </body>
 </html>

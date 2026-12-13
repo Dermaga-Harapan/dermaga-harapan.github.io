@@ -59,17 +59,21 @@
     });
     fields.forEach(id => $(id).addEventListener('input', () => { count(); dirty(); save(); }));
     level.addEventListener('change', save);
-    clear.addEventListener('click', () => { f.reset(); grade.value = '12'; level.value = 'SMA'; LS.del('dh_draft'); count(); dirty(); clearErr(); $('f-name').focus(); });
+    clear.addEventListener('click', () => { f.reset(); grade.value = ''; level.value = ''; LS.del('dh_draft'); count(); dirty(); clearErr(); $('f-name').focus(); });
     count(); dirty();
-    const clearErr = () => { ['f-school', 'f-ok'].forEach(id => $(id).removeAttribute('aria-invalid')); $('e-school').textContent = ''; $('e-ok').textContent = ''; f.querySelector('[data-form-status]').textContent = ''; };
+    const clearErr = () => { ['f-name', 'f-school', 'f-grade', 'f-level', 'f-ok'].forEach(id => $(id).removeAttribute('aria-invalid')); ['e-name', 'e-school', 'e-grade', 'e-level'].forEach(id => $(id).textContent = ''); $('e-ok').textContent = ''; f.querySelector('[data-form-status]').textContent = ''; };
     f.addEventListener('submit', e => {
       e.preventDefault(); clearErr();
       const errs = [];
+      const need = (id, eid, id_, en) => { if (!$(id).value.trim()) { $(id).setAttribute('aria-invalid', 'true'); $(eid).textContent = L(id_, en); errs.push(id); } };
+      need('f-name', 'e-name', 'Mohon isi namamu terlebih dahulu.', 'Please write your name first.');
       if (!$('f-school').value.trim()) { $('f-school').setAttribute('aria-invalid', 'true'); $('e-school').textContent = L('Mohon isi nama asal sekolahmu terlebih dahulu.', 'Please write the name of your school first.'); errs.push('f-school'); }
+      need('f-grade', 'e-grade', 'Mohon pilih kelasmu.', 'Please choose your grade.');
+      need('f-level', 'e-level', 'Mohon pilih jenjang pendidikanmu.', 'Please choose your school level.');
       if (!$('f-ok').checked) { $('f-ok').setAttribute('aria-invalid', 'true'); $('e-ok').textContent = L('Harap setujui pemberitahuan privasi data untuk melanjutkan.', 'Please agree to the data privacy note to continue.'); errs.push('f-ok'); }
       const st = f.querySelector('[data-form-status]');
       if (errs.length) { st.textContent = L(`${errs.length} isian perlu diperbaiki.`, `${errs.length} ${errs.length > 1 ? 'fields need' : 'field needs'} fixing.`); $(errs[0]).focus(); return; }
-      const bio = { name: $('f-name').value.trim() || L('Siswa Penjelajah', 'Explorer Student'), school: $('f-school').value.trim(), grade: grade.value, level: level.value, dream: dream.value.trim(), consent: true, at: Date.now() };
+      const bio = { name: $('f-name').value.trim(), school: $('f-school').value.trim(), grade: grade.value, level: level.value, dream: dream.value.trim(), consent: true, at: Date.now() };
       LS.set('dh_bio', bio); LS.del('dh_result');
       st.textContent = L('Menyimpan identitas...', 'Saving your profile...');
       const go = () => { location.href = 'tes.html'; };
