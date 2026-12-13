@@ -7,7 +7,7 @@ compatibility_flags = ["nodejs_compat"]
 
 [vars]
 # the sites allowed to call this worker, comma separated (the GitHub Pages address and local preview)
-ALLOWED_ORIGINS = "https://jodiavansyah-dot.github.io,http://localhost:8765"
+ALLOWED_ORIGINS = "https://dermaga-harapan.github.io,http://localhost:8765"
 
 # at most 10 questions a minute from one visitor
 [[ratelimits]]

@@ -47,4 +47,4 @@ Pengaman yang sudah terpasang:
 
 ## 3. GitHub Pages
 
-Repo publik, cabang `main`, folder root. Alamatnya akan berbentuk `https://NAMA-GITHUB.github.io/NAMA-REPO/`.
+Repo publik, cabang `main`, folder root. Alamatnya akan berbentuk `https://dermaga-harapan.github.io/`.
