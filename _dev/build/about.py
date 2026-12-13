@@ -169,7 +169,7 @@ CH = [('#landasan', '02', 'Data & masalah', 'Data & the problem'), ('#jurusan', 
 body = f'''<main id="top" class="about">
   <!-- 01: the harbour of hope, the students at the edge of the dock -->
   <section class="hero ahero" data-enter data-tone="dark" aria-labelledby="ab-h">
-    <img class="ahero__img" src="assets/art/about_mission_voyage.jpg" width="1100" height="614" alt="" aria-hidden="true">
+    <img class="ahero__img" src="assets/art/canva/tentang-dermaga-senja.jpg" width="1376" height="768" alt="" aria-hidden="true">
     <div class="ahero__shade" aria-hidden="true"></div>
     <div class="dhero__bars" aria-hidden="true"><i></i><i></i></div>
     <div class="wrap ahero__wrap">
@@ -366,4 +366,4 @@ body = f'''<main id="top" class="about">
 </main>'''
 page('tentang.html', 'Tentang Dermaga Harapan: misi, riset PISA, dan perlindungan data', 'About Dermaga Harapan: mission, PISA research and data protection',
      'Misi Dermaga Harapan, data PISA 2025, akar keresahan pendiri, positioning platform, komitmen GEDSI, dan prinsip perlindungan data.',
-     body, '<script src="assets/app/cinema.js?v=69"></script>', current='tentang.html')
+     body, '<script src="assets/app/cinema.js?v=74"></script>', current='tentang.html')

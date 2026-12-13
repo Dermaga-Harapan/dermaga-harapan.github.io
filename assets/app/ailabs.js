@@ -14,8 +14,8 @@
 
   function paint() {
     root.innerHTML = `
-      <div class="cbar aibar"><div><p class="slate"><span class="slate__n">01</span><span>${L('Panggil konselor', 'Call the counsellor')}</span></p>
-        <h2 class="cbar__h">${L('Tanya jawab dengan konselor AI', 'Ask the AI counsellor')}</h2></div>
+      <div class="cbar aibar"><div><p class="slate"><span class="slate__n">01</span><span>${L('Panggil Guru BK AI', 'Call the AI counsellor')}</span></p>
+        <h2 class="cbar__h">${L('Tanya jawab dengan Guru BK AI', 'Ask the AI counsellor')}</h2></div>
         ${msgs.length ? `<button class="btn btn--secondary btn--sm" type="button" data-reset-chat>${L('Mulai obrolan baru', 'Start a new chat')}</button>` : ''}</div>
       <div class="ailab">
       <aside class="ailab__side" aria-label="${L('Cara memakai', 'How to use it')}">
@@ -25,9 +25,9 @@
         <a class="link t-small" href="kampus.html">${L('Lihat Info Kampus', 'Open Campus info')}</a>
       </aside>
       <div class="chat">
-        <div class="chat__bar" aria-hidden="true"><span class="chat__dot"></span>${L('Konselor AI', 'AI counsellor')}<span class="chat__wave"><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="chat__bar" aria-hidden="true"><span class="chat__dot"></span>${L('Guru BK AI', 'AI counsellor')}<span class="chat__wave"><i></i><i></i><i></i><i></i><i></i></span></div>
         <div class="chat__log" aria-live="polite" data-log>
-          ${msgs.length ? '' : `<div class="bubble bubble--ai">${L('Halo! Saya adalah AI konselor. Ada yang bisa saya bantu tentang sekolah atau kariermu?', 'Hello! I am your AI career and education counselor. How can I help you explore your future horizons?')}</div>
+          ${msgs.length ? '' : `<div class="bubble bubble--ai">${L('Halo! Saya Guru BK AI. Ada yang bisa saya bantu soal sekolah, jurusan, atau kariermu?', 'Hello! I am your AI counsellor. How can I help with school, majors or your career?')}</div>
             <div class="starters">${STARTERS().map((s, i) => `<button type="button" data-starter="${i}">${esc(s)}</button>`).join('')}</div>`}
           ${msgs.map(m => `<div class="bubble bubble--${m.role === 'user' ? 'me' : 'ai'}">${esc(m.content)}</div>`).join('')}
           ${loading ? `<div class="bubble bubble--ai"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span> ${L('Mengetik...', 'Typing...')}</div>` : ''}
@@ -60,9 +60,9 @@
       if (!reply) { err = L('Gagal mendapatkan tanggapan. Coba kirim ulang pertanyaanmu.', 'Failed to get a response. Try sending your question again.'); }
       else msgs.push({ role: 'assistant', content: reply });
     } catch (e) {
-      err = e.message === 'rate' ? L('Konselor AI sedang menerima banyak pertanyaan. Tunggu sekitar satu menit, lalu kirim lagi.', 'The AI counsellor is getting a lot of questions. Wait about a minute, then send again.')
+      err = e.message === 'rate' ? L('Guru BK AI sedang menerima banyak pertanyaan. Tunggu sekitar satu menit, lalu kirim lagi.', 'The AI counsellor is getting a lot of questions. Wait about a minute, then send again.')
         : e.message === 'no-endpoint'
-        ? L('Kesalahan saat mengirim pesan: konselor AI belum tersambung ke server. Pesanmu tersimpan di sini; sementara itu, bawa pertanyaan ini ke Guru BK atau lihat Info Kampus.', 'Error sending message: the AI counsellor is not connected to a server yet. Your message is kept here; meanwhile, take this question to your counsellor or open Campus info.')
+        ? L('Kesalahan saat mengirim pesan: Guru BK AI belum tersambung ke server. Pesanmu tersimpan di sini; sementara itu, bawa pertanyaan ini ke Guru BK atau lihat Info Kampus.', 'Error sending message: the AI counsellor is not connected to a server yet. Your message is kept here; meanwhile, take this question to your counsellor or open Campus info.')
         : L('Kesalahan saat mengirim pesan. Periksa koneksimu lalu coba lagi.', 'Error sending message. Check your connection and try again.');
     }
     loading = false; LS.set('dh_chat', msgs); paint();

@@ -15,7 +15,7 @@ export const COMPETENCIES: Record<CompetencyId, CompetencyMeta> = {
   },
   quantitative: {
     id: 'quantitative',
-    name: 'Penalaran Kuantitatif & Matematis',
+    name: 'Jago Angka & Matematika',
     name_en: 'Quantitative & Mathematical Reasoning',
     category: 'saintek',
     iconName: 'Hash',
@@ -27,7 +27,7 @@ export const COMPETENCIES: Record<CompetencyId, CompetencyMeta> = {
   },
   spatial: {
     id: 'spatial',
-    name: 'Penalaran Spasial & Rekayasa',
+    name: 'Membayangkan Bentuk & Merakit',
     name_en: 'Spatial & Engineering Reasoning',
     category: 'saintek',
     iconName: 'Box',
@@ -39,7 +39,7 @@ export const COMPETENCIES: Record<CompetencyId, CompetencyMeta> = {
   },
   systems: {
     id: 'systems',
-    name: 'Berpikir Sistem & Algoritmik',
+    name: 'Berpikir Runtut & Sistematis',
     name_en: 'Systems & Algorithmic Thinking',
     category: 'saintek',
     iconName: 'Cpu',
@@ -51,7 +51,7 @@ export const COMPETENCIES: Record<CompetencyId, CompetencyMeta> = {
   },
   scientific: {
     id: 'scientific',
-    name: 'Inkuiri Ilmiah & Alam',
+    name: 'Penasaran pada Sains & Alam',
     name_en: 'Scientific & Empirical Inquiry',
     category: 'saintek',
     iconName: 'FlaskConical',
@@ -63,7 +63,7 @@ export const COMPETENCIES: Record<CompetencyId, CompetencyMeta> = {
   },
   creative: {
     id: 'creative',
-    name: 'Eksplorasi Kreatif & Konseptual',
+    name: 'Kreatif & Kaya Ide',
     name_en: 'Creative & Conceptual Exploration',
     category: 'creative',
     iconName: 'Sparkles',
@@ -75,7 +75,7 @@ export const COMPETENCIES: Record<CompetencyId, CompetencyMeta> = {
   },
   social: {
     id: 'social',
-    name: 'Kecerdasan Sosial & Empati',
+    name: 'Peka & Mudah Berempati',
     name_en: 'Social Intelligence & Empathy',
     category: 'soshum',
     iconName: 'Users',
@@ -87,7 +87,7 @@ export const COMPETENCIES: Record<CompetencyId, CompetencyMeta> = {
   },
   communication: {
     id: 'communication',
-    name: 'Komunikasi & Artikulasi Gagasan',
+    name: 'Pandai Menyampaikan Ide',
     name_en: 'Communication & Idea Articulation',
     category: 'soshum',
     iconName: 'MessageSquare',
@@ -99,7 +99,7 @@ export const COMPETENCIES: Record<CompetencyId, CompetencyMeta> = {
   },
   structured: {
     id: 'structured',
-    name: 'Ketekunan & Eksekusi Terstruktur',
+    name: 'Tekun & Rapi Bekerja',
     name_en: 'Structured Execution & Diligence',
     category: 'meta',
     iconName: 'CheckCircle2',
@@ -111,7 +111,7 @@ export const COMPETENCIES: Record<CompetencyId, CompetencyMeta> = {
   },
   reflective: {
     id: 'reflective',
-    name: 'Refleksi Diri & Nilai Etis',
+    name: 'Mengenal Diri & Memegang Nilai',
     name_en: 'Self-Reflection & Ethical Wisdom',
     category: 'meta',
     iconName: 'Compass',
@@ -135,7 +135,7 @@ export const COMPETENCIES: Record<CompetencyId, CompetencyMeta> = {
   },
   adaptability: {
     id: 'adaptability',
-    name: 'Adaptabilitas & Kelenturan',
+    name: 'Mudah Menyesuaikan Diri',
     name_en: 'Adaptability & Agility',
     category: 'meta',
     iconName: 'RefreshCcw',
@@ -147,7 +147,7 @@ export const COMPETENCIES: Record<CompetencyId, CompetencyMeta> = {
   },
   persistence: {
     id: 'persistence',
-    name: 'Persistensi & Daya Juang',
+    name: 'Pantang Menyerah',
     name_en: 'Persistence & Grit',
     category: 'meta',
     iconName: 'Target',
@@ -159,7 +159,7 @@ export const COMPETENCIES: Record<CompetencyId, CompetencyMeta> = {
   },
   curiosity: {
     id: 'curiosity',
-    name: 'Keingintahuan & Eksplorasi',
+    name: 'Rasa Ingin Tahu Tinggi',
     name_en: 'Curiosity & Exploration',
     category: 'meta',
     iconName: 'Eye',
@@ -171,7 +171,7 @@ export const COMPETENCIES: Record<CompetencyId, CompetencyMeta> = {
   },
   problem_solving: {
     id: 'problem_solving',
-    name: 'Pemecahan Masalah Strategis',
+    name: 'Pintar Mencari Jalan Keluar',
     name_en: 'Strategic Problem Solving',
     category: 'meta',
     iconName: 'Puzzle',
@@ -183,7 +183,7 @@ export const COMPETENCIES: Record<CompetencyId, CompetencyMeta> = {
   },
   leadership: {
     id: 'leadership',
-    name: 'Kepemimpinan & Visi Organisasi',
+    name: 'Memimpin & Mengarahkan Tim',
     name_en: 'Leadership & Vision',
     category: 'soshum',
     iconName: 'Flag',
@@ -195,7 +195,7 @@ export const COMPETENCIES: Record<CompetencyId, CompetencyMeta> = {
   },
   collaboration: {
     id: 'collaboration',
-    name: 'Kolaborasi & Kemitraan',
+    name: 'Kerja Sama Tim',
     name_en: 'Collaboration & Partnership',
     category: 'soshum',
     iconName: 'Handshake',

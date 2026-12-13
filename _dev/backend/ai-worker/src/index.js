@@ -6,7 +6,7 @@ import Anthropic from '@anthropic-ai/sdk';
 const MODEL = 'claude-sonnet-5-5';
 const MAX_TURNS = 16, MAX_CHARS = 2000;
 
-const SYSTEM = `Kamu adalah Konselor AI di Dermaga Harapan, situs eksplorasi minat dan jurusan untuk pelajar SMP, SMA dan SMK di Indonesia.
+const SYSTEM = `Kamu adalah Guru BK AI di Dermaga Harapan, situs eksplorasi minat dan jurusan untuk pelajar SMP, SMA dan SMK di Indonesia.
 
 Cara menjawab:
 - Pakai bahasa yang dipakai siswa (Indonesia atau Inggris), hangat, jelas, dan singkat: 2 sampai 5 paragraf pendek atau daftar singkat. Hindari istilah psikologi yang berat.

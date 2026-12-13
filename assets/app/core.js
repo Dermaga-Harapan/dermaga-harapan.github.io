@@ -39,6 +39,21 @@
     if (b) { e.preventDefault(); DH.setLang(b.dataset.setLang); }
   });
 
+  /* ---------- light / dark: the choice is kept in dh_theme; without one the device decides (head script) ---------- */
+  DH.theme = () => document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  const paintTheme = () => {
+    const dark = DH.theme() === 'dark';
+    document.querySelectorAll('[data-theme-toggle]').forEach(b => { b.setAttribute('aria-pressed', String(dark)); b.setAttribute('aria-label', dark ? DH.L('Mode terang', 'Light mode') : DH.L('Mode gelap', 'Dark mode')); });
+    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', dark ? '#0f1726' : '#fdf8f0');
+  };
+  DH.setTheme = t => {
+    if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); else document.documentElement.removeAttribute('data-theme');
+    try { localStorage.setItem('dh_theme', t); } catch {}
+    paintTheme(); document.dispatchEvent(new CustomEvent('dh:theme'));
+  };
+  document.addEventListener('click', e => { if (e.target.closest('[data-theme-toggle]')) DH.setTheme(DH.theme() === 'dark' ? 'light' : 'dark'); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paintTheme); else paintTheme(); document.addEventListener('dh:lang', paintTheme);
+
   /* ---------- toasts ---------- */
   DH.toast = (msg, kind) => {
     let box = document.querySelector('.toasts');
@@ -100,10 +115,10 @@
   DH.x = (o, k) => o == null ? '' : DH.lang === 'en' ? (o[k + '_en'] ?? o[k] ?? o[k + '_id'] ?? '') : (o[k] ?? o[k + '_id'] ?? '');
   DH.q = id => QS().find(q => q.id === id);
   DH.chapter = n => (window.DH_CHAPTERS || []).find(c => c.n === n);
-  DH.CH_SHORT = [null, 'Minat Alami|Natural interests', 'Gaya Berpikir|Thinking style', 'Resiliensi|Resilience', 'Sosial & Tim|People and teams', 'Karya & Cipta|Making things', 'Penajaman Jurusan|Choosing a field'].map(s => s && b(s));
+  DH.CH_SHORT = [null, 'Minat Alami|Natural interests', 'Gaya Berpikir|Thinking style', 'Daya Tahan|Resilience', 'Sosial & Tim|People and teams', 'Karya & Cipta|Making things', 'Penajaman Jurusan|Choosing a field'].map(s => s && b(s));
   DH.MAX = 30;
   DH.stageOf = pos => pos <= 10 ? 1 : pos <= 23 ? 2 : 3;
-  DH.STAGES = [null, 'Fondasi Minat Inti|Core interest foundations', 'Eksplorasi Adaptif|Adaptive exploration', 'Penajaman Jurusan|Sharpening your field'].map(s => s && b(s));
+  DH.STAGES = [null, 'Kenali Minat Dasar|Core interest foundations', 'Soal Mengikuti Jawabanmu|Adaptive exploration', 'Mengerucut ke Jurusan|Sharpening your field'].map(s => s && b(s));
   const E = () => window.DHE;
   const KEYS = 'ABCDEFGH';
   DH.optId = (qid, k) => `${qid}_opt${KEYS.indexOf(k)}`;

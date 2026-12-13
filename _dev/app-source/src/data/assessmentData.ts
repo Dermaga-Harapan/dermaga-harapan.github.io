@@ -1187,7 +1187,7 @@ export const CHAPTERS: Chapter[] = [
     "id": 2,
     "number": "02",
     "title": "BAGAIMANA CARA KAMU BERPIKIR?",
-    "tagline": "Gaya Kognitif",
+    "tagline": "Cara Berpikir",
     "description": "Menemukan caramu membedah informasi, memecahkan masalah, dan memahami pola baru.",
     "environmentTheme": "Eksplorasi Nalar",
     "questions": [
@@ -2367,7 +2367,7 @@ export const CHAPTERS: Chapter[] = [
     "id": 3,
     "number": "03",
     "title": "KETIKA SESUATU TIDAK BERJALAN SESUAI RENCANA",
-    "tagline": "Resiliensi & Adaptasi",
+    "tagline": "Daya Tahan & Beradaptasi",
     "description": "Melihat caramu merespons kegagalan, kebuntuan, kritik, dan situasi tak terduga.",
     "environmentTheme": "Menghadapi Tantangan",
     "questions": [

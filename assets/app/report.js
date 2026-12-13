@@ -503,48 +503,58 @@
     wireRate();
   }
 
-  /* the exploration catalogue: every major with the engine's match score for this student (allIndonesianMajorMatches),
-     the 6 strongest fields first, the app's five categories, all 13 fields, search and sort */
+  /* the exploration catalogue: every major with the engine's match score for this student (allIndonesianMajorMatches).
+     Kept simple on purpose: one search box, the 6 strongest fields as chips, the app's five categories, a sort. */
   function catalog() {
     let dlg = document.getElementById('catalog-dlg');
     if (!dlg) { dlg = document.createElement('dialog'); dlg.id = 'catalog-dlg'; dlg.className = 'dlg dlg--wide dlg--catalog'; dlg.setAttribute('aria-labelledby', 'cat-h'); document.body.appendChild(dlg); }
     const all = P.allIndonesianMajorMatches || []; const cls = clusters(); const top6 = [...cls].sort((a, b) => b.score - a.score).slice(0, 6);
-    const lo = Math.min(...all.map(m => m.matchScore)), hi = Math.max(...all.map(m => m.matchScore));
-    const CATS = [['all', L('Semua Kategori', 'All categories')], ['Saintek', 'Saintek'], ['Soshum', 'Soshum'], ['Lintas Disiplin', L('Lintas Disiplin', 'Interdisciplinary')], ['Kependidikan & Seni', L('Kependidikan & Seni', 'Education & Arts')], ['Vokasi', L('Vokasi D-4', 'Vocational D-4')]];
+    /* a field opened from the radar that is not in the top 6 still gets its own chip, so the filter stays visible */
+    const extra = catFilter !== 'all' && !top6.some(c => c.id === catFilter) ? cls.find(c => c.id === catFilter) : null;
+    const chips = extra ? [...top6, extra] : top6;
+    const best = [...all].sort((a, b) => b.matchScore - a.matchScore).slice(0, 3).map(m => m.majorName);
+    const CATS = [['all', L('Semua', 'All')], ['Saintek', 'Saintek'], ['Soshum', 'Soshum'], ['Lintas Disiplin', L('Lintas Disiplin', 'Interdisciplinary')], ['Kependidikan & Seni', L('Kependidikan & Seni', 'Education & Arts')], ['Vokasi', L('Vokasi D-4', 'Vocational D-4')]];
+    const tier = n => n >= 60 ? 'hi' : n >= 45 ? 'mid' : 'lo';
     const paint = () => {
       const q = (dlg.querySelector('#cat-q').value || '').toLowerCase().trim(); const cl = cls.find(c => c.id === catFilter);
       let items = all.filter(m => (catCat === 'all' || m.category === catCat) && (!cl || m.disciplineCluster === cl.name || m.disciplineCluster_en === cl.name_en)
-        && (!q || [m.majorName, m.majorName_en, m.cluster, m.disciplineCluster, m.whatIsStudied].join(' ').toLowerCase().includes(q)));
+        && (!q || [m.majorName, m.majorName_en, m.cluster, m.disciplineCluster, m.whatIsStudied, ...(m.careerOpportunities || [])].join(' ').toLowerCase().includes(q)));
       items = items.sort(catSort === 'az' ? (a, b) => X(a, 'majorName').localeCompare(X(b, 'majorName')) : catSort === 'low' ? (a, b) => a.matchScore - b.matchScore : (a, b) => b.matchScore - a.matchScore);
-      dlg.querySelector('.catalog__list').innerHTML = items.map(m => `<article class="catm"><div class="catm__top"><span class="catm__cat">${esc(X(m, 'category'))} · ${esc(X(m, 'disciplineCluster') || X(m, 'cluster'))}</span><b class="catm__pct">${m.matchScore}%</b></div>
+      const busy = q || catFilter !== 'all' || catCat !== 'all';
+      dlg.querySelector('.catalog__list').innerHTML = items.map(m => `<a class="catm catm--${tier(m.matchScore)}" href="${kampusLink(X(m, 'majorName'))}">
+        <div class="catm__top"><span class="catm__cat">${esc(X(m, 'disciplineCluster') || X(m, 'cluster'))}</span><b class="catm__pct">${m.matchScore}%</b></div>
+        ${best.includes(m.majorName) ? `<span class="catm__best">${icon('star')}${L('Paling cocok', 'Best match')}</span>` : ''}
         <h4>${esc(X(m, 'majorName'))}</h4>${meter(m.matchScore)}<p class="catm__txt">${esc(X(m, 'whatIsStudied'))}</p>
         ${arrX(m, 'careerOpportunities').length ? `<p class="catm__job">${icon('briefcase')}<span>${esc(arrX(m, 'careerOpportunities').slice(0, 2).join(', '))}</span></p>` : ''}
-        <div class="catm__foot"><span>${esc((m.topInstitutions || [])[0] || '')}</span><a class="link" href="${kampusLink(X(m, 'majorName'))}">${L('Info kampus', 'Campus info')}</a></div></article>`).join('') || `<p class="muted">${L('Tidak ada jurusan yang cocok dengan filter ini.', 'No major matches these filters.')}</p>`;
-      dlg.querySelector('[data-count]').textContent = L(`${items.length} jurusan ditampilkan`, `${items.length} majors shown`);
+        <div class="catm__foot"><span>${esc(X(m, 'category'))}</span><span class="catm__go">${L('Info kampus', 'Campus info')} →</span></div></a>`).join('')
+        || `<div class="catalog__empty"><p>${L('Belum ada jurusan yang cocok dengan pencarian ini.', 'No major matches this search yet.')}</p><button class="btn btn--secondary btn--sm" type="button" data-clear>${L('Hapus semua filter', 'Clear all filters')}</button></div>`;
+      dlg.querySelector('[data-count]').textContent = L(`${items.length} dari ${all.length} jurusan`, `${items.length} of ${all.length} majors`);
       dlg.querySelectorAll('[data-rf]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.rf === catFilter)));
       dlg.querySelectorAll('[data-cc]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cc === catCat)));
-      dlg.querySelector('#cat-cl').value = catFilter;
+      dlg.querySelectorAll('[data-clear]').forEach(b => { b.hidden = !busy && !b.closest('.catalog__empty'); b.onclick = clear; });
     };
+    const clear = () => { catFilter = 'all'; catCat = 'all'; dlg.querySelector('#cat-q').value = ''; paint(); dlg.querySelector('#cat-q').focus(); };
     dlg.innerHTML = `<div class="dlg__body catalog">
-      <div class="catalog__head"><div><p class="eyebrow">${L('Katalog Eksplorasi', 'Exploration catalogue')}</p><h2 id="cat-h" class="dlg__title">${L(`${all.length} jurusan kuliah dengan persentase kecocokanmu`, `${all.length} university majors with your match percentage`)}</h2>
-        <p class="muted">${L(`Kecocokanmu berkisar ${lo}% sampai ${hi}%. Persentase ini estimasi keselarasan profilmu, bukan batas: jurusan dengan angka kecil tetap boleh kamu jelajahi, misalnya kalau ingin pindah dari teknik ke soshum atau sebaliknya.`, `Your matches range from ${lo}% to ${hi}%. Each figure estimates how well your profile fits, not a limit: majors with low figures are still open to you, for example if you want to move from engineering to the social sciences or the other way round.`)}</p></div>
+      <div class="catalog__head"><div><p class="eyebrow">${L('Katalog Eksplorasi', 'Exploration catalogue')}</p><h2 id="cat-h" class="dlg__title">${L(`Jelajahi ${all.length} jurusan kuliah`, `Explore ${all.length} university majors`)}</h2>
+        <p class="muted">${L('Angka persen = seberapa cocok jurusan itu dengan profilmu. Angka kecil bukan larangan: semua jurusan tetap boleh kamu jelajahi.', 'The percentage shows how well each major fits your profile. A low figure is not a ban: every major is open to you.')}</p></div>
         <button class="dlg__x" type="button" data-x aria-label="${L('Tutup katalog', 'Close the catalogue')}">✕</button></div>
-      <div class="catalog__block"><p class="t-label">${L('6 rumpun terkuatmu', 'Your 6 strongest fields')}</p>
-        <div class="catalog__filters"><button type="button" data-rf="all">${L('Semua rumpun', 'All fields')}</button>${top6.map(c => `<button type="button" data-rf="${c.id}">${esc(c.icon)} ${esc(c.short)} <span class="mono">${c.score}%</span></button>`).join('')}</div></div>
-      <div class="catalog__tools">
-        <div class="field"><label for="cat-cl">${L('13 rumpun keilmuan', 'All 13 fields')}</label><select id="cat-cl"><option value="all">${L('Semua 13 rumpun', 'All 13 fields')}</option>${[...cls].sort((a, b) => b.score - a.score).map(c => `<option value="${c.id}">${esc(c.icon)} ${esc(X(c, 'name'))} (${c.score}%)</option>`).join('')}</select></div>
-        <div class="field"><label for="cat-q">${L('Cari jurusan atau bidang', 'Search a major or topic')}</label><input id="cat-q" type="search" autocomplete="off"></div>
-        <div class="field"><label for="cat-sort">${L('Urutkan', 'Sort')}</label><select id="cat-sort"><option value="match">${L('Kecocokan tertinggi', 'Highest match')}</option><option value="low">${L('Kecocokan terendah', 'Lowest match')}</option><option value="az">${L('Nama A–Z', 'Name A–Z')}</option></select></div></div>
-      <div class="seg seg--wrap" role="group" aria-label="${L('Kategori', 'Category')}">${CATS.map(([k, v]) => `<button type="button" data-cc="${k}">${esc(v)}</button>`).join('')}</div>
-      <p class="t-small muted" data-count role="status"></p><div class="catalog__list"></div>
+      <div class="catalog__bar">
+        <label class="catalog__search">${icon('search')}<span class="sr-only">${L('Cari jurusan, bidang, atau pekerjaan', 'Search a major, topic or job')}</span><input id="cat-q" type="search" autocomplete="off" placeholder="${L('Cari jurusan, bidang, atau pekerjaan…', 'Search a major, topic or job…')}"></label>
+        <label class="catalog__sort"><span>${L('Urutkan', 'Sort')}</span><select id="cat-sort"><option value="match">${L('Paling cocok', 'Best match')}</option><option value="low">${L('Paling jarang cocok', 'Least match')}</option><option value="az">${L('Nama A–Z', 'Name A–Z')}</option></select></label>
+      </div>
+      <div class="catalog__block"><p class="t-label">${L('Rumpun terkuatmu', 'Your strongest fields')}</p>
+        <div class="catalog__filters"><button type="button" data-rf="all">${L('Semua rumpun', 'All fields')}</button>${chips.map(c => `<button type="button" data-rf="${c.id}">${esc(c.icon)} ${esc(c.short)} <span class="mono">${c.score}%</span></button>`).join('')}</div></div>
+      <div class="catalog__block"><p class="t-label">${L('Kategori', 'Category')}</p>
+        <div class="catalog__filters catalog__filters--cat">${CATS.map(([k, v]) => `<button type="button" data-cc="${k}">${esc(v)}</button>`).join('')}</div></div>
+      <div class="catalog__meta"><p class="t-small muted" data-count role="status"></p><button class="link t-small" type="button" data-clear hidden>${L('Hapus filter', 'Clear filters')}</button></div>
+      <div class="catalog__list"></div>
       <div class="btn-row catalog__foot"><button class="btn btn--secondary" type="button" data-x>${L('Tutup Katalog', 'Close the catalogue')}</button></div></div>`;
-    dlg.querySelector('#cat-q').oninput = paint;
-    dlg.querySelector('#cat-cl').onchange = e => { catFilter = e.target.value; paint(); };
+    let tmr; dlg.querySelector('#cat-q').oninput = () => { clearTimeout(tmr); tmr = setTimeout(paint, 120); };
     dlg.querySelector('#cat-sort').value = catSort; dlg.querySelector('#cat-sort').onchange = e => { catSort = e.target.value; paint(); };
     dlg.querySelectorAll('[data-rf]').forEach(b => b.onclick = () => { catFilter = b.dataset.rf; paint(); });
     dlg.querySelectorAll('[data-cc]').forEach(b => b.onclick = () => { catCat = b.dataset.cc; paint(); });
     dlg.querySelectorAll('[data-x]').forEach(b => b.onclick = () => dlg.close());
-    paint(); dlg.showModal(); dlg.querySelector('.catalog__list').scrollTop = 0;
+    paint(); dlg.showModal(); dlg.querySelector('.dlg__body').scrollTop = 0;
   }
 
   /* ---------------- downloads ---------------- */

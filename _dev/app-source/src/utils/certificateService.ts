@@ -89,7 +89,7 @@ export async function getOrCreateCertificateRecord(result: AssessmentResult): Pr
 
   const earnedBadges = getEarnedNavigationBadges(result);
   const topBadge = earnedBadges[0];
-  const profileTitle = topBadge?.title_id || 'Syahbandar Pengayom';
+  const profileTitle = topBadge?.title_id || 'Penjaga Dermaga';
 
   const newRecord: CertificateRecord = {
     certificateNumber,
@@ -99,7 +99,7 @@ export async function getOrCreateCertificateRecord(result: AssessmentResult): Pr
     completedAt: result.completedAt || new Date().toISOString(),
     profileTitle,
     topAffinity: result.fieldRecommendations?.[0]?.title || 'Humaniora & Sosial',
-    topStrengths: topStrengths.length > 0 ? topStrengths : ['Kecerdasan Sosial & Empati', 'Komunikasi & Artikulasi Gagasan', 'Refleksi Diri & Nilai Etis'],
+    topStrengths: topStrengths.length > 0 ? topStrengths : ['Peka & Mudah Berempati', 'Pandai Menyampaikan Ide', 'Mengenal Diri & Memegang Nilai'],
     recommendedMajors: {
       primary: primaryMajor,
       alternative: altMajor,

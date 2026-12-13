@@ -16,7 +16,7 @@ export interface PotentialCategoryInfo {
 export const POTENTIAL_CATEGORIES: Record<string, PotentialCategoryInfo> = {
   analytical: {
     id: 'analytical',
-    name: 'Nalar Logika & Sains',
+    name: 'Logika & Sains',
     name_en: 'Logic & Scientific Reasoning',
     icon: '🔬',
     bgLight: '#EFF8F5',
@@ -28,7 +28,7 @@ export const POTENTIAL_CATEGORIES: Record<string, PotentialCategoryInfo> = {
   },
   creative: {
     id: 'creative',
-    name: 'Ideasi Kreatif & Eksplorasi',
+    name: 'Ide Kreatif & Eksplorasi',
     name_en: 'Creative Ideation & Exploration',
     icon: '🎨',
     bgLight: '#FFF7ED',
@@ -64,7 +64,7 @@ export const POTENTIAL_CATEGORIES: Record<string, PotentialCategoryInfo> = {
   },
   systematic: {
     id: 'systematic',
-    name: 'Sistematika & Eksekusi Teliti',
+    name: 'Teratur & Teliti',
     name_en: 'Systematic Execution & Focus',
     icon: '⚙️',
     bgLight: '#F8FAFC',
@@ -76,7 +76,7 @@ export const POTENTIAL_CATEGORIES: Record<string, PotentialCategoryInfo> = {
   },
   reflective: {
     id: 'reflective',
-    name: 'Refleksi Diri & Nilai Etis',
+    name: 'Mengenal Diri & Memegang Nilai',
     name_en: 'Self-Reflection & Core Values',
     icon: '🌱',
     bgLight: '#F0FDF4',

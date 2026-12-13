@@ -19,6 +19,7 @@
   const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>';
   const ISLANDS = [null, 'Pulau Minat|Interest Island', 'Pulau Petualangan|Adventure Island', 'Pulau Arah|Direction Island'].map(s => s && DH.b(s));
   const SHIP = '<svg viewBox="0 0 40 32" aria-hidden="true"><path d="M4 22h32l-5 7H9z" fill="currentColor"/><path d="M19 3v18M19 4l11 15H19M19 7 10 19h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="30" cy="20" r="1.6" fill="#ffc46b"/><circle cx="10" cy="20" r="1.6" fill="#ffc46b"/></svg>';
+  if (window.DH_ICON_SVG && !DH_ICON_SVG.keyboard) DH_ICON_SVG.keyboard = '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/>';
   const icon = (n, cls = '') => { const p = (window.DH_ICON_SVG || {})[n]; return p ? `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>` : ''; };
 
   /* ---------------- the guide ---------------- */
@@ -126,9 +127,10 @@
         <header class="qhero">
           <figure class="qhero__art"><img src="assets/art/q/${qid}.jpg" width="800" height="446" alt="" decoding="async"><span class="sticker sticker--${['', 'sun', 'sky', 'coral'][stage]}">${L('Soal', 'Q')} ${pos}</span></figure>
           <div class="qhero__text">
-            <p class="chips"><span class="chip chip--ink">${stage === 1 ? L('Tahap Inti (1–10)', 'Core stage (1–10)') : L('Eksplorasi Adaptif Terarah', 'Guided adaptive exploration')}</span>${isLast ? `<span class="chip chip--coral">${L('Ini adalah pertanyaan penutup!', 'This is the closing question!')}</span>` : ''}</p>
+            <p class="chips"><span class="chip chip--ink">${stage === 1 ? L('Tahap Dasar (1–10)', 'Core stage (1–10)') : L('Soal Mengikuti Jawabanmu', 'Guided adaptive exploration')}</span>${isLast ? `<span class="chip chip--coral">${L('Ini adalah pertanyaan penutup!', 'This is the closing question!')}</span>` : ''}</p>
             <h1 class="qtext" id="qtext">${esc(t(q.q))}</h1>
-            <p class="qhint">${icon('circle-help')}<span>${L('Bingung dengan satu pilihan? Ketuk <b>Apa maksudnya?</b> dan kartunya akan berbalik. Tekan A–H untuk memilih cepat.', 'Unsure about a choice? Tap <b>What does it mean?</b> and the card turns over. Press A to H to choose quickly.')}</span></p>
+            <p class="qhint">${icon('circle-help')}<span>${L('Ketuk kartu untuk memilih. Bingung? Ketuk <b>Apa maksudnya?</b> dan kartunya berbalik.', 'Tap a card to choose it. Unsure? Tap <b>What does it mean?</b> and the card turns over.')}</span></p>
+            <p class="qkeys" aria-hidden="true">${icon('keyboard')}<span>${L('Ketik', 'Type')} <kbd>A</kbd>–<kbd>${q.opts[q.opts.length - 1].k}</kbd> ${L('untuk memilih,', 'to choose,')} <kbd>Enter</kbd> ${L('untuk lanjut', 'to continue')}</span></p>
           </div>
         </header>
         <div class="opts tcards" role="radiogroup" aria-labelledby="qtext">${q.opts.map((o, i) => card(qid, o, chosen === o.k, i)).join('')}</div>
@@ -204,6 +206,8 @@
     root.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => pick(b.dataset.pick));
     root.querySelectorAll('[data-flip]').forEach(b => b.onclick = () => flip(b.dataset.flip, true));
     root.querySelectorAll('[data-unflip]').forEach(b => b.onclick = () => flip(b.dataset.unflip, false));
+    /* the whole front of a card is one big tap target (phones and tablets); its own buttons keep their jobs */
+    root.querySelectorAll('.tcard__front').forEach(f => f.onclick = e => { if (!e.target.closest('button')) pick(f.closest('.tcard').dataset.k); });
     const rg = root.querySelector('[role="radiogroup"]');
     rg.addEventListener('keydown', e => {
       if (e.key === 'Escape') { const f = rg.querySelector('.tcard.is-flipped'); if (f) { e.preventDefault(); flip(f.dataset.k, false); } return; }
@@ -221,7 +225,9 @@
   document.addEventListener('keydown', e => {
     const tg = e.target instanceof Element ? e.target : null;
     if (view !== 'quiz' || e.ctrlKey || e.metaKey || e.altKey || (tg && tg.closest('input, textarea, select')) || document.querySelector('dialog[open]') || !root.querySelector('.opts')) return;
-    const k = e.key.toUpperCase(); if (k.length === 1 && 'ABCDEFGH'.includes(k)) { e.preventDefault(); pick(k); }
+    const k = e.key.toUpperCase();
+    if (k.length === 1 && 'ABCDEFGH'.includes(k) && root.querySelector(`.tcard[data-k="${k}"]`)) { e.preventDefault(); pick(k); return; }
+    if (e.key === 'Enter' && !(tg && tg.closest('a, button:not([role="radio"]), .tcard__scroll'))) { const n = root.querySelector('[data-next]'); if (n) { e.preventDefault(); n.click(); } }
   });
   function focusTop() { const h = root.querySelector('#qtext'); window.scrollTo({ top: 0 }); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
 
