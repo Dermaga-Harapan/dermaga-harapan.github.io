@@ -16,7 +16,10 @@
     if (!sample) { location.replace('index.html#contoh'); return; }
     R = { sampleId, bio: sample.bio, answers: sample.answers, order: sample.order, at: Date.now(), cert: null, sample: true };
   } else {
-    R = DH.result();
+    const hm = /[#&]h=([\w-]+)/.exec(location.hash); const fromLink = hm && DH.unpackResult(hm[1]);
+    const own = DH.result();
+    if (fromLink) R = own && own.cert && own.cert === fromLink.cert ? own : fromLink;
+    else R = own;
     if (!R) { location.replace('index.html#mulai'); return; }
   }
   const P = DH.compute(R);
@@ -225,7 +228,7 @@
       </div></details>
       ${sub(L('Rute Penjelajahan Hasilmu', 'Your route through the results'), 'route', 'teal')}
       <ol class="route">${[1, 2, 3, 4].map(i => `<li><button type="button" data-goto="${i}"><span class="num">${n2(i + 1)}</span><b>${esc(CARDS()[i][1])}</b>${arrow}</button></li>`).join('')}</ol>
-      <div class="dlcard"><span class="dlcard__ic">${icon('download')}</span><div><h4>${L('Unduh Ringkasan Asesmen (Laporan PDF)', 'Download the assessment summary (PDF report)')}</h4><p class="muted">${L('Format A4, enak dicetak dan dibawa ke sesi BK.', 'A4 pages, easy to print and bring to a counselling session.')}</p></div><button class="btn btn--primary" type="button" data-dl="pdf">${L('Unduh PDF', 'Download PDF')}</button></div>`;
+      <div class="dlcard"><span class="dlcard__ic">${icon('download')}</span><div><h4>${L('Unduh Ringkasan Asesmen (Laporan PDF)', 'Download the assessment summary (PDF report)')}</h4><p class="muted">${L('Format A4, enak dicetak dan dibawa ke sesi BK.', 'A4 pages, easy to print and bring to a counselling session.')}</p></div><div class="btn-row" style="margin:0"><button class="btn btn--primary" type="button" data-dl="parent">${L('Laporan 2 Halaman untuk Orang Tua & Guru BK', '2-page report for parents & counsellor')}</button><button class="btn btn--secondary" type="button" data-dl="pdf">${L('Laporan Lengkap (PDF)', 'Full report (PDF)')}</button></div></div>`;
   }
 
   /* card 2: strengths, evidence, RIASEC, reading scores, the 17-aspect web, learning */
@@ -609,9 +612,9 @@
     const d = new Date(R.at); x.fillStyle = K.muted; x.font = F(400, 24, 'm'); x.fillText(`No. ${R.cert || '—'}  ·  ${d.toLocaleDateString(DH.lang === 'en' ? 'en-GB' : 'id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}`, 120, 905);
     x.fillText(L('Verifikasi: ', 'Verify: ') + location.origin + location.pathname.replace(/[^/]*$/, '') + '?verify=' + (R.cert || ''), 120, 938);
     const sigs = await Promise.all(['assets/art/ttd/jodi.png', 'assets/art/ttd/haykal.png'].map(img));
-    sigs.forEach((s, i) => { if (!s) return; const h = [134, 108][i], w = Math.min(380, s.width * h / s.height); x.save(); x.globalCompositeOperation = 'multiply'; x.drawImage(s, 120 + i * 560 + 30, 1076 - h, w, h); x.restore(); });
+    sigs.forEach((s, i) => { if (!s) return; const h = [134, 108][i], w = Math.min(380, s.width * h / s.height); x.save(); x.globalCompositeOperation = 'multiply'; x.drawImage(s, 120 + i * 560 + (440 - w) / 2, 1076 - h, w, h); x.restore(); });
     [['Muhammad Jodi Avansyah', 'Founder'], ['Muhammad Haykal Ardiaz', 'Co-Founder']].forEach(([n, r], i) => { const X0 = 120 + i * 560; x.strokeStyle = K.ink; x.lineWidth = 2; x.beginPath(); x.moveTo(X0, 1080); x.lineTo(X0 + 440, 1080); x.stroke(); x.fillStyle = K.ink; x.font = F(700, 28, 'd'); x.fillText(n, X0, 1120); x.fillStyle = K.muted; x.font = F(500, 22, 't'); x.fillText(r, X0, 1152); });
-    x.fillStyle = K.muted; x.font = F(400, 20, 't'); x.fillText(L('Bahan refleksi, bukan diagnosis atau vonis masa depan.', 'Material for reflection, not a diagnosis or a verdict on the future.'), 1180, 1152);
+    x.fillStyle = K.muted; x.font = F(400, 20, 't'); x.textAlign = 'right'; wrap(x, L('Bahan refleksi, bukan diagnosis atau vonis masa depan.', 'Material for reflection, not a diagnosis or a verdict on the future.'), W - 120, 1124, 420, 28, 2); x.textAlign = 'left';
     return c;
   }
   async function a4pages() {
@@ -637,6 +640,81 @@
     pages.forEach(c => { const g = c.getContext('2d'); g.fillStyle = K.muted; g.font = F(400, 18, 'm'); g.fillText((R.cert ? 'No. ' + R.cert + ' · ' : '') + new Date(R.at).toISOString().slice(0, 10), 96, H - 80); });
     return pages;
   }
+  /* the link that opens these results on any device (samples: their own page) */
+  const link = () => R.sample ? location.origin + location.pathname.replace(/[^/]*$/, '') + 'hasil.html?profil=' + encodeURIComponent(R.sampleId) : DH.resultLink(R);
+  /* the two-page report for parents and the school counsellor, with the result link as a QR code */
+  async function parentPages() {
+    await document.fonts.ready; const W = 1240, H = 1754, M0 = 96, CW = W - M0 * 2; const pages = []; let x, y;
+    const d = new Date(R.at).toLocaleDateString(DH.lang === 'en' ? 'en-GB' : 'id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+    const pg = n => { const c = document.createElement('canvas'); c.width = W; c.height = H; x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+      x.fillStyle = K.dark; x.fillRect(0, 0, W, 132); x.fillStyle = K.sun; x.font = F(700, 20, 't'); x.fillText('DERMAGA HARAPAN', M0, 62);
+      x.fillStyle = '#fff'; x.font = F(700, 28, 'd'); x.fillText(L('Laporan untuk Orang Tua & Guru BK', 'Report for parents & the school counsellor'), M0, 100);
+      x.fillStyle = '#c9cce0'; x.font = F(500, 18, 't'); x.textAlign = 'right'; x.fillText(L(`Halaman ${n} dari 2`, `Page ${n} of 2`), W - M0, 62); x.textAlign = 'left';
+      pages.push(c); y = 200; };
+    const sec = h => { x.fillStyle = K.acc; x.font = F(700, 19, 't'); x.fillText(h.toUpperCase(), M0, y); x.fillStyle = '#eadfcd'; x.fillRect(M0, y + 12, CW, 2); y += 46; };
+    const body = (s, size = 22, max = 6, w = CW, X0 = M0, col = K.ink) => { x.fillStyle = col; x.font = F(400, size, 't'); y = wrap(x, s, X0, y, w, Math.round(size * 1.45), max); };
+    /* page 1: who, the profile, the strengths, the direction */
+    pg(1);
+    x.fillStyle = K.ink; x.font = F(800, 52, 'd'); x.fillText(name, M0, y + 14); y += 58;
+    x.fillStyle = K.muted; x.font = F(500, 22, 't'); x.fillText(`${R.bio.school} · ${DH.gradeLabel(R.bio.grade)} · ${d}`, M0, y); y += 30;
+    if (R.cert) { x.font = F(500, 18, 'm'); x.fillText(L('No. sertifikat ', 'Certificate no. ') + R.cert, M0, y); y += 26; }
+    y += 24; rrect(x, M0, y, CW, 150, 24); x.fillStyle = '#fff4df'; x.fill(); x.strokeStyle = K.ink; x.lineWidth = 2; x.stroke();
+    const yb = y; x.fillStyle = K.acc; x.font = F(700, 17, 't'); x.fillText(L('PROFIL SINGKAT', 'IN SHORT'), M0 + 32, yb + 40);
+    x.fillStyle = K.ink; x.font = F(800, 34, 'd'); x.fillText(badge ? `${badge.icon} ${X(badge, 'title')}` : X(dna[0], 'name'), M0 + 32, yb + 86);
+    x.fillStyle = K.muted; x.font = F(500, 21, 't'); wrap(x, `${L('Gaya pikir utama', 'Main thinking style')}: ${X(dna[0], 'name')}`, M0 + 32, yb + 124, CW - 64, 28, 1);
+    y = yb + 150 + 50;
+    sec(L('Gaya pikir utama', 'Main thinking style')); body(X(dna[0], 'description'), 23, 4); y += 26;
+    sec(L('3 kebiasaan terkuat', '3 strongest habits')); const bars = [K.coral, K.sky, K.leaf];
+    top.slice(0, 3).forEach((a, i) => { x.fillStyle = K.ink; x.font = F(700, 23, 'd'); x.fillText(`${i + 1}. ${X(a.ev, 'everydayName')}`, M0, y);
+      rrect(x, W - M0 - 300, y - 14, 300, 14, 7); x.fillStyle = '#efe7da'; x.fill(); rrect(x, W - M0 - 300, y - 14, 300 * a.v / 100, 14, 7); x.fillStyle = bars[i]; x.fill();
+      y += 34; body(X(a.ev, 'dailyHabit'), 20, 2, CW - 40, M0 + 32, K.muted); y += 22; });
+    y += 6; sec(L('Cara belajar yang paling pas', 'How they learn best')); body(`${X(learn, 'title')}. ${X(learn, 'shortDescription')}`, 22, 3); y += 30;
+    const qr = 250, qx = W - M0 - qr; sec(L('Arah yang layak dijelajahi', 'Directions worth exploring'));
+    const yDir = y; const colW = CW - qr - 48;
+    body(`${stageLabel()}: ${stageValue()}`, 22, 2, colW); if (targetDirection() !== stageValue()) body(targetDirection(), 22, 2, colW); y += 8;
+    tiers.slice(0, 3).forEach(m => { body(`• ${X(m, 'tierLabel')}: ${X(m, 'majorName')} (${m.matchScore}%)`, 22, 2, colW); y += 6; });
+    careers.slice(0, 2).forEach(c => { body(`• ${L('Bidang kerja', 'Field of work')}: ${X(c, 'title')} (${c.matchScore}%)`, 22, 2, colW); y += 6; });
+    DH.qrDraw(x, link(), qx, yDir - 8, qr); x.strokeStyle = K.ink; x.lineWidth = 2; x.strokeRect(qx, yDir - 8, qr, qr);
+    x.fillStyle = K.muted; x.font = F(500, 17, 't'); x.textAlign = 'center'; x.fillText(L('Pindai untuk membuka', 'Scan to open the'), qx + qr / 2, yDir + qr + 24); x.fillText(L('hasil lengkap', 'full results'), qx + qr / 2, yDir + qr + 46); x.textAlign = 'left';
+    /* page 2: for parents, things to talk about, this week, notes and signatures */
+    pg(2); const ps = P.parentSummary || {};
+    sec(L('Untuk orang tua', 'For parents')); body(X(ps, 'whoChildIs'), 21, 4); y += 4; body(X(ps, 'fittingDirection'), 21, 4); y += 8;
+    arrX(ps, 'howToSupportAtHome').slice(0, 3).forEach(s2 => body('• ' + s2, 20, 2)); y += 16;
+    sec(L('Bahan obrolan bersama', 'Things to talk about together'));
+    [...TALK.parent[2], ...TALK.bk[2]].slice(0, 4).forEach((q, i) => body(`${i + 1}. ${t(q)}`, 20, 2)); y += 16;
+    sec(L('3 eksperimen kecil minggu ini', '3 small experiments this week'));
+    (stage.weeklyExperiments || []).slice(0, 3).forEach(e => { x.strokeStyle = K.ink; x.lineWidth = 2; x.strokeRect(M0, y - 18, 20, 20); body(`${X(e, 'title')} (${X(e, 'duration')})`, 20, 2, CW - 40, M0 + 36); }); y += 16;
+    sec(L('Catatan Guru BK', 'Counsellor’s notes'));
+    x.strokeStyle = '#cfc4b2'; x.lineWidth = 1.5; for (let i = 0; i < 5; i++) { x.beginPath(); x.moveTo(M0, y + i * 44); x.lineTo(W - M0, y + i * 44); x.stroke(); } y += 5 * 44 + 40;
+    const sy = Math.max(y + 90, H - 250); const sw = (CW - 80) / 3;
+    [L('Siswa', 'Student'), L('Orang tua / wali', 'Parent / guardian'), 'Guru BK'].forEach((r, i) => { const X0 = M0 + i * (sw + 40); x.strokeStyle = K.ink; x.lineWidth = 2; x.beginPath(); x.moveTo(X0, sy); x.lineTo(X0 + sw, sy); x.stroke();
+      x.fillStyle = K.ink; x.font = F(700, 20, 'd'); x.fillText(r, X0, sy + 32); if (i === 0) { x.fillStyle = K.muted; x.font = F(500, 17, 't'); x.fillText(name, X0, sy + 58); } });
+    x.fillStyle = K.muted; x.font = F(400, 17, 't'); wrap(x, L('Hasil ini bahan refleksi dari pola pilihan siswa, bukan diagnosis atau vonis jurusan. Gunakan sebagai pembuka obrolan.', 'These results reflect the student’s choices. They are not a diagnosis or a verdict on a major: use them to start a conversation.'), M0, H - 96, CW, 24, 2);
+    return pages;
+  }
+  /* the link and QR dialog */
+  function linkDialog() {
+    let dlg = document.getElementById('link-dlg');
+    if (!dlg) { dlg = document.createElement('dialog'); dlg.id = 'link-dlg'; dlg.className = 'dlg'; dlg.setAttribute('aria-labelledby', 'link-h'); document.body.appendChild(dlg); }
+    const u = link(); const wa = 'https://wa.me/?text=' + encodeURIComponent(L(`Hasil asesmen Dermaga Harapan milik ${name}: ${u}`, `${name}'s Dermaga Harapan results: ${u}`));
+    dlg.innerHTML = `<div class="dlg__body linkdlg">
+      <p class="t-label muted">${L('Buka di perangkat lain', 'Open on another device')}</p>
+      <h2 id="link-h" class="dlg__title">${L('Tautan & QR Hasil', 'Result link & QR code')}</h2>
+      <p>${L('Pindai QR ini dengan kamera HP, atau kirim tautannya ke orang tua dan Guru BK. Hasilmu terbuka lengkap tanpa perlu tes ulang.', 'Scan this QR code with a phone camera, or send the link to your parents and counsellor. Your full results open without retaking the test.')}</p>
+      <div class="linkdlg__qr" data-qr></div>
+      <div class="linkdlg__url"><input type="text" readonly value="${DH.esc(u)}" aria-label="${L('Tautan hasil', 'Result link')}"><button class="btn btn--primary btn--sm" type="button" data-copy-link>${icon('copy')}${L('Salin', 'Copy')}</button></div>
+      <p class="t-small" data-link-st role="status"></p>
+      <div class="btn-row"><a class="btn btn--secondary" href="${DH.esc(wa)}" target="_blank" rel="noopener">${L('Kirim lewat WhatsApp', 'Send on WhatsApp')}</a>${navigator.share ? `<button class="btn btn--secondary" type="button" data-share-link>${L('Bagikan…', 'Share…')}</button>` : ''}<button class="btn btn--secondary" type="button" data-qr-dl>${L('Unduh QR', 'Download QR')}</button></div>
+      ${R.sample ? '' : `<p class="t-small muted linkdlg__warn">${icon('shield')}<span>${L('Seluruh hasil tersimpan di dalam tautan ini, tidak di server kami. Siapa pun yang memegang tautan atau QR ini bisa membuka hasilmu, jadi bagikan hanya ke orang yang kamu percaya.', 'The whole result lives inside this link, not on our servers. Anyone holding this link or QR code can open your results, so share it only with people you trust.')}</span></p>`}
+      <div class="btn-row"><button class="btn btn--secondary" type="button" data-close>${L('Tutup', 'Close')}</button></div></div>`;
+    const qc = DH.qrCanvas(u, 720); qc.setAttribute('role', 'img'); qc.setAttribute('aria-label', L('Kode QR tautan hasil', 'QR code of the result link')); dlg.querySelector('[data-qr]').appendChild(qc);
+    const st = dlg.querySelector('[data-link-st]');
+    dlg.querySelector('[data-copy-link]').onclick = async () => { try { await navigator.clipboard.writeText(u); st.textContent = L('Tautan tersalin.', 'Link copied.'); } catch (e) { dlg.querySelector('input').select(); st.textContent = L('Tekan Ctrl/⌘ + C untuk menyalin.', 'Press Ctrl/⌘ + C to copy.'); } };
+    const sh = dlg.querySelector('[data-share-link]'); if (sh) sh.onclick = async () => { try { await navigator.share({ title: 'Dermaga Harapan', text: L(`Hasil asesmen ${name}`, `${name}'s results`), url: u }); } catch (e) { /* closed */ } };
+    dlg.querySelector('[data-qr-dl]').onclick = () => qc.toBlob(b => DH.download(b, `dermaga-harapan-qr-${slug}.png`), 'image/png');
+    dlg.querySelector('[data-close]').onclick = () => dlg.close();
+    dlg.showModal();
+  }
   async function a4wrap(src) { const W = 1240, H = 1754; const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.fillStyle = K.dark; x.fillRect(0, 0, W, H); const s = Math.min((W - 120) / src.width, (H - 120) / src.height); x.drawImage(src, (W - src.width * s) / 2, (H - src.height * s) / 2, src.width * s, src.height * s); return c; }
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'siswa';
   async function doDownload(kind, btn) {
@@ -644,23 +722,27 @@
     try {
       if (kind === 'info') { const c = await infographic(); DH.download(await new Promise(r => c.toBlob(r, 'image/png')), `dermaga-harapan-infografis-${slug}.png`); }
       if (kind === 'cert') { const c = await certificate(); DH.download(await new Promise(r => c.toBlob(r, 'image/png')), `dermaga-harapan-sertifikat-${slug}.png`); }
+      if (kind === 'parent') DH.download(await DH.pdf(await parentPages()), `dermaga-harapan-laporan-ortu-bk-${slug}.pdf`);
       if (kind === 'pdf') DH.download(await DH.pdf(await a4pages()), `dermaga-harapan-laporan-${slug}.pdf`);
       if (kind === 'all') { const lst = [await a4wrap(await infographic())]; if (R.cert) lst.push(await certificate()); lst.push(...await a4pages()); DH.download(await DH.pdf(lst), `dermaga-harapan-lengkap-${slug}.pdf`); }
       DH.toast(L('Dokumen berhasil diunduh.', 'Document downloaded.'), 'ok');
     } catch (e) { console.warn(e); DH.toast(L('Gagal menyiapkan dokumen. Coba lagi.', 'Could not prepare the document. Try again.')); }
     btn.disabled = false; btn.innerHTML = label;
   }
-  DH.reportDocs = { infographic, certificate, a4pages };
+  DH.reportDocs = { infographic, certificate, a4pages, parentPages };
 
   /* ---------------- shared: the banner ---------------- */
   function banner() {
     const certLine = R.cert ? `<p class="cert"><span>${L('No. sertifikat', 'Certificate no.')} ${esc(R.cert)}</span><button type="button" data-verify-cert>${L('Verifikasi Keaslian', 'Verify authenticity')}</button></p>`
       : `<p class="cert">${L('Profil contoh: tidak ada sertifikat.', 'Sample profile: no certificate.')}</p>`;
-    return `<div class="banner"><span class="banner__orn" aria-hidden="true"><i class="orn-compass"></i><i class="banner__waves"></i></span>
+    const sharedNote = R.shared ? `<p class="shared-note">${icon('link')}<span>${L('Kamu membuka hasil ini dari tautan. Hasil belum tersimpan di perangkat ini.', 'You opened these results from a link. They are not saved on this device yet.')}</span><button class="btn btn--sm btn--secondary" type="button" data-save-shared>${L('Simpan di perangkat ini', 'Save on this device')}</button></p>` : '';
+    return sharedNote + `<div class="banner"><span class="banner__orn" aria-hidden="true"><i class="orn-compass"></i><i class="banner__waves"></i></span>
         <div><p class="slate slate--port"><span class="slate__n">⚓</span><span>${L(`Pelabuhan Tujuan · tiba setelah ${R.order.length} pos`, `Destination port · arrived after ${R.order.length} stops`)}</span></p><p class="eyebrow">${esc(name)} · ${esc(/^(Profil contoh|Sample profile)$/.test(R.bio.school) ? L('Profil contoh', 'Sample profile') : R.bio.school)} · ${esc(DH.gradeLabel(R.bio.grade))}</p><h1>${L('Perjalanan Eksplorasimu Dimulai!', 'Your exploration journey begins!')}</h1>
         <p>${badge ? L(`Lencanamu: ${esc(badge.icon)} <b>${esc(badge.title_id)}</b>. Dibaca dari ${R.order.length} jawaban.`, `Your badge: ${esc(badge.icon)} <b>${esc(badge.title_en)}</b>. Read from ${R.order.length} answers.`) : ''}</p>${certLine}</div>
         <div class="dlbtns"><button class="btn btn--primary" type="button" data-dl="info">${L('Unduh Infografis Eksplorasi Dirimu', 'Download your exploration infographic')}</button>
           ${R.cert ? `<button class="btn btn--secondary" type="button" data-dl="cert">${L('Unduh Sertifikat', 'Download certificate')}</button>` : ''}
+          <button class="btn btn--secondary" type="button" data-dl="parent">${L('Laporan untuk Orang Tua & Guru BK', 'Report for parents & counsellor')}</button>
+          <button class="btn btn--secondary" type="button" data-link>${L('Tautan & QR Hasil', 'Result link & QR')}</button>
           <button class="btn btn--secondary" type="button" data-dl="all">${L('Unduh Semua sebagai PDF', 'Download everything as PDF')}</button></div></div>`;
   }
 
@@ -716,6 +798,11 @@
 
   function wireCommon() {
     root.querySelectorAll('[data-dl]').forEach(b => b.onclick = () => doDownload(b.dataset.dl, b));
+    root.querySelectorAll('[data-link]').forEach(b => b.onclick = linkDialog);
+    const sv = root.querySelector('[data-save-shared]'); if (sv) sv.onclick = () => {
+      const own = DH.result(); const go = () => { const keep = { ...R }; delete keep.shared; LS.set('dh_result', keep); if (keep.cert) DH.registerCert(keep.cert, { name: keep.bio.name, school: keep.bio.school, grade: keep.bio.grade, arch: (() => { try { const b = DH.brief(P); return b.badge || b.dna; } catch (e) { return ''; } })(), at: keep.at }); R = keep; history.replaceState(null, '', location.pathname); DH.toast(L('Hasil tersimpan di perangkat ini.', 'Results saved on this device.'), 'ok'); render(); };
+      if (own) DH.confirm(L('Ganti hasil di perangkat ini?', 'Replace the results on this device?'), L('Perangkat ini sudah menyimpan hasil lain. Hasil itu akan diganti dengan hasil dari tautan.', 'This device already holds other results. They will be replaced by the results from the link.'), L('Ganti', 'Replace'), L('Batal', 'Cancel')).then(ok => { if (ok) go(); }); else go();
+    };
     wireRate();
   }
   /* "Ulangi Tes": keep the profile, clear the run and the result, go to the guide */

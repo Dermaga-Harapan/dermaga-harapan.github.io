@@ -2348,3 +2348,14 @@ html[data-theme="dark"] .stages3 li.is-on :is(b, .isle, .n) { color: #1d2340 !im
 .still--wide { aspect-ratio: 16 / 9; }
 html[data-theme="dark"] :is(.hub__t, .hub__node text) { fill: #1d2340; }
 html[data-theme="dark"] .hub__node rect { stroke: #1d2340; }
+/* v83: result link + QR dialog, the note on a result opened from a link */
+.shared-note { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 14px; padding: 12px 16px; border-radius: 16px; border: 2px solid var(--p-ink); background: var(--paper); color: var(--p-ink); font-size: 15px; }
+.shared-note .ic { width: 20px; height: 20px; flex: none; }
+.shared-note span { flex: 1 1 260px; }
+.linkdlg__qr { display: grid; place-items: center; margin: 16px 0; }
+.linkdlg__qr canvas { width: min(260px, 70vw); height: auto; aspect-ratio: 1; border: 2px solid #1d2340; border-radius: 14px; background: #fff; image-rendering: pixelated; }
+.linkdlg__url { display: flex; gap: 8px; }
+.linkdlg__url input { flex: 1; min-width: 0; padding: 10px 12px; border: 2px solid var(--p-ink); border-radius: 12px; font: 500 14px/1.2 var(--mono); background: var(--paper); color: var(--p-ink); }
+.linkdlg__warn { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; }
+.linkdlg__warn .ic { width: 18px; height: 18px; flex: none; margin-top: 2px; }
+.dlcard .btn-row { flex-wrap: wrap; }

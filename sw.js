@@ -3,7 +3,7 @@
    timeline work without signal. Pages: network first, then the saved copy, then offline.html.
    Site files: the saved copy at once when its version matches, refreshed in the background. Fonts and three.js from their CDNs:
    saved on first use. Posts (AI Labs, search, rating) always go to the network. */
-const VERSION = '0d2adad8bf';
+const VERSION = 'b77fc8ed59';
 const SITE = 'dh-site-' + VERSION, CDN = 'dh-cdn-1';
 const FILES = [
   './',
@@ -32,6 +32,7 @@ const FILES = [
   'assets/app/harbour-stern.jpg',
   'assets/app/harbour.js',
   'assets/app/home.js',
+  'assets/app/qr.js',
   'assets/app/quiz.js',
   'assets/app/report.js',
   'assets/app/sparks.js',
@@ -110,24 +111,25 @@ const FILES = [
   'assets/ui/base.css',
   'assets/ui/cards.css',
   'assets/ui/ui.js',
-  'assets/app/app.css?v=82',
-  'assets/app/config.js?v=82',
-  'assets/app/core.js?v=82',
-  'assets/app/cinema.js?v=82',
-  'assets/app/ailabs.js?v=82',
-  'assets/data/engine.js?v=82',
-  'assets/data/option-art.js?v=82',
-  'assets/app/voyage-map.js?v=82',
-  'assets/app/sparks.js?v=82',
-  'assets/app/report.js?v=82',
-  'assets/data/samples.js?v=82',
-  'assets/app/home.js?v=82',
-  'assets/app/voyage-landing.js?v=82',
-  'assets/app/harbour.js?v=82',
-  'assets/data/campus.js?v=82',
-  'assets/data/college.js?v=82',
-  'assets/app/campus.js?v=82',
-  'assets/app/quiz.js?v=82'
+  'assets/app/app.css?v=83',
+  'assets/app/config.js?v=83',
+  'assets/app/core.js?v=83',
+  'assets/app/cinema.js?v=83',
+  'assets/app/ailabs.js?v=83',
+  'assets/data/engine.js?v=83',
+  'assets/data/option-art.js?v=83',
+  'assets/app/voyage-map.js?v=83',
+  'assets/app/sparks.js?v=83',
+  'assets/app/qr.js?v=83',
+  'assets/app/report.js?v=83',
+  'assets/data/samples.js?v=83',
+  'assets/app/home.js?v=83',
+  'assets/app/voyage-landing.js?v=83',
+  'assets/app/harbour.js?v=83',
+  'assets/data/campus.js?v=83',
+  'assets/data/college.js?v=83',
+  'assets/app/campus.js?v=83',
+  'assets/app/quiz.js?v=83'
 ];
 
 self.addEventListener('install', e => {

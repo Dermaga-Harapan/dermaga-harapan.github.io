@@ -67,6 +67,28 @@
   DH.bio = () => LS.get('dh_bio', null);
   DH.run = () => LS.get('dh_run', null);
   DH.result = () => LS.get('dh_result', null);
+  /* the result link: the whole result packed into the link's #hash (never sent to any server).
+     Fields: version, name, school, grade, level, dream, time (base 36), certificate no., answers as "07C" per question in order */
+  const b64u = {
+    enc: s => { let b = ''; new TextEncoder().encode(s).forEach(c => { b += String.fromCharCode(c); }); return btoa(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); },
+    dec: s => { const b = atob(s.replace(/-/g, '+').replace(/_/g, '/')); return new TextDecoder().decode(Uint8Array.from(b, c => c.charCodeAt(0))); }
+  };
+  DH.packResult = r => {
+    const clean = v => String(v == null ? '' : v).replace(/\x1f/g, ' ');
+    const ans = r.order.filter(id => r.answers[id]).map(id => id.replace(/^q/, '').padStart(2, '0') + r.answers[id]).join('');
+    const b = r.bio || {};
+    return b64u.enc(['1', b.name, b.school, b.grade, b.level, b.dream, Math.round(r.at || Date.now()).toString(36), r.cert || '', ans].map(clean).join('\x1f'));
+  };
+  DH.unpackResult = s => {
+    try {
+      const f = b64u.dec(s).split('\x1f'); if (f[0] !== '1' || f.length < 9) return null;
+      const order = [], answers = {};
+      for (const m of f[8].matchAll(/(\d{2})([A-H])/g)) { const id = 'q' + m[1]; order.push(id); answers[id] = m[2]; }
+      if (!order.length || !f[1]) return null;
+      return { bio: { name: f[1], school: f[2], grade: f[3], level: f[4], dream: f[5], consent: true }, answers, order, at: parseInt(f[6], 36) || Date.now(), cert: f[7] || null, shared: true };
+    } catch (e) { return null; }
+  };
+  DH.resultLink = r => location.origin + location.pathname.replace(/[^/]*$/, '') + 'hasil.html#h=' + DH.packResult(r);
   DH.clearAll = () => { ['dh_bio', 'dh_run', 'dh_result', 'dh_rating', 'dh_draft'].forEach(LS.del); };
   DH.gradeBand = g => (g === '7' || g === '8' || g === '9') ? 'smp' : (g === '10' || g === '11') ? 'mid' : 'top';
   DH.gradeLabel = g => g === 'gap' ? DH.L('Gap Year', 'Gap year') : DH.L('Kelas ' + g, 'Grade ' + g);
