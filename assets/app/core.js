@@ -89,7 +89,7 @@
     } catch (e) { return null; }
   };
   DH.resultLink = r => location.origin + location.pathname.replace(/[^/]*$/, '') + 'hasil.html#h=' + DH.packResult(r);
-  /* Camar, the voyage mascot (assets/css/animasi.css). cls: '' still, 'dh-wave' waving, 'dh-cheer' cheering.
+  /* Dema, the voyage mascot (a seagull) (assets/css/animasi.css). cls: '' still, 'dh-wave' waving, 'dh-cheer' cheering.
      Decorative: no id (it can appear many times on a page) and hidden from screen readers. */
   DH.camar = (cls = '') => `<svg class="dh-camar${cls ? ' ' + cls : ''}" viewBox="0 0 200 225" aria-hidden="true" focusable="false">
   <ellipse cx="100" cy="216" rx="46" ry="6" fill="#1d2b3a" opacity=".15"/>

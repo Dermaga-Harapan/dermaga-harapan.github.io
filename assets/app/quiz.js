@@ -31,6 +31,12 @@
     ['Bingung? Balik Kartunya|Unsure? Turn the card', 'Bantuan Cepat|Quick help', 'Ketuk "Apa maksudnya?" di kartu mana saja. Kartunya terbalik dan menjelaskan maksud pilihan itu dengan contoh sehari-hari.|Tap "What does it mean?" on any card. It turns over and explains the choice with an everyday example.', 'circle-help', 'teal']
   ].map(([a, b, c, ic, col]) => [DH.b(a), DH.b(b), DH.b(c), ic, col]);
 
+  const DEMA = () => [
+    L('Halo! Aku Dema, aku temani kamu sampai pelabuhan.', 'Hi! I am Dema, and I will keep you company all the way to the port.'),
+    L('Hore! Jawab apa adanya, ya. Tidak ada yang salah.', 'Hooray! Just answer as you are. Nothing is wrong.'),
+    L('Bingung? Balik kartunya, aku jelaskan di sana.', 'Unsure? Turn the card over and it explains.'),
+    L('Ayo, 30 lampu menunggu dinyalakan!', 'Come on, 30 lamps are waiting to be lit!')
+  ];
   function guide() {
     root.innerHTML = `
       <div class="guide-hero">
@@ -47,7 +53,7 @@
             </dl>
           </div>
         </div>
-        <figure class="guide-hero__art dh-guide"><p class="dh-bubble">${L('Halo! Aku Camar, aku temani kamu sampai pelabuhan.', 'Hi! I am Camar, and I will keep you company all the way to the port.')}</p>${DH.camar('dh-wave')}<span class="sticker sticker--sun">${L('8–12 menit', '8–12 min')}</span></figure>
+        <figure class="guide-hero__art dh-guide"><p class="dh-bubble" data-dema-say aria-live="polite">${esc(DEMA()[0])}</p><button class="dema" type="button" data-dema aria-label="${L('Ketuk Dema', 'Tap Dema')}"><img class="dema__img" src="assets/art/dema/dema.png" width="480" height="480" alt="${L('Dema, burung camar bertopi pelaut dan berselendang oranye', 'Dema, a seagull in a sailor hat and an orange scarf')}"><i class="dema__spark"></i><i class="dema__spark"></i><i class="dema__spark"></i></button><span class="sticker sticker--sun">${L('8–12 menit', '8–12 min')}</span></figure>
       </div>
       <div class="tips">${TIPS.map((tp, i) => `<div class="tip tip--${tp[4]}"><span class="tip__ic">${icon(tp[3])}</span><span class="n">0${i + 1}</span><h3>${esc(t(tp[0]))}</h3><span class="lbl">${esc(t(tp[1]))}</span><p>${esc(t(tp[2]))}</p></div>`).join('')}</div>
       <div class="note note--tape" style="margin-top:40px"><span>${L('Sesi baru dicatat saat kamu klik Mulai Berlayar. Tombol Kembali tidak menghapus biodatamu.', 'A new session is recorded when you press Set sail. The Back button keeps your profile.')}</span></div>
@@ -55,6 +61,14 @@
         <a class="btn btn--secondary" href="index.html#mulai">← ${L('Kembali ke biodata', 'Back to profile')}</a>
         <button class="btn btn--primary" type="button" data-start>${L('Saya Mengerti, Mulai Berlayar', 'Got it, set sail')}${arrow}</button>
       </div>`;
+    /* Dema: each tap is a hop and the next line */
+    const dema = root.querySelector('[data-dema]'), say = root.querySelector('[data-dema-say]');
+    let line = 0;
+    dema.onclick = () => {
+      line = (line + 1) % DEMA().length; say.textContent = DEMA()[line];
+      dema.classList.remove('is-play'); void dema.offsetWidth; dema.classList.add('is-play');
+    };
+    dema.addEventListener('animationend', e => { if (e.target.classList.contains('dema__img')) dema.classList.remove('is-play'); });
     const b = root.querySelector('[data-start]');
     b.onclick = () => {
       b.disabled = true; b.innerHTML = `<span class="spin" aria-hidden="true"></span>${L('Menyiapkan Asesmen...', 'Preparing the assessment...')}`;
