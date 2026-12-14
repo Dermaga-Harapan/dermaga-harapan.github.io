@@ -315,7 +315,7 @@ body = f'''<main id="top" class="about">
         {slate('07', 'Surat dari Dermaga', 'Letters from the harbour')}
         {h('h2', 'Pesan', 'Messages', ' id="b7-h" data-rise')}
       </div>
-      <figure class="mapart" data-rise><img src="assets/art/tutorial_voyage_map.jpg" width="1100" height="614" alt="" aria-hidden="true" loading="lazy"></figure>
+      <figure class="mapart" data-rise><img src="assets/art/canva/tentang-peta-pesan.jpg" width="1344" height="756" alt="" aria-hidden="true" loading="lazy"></figure>
       <div class="letters">{''.join(f'<figure class="letter" data-rise><span class="letter__stamp">{ic(msg_ic.get(who, "mail"))}</span><figcaption data-en="For {A(who_en)}">Untuk {A(who)}</figcaption><blockquote data-en="{en_attr(chr(8220) + me + chr(8221))}">“{A(mi)}”</blockquote><span class="letter__sign">Dermaga Harapan</span></figure>' for who, who_en, mi, me in msgs)}</div>
     </div>
   </section>
@@ -366,4 +366,4 @@ body = f'''<main id="top" class="about">
 </main>'''
 page('tentang.html', 'Tentang Dermaga Harapan: misi, riset PISA, dan perlindungan data', 'About Dermaga Harapan: mission, PISA research and data protection',
      'Misi Dermaga Harapan, data PISA 2025, akar keresahan pendiri, positioning platform, komitmen GEDSI, dan prinsip perlindungan data.',
-     body, '<script src="assets/app/cinema.js?v=81"></script>', current='tentang.html')
+     body, '<script src="assets/app/cinema.js?v=82"></script>', current='tentang.html')

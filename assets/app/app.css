@@ -1778,7 +1778,7 @@ html.js-rise .people[data-grow].is-in svg.on { fill: #d9692c; }
 @media (max-width: 479px) { .majors5 { grid-template-columns: 1fr; } }
 /* 07: the letters */
 .mapart { margin: 0 0 var(--sp-4); border-radius: 26px; overflow: hidden; border: 2px solid var(--p-ink); box-shadow: 0 8px 0 var(--p-ink); }
-.mapart img { width: 100%; height: clamp(200px, 30vw, 400px); object-fit: cover; display: block; }
+.mapart img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
 .letters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); }
 @media (max-width: 1023px) { .letters { grid-template-columns: 1fr; } }
 .letter { position: relative; margin: 0; padding: var(--sp-5) var(--sp-4) var(--sp-4); border-radius: 6px 6px 20px 20px; background: #fffdf8; border: 2px solid var(--p-ink); box-shadow: 0 6px 0 var(--p-ink); display: grid; gap: var(--sp-2); align-content: start;
@@ -2343,3 +2343,8 @@ html[data-theme="dark"] :is(.ailab__n, .slate__n, .sticker, .profile__badge, .vo
   --p-ink: #1d2340; --p-muted: #3a3f55; color: #1d2340 !important;
 }
 html[data-theme="dark"] .stages3 li.is-on :is(b, .isle, .n) { color: #1d2340 !important; }
+
+/* v82: aturan kapal foto lebar; bagan bidang kerja terbaca di mode gelap */
+.still--wide { aspect-ratio: 16 / 9; }
+html[data-theme="dark"] :is(.hub__t, .hub__node text) { fill: #1d2340; }
+html[data-theme="dark"] .hub__node rect { stroke: #1d2340; }
