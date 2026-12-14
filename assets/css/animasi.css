@@ -1,0 +1,87 @@
+/* Dermaga Harapan: animasi SVG (Camar, kompas, lentera, kapal), dari "Kit animasi Dermaga Harapan".
+   Nama class tetap seperti di kit (awalan dh-). Nama @keyframes diberi awalan dh-kit- karena app.css
+   sudah memakai dh-bob dan dh-wave untuk animasi lain. */
+
+/* ---------- kit ---------- */
+.dh-bob{animation:dh-kit-bob 3s ease-in-out infinite}
+@keyframes dh-kit-bob{50%{transform:translateY(-6px)}}
+.dh-eye{transform-box:fill-box;transform-origin:center;animation:dh-kit-blink 4.5s infinite}
+@keyframes dh-kit-blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.dh-wing-r{transform-box:view-box;transform-origin:146px 132px;animation:dh-kit-flap 3s ease-in-out infinite}
+.dh-wing-l{transform-box:view-box;transform-origin:54px 132px}
+@keyframes dh-kit-flap{50%{transform:rotate(-8deg)}}
+.dh-wave .dh-wing-r{animation:dh-kit-wave .45s ease-in-out infinite alternate}
+@keyframes dh-kit-wave{from{transform:rotate(-20deg)}to{transform:rotate(-70deg)}}
+.dh-cheer .dh-bob{animation:dh-kit-jump .7s cubic-bezier(.3,0,.4,1) infinite}
+.dh-cheer .dh-wing-r{animation:none;transform:rotate(-80deg)}
+.dh-cheer .dh-wing-l{transform:rotate(60deg)}
+@keyframes dh-kit-jump{0%,100%{transform:translateY(0)}45%{transform:translateY(-22px)}}
+.dh-glow{animation:dh-kit-flicker 2.2s ease-in-out infinite}
+@keyframes dh-kit-flicker{0%,100%{opacity:.55}30%{opacity:.85}55%{opacity:.45}75%{opacity:.8}}
+.dh-needle{transform-box:view-box;transform-origin:60px 60px;animation:dh-kit-swing 5s ease-in-out infinite}
+@keyframes dh-kit-swing{0%,100%{transform:rotate(-24deg)}30%{transform:rotate(16deg)}55%{transform:rotate(-8deg)}75%{transform:rotate(4deg)}}
+.dh-hang{transform-box:view-box;transform-origin:62px 34px;animation:dh-kit-sway 3.4s ease-in-out infinite}
+@keyframes dh-kit-sway{50%{transform:rotate(5deg)}0%,100%{transform:rotate(-5deg)}}
+.dh-float{animation:dh-kit-float 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+@keyframes dh-kit-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+.dh-flag{transform-box:fill-box;transform-origin:left center;animation:dh-kit-flag .8s ease-in-out infinite alternate}
+@keyframes dh-kit-flag{to{transform:skewY(8deg) scaleX(.85)}}
+
+/* ---------- placement on the site ---------- */
+.dh-camar, .dh-kompas, .dh-lentera, .dh-kapal { display: block; height: auto; max-width: 100%; overflow: visible; }
+
+/* 1. compass beside the hero title; above it on a phone */
+.dh-hero-title { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 32px); }
+.dh-hero-title > h1 { flex: 1 1 auto; min-width: 0; }
+.dh-hero-title .dh-kompas { flex: none; width: 140px; filter: drop-shadow(0 10px 18px rgb(0 0 0 / .35)); }
+@media (max-width: 767px) {
+  .dh-hero-title { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .dh-hero-title .dh-kompas { order: -1; width: 96px; }
+}
+
+/* 3a. the ship inside the "Naik Kapal & Berangkat" button: slides right and fades when sent */
+.board__ship .dh-kapal { width: 52px; height: auto; }
+.board .board__ship { transition: transform .6s cubic-bezier(.4,0,.6,1), opacity .6s ease; }
+.board.is-going .board__ship { transform: translateX(140%); opacity: 0; }
+
+/* 3b. the small ship beside the footer's "Mulai Berlayar" */
+.dh-foot-sail { display: inline-flex; align-items: center; gap: 10px; }
+.dh-foot-sail .dh-kapal { width: 56px; flex: none; }
+
+/* speech bubble shared by Camar */
+.dh-bubble { position: relative; margin: 0; padding: 10px 14px; border: 2px solid var(--p-ink, #1d2b3a); border-radius: 16px; background: #fff; color: #1d2b3a; font: 700 15px/1.4 var(--font-display, system-ui), sans-serif; box-shadow: 0 3px 0 var(--p-ink, #1d2b3a); }
+.dh-bubble::after { content: ""; position: absolute; left: 32px; bottom: -9px; width: 14px; height: 14px; background: #fff; border-right: 2px solid var(--p-ink, #1d2b3a); border-bottom: 2px solid var(--p-ink, #1d2b3a); transform: rotate(45deg); }
+
+/* 4a. Camar waving on the five-tips screen (in place of the guide photo) */
+.dh-guide { display: grid; justify-items: center; gap: 14px; padding: clamp(20px, 3vw, 32px) clamp(16px, 3vw, 28px) clamp(16px, 2vw, 24px); border: var(--bw, 2px) solid var(--p-ink, #1d2b3a); border-radius: 999px 999px 28px 28px; box-shadow: var(--pop-lg, 0 6px 0 #1d2b3a); background: radial-gradient(circle at 50% 72%, #ffe3c2 0, #fbd2a8 38%, #f4b98c 70%, #e9a274 100%); overflow: hidden; }
+.dh-guide .dh-bubble { max-width: 28ch; text-align: center; margin-top: 18%; }
+.dh-guide .dh-bubble::after { left: calc(50% - 7px); }
+.dh-guide .dh-camar { width: min(260px, 70%); }
+
+/* 4b. Camar in the corner for a moment when a new chapter starts */
+.dh-pop { position: fixed; z-index: 60; right: 16px; top: 84px; display: flex; align-items: flex-end; gap: 6px; max-width: min(320px, calc(100vw - 32px)); pointer-events: none; opacity: 0; transform: translateY(-8px); transition: opacity .25s ease, transform .25s ease; }
+.dh-pop.is-in { opacity: 1; transform: none; }
+.dh-pop .dh-camar { width: 64px; flex: none; }
+.dh-pop .dh-bubble { order: -1; font-size: 14px; margin-bottom: 30px; }
+.dh-pop .dh-bubble::after { left: auto; right: -9px; bottom: 12px; transform: rotate(-45deg); }
+
+/* 4c. Camar cheering above the result summary */
+.dh-res-camar { display: block; width: 96px; margin: 0 0 6px; }
+
+/* 4d. Camar as the AI counsellor's avatar */
+.dh-ai-row { align-self: flex-start; display: flex; align-items: flex-end; gap: 8px; max-width: min(calc(72ch + 48px), 90%); }
+.dh-ai-row .dh-camar { width: 40px; flex: none; }
+.dh-ai-row > .bubble { align-self: auto; min-width: 0; max-width: none; }
+
+/* 5. the lantern beside "Harapan" on the About page; above the paragraph on a phone */
+.dh-hope { display: flex; align-items: flex-start; gap: 16px; }
+.dh-hope > p { flex: 1 1 auto; min-width: 0; }
+.dh-hope .dh-lentera { flex: none; width: 120px; }
+@media (max-width: 767px) {
+  .dh-hope { flex-direction: column; }
+  .dh-hope .dh-lentera { width: 96px; }
+}
+
+/* motion off: the site's own switch and the system setting */
+html[data-motion="off"] [class*=dh-] { animation: none !important; }
+@media (prefers-reduced-motion:reduce){[class*=dh-]{animation:none!important}}

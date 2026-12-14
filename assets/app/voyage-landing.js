@@ -78,11 +78,11 @@
     const first = (bio && bio.name || '').split(' ')[0];
     ov.querySelector('[data-depart-text]').textContent = L(`Kapal berangkat${first ? ', ' + first : ''}! Pos pertama: Pulau Minat.`, `The ship sets sail${first ? ', ' + first : ''}! First stop: Interest Island.`);
     if (btn) { btn.classList.add('is-going'); btn.disabled = true; }
-    ov.hidden = false; ov.removeAttribute('aria-hidden');
-    ov.setAttribute('role', 'status');
-    if (still()) { requestAnimationFrame(() => ov.classList.add('is-on')); setTimeout(go, 450); return; }
-    requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('is-on')));
-    setTimeout(go, 2300);
+    const show = () => { ov.hidden = false; ov.removeAttribute('aria-hidden'); ov.setAttribute('role', 'status'); };
+    if (still()) { show(); requestAnimationFrame(() => ov.classList.add('is-on')); setTimeout(go, 450); return; }
+    /* the ship in the button slides off first (0.6 s, animasi.css), then the sea opens */
+    setTimeout(() => { show(); requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('is-on'))); }, 600);
+    setTimeout(go, 2900);
   };
   /* coming back to the page (the browser's back button) shows the ticket again, not the overlay */
   addEventListener('pageshow', e => { if (e.persisted) { const ov = document.querySelector('[data-depart]'); if (ov) { ov.hidden = true; ov.className = 'depart'; } const b = document.querySelector('[data-board]'); if (b) { b.disabled = false; b.classList.remove('is-going'); } } });

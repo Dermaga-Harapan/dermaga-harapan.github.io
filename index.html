@@ -45,7 +45,8 @@
   --ly-scale: 0.98;
 }
 </style>
-<link rel="stylesheet" href="assets/app/app.css?v=84">
+<link rel="stylesheet" href="assets/app/app.css?v=85">
+<link rel="stylesheet" href="assets/css/animasi.css?v=85">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
@@ -95,7 +96,16 @@
     <div class="wrap dhero__wrap">
       <div class="dhero__text">
         <p class="slate" data-rise><span class="slate__n">01</span><span data-en="Dusk at Dermaga Harapan">Senja di Dermaga Harapan</span></p>
+        <div class="dh-hero-title">
         <h1 id="hero-h" class="dhero__h"><span data-en="Before you pick a direction,">Sebelum pilih arah,</span> <em data-en="know your compass.">kenali kompasmu.</em></h1>
+        <svg class="dh-kompas" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+  <circle cx="60" cy="60" r="56" fill="#c9973f"/><circle cx="60" cy="60" r="48" fill="#fdf8f0" stroke="#a8792b" stroke-width="2"/>
+  <g stroke="#1d2b3a" stroke-width="2" stroke-linecap="round"><path d="M60 16v7M60 97v7M16 60h7M97 60h7"/></g>
+  <g font-family="Plus Jakarta Sans,Nunito,sans-serif" font-weight="800" font-size="11" fill="#1d2b3a" text-anchor="middle"><text x="60" y="35" data-en="N">U</text><text x="60" y="94" data-en="S">S</text><text x="31" y="64" data-en="W">B</text><text x="89" y="64" data-en="E">T</text></g>
+  <g class="dh-needle"><path d="M60 40 L66 60 L54 60 Z" fill="#d1453b"/><path d="M60 80 L66 60 L54 60 Z" fill="#1f3b5c"/></g>
+  <circle cx="60" cy="60" r="5" fill="#f2b84b" stroke="#a8792b" stroke-width="2"/>
+</svg>
+        </div>
         <p class="dhero__lead" data-en="You are the passenger. A study path that fits you is the port. 30 adaptive questions, 8 to 12 minutes, for grades 7 to 12 and gap year. Not an exam, not a verdict on your major.">Kamu penumpangnya, jurusan yang cocok adalah pelabuhan tujuannya. 30 pertanyaan adaptif, 8–12 menit, untuk kelas 7–12 dan gap year. Bukan ujian, bukan vonis jurusan.</p>
         <div class="dhero__acts">
           <a class="btn btn--primary dhero__cta" href="#mulai"><span data-en="Board the ship">Naik ke Kapal</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
@@ -306,7 +316,18 @@
             <label class="check"><input type="checkbox" id="f-ok" name="consent" aria-describedby="e-ok"><span data-en="I have read the privacy note above and agree.">Saya sudah membaca pemberitahuan privasi di atas dan setuju.</span></label>
             <p class="field__error" id="e-ok"></p>
             <div class="form__foot">
-              <button class="board" type="submit" data-board><span class="board__ship" aria-hidden="true"><svg viewBox="0 0 48 32"><path d="M6 22h36l-5 7H11z" fill="currentColor"/><path d="M23 3v17M23 4l11 14H23M23 7 14 18h9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span class="board__txt"><b data-en="Board &amp; set sail">Naik Kapal &amp; Berangkat</b><small data-en="Your ticket opens the first of 30 questions">Tiketmu membuka soal pertama dari 30 soal</small></span><span class="board__wave" aria-hidden="true"></span></button>
+              <button class="board" type="submit" data-board><span class="board__ship" aria-hidden="true"><svg class="dh-kapal" viewBox="0 0 120 100" aria-hidden="true" focusable="false">
+  <g class="dh-float">
+    <line x1="58" y1="12" x2="58" y2="72" stroke="#6f4627" stroke-width="3.5"/>
+    <path class="dh-flag" d="M58 12 L76 17 L58 22 Z" fill="#e07a3f"/>
+    <path d="M61 24 Q90 46 92 68 L61 68 Z" fill="#fdf8f0" stroke="#1d2b3a" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M55 30 Q36 50 34 68 L55 68 Z" fill="#f3ece0" stroke="#1d2b3a" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M18 72 H102 L92 88 Q60 94 28 88 Z" fill="#8a5a33" stroke="#1d2b3a" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M24 78 H96" stroke="#f2b84b" stroke-width="3"/>
+    <circle cx="96" cy="68" r="3.5" fill="#f2b84b"/>
+  </g>
+  <path d="M4 92 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#3f8f8f" stroke-width="3" stroke-linecap="round"/>
+</svg></span><span class="board__txt"><b data-en="Board &amp; set sail">Naik Kapal &amp; Berangkat</b><small data-en="Your ticket opens the first of 30 questions">Tiketmu membuka soal pertama dari 30 soal</small></span><span class="board__wave" aria-hidden="true"></span></button>
               <p class="form__status" role="status" data-form-status></p>
             </div>
           </form>
@@ -331,7 +352,21 @@
         <a class="nav__logo" href="index.html"><span class="mark" data-mark="dots" aria-hidden="true"></span>Dermaga Harapan</a>
         <p class="sitefoot__motto" lang="en">“Before you dare unveil the secrets of the universe, you must first unveil the mystery within your own.”</p>
         <p data-en="Not a verdict on your future, but a reflection tool for it.">Bukan vonis masa depan, tapi alat refleksi untuk masa depanmu.</p>
-        <a class="btn btn--primary btn--sm" href="index.html#mulai" data-en="Set sail">Mulai Berlayar</a>
+        <span class="dh-foot-sail">
+          <a class="btn btn--primary btn--sm" href="index.html#mulai" data-en="Set sail">Mulai Berlayar</a>
+        <svg class="dh-kapal" viewBox="0 0 120 100" aria-hidden="true" focusable="false">
+  <g class="dh-float">
+    <line x1="58" y1="12" x2="58" y2="72" stroke="#6f4627" stroke-width="3.5"/>
+    <path class="dh-flag" d="M58 12 L76 17 L58 22 Z" fill="#e07a3f"/>
+    <path d="M61 24 Q90 46 92 68 L61 68 Z" fill="#fdf8f0" stroke="#1d2b3a" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M55 30 Q36 50 34 68 L55 68 Z" fill="#f3ece0" stroke="#1d2b3a" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M18 72 H102 L92 88 Q60 94 28 88 Z" fill="#8a5a33" stroke="#1d2b3a" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M24 78 H96" stroke="#f2b84b" stroke-width="3"/>
+    <circle cx="96" cy="68" r="3.5" fill="#f2b84b"/>
+  </g>
+  <path d="M4 92 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#3f8f8f" stroke-width="3" stroke-linecap="round"/>
+</svg>
+        </span>
       </div>
       <nav class="sitefoot__cols" aria-label="Tautan bawah" data-en-aria-label="Footer links">
         <div><p class="sitefoot__h" data-en="Assessment">Asesmen</p><ul><li><a href="index.html#mulai" data-en="Start the test">Mulai tes</a></li><li><a href="index.html#rute" data-en="The voyage route">Rute pelayaran</a></li><li><a href="index.html#contoh" data-en="Sample results">Contoh hasil</a></li></ul></div>
@@ -343,16 +378,16 @@
   </div>
 </footer>
 
-<script src="assets/app/config.js?v=84"></script>
-<script src="assets/data/samples.js?v=84"></script>
-<script src="assets/data/option-art.js?v=84"></script>
+<script src="assets/app/config.js?v=85"></script>
+<script src="assets/data/samples.js?v=85"></script>
+<script src="assets/data/option-art.js?v=85"></script>
 <script src="assets/data/questions.js"></script>
-<script src="assets/app/core.js?v=84"></script>
-<script src="assets/app/home.js?v=84"></script>
-<script src="assets/app/voyage-landing.js?v=84"></script>
+<script src="assets/app/core.js?v=85"></script>
+<script src="assets/app/home.js?v=85"></script>
+<script src="assets/app/voyage-landing.js?v=85"></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="assets/app/harbour.js?v=84"></script>
+<script type="module" src="assets/app/harbour.js?v=85"></script>
 </body>
 </html>

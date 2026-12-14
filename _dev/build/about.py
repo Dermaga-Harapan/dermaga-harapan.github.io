@@ -272,7 +272,7 @@ body = f'''<main id="top" class="about">
         <div class="name__head" data-rise>{h('h3', 'Makna Nama "Dermaga Harapan"', 'The Meaning Behind "Dermaga Harapan"', ' id="name-h"')}</div>
         <div class="name__pair">
           <article class="namecard" data-rise><img src="assets/app/harbour-pier.jpg" alt="" aria-hidden="true" loading="lazy"><div class="namecard__body"><p class="namecard__w">Dermaga</p><p class="namecard__en" data-en="The Harbor">Ruang transisi</p><p data-en="{en_attr(dermaga.group(2))}">{A(dermaga.group(1))}</p></div></article>
-          <article class="namecard namecard--hope" data-rise><img src="assets/app/harbour-poster-sm.jpg" alt="" aria-hidden="true" loading="lazy"><div class="namecard__body"><p class="namecard__w">Harapan</p><p class="namecard__en" data-en="Hope">Keyakinan</p><p data-en="{en_attr(harapan.group(2))}">{A(harapan.group(1))}</p></div></article>
+          <article class="namecard namecard--hope" data-rise><img src="assets/app/harbour-poster-sm.jpg" alt="" aria-hidden="true" loading="lazy"><div class="namecard__body"><p class="namecard__w">Harapan</p><p class="namecard__en" data-en="Hope">Keyakinan</p><div class="dh-hope"><svg class="dh-lentera" viewBox="0 0 100 170" aria-hidden="true" focusable="false"><rect x="18" y="20" width="9" height="146" rx="3" fill="#8a5a33"/><path d="M22 30 H66" stroke="#8a5a33" stroke-width="6" stroke-linecap="round"/><g class="dh-hang"><line x1="62" y1="33" x2="62" y2="46" stroke="#1d2b3a" stroke-width="2.5"/><circle class="dh-glow" cx="62" cy="70" r="30" fill="#f2b84b"/><path d="M50 48 H74 L70 54 H54 Z" fill="#1f3b5c"/><rect x="51" y="54" width="22" height="30" rx="4" fill="#1f3b5c"/><rect x="55" y="58" width="14" height="22" rx="3" fill="#ffe2a0"/><path d="M62 62 q-4 7 0 13 q4 -6 0 -13z" fill="#e07a3f"/><rect x="53" y="84" width="18" height="4" rx="2" fill="#15293f"/></g><rect x="6" y="160" width="40" height="8" rx="3" fill="#6f4627"/></svg><p data-en="{en_attr(harapan.group(2))}">{A(harapan.group(1))}</p></div></div></article>
         </div>
       </div>
     </div>
@@ -366,4 +366,4 @@ body = f'''<main id="top" class="about">
 </main>'''
 page('tentang.html', 'Tentang Dermaga Harapan: misi, riset PISA, dan perlindungan data', 'About Dermaga Harapan: mission, PISA research and data protection',
      'Misi Dermaga Harapan, data PISA 2025, akar keresahan pendiri, positioning platform, komitmen GEDSI, dan prinsip perlindungan data.',
-     body, '<script src="assets/app/cinema.js?v=84"></script>', current='tentang.html')
+     body, '<script src="assets/app/cinema.js?v=85"></script>', current='tentang.html')

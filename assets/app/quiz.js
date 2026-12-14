@@ -47,7 +47,7 @@
             </dl>
           </div>
         </div>
-        <figure class="guide-hero__art"><img src="assets/art/tutorial_mascot_guide.jpg" width="1100" height="1100" alt="${L('Pemandu pelayaran memegang kompas di dermaga', 'A voyage guide holding a compass at the harbour')}"><span class="sticker sticker--sun">${L('8–12 menit', '8–12 min')}</span></figure>
+        <figure class="guide-hero__art dh-guide"><p class="dh-bubble">${L('Halo! Aku Camar, aku temani kamu sampai pelabuhan.', 'Hi! I am Camar, and I will keep you company all the way to the port.')}</p>${DH.camar('dh-wave')}<span class="sticker sticker--sun">${L('8–12 menit', '8–12 min')}</span></figure>
       </div>
       <div class="tips">${TIPS.map((tp, i) => `<div class="tip tip--${tp[4]}"><span class="tip__ic">${icon(tp[3])}</span><span class="n">0${i + 1}</span><h3>${esc(t(tp[0]))}</h3><span class="lbl">${esc(t(tp[1]))}</span><p>${esc(t(tp[2]))}</p></div>`).join('')}</div>
       <div class="note note--tape" style="margin-top:40px"><span>${L('Sesi baru dicatat saat kamu klik Mulai Berlayar. Tombol Kembali tidak menghapus biodatamu.', 'A new session is recorded when you press Set sail. The Back button keeps your profile.')}</span></div>
@@ -64,6 +64,18 @@
         view = 'quiz'; history.replaceState(null, '', 'tes.html?lanjut=1'); DH.sfx('step'); render(); window.scrollTo(0, 0);
       }, 650);
     };
+  }
+
+  /* a new chapter: Camar pops up in the corner with the chapter's name for about two seconds */
+  let popT = 0;
+  function camarPop(msg) {
+    document.querySelector('.dh-pop')?.remove(); clearTimeout(popT);
+    const el = document.createElement('div');
+    el.className = 'dh-pop'; el.setAttribute('role', 'status');
+    el.innerHTML = `${DH.camar()}<p class="dh-bubble">${esc(msg)}</p>`;
+    document.body.append(el);
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-in')));
+    popT = setTimeout(() => { el.classList.remove('is-in'); setTimeout(() => el.remove(), 300); }, 2000);
   }
 
   /* ---------------- the voyage bar ---------------- */
@@ -255,7 +267,7 @@
     const now = DH.q(r.order[r.idx]).ch;
     warn = info = '';
     if (r.idx === 10 || r.idx === 23) return milestone(r.idx === 10 ? 1 : 2);
-    if (now !== before) DH.toast(L(`Masuk Bab ${String(now).padStart(2, '0')}: ${t(DH.CH_SHORT[now])}`, `On to chapter ${now}: ${t(DH.CH_SHORT[now])}`));
+    if (now !== before) camarPop(L(`Masuk Bab ${String(now).padStart(2, '0')}: ${t(DH.CH_SHORT[now])}`, `On to chapter ${now}: ${t(DH.CH_SHORT[now])}`));
     DH.sfx('step'); sailIn = !reduced; quiz(); focusTop();
   }
 

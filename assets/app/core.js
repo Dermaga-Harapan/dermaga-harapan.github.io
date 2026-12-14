@@ -89,6 +89,40 @@
     } catch (e) { return null; }
   };
   DH.resultLink = r => location.origin + location.pathname.replace(/[^/]*$/, '') + 'hasil.html#h=' + DH.packResult(r);
+  /* Camar, the voyage mascot (assets/css/animasi.css). cls: '' still, 'dh-wave' waving, 'dh-cheer' cheering.
+     Decorative: no id (it can appear many times on a page) and hidden from screen readers. */
+  DH.camar = (cls = '') => `<svg class="dh-camar${cls ? ' ' + cls : ''}" viewBox="0 0 200 225" aria-hidden="true" focusable="false">
+  <ellipse cx="100" cy="216" rx="46" ry="6" fill="#1d2b3a" opacity=".15"/>
+  <g class="dh-bob">
+    <ellipse cx="86" cy="206" rx="12" ry="5" fill="#e07a3f"/><ellipse cx="114" cy="206" rx="12" ry="5" fill="#e07a3f"/>
+    <g class="dh-wing-l">
+      <path d="M54 130 Q22 140 28 176 Q44 170 54 156 Z" fill="#fff" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/>
+      <line x1="29" y1="175" x2="29" y2="186" stroke="#1d2b3a" stroke-width="2.5"/>
+      <circle class="dh-glow" cx="29" cy="199" r="22" fill="#f2b84b" opacity=".6"/>
+      <rect x="19" y="185" width="20" height="27" rx="5" fill="#1f3b5c"/>
+      <rect x="23" y="190" width="12" height="17" rx="3" fill="#ffd98a"/>
+      <path d="M29 194 q-3 5 0 9 q3 -4 0 -9z" fill="#e07a3f"/>
+    </g>
+    <ellipse cx="100" cy="150" rx="50" ry="56" fill="#fff" stroke="#1d2b3a" stroke-width="3"/>
+    <ellipse cx="100" cy="162" rx="31" ry="37" fill="#f3ece0"/>
+    <g class="dh-wing-r">
+      <path d="M146 130 Q178 140 172 176 Q156 170 146 156 Z" fill="#fff" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M160 166 l8 -3 M156 158 l9 -2" stroke="#c9c1b3" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <circle cx="100" cy="84" r="38" fill="#fff" stroke="#1d2b3a" stroke-width="3"/>
+    <path d="M70 112 Q100 130 130 112 L129 123 Q100 140 71 123 Z" fill="#e07a3f"/>
+    <path d="M112 126 l11 22 l-15 -6 Z" fill="#c9622c"/>
+    <g class="dh-eye"><ellipse cx="86" cy="82" rx="5.5" ry="7.5" fill="#1d2b3a"/><circle cx="88" cy="79" r="2" fill="#fff"/></g>
+    <g class="dh-eye"><ellipse cx="114" cy="82" rx="5.5" ry="7.5" fill="#1d2b3a"/><circle cx="116" cy="79" r="2" fill="#fff"/></g>
+    <circle cx="76" cy="96" r="5.5" fill="#f4a6a0" opacity=".75"/><circle cx="124" cy="96" r="5.5" fill="#f4a6a0" opacity=".75"/>
+    <path d="M91 95 Q100 90 109 95 L100 109 Z" fill="#f2b84b" stroke="#c98a1f" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M66 60 Q100 22 134 60 Z" fill="#1f3b5c"/>
+    <rect x="60" y="56" width="80" height="11" rx="5.5" fill="#15293f"/>
+    <path d="M70 52 Q100 44 130 52" stroke="#fff" stroke-width="3" fill="none" opacity=".85"/>
+    <circle cx="100" cy="40" r="6" fill="#f2b84b"/>
+  </g>
+</svg>`;
+
   DH.clearAll = () => { ['dh_bio', 'dh_run', 'dh_result', 'dh_rating', 'dh_draft'].forEach(LS.del); };
   DH.gradeBand = g => (g === '7' || g === '8' || g === '9') ? 'smp' : (g === '10' || g === '11') ? 'mid' : 'top';
   DH.gradeLabel = g => g === 'gap' ? DH.L('Gap Year', 'Gap year') : DH.L('Kelas ' + g, 'Grade ' + g);

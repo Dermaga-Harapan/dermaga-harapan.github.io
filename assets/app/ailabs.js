@@ -27,10 +27,10 @@
       <div class="chat">
         <div class="chat__bar" aria-hidden="true"><span class="chat__dot"></span>${L('Guru BK AI', 'AI counsellor')}<span class="chat__wave"><i></i><i></i><i></i><i></i><i></i></span></div>
         <div class="chat__log" aria-live="polite" data-log>
-          ${msgs.length ? '' : `<div class="bubble bubble--ai">${L('Halo! Saya Guru BK AI. Ada yang bisa saya bantu soal sekolah, jurusan, atau kariermu?', 'Hello! I am your AI counsellor. How can I help with school, majors or your career?')}</div>
+          ${msgs.length ? '' : `<div class="dh-ai-row">${DH.camar()}<div class="bubble bubble--ai">${L('Halo! Saya Guru BK AI. Ada yang bisa saya bantu soal sekolah, jurusan, atau kariermu?', 'Hello! I am your AI counsellor. How can I help with school, majors or your career?')}</div></div>
             <div class="starters">${STARTERS().map((s, i) => `<button type="button" data-starter="${i}">${esc(s)}</button>`).join('')}</div>`}
-          ${msgs.map(m => `<div class="bubble bubble--${m.role === 'user' ? 'me' : 'ai'}">${esc(m.content)}</div>`).join('')}
-          ${loading ? `<div class="bubble bubble--ai"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span> ${L('Mengetik...', 'Typing...')}</div>` : ''}
+          ${msgs.map(m => m.role === 'user' ? `<div class="bubble bubble--me">${esc(m.content)}</div>` : `<div class="dh-ai-row">${DH.camar()}<div class="bubble bubble--ai">${esc(m.content)}</div></div>`).join('')}
+          ${loading ? `<div class="dh-ai-row">${DH.camar()}<div class="bubble bubble--ai"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span> ${L('Mengetik...', 'Typing...')}</div></div>` : ''}
           ${err ? `<div class="bubble bubble--err" role="alert">${esc(err)}</div>` : ''}
         </div>
         <form class="chat__in" data-form><label class="sr-only" for="chat-in">${L('Pesanmu', 'Your message')}</label>
