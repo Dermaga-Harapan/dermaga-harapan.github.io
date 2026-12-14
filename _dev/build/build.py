@@ -34,9 +34,9 @@ def page(name, title_id, title_en, desc, body, scripts, current=None, results=Fa
 {nav(current, results)}
 {body}
 {FOOT}
-<script src="assets/app/config.js?v=83"></script>
+<script src="assets/app/config.js?v=84"></script>
 <script src="assets/data/questions.js"></script>
-<script src="assets/app/core.js?v=83"></script>
+<script src="assets/app/core.js?v=84"></script>
 {scripts}
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
@@ -55,13 +55,13 @@ def page(name, title_id, title_en, desc, body, scripts, current=None, results=Fa
 page('tes.html', 'Tes Dermaga Harapan: 30 pertanyaan minat dan gaya berpikir', 'Dermaga Harapan test: 30 questions on interests and thinking style',
      'Panduan singkat dan asesmen adaptif 30 pertanyaan dengan 8 pilihan, dalam bahasa Indonesia dan Inggris.',
      '<main class="app" id="top"><div class="wrap" data-app></div></main>',
-     '<script src="assets/data/engine.js?v=83"></script>\n<script src="assets/data/option-art.js?v=83"></script>\n<script src="assets/app/voyage-map.js?v=83"></script>\n<script src="assets/app/sparks.js?v=83"></script>\n<script src="assets/app/quiz.js?v=83"></script>')
+     '<script src="assets/data/engine.js?v=84"></script>\n<script src="assets/data/option-art.js?v=84"></script>\n<script src="assets/app/voyage-map.js?v=84"></script>\n<script src="assets/app/sparks.js?v=84"></script>\n<script src="assets/app/quiz.js?v=84"></script>')
 
 # ---------------- hasil.html ----------------
 page('hasil.html', 'Hasil Dermaga Harapan: peta potensi, cara belajar, karier dan jurusan', 'Dermaga Harapan results: potential map, learning style, careers and majors',
      'Kilas cerita lima slide dan laporan lengkap: kekuatan, bukti pilihan, ide karier multijalur, jurusan, SWOT, dan kartu diskusi.',
      '<main id="top" data-app></main>',
-     '<script src="assets/data/engine.js?v=83"></script>\n<script src="assets/data/option-art.js?v=83"></script>\n<script src="assets/app/voyage-map.js?v=83"></script>\n<script src="assets/app/sparks.js?v=83"></script>\n<script src="assets/app/qr.js?v=83"></script>\n<script src="assets/app/report.js?v=83"></script>', results=True)
+     '<script src="assets/data/engine.js?v=84"></script>\n<script src="assets/data/option-art.js?v=84"></script>\n<script src="assets/app/voyage-map.js?v=84"></script>\n<script src="assets/app/sparks.js?v=84"></script>\n<script src="assets/app/qr.js?v=84"></script>\n<script src="assets/app/report.js?v=84"></script>', results=True)
 
 # ---------------- kampus.html ----------------
 page('kampus.html', 'Info Kampus Dermaga Harapan: linimasa seleksi PTN dan beasiswa 2026', 'Dermaga Harapan campus info: 2026 admissions and scholarship timeline',
@@ -85,7 +85,7 @@ page('kampus.html', 'Info Kampus Dermaga Harapan: linimasa seleksi PTN dan beasi
   </div>
 </section>
 <div class="wrap" data-app></div></main>''',
-     '<script src="assets/app/cinema.js?v=83"></script>\n<script src="assets/data/campus.js?v=83"></script>\n<script src="assets/data/college.js?v=83"></script>\n<script src="assets/app/campus.js?v=83"></script>', current='kampus.html')
+     '<script src="assets/app/cinema.js?v=84"></script>\n<script src="assets/data/campus.js?v=84"></script>\n<script src="assets/data/college.js?v=84"></script>\n<script src="assets/app/campus.js?v=84"></script>', current='kampus.html')
 
 # ---------------- ai-labs.html ----------------
 page('ai-labs.html', 'AI Labs Dermaga Harapan: Guru BK AI', 'Dermaga Harapan AI Labs: AI counsellor',
@@ -109,7 +109,7 @@ page('ai-labs.html', 'AI Labs Dermaga Harapan: Guru BK AI', 'Dermaga Harapan AI 
   </div>
 </section>
 <div class="wrap" data-app></div></main>''',
-     '<script src="assets/app/cinema.js?v=83"></script>\n<script src="assets/app/ailabs.js?v=83"></script>', current='ai-labs.html')
+     '<script src="assets/app/cinema.js?v=84"></script>\n<script src="assets/app/ailabs.js?v=84"></script>', current='ai-labs.html')
 
 # ---------------- tentang.html (Appendix B, word for word) ----------------
 b = BRIEF[BRIEF.find('## Lampiran B'):BRIEF.find('## Lampiran C')]

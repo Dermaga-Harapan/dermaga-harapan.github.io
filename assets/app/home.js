@@ -47,19 +47,17 @@
     const $ = id => document.getElementById(id);
     const grade = $('f-grade'), level = $('f-level'), dream = $('f-dream'), clear = f.querySelector('[data-clear]');
     const fields = ['f-name', 'f-school', 'f-grade', 'f-level', 'f-dream'];
-    const draft = LS.get('dh_draft', null) || DH.bio();
-    if (draft) { $('f-name').value = draft.name || ''; $('f-school').value = draft.school || ''; if (draft.grade) grade.value = draft.grade; if (draft.level) level.value = draft.level; dream.value = draft.dream || ''; }
+    /* every visit starts with an empty ticket: nothing is kept from an earlier fill, and the browser
+       does not restore the fields on a refresh */
+    LS.del('dh_draft'); f.setAttribute('autocomplete', 'off'); f.reset(); grade.value = ''; level.value = '';
     const count = () => { f.querySelector('[data-count]').textContent = `${dream.value.length}/300`; };
     const dirty = () => { clear.hidden = !($('f-name').value || $('f-school').value || dream.value); };
-    const save = () => LS.set('dh_draft', { name: $('f-name').value.trim(), school: $('f-school').value.trim(), grade: grade.value, level: level.value, dream: dream.value.trim() });
     grade.addEventListener('change', () => {
       const g = grade.value;
       level.value = ['7', '8', '9'].includes(g) ? 'SMP' : g === 'gap' ? 'Lainnya' : (level.value === 'SMK' ? 'SMK' : 'SMA');
-      save();
     });
-    fields.forEach(id => $(id).addEventListener('input', () => { count(); dirty(); save(); }));
-    level.addEventListener('change', save);
-    clear.addEventListener('click', () => { f.reset(); grade.value = ''; level.value = ''; LS.del('dh_draft'); count(); dirty(); clearErr(); $('f-name').focus(); });
+    fields.forEach(id => $(id).addEventListener('input', () => { count(); dirty(); }));
+    clear.addEventListener('click', () => { f.reset(); grade.value = ''; level.value = ''; count(); dirty(); clearErr(); $('f-name').focus(); });
     count(); dirty();
     const clearErr = () => { ['f-name', 'f-school', 'f-grade', 'f-level', 'f-ok'].forEach(id => $(id).removeAttribute('aria-invalid')); ['e-name', 'e-school', 'e-grade', 'e-level'].forEach(id => $(id).textContent = ''); $('e-ok').textContent = ''; f.querySelector('[data-form-status]').textContent = ''; };
     f.addEventListener('submit', e => {

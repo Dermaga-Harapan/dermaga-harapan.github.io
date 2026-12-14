@@ -70,7 +70,7 @@
     paint(0); on();
   }
 
-  /* the departure: the ticket is accepted, the ship sails to the horizon, then the test opens */
+  /* the departure: the ticket is accepted, the ship sails across the sea, then the test opens */
   window.DHDepart = function (bio, go) {
     const ov = document.querySelector('[data-depart]');
     const btn = document.querySelector('[data-board]');
@@ -81,7 +81,7 @@
     ov.hidden = false; ov.removeAttribute('aria-hidden');
     ov.setAttribute('role', 'status');
     if (still()) { requestAnimationFrame(() => ov.classList.add('is-on')); setTimeout(go, 450); return; }
-    requestAnimationFrame(() => requestAnimationFrame(() => { ov.classList.add('is-on'); setTimeout(() => ov.classList.add('is-go'), 250); }));
+    requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('is-on')));
     setTimeout(go, 2300);
   };
   /* coming back to the page (the browser's back button) shows the ticket again, not the overlay */
