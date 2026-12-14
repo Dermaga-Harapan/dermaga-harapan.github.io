@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 628 408" role="img" aria-label="Dermaga Harapan">
+  <defs><clipPath id="dh-sky"><path d="M0 0H628V224H593L325 364 33 224H0Z"/></clipPath></defs>
+  <circle cx="331" cy="25" r="25" fill="#ecc256"/>
+  <g clip-path="url(#dh-sky)">
+    <circle cx="327.5" cy="293" r="212" fill="#f0d765"/>
+    <circle cx="327.5" cy="313" r="202" fill="#e78d4e"/>
+  </g>
+  <path d="M326.0 120.0 L333.7 202.5 L386.0 169.0 L344.5 213.3 L427.0 221.0 L344.5 228.7 L384.0 277.0 L333.7 239.5 L326.0 322.0 L318.3 239.5 L266.0 279.0 L307.5 228.7 L224.0 221.0 L307.5 213.3 L270.0 162.0 L318.3 202.5Z" fill="#fff"/>
+  <path d="M33 224 325 364 593 224 627 266 358 408H295L1 266Z" fill="#2b2a7a"/>
+  <path d="M87 216 325 335 559 214 578 232 325 364 64 240Z" fill="#4e5fac"/>
+</svg>

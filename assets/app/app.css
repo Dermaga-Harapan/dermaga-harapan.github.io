@@ -2362,3 +2362,8 @@ html[data-theme="dark"] .hub__node rect { stroke: #1d2340; }
 .linkdlg__warn { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; }
 .linkdlg__warn .ic { width: 18px; height: 18px; flex: none; margin-top: 2px; }
 .dlcard .btn-row { flex-wrap: wrap; }
+
+/* the Dermaga Harapan logo (assets/brand/logo.svg): book, sun and compass star */
+.nav__logo .brand-mark { height: 30px; width: auto; flex: none; filter: drop-shadow(0 0 .6px #fdf8f0) drop-shadow(0 0 .6px #fdf8f0) drop-shadow(0 0 .6px #fdf8f0); }
+.sitefoot .nav__logo .brand-mark { height: 38px; }
+@media (max-width: 639px) { .nav__logo .brand-mark { height: 26px; } }
