@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script>try{if(sessionStorage.getItem('dh_loop')){sessionStorage.removeItem('dh_loop');document.documentElement.classList.add('dh-loop')}}catch(e){}</script>
 <script>try{var t=localStorage.getItem('dh_theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-en="Dermaga Harapan: interest and thinking-style assessment for Indonesian students">Dermaga Harapan: asesmen minat dan gaya berpikir untuk pelajar Indonesia</title>
@@ -12,11 +13,11 @@
 <meta property="og:description" content="30 pertanyaan adaptif, 8–12 menit, gratis. Hasilnya peta potensi untuk direfleksikan, bukan vonis jurusan.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.ico?v=88" sizes="48x48">
-<link rel="icon" href="favicon.svg?v=88" type="image/svg+xml">
-<link rel="icon" href="assets/pwa/favicon-32.png?v=88" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.ico?v=89" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=89" type="image/svg+xml">
+<link rel="icon" href="assets/pwa/favicon-32.png?v=89" sizes="32x32" type="image/png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon.png?v=88">
+<link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon.png?v=89">
 <meta name="apple-mobile-web-app-title" content="Dermaga Harapan">
 <meta name="theme-color" content="#fdf8f0">
 <!-- <link rel="canonical" href="https://[domain Dermaga Harapan]/"> -->
@@ -47,8 +48,8 @@
   --ly-scale: 0.98;
 }
 </style>
-<link rel="stylesheet" href="assets/app/app.css?v=88">
-<link rel="stylesheet" href="assets/css/animasi.css?v=88">
+<link rel="stylesheet" href="assets/app/app.css?v=89">
+<link rel="stylesheet" href="assets/css/animasi.css?v=89">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
@@ -99,18 +100,12 @@
       <div class="dhero__text">
         <p class="slate" data-rise><span class="slate__n">01</span><span data-en="Dusk at Dermaga Harapan">Senja di Dermaga Harapan</span></p>
         <h1 id="hero-h" class="dhero__h" aria-label="Sebelum pilih arah, kenali kompasmu." data-en-aria-label="Before you pick a direction, know your compass."><span data-en="Before you pick a direction,">Sebelum pilih arah,</span> <em data-en="know your <span class=&quot;dh-word&quot;>c&lt;span class=&quot;dh-o&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg class=&quot;dh-kompas&quot; viewBox=&quot;0 0 120 120&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;circle cx=&quot;60&quot; cy=&quot;60&quot; r=&quot;56&quot; fill=&quot;#c9973f&quot;/&gt;&lt;circle cx=&quot;60&quot; cy=&quot;60&quot; r=&quot;48&quot; fill=&quot;#fdf8f0&quot; stroke=&quot;#a8792b&quot; stroke-width=&quot;2&quot;/&gt;&lt;g stroke=&quot;#1d2b3a&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot;&gt;&lt;path d=&quot;M60 16v7M60 97v7M16 60h7M97 60h7&quot;/&gt;&lt;/g&gt;&lt;g class=&quot;dh-needle&quot;&gt;&lt;path d=&quot;M60 40 L66 60 L54 60 Z&quot; fill=&quot;#d1453b&quot;/&gt;&lt;path d=&quot;M60 80 L66 60 L54 60 Z&quot; fill=&quot;#1f3b5c&quot;/&gt;&lt;/g&gt;&lt;circle cx=&quot;60&quot; cy=&quot;60&quot; r=&quot;5&quot; fill=&quot;#f2b84b&quot; stroke=&quot;#a8792b&quot; stroke-width=&quot;2&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;mpass.</span>">kenali <span class="dh-word">k<span class="dh-o" aria-hidden="true"><svg class="dh-kompas" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="56" fill="#c9973f"/><circle cx="60" cy="60" r="48" fill="#fdf8f0" stroke="#a8792b" stroke-width="2"/><g stroke="#1d2b3a" stroke-width="2" stroke-linecap="round"><path d="M60 16v7M60 97v7M16 60h7M97 60h7"/></g><g class="dh-needle"><path d="M60 40 L66 60 L54 60 Z" fill="#d1453b"/><path d="M60 80 L66 60 L54 60 Z" fill="#1f3b5c"/></g><circle cx="60" cy="60" r="5" fill="#f2b84b" stroke="#a8792b" stroke-width="2"/></svg></span>mpasmu.</span></em></h1>
-        <p class="dhero__lead" data-en="You are the passenger. A study path that fits you is the port. 30 adaptive questions, 8 to 12 minutes, for grades 7 to 12 and gap year. Not an exam, not a verdict on your major.">Kamu penumpangnya, jurusan yang cocok adalah pelabuhan tujuannya. 30 pertanyaan adaptif, 8–12 menit, untuk kelas 7–12 dan gap year. Bukan ujian, bukan vonis jurusan.</p>
+        <p class="dhero__lead" data-en="Unlock your potential in 12 minutes, with an impact that lasts. You are the passenger; the study path that fits you is your port. 30 adaptive questions for grades 7 to 12 and gap year.">Buka potensimu dalam 12 menit, berdampak selamanya. Kamu penumpangnya, jurusan yang cocok adalah pelabuhan tujuannya. 30 pertanyaan adaptif untuk kelas 7–12 dan gap year.</p>
         <div class="dhero__acts">
           <a class="btn btn--primary dhero__cta" href="#mulai"><span data-en="Board the ship">Naik ke Kapal</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <a class="btn btn--secondary" href="#rute" data-en="See the voyage route">Lihat rute pelayaran</a>
         </div>
       </div>
-      <dl class="board-sign" aria-label="Papan keberangkatan" data-en-aria-label="Departure board">
-        <div><dt data-en="Departs">Berangkat</dt><dd data-en="Now">Sekarang</dd></div>
-        <div><dt data-en="Duration">Durasi</dt><dd data-en="8–12 min">8–12 menit</dd></div>
-        <div><dt data-en="Stops">Pos</dt><dd data-en="30 questions">30 soal</dd></div>
-        <div><dt data-en="Destination">Tujuan</dt><dd data-en="Your study path">Jurusan yang cocok</dd></div>
-      </dl>
       <a class="dhero__cue" href="#rute"><span data-en="Scroll to set sail">Gulir untuk berlayar</span><i aria-hidden="true"></i></a>
       <button class="harbour__toggle" type="button" data-harbour-toggle aria-pressed="false" aria-label="Jeda atau putar animasi kapal" data-en-aria-label="Pause or play the ship animation"><svg class="ic-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2h2v8H3zM7 2h2v8H7z" fill="currentColor"/></svg><svg class="ic-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg><span data-label>Jeda</span></button>
     </div>
@@ -122,6 +117,7 @@
       <span class="motto__mark" aria-hidden="true">“</span>
       <blockquote class="motto__q" lang="en"><p>Before you dare unveil the secrets of the universe, you must first unveil <em>the mystery within your own.</em></p></blockquote>
       <p class="motto__id" data-en="The Dermaga Harapan motto">Sebelum berani menyingkap rahasia alam semesta, singkaplah dulu misteri di dalam dirimu sendiri.</p>
+      <div class="motto__sky" data-rise aria-hidden="true"><svg class="msky" viewBox="0 0 640 260" focusable="false"><circle class="msky__dot" cx="214" cy="48" r="1.1" style="--t:0.29s"/><circle class="msky__dot" cx="55" cy="132" r="1.1" style="--t:0.34s"/><circle class="msky__dot" cx="359" cy="236" r="1.1" style="--t:2.31s"/><circle class="msky__dot" cx="258" cy="242" r="1.1" style="--t:2.23s"/><circle class="msky__dot" cx="100" cy="111" r="1.1" style="--t:2.28s"/><circle class="msky__dot" cx="82" cy="147" r="1.4" style="--t:1.49s"/><circle class="msky__dot" cx="56" cy="61" r="2.2" style="--t:3.11s"/><circle class="msky__dot" cx="128" cy="196" r="1.1" style="--t:2.3s"/><circle class="msky__dot" cx="458" cy="80" r="1.1" style="--t:0.47s"/><circle class="msky__dot" cx="111" cy="127" r="1.1" style="--t:3.85s"/><circle class="msky__dot" cx="67" cy="144" r="1.8" style="--t:1.36s"/><circle class="msky__dot" cx="498" cy="28" r="1.1" style="--t:3.78s"/><circle class="msky__dot" cx="56" cy="178" r="2.2" style="--t:1.14s"/><circle class="msky__dot" cx="34" cy="121" r="1.4" style="--t:2.44s"/><circle class="msky__dot" cx="259" cy="228" r="2.2" style="--t:0.32s"/><circle class="msky__dot" cx="550" cy="205" r="1.8" style="--t:2.83s"/><circle class="msky__dot" cx="612" cy="173" r="2.2" style="--t:3.83s"/><circle class="msky__dot" cx="111" cy="54" r="1.4" style="--t:2.63s"/><circle class="msky__dot" cx="27" cy="208" r="1.4" style="--t:1.05s"/><circle class="msky__dot" cx="22" cy="111" r="1.8" style="--t:2.44s"/><circle class="msky__dot" cx="211" cy="42" r="1.1" style="--t:1.83s"/><circle class="msky__dot" cx="543" cy="237" r="2.2" style="--t:1.59s"/><circle class="msky__dot" cx="611" cy="116" r="1.1" style="--t:1.36s"/><circle class="msky__dot" cx="52" cy="12" r="1.4" style="--t:2.15s"/><circle class="msky__dot" cx="589" cy="157" r="1.1" style="--t:3.5s"/><circle class="msky__dot" cx="171" cy="94" r="1.8" style="--t:1.9s"/><path class="msky__link" pathLength="1" d="M78 46 L288.9 98.9" style="--d:0.20s"/><path class="msky__link" pathLength="1" d="M586 62 L351.1 98.9" style="--d:0.35s"/><path class="msky__link" pathLength="1" d="M560 222 L351.1 161.1" style="--d:0.50s"/><path class="msky__link" pathLength="1" d="M92 206 L288.9 161.1" style="--d:0.65s"/><circle class="msky__far" cx="78" cy="46" r="3"/><circle class="msky__far" cx="586" cy="62" r="3"/><circle class="msky__far" cx="560" cy="222" r="3"/><circle class="msky__far" cx="92" cy="206" r="3"/><circle class="msky__ring" cx="320" cy="130" r="68" pathLength="1"/><path class="msky__star" pathLength="1" d="M320.0 32.0 L325.0 118.0 L351.1 98.9 L332.0 125.0 L418.0 130.0 L332.0 135.0 L351.1 161.1 L325.0 142.0 L320.0 228.0 L315.0 142.0 L288.9 161.1 L308.0 135.0 L222.0 130.0 L308.0 125.0 L288.9 98.9 L315.0 118.0Z"/><path class="msky__ray" d="M320 130 L320.0 32.0 L325.0 118.0Z M320 130 L320.0 228.0 L315.0 142.0Z M320 130 L418.0 130.0 L332.0 135.0Z M320 130 L222.0 130.0 L308.0 125.0Z"/><circle class="msky__core" cx="320" cy="130" r="5"/></svg></div>
     </div>
   </section>
 
@@ -371,16 +367,16 @@
   </div>
 </footer>
 
-<script src="assets/app/config.js?v=88"></script>
-<script src="assets/data/samples.js?v=88"></script>
-<script src="assets/data/option-art.js?v=88"></script>
+<script src="assets/app/config.js?v=89"></script>
+<script src="assets/data/samples.js?v=89"></script>
+<script src="assets/data/option-art.js?v=89"></script>
 <script src="assets/data/questions.js"></script>
-<script src="assets/app/core.js?v=88"></script>
-<script src="assets/app/home.js?v=88"></script>
-<script src="assets/app/voyage-landing.js?v=88"></script>
+<script src="assets/app/core.js?v=89"></script>
+<script src="assets/app/home.js?v=89"></script>
+<script src="assets/app/voyage-landing.js?v=89"></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="assets/app/harbour.js?v=88"></script>
+<script type="module" src="assets/app/harbour.js?v=89"></script>
 </body>
 </html>

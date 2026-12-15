@@ -25,6 +25,8 @@ ICON = {
     'school': '<path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M10 21v-5h4v5"/>',
     'mail': '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6.5 9 6.5 9-6.5"/>',
     'back': '<path d="M19 12H5M11 18l-6-6 6-6"/>',
+    'brain': '<path d="M9.5 3A2.5 2.5 0 0 0 7 5.5v.2A3 3 0 0 0 4.5 9a3 3 0 0 0 .6 1.8A3 3 0 0 0 4 13.5 3 3 0 0 0 6 16.3V17a3 3 0 0 0 5.5 1.7V4.4A2.5 2.5 0 0 0 9.5 3z"/><path d="M14.5 3A2.5 2.5 0 0 1 17 5.5v.2A3 3 0 0 1 19.5 9a3 3 0 0 1-.6 1.8 3 3 0 0 1 1.1 2.7 3 3 0 0 1-2 2.8V17a3 3 0 0 1-5.5 1.7"/>',
+    'scale': '<path d="M12 3v18M7 21h10M5 7h14M12 5l-7 2M12 5l7 2"/><path d="M5 7l-3 6a3.2 3.2 0 0 0 6 0z"/><path d="M19 7l-3 6a3.2 3.2 0 0 0 6 0z"/>',
 }
 def ic(name, cls='ic'):
     return f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICON[name]}</svg>'
@@ -127,20 +129,23 @@ factor_ic = ['trend', 'users', 'eye', 'compass']
 msg_ic = {'Siswa': 'cap', 'Orang Tua': 'heart', 'Guru BK': 'compass'}
 data_ic = ['lock', 'eyeoff', 'school', 'compass']
 
-# the hub: one field of work, five majors that lead to it
+# the hub: one field of work, five majors that lead to it. HTML pills, so any label fits in both languages.
+HUB_IC = ['brain', 'users', 'chart', 'scale', 'heart']
 def hub():
     import math
-    cx, cy, R = 330, 200, 150
-    nodes = ''
     lines = ''
+    nodes = ''
     for k, (n, e, i2, e2) in enumerate(majors):
         a = math.radians(-90 + k * 72)
-        x, y = cx + R * 1.35 * math.cos(a), cy + R * math.sin(a)
-        lines += f'<path class="hub__line" d="M{cx} {cy} L{x:.1f} {y:.1f}" style="--i:{k}"/>'
-        w = 18 + len(n) * 8.4
-        nodes += f'<g class="hub__node" transform="translate({x:.1f} {y:.1f})"><rect x="{-w / 2:.1f}" y="-19" width="{w:.1f}" height="38" rx="19"/><text y="5" text-anchor="middle" data-en="{A(e)}">{A(n)}</text></g>'
-    return f'''<svg class="hub" viewBox="0 0 660 400" role="img" aria-label="Bidang SDM dapat dimasuki dari Psikologi, Sosiologi, Manajemen, Hukum, dan Bimbingan dan Konseling" data-en-aria-label="Human resources can be entered from Psychology, Sociology, Management, Law, and Guidance and Counseling">
-      {lines}<circle class="hub__core" cx="{cx}" cy="{cy}" r="62"/><text class="hub__t" x="{cx}" y="{cy - 4}" text-anchor="middle" data-en="People &amp; HR">Bidang SDM</text><text class="hub__s" x="{cx}" y="{cy + 18}" text-anchor="middle" data-en="one field of work">satu bidang kerja</text>{nodes}</svg>'''
+        x, y = 50 + 36 * math.cos(a), 50 + 40 * math.sin(a)
+        lines += f'<line class="hub2__line" data-k="{k}" x1="50" y1="50" x2="{x:.1f}" y2="{y:.1f}" style="--i:{k}"/>'
+        nodes += f'<li class="hub2__node" data-k="{k}" style="--x:{x:.1f}%;--y:{y:.1f}%;--i:{k}"><span class="hub2__ic">{ic(HUB_IC[k])}</span><span data-en="{A(e)}">{A(n)}</span></li>'
+    return f'''<div class="hub2" role="img" aria-label="Bidang SDM dapat dimasuki dari Psikologi, Sosiologi, Manajemen, Hukum, dan Bimbingan dan Konseling" data-en-aria-label="Human resources can be entered from Psychology, Sociology, Management, Law, and Guidance and Counseling">
+        <svg class="hub2__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{lines}</svg>
+        <span class="hub2__orbit" aria-hidden="true"></span>
+        <div class="hub2__core" aria-hidden="true"><b data-en="People &amp; HR">Bidang SDM</b><small data-en="one field of work">satu bidang kerja</small></div>
+        <ul class="hub2__nodes" aria-hidden="true">{nodes}</ul>
+      </div>'''
 
 # the two people behind the project, with what they asked to be shown
 TEAM = [
@@ -303,7 +308,7 @@ body = f'''<main id="top" class="about">
         {p(intro6.group(1), intro6.group(2), 'ahead__lead')}
       </div>
       <div class="hubwrap" data-rise>{hub()}</div>
-      <ul class="majors5">{''.join(f'<li data-rise><b data-en="{A(e)}">{A(n)}</b><span data-en="{en_attr(e2)}">{A(i2)}</span></li>' for n, e, i2, e2 in majors)}</ul>
+      <ul class="majors5">{''.join(f'<li data-rise data-k="{k}"><b data-en="{A(e)}">{A(n)}</b><span data-en="{en_attr(e2)}">{A(i2)}</span></li>' for k, (n, e, i2, e2) in enumerate(majors))}</ul>
       {p(foot6.group(1).rstrip('*').strip(), foot6.group(2), 'src src--inv')}
     </div>
   </section>
@@ -366,4 +371,4 @@ body = f'''<main id="top" class="about">
 </main>'''
 page('tentang.html', 'Tentang Dermaga Harapan: misi, riset PISA, dan perlindungan data', 'About Dermaga Harapan: mission, PISA research and data protection',
      'Misi Dermaga Harapan, data PISA 2025, akar keresahan pendiri, positioning platform, komitmen GEDSI, dan prinsip perlindungan data.',
-     body, '<script src="assets/app/cinema.js?v=88"></script>', current='tentang.html')
+     body, '<script src="assets/app/cinema.js?v=89"></script>', current='tentang.html')
