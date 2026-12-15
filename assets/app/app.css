@@ -22,7 +22,8 @@
 /* ---------- the hero: the 3D harbour behind the words ---------- */
 .harbour .harbour__gl { opacity: 0; transition: opacity 900ms var(--ease); }
 .harbour.harbour--ready .harbour__gl { opacity: 1; }
-.harbour.harbour--failed .harbour__gl { display: none; }
+/* 3D failed: the canvas stays, empty, so its poster background (the ship at dusk) still shows */
+.harbour.harbour--failed .harbour__gl { opacity: 1; transition: none; }
 .harbour .hero__text h1 { max-width: 12ch; }
 .harbour .hero-notice { color: #e9e1d4; }
 .harbour__toggle { position: absolute; z-index: 2; right: max(var(--gut), calc((100% - var(--container)) / 2)); bottom: calc(var(--hpadb) + var(--bar)); display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .38); background: rgb(12 18 26 / .55); color: #fff; font: 500 13px/1 var(--font-text); cursor: pointer; }
