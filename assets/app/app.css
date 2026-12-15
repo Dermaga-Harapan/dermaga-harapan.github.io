@@ -2367,3 +2367,25 @@ html[data-theme="dark"] .hub__node rect { stroke: #1d2340; }
 .nav__logo .brand-mark { height: 30px; width: auto; flex: none; filter: drop-shadow(0 0 .6px #fdf8f0) drop-shadow(0 0 .6px #fdf8f0) drop-shadow(0 0 .6px #fdf8f0); }
 .sitefoot .nav__logo .brand-mark { height: 38px; }
 @media (max-width: 639px) { .nav__logo .brand-mark { height: 26px; } }
+
+/* v88: the results chest and the story grow with their card; the system's one-screen height
+   (fixed from 1280px up) cut the opened card off and left nothing to scroll */
+main > section.chest, main > section.story { height: auto !important; min-height: 100vh; min-height: 100svh; }
+/* v88: the nav never lets its links run under the light/dark button. The wider logo left too
+   little room from 1024 to 1439px: the tagline waits for 1440px and the links keep their width */
+@media (max-width: 1439px) { .nav__logo .logo__sub { display: none; } }
+@media (min-width: 1024px) {
+  .nav__links { flex: 1 0 auto; justify-content: center; }
+  .nav__bar { gap: clamp(8px, 1.2vw, 24px); }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .nav__links .nav__link { padding-inline: 10px; }
+  .nav__actions { gap: 8px; }
+  .nav__actions .btn { padding-inline: 16px; }
+}
+@media (min-width: 1024px) and (max-width: 1099px) {
+  .nav__logo { font-size: 19px; gap: 6px; }
+  .nav__logo .brand-mark { height: 26px; }
+  .nav__links .nav__link { padding-inline: 7px; font-size: 15px; }
+  .nav__actions .btn { padding-inline: 12px; }
+}
