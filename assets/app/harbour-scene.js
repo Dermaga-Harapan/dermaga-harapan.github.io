@@ -10,7 +10,6 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const canvas = document.querySelector('[data-harbour]');
 const host = canvas && canvas.closest('.hero');
-if (canvas && host) boot().catch(e => { console.warn('harbour:', e); host.classList.add('harbour--failed'); });
 
 
 async function boot() {
@@ -561,3 +560,6 @@ export function heroCamPos(f, t, out = new THREE.Vector3()) { return out.set(f.b
 
 function smooth(a, b, x) { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
 function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+/* started last, so every export above (HERO_T0 among them) is initialised first */
+if (canvas && host) boot().catch(e => { console.warn('harbour:', e); host.classList.add('harbour--failed'); });
