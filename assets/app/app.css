@@ -2528,3 +2528,43 @@ html.finale-open, html.finale-open body { overflow: hidden; }
 /* the home page opened from the end of the voyage: no letterbox, the picture is already there */
 html.dh-loop .dhero__bars i { transform: scaleY(0) !important; transition: none !important; }
 @media (max-width: 639px) { .finale__dema { bottom: calc(clamp(18px, 4svh, 40px) + 52px); left: 22px; } }
+
+/* v90: the closing whip lands on the hero's frame; its shade comes up before the home page opens on the same picture */
+.finale__land { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .7s ease;
+  background: linear-gradient(90deg, rgb(9 16 28 / .82) 0%, rgb(9 16 28 / .55) 38%, rgb(9 16 28 / 0) 66%), linear-gradient(0deg, rgb(9 16 28 / .5) 0%, rgb(9 16 28 / 0) 34%); }
+.finale.is-land .finale__land { opacity: 1; }
+.finale.is-pan .finale__gl { transition: none; }
+@media (max-width: 639px) { .finale__land { background: linear-gradient(0deg, rgb(9 16 28 / .92) 0%, rgb(9 16 28 / .7) 48%, rgb(9 16 28 / .1) 78%); } }
+
+/* v90: Tentang Kami, the meaning of the name gets its own screen: two words, two pictures, the lantern between them */
+.mname { position: relative; color: #fff; background:
+  radial-gradient(60% 50% at 50% 46%, rgb(242 184 75 / .16), transparent 70%),
+  linear-gradient(180deg, #0c1626 0%, #1b2338 52%, #3a2632 100%); overflow: hidden; }
+.mname .slate { color: #ffc49b; }
+.mname__head { text-align: center; justify-items: center; margin-inline: auto; }
+.mname__head h2 { color: #fff; }
+.mname__eq { display: grid; grid-template-columns: minmax(0, 1fr) clamp(90px, 9vw, 140px) minmax(0, 1fr); align-items: start; gap: clamp(12px, 2vw, 28px); }
+.mname__part { display: grid; gap: 12px; align-content: start; margin: 0; }
+.mname__fig { position: relative; margin: 0 0 8px; border-radius: 28px; overflow: hidden; aspect-ratio: 4 / 3; box-shadow: 0 40px 80px -40px rgb(0 0 0 / .8); isolation: isolate; }
+.mname__fig img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.mname__part:hover .mname__fig img { transform: scale(1.03); }
+.mname__fig::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(8 14 26 / .88) 0%, rgb(8 14 26 / .2) 46%, rgb(8 14 26 / 0) 70%); }
+.mname__w { position: absolute; z-index: 1; left: clamp(18px, 2.4vw, 34px); bottom: clamp(12px, 1.6vw, 24px); font: 800 clamp(48px, 5.4vw + 6px, 104px)/1.1 var(--font-display); letter-spacing: -.045em; padding: 0 .06em .08em 0; bottom: clamp(4px, 1vw, 14px) !important;
+  background: linear-gradient(180deg, #ffffff 0%, #bfe0ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mname__part--hope .mname__w { background: linear-gradient(180deg, #ffe2b8 0%, #ff9a52 100%); -webkit-background-clip: text; background-clip: text; }
+.mname__tag { margin: 0; font: 700 13px/1 var(--mono, monospace); letter-spacing: .16em; text-transform: uppercase; color: #9fd0ff; }
+.mname__part--hope .mname__tag { color: #ffc49b; }
+.mname__p { margin: 0; max-width: 46ch; font-size: clamp(16px, .35vw + 15px, 19px); line-height: 1.7; color: rgb(255 255 255 / .88); }
+.mname__knot { position: relative; align-self: stretch; display: grid; justify-items: center; align-content: start; padding-top: clamp(40px, 8vw, 120px); }
+.mname__knot::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 2px dashed rgb(255 196 155 / .35); }
+.mname__knot .dh-lentera { position: relative; width: 100%; max-width: 120px; filter: drop-shadow(0 0 30px rgb(242 184 75 / .55)); }
+.mname__sum { margin: clamp(36px, 5vw, 64px) auto 0; max-width: 30ch; text-align: center; text-wrap: balance; font: 700 clamp(24px, 1.6vw + 16px, 40px)/1.25 var(--font-display); letter-spacing: -.02em; color: #fff; }
+.mname__sum::before, .mname__sum::after { color: #ffb070; }
+.mname__sum::before { content: "“"; } .mname__sum::after { content: "”"; }
+@media (max-width: 860px) {
+  .mname__eq { grid-template-columns: 1fr; }
+  .mname__knot { padding: 0; height: 120px; }
+  .mname__knot::before { display: none; }
+  .mname__knot .dh-lentera { width: 70px; }
+}
+.visi__sub { margin: 0 0 var(--sp-3); }

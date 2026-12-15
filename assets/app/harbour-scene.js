@@ -12,6 +12,7 @@ const canvas = document.querySelector('[data-harbour]');
 const host = canvas && canvas.closest('.hero');
 if (canvas && host) boot().catch(e => { console.warn('harbour:', e); host.classList.add('harbour--failed'); });
 
+
 async function boot() {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || canvas.hasAttribute('data-still');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -19,12 +20,70 @@ async function boot() {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.78;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const W = buildHarbour({ reduced });
+  const scene = W.scene;
+  const camera = new THREE.PerspectiveCamera(34, 16 / 9, 0.1, 2400);
+  /* arriving from the end of the voyage: carry on from the closing scene's clock, so the frame matches */
+  let loopT = null;
+  try { const v = sessionStorage.getItem('dh_loop_t'); if (v !== null) { loopT = Number(v) || null; sessionStorage.removeItem('dh_loop_t'); } } catch (e) { /* private mode */ }
 
+  /* ---------------- post ---------------- */
+  const composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  const bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.42, 0.18, 0.92);
+  composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+
+  /* ---------------- framing ---------------- */
+  const look = new THREE.Vector3(), camBase = new THREE.Vector3();
+  function frame() {
+    const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1;
+    renderer.setSize(w, h, false); composer.setSize(w, h);
+    const f = heroFrame(camera, w, h, canvas.dataset.cam);
+    camBase.copy(f.base); look.copy(f.look);
+    camera.position.copy(camBase); camera.lookAt(look);
+  }
+  frame();
+  new ResizeObserver(frame).observe(canvas);
+
+  /* ---------------- motion ---------------- */
+  const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
+  if (!reduced) host.addEventListener('pointermove', e => { const r = host.getBoundingClientRect(); ptr.tx = (e.clientX - r.left) / r.width - 0.5; ptr.ty = (e.clientY - r.top) / r.height - 0.5; });
+  let running = !reduced, inView = true, t0 = performance.now(), tAcc = loopT !== null ? loopT : 0, last = t0;
+
+  const btn = host.querySelector('[data-harbour-toggle]');
+  const setBtn = () => { if (!btn) return; btn.setAttribute('aria-pressed', String(!running)); btn.querySelector('[data-label]').textContent = running ? (document.documentElement.lang === 'en' ? 'Pause' : 'Jeda') : (document.documentElement.lang === 'en' ? 'Play' : 'Putar'); };
+  if (btn) { if (reduced) btn.hidden = true; btn.addEventListener('click', () => { running = !running; setBtn(); if (running) loop(); }); setBtn(); document.addEventListener('dh:lang', setBtn); }
+  new IntersectionObserver(es => { inView = es[0].isIntersecting; if (inView && running) loop(); }).observe(host);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && running) loop(); });
+
+  function step(t) {
+    W.step(t);
+    ptr.x += (ptr.tx - ptr.x) * 0.03; ptr.y += (ptr.ty - ptr.y) * 0.03;
+    camera.position.set(camBase.x + ptr.x * 1.6 + Math.sin(t * 0.08) * 0.6, camBase.y - ptr.y * 0.6, camBase.z);
+    camera.lookAt(look);
+  }
+  function loop() {
+    if (loop.on) return; loop.on = true;
+    const tick = now => {
+      if (!running || !inView || document.hidden) { loop.on = false; last = now; return; }
+      tAcc += Math.min(0.05, (now - last) / 1000); last = now;
+      step(tAcc); composer.render();
+      requestAnimationFrame(tick);
+    };
+    last = performance.now(); requestAnimationFrame(tick);
+  }
+  step(loopT !== null ? loopT : HERO_T0); composer.render();
+  host.classList.add('harbour--ready');
+  document.documentElement.dataset.harbour = 'ready';
+  if (running) loop();
+}
+
+/* the harbour world, shared with the closing scene on the results page (finale-scene.js) */
+export function buildHarbour({ reduced = false, allLit = false } = {}) {
   const scene = new THREE.Scene();
   const HAZE = new THREE.Color('#8a5a4a');
   scene.fog = new THREE.FogExp2(HAZE, 0.0021);
-  const camera = new THREE.PerspectiveCamera(34, 16 / 9, 0.1, 2400);
-
   const SUN = new THREE.Vector3(0.17, 0.05, -1).normalize();
   const rnd = mulberry(7);
 
@@ -401,43 +460,9 @@ async function boot() {
   }
   sea.material.uniforms.uLamps.value.forEach((v, i) => { if (lampWorld[i]) v.copy(lampWorld[i]); });
 
-  /* ---------------- post ---------------- */
-  const composer = new EffectComposer(renderer);
-  composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.42, 0.18, 0.92);
-  composer.addPass(bloom);
-  composer.addPass(new OutputPass());
-
-  /* ---------------- framing ---------------- */
-  const look = new THREE.Vector3(), camBase = new THREE.Vector3();
-  function frame() {
-    const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1;
-    renderer.setSize(w, h, false); composer.setSize(w, h);
-    camera.aspect = w / h;
-    const a = camera.aspect;
-    const cam = canvas.dataset.cam;
-    if (cam === 'stern') { camera.fov = 38; camBase.set(-15, 6.2, 9); look.set(-3.5, 5.4, -9); camera.clearViewOffset(); }
-    else if (cam === 'pier') { camera.fov = 46; camBase.set(22.5, 3.4, 33); look.set(11.5, 7.5, -6); camera.clearViewOffset(); }
-    else if (a >= 1.25) {
-      /* wide: the ship sits on the right half, the calm dark left carries the words */
-      camera.fov = 34; camBase.set(-13, 8.2, 52); look.set(-6.5, 7.6, -8);
-      camera.setViewOffset(w, h, -w * 0.02, -h * 0.03, w, h);
-    } else {
-      camera.fov = 44; camBase.set(8, 7.5, 44); look.set(11, 9.5, -8);
-      camera.clearViewOffset();
-    }
-    camera.updateProjectionMatrix();
-    camera.position.copy(camBase); camera.lookAt(look);
-  }
-  frame();
-  new ResizeObserver(frame).observe(canvas);
-
-  /* ---------------- motion ---------------- */
-  const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
-  if (!reduced) host.addEventListener('pointermove', e => { const r = host.getBoundingClientRect(); ptr.tx = (e.clientX - r.left) / r.width - 0.5; ptr.ty = (e.clientY - r.top) / r.height - 0.5; });
-  let running = !reduced, inView = true, t0 = performance.now(), tAcc = 0, last = t0;
   /* the student's lamps: one string-light run per answered question, all of them once finished */
   (function lamps() {
+    if (allLit) return;            /* the closing scene: every lamp already burns, and the home page's count is left alone */
     const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
     const res = get('dh_result'), run = get('dh_run');
     const lit = res ? 30 : run && run.answers ? Object.keys(run.answers).length : 0;
@@ -454,12 +479,6 @@ async function boot() {
     fresh.forEach((b, i) => setTimeout(() => { b.userData.on = 2.6; b.userData.tgt = 1; }, 1400 + i * gap));
   })();
 
-  const btn = host.querySelector('[data-harbour-toggle]');
-  const setBtn = () => { if (!btn) return; btn.setAttribute('aria-pressed', String(!running)); btn.querySelector('[data-label]').textContent = running ? (document.documentElement.lang === 'en' ? 'Pause' : 'Jeda') : (document.documentElement.lang === 'en' ? 'Play' : 'Putar'); };
-  if (btn) { if (reduced) btn.hidden = true; btn.addEventListener('click', () => { running = !running; setBtn(); if (running) loop(); }); setBtn(); document.addEventListener('dh:lang', setBtn); }
-  new IntersectionObserver(es => { inView = es[0].isIntersecting; if (inView && running) loop(); }).observe(host);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && running) loop(); });
-
   function step(t) {
     sea.material.uniforms.uT.value = t;
     ship.position.y = Math.sin(t * 0.7) * 0.1;
@@ -474,24 +493,8 @@ async function boot() {
       a.needsUpdate = true;
     });
     sailMeshes.forEach((s, i) => s.scale.x = 1 + Math.sin(t * 0.8 + i) * 0.05);
-    ptr.x += (ptr.tx - ptr.x) * 0.03; ptr.y += (ptr.ty - ptr.y) * 0.03;
-    camera.position.set(camBase.x + ptr.x * 1.6 + Math.sin(t * 0.08) * 0.6, camBase.y - ptr.y * 0.6, camBase.z);
-    camera.lookAt(look);
   }
-  function loop() {
-    if (loop.on) return; loop.on = true;
-    const tick = now => {
-      if (!running || !inView || document.hidden) { loop.on = false; last = now; return; }
-      tAcc += Math.min(0.05, (now - last) / 1000); last = now;
-      step(tAcc); composer.render();
-      requestAnimationFrame(tick);
-    };
-    last = performance.now(); requestAnimationFrame(tick);
-  }
-  step(3.2); composer.render();
-  host.classList.add('harbour--ready');
-  document.documentElement.dataset.harbour = 'ready';
-  if (running) loop();
+  return { scene, sea, step, SUN, HAZE, woodTex, pier: { P0, P1, PY, PW } };
 
   /* ---------------- helpers ---------------- */
   function cyl(a, b, r0, r1, mat) {
@@ -534,6 +537,27 @@ async function boot() {
     const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
   }
 }
+
+/* the hero's framing, also where the closing scene's camera lands. cam: '', 'stern' or 'pier' */
+export const HERO_T0 = 3.2;
+export function heroFrame(camera, w, h, cam = '') {
+  const base = new THREE.Vector3(), look = new THREE.Vector3();
+  camera.aspect = w / h;
+  const a = camera.aspect;
+  let off = null;
+  if (cam === 'stern') { camera.fov = 38; base.set(-15, 6.2, 9); look.set(-3.5, 5.4, -9); }
+  else if (cam === 'pier') { camera.fov = 46; base.set(22.5, 3.4, 33); look.set(11.5, 7.5, -6); }
+  else if (a >= 1.25) {
+    /* wide: the ship sits on the right half, the calm dark left carries the words */
+    camera.fov = 34; base.set(-13, 8.2, 52); look.set(-6.5, 7.6, -8); off = [-0.02, -0.03];
+  } else { camera.fov = 44; base.set(8, 7.5, 44); look.set(11, 9.5, -8); }
+  if (off) camera.setViewOffset(w, h, w * off[0], h * off[1], w, h); else camera.clearViewOffset();
+  camera.updateProjectionMatrix();
+  return { base, look, fov: camera.fov, off: off || [0, 0] };
+}
+/* where the hero's camera stands at time t (its slow drift), without the pointer */
+export function heroCamPos(f, t, out = new THREE.Vector3()) { return out.set(f.base.x + Math.sin(t * 0.08) * 0.6, f.base.y, f.base.z); }
+
 
 function smooth(a, b, x) { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
 function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
