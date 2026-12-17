@@ -6,6 +6,7 @@
 (function () {
   const { t, L, LS } = DH; const E = window.DHE; const X = DH.x;
   /* the engine's texts carry a little markdown emphasis (*why*): show it as emphasis */
+  const tierName = k => ({ direct: L('Jalur langsung', 'Direct path'), related: L('Jalur terkait', 'Related path'), interdisciplinary: L('Lintas bidang', 'Cross-field') })[k] || k || '';
   const esc = v => DH.esc(v).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*\s][^*]*)\*/g, '<em>$1</em>');
   const root = document.querySelector('[data-app]');
   const url = new URL(location.href);
@@ -261,7 +262,7 @@
       <div class="grid4">${top.slice(0, 4).map((a, i) => `<div class="pcard pcard--${COLS[i]}"><span class="pcard__n">${n2(i + 1)}</span><span class="t-label">${esc(X(a.meta, 'name'))}</span><h4>${esc(X(a.ev, 'everydayName'))}</h4><p>${esc(X(a.ev, 'dailyHabit'))}</p><div class="pcard__score">${meter(a.v)}<span class="mono">${a.v}</span></div></div>`).join('')}</div>
       ${sub(L('Kenapa Hasilmu Begini? Ini Bukti Pilihanmu', 'Why these results? Here is the evidence from your choices'), 'search', 'sky')}
       ${X(tr, 'plainSummary') ? `<p class="callout callout--sky">${icon('info')}<span>${esc(X(tr, 'plainSummary'))}</span></p>` : ''}
-      <div class="grid2 quotes">${top.slice(0, 4).map(a => { const pts = (a.s.evidencePoints || []).filter(p => p.signalWeight > 0).slice(0, 3); return `<div class="ev"><h4>${esc(X(a.ev, 'everydayName'))}</h4><ul>${pts.map(p => `<li><span class="chip">${L('Soal', 'Q')} ${esc(p.questionId.slice(1))}</span>“${esc(p.chosenLabel)}”</li>`).join('') || `<li class="muted">${L('Belum ada bukti kuat dari pilihanmu.', 'No strong evidence from your choices yet.')}</li>`}</ul></div>`; }).join('')}</div>
+      <div class="grid2 quotes">${top.slice(0, 4).map(a => { const pts = (a.s.evidencePoints || []).filter(p => p.signalWeight > 0).slice(0, 3); return `<div class="ev"><h4>${esc(X(a.ev, 'everydayName'))}</h4><ul>${pts.map(p => `<li><span class="chip">${L('Soal', 'Q')} ${esc(p.questionId.slice(1))}</span>“${esc(String(p.chosenLabel || '').replace(/^["“”\s]+|["“”\s]+$/g, ''))}”</li>`).join('') || `<li class="muted">${L('Belum ada bukti kuat dari pilihanmu.', 'No strong evidence from your choices yet.')}</li>`}</ul></div>`; }).join('')}</div>
       ${sub(L('3 Jenis Aktivitas yang Bikin Kamu Paling Hidup', '3 kinds of activity that make you come alive'), 'zap', 'coral')}
       <div class="grid3">${(hy.riasecTop || []).map((r, i) => `<div class="pcard pcard--${['coral', 'sun', 'teal'][i]}"><span class="pcard__n">${esc(r.code)}</span><h4>${esc(X(r, 'label'))}</h4><p>${esc(X(r, 'everydayMeaning'))}</p><div class="pcard__score">${meter(r.score)}<span class="mono">${r.score}</span></div></div>`).join('')}</div>
       ${hy.workValue ? `<div class="callout callout--sun">${icon('heart')}<span><b>${L('Yang paling bikin kamu betah', 'What keeps you going')}: ${esc(X(hy.workValue, 'title'))}.</b> ${esc(X(hy.workValue, 'description'))}</span></div>` : ''}
@@ -288,7 +289,7 @@
         <p class="callout callout--coral">${icon('sparkles')}<span>${esc(X(c, 'exploratoryReason'))}</span></p>
         <div class="grid2"><div><h4 class="minor">${L('Lingkungan & gaya kerja', 'Environment and work style')}</h4><p>${esc(X(c, 'workStyleAndEnvironment'))}</p></div><div><h4 class="minor">${L('Kompetensi kunci', 'Key competencies')}</h4><ul class="chips">${arrX(c, 'coreCompetencies').map(k => `<li class="chip">${esc(k)}</li>`).join('')}</ul></div></div>
         <h4 class="minor">${L('Multijalur jurusan: beberapa jurusan menuju pekerjaan ini', 'Several majors that lead to this work')}</h4>
-        <div class="paths">${(c.supportingMajors || []).map((m, k) => `<details class="path" id="path-${k}"><summary><b>${esc(X(m, 'majorName'))}</b><span class="chip">${esc(X(m, 'relevanceTier'))}</span></summary><div class="path__body">
+        <div class="paths">${(c.supportingMajors || []).map((m, k) => `<details class="path" id="path-${k}"><summary><b>${esc(X(m, 'majorName'))}</b><span class="chip">${esc(tierName(m.relevanceTier))}</span></summary><div class="path__body">
           <p><b>${L('Konteks keselarasan', 'Why it fits')}:</b> ${esc(X(m, 'relevanceReason'))}</p>
           <p><b>${L('Fokus unik', 'Its own focus')}:</b> ${esc(X(m, 'uniqueFocus'))}</p>
           <div class="grid2"><div><h5>${L('Sudut pandang khas', 'Distinctive strengths')}</h5>${list(arrX(m, 'keyStrengths'))}</div><div><h5>${L('Aktivitas kerja yang dekat', 'Typical activities')}</h5>${list(arrX(m, 'typicalActivities'))}</div></div>
@@ -306,7 +307,7 @@
     return `<div class="chub" aria-label="${L(`${n} jurusan menuju ${X(c, 'title')}`, `${n} majors leading to ${X(c, 'title')}`)}" role="group">
       <svg class="chub__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${pos.map(([x, y]) => `<line x1="50" y1="50" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`).join('')}</svg>
       <div class="chub__core"><span class="chub__ic" aria-hidden="true">${esc(c.icon || '')}</span><b>${esc(X(c, 'title'))}</b><span class="mono">${c.matchScore}% ${L('cocok', 'match')}</span></div>
-      ${ms.map((m, k) => `<button type="button" class="chub__node" style="left:${pos[k][0].toFixed(1)}%;top:${pos[k][1].toFixed(1)}%" data-path="${k}"><b>${esc(X(m, 'majorName'))}</b><small>${esc(X(m, 'relevanceTier'))}</small></button>`).join('')}
+      ${ms.map((m, k) => `<button type="button" class="chub__node" style="left:${pos[k][0].toFixed(1)}%;top:${pos[k][1].toFixed(1)}%" data-path="${k}"><b>${esc(X(m, 'majorName'))}</b><small>${esc(tierName(m.relevanceTier))}</small></button>`).join('')}
     </div><p class="t-small muted chub__note">${L('Ketuk satu jurusan untuk membaca kenapa ia mengarah ke pekerjaan ini.', 'Tap a major to read why it leads to this work.')}</p>`;
   }
 

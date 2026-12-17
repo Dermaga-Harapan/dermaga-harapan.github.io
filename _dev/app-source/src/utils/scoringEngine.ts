@@ -1,4 +1,7 @@
 import { CHAPTERS } from '../data/assessmentData';
+/* Text helpers: put a sentence inside another sentence without its capital or full stop. */
+const noDot = (s: string) => (s || '').replace(/[.\s]+$/, '');
+const lc1 = (s: string) => { const t = noDot(s); return t.charAt(0).toLowerCase() + t.slice(1); };
 import { COMPETENCIES } from '../data/competenciesMeta';
 import {
   AssessmentResult,
@@ -233,10 +236,10 @@ export function calculateAssessmentResult(
       name_en: everyday ? everyday.everydayName_en : (COMPETENCIES[id].name_en || COMPETENCIES[id].name),
       description: everyday
         ? everyday.dailyHabit
-        : "Jawabanmu menunjukkan kecenderungan kuat pada " + COMPETENCIES[id].shortDesc.toLowerCase(),
+        : "Jawabanmu sering menunjukkan kebiasaan ini: " + lc1(COMPETENCIES[id].shortDesc) + ".",
       description_en: everyday
         ? everyday.dailyHabit_en
-        : "Your responses show a strong natural tendency toward " + (COMPETENCIES[id].shortDesc_en || COMPETENCIES[id].shortDesc).toLowerCase()
+        : "Your answers often show this habit: " + lc1(COMPETENCIES[id].shortDesc_en || COMPETENCIES[id].shortDesc) + "."
     };
   });
 
@@ -299,8 +302,8 @@ export function calculateAssessmentResult(
   }
 
   const growthEdgeId = sortedCompetencies.length > 5 ? sortedCompetencies[5] : (sortedCompetencies[0] || 'reflective');
-  const growthEdge = "Setiap orang senantiasa memiliki ruang untuk bertumbuh. Berdasarkan petamu, ada area yang sangat menarik untuk dieksplorasi di ranah " + (COMPETENCIES[growthEdgeId]?.name.toUpperCase() || 'PENGEMBANGAN DIRI') + ". \n\nIni bukan tentang menambal kelemahan, melainkan peluang memperluas cakrawala berpikir. Tantangan Eksplorasi: Luangkan waktu sejenak untuk mengamati atau membaca topik terkait area ini di luar kebiasaanmu sehari-hari.";
-  const growthEdge_en = "Every explorer has rich room for ongoing evolution. Based on your compass, an exciting growth arena lies within " + (COMPETENCIES[growthEdgeId]?.name_en?.toUpperCase() || COMPETENCIES[growthEdgeId]?.name.toUpperCase() || 'SELF-DEVELOPMENT') + ". \n\nThis is not about remediating a flaw, but expanding your cognitive horizon. Exploration Challenge: Dedicate moments to observe or read about topics in this area beyond your daily routines.";
+  const growthEdge = "Setiap orang senantiasa memiliki ruang untuk bertumbuh. Berdasarkan petamu, ada area yang menarik untuk dieksplorasi, yaitu " + (COMPETENCIES[growthEdgeId]?.name || 'pengembangan diri') + ". \n\nIni bukan tentang menambal kelemahan, melainkan peluang memperluas cakrawala berpikir. Tantangan Eksplorasi: Luangkan waktu sejenak untuk mengamati atau membaca topik terkait area ini di luar kebiasaanmu sehari-hari.";
+  const growthEdge_en = "Every explorer has rich room for ongoing evolution. Based on your compass, an exciting growth area is " + (COMPETENCIES[growthEdgeId]?.name_en || COMPETENCIES[growthEdgeId]?.name || 'self-development') + ". \n\nThis is not about remediating a flaw, but expanding your cognitive horizon. Exploration Challenge: Dedicate moments to observe or read about topics in this area beyond your daily routines.";
 
   const areasToExplore: string[] = [];
   const areasToExplore_en: string[] = [];
@@ -564,7 +567,7 @@ export function calculateAssessmentResult(
       .map((c) => COMPETENCIES[c]?.name_en || COMPETENCIES[c]?.name || c)
       .join(' and ');
 
-    let matchReason = `Pola jawabanmu memperlihatkan kekuatan dominan pada ${topCompNamesId}. Disiplin ${m.name} (${m.subCluster}) menyediakan wadah belajar yang sangat tepat untuk mengaplikasikan cara berpikirmu ini secara terarah menuju karier masa depan.`;
+    let matchReason = `Pola jawabanmu memperlihatkan kekuatan dominan pada ${topCompNamesId}. Jurusan ${m.name} memberi tempat belajar yang pas untuk cara berpikir ini dan mengarahkannya ke karier di masa depan.`;
     let matchReason_en = `Your responses demonstrate prominent strengths in ${topCompNamesEn}. The ${m.name_en} curriculum within ${m.subCluster_en} provides an optimal learning environment to apply these cognitive instincts toward meaningful real-world challenges.`;
 
     if (m.id === 'hum_sastra') {
@@ -662,8 +665,8 @@ export function calculateAssessmentResult(
     tierLabel_en: 'Recommendation 2 — Alternative Pathway',
     tierDescription: 'Jurusan dari rumpun disiplin yang berbeda yang tetap memiliki hubungan kuat dengan profil kemampuanmu.',
     tierDescription_en: 'A major from a distinctly different discipline that nonetheless shares deep synergy with your secondary strengths.',
-    matchReason: `Sebagai jalur lintas disiplin dari rumpun ${alternativeCandidate.category}, jurusan ${alternativeCandidate.majorName} memanfaatkan kekuatan pendukungmu pada ${altTopCompNamesId}. Memilih jalur ini memungkinkanmu mengombinasikan keunggulan analitis/kreatif dengan pemahaman multidimensi yang bernilai tinggi di dunia kerja.`,
-    matchReason_en: `As a cross-disciplinary pathway from the ${alternativeCandidate.category_en} discipline, ${alternativeCandidate.majorName_en} leverages your secondary strengths in ${altTopCompNamesEn}. Choosing this path lets you combine your cognitive foundation with multi-sector agility highly prized by top employers.`
+    matchReason: `Jurusan ${alternativeCandidate.majorName} berasal dari rumpun yang berbeda (${alternativeCandidate.disciplineCluster}), tetapi tetap memakai kekuatan pendukungmu: ${altTopCompNamesId}. Jalur ini memberimu kesempatan memadukan kekuatanmu dengan sudut pandang bidang lain, dan perpaduan seperti itu dicari di dunia kerja.`,
+    matchReason_en: `From a different field (${alternativeCandidate.disciplineCluster_en || alternativeCandidate.disciplineCluster}), ${alternativeCandidate.majorName_en} still uses your secondary strengths in ${altTopCompNamesEn}. Choosing this path lets you combine your cognitive foundation with multi-sector agility highly prized by top employers.`
   };
 
   // 3) Exploratory Pathway: Emerging, interdisciplinary, or applied vocational pathway
@@ -710,8 +713,8 @@ export function calculateAssessmentResult(
     tierLabel_en: 'Recommendation 3 — Exploratory Pathway',
     tierDescription: 'Jurusan yang mungkin belum terpikirkan olehmu, tetapi memiliki keterkaitan erat dengan potensi tersembunyi atau pola jawaban tertentu.',
     tierDescription_en: 'A pathway you might not have previously considered, yet possesses profound synergy with your latent potentials and response patterns.',
-    matchReason: `Jalur eksplorasi ini dirancang berdasarkan rasa ingin tahu dan kelenturan belajarmu. Jurusan ${exploratoryCandidate.majorName} (${exploratoryCandidate.category}) di bidang ${exploratoryCandidate.cluster} membuka kesempatan karier aplikatif masa depan yang memadukan ${expTopCompNamesId}.`,
-    matchReason_en: `This exploratory pathway is designed around your intellectual curiosity and cognitive flexibility. Majoring in ${exploratoryCandidate.majorName_en} (${exploratoryCandidate.category_en}) within ${exploratoryCandidate.cluster_en} unlocks applied future-facing careers integrating ${expTopCompNamesEn}.`
+    matchReason: `Jalur eksplorasi ini dirancang berdasarkan rasa ingin tahu dan kelenturan belajarmu. Jurusan ${exploratoryCandidate.majorName} (rumpun ${exploratoryCandidate.disciplineCluster}) membuka jalan ke karier terapan yang memadukan ${expTopCompNamesId}.`,
+    matchReason_en: `This exploratory pathway is designed around your intellectual curiosity and cognitive flexibility. Majoring in ${exploratoryCandidate.majorName_en} (${exploratoryCandidate.disciplineCluster_en || exploratoryCandidate.disciplineCluster}) unlocks applied future-facing careers integrating ${expTopCompNamesEn}.`
   };
 
   const curatedPathways: CuratedPathwayRecommendations = {
@@ -828,8 +831,8 @@ export function calculateAssessmentResult(
     return {
       title: `${comp.name}`,
       title_en: `${comp.name_en || comp.name}`,
-      explanation: `Jawabanmu menunjukkan kecenderungan kuat pada ${comp.shortDesc.toLowerCase()} Hal ini terlihat konsisten dari caramu memilih pendekatan saat menghadapi situasi baru atau pemecahan masalah.`,
-      explanation_en: `Your responses demonstrate a strong and natural inclination toward ${(comp.shortDesc_en || comp.shortDesc).toLowerCase()} This pattern appeared consistently when evaluating new scenarios or problem-solving approaches.`,
+      explanation: `Jawabanmu sering menunjukkan kebiasaan ini: ${lc1(comp.shortDesc)}. Pola ini muncul konsisten saat kamu menghadapi situasi baru atau memecahkan masalah.`,
+      explanation_en: `Your answers often show this habit: ${lc1(comp.shortDesc_en || comp.shortDesc)}. This pattern appeared consistently when evaluating new scenarios or problem-solving approaches.`,
       evidence: evQids.length > 0 ? evQids : ['q01', 'q07'],
       development_action: `Dasar analisis: Terpilih pada ${chosenLabels || 'sejumlah pertanyaan'}. Saran pengembangan: Manfaatkan kekuatan ini sebagai jangkar utama dalam proyek mandiri maupun peran tim.`,
       development_action_en: `Analytical basis: Observed across multiple scenario choices. Growth advice: Leverage this competency as your primary anchor in projects and team responsibilities.`
@@ -851,17 +854,17 @@ export function calculateAssessmentResult(
       explanation: `Berdasarkan pola pilihan saat ini, aspek ${COMPETENCIES[growthCandidate1].name.toLowerCase()} belum banyak kamu eksplorasi atau bukan merupakan pendekatan pertamamu. Ini bukan tanda ketidakmampuan, melainkan area yang masih sangat terbuka untuk dilatih.`,
       explanation_en: `Based on your current selections, ${(COMPETENCIES[growthCandidate1].name_en || COMPETENCIES[growthCandidate1].name).toLowerCase()} has not yet been extensively explored or chosen as your primary instinct. This is not a deficiency, but an open horizon to cultivate.`,
       evidence: ['q11', 'q15'],
-      development_action: `Saran latihan: Cobalah membiasakan diri menghadapi aktivitas yang membutuhkan ${COMPETENCIES[growthCandidate1].shortDesc.toLowerCase()} secara bertahap dalam proyek kecil.`,
-      development_action_en: `Practice tip: Gradually engage in small-scale exercises or challenges requiring ${(COMPETENCIES[growthCandidate1].shortDesc_en || COMPETENCIES[growthCandidate1].shortDesc).toLowerCase()}.`
+      development_action: `Coba sedikit demi sedikit, lewat proyek kecil, kegiatan yang melatih hal ini: ${lc1(COMPETENCIES[growthCandidate1].shortDesc)}.`,
+      development_action_en: `Try, bit by bit and through small projects, activities that train this: ${lc1(COMPETENCIES[growthCandidate1].shortDesc_en || COMPETENCIES[growthCandidate1].shortDesc)}.`
     },
     {
       title: `Menyeimbangkan Ritme: ${COMPETENCIES[growthCandidate2].name}`,
       title_en: `Pacing Balance: ${COMPETENCIES[growthCandidate2].name_en || COMPETENCIES[growthCandidate2].name}`,
-      explanation: `Kamu mungkin perlu melatih keseimbangan antara kecepatan mengeksplorasi ide dengan ${COMPETENCIES[growthCandidate2].shortDesc.toLowerCase()}, terutama saat menghadapi proses bertahap yang membutuhkan ketekunan sistematis.`,
-      explanation_en: `You may benefit from balancing rapid exploratory ideation with ${(COMPETENCIES[growthCandidate2].shortDesc_en || COMPETENCIES[growthCandidate2].shortDesc).toLowerCase()}, especially when navigating multi-phase tasks that demand sustained methodical patience.`,
+      explanation: `Kamu mungkin perlu menyeimbangkan kecepatan mengeksplorasi ide dengan hal ini: ${lc1(COMPETENCIES[growthCandidate2].shortDesc)}. Ini terutama penting saat menjalani proses bertahap yang butuh ketekunan.`,
+      explanation_en: `You may benefit from balancing quick exploration of ideas with this: ${lc1(COMPETENCIES[growthCandidate2].shortDesc_en || COMPETENCIES[growthCandidate2].shortDesc)}. This matters especially when navigating multi-phase tasks that demand sustained methodical patience.`,
       evidence: ['q07', 'q13'],
-      development_action: `Saran pengembangan: Buat daftar tahapan kecil atau gunakan bantuan pengingat visual agar tidak merasa terbebani di tengah jalan.`,
-      development_action_en: `Growth advice: Deconstruct large objectives into small milestone checklists or visual cues to prevent mid-journey friction.`
+      development_action: `Buat daftar tahapan kecil atau gunakan bantuan pengingat visual agar tidak merasa terbebani di tengah jalan.`,
+      development_action_en: `Break large goals into small milestone checklists or visual cues to prevent mid-journey friction.`
     }
   ];
 

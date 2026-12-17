@@ -6740,7 +6740,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "category_en": "Education & Arts",
     "subCluster": "Pendidikan & Keguruan",
     "subCluster_en": "Education & Pedagogy",
-    "whatIsStudied": "Mempelajari pedagogi keterampilan berbahasa (menyimak, berbicara, membaca kritis, menulis kreatif), metode pengajaran apresiasi puisi & teater sekolah, asesmen Asesmen Kompetensi Minimum (AKM) literasi, dan linguistik terapan.",
+    "whatIsStudied": "Mempelajari pedagogi keterampilan berbahasa (menyimak, berbicara, membaca kritis, menulis kreatif), metode pengajaran apresiasi puisi & teater sekolah, Asesmen Kompetensi Minimum (AKM) literasi, dan linguistik terapan.",
     "whatIsStudied_en": "Studies the pedagogy of four language skills (listening, public speaking, critical reading, creative writing), classroom drama/poetry appreciation, national AKM literacy assessments, and applied educational linguistics.",
     "topInstitutions": [
       "UPI (Bandung)",
@@ -7495,7 +7495,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "keyCompetenciesDeveloped": [
       "Penyusunan proyek sains interdisipliner (misal membuat filter air sederhana dari pasir dan arang)",
       "Pengembangan soal penalaran sains kontekstual berstandar PISA",
-      "Fasilitasi pameran karya sains sains fair siswa"
+      "Fasilitasi pameran karya sains (science fair) siswa"
     ],
     "keyCompetenciesDeveloped_en": [
       "Integrated STEM engineering challenge design (e.g. bio-sand charcoal water filtration)",

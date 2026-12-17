@@ -767,7 +767,8 @@ export function buildStageGuidance(
     }));
 
   if (pickedSubjects.length < 3) {
-    pickedSubjects.push(
+    const haveSubjects = pickedSubjects.map((x) => x.subject.toLowerCase()).join(' | ');
+    pickedSubjects.push(...[
       {
         subject: 'Informatika',
         subject_en: 'Informatics',
@@ -779,8 +780,8 @@ export function buildStageGuidance(
         subject_en: 'Economics or Sociology',
         reason: 'Memberi wawasan praktis tentang cara masyarakat dan dunia kerja bergerak.',
         reason_en: 'Gives practical perspective on how society and workplaces operate.',
-      }
-    );
+      },
+    ].filter((x) => !haveSubjects.includes(x.subject.split(' ')[0].toLowerCase())));
   }
 
   const extracurricularIdeas =
@@ -1160,6 +1161,10 @@ function buildWeeklyExperiments(
   return [exp1, exp2, exp3];
 }
 
+/* Text helpers: put a sentence inside another sentence without its capital or full stop. */
+const noDot = (s: string) => (s || '').replace(/[.\s]+$/, '');
+const lc1 = (s: string) => { const t = noDot(s); return t.charAt(0).toLowerCase() + t.slice(1); };
+
 export function buildParentSummary(
   profile: UserProfile,
   sortedCompetencies: CompetencyId[],
@@ -1173,7 +1178,7 @@ export function buildParentSummary(
   const c2 = EVERYDAY_COMPETENCY_TRANSLATIONS[sortedCompetencies[1] || 'analytical'];
   const c3 = EVERYDAY_COMPETENCY_TRANSLATIONS[sortedCompetencies[2] || 'communication'];
 
-  const whoChildIs = `Singkatnya, dari 30 pilihan situasi yang dijawab ${childName}, terlihat bahwa ${c1.parentPhrase}, dan didukung oleh kebiasaan ${c2.parentPhrase}. Cara belajar yang paling cepat masuk untuk ${childName} adalah "${learningMode}".`;
+  const whoChildIs = `Singkatnya, dari 30 pilihan situasi yang dijawab ${childName}, terlihat bahwa ${c1.parentPhrase}. Selain itu, ${c2.parentPhrase}. Cara belajar yang paling cepat masuk untuk ${childName} adalah "${learningMode}".`;
   const whoChildIs_en = `In short, from ${childName}'s 30 responses, ${c1.parentPhrase_en}, supported by how ${c2.parentPhrase_en}. Their most natural study mode is "${learningMode}".`;
 
   let fittingDirection = `Untuk fase saat ini, bidang yang paling selaras dengan energi dan kebiasaan ${childName} mengarah ke ${topMajorName}.`;
@@ -1190,7 +1195,8 @@ export function buildParentSummary(
     fittingDirection_en = stageGuidance.smpTrack.trackReasoning_en;
   } else if (stageGuidance.phase === 'sma_early' && stageGuidance.smaEarly) {
     const subjs = stageGuidance.smaEarly.recommendedSubjects.slice(0, 3).map((s) => s.subject).join(', ');
-    fittingDirection = `Di kelas 10–11 ini, ${childName} belum harus memilih satu jurusan kuliah mati-matian. Fokus saja mendukung mapel penguat seperti ${subjs} serta kegiatan sekolah yang melatih kekuatannya.`;
+    const gradeNum = (profile.gradeLevel || '').match(/\d+/)?.[0];
+    fittingDirection = `Di ${gradeNum ? `kelas ${gradeNum}` : 'kelas 10–11'} ini, ${childName} belum harus memilih satu jurusan kuliah mati-matian. Fokus saja mendukung mapel penguat seperti ${subjs} serta kegiatan sekolah yang melatih kekuatannya.`;
     fittingDirection_en = `In grades 10–11, ${childName} does not need to lock in one final major yet—focus on supporting core electives and active school exploration toward ${topMajorNameEn}.`;
   } else if (stageGuidance.phase === 'sma_final') {
     fittingDirection = `Menjelang kelulusan, ${childName} paling nyambung diarahkan ke rumpun ${topMajorName}—baik melalui jalur sarjana (S1) maupun jalur terapan/vokasi (D4/Politeknik) sesuai kenyamanan belajarnya.`;
@@ -1198,13 +1204,13 @@ export function buildParentSummary(
   }
 
   const howToSupportAtHome = [
-    `Pahami pemicu capeknya: ${c1.whenDrained}—jadi bila anak tampak bosan, bukan berarti malas, melainkan butuh cara belajar yang lebih cocok.`,
+    `Pahami pemicu capeknya: ${lc1(c1.whenDrained)}. Jadi, bila anak tampak bosan, itu bukan berarti malas; ia butuh cara belajar yang lebih cocok.`,
     `Libatkan kekuatannya di rumah: dorong anak mencoba 1 kegiatan kecil sesuai minatnya selama 2–3 minggu tanpa langsung menuntut juara atau hasil sempurna.`,
     `Ajak ngobrol santai pakai data ini: tanya "Dari hasil ini, bagian mana yang menurutmu paling mirip dirimu?", alih-alih langsung menentukan jurusan untuknya.`,
   ];
 
   const howToSupportAtHome_en = [
-    `Understand what drains them: ${c1.whenDrained_en}—boredom often signals a mismatch in method, not laziness.`,
+    `Understand what drains them: ${lc1(c1.whenDrained_en)}. Boredom often signals a mismatch in method, not laziness.`,
     `Encourage small, low-pressure experiments at home or school for 2–3 weeks without demanding perfection.`,
     `Start relaxed conversations by asking which part feels most accurate to them rather than deciding for them.`,
   ];
