@@ -8,8 +8,8 @@ compatibility_flags = ["nodejs_compat"]
 [vars]
 # the sites allowed to call this worker, comma separated (the GitHub Pages address and local preview)
 ALLOWED_ORIGINS = "https://dermaga-harapan.github.io,http://localhost:8765"
-# the Gemini model; change here if Google renames or retires it
-GEMINI_MODEL = "gemini-3.8-flash"
+# the Gemini models, tried in order when one is busy; change here if Google renames or retires one
+GEMINI_MODEL = "gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite"
 
 # at most 10 questions a minute from one visitor
 [[ratelimits]]

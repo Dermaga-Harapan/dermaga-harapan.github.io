@@ -3,7 +3,10 @@
    Calls Google Gemini (generateContent REST) with the API key kept as a Cloudflare secret.
    Beta-tester phase: free tier. On the free tier Google may use the conversations to improve its products. */
 
-const DEFAULT_MODEL = 'gemini-3.8-flash'; /* override with the GEMINI_MODEL var in wrangler.toml */
+/* tried in order: when one is busy (503), over its free quota (429) or gone (404), the next is asked.
+   Override with the GEMINI_MODEL var in wrangler.toml (comma separated). */
+const DEFAULT_MODELS = 'gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite';
+const PER_MODEL_MS = 20000;
 const API = 'https://generativelanguage.googleapis.com/v1beta/models/';
 const MAX_TURNS = 16, MAX_CHARS = 2000;
 
@@ -52,21 +55,33 @@ export default {
     const lang = body.lang === 'en' ? 'The student is using the English page: answer in English unless they write in Indonesian.' : 'Siswa memakai halaman berbahasa Indonesia.';
 
     const sorry = body.lang === 'en' ? 'Sorry, I cannot help with that. Try asking about majors, careers or how to study.' : 'Maaf, saya tidak bisa membantu soal itu. Coba tanyakan tentang jurusan, karier, atau cara belajar.';
-    const model = env.GEMINI_MODEL || DEFAULT_MODEL;
+    const models = (env.GEMINI_MODEL || DEFAULT_MODELS).split(',').map(x => x.trim()).filter(Boolean);
+    const payload = JSON.stringify({
+      systemInstruction: { parts: [{ text: [SYSTEM, lang, note].filter(Boolean).join('\n\n') }] },
+      contents: msgs.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
+      generationConfig: { maxOutputTokens: 4000 } /* chat replies are short; this also caps one public request */
+    });
     try {
-      const r = await fetch(API + encodeURIComponent(model) + ':generateContent', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY || '' },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: [SYSTEM, lang, note].filter(Boolean).join('\n\n') }] },
-          contents: msgs.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
-          generationConfig: { maxOutputTokens: 4000 } /* chat replies are short; this also caps one public request */
-        })
-      });
-      if (!r.ok) {
-        console.error('gemini error', r.status, (await r.text()).slice(0, 500));
-        return json({ error: 'upstream', reply: '' }, r.status === 429 ? 429 : 502, headers);
+      let r, last = 502;
+      for (const model of models) {
+        try {
+          r = await fetch(API + encodeURIComponent(model) + ':generateContent', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY || '' },
+            body: payload,
+            signal: AbortSignal.timeout(PER_MODEL_MS) /* a model that hangs under load is skipped, not waited on */
+          });
+        } catch (e) {
+          r = null; last = 503;
+          console.error('gemini timeout', model, e && e.name);
+          continue;
+        }
+        if (r.ok) break;
+        last = r.status;
+        console.error('gemini error', model, r.status, (await r.text()).slice(0, 500));
+        if (![429, 500, 503, 404].includes(r.status)) break; /* a bad key or request will not get better on another model */
       }
+      if (!r || !r.ok) return json({ error: 'upstream', reply: '' }, last === 429 || last === 503 ? 429 : 502, headers);
       const res = await r.json();
       const parts = res && res.candidates && res.candidates[0] && res.candidates[0].content && res.candidates[0].content.parts || [];
       const reply = parts.filter(p => typeof p.text === 'string' && !p.thought).map(p => p.text).join('').trim();
