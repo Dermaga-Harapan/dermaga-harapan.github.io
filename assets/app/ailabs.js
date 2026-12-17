@@ -29,7 +29,7 @@
         <div class="chat__log" aria-live="polite" data-log>
           ${msgs.length ? '' : `<div class="dh-ai-row">${DH.camar()}<div class="bubble bubble--ai">${L('Halo! Saya Guru BK AI. Ada yang bisa saya bantu soal sekolah, jurusan, atau kariermu?', 'Hello! I am your AI counsellor. How can I help with school, majors or your career?')}</div></div>
             <div class="starters">${STARTERS().map((s, i) => `<button type="button" data-starter="${i}">${esc(s)}</button>`).join('')}</div>`}
-          ${msgs.map(m => m.role === 'user' ? `<div class="bubble bubble--me">${esc(m.content)}</div>` : `<div class="dh-ai-row">${DH.camar()}<div class="bubble bubble--ai">${esc(m.content)}</div></div>`).join('')}
+          ${msgs.map(m => m.role === 'user' ? `<div class="bubble bubble--me">${esc(m.content)}</div>` : `<div class="dh-ai-row">${DH.camar()}<div class="bubble bubble--ai">${md(m.content)}</div></div>`).join('')}
           ${loading ? `<div class="dh-ai-row">${DH.camar()}<div class="bubble bubble--ai"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span> ${L('Mengetik...', 'Typing...')}</div></div>` : ''}
           ${err ? `<div class="bubble bubble--err" role="alert">${esc(err)}</div>` : ''}
         </div>
@@ -46,6 +46,14 @@
     root.querySelectorAll('[data-starter]').forEach(b => b.onclick = () => ask(STARTERS()[+b.dataset.starter]));
     root.querySelector('[data-reset-chat]')?.addEventListener('click', () => { msgs = []; err = ''; LS.del('dh_chat'); paint(); root.querySelector('#chat-in').focus(); });
     if (!loading) ta.focus({ preventScroll: true });
+  }
+
+  /* the AI writes light markdown: show bold, italic and bullets, everything else stays escaped text */
+  function md(t) {
+    return esc(t)
+      .replace(/^[ \t]*[*-][ \t]+/gm, '• ')
+      .replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/(^|[^*\w])\*([^*\n]+?)\*(?!\w)/g, '$1<em>$2</em>');
   }
 
   async function ask(text) {
