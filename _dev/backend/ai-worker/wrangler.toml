@@ -1,5 +1,5 @@
-# Dermaga Harapan AI Labs: a small proxy between the public site and the Claude API.
-# The API key never reaches the browser: it lives here as a secret (wrangler secret put ANTHROPIC_API_KEY).
+# Dermaga Harapan AI Labs: a small proxy between the public site and the Google Gemini API.
+# The API key never reaches the browser: it lives here as a secret (wrangler secret put GEMINI_API_KEY).
 name = "dermaga-ai"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
@@ -8,6 +8,8 @@ compatibility_flags = ["nodejs_compat"]
 [vars]
 # the sites allowed to call this worker, comma separated (the GitHub Pages address and local preview)
 ALLOWED_ORIGINS = "https://dermaga-harapan.github.io,http://localhost:8765"
+# the Gemini model; change here if Google renames or retires it
+GEMINI_MODEL = "gemini-3.8-flash"
 
 # at most 10 questions a minute from one visitor
 [[ratelimits]]

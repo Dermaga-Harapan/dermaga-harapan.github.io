@@ -5,9 +5,9 @@ Situs ini statis: bisa ditaruh di GitHub Pages. Dua bagian butuh "server kecil" 
 | Bagian | Di mana | Isi `assets/app/config.js` |
 |---|---|---|
 | Spreadsheet hasil tes | Google Apps Script di spreadsheet tim | `sheetEndpoint` |
-| AI Labs (Claude Sonnet 5.5) | Cloudflare Worker (gratis untuk pemakaian kecil) | `aiEndpoint` |
+| AI Labs (Google Gemini, paket gratis selama masa beta) | Cloudflare Worker (gratis untuk pemakaian kecil) | `aiEndpoint` |
 
-Kunci API Claude **tidak boleh** ditaruh di situs: GitHub Pages bisa dibaca siapa saja. Kunci itu hanya disimpan di Cloudflare sebagai secret.
+Kunci API Gemini **tidak boleh** ditaruh di situs: GitHub Pages bisa dibaca siapa saja. Kunci itu hanya disimpan di Cloudflare sebagai secret.
 
 ## 1. Spreadsheet (sekitar 5 menit)
 
@@ -26,14 +26,16 @@ Setiap tes yang selesai akan menambah satu baris di tab "Form Responses 1", deng
 
 Yang dibutuhkan:
 - Akun Cloudflare (gratis).
-- Kunci API Claude dari console.anthropic.com (akun Console, terpisah dari claude.ai). Pemakaian dibayar per token: Claude Sonnet 5.5 sekitar US$2 per 1 juta token masuk dan US$10 per 1 juta token keluar. Pasang batas belanja bulanan di Console.
+- Kunci API Gemini dari Google AI Studio (aistudio.google.com, menu "Get API key"). Untuk masa beta cukup paket gratis: tidak perlu kartu kredit, tetapi ada batas jumlah pertanyaan per menit dan per hari (lihat angkanya di AI Studio).
+- Catatan data: di paket gratis, Google boleh memakai isi percakapan untuk mengembangkan produknya. Karena itu paket gratis hanya untuk uji coba bersama beta tester. Sebelum dibuka untuk siswa umum, aktifkan penagihan (paket berbayar, percakapan tidak dipakai Google) atau cantumkan hal ini di kebijakan privasi.
+- Model yang dipakai diatur di `GEMINI_MODEL` dalam `wrangler.toml` (sekarang `gemini-3.8-flash`). Kalau Google mengganti nama atau menghentikan model itu, cukup ubah baris tersebut lalu deploy ulang.
 
 Langkah (dari folder `_dev/backend/ai-worker`):
 
 ```
 npm install
 npx wrangler login
-npx wrangler secret put ANTHROPIC_API_KEY
+npx wrangler secret put GEMINI_API_KEY
 npx wrangler deploy
 ```
 
@@ -43,6 +45,7 @@ Pengaman yang sudah terpasang:
 - hanya menerima permintaan dari alamat situs sendiri;
 - maksimal 10 pertanyaan per menit per pengunjung;
 - jawaban dibatasi panjangnya;
+- kalau Gemini menolak atau memblokir sebuah pertanyaan, siswa mendapat pesan sopan untuk bertanya soal jurusan, karier, atau cara belajar;
 - konselor hanya membahas pendidikan dan karier.
 
 ## 3. GitHub Pages

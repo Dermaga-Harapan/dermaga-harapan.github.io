@@ -1,9 +1,10 @@
 /* Dermaga Harapan AI Labs worker.
    POST { messages: [{ role, content }], lang, context } -> { reply }
-   Calls Claude Sonnet 5.5 with the API key kept as a Cloudflare secret. */
-import Anthropic from '@anthropic-ai/sdk';
+   Calls Google Gemini (generateContent REST) with the API key kept as a Cloudflare secret.
+   Beta-tester phase: free tier. On the free tier Google may use the conversations to improve its products. */
 
-const MODEL = 'claude-sonnet-5-5';
+const DEFAULT_MODEL = 'gemini-3.8-flash'; /* override with the GEMINI_MODEL var in wrangler.toml */
+const API = 'https://generativelanguage.googleapis.com/v1beta/models/';
 const MAX_TURNS = 16, MAX_CHARS = 2000;
 
 const SYSTEM = `Kamu adalah Guru BK AI di Dermaga Harapan, situs eksplorasi minat dan jurusan untuk pelajar SMP, SMA dan SMK di Indonesia.
@@ -50,27 +51,30 @@ export default {
     const note = c ? `Ringkasan hasil asesmen siswa ini (pakai bila relevan): ${JSON.stringify(c).slice(0, 1500)}` : '';
     const lang = body.lang === 'en' ? 'The student is using the English page: answer in English unless they write in Indonesian.' : 'Siswa memakai halaman berbahasa Indonesia.';
 
-    const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
+    const sorry = body.lang === 'en' ? 'Sorry, I cannot help with that. Try asking about majors, careers or how to study.' : 'Maaf, saya tidak bisa membantu soal itu. Coba tanyakan tentang jurusan, karier, atau cara belajar.';
+    const model = env.GEMINI_MODEL || DEFAULT_MODEL;
     try {
-      const res = await client.beta.messages.create({
-        model: MODEL,
-        max_tokens: 4000, /* chat replies are short; this also caps the cost of one public request */
-        output_config: { effort: 'low' },
-        betas: ['server-side-fallback-2026-07-01'],
-        fallbacks: 'default',
-        system: [
-          { type: 'text', text: SYSTEM, cache_control: { type: 'ephemeral' } },
-          { type: 'text', text: [lang, note].filter(Boolean).join('\n\n') }
-        ],
-        messages: msgs
+      const r = await fetch(API + encodeURIComponent(model) + ':generateContent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY || '' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: [SYSTEM, lang, note].filter(Boolean).join('\n\n') }] },
+          contents: msgs.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
+          generationConfig: { maxOutputTokens: 4000 } /* chat replies are short; this also caps one public request */
+        })
       });
-      if (res.stop_reason === 'refusal') return json({ reply: body.lang === 'en' ? 'Sorry, I cannot help with that. Try asking about majors, careers or how to study.' : 'Maaf, saya tidak bisa membantu soal itu. Coba tanyakan tentang jurusan, karier, atau cara belajar.' }, 200, headers);
-      const reply = res.content.filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
-      return json({ reply }, 200, headers);
+      if (!r.ok) {
+        console.error('gemini error', r.status, (await r.text()).slice(0, 500));
+        return json({ error: 'upstream', reply: '' }, r.status === 429 ? 429 : 502, headers);
+      }
+      const res = await r.json();
+      const parts = res && res.candidates && res.candidates[0] && res.candidates[0].content && res.candidates[0].content.parts || [];
+      const reply = parts.filter(p => typeof p.text === 'string' && !p.thought).map(p => p.text).join('').trim();
+      /* a blocked prompt or answer comes back with no text */
+      return json({ reply: reply || sorry }, 200, headers);
     } catch (e) {
-      const status = e instanceof Anthropic.RateLimitError ? 429 : e instanceof Anthropic.APIError ? 502 : 500;
-      console.error('claude error', status, e && e.message);
-      return json({ error: 'upstream', reply: '' }, status, headers);
+      console.error('gemini error', e && e.message);
+      return json({ error: 'upstream', reply: '' }, 502, headers);
     }
   }
 };
