@@ -245,27 +245,27 @@ export function calculateAssessmentResult(
 
   const whatWeNotice = topN.slice(0, 3).map(id => {
     if (id === 'social' || id === 'collaboration' || id === 'communication') {
-      return "Kamu terlihat sangat natural saat harus melibatkan orang lain dalam menghadapi situasi baru. Alih-alih bekerja sendiri di ruang tertutup, kamu memandang diskusi, pertukaran ide, dan empati sebagai kunci untuk menemukan solusi terbaik. Ini adalah fondasi luar biasa untuk kepemimpinan masa depan.";
+      return "Kamu terlihat nyaman melibatkan orang lain saat menghadapi hal baru. Daripada bekerja sendiri, kamu lebih suka berdiskusi, bertukar ide, dan memahami perasaan orang lain untuk menemukan jalan keluar. Ini bekal yang baik untuk memimpin kelak.";
     }
     if (id === 'analytical' || id === 'scientific' || id === 'curiosity') {
-      return "Kami melihat adanya dorongan kuat dari dirimu untuk selalu mencari tahu alasan terdalam di balik suatu fenomena. Kamu tidak mudah puas dengan jawaban di permukaan ('apa'), tetapi selalu ingin membongkar fakta untuk menemukan akar masalahnya ('kenapa' dan 'bagaimana').";
+      return "Kamu selalu ingin tahu alasan di balik sesuatu. Kamu tidak cepat puas dengan jawaban 'apa', tetapi terus bertanya 'kenapa' dan 'bagaimana' sampai menemukan akarnya.";
     }
     if (id === 'spatial') {
       return "Kamu cepat menangkap cara benda bekerja: bentuknya, bagian-bagiannya, dan bagaimana semuanya tersambung. Pilihan-pilihanmu sering mengarah ke membongkar, merakit, atau membayangkan susunan ruang sebelum mulai mengerjakan.";
     }
     if (id === 'creative') {
-      return "Kamu sangat bersinar ketika diberi kebebasan untuk membayangkan, merancang, atau menciptakan sesuatu yang sama sekali baru. Pilihan-pilihanmu menunjukkan gaya berpikir yang menolak pola usang, di mana kamu melihat setiap tantangan sebagai kanvas kosong untuk inovasi.";
+      return "Kamu paling bersinar saat diberi kebebasan membayangkan dan membuat sesuatu yang baru. Kamu suka mencari cara yang belum pernah dicoba orang lain.";
     }
     if (id === 'systems' || id === 'structured' || id === 'problem_solving') {
-      return "Terdapat pola pikir yang sangat sistematis dalam caramu mengambil keputusan. Kamu memiliki kemampuan untuk melihat gambaran besar (helicopter view), namun tetap tajam dalam memecahnya menjadi langkah-langkah penyelesaian yang taktis dan terencana.";
+      return "Caramu mengambil keputusan cukup teratur. Kamu bisa melihat gambaran besarnya, lalu memecahnya menjadi langkah-langkah kecil yang jelas.";
     }
     if (id === 'quantitative') {
-      return "Angka, data, dan probabilitas tampaknya menjadi instrumen yang nyaman bagimu. Kamu secara naluriah tahu cara menggunakan metrik yang terukur untuk membuktikan asumsi, serta menyederhanakan situasi yang tampak berantakan menjadi lebih rasional.";
+      return "Kamu nyaman dengan angka dan data. Kamu suka memakai hitungan untuk membuktikan dugaan dan merapikan masalah yang tampak berantakan.";
     }
     if (id === 'initiative' || id === 'adaptability' || id === 'persistence') {
-      return "Daya dorong internal (drive) yang kamu miliki sangat menonjol. Kamu tidak takut untuk mengambil langkah pertama meski risikonya ada, memiliki kelenturan saat rencana awal gagal, dan menunjukkan daya juang yang menolak untuk sekadar 'menyerah' pada keadaan.";
+      return "Kamu punya dorongan kuat dari dalam diri. Kamu berani mengambil langkah pertama, tetap luwes saat rencana awal gagal, dan tidak mudah menyerah.";
     }
-    return "Pola unik yang kuat terlihat dalam pendekatanmu yang selalu mengedepankan " + COMPETENCIES[id].name.toLowerCase() + ". Ini memberimu perspektif spesial yang jarang dimiliki oleh orang pada umumnya.";
+    return "Kamu sering mengandalkan kekuatan ini: " + COMPETENCIES[id].name + ". Ini memberimu cara pandang yang tidak selalu dimiliki orang lain.";
   });
 
   const whatWeNotice_en = topN.slice(0, 3).map(id => {
@@ -301,18 +301,18 @@ export function calculateAssessmentResult(
   let insight_en = "";
 
   if (sortedCompetencies.indexOf('structured') < 4 && sortedCompetencies.indexOf('creative') < 4) {
-    insight = "Kombinasi langka yang kami temukan: Kamu adalah seorang konseptor sekaligus perencana. Daya imajinasimu yang kaya (kreatif) diimbangi dengan kemampuan untuk menyusun tahapan nyatanya (terstruktur). Ide-idemu merupakan cetak biru bernas yang siap dieksplorasi lebih jauh.";
+    insight = "Kombinasi yang kami temukan: kamu punya banyak ide, dan kamu juga bisa menyusun langkah nyata untuk mewujudkannya. Ide-idemu bukan hanya angan-angan.";
     insight_en = "A rare synthesis: You are simultaneously an imaginative conceptor and a methodical planner. Your generative vision is grounded by the capacity to architect concrete execution phases. Your ideas are viable blueprints ready for impactful realization.";
   } else if (sortedCompetencies.indexOf('spatial') < 4 && (sortedCompetencies.indexOf('structured') < 4 || sortedCompetencies.indexOf('systems') < 4)) {
-    insight = "Kombinasi yang kami temukan: kamu bisa membayangkan bentuk atau rakitan sesuatu di kepala, lalu menyusun langkah-langkah nyata untuk membuatnya. Perpaduan ini dipakai sehari-hari oleh perancang, insinyur, dan pembuat purwarupa.";
+    insight = "Kombinasi yang kami temukan: kamu bisa membayangkan bentuk atau rakitan sesuatu di kepala, lalu menyusun langkah-langkah nyata untuk membuatnya. Perpaduan ini dipakai sehari-hari oleh perancang, insinyur, dan pembuat alat.";
     insight_en = "A combination we found: you can picture the shape or build of something in your head, then lay out the real steps to make it. Designers, engineers and prototype makers use this mix every day.";
   } else if (sortedCompetencies.indexOf('social') < 4 && sortedCompetencies.indexOf('analytical') < 4) {
-    insight = "Ada harmoni luar biasa antara logika dan empatimu. Meski kamu terlihat sangat analitis dan mengutamakan fakta/data dalam membedah masalah, kamu tidak melupakan faktor kemanusiaan (human factor) di dalamnya. Kamu sadar bahwa sebaik apa pun sebuah sistem, ia tetap dijalankan oleh dan untuk manusia.";
+    insight = "Kamu memadukan logika dan kepedulian. Kamu suka membedah masalah dengan fakta dan data, tetapi tidak lupa bahwa yang menjalani semuanya tetap manusia.";
     insight_en = "There is exceptional harmony between your analytical logic and human empathy. While you dissect problems using empirical facts and structured rigor, you never overlook the human factors at play. You recognize that great systems succeed only through and for people.";
   }
 
   const growthEdgeId = sortedCompetencies.length > 5 ? sortedCompetencies[5] : (sortedCompetencies[0] || 'reflective');
-  const growthEdge = "Setiap orang senantiasa memiliki ruang untuk bertumbuh. Berdasarkan petamu, ada area yang menarik untuk dieksplorasi, yaitu " + (COMPETENCIES[growthEdgeId]?.name || 'pengembangan diri') + ". \n\nIni bukan tentang menambal kelemahan, melainkan peluang memperluas cakrawala berpikir. Tantangan Eksplorasi: Luangkan waktu sejenak untuk mengamati atau membaca topik terkait area ini di luar kebiasaanmu sehari-hari.";
+  const growthEdge = "Setiap orang punya ruang untuk tumbuh. Dari petamu, bagian yang menarik untuk kamu kembangkan adalah " + (COMPETENCIES[growthEdgeId]?.name || 'mengenal diri') + ". \n\nIni bukan soal menambal kekurangan, tetapi menambah wawasan. Coba luangkan waktu sebentar untuk mengamati atau membaca hal yang berkaitan dengan bagian ini, di luar kebiasaanmu sehari-hari.";
   const growthEdge_en = "Every explorer has rich room for ongoing evolution. Based on your compass, an exciting growth area is " + (COMPETENCIES[growthEdgeId]?.name_en || COMPETENCIES[growthEdgeId]?.name || 'self-development') + ". \n\nThis is not about remediating a flaw, but expanding your cognitive horizon. Exploration Challenge: Dedicate moments to observe or read about topics in this area beyond your daily routines.";
 
   const areasToExplore: string[] = [];
@@ -585,13 +585,13 @@ export function calculateAssessmentResult(
     let matchReason_en = `Your responses demonstrate prominent strengths in ${topCompNamesEn}. The ${m.name_en} curriculum within ${m.subCluster_en} provides an optimal learning environment to apply these cognitive instincts toward meaningful real-world challenges.`;
 
     if (m.id === 'hum_sastra') {
-      matchReason = `Pola jawabanmu memperlihatkan apresiasi tinggi terhadap kesusastraan, cerita, pemaknaan teks, dan wawasan lintas budaya dunia tanpa membatasi pada satu bahasa asing tertentu. Disiplin Sastra menyediakan wadah komprehensif untuk mengeksplorasi estetika bahasa dan peradaban global.`;
+      matchReason = `Jawabanmu menunjukkan kamu sangat menghargai sastra, cerita, makna di balik tulisan, dan budaya dari banyak negara, tanpa terpaku pada satu bahasa asing. Jurusan Sastra memberi ruang luas untuk menjelajahi keindahan bahasa dan budaya dunia.`;
       matchReason_en = `Your responses demonstrate a strong appreciation for world literature, narrative hermeneutics, and cross-cultural perspectives without restricting you to a single foreign language. The general Literature discipline provides a comprehensive platform for aesthetic and global civilizational inquiry.`;
     } else if (m.id === 'hum_sastra_indonesia') {
-      matchReason = `Pola jawabanmu menunjukkan ketertarikan pada kekayaan bahasa, tradisi menulis cerita, dan karya sastra Indonesia. Disiplin Sastra Indonesia (Sasindo) menjadi wahana tepat untuk mengasah kepekaan narasi dan pemahaman budaya tanah air.`;
+      matchReason = `Pola jawabanmu menunjukkan ketertarikan pada kekayaan bahasa, tradisi menulis cerita, dan karya sastra Indonesia. Jurusan Sastra Indonesia (Sasindo) tempat yang pas untuk mengasah kepekaanmu bercerita dan memahami budaya sendiri.`;
       matchReason_en = `Your responses reflect deep interest in Indonesian linguistics, storytelling, and national literature. Indonesian Literature (Sasindo) provides an authentic environment to nurture your narrative sensitivity and national cultural insight.`;
     } else if (m.id === 'edu_pend_bhs_asing') {
-      matchReason = `Pola jawabanmu memperlihatkan kombinasi kecakapan komunikasi berbahasa dan dorongan alami untuk menjelaskan serta mendampingi orang lain belajar. Disiplin Pendidikan Bahasa Asing menyediakan ruang belajar yang tepat untuk memadukan kemahiran bahasa dengan seni mendidik.`;
+      matchReason = `Jawabanmu menunjukkan kamu pandai berbahasa dan senang menjelaskan serta menemani orang lain belajar. Jurusan Pendidikan Bahasa Asing tempat yang pas untuk memadukan kemampuan berbahasa dengan mengajar.`;
       matchReason_en = `Your responses reflect a strong combination of language communication skills and a natural inclination to explain, mentor, and guide others. Foreign Language Education offers the ideal platform to unite linguistic proficiency with pedagogical leadership.`;
     }
 
@@ -607,7 +607,7 @@ export function calculateAssessmentResult(
       'Probing Reflection Signals'
     ];
 
-    const reflectiveDisclaimer = 'Rekomendasi ini adalah pintu masuk eksplorasi awal berdasarkan pola responmu saat ini, bukan keputusan final mengenai masa depanmu. Tetaplah terbuka untuk terus belajar dan menemukan hal baru!';
+    const reflectiveDisclaimer = 'Rekomendasi ini adalah titik awal untuk menjelajah, berdasarkan pola jawabanmu saat ini, bukan keputusan akhir tentang masa depanmu. Tetap terbuka untuk belajar dan menemukan hal baru!';
     const reflectiveDisclaimer_en = 'This recommendation serves as an initial exploratory doorway based on your current response patterns, not a definitive decree on your life direction. Stay curious, adaptable, and open to continuous discovery!';
 
     return {
@@ -678,7 +678,7 @@ export function calculateAssessmentResult(
     tier: 'alternative',
     tierLabel: 'Rekomendasi 2 — Jalur Alternatif',
     tierLabel_en: 'Recommendation 2 — Alternative Pathway',
-    tierDescription: 'Jurusan dari rumpun disiplin yang berbeda yang tetap memiliki hubungan kuat dengan profil kemampuanmu.',
+    tierDescription: 'Jurusan dari rumpun ilmu lain yang tetap cocok dengan kekuatanmu.',
     tierDescription_en: 'A major from a distinctly different discipline that nonetheless shares deep synergy with your secondary strengths.',
     matchReason: `Jurusan ${alternativeCandidate.majorName} berasal dari rumpun yang berbeda (${alternativeCandidate.disciplineCluster}), tetapi tetap memakai kekuatan pendukungmu: ${altTopCompNamesId}. Jalur ini memberimu kesempatan memadukan kekuatanmu dengan sudut pandang bidang lain, dan perpaduan seperti itu dicari di dunia kerja.`,
     matchReason_en: `From a different field (${alternativeCandidate.disciplineCluster_en || alternativeCandidate.disciplineCluster}), ${alternativeCandidate.majorName_en} still uses your secondary strengths in ${altTopCompNamesEn}. Choosing this path lets you combine your cognitive foundation with multi-sector agility highly prized by top employers.`
@@ -726,9 +726,9 @@ export function calculateAssessmentResult(
     tier: 'exploratory',
     tierLabel: 'Rekomendasi 3 — Jalur Eksplorasi',
     tierLabel_en: 'Recommendation 3 — Exploratory Pathway',
-    tierDescription: 'Jurusan yang mungkin belum terpikirkan olehmu, tetapi memiliki keterkaitan erat dengan potensi tersembunyi atau pola jawaban tertentu.',
+    tierDescription: 'Jurusan yang mungkin belum terpikir olehmu, tetapi masih nyambung dengan pola jawabanmu.',
     tierDescription_en: 'A pathway you might not have previously considered, yet possesses profound synergy with your latent potentials and response patterns.',
-    matchReason: `Jalur eksplorasi ini dirancang berdasarkan rasa ingin tahu dan kelenturan belajarmu. Jurusan ${exploratoryCandidate.majorName} (rumpun ${exploratoryCandidate.disciplineCluster}) membuka jalan ke karier terapan yang memadukan ${expTopCompNamesId}.`,
+    matchReason: `Jalur ini dipilih untuk memancing rasa ingin tahumu. Jurusan ${exploratoryCandidate.majorName} (rumpun ${exploratoryCandidate.disciplineCluster}) mengarah ke pekerjaan yang memadukan ${expTopCompNamesId}.`,
     matchReason_en: `This exploratory pathway is designed around your intellectual curiosity and cognitive flexibility. Majoring in ${exploratoryCandidate.majorName_en} (${exploratoryCandidate.disciplineCluster_en || exploratoryCandidate.disciplineCluster}) unlocks applied future-facing careers integrating ${expTopCompNamesEn}.`
   };
 
@@ -864,18 +864,18 @@ export function calculateAssessmentResult(
 
   const swotWeaknesses = [
     {
-      title: `Pengembangan Eksplorasi: ${COMPETENCIES[growthCandidate1].name}`,
+      title: `Bisa Dilatih: ${COMPETENCIES[growthCandidate1].name}`,
       title_en: `Exploration Growth Area: ${COMPETENCIES[growthCandidate1].name_en || COMPETENCIES[growthCandidate1].name}`,
-      explanation: `Berdasarkan pola pilihan saat ini, aspek ${COMPETENCIES[growthCandidate1].name.toLowerCase()} belum banyak kamu eksplorasi atau bukan merupakan pendekatan pertamamu. Ini bukan tanda ketidakmampuan, melainkan area yang masih sangat terbuka untuk dilatih.`,
+      explanation: `Dari pilihanmu saat ini, kebiasaan "${COMPETENCIES[growthCandidate1].name}" belum banyak kamu pakai atau bukan cara pertamamu. Ini bukan tanda tidak mampu; bagian ini masih sangat terbuka untuk dilatih.`,
       explanation_en: `Based on your current selections, ${(COMPETENCIES[growthCandidate1].name_en || COMPETENCIES[growthCandidate1].name).toLowerCase()} has not yet been extensively explored or chosen as your primary instinct. This is not a deficiency, but an open horizon to cultivate.`,
       evidence: ['q11', 'q15'],
       development_action: `Coba sedikit demi sedikit, lewat proyek kecil, kegiatan yang melatih hal ini: ${lc1(COMPETENCIES[growthCandidate1].shortDesc)}.`,
       development_action_en: `Try, bit by bit and through small projects, activities that train this: ${lc1(COMPETENCIES[growthCandidate1].shortDesc_en || COMPETENCIES[growthCandidate1].shortDesc)}.`
     },
     {
-      title: `Menyeimbangkan Ritme: ${COMPETENCIES[growthCandidate2].name}`,
+      title: `Perlu Diseimbangkan: ${COMPETENCIES[growthCandidate2].name}`,
       title_en: `Pacing Balance: ${COMPETENCIES[growthCandidate2].name_en || COMPETENCIES[growthCandidate2].name}`,
-      explanation: `Kamu mungkin perlu menyeimbangkan kecepatan mengeksplorasi ide dengan hal ini: ${lc1(COMPETENCIES[growthCandidate2].shortDesc)}. Ini terutama penting saat menjalani proses bertahap yang butuh ketekunan.`,
+      explanation: `Kamu mungkin perlu mengimbangi kebiasaan cepat mencoba ide baru dengan hal ini: ${lc1(COMPETENCIES[growthCandidate2].shortDesc)}. Ini terutama penting saat menjalani proses bertahap yang butuh ketekunan.`,
       explanation_en: `You may benefit from balancing quick exploration of ideas with this: ${lc1(COMPETENCIES[growthCandidate2].shortDesc_en || COMPETENCIES[growthCandidate2].shortDesc)}. This matters especially when navigating multi-phase tasks that demand sustained methodical patience.`,
       evidence: ['q07', 'q13'],
       development_action: `Buat daftar tahapan kecil atau gunakan bantuan pengingat visual agar tidak merasa terbebani di tengah jalan.`,
@@ -886,16 +886,16 @@ export function calculateAssessmentResult(
   // Opportunities: Real-world practical arenas matching their profile
   const swotOpportunities = [
     {
-      title: `Proyek Portofolio & Mini-Riset Mandiri`,
+      title: `Proyek Kecil & Karya Sendiri`,
       title_en: `Portfolio Projects & Independent Mini-Research`,
-      explanation: `Karakter berpikirmu sangat cocok untuk diuji dalam proyek nyata di luar jam sekolah, seperti membuat portofolio karya, menulis ulasan kritis, atau eksperimen kecil berbasis komunitas.`,
+      explanation: `Cara berpikirmu cocok dicoba lewat proyek nyata di luar jam sekolah, misalnya mengumpulkan hasil karyamu, menulis ulasan, atau membuat percobaan kecil bersama teman.`,
       explanation_en: `Your thinking profile thrives when applied to tangible self-directed initiatives, such as crafting a personal portfolio, publishing critical essays, or piloting community micro-projects.`,
       related_fields: sortedCareers.map((c) => c.title),
       related_fields_en: sortedCareers.map((c) => c.title_en || c.title),
       suggested_experiments: [
-        'Mewawancarai seorang mahasiswa atau profesional di bidang yang kamu minati',
-        'Mengikuti kursus daring pengantar singkat untuk mencicipi mata kuliah terkait',
-        'Membuat satu purwarupa atau karya sederhana yang dipublikasikan ke teman sebaya'
+        'Bertanya langsung ke mahasiswa atau orang yang bekerja di bidang yang kamu minati',
+        'Ikut kursus online singkat untuk mencicipi mata kuliah yang terkait',
+        'Membuat satu alat atau karya sederhana, lalu menunjukkannya ke teman'
       ],
       suggested_experiments_en: [
         'Interview an undergraduate student or practitioner in your target domain',
@@ -904,15 +904,15 @@ export function calculateAssessmentResult(
       ]
     },
     {
-      title: `Aktivitas Organisasi & Forum Kolaborasi Pemuda`,
+      title: `Organisasi & Kegiatan Bersama Teman`,
       title_en: `Student Organizations & Collaborative Youth Forums`,
-      explanation: `Lingkungan ekstrakurikuler, kepanitiaan sekolah, atau forum pemuda merupakan tempat yang ideal untuk mempraktikkan sinergi antara ide konseptual dan dinamika kerja tim nyata.`,
+      explanation: `Ekstrakurikuler, kepanitiaan sekolah, atau komunitas remaja adalah tempat yang pas untuk mencoba mewujudkan ide bersama tim.`,
       explanation_en: `Extracurricular clubs, student councils, and youth forums provide an optimal proving ground to synthesize conceptual ideas with real team dynamics.`,
       related_fields: ['Kepemimpinan Sosial', 'Komunikasi Publik', 'Manajemen Inisiatif'],
       related_fields_en: ['Social Leadership', 'Public Communications', 'Initiative Governance'],
       suggested_experiments: [
         'Bergabung dalam kepanitiaan acara sekolah di divisi yang belum pernah kamu coba',
-        'Menginisiasi kelompok diskusi kecil untuk mendiskusikan buku atau isu hangat'
+        'Memulai kelompok diskusi kecil tentang buku atau berita yang sedang ramai'
       ],
       suggested_experiments_en: [
         'Join a school event committee in a role or division you have never tried before',
@@ -924,19 +924,19 @@ export function calculateAssessmentResult(
   // Threats: External factors, social pressures, FOMO, information gaps
   const swotThreats = [
     {
-      title: `Tekanan Tren Populer & Ekspektasi Eksternal (FOMO)`,
+      title: `Ikut-ikutan Tren & Tekanan dari Sekitar`,
       title_en: `External Hype & Social Expectations (FOMO)`,
-      explanation: `Faktor yang mungkin perlu diperhatikan adalah godaan memilih jurusan atau karier hanya karena sedang ramai dibicarakan teman atau dianggap bergengsi oleh lingkungan sekitar, tanpa mencocokkannya dengan kompas diri.`,
+      explanation: `Hati-hati tergoda memilih jurusan atau pekerjaan hanya karena sedang ramai dibicarakan teman atau dianggap bergengsi, tanpa mencocokkannya dengan dirimu sendiri.`,
       explanation_en: `A critical external factor to navigate is the temptation to pursue paths solely driven by peer trends, social prestige, or hype, without anchoring them in your genuine compass.`,
-      mitigation: `Strategi mitigasi: Gunakan hasil peta potensi ini untuk berdialog terbuka dengan orang tua dan Guru BK. Bandingkan kurikulum nyata jurusan, bukan sekadar gengsi namanya.`,
+      mitigation: `Cara menghadapinya: bicarakan hasil ini dengan orang tua dan Guru BK. Bandingkan isi pelajaran jurusannya, bukan hanya gengsi namanya.`,
       mitigation_en: `Mitigation strategy: Use this exploration compass to facilitate transparent dialogues with parents and BK counselors. Investigate actual curricula rather than brand prestige alone.`
     },
     {
-      title: `Keterbatasan Akses Informasi & Asumsi Sempit tentang Karier`,
+      title: `Kurang Informasi tentang Dunia Kerja`,
       title_en: `Information Bottlenecks & Rigid Career Stereotypes`,
-      explanation: `Banyak siswa terjebak dalam mitos bahwa satu jurusan hanya bisa mengarah ke satu pekerjaan tertentu. Keterbatasan gambaran tentang dunia kerja modern dapat membuat pilihan terasa sangat terbatas.`,
+      explanation: `Banyak siswa mengira satu jurusan hanya bisa mengarah ke satu pekerjaan. Kalau gambaran tentang dunia kerja masih sempit, pilihan jadi terasa sedikit.`,
       explanation_en: `Many students encounter rigid myths that a specific major leads exclusively to one narrow career. Limited exposure to dynamic modern professions can artificially constrain your perceived options.`,
-      mitigation: `Strategi mitigasi: Pelajari tabel multijalur di hasil asesmen ini. Ingat bahwa satu profesi dapat dimasuki dari berbagai latar belakang jurusan yang saling melengkapi.`,
+      mitigation: `Cara menghadapinya: lihat daftar jurusan di setiap bidang kerja pada hasil ini. Satu pekerjaan bisa dicapai dari banyak jurusan.`,
       mitigation_en: `Mitigation strategy: Consult the multi-pathway career maps in these results. Remember that modern professions welcome complementary backgrounds.`
     }
   ];
