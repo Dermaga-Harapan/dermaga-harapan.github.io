@@ -339,7 +339,12 @@
     vals.forEach((v, i) => { const [x, y] = pt(i, R * Math.max(0.04, v / 100)); g += `<circle class="rd__dot" cx="${x}" cy="${y}" r="3.5"/>`; });
     labels.forEach((l, i) => {
       const [x, y] = pt(i, R + 14); const anchor = Math.abs(x - c) < 8 ? 'middle' : x > c ? 'start' : 'end';
-      g += `<text class="rd__lbl" x="${x}" y="${y}" text-anchor="${anchor}" dominant-baseline="middle">${esc(l)}</text>`;
+      /* a long name wraps to two lines at the space nearest its middle */
+      let parts = [l];
+      if (l.length > 13) { const sp = [...l.matchAll(/ /g)].map(m => m.index); if (sp.length) { const k = sp.reduce((b, p) => Math.abs(p - l.length / 2) < Math.abs(b - l.length / 2) ? p : b); parts = [l.slice(0, k), l.slice(k + 1)]; } }
+      g += parts.length === 1
+        ? `<text class="rd__lbl" x="${x}" y="${y}" text-anchor="${anchor}" dominant-baseline="middle">${esc(l)}</text>`
+        : `<text class="rd__lbl" x="${x}" y="${y}" text-anchor="${anchor}" dominant-baseline="middle"><tspan x="${x}" dy="-0.55em">${esc(parts[0])}</tspan><tspan x="${x}" dy="1.1em">${esc(parts[1])}</tspan></text>`;
     });
     return `<svg class="rd" viewBox="0 0 ${S} ${S}" role="img" aria-label="${esc(opts.label || '')}">${g}</svg>`;
   };

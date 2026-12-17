@@ -250,7 +250,10 @@ export function calculateAssessmentResult(
     if (id === 'analytical' || id === 'scientific' || id === 'curiosity') {
       return "Kami melihat adanya dorongan kuat dari dirimu untuk selalu mencari tahu alasan terdalam di balik suatu fenomena. Kamu tidak mudah puas dengan jawaban di permukaan ('apa'), tetapi selalu ingin membongkar fakta untuk menemukan akar masalahnya ('kenapa' dan 'bagaimana').";
     }
-    if (id === 'spatial' || id === 'creative') {
+    if (id === 'spatial') {
+      return "Kamu cepat menangkap cara benda bekerja: bentuknya, bagian-bagiannya, dan bagaimana semuanya tersambung. Pilihan-pilihanmu sering mengarah ke membongkar, merakit, atau membayangkan susunan ruang sebelum mulai mengerjakan.";
+    }
+    if (id === 'creative') {
       return "Kamu sangat bersinar ketika diberi kebebasan untuk membayangkan, merancang, atau menciptakan sesuatu yang sama sekali baru. Pilihan-pilihanmu menunjukkan gaya berpikir yang menolak pola usang, di mana kamu melihat setiap tantangan sebagai kanvas kosong untuk inovasi.";
     }
     if (id === 'systems' || id === 'structured' || id === 'problem_solving') {
@@ -272,7 +275,10 @@ export function calculateAssessmentResult(
     if (id === 'analytical' || id === 'scientific' || id === 'curiosity') {
       return "We observe a relentless drive to uncover the root mechanisms behind every phenomenon. You rarely settle for surface-level answers ('what'), consistently probing deeper to unpack underlying causal truths ('why' and 'how').";
     }
-    if (id === 'spatial' || id === 'creative') {
+    if (id === 'spatial') {
+      return "You quickly grasp how things work: their shape, their parts, and how they fit together. Your choices often lean toward taking things apart, assembling them, or picturing a layout before you start.";
+    }
+    if (id === 'creative') {
       return "You thrive when granted creative freedom to envision, conceptualize, and produce something novel. Your selections demonstrate an exploratory mindset that treats complex obstacles as open canvases for inventive iteration.";
     }
     if (id === 'systems' || id === 'structured' || id === 'problem_solving') {
@@ -290,12 +296,16 @@ export function calculateAssessmentResult(
   const uniqueNotices = [...new Set(whatWeNotice)];
   const uniqueNotices_en = [...new Set(whatWeNotice_en)];
 
-  let insight = "Banyak orang hanya mengandalkan satu cara baku dalam bekerja, tetapi pola jawabanmu memperlihatkan profil yang jauh lebih dinamis. Ketika situasinya mendesak atau menuntut sudut pandang baru, kamu secara intuitif mampu melepaskan 'zona nyaman' dan mengintegrasikan pendekatan yang berbeda secara mulus. Kemampuanmu menavigasi kompleksitas tanpa kehilangan arah adalah keunggulan nyata.";
-  let insight_en = "Many people rely on a single rigid playbook, but your pattern reveals an agile cognitive profile. When scenarios demand fresh angles, you naturally step out of comfort zones and integrate complementary methods seamlessly. Your poise navigating complexity without losing direction is a genuine asset.";
+  /* only a combination we can actually name gets this paragraph; otherwise it stays empty and the report leaves it out */
+  let insight = "";
+  let insight_en = "";
 
-  if (sortedCompetencies.indexOf('structured') < 4 && (sortedCompetencies.indexOf('creative') < 4 || sortedCompetencies.indexOf('spatial') < 4)) {
+  if (sortedCompetencies.indexOf('structured') < 4 && sortedCompetencies.indexOf('creative') < 4) {
     insight = "Kombinasi langka yang kami temukan: Kamu adalah seorang konseptor sekaligus perencana. Daya imajinasimu yang kaya (kreatif) diimbangi dengan kemampuan untuk menyusun tahapan nyatanya (terstruktur). Ide-idemu merupakan cetak biru bernas yang siap dieksplorasi lebih jauh.";
     insight_en = "A rare synthesis: You are simultaneously an imaginative conceptor and a methodical planner. Your generative vision is grounded by the capacity to architect concrete execution phases. Your ideas are viable blueprints ready for impactful realization.";
+  } else if (sortedCompetencies.indexOf('spatial') < 4 && (sortedCompetencies.indexOf('structured') < 4 || sortedCompetencies.indexOf('systems') < 4)) {
+    insight = "Kombinasi yang kami temukan: kamu bisa membayangkan bentuk atau rakitan sesuatu di kepala, lalu menyusun langkah-langkah nyata untuk membuatnya. Perpaduan ini dipakai sehari-hari oleh perancang, insinyur, dan pembuat purwarupa.";
+    insight_en = "A combination we found: you can picture the shape or build of something in your head, then lay out the real steps to make it. Designers, engineers and prototype makers use this mix every day.";
   } else if (sortedCompetencies.indexOf('social') < 4 && sortedCompetencies.indexOf('analytical') < 4) {
     insight = "Ada harmoni luar biasa antara logika dan empatimu. Meski kamu terlihat sangat analitis dan mengutamakan fakta/data dalam membedah masalah, kamu tidak melupakan faktor kemanusiaan (human factor) di dalamnya. Kamu sadar bahwa sebaik apa pun sebuah sistem, ia tetap dijalankan oleh dan untuk manusia.";
     insight_en = "There is exceptional harmony between your analytical logic and human empathy. While you dissect problems using empirical facts and structured rigor, you never overlook the human factors at play. You recognize that great systems succeed only through and for people.";
@@ -308,9 +318,13 @@ export function calculateAssessmentResult(
   const areasToExplore: string[] = [];
   const areasToExplore_en: string[] = [];
 
-  if (topN.includes('creative') || topN.includes('spatial')) {
+  if (topN.includes('creative')) {
     areasToExplore.push('Desain & Industri Kreatif');
     areasToExplore_en.push('Design & Creative Industries');
+  }
+  if (topN.includes('spatial')) {
+    areasToExplore.push('Teknik, Arsitektur & Desain Produk');
+    areasToExplore_en.push('Engineering, Architecture & Product Design');
   }
   if (topN.includes('communication') || topN.includes('social')) {
     areasToExplore.push('Komunikasi, Riset Sosial & Kebijakan');
@@ -614,6 +628,7 @@ export function calculateAssessmentResult(
       whatIsStudied_en: m.whatIsStudied_en,
       topInstitutions: m.topInstitutions,
       matchScore: calculatedMatchScore,
+      matchScoreExact: Math.min(98, Math.max(35, rawMatch)),
       matchReason,
       matchReason_en,
       supportingProfileDimensions,
@@ -627,7 +642,7 @@ export function calculateAssessmentResult(
       reflectiveDisclaimer,
       reflectiveDisclaimer_en
     };
-  }).sort((a, b) => b.matchScore - a.matchScore);
+  }).sort((a, b) => (b.matchScoreExact - a.matchScoreExact) || (b.matchScore - a.matchScore));
 
   // 1) Primary Fit: Highest score overall
   const primaryMajorRaw = rankedIndonesianMajors[0];
@@ -965,12 +980,8 @@ export function calculateAssessmentResult(
       competencyId: cid,
       competencyName: trans?.everydayName || COMPETENCIES[cid].name,
       competencyName_en: trans?.everydayName_en || COMPETENCIES[cid].name_en || COMPETENCIES[cid].name,
-      everydayNote:
-        trans?.whenDrained ||
-        'Area ini jarang kamu pilih sebagai cara pertama, bukan berarti tidak mampu—hanya butuh energi ekstra.',
-      everydayNote_en:
-        trans?.whenDrained_en ||
-        'You picked this less often as your first instinct—not inability, just an area needing extra energy.',
+      everydayNote: `Jarang jadi pilihan pertamamu: ${lc1(COMPETENCIES[cid].shortDesc)}. Bukan berarti tidak mampu; bagian ini hanya butuh latihan dan energi lebih.`,
+      everydayNote_en: `Rarely your first choice: ${lc1(COMPETENCIES[cid].shortDesc_en || COMPETENCIES[cid].shortDesc)}. That is not a lack of ability; it just takes more practice and energy.`,
     };
   });
 
@@ -993,7 +1004,7 @@ export function calculateAssessmentResult(
   const parentSummary = buildParentSummary(
     profile,
     sortedCompetencies,
-    learningPreference.primaryMode,
+    learningPreference.title,
     stageGuidance,
     primaryFit.majorName,
     primaryFit.majorName_en

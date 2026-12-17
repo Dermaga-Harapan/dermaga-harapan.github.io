@@ -85,7 +85,7 @@
       <p class="big">${mk(esc(X(dna[0], 'name')))}</p><p class="story__lead">${esc(X(dna[0], 'description'))}</p>
       <div class="story__grid">${dna.slice(1, 4).map((a, i) => `<div class="scard"><span class="n">${L('Pendukung', 'Supporting')} ${n2(i + 1)}</span><h3>${esc(X(a, 'name'))}</h3><p>${esc(X(a, 'description'))}</p></div>`).join('')}</div>`;
     if (s === 1) body = `<p class="eyebrow">${L('Kilas 2', 'Snapshot 2')}</p><h2>${L('3 kebiasaan terkuatmu', 'Your 3 strongest habits')}</h2>
-      <div class="story__grid">${top.slice(0, 3).map((a, i) => `<div class="scard"><span class="n">${n2(i + 1)} · ${esc(X(a.meta, 'name'))}</span><h3>${esc(X(a.ev, 'everydayName'))}</h3><p>${esc(X(a.ev, 'dailyHabit'))}</p></div>`).join('')}</div>`;
+      <div class="story__grid">${top.slice(0, 3).map((a, i) => `<div class="scard"><span class="n">${n2(i + 1)}</span><h3>${esc(X(a.ev, 'everydayName'))}</h3><p>${esc(X(a.ev, 'dailyHabit'))}</p></div>`).join('')}</div>`;
     if (s === 2) body = `<p class="eyebrow">${L('Kilas 3', 'Snapshot 3')}</p><h2>${L('Cara paling nyambung buatmu belajar', 'The way of learning that clicks for you')}</h2>
       <p class="big">${mk(esc(X(learn, 'title')))}</p><p class="story__lead">${esc(X(learn, 'shortDescription'))}</p>
       <div class="story__grid story__grid--2">${(DH.lang === 'en' ? learn.studyTips_en || learn.studyTips : learn.studyTips || []).slice(0, 2).map((tp, i) => `<div class="scard"><span class="n">${L('Coba minggu ini', 'Try this week')} ${n2(i + 1)}</span><h3>${esc(tp)}</h3></div>`).join('')}</div>`;
@@ -102,7 +102,7 @@
       <div class="kartu"><div class="kartu__card">
         <div class="kartu__top"><span class="t-label">Dermaga Harapan</span>${badge ? `<span class="kartu__badge" aria-hidden="true">${esc(badge.icon)}</span>` : ''}</div>
         <h2>${L(`Kartu Kilas Potensi ${esc(name)}`, `${esc(name)}'s potential snapshot`)}</h2>
-        ${badge ? `<p class="kartu__role">${esc(X(badge, 'title'))} · ${esc(X(badge, 'role'))}</p>` : ''}
+        ${badge ? `<p class="kartu__role">${esc(X(badge, 'title'))}</p>` : ''}
         <dl><div><dt>${L('Kebiasaan Utama', 'Main habit')}</dt><dd>${esc(X(dna[0], 'name'))}</dd></div><div><dt>${L('Kekuatan #1', 'Strength #1')}</dt><dd>${esc(X(top[0].meta, 'name'))}</dd></div><div><dt>${L('Cara Belajar Pas', 'Best way to learn')}</dt><dd>${esc(X(learn, 'title'))}</dd></div><div><dt>${esc(stageLabel())}</dt><dd>${esc(stageValue())}</dd></div></dl></div>
         <div class="stack-5">${rateHtml('s')}
           <button class="btn btn--primary" type="button" data-to-report>${L('Buka Hasil Lengkap', 'Open the full results')}${arrow}</button>
@@ -241,9 +241,9 @@
         </div></details>
       ${badge ? `${sub(L('Lencana pencapaianmu', 'Your achievement badge'), 'award', 'sun')}
       <div class="badge-big badge-big--${esc(badge.id)}"><span class="badge-big__ic" aria-hidden="true">${esc(badge.icon)}</span>
-        <div><span class="chip chip--ink">${esc(X(badge, 'role'))}</span><h4>${esc(X(badge, 'title'))}</h4><p class="badge-big__sub">${esc(X(badge, 'subtitle'))}</p><p>${esc(X(badge, 'description'))}</p><p class="t-small muted"><b>${L('Kriteria', 'Criteria')}:</b> ${esc(X(badge, 'criteria'))}</p></div></div>` : ''}
+        <div><h4>${esc(X(badge, 'title'))}</h4><p>${esc(X(badge, 'description'))}</p><p class="t-small muted"><b>${L('Kriteria', 'Criteria')}:</b> ${esc(X(badge, 'criteria'))}</p></div></div>` : ''}
       <details class="fold"><summary>${L('Lihat 9 Arketipe Lencana', 'See all 9 badge archetypes')}</summary><div class="fold__body">
-        <div class="achs">${B.map(b => `<button type="button" class="achb${badge && b.id === badge.id ? ' is-mine' : ''}" data-badge="${b.id}" aria-pressed="${b.id === badgePick}"><span aria-hidden="true">${esc(b.icon)}</span><b>${esc(X(b, 'title'))}</b><small>${esc(X(b, 'role'))}</small></button>`).join('')}</div>
+        <div class="achs">${B.map(b => `<button type="button" class="achb${badge && b.id === badge.id ? ' is-mine' : ''}" data-badge="${b.id}" aria-pressed="${b.id === badgePick}"><span aria-hidden="true">${esc(b.icon)}</span><b>${esc(X(b, 'title'))}</b></button>`).join('')}</div>
         ${picked ? `<div class="ach-read" role="status"><h4>${esc(picked.icon)} ${esc(X(picked, 'title'))}</h4><p>${esc(X(picked, 'description'))}</p><p class="t-small muted"><b>${L('Kriteria', 'Criteria')}:</b> ${esc(X(picked, 'criteria'))}</p></div>` : `<p class="t-small muted">${L('Ketuk satu lencana untuk membaca maknanya.', 'Tap a badge to read what it means.')}</p>`}
       </div></details>
       ${sub(L('Rute Penjelajahan Hasilmu', 'Your route through the results'), 'route', 'teal')}
@@ -256,10 +256,10 @@
     const hy = P.hybridInsight || {}; const tr = P.evidenceTrail || {};
     const COLS = ['sun', 'sky', 'coral', 'leaf'];
     return `<div class="sonar"><div class="sonar__lead"><p class="chap__k">${icon('radar')}${L('Peta utama pulau ini', "This island's main map")}</p><h3 class="sonar__h">${L('Jaring Potensi: 17 aspek dalam satu gambar', 'Potential web: 17 aspects in one picture')}</h3><p>${L('Makin jauh titiknya dari tengah, makin sering kebiasaan itu muncul di pilihanmu. Empat teratas dibahas satu per satu di bawah.', 'The further a point sits from the centre, the more often that habit showed up in your choices. The top four are explained below.')}</p></div>
-      <div class="radarbox">${DH.radar(top.map(a => a.v), top.map(a => X(a.meta, 'name').split(/ [&(]/)[0]), { size: 520, pad: 96, label: L(`Jaring 17 aspek ${name}`, `${name}'s 17-aspect web`) })}
+      <div class="radarbox">${DH.radar(top.map(a => a.v), top.map(a => X(a.meta, 'name')), { size: 560, pad: 128, label: L(`Jaring 17 aspek ${name}`, `${name}'s 17-aspect web`) })}
         <ol class="radarlist">${top.map(a => `<li><span>${esc(X(a.meta, 'name'))}</span>${meter(a.v)}<b class="mono">${a.v}</b></li>`).join('')}</ol></div></div>
       ${sub(L('4 Kekuatan Utamamu', 'Your 4 main strengths'), 'sparkles', 'sun')}
-      <div class="grid4">${top.slice(0, 4).map((a, i) => `<div class="pcard pcard--${COLS[i]}"><span class="pcard__n">${n2(i + 1)}</span><span class="t-label">${esc(X(a.meta, 'name'))}</span><h4>${esc(X(a.ev, 'everydayName'))}</h4><p>${esc(X(a.ev, 'dailyHabit'))}</p><div class="pcard__score">${meter(a.v)}<span class="mono">${a.v}</span></div></div>`).join('')}</div>
+      <div class="grid4">${top.slice(0, 4).map((a, i) => `<div class="pcard pcard--${COLS[i]}"><span class="pcard__n">${n2(i + 1)}</span><h4>${esc(X(a.ev, 'everydayName'))}</h4><p>${esc(X(a.ev, 'dailyHabit'))}</p><div class="pcard__score">${meter(a.v)}<span class="mono">${a.v}</span></div></div>`).join('')}</div>
       ${sub(L('Kenapa Hasilmu Begini? Ini Bukti Pilihanmu', 'Why these results? Here is the evidence from your choices'), 'search', 'sky')}
       ${X(tr, 'plainSummary') ? `<p class="callout callout--sky">${icon('info')}<span>${esc(X(tr, 'plainSummary'))}</span></p>` : ''}
       <div class="grid2 quotes">${top.slice(0, 4).map(a => { const pts = (a.s.evidencePoints || []).filter(p => p.signalWeight > 0).slice(0, 3); return `<div class="ev"><h4>${esc(X(a.ev, 'everydayName'))}</h4><ul>${pts.map(p => `<li><span class="chip">${L('Soal', 'Q')} ${esc(p.questionId.slice(1))}</span>“${esc(String(p.chosenLabel || '').replace(/^["“”\s]+|["“”\s]+$/g, ''))}”</li>`).join('') || `<li class="muted">${L('Belum ada bukti kuat dari pilihanmu.', 'No strong evidence from your choices yet.')}</li>`}</ul></div>`; }).join('')}</div>
@@ -270,13 +270,51 @@
       <div class="note note--tape"><span><b>${esc(X(hy, 'scoreBalanceHeadline'))}</b> ${esc(X(hy, 'scoreBalanceNote'))} ${esc(X(hy, 'lowScoreGuidance'))}</span></div>
       ${(tr.avoidedOrLessChosen || []).length ? `<h4 class="minor">${L('Yang jarang kamu pilih (bukan berarti tidak mampu)', 'What you chose less often (not a lack of ability)')}</h4><div class="grid2">${tr.avoidedOrLessChosen.map(a => `<div class="soft"><b>${esc(X(a, 'competencyName'))}</b><p>${esc(X(a, 'everydayNote'))}</p></div>`).join('')}</div>` : ''}
       ${sub(L('Gaya Belajar & Trik Belajar Nyaman', 'Learning style and comfortable study tricks'), 'book-open', 'leaf')}
-      <div class="learn"><div class="pcard pcard--leaf"><span class="t-label">${esc(X(learn, 'primaryMode'))}</span><h4>${esc(X(learn, 'title'))}</h4><p>${esc(X(learn, 'shortDescription'))}</p></div>
+      <div class="learn"><div class="pcard pcard--leaf"><span class="t-label">${L('Dari jawabanmu di soal 10', 'From your answer to question 10')}</span><h4>${esc(X(learn, 'title'))}</h4><p>${esc(X(learn, 'shortDescription'))}</p></div>
         <div><h4 class="minor">${L('Trik belajar', 'Study tricks')}</h4>${list(arrX(learn, 'studyTips'))}
-        <h4 class="minor">${L('Kesesuaian dengan aktivitas kerja', 'How it matches work activities')}</h4><p>${esc(X(learn, 'workActivityAlignment'))}</p>
+        ${learnBridge()}
         <p class="callout callout--leaf">${icon('lightbulb')}<span>${esc(X(learn, 'reflectiveNote'))}</span></p></div></div>`;
   }
 
+  /* the learning style comes from one question (q10); when it does not match the top strength, one line joins the two */
+  function learnBridge() {
+    const FIT = [['spatial', 'creative', 'systems'], ['communication', 'social', 'collaboration'], ['spatial', 'problem_solving', 'persistence', 'scientific'], ['reflective', 'analytical', 'structured', 'communication'], ['social', 'collaboration', 'leadership', 'communication'], ['analytical', 'quantitative', 'scientific', 'systems'], ['reflective', 'curiosity'], ['problem_solving', 'initiative', 'adaptability', 'persistence']];
+    const WAY = {
+      analytical: ['menguraikan alasan di balik materi, langkah demi langkah', 'working out the reasons behind the material, step by step'],
+      quantitative: ['angka, contoh soal, dan perbandingan data', 'numbers, worked examples and comparing data'],
+      spatial: ['gambar, sketsa, dan praktik langsung dengan benda nyata', 'pictures, sketches and hands-on work with real objects'],
+      systems: ['bagan alur dan urutan langkah', 'flowcharts and step-by-step sequences'],
+      scientific: ['percobaan dan pengamatan', 'experiments and observation'],
+      creative: ['membuat karya atau ide sendiri dari materinya', 'making your own piece or idea out of the material'],
+      social: ['membahas materi bersama orang lain', 'talking the material through with other people'],
+      communication: ['menjelaskan ulang materi dengan kata-katamu sendiri', 'explaining the material again in your own words'],
+      structured: ['jadwal dan catatan yang rapi', 'a schedule and tidy notes'],
+      reflective: ['merenungkan makna materi dan kaitannya dengan dirimu', 'thinking about what the material means and how it relates to you'],
+      initiative: ['mencari sumber belajar sendiri', 'finding your own learning sources'],
+      adaptability: ['mencoba beberapa cara belajar yang berbeda', 'trying several different ways of learning'],
+      persistence: ['latihan berulang sampai benar-benar paham', 'practising again and again until it clicks'],
+      curiosity: ['menjelajah topik di luar buku pelajaran', 'exploring topics beyond the textbook'],
+      problem_solving: ['memecahkan soal atau masalah nyata', 'solving real problems and exercises'],
+      leadership: ['memimpin kelompok belajar', 'leading a study group'],
+      collaboration: ['belajar berkelompok', 'studying in a group']
+    };
+    const k = +(String(learn.optionId || '').match(/opt(\d+)/) || [0, 0])[1];
+    const a = top[0]; if (!a || !WAY[a.s.id] || (FIT[k] || []).includes(a.s.id)) return '';
+    const w = WAY[a.s.id][DH.lang === 'en' ? 1 : 0];
+    return `<p class="callout callout--sky">${icon('info')}<span>${L(`Kekuatan utamamu, ${esc(X(a.meta, 'name'))}, menunjukkan kamu juga mudah menangkap materi lewat ${w}. Coba gabungkan keduanya.`, `Your main strength, ${esc(X(a.meta, 'name'))}, shows you also pick things up easily through ${w}. Try combining the two.`)}</span></p>`;
+  }
+
   /* card 3: careers and the several majors that lead to each */
+  /* careers and majors are scored separately; say plainly how this career relates to the top major */
+  function careerMajorNote(c) {
+    const pf = cp.primaryFit; if (!pf) return '';
+    const top = String(pf.majorName || '').toLowerCase();
+    const hit = (c.supportingMajors || []).some(m => { const n = String(m.majorName || '').toLowerCase(); return n && (n.includes(top) || top.includes(n)); });
+    return hit
+      ? `<p class="t-small"><b>${L('Nyambung dengan jurusan teratasmu:', 'Linked to your top major:')}</b> ${esc(X(pf, 'majorName'))} ${L('juga mengarah ke bidang kerja ini.', 'also leads to this field of work.')}</p>`
+      : `<p class="t-small muted">${L(`Bidang kerja dihitung dari kebiasaanmu, terpisah dari peringkat jurusan. Jurusan teratasmu, ${esc(X(pf, 'majorName'))}, bisa mengantar ke bidang kerja lain juga, karena satu pekerjaan bisa dicapai dari banyak jurusan.`, `Fields of work are scored from your habits, separately from the major ranking. Your top major, ${esc(X(pf, 'majorName'))}, can lead to other fields too, since one job can be reached from many majors.`)}</p>`;
+  }
+
   function c3() {
     const c = careers[careerTab] || careers[0]; if (!c) return '';
     return `${sub(L('Cara Menentukan Ide Karier Buatmu', 'How your career ideas are chosen'), 'route', 'coral')}
@@ -287,6 +325,7 @@
       <div class="career">
         <div class="career__head"><span class="career__ic" aria-hidden="true">${esc(c.icon || '')}</span><div><span class="t-label">${esc(X(c, 'cluster'))}</span><h4>${esc(X(c, 'title'))}</h4><p>${esc(X(c, 'headline'))}</p></div><span class="sticker sticker--sun">${c.matchScore}%</span></div>
         <p class="callout callout--coral">${icon('sparkles')}<span>${esc(X(c, 'exploratoryReason'))}</span></p>
+        ${careerMajorNote(c)}
         <div class="grid2"><div><h4 class="minor">${L('Lingkungan & gaya kerja', 'Environment and work style')}</h4><p>${esc(X(c, 'workStyleAndEnvironment'))}</p></div><div><h4 class="minor">${L('Kompetensi kunci', 'Key competencies')}</h4><ul class="chips">${arrX(c, 'coreCompetencies').map(k => `<li class="chip">${esc(k)}</li>`).join('')}</ul></div></div>
         <h4 class="minor">${L('Multijalur jurusan: beberapa jurusan menuju pekerjaan ini', 'Several majors that lead to this work')}</h4>
         <div class="paths">${(c.supportingMajors || []).map((m, k) => `<details class="path" id="path-${k}"><summary><b>${esc(X(m, 'majorName'))}</b><span class="chip">${esc(tierName(m.relevanceTier))}</span></summary><div class="path__body">
@@ -317,10 +356,10 @@
   const SHORT = { alam_matematika: ['MIPA & Sains', 'Math & Science'], komputer_ti: ['Komputer & TI', 'Computer & IT'], teknik_rekayasa: ['Teknik', 'Engineering'], kesehatan_kedokteran: ['Kesehatan', 'Health & Med'], pertanian_hayati: ['Pertanian', 'Agri & Bio'], lingkungan_kebumian: ['Lingkungan', 'Earth & Env'], sosial_politik: ['Sosial & Politik', 'Social & Policy'], psikologi_perilaku: ['Psikologi', 'Psychology'], ekonomi_bisnis: ['Bisnis & Eko', 'Business & Econ'], hukum_tatakelola: ['Hukum & Tata', 'Law & Gov'], pendidikan_keguruan: ['Pendidikan', 'Education'], bahasa_sastra: ['Bahasa & Sastra', 'Language & Lit'], seni_kreatif: ['Seni & Desain', 'Arts & Creative'] };
   /* the cluster score, as the app's DisciplineClusterRadarChart computes it */
   const clusters = () => E.DISCIPLINE_CLUSTERS.filter(c => c.id !== 'all').map(c => {
-    const top3 = (P.allIndonesianMajorMatches || []).filter(m => m.disciplineCluster === c.name || m.disciplineCluster_en === c.name_en).sort((a, b) => b.matchScore - a.matchScore).slice(0, 3);
-    const score = top3.length ? Math.min(98, Math.max(30, Math.round(top3.reduce((s, m) => s + m.matchScore, 0) / top3.length * 0.75 + top3[0].matchScore * 0.25))) : 35;
+    const top3 = (P.allIndonesianMajorMatches || []).filter(m => m.disciplineCluster === c.name || m.disciplineCluster_en === c.name_en).sort((a, b) => ((b.matchScoreExact || b.matchScore) - (a.matchScoreExact || a.matchScore))).slice(0, 3);
+    const score = top3.length ? top3[0].matchScore : 35; /* a field is as strong as its best-fitting major, so the top field always holds the top major */
     const level = score >= 80 ? L('Sangat Tinggi (Prioritas Utama)', 'Very High (Primary Alignment)') : score >= 65 ? L('Tinggi (Potensi Kuat)', 'High (Strong Potential)') : score >= 50 ? L('Sedang (Alternatif Terbuka)', 'Moderate (Open Alternative)') : L('Eksploratif', 'Exploratory');
-    return { ...c, score, level, top3, short: SHORT[c.id] ? SHORT[c.id][DH.lang === 'en' ? 1 : 0] : c.name };
+    return { ...c, score, exact: top3.length ? (top3[0].matchScoreExact || top3[0].matchScore) : 35, level, top3, short: SHORT[c.id] ? SHORT[c.id][DH.lang === 'en' ? 1 : 0] : c.name };
   });
   /* SMP: the two doors side by side, the recommended one first, each with the field inside it */
   function smpCols() {
@@ -370,7 +409,7 @@
   }
   /* the 13 fields, as the app's DisciplineClusterRadarChart shows them: all 13 or the 6 strongest */
   function clusterSection() {
-    const cl = clusters(); const sorted = [...cl].sort((a, b) => b.score - a.score); const top6 = sorted.slice(0, 6);
+    const cl = clusters(); const sorted = [...cl].sort((a, b) => b.exact - a.exact); const top6 = sorted.slice(0, 6);
     const shown = clScope === 'top6' ? top6 : cl; const act = cl.find(c => c.id === clPick) || sorted[0];
     const t0 = act.top3[0];
     const reason = t0 ? L(`Kesesuaian di rumpun ini didorong oleh minat kuat pada jurusan ${t0.majorName} (${t0.matchScore}%).`, `Alignment in this cluster is anchored by strong resonance with ${t0.majorName_en || t0.majorName} (${t0.matchScore}%).`)
@@ -378,7 +417,7 @@
     return `${sub(L('Radar Kecenderungan Rumpun Keilmuan', 'Your tendency across the fields of study'), 'target', 'leaf')}
       <div class="clhead"><p class="muted">${L('Kesesuaian alamimu di 13 rumpun keilmuan pendidikan tinggi Indonesia. Pilih satu rumpun untuk melihat jurusan teratasnya.', 'Your natural fit across the 13 higher-education fields in Indonesia. Pick a field to see its top majors.')}</p>
         <div class="seg" role="group" aria-label="${L('Rumpun yang ditampilkan', 'Fields shown')}"><button type="button" data-scope="all" aria-pressed="${clScope === 'all'}">${L('Semua 13 Rumpun', 'All 13 fields')}</button><button type="button" data-scope="top6" aria-pressed="${clScope === 'top6'}">${L('Top 6 Rumpun Terkuat', 'Top 6 strongest')}</button></div></div>
-      <div class="radarbox">${DH.radar(shown.map(c => c.score), shown.map(c => c.short), { size: 520, pad: 96, label: clScope === 'top6' ? L('Radar 6 rumpun terkuat', 'The 6 strongest fields') : L('Radar 13 rumpun keilmuan', '13 fields of study') })}
+      <div class="radarbox">${DH.radar(shown.map(c => c.score), shown.map(c => c.short), { size: 560, pad: 128, label: clScope === 'top6' ? L('Radar 6 rumpun terkuat', 'The 6 strongest fields') : L('Radar 13 rumpun keilmuan', '13 fields of study') })}
         <ol class="cllist">${(clScope === 'top6' ? top6 : sorted).map((c, i) => `<li><button type="button" data-cl="${c.id}" aria-pressed="${c.id === act.id}"><span class="cllist__n mono">${n2(i + 1)}</span><span class="cllist__name">${esc(c.icon)} ${esc(c.short)}</span>${meter(c.score)}<b class="mono">${c.score}%</b></button></li>`).join('')}</ol></div>
       <div class="clsel" aria-live="polite">
         <div class="clsel__head"><span class="clsel__ic" aria-hidden="true">${esc(act.icon)}</span><div><span class="t-label">${L('Rumpun pilihan', 'Selected field')}</span><h4>${esc(X(act, 'name'))}</h4></div><b class="clsel__score">${act.score}%</b></div>
@@ -450,7 +489,7 @@
         ${box('sky', L('Peluang Eksplorasi', 'Opportunities to explore'), 'telescope', sw.opportunities, it => `<p class="t-small"><b>${L('Eksperimen', 'Experiments')}:</b> ${esc(arrX(it, 'suggested_experiments').join(' · '))}</p>`)}
         ${box('coral', L('Tantangan & Cara Mengatasinya', 'Challenges and how to handle them'), 'life-buoy', sw.threats, it => `<p class="t-small">${esc(X(it, 'mitigation'))}</p>`)}</div>
       ${X(sw, 'disclaimer') ? `<p class="t-small muted">${esc(X(sw, 'disclaimer'))}</p>` : ''}
-      <div class="grid2"><div>${sub(L('Yang Kami Amati', 'What we notice'), 'search', 'sky')}${list(arrX(P, 'whatWeNotice'))}</div><div>${sub(L('Pola Unik Berpikirmu', 'Your distinctive thinking pattern'), 'lightbulb', 'sun')}<p>${esc(X(P, 'insight'))}</p></div></div>
+      ${X(P, 'insight') ? `<div class="grid2"><div>${sub(L('Yang Kami Amati', 'What we notice'), 'search', 'sky')}${list(arrX(P, 'whatWeNotice'))}</div><div>${sub(L('Pola Unik Berpikirmu', 'Your distinctive thinking pattern'), 'lightbulb', 'sun')}<p>${esc(X(P, 'insight'))}</p></div></div>` : `<div>${sub(L('Yang Kami Amati', 'What we notice'), 'search', 'sky')}${list(arrX(P, 'whatWeNotice'))}</div>`}
       <div class="grid2"><div>${sub(L('Ruang Bertumbuhmu', 'Your room to grow'), 'sprout', 'leaf')}<p>${esc(X(P, 'growthEdge'))}</p></div><div>${sub(L('Topik Eksplorasi Lanjutan', 'Topics to explore next'), 'map', 'coral')}<ul class="chips">${arrX(P, 'areasToExplore').map(a => `<li class="chip">${esc(a)}</li>`).join('')}</ul></div></div>
       ${sub(L('Kartu Ringkas untuk Bahan Diskusi', 'A short card to start a conversation'), 'message-square-heart', 'teal')}
       <p class="muted">${L('Opsional, hanya jika kamu ingin.', 'Optional, only if you want to.')}</p>
@@ -541,7 +580,7 @@
   function catalog() {
     let dlg = document.getElementById('catalog-dlg');
     if (!dlg) { dlg = document.createElement('dialog'); dlg.id = 'catalog-dlg'; dlg.className = 'dlg dlg--wide dlg--catalog'; dlg.setAttribute('aria-labelledby', 'cat-h'); document.body.appendChild(dlg); }
-    const all = P.allIndonesianMajorMatches || []; const cls = clusters(); const top6 = [...cls].sort((a, b) => b.score - a.score).slice(0, 6);
+    const all = P.allIndonesianMajorMatches || []; const cls = clusters(); const top6 = [...cls].sort((a, b) => b.exact - a.exact).slice(0, 6);
     /* a field opened from the radar that is not in the top 6 still gets its own chip, so the filter stays visible */
     const extra = catFilter !== 'all' && !top6.some(c => c.id === catFilter) ? cls.find(c => c.id === catFilter) : null;
     const chips = extra ? [...top6, extra] : top6;
@@ -607,7 +646,7 @@
     x.fillStyle = K.sun; x.font = F(700, 22, 't'); x.fillText('DERMAGA HARAPAN · ' + L('Infografis Eksplorasi Diri', 'Self-exploration infographic').toUpperCase(), 64, 80);
     x.fillStyle = '#fff'; x.font = F(800, 64, 'd'); x.fillText(name, 64, 520);
     x.fillStyle = '#c9cce0'; x.font = F(500, 24, 't'); x.fillText(`${R.bio.school} · ${DH.gradeLabel(R.bio.grade)}`, 64, 562);
-    if (badge) { rrect(x, 64, 596, W - 128, 92, 46); x.fillStyle = K.sun; x.fill(); x.fillStyle = K.ink; x.font = F(400, 46, 't'); x.fillText(badge.icon, 92, 658); x.font = F(800, 34, 'd'); x.fillText(X(badge, 'title'), 160, 640); x.font = F(500, 20, 't'); x.fillText(X(badge, 'role'), 160, 670); }
+    if (badge) { rrect(x, 64, 596, W - 128, 92, 46); x.fillStyle = K.sun; x.fill(); x.fillStyle = K.ink; x.font = F(400, 46, 't'); x.fillText(badge.icon, 92, 658); x.font = F(800, 34, 'd'); x.fillText(X(badge, 'title'), 160, 640); }
     x.fillStyle = K.sun; x.font = F(700, 20, 't'); x.fillText(L('GAYA PIKIR UTAMA', 'MAIN THINKING STYLE'), 64, 740);
     x.fillStyle = '#fff'; x.font = F(800, 40, 'd'); let y = wrap(x, X(dna[0], 'name'), 64, 788, W - 128, 46, 2);
     x.fillStyle = '#d7d9e8'; x.font = F(400, 22, 't'); y = wrap(x, X(dna[0], 'description'), 64, y + 4, W - 128, 32, 3);
@@ -656,7 +695,7 @@
     pg();
     x.fillStyle = K.ink; x.font = F(800, 50, 'd'); y = wrap(x, badge ? `${badge.icon} ${X(badge, 'title')}` : X(dna[0], 'name'), 96, y + 20, W - 192, 58); y += 4;
     body(`${L('Gaya pikir utama', 'Main thinking style')}: ${X(dna[0], 'name')}. ${X(dna[0], 'description')}`); y += 14;
-    sec(L('Kekuatan utama', 'Main strengths')); top.slice(0, 4).forEach(a => body(`• ${X(a.ev, 'everydayName')} (${X(a.meta, 'name')}, ${a.v}): ${X(a.ev, 'dailyHabit')}`)); y += 14;
+    sec(L('Kekuatan utama', 'Main strengths')); top.slice(0, 4).forEach(a => body(`• ${X(a.ev, 'everydayName')} (${a.v}): ${X(a.ev, 'dailyHabit')}`)); y += 14;
     sec(L('Cara belajar', 'Learning style')); body(`${X(learn, 'title')}. ${X(learn, 'shortDescription')}`); arrX(learn, 'studyTips').forEach(tp => body('– ' + tp)); y += 14;
     sec(L('Aktivitas yang bikin hidup (RIASEC)', 'Activities that energise you (RIASEC)')); body(((P.hybridInsight || {}).riasecTop || []).map(r => `${r.code} ${X(r, 'label')}`).join(' · ')); y += 14;
     sec(L('Ide bidang kerja', 'Fields of work')); careers.forEach(c => body(`• ${X(c, 'title')} (${c.matchScore}%): ${X(c, 'headline')}`)); y += 14;
@@ -795,7 +834,7 @@
           <p class="chest__tap">${L('Ketuk peti untuk membuka', 'Tap the chest to open it')}</p>
         </div>
         <article class="archcard" data-card hidden aria-live="polite">
-          ${badge ? `<span class="archcard__mark" aria-hidden="true">${esc(badge.icon)}</span><p class="t-label">${L('Lencana pelayaranmu', 'Your voyage badge')}</p><h2>${esc(X(badge, 'title'))}</h2><p class="archcard__role">${esc(X(badge, 'role'))}</p>` : `<h2>${esc(X(dna[0], 'name'))}</h2>`}
+          ${badge ? `<span class="archcard__mark" aria-hidden="true">${esc(badge.icon)}</span><p class="t-label">${L('Lencana pelayaranmu', 'Your voyage badge')}</p><h2>${esc(X(badge, 'title'))}</h2>` : `<h2>${esc(X(dna[0], 'name'))}</h2>`}
           <p>${L('Gaya pikir utamamu', 'Your main thinking style')}: <b>${esc(X(dna[0], 'name'))}</b>. ${esc(X(dna[0], 'description'))}</p>
           <ol>${top.slice(0, 3).map(a => `<li>${esc(X(a.ev, 'everydayName'))}</li>`).join('')}</ol>
           ${window.DHMap && R.order && R.order.length ? `<div class="archcard__route"><p class="t-label">${L('Rute pelayaranmu', 'Your voyage route')}</p><canvas data-route aria-hidden="true"></canvas></div>` : ''}

@@ -39,8 +39,8 @@ export const ALL_NAVIGATION_BADGES: NavigationBadge[] = [
     role_en: 'Strategic & Cognitive Guide',
     subtitle_id: 'Berpikir Logis & Teliti',
     subtitle_en: 'Analytical Precision & Logic',
-    criteria_id: 'Paling menonjol di berpikir logis, menganalisis, dan memecahkan masalah langkah demi langkah.',
-    criteria_en: 'Demonstrates outstanding analytical reasoning, structured logic, and systematic problem solving.',
+    criteria_id: 'Paling menonjol di berpikir logis, menganalisis, dan bernalar dengan angka.',
+    criteria_en: 'Strongest at logical thinking, analysis, and reasoning with numbers.',
     description_id:
       'Untuk kamu yang suka mengurai soal rumit, cepat melihat pola, lalu menyusun langkah yang tepat untuk menyelesaikannya.',
     description_en:
@@ -59,8 +59,8 @@ export const ALL_NAVIGATION_BADGES: NavigationBadge[] = [
     role_en: 'Visionary & Creative Innovator',
     subtitle_id: 'Kreatif & Peka Rasa',
     subtitle_en: 'Creative Intuition & Artistic Expression',
-    criteria_id: 'Paling menonjol di ide-ide orisinal, berkarya seni, dan peka terhadap perasaan orang.',
-    criteria_en: 'Exhibits high creative originality, aesthetic intuition, and humanistic expression.',
+    criteria_id: 'Paling menonjol di ide-ide orisinal, berkarya, dan menyampaikan gagasan dengan cara yang menarik.',
+    criteria_en: 'Strongest at original ideas, making things, and putting ideas across in an engaging way.',
     description_id:
       'Untuk kamu yang berani berimajinasi di luar kebiasaan, punya banyak ide baru, dan membuat karya yang indah sekaligus menyentuh.',
     description_en:
@@ -99,8 +99,8 @@ export const ALL_NAVIGATION_BADGES: NavigationBadge[] = [
     role_en: 'Steadfast Operator & Executor',
     subtitle_id: 'Gigih, Tahan Banting & Fokus',
     subtitle_en: 'Tenacity, Resilience & Concrete Action',
-    criteria_id: 'Paling menonjol di pantang menyerah, cekatan bertindak, dan konsisten sampai selesai.',
-    criteria_en: 'Exhibits robust perseverance under pressure, pragmatic problem-solving, and persistent drive.',
+    criteria_id: 'Paling menonjol di pantang menyerah, cekatan mencari jalan keluar, dan konsisten sampai selesai.',
+    criteria_en: 'Strongest at persistence, finding practical ways out, and following through.',
     description_id:
       'Untuk kamu yang tetap tenang saat ada masalah, langsung bergerak, dan bisa mengubah hambatan menjadi kesempatan.',
     description_en:
@@ -119,10 +119,10 @@ export const ALL_NAVIGATION_BADGES: NavigationBadge[] = [
     role_en: 'Systems Architect & Strategic Planner',
     subtitle_id: 'Rapi, Terencana & Berpikir Jauh ke Depan',
     subtitle_en: 'Systemic Thinking & Strategic Foresight',
-    criteria_id: 'Paling menonjol di melihat gambaran besar, membuat rencana jangka panjang, dan mengatur banyak hal sekaligus.',
-    criteria_en: 'Dominant in systems architecture, long-range planning, and structured organization.',
+    criteria_id: 'Paling menonjol di membayangkan bentuk dan susunan, merancang sistem, dan menyusun rencana langkah demi langkah.',
+    criteria_en: 'Strongest at picturing shapes and layouts, designing systems, and planning step by step.',
     description_id:
-      'Untuk kamu yang pandai melihat bagaimana semua bagian saling terhubung, lalu menyusun rencana langkah demi langkah yang matang.',
+      'Untuk kamu yang pandai membayangkan bagaimana bagian-bagian tersusun dan saling terhubung, lalu merancang langkah demi langkah untuk mewujudkannya.',
     description_en:
       'Awarded to forward-thinking architects skilled at mapping complex ecosystems, visualizing the macro horizon, and blueprinting methodical roadmaps.',
     bgGradient: 'from-cyan-100 via-cyan-50 to-teal-100',
@@ -222,109 +222,26 @@ export function getEarnedNavigationBadges(result: AssessmentResult): NavigationB
 
   const getScore = (key: CompetencyId): number => scores[key]?.normalizedScore || 50;
 
-  // Compute profile affinity scores for each milestone archetype
-  const weights: Record<NavigationBadge['id'], number> = {
-    navigator: 0,
-    starfinder: 0,
-    explorer: 0,
-    helmsman: 0,
-    cartographer: 0,
-    harbor_master: 0,
-    deep_diver: 0,
-    pioneer: 0,
-    captain: 0,
+  // The badge follows the student's strongest competency, so it always names what the report puts first.
+  const BADGE_OF: Record<CompetencyId, NavigationBadge['id']> = {
+    analytical: 'navigator', quantitative: 'navigator',
+    creative: 'starfinder', communication: 'starfinder',
+    curiosity: 'explorer', adaptability: 'explorer',
+    persistence: 'helmsman', problem_solving: 'helmsman',
+    systems: 'cartographer', structured: 'cartographer', spatial: 'cartographer',
+    social: 'harbor_master', collaboration: 'harbor_master',
+    reflective: 'deep_diver', scientific: 'deep_diver',
+    initiative: 'pioneer', leadership: 'pioneer',
   };
+  const ranked = (Object.keys(scores) as CompetencyId[])
+    .filter((k) => BADGE_OF[k])
+    .sort((a, b) => getScore(b) - getScore(a));
+  let topBadgeId: NavigationBadge['id'] = BADGE_OF[(topDnaIds[0] as CompetencyId)] || BADGE_OF[ranked[0]] || 'navigator';
 
-  // 1. Navigator: Analytical, Quantitative, Scientific, Problem Solving
-  weights.navigator =
-    getScore('analytical') * 1.5 +
-    getScore('quantitative') * 1.3 +
-    getScore('scientific') * 1.1 +
-    getScore('problem_solving') * 0.9 +
-    (topDnaIds.includes('analytical') ? 35 : 0) +
-    (topDnaIds.includes('quantitative') ? 25 : 0);
-
-  // 2. Starfinder: Creative, Spatial, Communication
-  weights.starfinder =
-    getScore('creative') * 1.6 +
-    getScore('spatial') * 1.2 +
-    getScore('communication') * 1.0 +
-    (topDnaIds.includes('creative') ? 35 : 0) +
-    (topDnaIds.includes('spatial') ? 25 : 0);
-
-  // 3. Explorer: Curiosity, Adaptability, Interdisciplinary Breadth
-  weights.explorer =
-    getScore('curiosity') * 1.6 +
-    getScore('adaptability') * 1.2 +
-    (result.interdisciplinaryDiscoveries && result.interdisciplinaryDiscoveries.length > 0 ? 25 : 0) +
-    (topDnaIds.includes('curiosity') ? 35 : 0) +
-    (topDnaIds.includes('adaptability') ? 25 : 0);
-
-  // 4. Helmsman: Persistence, Problem-solving under pressure, Grit
-  weights.helmsman =
-    getScore('persistence') * 1.6 +
-    getScore('problem_solving') * 1.2 +
-    (topDnaIds.includes('persistence') ? 35 : 0) +
-    (topDnaIds.includes('problem_solving') ? 25 : 0);
-
-  // 5. Cartographer: Systems thinking, Structured, Analytical planning
-  weights.cartographer =
-    getScore('systems') * 1.6 +
-    getScore('structured') * 1.3 +
-    getScore('analytical') * 1.0 +
-    (topDnaIds.includes('systems') ? 35 : 0) +
-    (topDnaIds.includes('structured') ? 25 : 0);
-
-  // 6. Harbor Master: Social empathy, Collaboration, Leadership, Communication
-  weights.harbor_master =
-    getScore('social') * 1.5 +
-    getScore('collaboration') * 1.4 +
-    getScore('leadership') * 1.1 +
-    getScore('communication') * 1.0 +
-    (topDnaIds.includes('social') ? 35 : 0) +
-    (topDnaIds.includes('collaboration') ? 25 : 0);
-
-  // 7. Deep Diver: Reflective, Scientific, Analytical depth
-  weights.deep_diver =
-    getScore('reflective') * 1.6 +
-    getScore('scientific') * 1.2 +
-    getScore('analytical') * 1.0 +
-    (topDnaIds.includes('reflective') ? 35 : 0) +
-    (topDnaIds.includes('scientific') ? 25 : 0);
-
-  // 8. Pioneer: Initiative, Leadership, Adaptability
-  weights.pioneer =
-    getScore('initiative') * 1.7 +
-    getScore('leadership') * 1.2 +
-    getScore('adaptability') * 1.0 +
-    (topDnaIds.includes('initiative') ? 35 : 0) +
-    (topDnaIds.includes('leadership') ? 25 : 0);
-
-  // 9. Captain: Holistic balance across domains (calculated by standard deviation of major scores)
-  const allCoreScores = [
-    getScore('analytical'),
-    getScore('creative'),
-    getScore('social'),
-    getScore('persistence'),
-    getScore('curiosity'),
-  ];
-  const meanScore = allCoreScores.reduce((a, b) => a + b, 0) / allCoreScores.length;
-  const variance = allCoreScores.reduce((acc, s) => acc + Math.pow(s - meanScore, 2), 0) / allCoreScores.length;
-  const standardDev = Math.sqrt(variance);
-
-  // High captain weight only when student has high overall scores AND low variance (truly balanced holistic profile)
-  weights.captain = meanScore * 1.2 - standardDev * 1.5 + (meanScore >= 75 ? 20 : -30);
-
-  // Find the single highest scoring badge
-  let topBadgeId: NavigationBadge['id'] = 'navigator';
-  let highestWeight = -Infinity;
-
-  const badgeIds = Object.keys(weights) as Array<NavigationBadge['id']>;
-  for (const bId of badgeIds) {
-    if (weights[bId] > highestWeight) {
-      highestWeight = weights[bId];
-      topBadgeId = bId;
-    }
+  // Captain: a truly even profile, where the five strongest sit close together and point to four or more different badges.
+  const top5 = ranked.slice(0, 5);
+  if (top5.length === 5 && getScore(top5[0]) - getScore(top5[4]) <= 8 && new Set(top5.map((k) => BADGE_OF[k])).size >= 4) {
+    topBadgeId = 'captain';
   }
 
   const selected = ALL_NAVIGATION_BADGES.find((b) => b.id === topBadgeId) || ALL_NAVIGATION_BADGES[0];

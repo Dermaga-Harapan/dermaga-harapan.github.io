@@ -26,8 +26,8 @@ export interface EverydayCompetencyTranslation {
 
 export const EVERYDAY_COMPETENCY_TRANSLATIONS: Record<CompetencyId, EverydayCompetencyTranslation> = {
   analytical: {
-    everydayName: 'Suka Mengurai Masalah Sampai Akar',
-    everydayName_en: 'Root-Cause Problem Thinker',
+    everydayName: 'Penalaran Analitis',
+    everydayName_en: 'Analytical Reasoning',
     dailyHabit: 'Cepat menangkap kejanggalan dan suka bertanya "kenapa kok bisa begini?" sebelum langsung percaya.',
     dailyHabit_en: 'Quickly spots inconsistencies and asks why something happens before accepting answers.',
     whenDrained: 'Cepat jenuh jika disuruh menghafal aturan tanpa dijelaskan alasan logisnya.',
@@ -36,8 +36,8 @@ export const EVERYDAY_COMPETENCY_TRANSLATIONS: Record<CompetencyId, EverydayComp
     parentPhrase_en: 'your child thinks carefully, looks for real reasons, and does not blindly follow trends',
   },
   quantitative: {
-    everydayName: 'Nyaman dengan Angka, Pola & Hitungan',
-    everydayName_en: 'Comfortable with Numbers & Data Patterns',
+    everydayName: 'Jago Angka & Matematika',
+    everydayName_en: 'Quantitative & Mathematical Reasoning',
     dailyHabit: 'Lebih percaya bukti nyata, perbandingan angka, atau hitung-hitungan logis daripada sekadar menebak.',
     dailyHabit_en: 'Trusts measurable facts, numbers, and logical comparisons over guesswork.',
     whenDrained: 'Kurang nyaman dengan penilaian yang serba abu-abu tanpa ukuran yang jelas.',
@@ -46,8 +46,8 @@ export const EVERYDAY_COMPETENCY_TRANSLATIONS: Record<CompetencyId, EverydayComp
     parentPhrase_en: 'your child is attentive to numbers, patterns, and practical cost-benefit thinking',
   },
   spatial: {
-    everydayName: 'Peka Tata Letak, Bentuk & Rakitan',
-    everydayName_en: 'Visual Layout & Hands-On Builder',
+    everydayName: 'Membayangkan Bentuk & Merakit',
+    everydayName_en: 'Spatial & Engineering Reasoning',
     dailyHabit: 'Mudah membayangkan bentuk benda, denah, alur ruang, atau cara kerja alat secara visual.',
     dailyHabit_en: 'Easily pictures physical spaces, layouts, 3D objects, or how mechanisms fit together.',
     whenDrained: 'Cepat bosan jika belajar hanya lewat teks panjang tanpa gambar, sketsa, atau praktik benda nyata.',
@@ -56,8 +56,8 @@ export const EVERYDAY_COMPETENCY_TRANSLATIONS: Record<CompetencyId, EverydayComp
     parentPhrase_en: 'your child naturally grasps spatial layouts, physical design, and building things',
   },
   systems: {
-    everydayName: 'Jago Merangkai Alur & Cara Kerja',
-    everydayName_en: 'Workflow & Systems Organizer',
+    everydayName: 'Berpikir Runtut & Sistematis',
+    everydayName_en: 'Systems & Algorithmic Thinking',
     dailyHabit: 'Suka melihat bagaimana bagian kecil saling terhubung, lalu mencari letak macetnya supaya sistem berjalan rapi.',
     dailyHabit_en: 'Likes seeing how parts connect and spotting bottlenecks so everything runs smoothly.',
     whenDrained: 'Kewalahan kalau kerja tim berantakan tanpa pembagian alur yang jelas.',
@@ -66,8 +66,8 @@ export const EVERYDAY_COMPETENCY_TRANSLATIONS: Record<CompetencyId, EverydayComp
     parentPhrase_en: 'your child likes building clear, logical, step-by-step workflows from start to finish',
   },
   scientific: {
-    everydayName: 'Penasaran dengan Alam & Uji Coba Nyata',
-    everydayName_en: 'Science & Real-World Experimentation',
+    everydayName: 'Penasaran pada Sains & Alam',
+    everydayName_en: 'Scientific & Empirical Inquiry',
     dailyHabit: 'Tertarik mengamati gejala alam, kesehatan, makhluk hidup, atau membuktikan dugaan lewat percobaan.',
     dailyHabit_en: 'Curious about nature, living systems, health, and testing ideas through real observation.',
     whenDrained: 'Kurang betah jika hanya diajak berdebat opini tanpa pembuktian nyata.',
@@ -76,8 +76,8 @@ export const EVERYDAY_COMPETENCY_TRANSLATIONS: Record<CompetencyId, EverydayComp
     parentPhrase_en: 'your child shows natural curiosity toward science, nature, and health topics',
   },
   creative: {
-    everydayName: 'Kaya Ide Segar & Rasa Estetika',
-    everydayName_en: 'Fresh Ideas & Visual Creativity',
+    everydayName: 'Kreatif & Kaya Ide',
+    everydayName_en: 'Creative & Conceptual Exploration',
     dailyHabit: 'Sering punya sudut pandang berbeda, peka terhadap keindahan visual/cerita, dan senang membuat karya baru.',
     dailyHabit_en: 'Finds fresh angles, cares about aesthetics or stories, and enjoys creating original work.',
     whenDrained: 'Cepat layu kalau kegiatannya kaku, sama terus setiap hari, dan tidak memberi ruang berkreasi.',
@@ -86,8 +86,8 @@ export const EVERYDAY_COMPETENCY_TRANSLATIONS: Record<CompetencyId, EverydayComp
     parentPhrase_en: 'your child brings fresh imagination, originality, and creative sensitivity',
   },
   social: {
-    everydayName: 'Peka Perasaan Orang & Hangat di Tim',
-    everydayName_en: 'Empathetic & People-Centered',
+    everydayName: 'Peka & Mudah Berempati',
+    everydayName_en: 'Social Intelligence & Empathy',
     dailyHabit: 'Mudah membaca suasana hati teman, senang mendengarkan curhatan, dan peduli agar kelompok tetap rukun.',
     dailyHabit_en: 'Reads group mood well, listens warmly, and cares deeply about keeping people supported.',
     whenDrained: 'Terasa hampa jika harus bekerja sendirian terlalu lama tanpa menyentuh manfaat bagi orang lain.',
@@ -96,8 +96,8 @@ export const EVERYDAY_COMPETENCY_TRANSLATIONS: Record<CompetencyId, EverydayComp
     parentPhrase_en: 'your child has strong empathy, warmth, and genuine care for people around them',
   },
   communication: {
-    everydayName: 'Pandai Merangkai Kata & Menjelaskan',
-    everydayName_en: 'Clear Storyteller & Communicator',
+    everydayName: 'Pandai Menyampaikan Ide',
+    everydayName_en: 'Communication & Idea Articulation',
     dailyHabit: 'Suka menerjemahkan hal rumit jadi bahasa sederhana lewat cerita, tulisan, presentasi, atau diskusi.',
     dailyHabit_en: 'Enjoys turning complex ideas into clear stories, writing, speaking, or discussion.',
     whenDrained: 'Merasa terkurung bila tidak diberi kesempatan menyampaikan pendapat atau berdialog.',
@@ -106,8 +106,8 @@ export const EVERYDAY_COMPETENCY_TRANSLATIONS: Record<CompetencyId, EverydayComp
     parentPhrase_en: 'your child explains ideas clearly through speaking or writing so others understand easily',
   },
   structured: {
-    everydayName: 'Rapi, Teliti & Konsisten Menuntaskan',
-    everydayName_en: 'Organized & Reliable Finisher',
+    everydayName: 'Tekun & Rapi Bekerja',
+    everydayName_en: 'Structured Execution & Diligence',
     dailyHabit: 'Senang membuat daftar rencana, menjaga ketelitian detail, dan mengawal pekerjaan sampai tuntas.',
     dailyHabit_en: 'Likes checklists, careful details, and seeing tasks cleanly through to completion.',
     whenDrained: 'Stres jika terlalu banyak perubahan mendadak di menit-menit terakhir tanpa rencana.',
@@ -116,8 +116,8 @@ export const EVERYDAY_COMPETENCY_TRANSLATIONS: Record<CompetencyId, EverydayComp
     parentPhrase_en: 'your child is detail-oriented, organized, and dependable at finishing tasks',
   },
   reflective: {
-    everydayName: 'Tenang Menimbang Nilai & Makna',
-    everydayName_en: 'Thoughtful & Value-Driven',
+    everydayName: 'Mengenal Diri & Memegang Nilai',
+    everydayName_en: 'Self-Reflection & Ethical Wisdom',
     dailyHabit: 'Tidak terburu-buru ikut arus; senang memikirkan dampak baik-buruk dan kesesuaian dengan kata hati.',
     dailyHabit_en: 'Pauses before jumping in, weighing values, ethics, and long-term meaning.',
     whenDrained: 'Kurang cocok dengan lingkungan yang menuntut keputusan serba tergesa-gesa tanpa pertimbangan.',
@@ -126,8 +126,8 @@ export const EVERYDAY_COMPETENCY_TRANSLATIONS: Record<CompetencyId, EverydayComp
     parentPhrase_en: 'your child reflects calmly on values and considers long-term consequences',
   },
   initiative: {
-    everydayName: 'Berani Memulai Duluan',
-    everydayName_en: 'Self-Starter & Proactive',
+    everydayName: 'Inisiatif & Kemandirian',
+    everydayName_en: 'Initiative & Autonomy',
     dailyHabit: 'Tidak pasif menunggu disuruh; langsung mencari jalan atau mencoba langkah kecil saat melihat masalah.',
     dailyHabit_en: 'Steps up to try a first move instead of waiting passively for instructions.',
     whenDrained: 'Cepat gelisah jika terlalu banyak aturan yang menghambat ruang gerak untuk mencoba hal baru.',
@@ -136,8 +136,8 @@ export const EVERYDAY_COMPETENCY_TRANSLATIONS: Record<CompetencyId, EverydayComp
     parentPhrase_en: 'your child takes initiative independently without needing constant reminders',
   },
   adaptability: {
-    everydayName: 'Luwes Menghadapi Perubahan',
-    everydayName_en: 'Flexible & Quick to Adjust',
+    everydayName: 'Mudah Menyesuaikan Diri',
+    everydayName_en: 'Adaptability & Agility',
     dailyHabit: 'Cepat menyesuaikan diri saat suasana baru, rencana berubah, atau bertemu teman dengan latar berbeda.',
     dailyHabit_en: 'Adjusts smoothly when plans shift, tools change, or new teammates join.',
     whenDrained: 'Bosan dengan aturan yang sama sekali tidak boleh disesuaikan dengan kondisi lapangan.',
@@ -146,8 +146,8 @@ export const EVERYDAY_COMPETENCY_TRANSLATIONS: Record<CompetencyId, EverydayComp
     parentPhrase_en: 'your child adapts quickly to new situations and stays calm when plans shift',
   },
   persistence: {
-    everydayName: 'Tahan Banting & Tidak Mudah Menyerah',
-    everydayName_en: 'Persistent & Steady Under Challenge',
+    everydayName: 'Pantang Menyerah',
+    everydayName_en: 'Persistence & Grit',
     dailyHabit: 'Mau terus mencoba dan memperbaiki kesalahan ketika tugas terasa sulit dan butuh waktu panjang.',
     dailyHabit_en: 'Keeps trying and refining mistakes even when tasks take time and patience.',
     whenDrained: 'Kehilangan semangat kalau hasil kerja kerasnya tidak dihargai prosesnya.',
@@ -156,8 +156,8 @@ export const EVERYDAY_COMPETENCY_TRANSLATIONS: Record<CompetencyId, EverydayComp
     parentPhrase_en: 'your child shows steady grit and keeps working through challenging tasks',
   },
   curiosity: {
-    everydayName: 'Selalu Penasaran & Gemar Mengulik',
-    everydayName_en: 'Curious & Always Exploring',
+    everydayName: 'Rasa Ingin Tahu Tinggi',
+    everydayName_en: 'Curiosity & Exploration',
     dailyHabit: 'Suka mencari tahu hal baru di luar buku pelajaran, mencoba banyak topik, dan aktif bertanya.',
     dailyHabit_en: 'Eagerly explores topics beyond textbooks and asks open questions.',
     whenDrained: 'Cepat mati gaya kalau belajar hanya disuruh menelan satu sumber tanpa boleh bertanya.',
@@ -166,8 +166,8 @@ export const EVERYDAY_COMPETENCY_TRANSLATIONS: Record<CompetencyId, EverydayComp
     parentPhrase_en: 'your child is naturally curious and enjoys discovering new topics on their own',
   },
   problem_solving: {
-    everydayName: 'Solutif di Tengah Kebuntuan',
-    everydayName_en: 'Practical Problem Solver',
+    everydayName: 'Pintar Mencari Jalan Keluar',
+    everydayName_en: 'Strategic Problem Solving',
     dailyHabit: 'Fokus mencari jalan keluar yang paling masuk akal saat ada masalah mendadak di tim atau tugas.',
     dailyHabit_en: 'Focuses calmly on finding realistic solutions when unexpected hurdles appear.',
     whenDrained: 'Kurang suka berlama-lama menyalahkan keadaan tanpa tindakan perbaikan.',
@@ -176,8 +176,8 @@ export const EVERYDAY_COMPETENCY_TRANSLATIONS: Record<CompetencyId, EverydayComp
     parentPhrase_en: 'your child stays solution-focused and practical when obstacles show up',
   },
   leadership: {
-    everydayName: 'Mampu Menggerakkan & Mengarahkan Teman',
-    everydayName_en: 'Natural Team Coordinator',
+    everydayName: 'Memimpin & Mengarahkan Tim',
+    everydayName_en: 'Leadership & Vision',
     dailyHabit: 'Berani mengambil tanggung jawab mengoordinasikan tugas dan menjaga tujuan kelompok tetap jelas.',
     dailyHabit_en: 'Steps forward to coordinate people, divide roles, and keep the group moving forward.',
     whenDrained: 'Terasa berat kalau melihat kelompok kehilangan arah tapi tidak ada yang mau mengambil alih.',
@@ -186,8 +186,8 @@ export const EVERYDAY_COMPETENCY_TRANSLATIONS: Record<CompetencyId, EverydayComp
     parentPhrase_en: 'your child steps up to guide peers and keep shared goals on track',
   },
   collaboration: {
-    everydayName: 'Enak Diajak Kerja Bareng',
-    everydayName_en: 'Warm & Reliable Team Player',
+    everydayName: 'Kerja Sama Tim',
+    everydayName_en: 'Collaboration & Partnership',
     dailyHabit: 'Terbuka mendengar ide teman lain dan nyaman menyelesaikan proyek bersama-sama.',
     dailyHabit_en: 'Welcomes teammates’ ideas and enjoys building things together.',
     whenDrained: 'Terasa kurang berenergi bila semua tugas harus dikerjakan dalam kesendirian total.',
@@ -560,7 +560,14 @@ export function buildHybridInsight(
       description: 'Kamu paling semangat saat hasil kerjamu membuat orang lain merasa terbantu, terhubung, atau lebih paham.',
       description_en: 'You feel energized when your work helps, connects, or clarifies things for other people.',
     };
-  } else if (top1Id === 'creative' || top1Id === 'spatial') {
+  } else if (top1Id === 'spatial') {
+    workValue = {
+      title: 'Membuat Sesuatu yang Benar-Benar Berfungsi',
+      title_en: 'Building Things That Work',
+      description: 'Kamu paling betah saat bisa merancang, merakit, atau memperbaiki sesuatu sampai benar-benar bekerja.',
+      description_en: 'You thrive when you can design, assemble, or fix something until it truly works.',
+    };
+  } else if (top1Id === 'creative') {
     workValue = {
       title: 'Mewujudkan Ide Menjadi Karya Nyata',
       title_en: 'Turning Ideas Into Real Craft',
@@ -728,10 +735,10 @@ export function buildStageGuidance(
     },
     {
       cond: (scores.spatial?.normalizedScore || 0) >= 62,
-      subject: 'Fisika atau Seni Rupa / Desain',
-      subject_en: 'Physics or Visual Design',
-      reason: 'Menyalurkan kepekaan ruang, bentuk, dan mekanika benda nyata.',
-      reason_en: 'Channels your spatial sense into engineering or visual design.',
+      subject: 'Fisika',
+      subject_en: 'Physics',
+      reason: 'Menyalurkan kepekaan ruang, bentuk, dan cara kerja benda nyata.',
+      reason_en: 'Channels your sense of space, shape and how real objects work.',
     },
     {
       cond: (scores.social?.normalizedScore || 0) >= 60 || (scores.reflective?.normalizedScore || 0) >= 60,
@@ -791,7 +798,13 @@ export function buildStageGuidance(
           'Klub debat, jurnalistik sekolah, atau mading/konten media sekolah',
           'Kegiatan relawan sosial atau kelompok sebaya',
         ]
-      : top1 === 'creative' || top1 === 'spatial'
+      : top1 === 'spatial'
+        ? [
+            'Klub robotik, maket, atau tim teknik sekolah',
+            'Lomba rancang bangun, desain produk, atau maket arsitektur',
+            'Proyek kecil merakit atau memperbaiki alat di rumah, dengan pendamping',
+          ]
+      : top1 === 'creative'
         ? [
             'Ekstrakurikuler desain grafis, fotografi, film pendek, atau majalah sekolah',
             'Tim dekorasi / dokumentasi acara sekolah',
@@ -810,7 +823,13 @@ export function buildStageGuidance(
           'Debate club, school journalism, or campus media team',
           'Community volunteering or peer mentoring',
         ]
-      : top1 === 'creative' || top1 === 'spatial'
+      : top1 === 'spatial'
+        ? [
+            'Robotics, model-making, or school engineering team',
+            'Design-and-build, product design, or architecture model competitions',
+            'Small projects assembling or fixing things at home, with supervision',
+          ]
+      : top1 === 'creative'
         ? [
             'Visual design, photography, short film, or school publication club',
             'Event creative & documentation team',

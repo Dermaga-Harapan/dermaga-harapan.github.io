@@ -224,6 +224,7 @@ export interface SpecificMajorResult {
   name: string;
   name_en?: string;
   matchScore: number;
+  matchScoreExact?: number;
 }
 
 export interface LearningPreferenceResult {
