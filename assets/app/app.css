@@ -2569,3 +2569,57 @@ html.dh-loop .dhero__bars i { transform: scaleY(0) !important; transition: none 
   .mname__knot .dh-lentera { width: 70px; }
 }
 .visi__sub { margin: 0 0 var(--sp-3); }
+
+/* the guide's practice question: the test's own card with a numbered arrow to every control */
+.demo { margin-top: 64px; }
+.demo__head { display: grid; gap: 12px; justify-items: start; max-width: 760px; margin: 0 auto 32px; }
+.demo__head h2 { margin: 0; font: 800 clamp(28px, 1.4vw + 18px, 42px)/1.1 var(--font-display); }
+.demo__lead { margin: 0; font-size: 16.5px; line-height: 1.55; }
+.demo__tasks { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; width: 100%; }
+.demo__tasks li { display: flex; gap: 12px; align-items: center; padding: 10px 14px; border: 2px solid var(--p-ink); border-radius: 14px; background: var(--paper); font-size: 15.5px; line-height: 1.4; transition: background .3s, opacity .3s; }
+.demo__tasks .tk { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--p-ink); font: 700 13px/1 var(--mono); background: var(--paper); }
+.demo__tasks li.is-now { background: var(--c-sun-l); box-shadow: var(--pop); }
+.demo__tasks li.is-done { opacity: .65; }
+.demo__tasks li.is-done .tk { background: #2f9e5b; border-color: #2f9e5b; color: #fff; font-size: 0; }
+.demo__tasks li.is-done .tk::before { content: ""; width: 10px; height: 6px; border: solid #fff; border-width: 0 0 2.5px 2.5px; transform: translateY(-2px) rotate(-45deg); }
+.demo__done { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 0; padding: 12px 16px; border-radius: 14px; border: 2px solid var(--p-ink); background: var(--c-leaf-l); font-weight: 600; width: 100%; }
+.demo__done[hidden] { display: none; }
+.demo__done .link { margin-left: auto; }
+.demo__stage { position: relative; }
+.demo__card { position: relative; max-width: 720px; margin-inline: auto; }
+.demo__card .tcards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.demo__card .qhero { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 24px; margin: 18px 0 22px; }
+.demo__card .qhero__text .qtext { font-size: clamp(22px, .8vw + 16px, 28px); }
+.demo__nav { margin-top: 24px; }
+.demo__arrows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 4; color: var(--p-ink); }
+.demo__arrows path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 6 5; }
+.demo__pins { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+.dpin, .dnote__n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--c-coral, #f26b4f); color: #fff; border: 2px solid var(--p-ink); font: 700 12px/1 var(--mono); box-shadow: 0 2px 0 var(--p-ink); }
+.dpin { position: absolute; }
+.demo__notes { list-style: none; margin: 0; padding: 0; }
+.dnote { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; line-height: 1.45; }
+.dnote__n { flex: none; }
+.dnote strong { display: block; font: 800 15.5px/1.3 var(--font-display); margin-bottom: 2px; }
+@media (min-width: 1100px) {
+  .demo__notes { position: absolute; inset: 0; pointer-events: none; }
+  .dnote { position: absolute; top: 0; }
+  .dnote--L { flex-direction: row-reverse; text-align: right; }
+}
+@media (max-width: 1099px) {
+  .demo__arrows { display: none; }
+  .demo__notes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; max-width: 720px; margin: 24px auto 0; }
+}
+@media (max-width: 639px) {
+  .demo { margin-top: 44px; }
+  .demo__notes { grid-template-columns: 1fr; }
+  .demo__card .qhero { grid-template-columns: 1fr; }
+  .demo__card .qhint { display: none; }
+}
+.demo .is-cue { position: relative; z-index: 2; animation: dh-cue 1.3s ease-in-out infinite; outline: 3px solid var(--c-coral, #f26b4f); outline-offset: 3px; }
+@keyframes dh-cue { 50% { outline-offset: 7px; outline-color: transparent; } }
+@media (prefers-reduced-motion: reduce) { .demo .is-cue { animation: none; } }
+html[data-motion="off"] .demo .is-cue { animation: none; }
+.demo__card .tcard__art { aspect-ratio: 16 / 9; }
+.demo__card .tcard.is-flipped .tcard__front .tcard__art { aspect-ratio: 16 / 9; }
+@media (min-width: 1100px) { .demo__card .qnav__hint { display: none; } .demo__card .demo__nav .btn-row { margin-left: auto; } }
+.demo__card .qtext { padding-left: 16px; }

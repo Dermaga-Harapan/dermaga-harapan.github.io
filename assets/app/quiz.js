@@ -23,13 +23,33 @@
   const icon = (n, cls = '') => { const p = (window.DH_ICON_SVG || {})[n]; return p ? `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>` : ''; };
 
   /* ---------------- the guide ---------------- */
-  const TIPS = [
-    ['Jawab Apa Adanya|Answer as you are', 'Bebas Salah|No wrong answers', 'Pilih yang paling mirip kebiasaanmu, bukan yang terdengar paling keren. Tidak ada skor benar-salah.|Pick what is closest to your habits, not what sounds coolest. There is no right-or-wrong score.', 'heart', 'coral'],
-    ['Nyalakan 30 Lampu|Light 30 lamps', 'Perjalanan|The voyage', 'Setiap jawaban menyalakan satu lampu dan memajukan kapalmu. Ada tiga pulau di sepanjang jalan.|Every answer lights a lamp and moves your ship. There are three islands along the way.', 'sailboat', 'sky'],
-    ['Tekan Huruf A–H|Press A to H', 'Cepat & Mudah|Quick and easy', 'Ketuk "Pilih" di kartunya atau tekan hurufnya di keyboard. Soal berikutnya muncul sendiri.|Tap "Choose" on a card or press its letter on the keyboard. The next question appears by itself.', 'zap', 'sun'],
-    ['Bisa Balik & Ganti|Go back and change', 'Navigasi Bebas|Free navigation', 'Tekan Kembali untuk merevisi. Soal berikutnya akan menyesuaikan pilihan barumu.|Press Back to revise. The questions ahead follow your new choice.', 'rotate-ccw', 'leaf'],
-    ['Bingung? Balik Kartunya|Unsure? Turn the card', 'Bantuan Cepat|Quick help', 'Ketuk "Apa maksudnya?" di kartu mana saja. Kartunya terbalik dan menjelaskan maksud pilihan itu dengan contoh sehari-hari.|Tap "What does it mean?" on any card. It turns over and explains the choice with an everyday example.', 'circle-help', 'teal']
-  ].map(([a, b, c, ic, col]) => [DH.b(a), DH.b(b), DH.b(c), ic, col]);
+  /* a practice question that is not counted: the same card as the test, with a numbered arrow to
+     every control and three small tasks to try (turn a card, turn it back, choose) */
+  const DEMO_Q = DH.b('Hari Minggu pagi tanpa rencana. Apa yang paling mungkin kamu lakukan?|A free Sunday morning with no plans. What are you most likely to do?');
+  const DEMO_NOTE = 'Ini soal latihan, jadi pilihanmu tidak dihitung.|This is a practice question, so your choice is not counted.';
+  const DEMO_CALM = 'Di tes asli, setiap kartu punya penjelasan seperti ini.|In the real test every card has an explanation like this.';
+  const DEMO_OPTS = [
+    ['A', 'Membaca atau menonton hal baru|Read or watch something new', 'Aku membuka buku, artikel, atau video tentang hal yang belum kuketahui.|I open a book, an article or a video about something I do not know yet.', 'Kamu senang mengisi waktu luang dengan pengetahuan baru.|You like to fill free time with new knowledge.', 'Menonton video tentang cara kerja gunung berapi sampai lupa waktu.|Watching a video on how volcanoes work and forgetting the time.'],
+    ['B', 'Membuat atau memperbaiki sesuatu|Make or fix something', 'Aku mengutak-atik barang, merakit, atau membuat karya dengan tanganku.|I tinker with things, build, or make something with my hands.', 'Kamu senang belajar sambil mencoba langsung.|You like to learn by trying things yourself.', 'Membongkar kipas angin yang macet untuk mencari tahu masalahnya.|Taking apart a jammed fan to find out what is wrong.'],
+    ['C', 'Jalan bareng teman|Hang out with friends', 'Aku mengajak teman bertemu, mengobrol, atau bermain bersama.|I ask friends to meet up, talk or play together.', 'Kamu mendapat semangat dari bertemu dan mengobrol dengan orang lain.|You get energy from meeting and talking with people.', 'Mengajak teman sekelas bersepeda lalu sarapan bersama.|Asking classmates to go cycling and have breakfast together.'],
+    ['D', 'Merapikan kamar dan rencana minggu depan|Tidy up and plan next week', 'Aku membereskan barang dan menulis apa saja yang harus kulakukan.|I tidy my things and write down what I need to do.', 'Kamu merasa tenang kalau semuanya tertata.|You feel calm when everything is in order.', 'Menulis jadwal tugas dan ulangan di papan kecil di kamar.|Writing the homework and test schedule on a small board in your room.']
+  ].map(([k, tt, full, mean, ex]) => ({ k, t: DH.b(tt), full: DH.b(full), d: { mean: DH.b(mean), ex: DH.b(ex), note: DH.b(DEMO_NOTE), calm: DH.b(DEMO_CALM) } }));
+  const NOTES = [
+    ['pause', 'Jeda|Pause', 'Berhenti dulu. Jawabanmu tersimpan, lanjutkan nanti dari beranda.|Stop for now. Your answers are kept; carry on later from the home page.'],
+    ['q', 'Soal|The question', 'Jawab apa adanya. Tidak ada jawaban benar atau salah.|Answer as you are. There are no right or wrong answers.'],
+    ['key', 'Huruf pilihan|Choice letter', 'Di laptop, tekan huruf A, B, C, dan seterusnya untuk memilih lebih cepat.|On a laptop, press A, B, C and so on to choose faster.'],
+    ['flip', 'Apa maksudnya?|What does it mean?', 'Membalik kartu. Di baliknya ada penjelasan dan contoh sehari-hari.|Turns the card over to an explanation and an everyday example.'],
+    ['pick', 'Pilih|Choose', 'Memilih jawaban ini. Soal berikutnya muncul sendiri.|Chooses this answer. The next question appears by itself.'],
+    ['track', 'Jalur kapal|Ship track', 'Setiap jawaban memajukan kapalmu. Ada 3 pulau di sepanjang jalan.|Every answer moves your ship on. There are 3 islands along the way.'],
+    ['back', 'Kembali|Back', 'Balik ke soal sebelumnya untuk mengganti jawaban.|Goes to the previous question so you can change your answer.'],
+    ['next', 'Lanjutkan|Continue', 'Pindah ke soal berikutnya. Biasanya tidak perlu diketuk.|Moves to the next question. Usually you do not need it.']
+  ].map(([id, a, c]) => [id, DH.b(a), DH.b(c)]);
+  const TASKS = [
+    ['flip', 'Ketuk <b>Apa maksudnya?</b> di salah satu kartu.|Tap <b>What does it mean?</b> on any card.'],
+    ['unflip', 'Ketuk <b>← Depan</b> untuk menutup penjelasannya.|Tap <b>← Front</b> to close the explanation.'],
+    ['pick', 'Pilih satu jawaban: ketuk <b>Pilih</b>, ketuk kartunya, atau tekan hurufnya.|Choose one answer: tap <b>Choose</b>, tap the card, or press its letter.']
+  ].map(([id, x]) => [id, DH.b(x)]);
+  const demo = { picked: null, done: new Set(), p: 0.5 / 30, sailed: false };
 
   const DEMA = () => [
     L('Halo! Aku Dema, aku temani kamu sampai pelabuhan.', 'Hi! I am Dema, and I will keep you company all the way to the port.'),
@@ -42,8 +62,8 @@
       <div class="guide-hero">
         <div class="guide-hero__text">
           <p class="eyebrow"><span class="dot" aria-hidden="true"></span>${L('Panduan Singkat · Langkah 2 dari 2', 'Quick guide · Step 2 of 2')}</p>
-          <h1>${L('5 tips sebelum <mark class="mk">berlayar</mark>', '5 tips before you <mark class="mk">set sail</mark>')}</h1>
-          <p class="lead">${L('Tes ini membaca kebiasaan, logika, dan minatmu secara bertahap, biasanya 8–12 menit. Kamu bisa jeda kapan saja.', 'The test reads your habits, logic and interests step by step, usually in 8 to 12 minutes. You can pause any time.')}</p>
+          <h1>${L('Kenali tombolnya, lalu <mark class="mk">berlayar</mark>', 'Learn the buttons, then <mark class="mk">set sail</mark>')}</h1>
+          <p class="lead">${L('Tes ini membaca kebiasaan, logika, dan minatmu, biasanya 8–12 menit. Di bawah ada satu soal latihan untuk mencoba semua tombolnya. Soal latihan tidak dihitung.', 'The test reads your habits, logic and interests, usually in 8 to 12 minutes. Below is one practice question to try every button. It is not counted.')}</p>
           <div class="panel-card who" aria-label="${L('Ringkasan profil', 'Profile summary')}">
             <div class="prog__top"><b>${esc(bio.name)}</b><span class="ready">${icon('check')}${L('Siap', 'Ready')}</span></div>
             <dl>
@@ -55,7 +75,21 @@
         </div>
         <figure class="guide-hero__art dh-guide"><p class="dh-bubble" data-dema-say aria-live="polite">${esc(DEMA()[0])}</p><button class="dema" type="button" data-dema aria-label="${L('Ketuk Dema', 'Tap Dema')}"><img class="dema__img" src="assets/art/dema/dema.png" width="480" height="480" alt="${L('Dema, burung camar bertopi pelaut dan berselendang oranye', 'Dema, a seagull in a sailor hat and an orange scarf')}"><i class="dema__spark"></i><i class="dema__spark"></i><i class="dema__spark"></i></button><span class="sticker sticker--sun">${L('8–12 menit', '8–12 min')}</span></figure>
       </div>
-      <div class="tips">${TIPS.map((tp, i) => `<div class="tip tip--${tp[4]}"><span class="tip__ic">${icon(tp[3])}</span><span class="n">0${i + 1}</span><h3>${esc(t(tp[0]))}</h3><span class="lbl">${esc(t(tp[1]))}</span><p>${esc(t(tp[2]))}</p></div>`).join('')}</div>
+      <section class="demo" aria-labelledby="demo-h">
+        <div class="demo__head">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>${L('Soal latihan · tidak dihitung', 'Practice question · not counted')}</p>
+          <h2 id="demo-h">${L('Begini cara menjawab setiap soal', 'This is how you answer each question')}</h2>
+          <p class="demo__lead">${L('Panah bernomor menunjukkan fungsi setiap tombol. Coba juga langsung di kartu latihan ini:', 'The numbered arrows show what each button does. Try them on this practice card too:')}</p>
+          <ol class="demo__tasks" aria-live="polite">${TASKS.map(([id, x], i) => `<li data-task="${id}"><span class="tk" aria-hidden="true">${i + 1}</span><span>${t(x)}</span></li>`).join('')}</ol>
+          <p class="demo__done" data-demo-done hidden>${icon('sparkles')}<span>${L('Mantap, kamu sudah siap! Lihat kapalnya maju. Di tes asli, soal berikutnya muncul sendiri.', 'Great, you are ready! See the ship move on. In the real test the next question appears by itself.')}</span><button class="link" type="button" data-demo-reset>${L('Ulangi latihan', 'Try again')}</button></p>
+        </div>
+        <div class="demo__stage">
+          <svg class="demo__arrows" aria-hidden="true"><defs><marker id="dh-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g></g></svg>
+          <div class="demo__card-slot">${demoCard()}</div>
+          <ol class="demo__notes">${NOTES.map(([id, a, c], i) => `<li class="dnote" data-for="${id}"${id === 'back' ? ' data-pref="L"' : ''}><b class="dnote__n" aria-hidden="true">${i + 1}</b><span><strong>${esc(t(a))}</strong> ${esc(t(c))}</span></li>`).join('')}</ol>
+          <div class="demo__pins" aria-hidden="true"></div>
+        </div>
+      </section>
       <div class="note note--tape" style="margin-top:40px"><span>${L('Sesi baru dicatat saat kamu klik Mulai Berlayar. Tombol Kembali tidak menghapus biodatamu.', 'A new session is recorded when you press Set sail. The Back button keeps your profile.')}</span></div>
       <div class="qnav" style="border:0">
         <a class="btn btn--secondary" href="index.html#mulai">← ${L('Kembali ke biodata', 'Back to profile')}</a>
@@ -69,6 +103,8 @@
       dema.classList.remove('is-play'); void dema.offsetWidth; dema.classList.add('is-play');
     };
     dema.addEventListener('animationend', e => { if (e.target.classList.contains('dema__img')) dema.classList.remove('is-play'); });
+    wireDemo();
+    root.querySelector('[data-demo-reset]').onclick = () => { demo.picked = null; demo.done.clear(); demo.p = 0.5 / 30; demo.sailed = false; refreshDemo(); };
     const b = root.querySelector('[data-start]');
     b.onclick = () => {
       b.disabled = true; b.innerHTML = `<span class="spin" aria-hidden="true"></span>${L('Menyiapkan Asesmen...', 'Preparing the assessment...')}`;
@@ -79,6 +115,133 @@
       }, 650);
     };
   }
+
+  /* the practice card: built from the same card() as the test */
+  function demoCard() {
+    (window.DH_OPT_ICON = window.DH_OPT_ICON || {}).demo = ['book-open', 'wrench', 'users', 'list-checks'];
+    return `<article class="qcard game demo__card" aria-label="${L('Kartu soal latihan', 'Practice question card')}">
+      <div class="qcard__top">
+        <div class="qcard__ch"><b>${L('LATIHAN', 'PRACTICE')} · ${L('TIDAK DIHITUNG', 'NOT COUNTED')}</b><span>${L('Contoh soal', 'Sample question')}</span></div>
+        <div class="qcard__tools"><button class="btn btn--secondary btn--sm" type="button" data-t="pause" data-demo="pause">${L('Jeda', 'Pause')}</button></div>
+      </div>
+      <header class="qhero">
+        <figure class="qhero__art"><img src="assets/app/harbour-pier.jpg" width="800" height="446" alt="" decoding="async"><span class="sticker sticker--sun">${L('Latihan', 'Practice')}</span></figure>
+        <div class="qhero__text">
+          <h3 class="qtext" data-t="q">${esc(t(DEMO_Q))}</h3>
+          <p class="qhint">${icon('circle-help')}<span>${L('Ketuk kartu untuk memilih. Bingung? Ketuk <b>Apa maksudnya?</b> dan kartunya berbalik.', 'Tap a card to choose it. Unsure? Tap <b>What does it mean?</b> and the card turns over.')}</span></p>
+        </div>
+      </header>
+      <div class="opts tcards" role="radiogroup" aria-label="${L('Pilihan soal latihan', 'Practice question choices')}">${DEMO_OPTS.map((o, i) => card('demo', o, demo.picked === o.k, i)).join('')}</div>
+      <div class="qnav demo__nav">
+        <div class="qtrack" aria-hidden="true" style="--p:${demo.p}"><i class="qtrack__done"></i>${[10, 23, 30].map(n => `<b class="qtrack__isle" style="--p:${n / 30}"></b>`).join('')}<span class="qtrack__ship" data-t="track">${SHIP}</span></div>
+        <p class="qnav__hint">${L('Tidak ada jawaban salah.', 'There are no wrong answers.')}</p>
+        <div class="btn-row">
+          <button class="btn btn--secondary" type="button" data-t="back" data-demo="back">← ${L('Kembali', 'Back')}</button>
+          <button class="btn btn--primary" type="button" data-t="next" data-demo="next">${L('Lanjutkan', 'Continue')}${arrow}</button>
+        </div>
+      </div>
+    </article>`;
+  }
+  function refreshDemo() {
+    const slot = root.querySelector('.demo__card-slot'); if (!slot) return;
+    slot.innerHTML = demoCard(); wireDemo();
+  }
+  function demoTask(id) { demo.done.add(id); cueDemo(); }
+  /* the next task glows on its button; the list ticks off what is done */
+  function cueDemo() {
+    root.querySelectorAll('.is-cue').forEach(x => x.classList.remove('is-cue'));
+    const now = TASKS.map(x => x[0]).find(id => !demo.done.has(id));
+    root.querySelectorAll('[data-task]').forEach(li => { li.classList.toggle('is-done', demo.done.has(li.dataset.task)); li.classList.toggle('is-now', li.dataset.task === now); });
+    const fin = root.querySelector('[data-demo-done]'); if (fin) fin.hidden = !!now;
+    const tgt = now === 'flip' ? root.querySelector('.demo [data-t="flip"]')
+      : now === 'unflip' ? root.querySelector('.demo .tcard.is-flipped [data-unflip]')
+      : now === 'pick' ? root.querySelector('.demo [data-t="pick"]') : null;
+    if (tgt) tgt.classList.add('is-cue');
+  }
+  function demoPick(k) {
+    const first = !demo.picked; demo.picked = k; DH.sfx('pick');
+    const y = window.scrollY; refreshDemo(); window.scrollTo(0, y);
+    const btn = root.querySelector(`.demo .tbtn[role="radio"][data-pick="${k}"]`); if (btn) btn.focus({ preventScroll: true });
+    demo.done.add('flip'); demo.done.add('unflip'); demoTask('pick');
+    if (first && !demo.sailed) setTimeout(() => {
+      demo.sailed = true; demo.p = 1.5 / 30;
+      const tr = root.querySelector('.demo .qtrack'); if (tr) tr.style.setProperty('--p', demo.p);
+      DH.sfx('step'); setTimeout(layoutDemo, reduced ? 0 : 950);
+    }, reduced ? 200 : 700);
+  }
+  function wireDemo() {
+    const st = root.querySelector('.demo__stage'); if (!st) return;
+    const A = st.querySelector('.tcard[data-k="A"]'), B = st.querySelector('.tcard[data-k="B"]');
+    A.querySelector('.tcard__tag b').dataset.t = 'key';
+    A.querySelector('[data-flip]').dataset.t = 'flip';
+    B.querySelector('.tcard__front [data-pick]').dataset.t = 'pick';
+    st.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => demoPick(b.dataset.pick));
+    st.querySelectorAll('[data-flip]').forEach(b => b.onclick = () => { flip(b.dataset.flip, true); demoTask('flip'); setTimeout(layoutDemo, 650); });
+    st.querySelectorAll('[data-unflip]').forEach(b => b.onclick = () => { flip(b.dataset.unflip, false); if (demo.done.has('flip')) demoTask('unflip'); setTimeout(layoutDemo, 650); });
+    st.querySelectorAll('.tcard__front').forEach(f => f.onclick = e => { if (!e.target.closest('button')) demoPick(f.closest('.tcard').dataset.k); });
+    const say = {
+      pause: L('Di tes, Jeda menyimpan jawabanmu. Kamu bisa lanjut nanti dari beranda.', 'In the test, Pause keeps your answers. You can carry on later from the home page.'),
+      back: L('Di tes, Kembali membawamu ke soal sebelumnya. Jawabannya bisa kamu ganti.', 'In the test, Back takes you to the previous question, where you can change your answer.')
+    };
+    st.querySelectorAll('[data-demo]').forEach(b => b.onclick = () => {
+      const k = b.dataset.demo;
+      if (k === 'next') DH.toast(demo.picked ? L('Di tes, Lanjutkan membuka soal berikutnya. Biasanya tidak perlu, karena soal berikutnya muncul sendiri.', 'In the test, Continue opens the next question. You rarely need it, because the next one appears by itself.') : L('Pilih satu jawaban dulu, ya.', 'Choose one answer first.'));
+      else DH.toast(say[k], 'ok');
+    });
+    cueDemo();
+    if (window.ResizeObserver) new ResizeObserver(() => layoutDemo()).observe(st.querySelector('.demo__card'));
+    requestAnimationFrame(layoutDemo);
+  }
+  /* the numbered pins sit on the controls; on a wide screen every note stands beside the card in
+     line with its control, joined to it by an arrow; narrower, the notes are a numbered list */
+  function layoutDemo() {
+    const st = root.querySelector('.demo__stage'); if (!st) return;
+    const sr = st.getBoundingClientRect(), cr = st.querySelector('.demo__card').getBoundingClientRect();
+    const wide = matchMedia('(min-width: 1100px)').matches;
+    const shown = el => el && el.getClientRects().length && !el.closest('[inert]');
+    const items = [...st.querySelectorAll('.dnote')].map((n, i) => {
+      const el = st.querySelector(`.demo__card [data-t="${n.dataset.for}"]`);
+      return { n, i, r: shown(el) ? el.getBoundingClientRect() : null };
+    });
+    st.querySelector('.demo__pins').innerHTML = items.map(it => it.r ? `<b class="dpin" style="left:${Math.round(it.r.left - sr.left - 11)}px;top:${Math.round(it.r.top - sr.top - 11)}px">${it.i + 1}</b>` : '').join('');
+    const g = st.querySelector('.demo__arrows g');
+    if (!wide) { items.forEach(it => { it.n.style.top = it.n.style.left = it.n.style.width = ''; it.n.className = 'dnote'; }); g.innerHTML = ''; st.style.minHeight = ''; return; }
+    const gap = 44, wL = cr.left - sr.left - gap, wR = sr.right - cr.right - gap;
+    const sides = { L: [], R: [] };
+    items.forEach(it => {
+      const side = it.n.dataset.pref || (it.r ? ((it.r.left + it.r.width / 2) < (cr.left + cr.width / 2) ? 'L' : 'R') : (it.n.dataset.side || 'L'));
+      it.side = side; it.n.dataset.side = side; it.n.className = 'dnote dnote--' + side;
+      it.n.style.width = (side === 'L' ? wL : wR) + 'px';
+      it.n.style.left = (side === 'L' ? 0 : cr.right - sr.left + gap) + 'px';
+      it.cy = it.r ? it.r.top + it.r.height / 2 - sr.top : +(it.n.dataset.cy || 0);
+      it.n.dataset.cy = it.cy; sides[side].push(it);
+    });
+    let bottom = 0, paths = '';
+    for (const side of ['L', 'R']) {
+      let y = 0;
+      sides[side].sort((a, b) => a.cy - b.cy).forEach(it => {
+        const h = it.n.offsetHeight, top = Math.max(y, it.cy - 16);
+        it.n.style.top = top + 'px'; y = top + h + 14; bottom = Math.max(bottom, y);
+        if (!it.r) return;
+        const x1 = side === 'L' ? wL + 8 : cr.right - sr.left + gap - 8, y1 = top + 13;
+        const x2 = side === 'L' ? it.r.left - sr.left - 16 : it.r.right - sr.left + 16, y2 = it.cy;
+        if (side === 'L' && it.r.left > cr.left + cr.width / 2) { const xb = it.r.left + it.r.width / 2 - sr.left, yb = it.r.bottom - sr.top + 14; paths += `<path d="M${x1} ${y1} C${xb - 60} ${y1} ${xb} ${yb + 50} ${xb} ${yb}" marker-end="url(#dh-ah)"/>`; return; }
+        const dx = (x2 - x1) * 0.5;
+        paths += `<path d="M${x1} ${y1} C${x1 + dx} ${y1} ${x2 - dx} ${y2} ${x2} ${y2}" marker-end="url(#dh-ah)"/>`;
+      });
+    }
+    g.innerHTML = paths;
+    st.style.minHeight = bottom > cr.height ? bottom + 'px' : '';
+  }
+  addEventListener('resize', () => { if (view === 'guide') layoutDemo(); });
+  document.addEventListener('keydown', e => {
+    const tg = e.target instanceof Element ? e.target : null;
+    if (view !== 'guide' || e.ctrlKey || e.metaKey || e.altKey || (tg && tg.closest('input, textarea, select, a, button:not([role="radio"])'))) return;
+    const st = root.querySelector('.demo__stage'); if (!st) return;
+    const r = st.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    const k = e.key.toUpperCase();
+    if (k.length === 1 && 'ABCD'.includes(k)) { e.preventDefault(); demoPick(k); }
+  });
 
   /* a new chapter: Camar pops up in the corner with the chapter's name for about two seconds */
   let popT = 0;
