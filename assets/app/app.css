@@ -2626,18 +2626,18 @@ html[data-motion="off"] .demo .is-cue { animation: none; }
 
 /* the guide's hero: a short lead and the profile as one slim boarding-pass strip */
 .guide-lead { max-width: 34em; }
-.pass { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 14px; width: 100%; max-width: 34em; padding: 12px 14px 12px 12px; border: 2px solid var(--p-ink); border-radius: 18px; background: var(--paper); box-shadow: 0 3px 0 var(--p-ink); }
-.pass__ic { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--c-sky-l); border: 2px solid var(--p-ink); color: var(--p-ink); }
-.pass__ic .ic { width: 22px; height: 22px; }
-.pass__who { margin: 0; display: grid; gap: 2px; min-width: 0; padding-left: 14px; border-left: 2px dashed color-mix(in oklab, var(--p-ink) 30%, transparent); }
-.pass__who b { font: 800 16px/1.25 var(--font-display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pass__who span { font-size: 14px; line-height: 1.35; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pass__ok { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; background: var(--c-leaf-l); border: 2px solid var(--p-ink); font: 700 13px/1 var(--font-text); color: var(--p-ink); }
-.pass__ok .ic { width: 14px; height: 14px; }
-.pass__edit { font: 600 14px/1 var(--font-text); color: var(--action); text-decoration: underline; text-underline-offset: 3px; padding: 8px 2px; }
+.gpass { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 14px; width: 100%; max-width: 34em; padding: 12px 14px 12px 12px; border: 2px solid var(--p-ink); border-radius: 18px; background: var(--paper); box-shadow: 0 3px 0 var(--p-ink); }
+.gpass__ic { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--c-sky-l); border: 2px solid var(--p-ink); color: var(--p-ink); }
+.gpass__ic .ic { width: 22px; height: 22px; }
+.gpass__who { margin: 0; display: grid; gap: 2px; min-width: 0; padding-left: 14px; border-left: 2px dashed color-mix(in oklab, var(--p-ink) 30%, transparent); }
+.gpass__who b { font: 800 16px/1.25 var(--font-display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gpass__who span { font-size: 14px; line-height: 1.35; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gpass__ok { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; background: var(--c-leaf-l); border: 2px solid var(--p-ink); font: 700 13px/1 var(--font-text); color: var(--p-ink); }
+.gpass__ok .ic { width: 14px; height: 14px; }
+.gpass__edit { font: 600 14px/1 var(--font-text); color: var(--action); text-decoration: underline; text-underline-offset: 3px; padding: 8px 2px; }
 @media (max-width: 479px) {
-  .pass { grid-template-columns: auto minmax(0, 1fr) auto; }
-  .pass__ok { display: none; }
+  .gpass { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .gpass__ok { display: none; }
 }
 
 /* the practice section starts as its own centred block under a dashed line */
@@ -2646,7 +2646,7 @@ html[data-motion="off"] .demo .is-cue { animation: none; }
 .demo__tasks { max-width: 620px; text-align: left; }
 .demo__done { max-width: 620px; text-align: left; }
 @media (max-width: 639px) { .demo { margin-top: 48px; padding-top: 40px; } .demo__head { justify-items: start; text-align: left; } }
-.pass__who span { white-space: normal; overflow: visible; }
+.gpass__who span { white-space: normal; overflow: visible; }
 
 /* v100: campus directory (section 04) and matching campuses in the search results */
 .results--kampus { margin-top: var(--sp-7) !important; background: var(--c-sky-l) !important; }
