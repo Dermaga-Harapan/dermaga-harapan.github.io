@@ -28,37 +28,37 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
   // ==========================================
   snpmb_portal: {
     title: "Portal Resmi SNPMB BPPP Kemendikbudristek",
-    uri: "https://snpmb.bppp.kemdikbud.go.id/",
+    uri: "https://snpmb.id/",
     category: "Seleksi Nasional",
     description: "Pusat registrasi akun SNPMB siswa, verifikasi nilai rapor PDSS, dan pendaftaran UTBK.",
-    domain: "snpmb.bppp.kemdikbud.go.id",
+    domain: "snpmb.id",
     isOfficial: true,
     subpageType: "portal",
   },
   snpmb_jadwal: {
     title: "Linimasa Resmi Jadwal SNBP & SNBT 2026",
-    uri: "https://snpmb.bppp.kemdikbud.go.id/jadwal-snpmb/",
+    uri: "https://snpmb.id/",
     category: "Halaman Jadwal Resmi",
     description: "Kalender lengkap pendaftaran SNBP (Prestasi), registrasi UTBK, dan pengunduhan sertifikat skor.",
-    domain: "snpmb.bppp.kemdikbud.go.id",
+    domain: "snpmb.id",
     isOfficial: true,
     subpageType: "jadwal",
   },
   snpmb_kuota: {
     title: "Pengumuman Kuota Sekolah & Siswa Eligible SNBP",
-    uri: "https://snpmb.bppp.kemdikbud.go.id/kuota-sekolah/",
+    uri: "https://snpmb.id/",
     category: "Daya Tampung Nasional",
     description: "Cek kuota akreditasi sekolah (Akreditasi A: 40%, B: 25%) dan status keabsahan PDSS.",
-    domain: "snpmb.bppp.kemdikbud.go.id",
+    domain: "snpmb.id",
     isOfficial: true,
     subpageType: "dayatampung",
   },
   pddikti: {
     title: "Pangkalan Data Pendidikan Tinggi (PDDikti Kemdikbud)",
-    uri: "https://pddikti.kemdikbud.go.id/",
+    uri: "https://pddikti.kemdiktisaintek.go.id/",
     category: "Basis Data Akreditasi",
     description: "Cek akreditasi resmi program studi, profil kampus, dan rasio dosen-mahasiswa se-Indonesia.",
-    domain: "pddikti.kemdikbud.go.id",
+    domain: "pddikti.kemdiktisaintek.go.id",
     isOfficial: true,
     subpageType: "portal",
   },
@@ -68,37 +68,37 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
   // ==========================================
   kipk_portal: {
     title: "Portal Pendaftaran KIP Kuliah 2026",
-    uri: "https://kip-kuliah.kemdikbud.go.id/",
+    uri: "https://kip-kuliah.kemdiktisaintek.go.id/",
     category: "Beasiswa Pemerintah",
     description: "Pendaftaran pembebasan biaya kuliah 100% dan bantuan uang saku bulanan dari Kemendikbudristek.",
-    domain: "kip-kuliah.kemdikbud.go.id",
+    domain: "kip-kuliah.kemdiktisaintek.go.id",
     isOfficial: true,
     subpageType: "beasiswa",
   },
   kipk_panduan: {
     title: "Jadwal & Panduan Pendaftaran KIP Kuliah 2026",
-    uri: "https://kip-kuliah.kemdikbud.go.id/panduan",
+    uri: "https://kip-kuliah.kemdiktisaintek.go.id/",
     category: "Halaman Jadwal Beasiswa",
     description: "Alur registrasi akun siswa baru dan tata cara sinkronisasi nomor KIP Kuliah di portal SNPMB.",
-    domain: "kip-kuliah.kemdikbud.go.id",
+    domain: "kip-kuliah.kemdiktisaintek.go.id",
     isOfficial: true,
     subpageType: "jadwal",
   },
   kipk_syarat: {
     title: "Kriteria & Syarat Kelayakan Ekonomi KIP Kuliah",
-    uri: "https://kip-kuliah.kemdikbud.go.id/syarat-pendaftaran",
+    uri: "https://kip-kuliah.kemdiktisaintek.go.id/",
     category: "Halaman Syarat Beasiswa",
     description: "Ketentuan penerima DTKS Kemensos, desil 1-3 P3KE, dan batas pendapatan kotor orang tua.",
-    domain: "kip-kuliah.kemdikbud.go.id",
+    domain: "kip-kuliah.kemdiktisaintek.go.id",
     isOfficial: true,
     subpageType: "beasiswa",
   },
   beasiswa_unggulan: {
     title: "Portal Resmi Beasiswa Unggulan Kemendikbud",
-    uri: "https://beasiswaunggulan.kemdikbud.go.id/",
+    uri: "https://beasiswa.kemdiktisaintek.go.id/",
     category: "Beasiswa Pemerintah",
     description: "Beasiswa penuh biaya kuliah S1 untuk mahasiswa baru berprestasi nasional/internasional.",
-    domain: "beasiswaunggulan.kemdikbud.go.id",
+    domain: "beasiswa.kemdiktisaintek.go.id",
     isOfficial: true,
     subpageType: "beasiswa",
   },
@@ -113,7 +113,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
   },
   tanoto: {
     title: "Program TELADAN Tanoto Foundation",
-    uri: "https://tanotofoundation.org/id/teladan/",
+    uri: "https://www.tanotofoundation.org/id/initiative/teladan/",
     category: "Beasiswa Mitra",
     description: "Beasiswa penuh UKT, tunjangan bulanan, dan program kepemimpinan berjangka di universitas mitra.",
     domain: "tanotofoundation.org",
@@ -122,7 +122,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
   },
   bca: {
     title: "Portal Beasiswa BCA Finance Peduli",
-    uri: "https://bcafinance.co.id/beasiswa/",
+    uri: "https://www.bcafinance.co.id/",
     category: "Beasiswa Mitra",
     description: "Bantuan pembiayaan semesteran dan persiapan karier dari BCA Finance.",
     domain: "bcafinance.co.id",
@@ -144,28 +144,28 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
   // ==========================================
   ui_jadwal: {
     title: "Jadwal Pendaftaran Seleksi Mandiri SIMAK UI 2026",
-    uri: "https://penerimaan.ui.ac.id/id/period/index/",
+    uri: "https://enrollment.ui.ac.id/",
     category: "Halaman Jadwal Seleksi",
     description: "Kalender resmi pembukaan pendaftaran SIMAK UI, PPKB, dan Talent Scouting.",
-    domain: "penerimaan.ui.ac.id",
+    domain: "enrollment.ui.ac.id",
     isOfficial: true,
     subpageType: "jadwal",
   },
   ui_ukt: {
     title: "Rincian Biaya UKT Jalur Mandiri & Nasional UI",
-    uri: "https://penerimaan.ui.ac.id/page/biaya-pendidikan",
+    uri: "https://enrollment.ui.ac.id/",
     category: "Halaman Biaya UKT",
     description: "Tabel nominal UKT Golongan 1 s.d. 11 dan skema Iuran Pengembangan Institusi (IPI) SIMAK UI.",
-    domain: "penerimaan.ui.ac.id",
+    domain: "enrollment.ui.ac.id",
     isOfficial: true,
     subpageType: "ukt",
   },
   ui_mandiri: {
     title: "Pusat Penerimaan Mahasiswa Baru SIMAK UI",
-    uri: "https://penerimaan.ui.ac.id/",
+    uri: "https://enrollment.ui.ac.id/",
     category: "Admisi Kampus",
     description: "Portal pendaftaran online resmi program Sarjana dan Vokasi Universitas Indonesia.",
-    domain: "penerimaan.ui.ac.id",
+    domain: "enrollment.ui.ac.id",
     isOfficial: true,
     subpageType: "mandiri",
   },
@@ -224,7 +224,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
   // ==========================================
   ugm_jadwal: {
     title: "Jadwal Pendaftaran Seleksi Mandiri UM-UGM CBT 2026",
-    uri: "https://um.ugm.ac.id/jadwal-kegiatan/",
+    uri: "https://um.ugm.ac.id/",
     category: "Halaman Jadwal Seleksi",
     description: "Jadwal pelaksanaan Ujian Mandiri Komputer (UM UGM CBT) di Yogyakarta, Jakarta, dan kota mitra.",
     domain: "um.ugm.ac.id",
@@ -233,7 +233,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
   },
   ugm_ukt: {
     title: "Biaya UKT Jalur Mandiri & Pendidikan Unggul UGM",
-    uri: "https://um.ugm.ac.id/biaya-pendidikan/",
+    uri: "https://um.ugm.ac.id/",
     category: "Halaman Biaya UKT",
     description: "Besaran UKT Pendidikan Unggul Bersubsidi 100%, 75%, 50%, dan 25% Universitas Gadjah Mada.",
     domain: "um.ugm.ac.id",
@@ -242,7 +242,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
   },
   ugm_dayatampung: {
     title: "Daya Tampung & Kuota Jurusan UGM 2026",
-    uri: "https://um.ugm.ac.id/daya-tampung/",
+    uri: "https://um.ugm.ac.id/",
     category: "Halaman Daya Tampung",
     description: "Keketatan dan kuota kursi program Sarjana dan Sarjana Terapan Sekolah Vokasi UGM.",
     domain: "um.ugm.ac.id",
@@ -295,7 +295,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
   // ==========================================
   its_jadwal: {
     title: "Jadwal Pendaftaran Seleksi Mandiri ITS Surabaya 2026",
-    uri: "https://admission.its.ac.id/sarjana/seleksi-mandiri/",
+    uri: "https://admission.its.ac.id/",
     category: "Halaman Jadwal Seleksi",
     description: "Jadwal pendaftaran Seleksi Mandiri Beasiswa, Mandiri Prestasi, dan Kemitraan ITS.",
     domain: "admission.its.ac.id",
@@ -304,7 +304,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
   },
   its_ukt: {
     title: "Biaya UKT Jalur Mandiri & Sumbangan SPI ITS",
-    uri: "https://admission.its.ac.id/biaya-pendidikan/",
+    uri: "https://admission.its.ac.id/",
     category: "Halaman Biaya UKT",
     description: "Struktur nominal UKT per semester dan Sumbangan Pengembangan Institusi (SPI) ITS Surabaya.",
     domain: "admission.its.ac.id",
@@ -326,7 +326,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
   // ==========================================
   unair_jadwal: {
     title: "Jadwal Pendaftaran Seleksi Mandiri PPMB Unair 2026",
-    uri: "https://ppmb.unair.ac.id/jadwal-seleksi/",
+    uri: "https://ppmb.unair.ac.id/",
     category: "Halaman Jadwal Seleksi",
     description: "Jadwal pendaftaran Seleksi Mandiri Prestasi, UTBK Plus, dan Ujian Tulis Mandiri Unair.",
     domain: "ppmb.unair.ac.id",
@@ -335,7 +335,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
   },
   unair_ukt: {
     title: "Biaya UKT Jalur Mandiri & UKA Universitas Airlangga",
-    uri: "https://ppmb.unair.ac.id/biaya-pendidikan/",
+    uri: "https://ppmb.unair.ac.id/",
     category: "Halaman Biaya UKT",
     description: "Tarif UKT semesteran dan Uang Kuliah Awal (UKA) Kedokteran, Farmasi, dan Bisnis Unair.",
     domain: "ppmb.unair.ac.id",
@@ -357,7 +357,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
   // ==========================================
   undip_jadwal: {
     title: "Jadwal Pendaftaran Ujian Mandiri (UM) Undip 2026",
-    uri: "https://pmb.undip.ac.id/jalur-sarjana/",
+    uri: "https://pmb.undip.ac.id/",
     category: "Halaman Jadwal Seleksi",
     description: "Jadwal pembukaan pendaftaran UM Undip Semarang, ujian online, dan pengumuman.",
     domain: "pmb.undip.ac.id",
@@ -423,7 +423,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
   // ==========================================
   uns_jadwal: {
     title: "Jadwal Pendaftaran Seleksi Mandiri SPMB UNS 2026",
-    uri: "https://spmb.uns.ac.id/jadwal-seleksi/",
+    uri: "https://spmb.uns.ac.id/",
     category: "Halaman Jadwal Seleksi",
     description: "Linimasa Seleksi Mandiri Jalur Ujian (SMJU) dan Jalur Prestasi UNS Solo.",
     domain: "spmb.uns.ac.id",
@@ -432,7 +432,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
   },
   uns_ukt: {
     title: "Biaya UKT Jalur Mandiri & SPI UNS Solo",
-    uri: "https://spmb.uns.ac.id/biaya-pendidikan/",
+    uri: "https://spmb.uns.ac.id/",
     category: "Halaman Biaya UKT",
     description: "Tabel golongan UKT dan Sumbangan Pengembangan Institusi SPMB Universitas Sebelas Maret.",
     domain: "spmb.uns.ac.id",
@@ -502,7 +502,7 @@ export function buildTargetedSearchQuery(
   let univName = "";
   if (q.includes("ui") || q.includes("simak") || q.includes("universitas indonesia")) {
     univName = "Universitas Indonesia (UI)";
-    domains.push("penerimaan.ui.ac.id", "ui.ac.id");
+    domains.push("enrollment.ui.ac.id", "ui.ac.id");
   } else if (q.includes("itb") || q.includes("stei") || q.includes("sm-itb") || q.includes("institut teknologi bandung")) {
     univName = "Institut Teknologi Bandung (ITB)";
     domains.push("admission.itb.ac.id", "itb.ac.id");
@@ -546,11 +546,11 @@ export function buildTargetedSearchQuery(
     specificStructuredQuery = q.includes("kip")
       ? `jadwal dan syarat pendaftaran KIP Kuliah 2026 Kemendikbudristek`
       : `syarat dan jadwal pendaftaran beasiswa kuliah 2026`;
-    domains.push("kip-kuliah.kemdikbud.go.id", "beasiswaunggulan.kemdikbud.go.id", "djarumbeasiswaplus.org", "tanotofoundation.org");
+    domains.push("kip-kuliah.kemdiktisaintek.go.id", "beasiswa.kemdiktisaintek.go.id", "djarumbeasiswaplus.org", "tanotofoundation.org");
     filterLabel = "Portal Beasiswa Resmi";
   } else if (q.includes("snbp") || q.includes("snbt") || q.includes("utbk") || databaseFilter === "snpmb") {
     specificStructuredQuery = `jadwal pendaftaran seleksi SNBP SNBT 2026 portal SNPMB BPPP Kemendikbud`;
-    domains.push("snpmb.bppp.kemdikbud.go.id", "pddikti.kemdikbud.go.id");
+    domains.push("snpmb.id", "pddikti.kemdiktisaintek.go.id");
     filterLabel = "Basis Data SNPMB 2026";
   }
 
@@ -762,14 +762,14 @@ Universitas Indonesia menerapkan sistem Biaya Operasional Pendidikan (BOP) berke
 • Golongan 6 s.d. 11 (Tertinggi): Rp 10.000.000 s.d. Rp 20.000.000 per semester (khusus Kedokteran dan Teknik untuk penanggung biaya berpenghasilan tinggi).
 
 3. Tautan Langsung ke Halaman Relevan:
-• Halaman Rincian Biaya Pendidikan & UKT UI: https://penerimaan.ui.ac.id/page/biaya-pendidikan
-• Halaman Pendaftaran SIMAK UI: https://penerimaan.ui.ac.id/`
+• Halaman Rincian Biaya Pendidikan & UKT UI: https://enrollment.ui.ac.id/
+• Halaman Pendaftaran SIMAK UI: https://enrollment.ui.ac.id/`
       : `INFORMASI PRESISI JADWAL PENDAFTARAN SELEKSI UNIVERSITAS INDONESIA (SIMAK UI 2026)
 
 Jadwal resmi seleksi penerimaan mahasiswa baru Universitas Indonesia diselenggarakan melalui 3 tahapan:
 
 1. Linimasa Seleksi Mandiri SIMAK UI 2026:
-• Registrasi Akun SIMAK UI: Dibuka Mei hingga pertengahan Juni di portal penerimaan.ui.ac.id.
+• Registrasi Akun SIMAK UI: Dibuka Mei hingga pertengahan Juni di portal enrollment.ui.ac.id.
 • Ujian Tertulis Daring (Online Test): Pertengahan Juni s.d. Awal Juli.
 • Pengumuman Hasil Kelulusan Resmi: Akhir Juli.
 
@@ -778,8 +778,8 @@ Jadwal resmi seleksi penerimaan mahasiswa baru Universitas Indonesia diselenggar
 • Talent Scouting (Kelas Internasional): Terbuka bagi siswa berprestasi dengan sertifikat bahasa Inggris (TOEFL/IELTS).
 
 3. Tautan Langsung ke Halaman Relevan:
-• Halaman Kalender Jadwal Seleksi UI 2026: https://penerimaan.ui.ac.id/id/period/index/
-• Portal Pendaftaran SIMAK UI: https://penerimaan.ui.ac.id/`;
+• Halaman Kalender Jadwal Seleksi UI 2026: https://enrollment.ui.ac.id/
+• Portal Pendaftaran SIMAK UI: https://enrollment.ui.ac.id/`;
 
     return {
       success: true,
@@ -858,8 +858,8 @@ Universitas Gadjah Mada menerapkan kebijakan UKT Pendidikan Unggul:
 • UKT Pendidikan Unggul (Penuh): Rp 7.500.000 s.d. Rp 24.700.000 per semester (disesuaikan dengan klaster keilmuan dan kemampuan finansial orang tua).
 
 2. Tautan Langsung ke Halaman Relevan:
-• Halaman Khusus Biaya Pendidikan & UKT UGM: https://um.ugm.ac.id/biaya-pendidikan/
-• Halaman Pendaftaran UM-UGM CBT: https://um.ugm.ac.id/jadwal-kegiatan/`
+• Halaman Khusus Biaya Pendidikan & UKT UGM: https://um.ugm.ac.id/
+• Halaman Pendaftaran UM-UGM CBT: https://um.ugm.ac.id/`
       : `INFORMASI PRESISI JADWAL PENDAFTARAN SELEKSI UNIVERSITAS GADJAH MADA (UM-UGM 2026)
 
 Jadwal resmi Seleksi Mandiri Ujian Tulis Berbasis Komputer (UM-UGM CBT):
@@ -870,8 +870,8 @@ Jadwal resmi Seleksi Mandiri Ujian Tulis Berbasis Komputer (UM-UGM CBT):
 • Pengumuman Hasil Seleksi Mandiri: Minggu kedua Juli.
 
 2. Tautan Langsung ke Halaman Relevan:
-• Halaman Kalender Jadwal Seleksi UM-UGM CBT: https://um.ugm.ac.id/jadwal-kegiatan/
-• Halaman Kuota & Daya Tampung Program Studi UGM: https://um.ugm.ac.id/daya-tampung/`;
+• Halaman Kalender Jadwal Seleksi UM-UGM CBT: https://um.ugm.ac.id/
+• Halaman Kuota & Daya Tampung Program Studi UGM: https://um.ugm.ac.id/`;
 
     return {
       success: true,
@@ -903,9 +903,9 @@ Informasi jadwal pendaftaran dan biaya kuliah diatur resmi oleh panitia seleksi 
 • Pemegang KIP Kuliah terverifikasi bebas biaya kuliah 100% dan bebas biaya tes UTBK.
 
 3. Tautan Langsung ke Halaman Relevan:
-• Halaman Jadwal Resmi SNPMB Kemendikbud: https://snpmb.bppp.kemdikbud.go.id/jadwal-snpmb/
-• Portal Pendaftaran KIP Kuliah 2026: https://kip-kuliah.kemdikbud.go.id/
-• Pangkalan Data Pendidikan Tinggi (PDDikti): https://pddikti.kemdikbud.go.id/`;
+• Halaman Jadwal Resmi SNPMB Kemendikbud: https://snpmb.id/
+• Portal Pendaftaran KIP Kuliah 2026: https://kip-kuliah.kemdiktisaintek.go.id/
+• Pangkalan Data Pendidikan Tinggi (PDDikti): https://pddikti.kemdiktisaintek.go.id/`;
 
   return {
     success: true,

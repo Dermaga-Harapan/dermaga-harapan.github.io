@@ -2647,3 +2647,28 @@ html[data-motion="off"] .demo .is-cue { animation: none; }
 .demo__done { max-width: 620px; text-align: left; }
 @media (max-width: 639px) { .demo { margin-top: 48px; padding-top: 40px; } .demo__head { justify-items: start; text-align: left; } }
 .pass__who span { white-space: normal; overflow: visible; }
+
+/* v100: campus directory (section 04) and matching campuses in the search results */
+.results--kampus { margin-top: var(--sp-7) !important; background: var(--c-sky-l) !important; }
+.kdir__controls { display: grid; gap: 12px; margin-top: 18px; }
+.kdir__controls .search__box { max-width: 640px; }
+.kdir__note { margin: 18px 0 0; }
+.results__sub { font: 700 15px/1.3 var(--font-text); margin: 4px 0 12px; }
+.results__sub ~ .linkcards { margin-bottom: 4px; }
+.kcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.kcard { display: flex; flex-direction: column; gap: 6px; padding: 16px 16px 14px; background: var(--paper); border: 2px solid var(--p-ink); border-radius: 18px; box-shadow: 3px 3px 0 var(--p-ink); min-width: 0; }
+.kcard__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.kcard__top b { font: 700 13px/1.2 var(--mono, monospace); color: var(--p-ink); text-align: right; overflow-wrap: anywhere; }
+.kcard__tag { display: inline-block; padding: 3px 10px; border: 1.5px solid var(--p-ink); border-radius: 999px; font: 700 12px/1.3 var(--font-text); background: var(--c-sun-l); white-space: nowrap; }
+.kcard__tag--ptn, .kcard__tag--seni { background: var(--c-sun-l); }
+.kcard__tag--poltek, .kcard__tag--akn { background: var(--c-leaf-l); }
+.kcard__tag--ptkin, .kcard__tag--agama { background: var(--c-sky-l); }
+.kcard__tag--pts { background: var(--c-coral-l); }
+.kcard__tag--dinas, .kcard__tag--akad { background: var(--bg); }
+.kcard h3 { margin: 4px 0 0; font: 600 17px/1.3 var(--font-display); overflow-wrap: anywhere; }
+.kcard p { margin: 0; font-size: 14px; line-height: 1.45; }
+.kcard__old, .kcard__where { color: var(--muted); }
+.kcard__route { font-size: 13px !important; font-weight: 600; color: var(--c-coral-d); }
+.kcard__links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
+@media (max-width: 1023px) { .kcards { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 639px) { .kcards { grid-template-columns: 1fr; } }

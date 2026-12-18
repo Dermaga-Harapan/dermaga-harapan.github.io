@@ -6,6 +6,31 @@
   const root = document.querySelector('[data-app]');
   const TL = window.DH_TIMELINE, PORTALS = window.DH_PORTALS;
   let filter = 'all', query = '', searched = null, searching = false, copied = null;
+  /* the campus directory: every campus in assets/data/kampus.js, searchable by name, abbreviation, old name, city or province */
+  const KAMPUS = window.DH_KAMPUS || [];
+  let dq = '', dg = 'all', dn = 24;
+  const GROUPS = () => ({ all: L('Semua', 'All'), ptn: L('Universitas negeri', 'State universities'), poltek: L('Politeknik negeri', 'State polytechnics'), seni: L('Seni negeri', 'State arts'), ptkin: L('Islam negeri', 'State Islamic'), agama: L('Keagamaan lain', 'Other faiths'), pts: L('Swasta', 'Private'), dinas: L('Kedinasan & akademi', 'Civil-service & academies') });
+  const inGroup = (c, g) => g === 'all' || c.g === g || (g === 'poltek' && c.g === 'akn') || (g === 'dinas' && c.g === 'akad');
+  const ROUTE = { ptn: 'SNBP · SNBT · ' + 'Mandiri', poltek: 'SNBP · SNBT · SM-KPN', seni: 'SNBP · SNBT · Mandiri', ptkin: 'SPAN-PTKIN · UM-PTKIN · SNBP · SNBT' };
+  const route = c => ROUTE[c.g] || (c.g === 'akad' ? L('Rekrutmen TNI/Polri', 'Military/police recruitment') : c.g === 'dinas' ? L('Seleksi kedinasan', 'Civil-service selection') : L('Seleksi kampus sendiri', 'Own admissions'));
+  const fold = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const STOP = new Set('jadwal biaya ukt pendaftaran daftar pmb spmb kampus kuliah seleksi mandiri masuk website web situs link tautan info informasi admisi penerimaan resmi 2026 2027 di dan ke yang tes ujian'.split(' '));
+  const ORDER = ['ptn', 'poltek', 'seni', 'akn', 'ptkin', 'agama', 'pts', 'dinas', 'akad'];
+  KAMPUS.sort((a, b) => ORDER.indexOf(a.g) - ORDER.indexOf(b.g) || a.n.localeCompare(b.n, 'id'));
+  KAMPUS.forEach(c => { c._s = fold(c.s).replace(/ /g, ''); c._w = (' ' + fold([c.n, c.s, c.a, c.k, c.p].join(' ')) + ' '); });
+  function findCampus(q, g = 'all') {
+    const words = fold(q).split(' ').filter(w => w && !STOP.has(w));
+    const list = KAMPUS.filter(c => inGroup(c, g));
+    if (!words.length) return list;
+    const whole = words.join('');
+    return list.map(c => {
+      if (!words.every(w => c._w.includes(' ' + w))) return null;
+      return [c, c._s === whole ? 3 : c._s.startsWith(whole) ? 2 : 1];
+    }).filter(Boolean).sort((a, b) => b[1] - a[1]).filter((x, _, arr) => arr[0][1] < 3 || x[1] === 3).map(x => x[0]);
+  }
+  const campusCard = c => `<article class="kcard"><div class="kcard__top"><span class="kcard__tag kcard__tag--${c.g}">${esc(GROUPS()[c.g === 'akn' ? 'poltek' : c.g === 'akad' ? 'dinas' : c.g])}</span>${c.s ? `<b>${esc(c.s)}</b>` : ''}</div>
+    <h3>${esc(c.n)}</h3>${c.a ? `<p class="kcard__old">${L('Dulu', 'Formerly')}: ${esc(c.a)}</p>` : ''}<p class="kcard__where">${esc([c.k, c.p].filter(Boolean).join(', ') || L('Beberapa kota', 'Several cities'))}</p><p class="kcard__route">${esc(route(c))}</p>
+    <div class="kcard__links">${c.d ? `<a class="btn btn--primary btn--sm" href="${esc(c.d)}" target="_blank" rel="noopener">${L('Pendaftaran', 'Admissions')}</a>` : ''}${c.w ? `<a class="btn btn--secondary btn--sm" href="${esc(c.w)}" target="_blank" rel="noopener">${L('Situs resmi', 'Official site')}</a>` : ''}</div></article>`;
   const CATS = () => ({ all: L(`Semua Linimasa & Kabar (${TL.length})`, `All timeline & news (${TL.length})`), ptn: L('Jadwal Seleksi PTN', 'State university admissions'), bea: L('Peluang Beasiswa', 'Scholarships'), news: L('Kabar & Tips Kampus', 'Campus news & tips') });
   const norm = s => String(s).toLowerCase();
 
@@ -24,6 +49,9 @@
       try { const r = await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query: q, category: 'all', q, lang: DH.lang }) }); if (r.ok) { const j = await r.json(); res = { q, links: (j.directLinks || j.sources || j.links || []).map(toLink), text: clean(j.text) }; } } catch {}
     }
     if (!res) { await new Promise(r => setTimeout(r, 450)); res = curated(q); }
+    res.campus = findCampus(q).slice(0, 6);
+    if (res.campus.length && res.campus.length < KAMPUS.length) { const bare = u => String(u).replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, ''); const seen = new Set(res.campus.flatMap(c => [c.w, c.d].filter(Boolean).map(bare))); res.links = res.links.filter(l => !seen.has(bare(l.url))); }
+    else res.campus = [];
     searching = false; searched = res; paint();
     document.getElementById('search-results')?.focus();
   }
@@ -56,9 +84,10 @@
       </div>
       ${searching ? `<div class="results"><p class="state state--load"><span class="spin" aria-hidden="true"></span>${L('Mencari tautan resmi...', 'Looking for official links...')}</p></div>` : ''}
       ${searched ? `<section class="results" id="search-results" tabindex="-1" aria-labelledby="res-h"><div class="results__head"><h2 id="res-h">${L(`Tautan Resmi Terkait: '${esc(searched.q)}'`, `Related official links: '${esc(searched.q)}'`)}</h2><button class="btn btn--secondary btn--sm" type="button" data-close-res>✕ ${L('Tutup Hasil', 'Close results')}</button></div>
+        ${searched.campus.length ? `<h3 class="results__sub">${L('Kampus yang cocok', 'Matching campuses')}</h3><div class="kcards">${searched.campus.map(campusCard).join('')}</div>${searched.links.length ? `<h3 class="results__sub">${L('Tautan resmi lainnya', 'Other official links')}</h3>` : ''}` : ''}
         ${searched.links.length ? `<div class="linkcards">${searched.links.map((l, i) => `<article class="linkcard"><div class="meta"><span>${esc(l.cat)}</span><span class="dom">${esc(domain(l.url))}</span></div><h3>${esc(l.title)}</h3><p>${esc(l.desc)}</p>
           <div class="btn-row"><a class="btn btn--secondary btn--sm" href="${esc(l.url)}" target="_blank" rel="noopener">${L('Buka Halaman Langsung', 'Open the page')}</a><button class="btn btn--secondary btn--sm" type="button" data-copy="${i}">${copied === i ? L('Tersalin', 'Copied') : L('Salin', 'Copy')}</button></div></article>`).join('')}</div>`
-        : `<div class="answer">${esc(searched.text)}</div>`}</section>` : ''}
+        : searched.campus.length ? '' : `<div class="answer">${esc(searched.text)}</div>`}</section>` : ''}
       <section class="results results--tl" aria-labelledby="tl-h">
         <div class="results__head"><div><p class="slate"><span class="slate__n">02</span><span>${L('Jadwal pelayaran', 'Sailing schedule')}</span></p><h2 id="tl-h">${esc(titles[filter])}</h2></div><span class="t-small muted" role="status">${L(`Menampilkan ${items.length} agenda`, `Showing ${items.length} ${items.length === 1 ? 'item' : 'items'}`)}</span></div>
         ${items.length ? `<ol class="timeline">${items.map(it => `<li class="tl"><article class="tl__card">
@@ -71,12 +100,31 @@
       <section class="results results--dir" aria-labelledby="dir-h">
         <div class="results__head"><div><p class="slate"><span class="slate__n">03</span><span>${L('Pelabuhan resmi', 'Official harbours')}</span></p><h2 id="dir-h">${L('Direktori Cepat Portal Resmi Kampus & Seleksi', 'Quick directory of official campus and admission portals')}</h2><p class="muted" style="margin:6px 0 0">${L('Langsung ke situs penerimaan resmi, tanpa perantara.', 'Straight to the official admission sites, no middlemen.')}</p></div></div>
         <div class="portals">${PORTALS.map(p => `<a class="portal" href="${esc(p.url)}" target="_blank" rel="noopener"><b>${esc(p.ab)}</b><span>${esc(p.name)}</span><small>${esc(t(p.desc))}</small></a>`).join('')}</div>
-      </section>`;
+      </section>
+      ${KAMPUS.length ? dirSection() : ''}`;
     wire();
-    if (active === 'cq') { const i = document.getElementById('cq'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+    if (active === 'cq' || active === 'dq') { const i = document.getElementById(active); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+  }
+
+  function dirSection() {
+    const all = findCampus(dq, dg), shown = all.slice(0, dn);
+    return `<section class="results results--kampus" id="direktori" aria-labelledby="kd-h">
+        <div class="results__head"><div><p class="slate"><span class="slate__n">04</span><span>${L('Semua dermaga', 'Every harbour')}</span></p><h2 id="kd-h">${L(`Direktori ${KAMPUS.length} Kampus di Indonesia`, `Directory of ${KAMPUS.length} campuses in Indonesia`)}</h2><p class="muted" style="margin:6px 0 0">${L('Kampus negeri, politeknik, kampus Islam negeri, kampus swasta besar, sampai sekolah kedinasan. Cari nama, singkatan, kota atau provinsi.', 'State and private universities, polytechnics, Islamic universities and civil-service schools. Search by name, abbreviation, city or province.')}</p></div></div>
+        <div class="kdir__controls"><div class="search__box"><label class="sr-only" for="dq">${L('Cari kampus', 'Search campuses')}</label><input id="dq" value="${esc(dq)}" autocomplete="off" placeholder="${L('Contoh: Unhas, politeknik Bandung, Makassar, Papua', 'For example: Unhas, polytechnic Bandung, Makassar, Papua')}">${dq ? `<button type="button" class="search__clear" data-dclear aria-label="${L('Hapus kata kunci', 'Clear the search')}">✕</button>` : ''}</div>
+        <div class="filters" role="group" aria-label="${L('Jenis kampus', 'Campus type')}">${Object.entries(GROUPS()).map(([k, v]) => `<button type="button" data-dgroup="${k}" aria-pressed="${dg === k}">${esc(v)}</button>`).join('')}</div></div>
+        <p class="t-small muted" role="status" style="margin:14px 0">${L(`${all.length} kampus ditemukan`, `${all.length} ${all.length === 1 ? 'campus' : 'campuses'} found`)}</p>
+        ${shown.length ? `<div class="kcards">${shown.map(campusCard).join('')}</div>${all.length > shown.length ? `<p style="margin:18px 0 0;text-align:center"><button class="btn btn--secondary" type="button" data-dmore>${L(`Tampilkan lebih banyak (${all.length - shown.length} lagi)`, `Show more (${all.length - shown.length} left)`)}</button></p>` : ''}`
+        : `<div class="empty"><h3>${L('Kampus belum ada di direktori', 'No campus found')}</h3><p class="muted">${L('Coba singkatan atau nama kotanya. Kalau kampusmu belum ada, cek datanya di PDDikti.', 'Try its abbreviation or city. If your campus is missing, look it up on PDDikti.')}</p><a class="btn btn--secondary" href="https://pddikti.kemdiktisaintek.go.id/" target="_blank" rel="noopener">${L('Buka PDDikti', 'Open PDDikti')}</a></div>`}
+        <p class="kdir__note t-small muted">${L('Alamat situs dicek ulang pada 18 Desember 2026. Status akreditasi kampus dan program studi selalu cek di PDDikti atau BAN-PT, karena bisa berubah.', 'Addresses re-checked on 18 December 2026. Always check accreditation on PDDikti or BAN-PT, as it can change.')}</p>
+      </section>`;
   }
 
   function wire() {
+    const dinp = document.getElementById('dq');
+    if (dinp) dinp.oninput = () => { dq = dinp.value; dn = 24; paint(); };
+    root.querySelector('[data-dclear]')?.addEventListener('click', () => { dq = ''; dn = 24; paint(); document.getElementById('dq').focus(); });
+    root.querySelectorAll('[data-dgroup]').forEach(b => b.onclick = () => { dg = b.dataset.dgroup; dn = 24; paint(); });
+    root.querySelector('[data-dmore]')?.addEventListener('click', () => { dn += 48; paint(); });
     const inp = document.getElementById('cq');
     inp.oninput = () => { query = inp.value; paint(); };
     root.querySelector('[data-search]').onsubmit = e => { e.preventDefault(); runSearch(query); };

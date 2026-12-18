@@ -86,7 +86,7 @@ export const TOP_UNIVERSITIES: UniversityProfile[] = [
     province: 'Jawa Barat / DKI Jakarta',
     accreditation: 'Unggul & QS Top 200 Dunia',
     portalUrl: 'https://www.ui.ac.id/',
-    admissionPortalUrl: 'https://penerimaan.ui.ac.id/',
+    admissionPortalUrl: 'https://enrollment.ui.ac.id/',
     biayaPortalUrl: 'https://www.ui.ac.id/biaya-pendidikan/',
     beasiswaPortalUrl: 'https://beasiswa.ui.ac.id/',
     alumniJaringanUrl: 'https://iluni.ui.ac.id/',
@@ -115,7 +115,7 @@ export const TOP_UNIVERSITIES: UniversityProfile[] = [
     accreditation: 'Unggul & Peringkat #1 Nasional',
     portalUrl: 'https://ugm.ac.id/',
     admissionPortalUrl: 'https://um.ugm.ac.id/',
-    biayaPortalUrl: 'https://um.ugm.ac.id/biaya-pendidikan/',
+    biayaPortalUrl: 'https://um.ugm.ac.id/',
     beasiswaPortalUrl: 'https://ditmawa.ugm.ac.id/kategori/beasiswa/',
     alumniJaringanUrl: 'https://kagama.id/',
     deskripsi: 'Universitas kerakyatan terluas dengan ragam disiplin ilmu lengkap dari kedokteran, pertanian, kehutanan, sospol, hingga teknik dan filsafat.',
@@ -257,12 +257,12 @@ export const DETAILED_MAJOR_PROFILES: UniversityMajorProfile[] = [
     ipiMandiriMin: 0, // 0 for SNBP/SNBT, 50-150jt for SIMAK UI Mandiri
     ipiMandiriMax: 150000000,
     jalurSeleksiTersedia: [
-      { name: 'SNBP (Prestasi Rapor Nasional)', url: 'https://snpmb.bppp.kemdikbud.go.id/', kuotaPct: '27%' },
-      { name: 'SNBT (UTBK Tertulis Nasional)', url: 'https://snpmb.bppp.kemdikbud.go.id/', kuotaPct: '40%' },
-      { name: 'SIMAK UI (Ujian Seleksi Mandiri UI)', url: 'https://penerimaan.ui.ac.id/', kuotaPct: '33%' },
+      { name: 'SNBP (Prestasi Rapor Nasional)', url: 'https://snpmb.id/', kuotaPct: '27%' },
+      { name: 'SNBT (UTBK Tertulis Nasional)', url: 'https://snpmb.id/', kuotaPct: '40%' },
+      { name: 'SIMAK UI (Ujian Seleksi Mandiri UI)', url: 'https://enrollment.ui.ac.id/', kuotaPct: '33%' },
     ],
     beasiswaTersedia: [
-      { name: 'KIP Kuliah Kemendikbud', cakupan: 'Bebas UKT 100% + Uang Saku Rp 1.400.000/bln', url: 'https://kip-kuliah.kemdikbud.go.id/' },
+      { name: 'KIP Kuliah Kemendikbud', cakupan: 'Bebas UKT 100% + Uang Saku Rp 1.400.000/bln', url: 'https://kip-kuliah.kemdiktisaintek.go.id/' },
       { name: 'Beasiswa Indonesia Maju (BIM)', cakupan: 'Biaya Pendidikan Penuh & Riset Biomedis', url: 'https://puspresnas.kemdikbud.go.id/' },
       { name: 'Beasiswa Alumni FK UI', cakupan: 'Bantuan Alat Stetoskop, Buku Kedokteran, & Subsidi UKT', url: 'https://iluni.ui.ac.id/' },
     ],
@@ -313,11 +313,11 @@ export const DETAILED_MAJOR_PROFILES: UniversityMajorProfile[] = [
     ipiMandiriMax: 50000000,
     jalurSeleksiTersedia: [
       { name: 'SNBP (Prestasi Rapor)', url: 'https://admission.itb.ac.id/info/snbp/', kuotaPct: '32%' },
-      { name: 'SNBT (UTBK Nasional)', url: 'https://snpmb.bppp.kemdikbud.go.id/', kuotaPct: '42%' },
+      { name: 'SNBT (UTBK Nasional)', url: 'https://snpmb.id/', kuotaPct: '42%' },
       { name: 'SM-ITB (Seleksi Mandiri ITB)', url: 'https://admission.itb.ac.id/info/seleksi-mandiri/', kuotaPct: '26%' },
     ],
     beasiswaTersedia: [
-      { name: 'KIP Kuliah Kemendikbud', cakupan: 'Bebas UKT 100% + Uang Saku Bulanan', url: 'https://kip-kuliah.kemdikbud.go.id/' },
+      { name: 'KIP Kuliah Kemendikbud', cakupan: 'Bebas UKT 100% + Uang Saku Bulanan', url: 'https://kip-kuliah.kemdiktisaintek.go.id/' },
       { name: 'Beasiswa Djarum Plus', cakupan: 'Uang Saku Rp 1.000.000/bln + Pelatihan Kepemimpinan', url: 'https://djarumbeasiswaplus.org/' },
       { name: 'Beasiswa Tanoto Foundation', cakupan: 'Biaya Kuliah Penuh & Pelatihan Karir Digital', url: 'https://tanotofoundation.org/' },
     ],
@@ -367,12 +367,12 @@ export const DETAILED_MAJOR_PROFILES: UniversityMajorProfile[] = [
     ipiMandiriMin: 0,
     ipiMandiriMax: 30000000,
     jalurSeleksiTersedia: [
-      { name: 'SNBP (Prestasi Nilai Rapor)', url: 'https://um.ugm.ac.id/snbp/', kuotaPct: '26%' },
-      { name: 'SNBT (UTBK BPPP)', url: 'https://snpmb.bppp.kemdikbud.go.id/', kuotaPct: '34%' },
-      { name: 'UM UGM CBT (Ujian Mandiri Komputer)', url: 'https://um.ugm.ac.id/um-ugm-cbt/', kuotaPct: '40%' },
+      { name: 'SNBP (Prestasi Nilai Rapor)', url: 'https://um.ugm.ac.id/', kuotaPct: '26%' },
+      { name: 'SNBT (UTBK BPPP)', url: 'https://snpmb.id/', kuotaPct: '34%' },
+      { name: 'UM UGM CBT (Ujian Mandiri Komputer)', url: 'https://um.ugm.ac.id/', kuotaPct: '40%' },
     ],
     beasiswaTersedia: [
-      { name: 'KIP Kuliah UGM', cakupan: 'Bebas Biaya Kuliah 100% + Uang Saku', url: 'https://kip-kuliah.kemdikbud.go.id/' },
+      { name: 'KIP Kuliah UGM', cakupan: 'Bebas Biaya Kuliah 100% + Uang Saku', url: 'https://kip-kuliah.kemdiktisaintek.go.id/' },
       { name: 'Beasiswa Bank Indonesia (GenBI)', cakupan: 'Bantuan Biaya Rp 12.000.000/tahun + Pelatihan Leadership', url: 'https://ditmawa.ugm.ac.id/' },
       { name: 'Beasiswa BCA Finance', cakupan: 'Bantuan Kuliah Semester + Persiapan Karier Korporasi', url: 'https://bcafinance.co.id/' },
     ],
@@ -424,11 +424,11 @@ export const DETAILED_MAJOR_PROFILES: UniversityMajorProfile[] = [
     ipiMandiriMax: 40000000,
     jalurSeleksiTersedia: [
       { name: 'SNBP (Prestasi Rapor)', url: 'https://admission.its.ac.id/', kuotaPct: '26%' },
-      { name: 'SNBT (UTBK Tertulis)', url: 'https://snpmb.bppp.kemdikbud.go.id/', kuotaPct: '40%' },
+      { name: 'SNBT (UTBK Tertulis)', url: 'https://snpmb.id/', kuotaPct: '40%' },
       { name: 'Seleksi Mandiri ITS (SM-ITS)', url: 'https://admission.its.ac.id/', kuotaPct: '34%' },
     ],
     beasiswaTersedia: [
-      { name: 'KIP Kuliah Kemendikbud', cakupan: 'Bebas UKT + Uang Saku', url: 'https://kip-kuliah.kemdikbud.go.id/' },
+      { name: 'KIP Kuliah Kemendikbud', cakupan: 'Bebas UKT + Uang Saku', url: 'https://kip-kuliah.kemdiktisaintek.go.id/' },
       { name: 'Beasiswa Ikatan Alumni ITS (IKA ITS)', cakupan: 'Subsidi UKT & Asrama Kampus', url: 'https://alumni.its.ac.id/' },
       { name: 'Beasiswa Pertamina Foundation (Sobat Bumi)', cakupan: 'Bantuan Kuliah & Aksi Lingkungan', url: 'https://pertaminafoundation.org/' },
     ],
@@ -479,11 +479,11 @@ export const DETAILED_MAJOR_PROFILES: UniversityMajorProfile[] = [
     ipiMandiriMax: 35000000,
     jalurSeleksiTersedia: [
       { name: 'SNBP (Prestasi Akademik)', url: 'https://ppmb.unair.ac.id/', kuotaPct: '28%' },
-      { name: 'SNBT (UTBK BPPP)', url: 'https://snpmb.bppp.kemdikbud.go.id/', kuotaPct: '39%' },
+      { name: 'SNBT (UTBK BPPP)', url: 'https://snpmb.id/', kuotaPct: '39%' },
       { name: 'Mandiri Reguler & Kemitraan Unair', url: 'https://ppmb.unair.ac.id/', kuotaPct: '33%' },
     ],
     beasiswaTersedia: [
-      { name: 'KIP Kuliah Kemendikbud', cakupan: 'Bebas Biaya Kuliah 100% + Uang Saku Bulanan', url: 'https://kip-kuliah.kemdikbud.go.id/' },
+      { name: 'KIP Kuliah Kemendikbud', cakupan: 'Bebas Biaya Kuliah 100% + Uang Saku Bulanan', url: 'https://kip-kuliah.kemdiktisaintek.go.id/' },
       { name: 'Beasiswa CIMB Niaga', cakupan: 'Biaya Kuliah + Laptop Operasional Riset', url: 'https://www.cimbniaga.co.id/' },
       { name: 'Beasiswa Djarum Plus FEB', cakupan: 'Uang Saku Rp 12.000.000/tahun + Workshop Leadership', url: 'https://djarumbeasiswaplus.org/' },
     ],
@@ -535,11 +535,11 @@ export const DETAILED_MAJOR_PROFILES: UniversityMajorProfile[] = [
     ipiMandiriMax: 30000000,
     jalurSeleksiTersedia: [
       { name: 'SNBP (Prestasi Rapor)', url: 'https://smup.unpad.ac.id/', kuotaPct: '26%' },
-      { name: 'SNBT (UTBK Nasional)', url: 'https://snpmb.bppp.kemdikbud.go.id/', kuotaPct: '41%' },
+      { name: 'SNBT (UTBK Nasional)', url: 'https://snpmb.id/', kuotaPct: '41%' },
       { name: 'SMUP Jalur Nilai Ujian & Prestasi', url: 'https://smup.unpad.ac.id/', kuotaPct: '33%' },
     ],
     beasiswaTersedia: [
-      { name: 'KIP Kuliah Kemendikbud', cakupan: 'Bebas Biaya Pendidikan Penuh + Uang Saku', url: 'https://kip-kuliah.kemdikbud.go.id/' },
+      { name: 'KIP Kuliah Kemendikbud', cakupan: 'Bebas Biaya Pendidikan Penuh + Uang Saku', url: 'https://kip-kuliah.kemdiktisaintek.go.id/' },
       { name: 'Beasiswa Jabar Future Leaders (JFLS)', cakupan: 'Bantuan Kuliah Khusus Siswa KTP Jawa Barat', url: 'https://jfls.jabarprov.go.id/' },
       { name: 'Beasiswa Bank Indonesia', cakupan: 'Dukungan Dana Komunikasi & Program Kepemimpinan', url: 'https://kemahasiswaan.unpad.ac.id/' },
     ],
@@ -589,11 +589,11 @@ export const DETAILED_MAJOR_PROFILES: UniversityMajorProfile[] = [
     ipiMandiriMax: 60000000,
     jalurSeleksiTersedia: [
       { name: 'SNBP (Prestasi + Portofolio Seni Rupa)', url: 'https://admission.itb.ac.id/', kuotaPct: '32%' },
-      { name: 'SNBT (UTBK + Portofolio Arsitektur)', url: 'https://snpmb.bppp.kemdikbud.go.id/', kuotaPct: '41%' },
+      { name: 'SNBT (UTBK + Portofolio Arsitektur)', url: 'https://snpmb.id/', kuotaPct: '41%' },
       { name: 'SM-ITB (Seleksi Mandiri + Tes Kemampuan Seni)', url: 'https://admission.itb.ac.id/', kuotaPct: '27%' },
     ],
     beasiswaTersedia: [
-      { name: 'KIP Kuliah Kemendikbud', cakupan: 'Bebas UKT 100% + Uang Saku Bulanan', url: 'https://kip-kuliah.kemdikbud.go.id/' },
+      { name: 'KIP Kuliah Kemendikbud', cakupan: 'Bebas UKT 100% + Uang Saku Bulanan', url: 'https://kip-kuliah.kemdiktisaintek.go.id/' },
       { name: 'Beasiswa Arsitektur IAI (Ikatan Arsitek Indonesia)', cakupan: 'Subsidi Studio & Pameran Karya', url: 'https://iai-pusat.org/' },
       { name: 'Beasiswa Tanoto Foundation', cakupan: 'Dukungan Biaya Studi & Magang Internasional', url: 'https://tanotofoundation.org/' },
     ],
@@ -645,12 +645,12 @@ export const DETAILED_MAJOR_PROFILES: UniversityMajorProfile[] = [
     ipiMandiriMin: 0,
     ipiMandiriMax: 40000000,
     jalurSeleksiTersedia: [
-      { name: 'SNBP (Prestasi Rapor Sains)', url: 'https://snpmb.bppp.kemdikbud.go.id/', kuotaPct: '27%' },
-      { name: 'SNBT (UTBK BPPP)', url: 'https://snpmb.bppp.kemdikbud.go.id/', kuotaPct: '41%' },
-      { name: 'SIMAK UI Reguler', url: 'https://penerimaan.ui.ac.id/', kuotaPct: '32%' },
+      { name: 'SNBP (Prestasi Rapor Sains)', url: 'https://snpmb.id/', kuotaPct: '27%' },
+      { name: 'SNBT (UTBK BPPP)', url: 'https://snpmb.id/', kuotaPct: '41%' },
+      { name: 'SIMAK UI Reguler', url: 'https://enrollment.ui.ac.id/', kuotaPct: '32%' },
     ],
     beasiswaTersedia: [
-      { name: 'KIP Kuliah UI', cakupan: 'Bebas Biaya Pendidikan Penuh + Uang Saku', url: 'https://kip-kuliah.kemdikbud.go.id/' },
+      { name: 'KIP Kuliah UI', cakupan: 'Bebas Biaya Pendidikan Penuh + Uang Saku', url: 'https://kip-kuliah.kemdiktisaintek.go.id/' },
       { name: 'Beasiswa Kimia Farma / Bio Farma', cakupan: 'Bantuan Kuliah & Prioritas Rekrutmen BUMN Farmasi', url: 'https://www.biofarma.co.id/' },
       { name: 'Beasiswa Yayasan Kalbe', cakupan: 'Bantuan Riset Obat & Skripsi Farmasi Klinis', url: 'https://www.kalbe.co.id/' },
     ],
@@ -700,11 +700,11 @@ export const DETAILED_MAJOR_PROFILES: UniversityMajorProfile[] = [
     ipiMandiriMax: 30000000,
     jalurSeleksiTersedia: [
       { name: 'SNBP (Prestasi Rapor FEB)', url: 'https://um.ugm.ac.id/', kuotaPct: '26%' },
-      { name: 'SNBT (UTBK BPPP)', url: 'https://snpmb.bppp.kemdikbud.go.id/', kuotaPct: '35%' },
+      { name: 'SNBT (UTBK BPPP)', url: 'https://snpmb.id/', kuotaPct: '35%' },
       { name: 'UM UGM CBT & IUP Internasional', url: 'https://um.ugm.ac.id/', kuotaPct: '39%' },
     ],
     beasiswaTersedia: [
-      { name: 'KIP Kuliah UGM', cakupan: 'Bebas Biaya Pendidikan Penuh + Uang Saku', url: 'https://kip-kuliah.kemdikbud.go.id/' },
+      { name: 'KIP Kuliah UGM', cakupan: 'Bebas Biaya Pendidikan Penuh + Uang Saku', url: 'https://kip-kuliah.kemdiktisaintek.go.id/' },
       { name: 'Beasiswa PwC & KPMG Talent Pool', cakupan: 'Bantuan Kuliah & Garansi Magang Big 4', url: 'https://feb.ugm.ac.id/' },
       { name: 'Beasiswa Bank Indonesia', cakupan: 'Tunjangan Pendidikan Rp 12 Juta/Tahun', url: 'https://ditmawa.ugm.ac.id/' },
     ],
@@ -754,11 +754,11 @@ export const DETAILED_MAJOR_PROFILES: UniversityMajorProfile[] = [
     ipiMandiriMax: 25000000,
     jalurSeleksiTersedia: [
       { name: 'SNBP Vokasi (Rapor SMK/SMA)', url: 'https://admission.its.ac.id/', kuotaPct: '27%' },
-      { name: 'SNBT Vokasi (UTBK BPPP)', url: 'https://snpmb.bppp.kemdikbud.go.id/', kuotaPct: '41%' },
+      { name: 'SNBT Vokasi (UTBK BPPP)', url: 'https://snpmb.id/', kuotaPct: '41%' },
       { name: 'Seleksi Mandiri Kemitraan Vokasi', url: 'https://admission.its.ac.id/', kuotaPct: '32%' },
     ],
     beasiswaTersedia: [
-      { name: 'KIP Kuliah Kemendikbud', cakupan: 'Bebas Biaya Pendidikan Penuh + Uang Saku', url: 'https://kip-kuliah.kemdikbud.go.id/' },
+      { name: 'KIP Kuliah Kemendikbud', cakupan: 'Bebas Biaya Pendidikan Penuh + Uang Saku', url: 'https://kip-kuliah.kemdiktisaintek.go.id/' },
       { name: 'Beasiswa Industri Mitra Vokasi', cakupan: 'Bantuan Kuliah + Ikatan Kerja Praktis', url: 'https://vokasi.its.ac.id/' },
     ],
     prospekKarier: [
@@ -795,7 +795,7 @@ export const SCHOLARSHIPS_DIRECTORY: ScholarshipItem[] = [
     ],
     nominalUangSakuBulanan: 'Rp 800.000 s.d. Rp 1.400.000 / bulan (berdasarkan klaster wilayah kampus)',
     jadwalPendaftaran: 'Februari – November 2026 (Sinkron dengan jadwal SNBP, SNBT, dan Mandiri)',
-    officialUrl: 'https://kip-kuliah.kemdikbud.go.id/',
+    officialUrl: 'https://kip-kuliah.kemdiktisaintek.go.id/',
   },
   {
     id: 'beasiswa_unggulan',
@@ -816,7 +816,7 @@ export const SCHOLARSHIPS_DIRECTORY: ScholarshipItem[] = [
     ],
     nominalUangSakuBulanan: 'Rp 1.400.000 / bulan',
     jadwalPendaftaran: 'Juli – Agustus 2026',
-    officialUrl: 'https://beasiswaunggulan.kemdikbud.go.id/',
+    officialUrl: 'https://beasiswa.kemdiktisaintek.go.id/',
   },
   {
     id: 'beasiswa_indonesia_maju',
@@ -896,7 +896,7 @@ export const SCHOLARSHIPS_DIRECTORY: ScholarshipItem[] = [
     ],
     nominalUangSakuBulanan: 'Rp 3.500.000 / semester',
     jadwalPendaftaran: 'Juni – Juli 2026',
-    officialUrl: 'https://bcafinance.co.id/beasiswa/',
+    officialUrl: 'https://www.bcafinance.co.id/',
   },
   {
     id: 'tanoto_teladan',
@@ -917,7 +917,7 @@ export const SCHOLARSHIPS_DIRECTORY: ScholarshipItem[] = [
     ],
     nominalUangSakuBulanan: 'Tunjangan bulanan penuh disesuaikan lokasi kota',
     jadwalPendaftaran: 'Agustus – September 2026',
-    officialUrl: 'https://tanotofoundation.org/id/teladan/',
+    officialUrl: 'https://www.tanotofoundation.org/id/initiative/teladan/',
   },
 ];
 
@@ -935,7 +935,7 @@ export const ADMISSION_TIMELINE_2026: AdmissionTimelineStage[] = [
       'Lakukan registrasi akun siswa di portal resmi SNPMB BPPP.',
       'Simpan permanen akun SNPMB dan unduh bukti tanda simpan permanen.',
     ],
-    officialUrl: 'https://snpmb.bppp.kemdikbud.go.id/',
+    officialUrl: 'https://snpmb.id/',
   },
   {
     id: 'stage_2',
@@ -949,7 +949,7 @@ export const ADMISSION_TIMELINE_2026: AdmissionTimelineStage[] = [
       'Jika memilih 2 PTN, salah satu PTN wajib berada di provinsi yang sama dengan SMA/SMK asal.',
       'Unggah portofolio resmi jika memilih jurusan seni, tari, musik, atau keolahragaan.',
     ],
-    officialUrl: 'https://snpmb.bppp.kemdikbud.go.id/',
+    officialUrl: 'https://snpmb.id/',
   },
   {
     id: 'stage_3',
@@ -964,7 +964,7 @@ export const ADMISSION_TIMELINE_2026: AdmissionTimelineStage[] = [
       'Bagi yang belum lolos, bayar biaya UTBK Rp 200.000 atau gunakan nomor KIP-Kuliah untuk bebas biaya.',
       'Pilih pusat ujian UTBK terdekat dengan domisili.',
     ],
-    officialUrl: 'https://snpmb.bppp.kemdikbud.go.id/',
+    officialUrl: 'https://snpmb.id/',
   },
   {
     id: 'stage_4',
@@ -978,7 +978,7 @@ export const ADMISSION_TIMELINE_2026: AdmissionTimelineStage[] = [
       'Survei lokasi gedung dan ruangan ujian 1 hari sebelum jadwal tes.',
       'Bawa Kartu Peserta, KTP/Kartu Pelajar, dan Surat Keterangan Kelas 12 yang berfoto & berstempel asli sekolah.',
     ],
-    officialUrl: 'https://snpmb.bppp.kemdikbud.go.id/',
+    officialUrl: 'https://snpmb.id/',
   },
   {
     id: 'stage_5',
@@ -992,7 +992,7 @@ export const ADMISSION_TIMELINE_2026: AdmissionTimelineStage[] = [
       'Unduh sertifikat nilai UTBK dalam format PDF (dokumen ini sangat penting untuk mendaftar seleksi mandiri berbasis nilai UTBK).',
       'Lakukan registrasi ulang dan pengisian data verifikasi UKT di portal PTN penerima.',
     ],
-    officialUrl: 'https://snpmb.bppp.kemdikbud.go.id/',
+    officialUrl: 'https://snpmb.id/',
   },
   {
     id: 'stage_6',
@@ -1006,6 +1006,6 @@ export const ADMISSION_TIMELINE_2026: AdmissionTimelineStage[] = [
       'Periksa kemampuan finansial terkait skema Iuran Pengembangan Institusi (IPI) uang pangkal.',
       'Ajukan sanggahan atau keringanan UKT bila penetapan biaya di luar kemampuan ekonomi orang tua.',
     ],
-    officialUrl: 'https://pddikti.kemdikbud.go.id/',
+    officialUrl: 'https://pddikti.kemdiktisaintek.go.id/',
   },
 ];
