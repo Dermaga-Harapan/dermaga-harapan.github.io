@@ -63,14 +63,12 @@
         <div class="guide-hero__text">
           <p class="eyebrow"><span class="dot" aria-hidden="true"></span>${L('Panduan Singkat · Langkah 2 dari 2', 'Quick guide · Step 2 of 2')}</p>
           <h1>${L('Kenali tombolnya, lalu <mark class="mk">berlayar</mark>', 'Learn the buttons, then <mark class="mk">set sail</mark>')}</h1>
-          <p class="lead">${L('Tes ini membaca kebiasaan, logika, dan minatmu, biasanya 8–12 menit. Di bawah ada satu soal latihan untuk mencoba semua tombolnya. Soal latihan tidak dihitung.', 'The test reads your habits, logic and interests, usually in 8 to 12 minutes. Below is one practice question to try every button. It is not counted.')}</p>
-          <div class="panel-card who" aria-label="${L('Ringkasan profil', 'Profile summary')}">
-            <div class="prog__top"><b>${esc(bio.name)}</b><span class="ready">${icon('check')}${L('Siap', 'Ready')}</span></div>
-            <dl>
-              <div><dt>${L('Sekolah', 'School')}</dt><dd>${esc(bio.school)}</dd></div>
-              <div><dt>${L('Jenjang', 'Level')}</dt><dd>${esc(bio.level === 'Lainnya' ? L('Lainnya', 'Other') : bio.level)}</dd></div>
-              <div><dt>${L('Kelas', 'Grade')}</dt><dd>${esc(DH.gradeLabel(bio.grade))}</dd></div>
-            </dl>
+          <p class="lead guide-lead">${L('Tes ini membaca kebiasaan, logika, dan minatmu, biasanya 8–12 menit. Di bawah ada satu soal latihan untuk mencoba semua tombolnya. Soal latihan tidak dihitung.', 'The test reads your habits, logic and interests, usually in 8 to 12 minutes. Below is one practice question to try every button. It is not counted.')}</p>
+          <div class="pass" aria-label="${L('Ringkasan profil', 'Profile summary')}">
+            <span class="pass__ic" aria-hidden="true">${icon('sailboat')}</span>
+            <p class="pass__who"><b>${esc(bio.name)}</b><span>${[bio.school, bio.level === 'Lainnya' ? L('Lainnya', 'Other') : bio.level, DH.gradeLabel(bio.grade)].filter(Boolean).map(esc).join(' · ')}</span></p>
+            <span class="pass__ok">${icon('check')}${L('Siap', 'Ready')}</span>
+            <a class="pass__edit" href="index.html#mulai">${L('Ubah', 'Edit')}</a>
           </div>
         </div>
         <figure class="guide-hero__art dh-guide"><p class="dh-bubble" data-dema-say aria-live="polite">${esc(DEMA()[0])}</p><button class="dema" type="button" data-dema aria-label="${L('Ketuk Dema', 'Tap Dema')}"><img class="dema__img" src="assets/art/dema/dema.png" width="480" height="480" alt="${L('Dema, burung camar bertopi pelaut dan berselendang oranye', 'Dema, a seagull in a sailor hat and an orange scarf')}"><i class="dema__spark"></i><i class="dema__spark"></i><i class="dema__spark"></i></button><span class="sticker sticker--sun">${L('8–12 menit', '8–12 min')}</span></figure>
