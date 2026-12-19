@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('dh_theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>/* display size (dh_size), like iPhone Display Zoom: on a phone or tablet the page is laid out wider (or narrower) and scaled to fit */(function(){try{var S={xs:.8,s:.9,l:1.12},k=localStorage.getItem('dh_size'),z=S[k]||1,d=document.documentElement,m=document.querySelector('meta[name=viewport]'),sw=Math.min(screen.width,screen.height);if(!m||sw>=1024)return;d.setAttribute('data-size-able','');d.setAttribute('data-size',S[k]?k:'m');function f(){var w=matchMedia('(orientation: landscape)').matches?Math.max(screen.width,screen.height):sw;m.setAttribute('content',z===1?'width=device-width, initial-scale=1, viewport-fit=cover':'width='+Math.round(w/z)+', initial-scale='+z+', viewport-fit=cover')}f();window.__dhSize=function(n){z=S[n]||1;d.setAttribute('data-size',S[n]?n:'m');f()};addEventListener('orientationchange',function(){setTimeout(f,80)})}catch(e){}})();</script>
 <meta property="og:type" content="website">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.ico?v=101" sizes="48x48">
-<link rel="icon" href="favicon.svg?v=101" type="image/svg+xml">
-<link rel="icon" href="assets/pwa/favicon-32.png?v=101" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.ico?v=102" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=102" type="image/svg+xml">
+<link rel="icon" href="assets/pwa/favicon-32.png?v=102" sizes="32x32" type="image/png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon.png?v=101">
+<link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon.png?v=102">
 <meta name="apple-mobile-web-app-title" content="Dermaga Harapan">
 <meta name="theme-color" content="#fdf8f0">
 <meta name="site-kind" content="software">
@@ -41,8 +42,8 @@
   --ly-scale: 0.98;
 }
 </style>
-<link rel="stylesheet" href="assets/app/app.css?v=101">
-<link rel="stylesheet" href="assets/css/animasi.css?v=101">
+<link rel="stylesheet" href="assets/app/app.css?v=102">
+<link rel="stylesheet" href="assets/css/animasi.css?v=102">
 <title data-en="About Dermaga Harapan: mission, PISA research and data protection">Tentang Dermaga Harapan: misi, riset PISA, dan perlindungan data</title>
 <meta name="description" content="Misi Dermaga Harapan, data PISA 2025, akar keresahan pendiri, positioning platform, komitmen GEDSI, dan prinsip perlindungan data.">
 <meta property="og:title" content="Tentang Dermaga Harapan: misi, riset PISA, dan perlindungan data">
@@ -61,6 +62,7 @@
     </nav>
     <div class="nav__actions">
       <button class="theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Mode gelap" data-en-aria-label="Dark mode"><svg class="theme-btn__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="theme-btn__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <div class="dsize" role="group" aria-label="Ukuran tampilan" data-en-aria-label="Display size"><span class="dsize__lbl" data-en="Display size">Ukuran tampilan</span><span class="seg dsize__seg"><button type="button" data-set-size="xs" aria-pressed="false" aria-label="Paling ringkas" data-en-aria-label="Most compact" style="font-size:12px">A</button><button type="button" data-set-size="s" aria-pressed="false" aria-label="Ringkas" data-en-aria-label="Compact" style="font-size:14px">A</button><button type="button" data-set-size="m" aria-pressed="true" aria-label="Standar" data-en-aria-label="Standard" style="font-size:16px">A</button><button type="button" data-set-size="l" aria-pressed="false" aria-label="Besar" data-en-aria-label="Large" style="font-size:19px">A</button></span></div>
       <div class="lang" role="group" aria-label="Bahasa" data-en-aria-label="Language"><button type="button" data-set-lang="id" aria-pressed="true">ID</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
       <a class="btn btn--primary" href="index.html#mulai" data-en="Set Sail">Mulai Berlayar</a>
     </div>
@@ -399,10 +401,10 @@
     <div class="sitefoot__legal"><span>2026 Dermaga Harapan - All Rights Reserved</span><span class="mono" data-en="30 QUESTIONS • 8 CHOICES • BILINGUAL">30 SOAL • 8 PILIHAN • BILINGUAL</span></div>
   </div>
 </footer>
-<script src="assets/app/config.js?v=101"></script>
+<script src="assets/app/config.js?v=102"></script>
 <script src="assets/data/questions.js"></script>
-<script src="assets/app/core.js?v=101"></script>
-<script src="assets/app/cinema.js?v=101"></script>
+<script src="assets/app/core.js?v=102"></script>
+<script src="assets/app/cinema.js?v=102"></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 </body>

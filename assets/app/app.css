@@ -2672,3 +2672,13 @@ html[data-motion="off"] .demo .is-cue { animation: none; }
 .kcard__links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
 @media (max-width: 1023px) { .kcards { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 639px) { .kcards { grid-template-columns: 1fr; } }
+
+/* v102: display size (Ukuran tampilan), only on phones and tablets, where the head script can scale the page */
+.dsize { display: none; }
+html[data-size-able] .nav.is-open .nav__actions .dsize { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.dsize__lbl { font: 600 14px/1.2 var(--font-text); color: var(--ink); }
+.dsize__seg { display: inline-flex; gap: 2px; }
+.dsize__seg button { appearance: none; border: 0; background: none; min-width: 44px; height: 40px; padding: 0 8px; font-family: var(--font-display); line-height: 1; cursor: pointer; }
+.dsize__seg button[aria-pressed="true"] { background: var(--p-ink); color: var(--on-ink, #fff); }
+/* the download card's single column on a phone may not grow past its card (long button labels wrap) */
+@media (max-width: 639px) { .dlcard { grid-template-columns: minmax(0, 1fr); } .dlcard > * { min-width: 0; } .dlcard .btn { max-width: 100%; white-space: normal; height: auto; min-height: 44px; text-align: center; } }

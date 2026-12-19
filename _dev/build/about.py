@@ -391,4 +391,4 @@ body = f'''<main id="top" class="about">
 </main>'''
 page('tentang.html', 'Tentang Dermaga Harapan: misi, riset PISA, dan perlindungan data', 'About Dermaga Harapan: mission, PISA research and data protection',
      'Misi Dermaga Harapan, data PISA 2025, akar keresahan pendiri, positioning platform, komitmen GEDSI, dan prinsip perlindungan data.',
-     body, '<script src="assets/app/cinema.js?v=101"></script>', current='tentang.html')
+     body, '<script src="assets/app/cinema.js?v=102"></script>', current='tentang.html')

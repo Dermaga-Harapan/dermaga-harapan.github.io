@@ -54,6 +54,17 @@
   document.addEventListener('click', e => { if (e.target.closest('[data-theme-toggle]')) DH.setTheme(DH.theme() === 'dark' ? 'light' : 'dark'); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paintTheme); else paintTheme(); document.addEventListener('dh:lang', paintTheme);
 
+  /* ---------- display size (dh_size): four steps, like iPhone Display Zoom; the head script does the scaling ---------- */
+  const paintSize = () => { const k = document.documentElement.getAttribute('data-size') || 'm'; document.querySelectorAll('[data-set-size]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setSize === k))); };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-set-size]'); if (!b) return;
+    const k = b.dataset.setSize;
+    try { k === 'm' ? localStorage.removeItem('dh_size') : localStorage.setItem('dh_size', k); } catch {}
+    window.__dhSize && window.__dhSize(k); paintSize();
+    DH.toast && DH.toast({ xs: DH.L('Tampilan paling ringkas', 'Most compact view'), s: DH.L('Tampilan ringkas', 'Compact view'), m: DH.L('Tampilan standar', 'Standard view'), l: DH.L('Tampilan besar', 'Large view') }[k]);
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paintSize); else paintSize();
+
   /* ---------- toasts ---------- */
   DH.toast = (msg, kind) => {
     let box = document.querySelector('.toasts');

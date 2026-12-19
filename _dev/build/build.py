@@ -36,9 +36,9 @@ def page(name, title_id, title_en, desc, body, scripts, current=None, results=Fa
 {nav(current, results)}
 {body}
 {FOOT}
-<script src="assets/app/config.js?v=101"></script>
+<script src="assets/app/config.js?v=102"></script>
 <script src="assets/data/questions.js"></script>
-<script src="assets/app/core.js?v=101"></script>
+<script src="assets/app/core.js?v=102"></script>
 {scripts}
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
@@ -46,9 +46,9 @@ def page(name, title_id, title_en, desc, body, scripts, current=None, results=Fa
 </html>
 '''
     if name in ANIM_PAGES:   # the pages that show Dema (the seagull) or the lantern load the animation sheet (assets/css/animasi.css)
-        app = '<link rel="stylesheet" href="assets/app/app.css?v=101">'
+        app = '<link rel="stylesheet" href="assets/app/app.css?v=102">'
         assert app in out
-        out = out.replace(app, app + '\n<link rel="stylesheet" href="assets/css/animasi.css?v=101">', 1)
+        out = out.replace(app, app + '\n<link rel="stylesheet" href="assets/css/animasi.css?v=102">', 1)
     if name != 'hasil.html':   # only the results page loads three.js (the closing scene)
         out = '\n'.join(l for l in out.split('\n') if 'type="importmap"' not in l)
     if name == 'tes.html':   # inside the test the student has already set sail: no "Set sail" buttons
@@ -62,13 +62,13 @@ def page(name, title_id, title_en, desc, body, scripts, current=None, results=Fa
 page('tes.html', 'Tes Dermaga Harapan: 30 pertanyaan minat dan gaya berpikir', 'Dermaga Harapan test: 30 questions on interests and thinking style',
      'Panduan singkat dan asesmen adaptif 30 pertanyaan dengan 8 pilihan, dalam bahasa Indonesia dan Inggris.',
      '<main class="app" id="top"><div class="wrap" data-app></div></main>',
-     '<script src="assets/data/engine.js?v=101"></script>\n<script src="assets/data/option-art.js?v=101"></script>\n<script src="assets/app/voyage-map.js?v=101"></script>\n<script src="assets/app/sparks.js?v=101"></script>\n<script src="assets/app/quiz.js?v=101"></script>')
+     '<script src="assets/data/engine.js?v=102"></script>\n<script src="assets/data/option-art.js?v=102"></script>\n<script src="assets/app/voyage-map.js?v=102"></script>\n<script src="assets/app/sparks.js?v=102"></script>\n<script src="assets/app/quiz.js?v=102"></script>')
 
 # ---------------- hasil.html ----------------
 page('hasil.html', 'Hasil Dermaga Harapan: peta potensi, cara belajar, karier dan jurusan', 'Dermaga Harapan results: potential map, learning style, careers and majors',
      'Kilas cerita lima slide dan laporan lengkap: kekuatan, bukti pilihan, ide karier multijalur, jurusan, SWOT, dan kartu diskusi.',
      '<main id="top" data-app></main>',
-     '<script src="assets/data/engine.js?v=101"></script>\n<script src="assets/data/option-art.js?v=101"></script>\n<script src="assets/app/voyage-map.js?v=101"></script>\n<script src="assets/app/sparks.js?v=101"></script>\n<script src="assets/app/qr.js?v=101"></script>\n<script src="assets/app/finale.js?v=101"></script>\n<script src="assets/app/report.js?v=101"></script>', results=True)
+     '<script src="assets/data/engine.js?v=102"></script>\n<script src="assets/data/option-art.js?v=102"></script>\n<script src="assets/app/voyage-map.js?v=102"></script>\n<script src="assets/app/sparks.js?v=102"></script>\n<script src="assets/app/qr.js?v=102"></script>\n<script src="assets/app/finale.js?v=102"></script>\n<script src="assets/app/report.js?v=102"></script>', results=True)
 
 # ---------------- kampus.html ----------------
 page('kampus.html', 'Info Kampus Dermaga Harapan: linimasa seleksi PTN dan beasiswa 2026', 'Dermaga Harapan campus info: 2026 admissions and scholarship timeline',
@@ -85,14 +85,14 @@ page('kampus.html', 'Info Kampus Dermaga Harapan: linimasa seleksi PTN dan beasi
     <p class="chero__lead" data-en="State university admissions, scholarships and tuition policy in one timeline, each with a link to its official site. It follows the 2026 admissions cycle, so always check the latest dates on the official site.">Jadwal seleksi PTN, peluang beasiswa, dan kebijakan biaya kuliah dalam satu linimasa, lengkap dengan tautan ke situs resminya. Isinya mengikuti siklus seleksi 2026, jadi selalu cek tanggal terbaru di situs resmi.</p>
     <dl class="board-sign chero__board" aria-label="Ringkasan halaman" data-en-aria-label="Page summary">
       <div><dt data-en="Timeline">Linimasa</dt><dd data-en="14 items">14 agenda</dd></div>
-      <div><dt data-en="Portals">Portal</dt><dd data-en="12 official sites">12 situs resmi</dd></div>
+      <div><dt data-en="Directory">Direktori</dt><dd data-en="378 campuses">378 kampus</dd></div>
       <div><dt data-en="Cycle">Siklus</dt><dd>2026</dd></div>
       <div><dt data-en="Search">Pencarian</dt><dd data-en="Official links">Tautan resmi</dd></div>
     </dl>
   </div>
 </section>
 <div class="wrap" data-app></div></main>''',
-     '<script src="assets/app/cinema.js?v=101"></script>\n<script src="assets/data/campus.js?v=101"></script>\n<script src="assets/data/kampus.js?v=101"></script>\n<script src="assets/data/college.js?v=101"></script>\n<script src="assets/app/campus.js?v=101"></script>', current='kampus.html')
+     '<script src="assets/app/cinema.js?v=102"></script>\n<script src="assets/data/campus.js?v=102"></script>\n<script src="assets/data/kampus.js?v=102"></script>\n<script src="assets/data/college.js?v=102"></script>\n<script src="assets/app/campus.js?v=102"></script>', current='kampus.html')
 
 # ---------------- ai-labs.html ----------------
 page('ai-labs.html', 'AI Labs Dermaga Harapan: Guru BK AI', 'Dermaga Harapan AI Labs: AI counsellor',
@@ -116,7 +116,7 @@ page('ai-labs.html', 'AI Labs Dermaga Harapan: Guru BK AI', 'Dermaga Harapan AI 
   </div>
 </section>
 <div class="wrap" data-app></div></main>''',
-     '<script src="assets/app/cinema.js?v=101"></script>\n<script src="assets/app/ailabs.js?v=101"></script>', current='ai-labs.html')
+     '<script src="assets/app/cinema.js?v=102"></script>\n<script src="assets/app/ailabs.js?v=102"></script>', current='ai-labs.html')
 
 # ---------------- tentang.html (Appendix B, word for word) ----------------
 b = BRIEF[BRIEF.find('## Lampiran B'):BRIEF.find('## Lampiran C')]
