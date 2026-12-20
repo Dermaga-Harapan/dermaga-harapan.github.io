@@ -71,7 +71,7 @@
             <a class="gpass__edit" href="index.html#mulai">${L('Ubah', 'Edit')}</a>
           </div>
         </div>
-        <figure class="guide-hero__art dh-guide"><p class="dh-bubble" data-dema-say aria-live="polite">${esc(DEMA()[0])}</p><button class="dema" type="button" data-dema aria-label="${L('Ketuk Dema', 'Tap Dema')}"><img class="dema__img" src="assets/art/dema/dema.png" width="480" height="480" alt="${L('Dema, burung camar bertopi pelaut dan berselendang oranye', 'Dema, a seagull in a sailor hat and an orange scarf')}"><i class="dema__spark"></i><i class="dema__spark"></i><i class="dema__spark"></i></button><span class="sticker sticker--sun">${L('8–12 menit', '8–12 min')}</span></figure>
+        <figure class="guide-hero__art dh-guide"><p class="dh-bubble" data-dema-say aria-live="polite">${esc(DEMA()[0])}</p><button class="dema" type="button" data-dema aria-label="${L('Ketuk Dema', 'Tap Dema')}">${DH.camar()}<i class="dema__spark"></i><i class="dema__spark"></i><i class="dema__spark"></i></button><span class="sticker sticker--sun">${L('8–12 menit', '8–12 min')}</span></figure>
       </div>
       <section class="demo" aria-labelledby="demo-h">
         <div class="demo__head">
@@ -96,11 +96,15 @@
     /* Dema: each tap is a hop and the next line */
     const dema = root.querySelector('[data-dema]'), say = root.querySelector('[data-dema-say]');
     let line = 0;
+    /* each tap plays the next of Dema's moves (wave, cheer, hop), then back to the idle bob */
+    const MOVES = ['is-wave', 'is-cheer', 'is-hop'];
+    let move = -1, moveT = 0;
     dema.onclick = () => {
       line = (line + 1) % DEMA().length; say.textContent = DEMA()[line];
-      dema.classList.remove('is-play'); void dema.offsetWidth; dema.classList.add('is-play');
+      move = (move + 1) % MOVES.length; clearTimeout(moveT);
+      dema.classList.remove(...MOVES, 'is-play'); void dema.offsetWidth; dema.classList.add(MOVES[move], 'is-play');
+      moveT = setTimeout(() => dema.classList.remove(...MOVES, 'is-play'), 1800);
     };
-    dema.addEventListener('animationend', e => { if (e.target.classList.contains('dema__img')) dema.classList.remove('is-play'); });
     wireDemo();
     root.querySelector('[data-demo-reset]').onclick = () => { demo.picked = null; demo.done.clear(); demo.p = 0.5 / 30; demo.sailed = false; refreshDemo(); };
     const b = root.querySelector('[data-start]');

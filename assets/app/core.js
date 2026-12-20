@@ -51,6 +51,26 @@
     try { localStorage.setItem('dh_theme', t); } catch {}
     paintTheme(); document.dispatchEvent(new CustomEvent('dh:theme'));
   };
+  /* night stars on wide bands that paint their own ground (they would hide the page ground's stars):
+     a .dh-stars layer under the band's content; checked again after the page renders or the theme changes */
+  const starBands = () => {
+    if (DH.theme() !== 'dark') return;
+    const vw = document.documentElement.clientWidth;
+    document.querySelectorAll('main > *, main > * > *, main > * > * > *, .sitefoot').forEach(el => {
+      if (el.classList.contains('has-stars') || el.classList.contains('dh-stars')) return;
+      const r = el.getBoundingClientRect(); if (r.width < vw * .9 || r.height < 160) return;
+      const cs = getComputedStyle(el);
+      const opaque = cs.backgroundImage !== 'none' || !/rgba\(.*, 0\)$|transparent/.test(cs.backgroundColor);
+      if (!opaque || /^(CANVAS|IMG|VIDEO|svg)$/i.test(el.tagName) || /absolute|fixed|sticky/.test(cs.position)) return;
+      if (cs.position === 'static') el.style.position = 'relative';
+      el.classList.add('has-stars'); el.insertAdjacentHTML('afterbegin', '<i class="dh-stars" aria-hidden="true"></i>');
+    });
+  };
+  let starT = 0; const starSoon = () => { clearTimeout(starT); starT = setTimeout(starBands, 250); };
+  document.addEventListener('dh:theme', starSoon);
+  addEventListener('load', starSoon);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { starSoon(); const m = document.querySelector('main'); if (m) new MutationObserver(starSoon).observe(m, { childList: true, subtree: true }); });
+  else { starSoon(); const m = document.querySelector('main'); if (m) new MutationObserver(starSoon).observe(m, { childList: true, subtree: true }); }
   document.addEventListener('click', e => { if (e.target.closest('[data-theme-toggle]')) DH.setTheme(DH.theme() === 'dark' ? 'light' : 'dark'); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paintTheme); else paintTheme(); document.addEventListener('dh:lang', paintTheme);
 

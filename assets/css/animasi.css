@@ -49,18 +49,21 @@
 .dh-bubble { position: relative; margin: 0; padding: 10px 14px; border: 2px solid var(--p-ink, #1d2b3a); border-radius: 16px; background: #fff; color: #1d2b3a; font: 700 15px/1.4 var(--font-display, system-ui), sans-serif; box-shadow: 0 3px 0 var(--p-ink, #1d2b3a); }
 .dh-bubble::after { content: ""; position: absolute; left: 32px; bottom: -9px; width: 14px; height: 14px; background: #fff; border-right: 2px solid var(--p-ink, #1d2b3a); border-bottom: 2px solid var(--p-ink, #1d2b3a); transform: rotate(45deg); }
 
-/* 4a. Dema on the five-tips screen: a dusk deck in the site's 3D look, Dema standing on the rail.
-   A tap makes Dema hop and say the next line. */
-.dh-guide { position: relative; width: 100%; max-width: 340px; margin: 0 auto; aspect-ratio: 4 / 5; border: var(--bw, 2px) solid var(--p-ink, #1d2b3a); border-radius: 999px 999px 28px 28px; box-shadow: var(--pop-lg, 0 6px 0 #1d2b3a); background: #2a2f4a url("../art/dema/dek-senja.jpg") center / cover no-repeat; overflow: hidden; }
-.dh-guide .dh-bubble { position: absolute; left: 50%; top: 15%; transform: translateX(-50%); width: max-content; max-width: 82%; text-align: center; font-size: 14px; z-index: 2; }
+/* 4a. Dema on the guide screen: the 2D seagull on its own, no frame or picture behind it.
+   A tap says the next line and plays the next move: wave, cheer, hop. */
+.dh-guide { position: relative; width: 100%; max-width: 340px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 8px 0 0; }
+.dh-guide .dh-bubble { position: relative; width: max-content; max-width: 100%; text-align: center; font-size: 14px; z-index: 2; }
 .dh-guide .dh-bubble::after { left: calc(50% - 7px); }
-.dh-guide .sticker { position: absolute !important; left: 50%; right: auto; top: auto; bottom: 14px; transform: translateX(-50%) !important; margin: 0 !important; z-index: 2; white-space: nowrap; }
-.dema { position: absolute; left: 50%; bottom: 13%; width: 54%; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; transform: translateX(-50%); -webkit-tap-highlight-color: transparent; z-index: 1; }
+.dh-guide .sticker { position: static !important; transform: none !important; margin: 0 !important; white-space: nowrap; }
+.dema { position: relative; display: block; width: min(72%, 250px); margin: 0; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .dema:focus-visible { outline: 3px solid var(--c-accent, #f08a4b); outline-offset: 4px; border-radius: 24px; }
-.dh-guide .dema__img { display: block; width: 100%; height: auto; border: 0; border-radius: 0; box-shadow: none; background: none; transform-origin: 50% 100%; animation: dh-kit-idle 3.2s ease-in-out infinite; filter: drop-shadow(0 10px 8px rgb(20 10 30 / .45)); }
-.dema:hover .dema__img { animation-duration: 1.6s; }
-.dema.is-play .dema__img { animation: dh-kit-hop 1.1s cubic-bezier(.3,0,.3,1) both; }
-@keyframes dh-kit-idle { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-3%) rotate(-1.5deg); } }
+.dema .dh-camar { width: 100%; transform-origin: 50% 100%; transition: transform .2s ease; }
+.dema:hover .dh-camar { transform: translateY(-3px); }
+.dema.is-wave .dh-wing-r { animation: dh-kit-wave .45s ease-in-out infinite alternate; }
+.dema.is-cheer .dh-bob { animation: dh-kit-jump .7s cubic-bezier(.3,0,.4,1) infinite; }
+.dema.is-cheer .dh-wing-r { animation: none; transform: rotate(-80deg); }
+.dema.is-cheer .dh-wing-l { transform: rotate(60deg); }
+.dema.is-hop .dh-camar { animation: dh-kit-hop 1.1s cubic-bezier(.3,0,.3,1) both; }
 @keyframes dh-kit-hop {
   0% { transform: none; }
   12% { transform: scale(1.08, .88); }
@@ -72,9 +75,9 @@
   100% { transform: none; }
 }
 .dema__spark { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle, #fff6d8 0 30%, #ffc46b 45%, transparent 70%); opacity: 0; pointer-events: none; }
-.dema__spark:nth-child(2) { left: 2%; top: 22%; } .dema__spark:nth-child(3) { right: 0; top: 10%; } .dema__spark:nth-child(4) { right: 12%; top: 48%; }
+.dema__spark:nth-of-type(1) { left: 2%; top: 22%; } .dema__spark:nth-of-type(2) { right: 0; top: 10%; } .dema__spark:nth-of-type(3) { right: 12%; top: 48%; }
 .dema.is-play .dema__spark { animation: dh-kit-spark .9s ease-out .25s both; }
-.dema.is-play .dema__spark:nth-child(3) { animation-delay: .35s; } .dema.is-play .dema__spark:nth-child(4) { animation-delay: .45s; }
+.dema.is-play .dema__spark:nth-of-type(2) { animation-delay: .35s; } .dema.is-play .dema__spark:nth-of-type(3) { animation-delay: .45s; }
 @keyframes dh-kit-spark { 0% { opacity: 0; transform: scale(.2); } 40% { opacity: 1; transform: scale(1.4); } 100% { opacity: 0; transform: scale(.6) translateY(-18px); } }
 @media (max-width: 1023px) { .dh-guide { max-width: 300px; } }
 
