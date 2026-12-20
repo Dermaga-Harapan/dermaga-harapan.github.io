@@ -154,7 +154,7 @@
   </g>
 </svg>`;
 
-  DH.clearAll = () => { ['dh_bio', 'dh_run', 'dh_result', 'dh_rating', 'dh_draft'].forEach(LS.del); };
+  DH.clearAll = () => { ['dh_bio', 'dh_run', 'dh_result', 'dh_rating', 'dh_draft', 'dh_pick'].forEach(LS.del); };
   DH.gradeBand = g => (g === '7' || g === '8' || g === '9') ? 'smp' : (g === '10' || g === '11') ? 'mid' : 'top';
   DH.gradeLabel = g => g === 'gap' ? DH.L('Gap Year', 'Gap year') : DH.L('Kelas ' + g, 'Grade ' + g);
 

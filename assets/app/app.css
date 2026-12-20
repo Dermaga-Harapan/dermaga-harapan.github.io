@@ -2779,3 +2779,17 @@ html[data-theme="dark"] .has-stars > .dh-stars { display: block; position: absol
 .sitefoot__contact .nw { white-space: nowrap; }
 @media (max-width: 379px) { .sitefoot__contact a[href^="mailto"] { overflow-wrap: anywhere; } }
 @media (max-width: 1023px) { .sitefoot__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- v107: which recommended major fits the dream best (hasil, under the three major cards) ---------- */
+.mpick { margin-top: var(--sp-4, 24px); padding: 20px; border: var(--bw) solid var(--p-ink); border-radius: var(--r-card); background: var(--surface, #fff); box-shadow: var(--pop, 0 4px 0 var(--p-ink)); }
+.mpick h4 { margin: 0 0 4px; font: 700 18px/1.35 var(--font-display); }
+.mpick__opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 14px 0 8px; }
+.mpick__btn { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px 14px; text-align: left; border: 2px solid var(--p-ink); border-radius: 14px; background: var(--paper, #fff); color: inherit; font: 600 15px/1.3 var(--font-text); cursor: pointer; transition: transform .15s ease, background-color .15s ease; }
+.mpick__btn:hover { transform: translateY(-2px); }
+.mpick__btn:active { transform: translateY(1px); }
+.mpick__btn:focus-visible { outline: 3px solid var(--c-accent, #f08a4b); outline-offset: 2px; }
+.mpick__tag { font: 600 11px/1 var(--font-mono, monospace); letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+.mpick__btn--none { justify-content: center; }
+.mpick__btn[aria-pressed="true"] { background: #1d5c8f; border-color: #1d5c8f; color: #fff; }
+.mpick__btn[aria-pressed="true"] .mpick__tag { opacity: .85; }
+html[data-theme="dark"] .mpick__btn[aria-pressed="true"] { background: #4f93cc; border-color: #4f93cc; color: #fff; }

@@ -135,6 +135,36 @@
     else if (view === 'report' && mode === 'tab' && e.target instanceof Element && e.target.closest('.rcard')) { if (dx < 0 && card < 4) card++; else if (dx > 0 && card > 0) card--; else return; report(); window.scrollTo({ top: root.querySelector('.cardnav').offsetTop - 80 }); }
   });
 
+  /* ---------------- which recommended major fits the dream best ----------------
+     One tap per student: the choice is kept on the device (dh_pick, per certificate) and, for a student's own
+     result, sent to the team's sheet as a "pick" row (pickEndpoint in config.js; sheet.gs files it in its own tab). */
+  const pickKey = () => R.cert || (R.bio && R.bio.name) || 'x';
+  const pickSaved = () => { const all = LS.get('dh_pick', {}); return all && all[pickKey()] != null ? all[pickKey()] : null; };
+  function pickHtml() {
+    if (!tiers.length) return '';
+    const cur = pickSaved();
+    const opts = tiers.map((m, i) => [i + 1, X(m, 'majorName'), L(`Rekomendasi ${i + 1}`, `Recommendation ${i + 1}`)]).concat([[0, L('Belum ada yang sesuai', 'None of them yet'), '']]);
+    return `<div class="mpick" role="group" aria-labelledby="mpick-h"><h4 id="mpick-h">${L('Dari semua jurusan yang direkomendasikan, mana yang paling sesuai dengan mimpimu?', 'Of all the recommended majors, which one fits your dream best?')}</h4>
+      <p class="t-small muted">${L('Pilih satu. Jawabanmu membantu kami membuat rekomendasi lebih tepat untuk siswa lain.', 'Pick one. Your answer helps us make the recommendations more accurate for other students.')}</p>
+      <div class="mpick__opts">${opts.map(([n, name, tag]) => `<button type="button" class="mpick__btn${n === 0 ? ' mpick__btn--none' : ''}" data-mpick="${n}" aria-pressed="${cur === n}">${tag ? `<span class="mpick__tag">${esc(tag)}</span>` : ''}<span class="mpick__name">${esc(name)}</span></button>`).join('')}</div>
+      <p class="t-small" data-mpick-st role="status">${cur != null ? L('Pilihanmu sudah tercatat. Kamu masih bisa menggantinya.', 'Your choice is saved. You can still change it.') : ''}</p></div>`;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-mpick]'); if (!b) return;
+    const n = +b.dataset.mpick, box = b.closest('.mpick'), st = box.querySelector('[data-mpick-st]');
+    box.querySelectorAll('[data-mpick]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    const all = LS.get('dh_pick', {}) || {}; all[pickKey()] = n; LS.set('dh_pick', all);
+    const ep = window.DH_CONFIG && window.DH_CONFIG.pickEndpoint;
+    if (ep && !sample && !R.shared) {
+      const t = tiers.map(m => `${m.majorName} (${m.matchScore}%)`);
+      const row = { type: 'pick', timestamp: new Date().toISOString(), cert: R.cert || '', name: R.bio.name, school: R.bio.school, grade: DH.gradeLabel(R.bio.grade),
+        dream: R.bio.dream || '', pick: n, picked: n ? t[n - 1] : 'Belum ada yang sesuai', rec1: t[0] || '', rec2: t[1] || '', rec3: t[2] || '' };
+      fetch(ep, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(row) }).catch(() => {});
+    }
+    st.textContent = n ? L(`Terima kasih! Kamu memilih ${b.querySelector('.mpick__name').textContent}.`, `Thank you! You chose ${b.querySelector('.mpick__name').textContent}.`)
+      : L('Terima kasih, jawabanmu tercatat. Coba lihat Katalog Eksplorasi di bawah untuk jurusan lain.', 'Thank you, your answer is saved. Have a look at the Exploration catalogue below for other majors.');
+  });
+
   /* ---------------- rating ---------------- */
   const lvl = x => x < 40 ? L('Agak meleset', 'A bit off') : x < 75 ? L('Cukup sesuai', 'Fairly accurate') : L('Tepat banget', 'Spot on');
   function rateHtml(id) {
@@ -451,6 +481,7 @@
           : subTab[i] === 1 ? `<h5>${L('Kekuatanmu yang mendukung', 'Profile dimensions behind it')}</h5>${list(arrX(m, 'supportingProfileDimensions'))}<h5>${L('Kemampuan yang akan terasah', 'Competencies you would build')}</h5>${list(arrX(m, 'developedCompetencies'))}`
           : `<h5>${L('Peluang kerja', 'Job prospects')}</h5>${list(arrX(m, 'careerOpportunities'))}<h5>${L('Kampus (klik untuk riset)', 'Campuses (tap to research)')}</h5><ul class="chips">${(m.topInstitutions || []).map(u => `<li><a class="chip chip--btn" href="${kampusLink(u)}">${esc(u)}</a></li>`).join('')}</ul>`}</div>
         ${X(m, 'reflectiveDisclaimer') ? `<p class="t-small muted">${esc(X(m, 'reflectiveDisclaimer'))}</p>` : ''}</article>`).join('')}</div>
+      ${pickHtml()}
       ${sub(L('Kelompok Jurusan', 'Groups of majors'), 'layout-grid', 'coral')}
       <div class="grid3">${[['Saintek', P.recommendedSaintek, 'sky'], ['Soshum', P.recommendedSoshum, 'coral'], [L('Interdisipliner', 'Interdisciplinary'), P.recommendedInterdisciplinary, 'leaf']].map(([h, arr, col]) => `<div class="pcard pcard--${col}"><h4>${esc(h)}</h4><ol class="mlist">${(arr || []).map(m => `<li><span>${esc(X(m, 'name'))}</span><b class="mono">${m.matchScore}%</b></li>`).join('')}</ol></div>`).join('')}</div>
       <div class="dlcard"><span class="dlcard__ic">${icon('search')}</span><div><h4>${L('Katalog Eksplorasi', 'Exploration catalogue')}</h4><p class="muted">${L(`Semua ${(P.allIndonesianMajorMatches || []).length} jurusan dengan persentase kecocokanmu, 6 rumpun terkuatmu, dan filter 13 rumpun keilmuan.`, `All ${(P.allIndonesianMajorMatches || []).length} majors with your match percentage, your 6 strongest fields and a filter for all 13.`)}</p></div><button class="btn btn--primary" type="button" data-catalog>${L('Buka katalog', 'Open the catalogue')}</button></div>`;

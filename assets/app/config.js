@@ -5,5 +5,6 @@ window.DH_CONFIG = {
   aiEndpoint: 'https://dermaga-ai.dermaga-harapan.workers.dev',      /* POST { messages, lang, context } -> { reply } */
   searchEndpoint: '',  /* POST { q, lang } -> { links: [{ cat, title, desc, url }], text } */
   ratingEndpoint: '',  /* POST { v, arch, sample } */
+  pickEndpoint: '',    /* POST { type: 'pick', ... }: which recommended major fits the dream best. Set to the sheetEndpoint URL once sheet.gs is redeployed */
   sheetEndpoint: 'https://script.google.com/macros/s/AKfycby-IrMK2dytXsHrT9JZCXKp1dsMXfv0-INdLh_TAQakqxooxLzYjgIVEYQjOh4TpfPylw/exec'    /* the Apps Script web app of the team spreadsheet (see _dev/backend/sheet.gs) */
 };
