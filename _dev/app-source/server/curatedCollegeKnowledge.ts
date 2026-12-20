@@ -36,7 +36,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
     subpageType: "portal",
   },
   snpmb_jadwal: {
-    title: "Linimasa Resmi Jadwal SNBP & SNBT 2026",
+    title: "Linimasa Resmi Jadwal SNBP & SNBT",
     uri: "https://snpmb.id/",
     category: "Halaman Jadwal Resmi",
     description: "Kalender lengkap pendaftaran SNBP (Prestasi), registrasi UTBK, dan pengunduhan sertifikat skor.",
@@ -67,7 +67,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
   // BEASISWA RESMI PEMERINTAH & MITRA (DEEP LINKS)
   // ==========================================
   kipk_portal: {
-    title: "Portal Pendaftaran KIP Kuliah 2026",
+    title: "Portal Pendaftaran KIP Kuliah",
     uri: "https://kip-kuliah.kemdiktisaintek.go.id/",
     category: "Beasiswa Pemerintah",
     description: "Pendaftaran pembebasan biaya kuliah 100% dan bantuan uang saku bulanan dari Kemendikbudristek.",
@@ -76,7 +76,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
     subpageType: "beasiswa",
   },
   kipk_panduan: {
-    title: "Jadwal & Panduan Pendaftaran KIP Kuliah 2026",
+    title: "Jadwal & Panduan Pendaftaran KIP Kuliah",
     uri: "https://kip-kuliah.kemdiktisaintek.go.id/",
     category: "Halaman Jadwal Beasiswa",
     description: "Alur registrasi akun siswa baru dan tata cara sinkronisasi nomor KIP Kuliah di portal SNPMB.",
@@ -143,7 +143,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
   // UNIVERSITAS INDONESIA (UI) - DEEP LINKS
   // ==========================================
   ui_jadwal: {
-    title: "Jadwal Pendaftaran Seleksi Mandiri SIMAK UI 2026",
+    title: "Jadwal Pendaftaran Seleksi Mandiri SIMAK UI",
     uri: "https://enrollment.ui.ac.id/",
     category: "Halaman Jadwal Seleksi",
     description: "Kalender resmi pembukaan pendaftaran SIMAK UI, PPKB, dan Talent Scouting.",
@@ -183,7 +183,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
   // INSTITUT TEKNOLOGI BANDUNG (ITB) - DEEP LINKS
   // ==========================================
   itb_jadwal: {
-    title: "Jadwal Pendaftaran Seleksi Mandiri ITB (SM-ITB) 2026",
+    title: "Jadwal Pendaftaran Seleksi Mandiri ITB (SM-ITB)",
     uri: "https://admission.itb.ac.id/sarjana/seleksi-mandiri/",
     category: "Halaman Jadwal Seleksi",
     description: "Linimasa pendaftaran SM-ITB, tanggal pelaksanaan Ujian Daring Matematika ITB, dan pengumuman.",
@@ -223,7 +223,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
   // UNIVERSITAS GADJAH MADA (UGM) - DEEP LINKS
   // ==========================================
   ugm_jadwal: {
-    title: "Jadwal Pendaftaran Seleksi Mandiri UM-UGM CBT 2026",
+    title: "Jadwal Pendaftaran Seleksi Mandiri UM-UGM CBT",
     uri: "https://um.ugm.ac.id/",
     category: "Halaman Jadwal Seleksi",
     description: "Jadwal pelaksanaan Ujian Mandiri Komputer (UM UGM CBT) di Yogyakarta, Jakarta, dan kota mitra.",
@@ -241,7 +241,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
     subpageType: "ukt",
   },
   ugm_dayatampung: {
-    title: "Daya Tampung & Kuota Jurusan UGM 2026",
+    title: "Daya Tampung & Kuota Jurusan UGM",
     uri: "https://um.ugm.ac.id/",
     category: "Halaman Daya Tampung",
     description: "Keketatan dan kuota kursi program Sarjana dan Sarjana Terapan Sekolah Vokasi UGM.",
@@ -263,7 +263,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
   // UNIVERSITAS PADJADJARAN (UNPAD) - DEEP LINKS
   // ==========================================
   unpad_jadwal: {
-    title: "Jadwal Pendaftaran Seleksi Masuk Unpad (SMUP) 2026",
+    title: "Jadwal Pendaftaran Seleksi Masuk Unpad (SMUP)",
     uri: "https://smup.unpad.ac.id/jadwal-kegiatan/",
     category: "Halaman Jadwal Seleksi",
     description: "Kalender pendaftaran SMUP Jalur Nilai UTBK, Jalur Ujian Mandiri Daring, dan Jalur Prestasi.",
@@ -294,7 +294,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
   // INSTITUT TEKNOLOGI SEPULUH NOPEMBER (ITS) - DEEP LINKS
   // ==========================================
   its_jadwal: {
-    title: "Jadwal Pendaftaran Seleksi Mandiri ITS Surabaya 2026",
+    title: "Jadwal Pendaftaran Seleksi Mandiri ITS Surabaya",
     uri: "https://admission.its.ac.id/",
     category: "Halaman Jadwal Seleksi",
     description: "Jadwal pendaftaran Seleksi Mandiri Beasiswa, Mandiri Prestasi, dan Kemitraan ITS.",
@@ -325,7 +325,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
   // UNIVERSITAS AIRLANGGA (UNAIR) - DEEP LINKS
   // ==========================================
   unair_jadwal: {
-    title: "Jadwal Pendaftaran Seleksi Mandiri PPMB Unair 2026",
+    title: "Jadwal Pendaftaran Seleksi Mandiri PPMB Unair",
     uri: "https://ppmb.unair.ac.id/",
     category: "Halaman Jadwal Seleksi",
     description: "Jadwal pendaftaran Seleksi Mandiri Prestasi, UTBK Plus, dan Ujian Tulis Mandiri Unair.",
@@ -356,7 +356,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
   // UNIVERSITAS DIPONEGORO (UNDIP) - DEEP LINKS
   // ==========================================
   undip_jadwal: {
-    title: "Jadwal Pendaftaran Ujian Mandiri (UM) Undip 2026",
+    title: "Jadwal Pendaftaran Ujian Mandiri (UM) Undip",
     uri: "https://pmb.undip.ac.id/",
     category: "Halaman Jadwal Seleksi",
     description: "Jadwal pembukaan pendaftaran UM Undip Semarang, ujian online, dan pengumuman.",
@@ -378,7 +378,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
   // IPB UNIVERSITY - DEEP LINKS
   // ==========================================
   ipb_jadwal: {
-    title: "Jadwal Pendaftaran Seleksi Admisi IPB University 2026",
+    title: "Jadwal Pendaftaran Seleksi Admisi IPB University",
     uri: "https://admisi.ipb.ac.id/jadwal-masuk/",
     category: "Halaman Jadwal Seleksi",
     description: "Linimasa Jalur Ketua OSIS, Jalur PIN Prestasi Internasional/Nasional, dan SM-IPB.",
@@ -400,7 +400,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
   // UNIVERSITAS BRAWIJAYA (UB) - DEEP LINKS
   // ==========================================
   ub_jadwal: {
-    title: "Jadwal Pendaftaran Seleksi Mandiri SELMA UB 2026",
+    title: "Jadwal Pendaftaran Seleksi Mandiri SELMA UB",
     uri: "https://selma.ub.ac.id/jadwal-kegiatan/",
     category: "Halaman Jadwal Seleksi",
     description: "Jadwal jalur Seleksi Mandiri Nilai Rapor dan Nilai UTBK Universitas Brawijaya Malang.",
@@ -422,7 +422,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
   // UNIVERSITAS SEBELAS MARET (UNS) - DEEP LINKS
   // ==========================================
   uns_jadwal: {
-    title: "Jadwal Pendaftaran Seleksi Mandiri SPMB UNS 2026",
+    title: "Jadwal Pendaftaran Seleksi Mandiri SPMB UNS",
     uri: "https://spmb.uns.ac.id/",
     category: "Halaman Jadwal Seleksi",
     description: "Linimasa Seleksi Mandiri Jalur Ujian (SMJU) dan Jalur Prestasi UNS Solo.",
@@ -469,7 +469,7 @@ export function isAuthoritativeEducationalUri(uri: string): boolean {
 
 /**
  * Menghasilkan query terarah yang sangat spesifik seperti:
- * 'jadwal pendaftaran seleksi [nama universitas] 2026' atau 'biaya UKT jalur mandiri [nama universitas]'
+ * 'jadwal pendaftaran seleksi [nama universitas] 2027' atau 'biaya UKT jalur mandiri [nama universitas]'
  * untuk memaksimalkan akurasi link URL menuju subpage yang tepat.
  */
 export function buildTargetedSearchQuery(
@@ -538,20 +538,20 @@ export function buildTargetedSearchQuery(
     if (activeIntent === 'ukt') {
       specificStructuredQuery = `biaya UKT jalur mandiri ${univName}`;
     } else if (activeIntent === 'jadwal') {
-      specificStructuredQuery = `jadwal pendaftaran seleksi ${univName} 2026`;
+      specificStructuredQuery = `jadwal pendaftaran seleksi ${univName} 2027`;
     } else if (activeIntent === 'dayatampung') {
-      specificStructuredQuery = `daya tampung dan keketatan seleksi ${univName} 2026`;
+      specificStructuredQuery = `daya tampung dan keketatan seleksi ${univName} 2027`;
     }
   } else if (activeIntent === 'beasiswa') {
     specificStructuredQuery = q.includes("kip")
-      ? `jadwal dan syarat pendaftaran KIP Kuliah 2026 Kemendikbudristek`
-      : `syarat dan jadwal pendaftaran beasiswa kuliah 2026`;
+      ? `jadwal dan syarat pendaftaran KIP Kuliah 2027 Kemdiktisaintek`
+      : `syarat dan jadwal pendaftaran beasiswa kuliah 2027`;
     domains.push("kip-kuliah.kemdiktisaintek.go.id", "beasiswa.kemdiktisaintek.go.id", "djarumbeasiswaplus.org", "tanotofoundation.org");
     filterLabel = "Portal Beasiswa Resmi";
   } else if (q.includes("snbp") || q.includes("snbt") || q.includes("utbk") || databaseFilter === "snpmb") {
-    specificStructuredQuery = `jadwal pendaftaran seleksi SNBP SNBT 2026 portal SNPMB BPPP Kemendikbud`;
+    specificStructuredQuery = `jadwal pendaftaran seleksi SNBP SNBT 2027 portal SNPMB`;
     domains.push("snpmb.id", "pddikti.kemdiktisaintek.go.id");
-    filterLabel = "Basis Data SNPMB 2026";
+    filterLabel = "Basis Data SNPMB 2027";
   }
 
   if (domains.length === 0) {
@@ -747,7 +747,7 @@ export function getCuratedCollegeInfo(query: string, category: string = "all"): 
   if (q.includes("ui") || q.includes("indonesia") || q.includes("simak")) {
     const isUkt = q.includes("ukt") || q.includes("biaya");
     const raw = isUkt
-      ? `INFORMASI PRESISI BIAYA UKT JALUR MANDIRI UNIVERSITAS INDONESIA (SIMAK UI 2026)
+      ? `INFORMASI PRESISI BIAYA UKT JALUR MANDIRI UNIVERSITAS INDONESIA (SIMAK UI)
 
 Universitas Indonesia menerapkan sistem Biaya Operasional Pendidikan (BOP) berkeadilan dan transparan:
 
@@ -764,11 +764,11 @@ Universitas Indonesia menerapkan sistem Biaya Operasional Pendidikan (BOP) berke
 3. Tautan Langsung ke Halaman Relevan:
 • Halaman Rincian Biaya Pendidikan & UKT UI: https://enrollment.ui.ac.id/
 • Halaman Pendaftaran SIMAK UI: https://enrollment.ui.ac.id/`
-      : `INFORMASI PRESISI JADWAL PENDAFTARAN SELEKSI UNIVERSITAS INDONESIA (SIMAK UI 2026)
+      : `INFORMASI PRESISI JADWAL PENDAFTARAN SELEKSI UNIVERSITAS INDONESIA (SIMAK UI)
 
 Jadwal resmi seleksi penerimaan mahasiswa baru Universitas Indonesia diselenggarakan melalui 3 tahapan:
 
-1. Linimasa Seleksi Mandiri SIMAK UI 2026:
+1. Linimasa Seleksi Mandiri SIMAK UI:
 • Registrasi Akun SIMAK UI: Dibuka Mei hingga pertengahan Juni di portal enrollment.ui.ac.id.
 • Ujian Tertulis Daring (Online Test): Pertengahan Juni s.d. Awal Juli.
 • Pengumuman Hasil Kelulusan Resmi: Akhir Juli.
@@ -778,7 +778,7 @@ Jadwal resmi seleksi penerimaan mahasiswa baru Universitas Indonesia diselenggar
 • Talent Scouting (Kelas Internasional): Terbuka bagi siswa berprestasi dengan sertifikat bahasa Inggris (TOEFL/IELTS).
 
 3. Tautan Langsung ke Halaman Relevan:
-• Halaman Kalender Jadwal Seleksi UI 2026: https://enrollment.ui.ac.id/
+• Halaman Kalender Jadwal Seleksi UI: https://enrollment.ui.ac.id/
 • Portal Pendaftaran SIMAK UI: https://enrollment.ui.ac.id/`;
 
     return {
@@ -798,7 +798,7 @@ Jadwal resmi seleksi penerimaan mahasiswa baru Universitas Indonesia diselenggar
   if (q.includes("itb") || q.includes("stei")) {
     const isUkt = q.includes("ukt") || q.includes("biaya");
     const raw = isUkt
-      ? `INFORMASI PRESISI BIAYA UKT JALUR MANDIRI INSTITUT TEKNOLOGI BANDUNG (SM-ITB 2026)
+      ? `INFORMASI PRESISI BIAYA UKT JALUR MANDIRI INSTITUT TEKNOLOGI BANDUNG (SM-ITB)
 
 Institut Teknologi Bandung menetapkan skema UKT berkeadilan serta Iuran Pengembangan Institusi (IPI) bagi jalur mandiri:
 
@@ -815,7 +815,7 @@ Institut Teknologi Bandung menetapkan skema UKT berkeadilan serta Iuran Pengemba
 3. Tautan Langsung ke Halaman Relevan:
 • Halaman Resmi Biaya Pendidikan UKT ITB: https://admission.itb.ac.id/biaya-pendidikan/
 • Halaman Seleksi Mandiri ITB: https://admission.itb.ac.id/sarjana/seleksi-mandiri/`
-      : `INFORMASI PRESISI JADWAL PENDAFTARAN SELEKSI INSTITUT TEKNOLOGI BANDUNG (SM-ITB 2026)
+      : `INFORMASI PRESISI JADWAL PENDAFTARAN SELEKSI INSTITUT TEKNOLOGI BANDUNG (SM-ITB)
 
 Institut Teknologi Bandung menyelenggarakan Seleksi Mandiri ITB (SM-ITB) sebagai alternatif jalur SNBP dan SNBT:
 
@@ -846,7 +846,7 @@ Institut Teknologi Bandung menyelenggarakan Seleksi Mandiri ITB (SM-ITB) sebagai
   if (q.includes("ugm") || q.includes("gadjah mada")) {
     const isUkt = q.includes("ukt") || q.includes("biaya");
     const raw = isUkt
-      ? `INFORMASI PRESISI BIAYA UKT JALUR MANDIRI UNIVERSITAS GADJAH MADA (UGM 2026)
+      ? `INFORMASI PRESISI BIAYA UKT JALUR MANDIRI UNIVERSITAS GADJAH MADA (UGM)
 
 Universitas Gadjah Mada menerapkan kebijakan UKT Pendidikan Unggul:
 
@@ -860,7 +860,7 @@ Universitas Gadjah Mada menerapkan kebijakan UKT Pendidikan Unggul:
 2. Tautan Langsung ke Halaman Relevan:
 • Halaman Khusus Biaya Pendidikan & UKT UGM: https://um.ugm.ac.id/
 • Halaman Pendaftaran UM-UGM CBT: https://um.ugm.ac.id/`
-      : `INFORMASI PRESISI JADWAL PENDAFTARAN SELEKSI UNIVERSITAS GADJAH MADA (UM-UGM 2026)
+      : `INFORMASI PRESISI JADWAL PENDAFTARAN SELEKSI UNIVERSITAS GADJAH MADA (UM-UGM)
 
 Jadwal resmi Seleksi Mandiri Ujian Tulis Berbasis Komputer (UM-UGM CBT):
 
@@ -904,7 +904,7 @@ Informasi jadwal pendaftaran dan biaya kuliah diatur resmi oleh panitia seleksi 
 
 3. Tautan Langsung ke Halaman Relevan:
 • Halaman Jadwal Resmi SNPMB Kemendikbud: https://snpmb.id/
-• Portal Pendaftaran KIP Kuliah 2026: https://kip-kuliah.kemdiktisaintek.go.id/
+• Portal Pendaftaran KIP Kuliah: https://kip-kuliah.kemdiktisaintek.go.id/
 • Pangkalan Data Pendidikan Tinggi (PDDikti): https://pddikti.kemdiktisaintek.go.id/`;
 
   return {

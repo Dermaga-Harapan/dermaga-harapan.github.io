@@ -1,4 +1,5 @@
-/* Dermaga Harapan: Info Kampus. The 2026 timeline with live filtering, the official-link search
+/* Dermaga Harapan: Info Kampus. The 2027 timeline as a season map (one bar per item, a today line, a detail panel),
+   a departures board of the next three dates and .ics calendar files, with live filtering, the official-link search
    (an AI search endpoint when one is set in config.js, else the link bank and the written fallback
    answers), and the directory of official portals. */
 (function () {
@@ -67,7 +68,7 @@
   function paint() {
     const hasResult = !!DH.result();
     const items = TL.filter(tlMatch);
-    const titles = { all: L('Linimasa terpadu 2026', 'The combined 2026 timeline'), ptn: L('Jadwal seleksi PTN 2026', '2026 state university admissions'), bea: L('Peluang beasiswa 2026', '2026 scholarships'), news: L('Kabar & tips kampus', 'Campus news & tips') };
+    const titles = { all: L('Linimasa terpadu 2027', 'The combined 2027 timeline'), ptn: L('Jadwal seleksi PTN 2027', '2027 state university admissions'), bea: L('Peluang beasiswa 2027', '2027 scholarships'), news: L('Kabar & tips kampus', 'Campus news & tips') };
     const catName = c => ({ ptn: L('Jadwal Seleksi PTN', 'State University Intake'), bea: L('Peluang Beasiswa', 'Scholarship Opportunity'), news: L('Kabar & Kebijakan Kampus', 'Campus News & Policy') }[c]);
     const active = document.activeElement && document.activeElement.id;
     root.innerHTML = `
@@ -88,23 +89,111 @@
         ${searched.links.length ? `<div class="linkcards">${searched.links.map((l, i) => `<article class="linkcard"><div class="meta"><span>${esc(l.cat)}</span><span class="dom">${esc(domain(l.url))}</span></div><h3>${esc(l.title)}</h3><p>${esc(l.desc)}</p>
           <div class="btn-row"><a class="btn btn--secondary btn--sm" href="${esc(l.url)}" target="_blank" rel="noopener">${L('Buka Halaman Langsung', 'Open the page')}</a><button class="btn btn--secondary btn--sm" type="button" data-copy="${i}">${copied === i ? L('Tersalin', 'Copied') : L('Salin', 'Copy')}</button></div></article>`).join('')}</div>`
         : searched.campus.length ? '' : `<div class="answer">${esc(searched.text)}</div>`}</section>` : ''}
-      <section class="results results--tl" aria-labelledby="tl-h">
-        <div class="results__head"><div><p class="slate"><span class="slate__n">02</span><span>${L('Jadwal pelayaran', 'Sailing schedule')}</span></p><h2 id="tl-h">${esc(titles[filter])}</h2></div><span class="t-small muted" role="status">${L(`Menampilkan ${items.length} agenda`, `Showing ${items.length} ${items.length === 1 ? 'item' : 'items'}`)}</span></div>
-        ${items.length ? `<ol class="timeline">${items.map(it => `<li class="tl"><article class="tl__card">
-          <div class="tl__meta"><span class="when">${esc(t(it.time))}</span><span>${esc(t(it.phase))}</span><span>${esc(catName(it.cat))}${it.national ? ' · ' + L('jalur nasional', 'national track') : ''}</span><span>${esc(t(it.org))}</span></div>
-          <h3>${esc(t(it.title))}</h3><p>${esc(t(it.sum))}</p>
-          <div class="tl__cols"><div><h4>${L('Hal Penting yang Perlu Diketahui', 'Important things to know')}</h4><ul>${it.points.map(p => `<li>${esc(t(p))}</li>`).join('')}</ul></div>
-          <div><h4>${L('Tips', 'Tips')}</h4><p class="tipbox">${esc(t(it.tip))}</p><p style="margin:14px 0 0"><a class="link" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(t(it.btn))}</a></p></div></div></article></li>`).join('')}</ol>`
-        : `<div class="empty"><h3>${L('Tidak ada agenda yang cocok', 'No matching items')}</h3><p class="muted">${L('Coba kata kunci lain, misalnya SNBP, KIP, UTBK, atau nama beasiswa.', 'Try another keyword, such as SNBP, KIP, UTBK, or a scholarship name.')}</p><button class="btn btn--secondary" type="button" data-reset>${L('Reset Pencarian', 'Reset the search')}</button></div>`}
-      </section>
+      ${seaSection(items, titles[filter], catName)}
       <section class="results results--dir" aria-labelledby="dir-h">
         <div class="results__head"><div><p class="slate"><span class="slate__n">03</span><span>${L('Pelabuhan resmi', 'Official harbours')}</span></p><h2 id="dir-h">${L('Direktori Cepat Portal Resmi Kampus & Seleksi', 'Quick directory of official campus and admission portals')}</h2><p class="muted" style="margin:6px 0 0">${L('Langsung ke situs penerimaan resmi, tanpa perantara.', 'Straight to the official admission sites, no middlemen.')}</p></div></div>
         <div class="portals">${PORTALS.map(p => `<a class="portal" href="${esc(p.url)}" target="_blank" rel="noopener"><b>${esc(p.ab)}</b><span>${esc(p.name)}</span><small>${esc(t(p.desc))}</small></a>`).join('')}</div>
       </section>
       ${KAMPUS.length ? dirSection() : ''}`;
     wire();
+    if (focusPick) {
+      const fp = focusPick; focusPick = null;
+      const vis = el => el && el.offsetParent !== null;
+      if (fp === 'jump') { const d = [...root.querySelectorAll('.sea__card')].find(vis); if (d) { d.setAttribute('tabindex', '-1'); d.focus({ preventScroll: true }); d.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
+      else { const b = root.querySelector(fp[0] === 'm' ? `.seam [data-pick="${fp.slice(1)}"]` : `.sea [data-pick="${fp.slice(1)}"]`); if (b) { b.focus({ preventScroll: true }); const d = fp[0] === 'm' ? b.closest('.seam__m') : root.querySelector('#tl-detail'); const r = d && d.getBoundingClientRect(); if (r && (r.bottom > innerHeight || r.top < 0)) d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }
+    }
     if (active === 'cq' || active === 'dq') { const i = document.getElementById(active); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
   }
+
+  /* ---------- 02: the season map ----------
+     Every item is a bar from its start (s) to its end (e) across Dec 2026 – Dec 2027, in three lanes.
+     est: true marks a date estimated from the 2026 pattern (striped bar). Phones get a month list instead. */
+  const DAY = 864e5;
+  const day = iso => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+  const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+  const MAP0 = new Date(2026, 11, 1), MAP1 = new Date(2028, 0, 1);
+  const MONTHS = Array.from({ length: 13 }, (_, i) => new Date(2026, 11 + i, 1));
+  const pct = d => Math.max(0, Math.min(100, (d - MAP0) / (MAP1 - MAP0) * 100));
+  const monthName = (d, long) => d.toLocaleDateString(DH.lang === 'en' ? 'en-GB' : 'id-ID', long ? { month: 'long', year: 'numeric' } : { month: 'short' }).replace('.', '');
+  const LANES = () => [['ptn', L('Seleksi PTN', 'State university intake')], ['bea', L('Beasiswa', 'Scholarships')], ['news', L('Kabar kampus', 'Campus news')]];
+  function status(it) {
+    const n = today(), s = day(it.s), e = day(it.e), one = it.s === it.e;
+    if (n < s) { const k = Math.round((s - n) / DAY); return { k: 'soon', n: k, at: s, txt: one ? L(`${k} hari lagi`, `In ${k} ${k === 1 ? 'day' : 'days'}`) : L(`Dibuka dalam ${k} hari`, `Opens in ${k} ${k === 1 ? 'day' : 'days'}`) }; }
+    if (n <= e) { const k = Math.round((e - n) / DAY); return { k: 'open', n: k, at: e, txt: one ? L('Hari ini', 'Today') : k === 0 ? L('Ditutup hari ini', 'Closes today') : L(`Ditutup dalam ${k} hari`, `Closes in ${k} ${k === 1 ? 'day' : 'days'}`) }; }
+    return { k: 'past', txt: L('Sudah lewat', 'Over') };
+  }
+  const estTag = it => it.est ? `<span class="est" title="${L('Tanggal resmi 2027 belum diumumkan; perkiraan dari pola 2026', 'The official 2027 date is not out yet; estimated from the 2026 pattern')}">${L('perkiraan', 'estimate')}</span>` : '';
+  let sel = null, focusPick = null;
+
+  function seaSection(items, title, catName) {
+    if (sel === null && matchMedia('(max-width: 767px)').matches) sel = false;
+    if (sel !== false && !items.includes(sel)) sel = items.find(it => status(it).k !== 'past') || items[0] || null;
+    const idx = it => TL.indexOf(it);
+    const next = items.filter(it => status(it).k !== 'past').sort((a, b) => status(a).at - status(b).at).slice(0, 3);
+    const n = today(), nowP = pct(n), nowLbl = n.toLocaleDateString(DH.lang === 'en' ? 'en-GB' : 'id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+    const bar = it => { const st = status(it), s = day(it.s), e = new Date(day(it.e).getTime() + DAY), one = it.s === it.e;
+      return `<button type="button" class="sea__bar sea__bar--${it.cat}${it.est ? ' is-est' : ''}${st.k === 'past' ? ' is-past' : ''}${one ? ' is-one' : ''}" style="left:${pct(s).toFixed(2)}%;width:${(pct(e) - pct(s)).toFixed(2)}%" data-pick="${idx(it)}" aria-pressed="${it === sel}" aria-label="${esc(t(it.title))}, ${esc(t(it.time))}${it.est ? ', ' + L('perkiraan', 'estimate') : ''}"></button>`; };
+    const detail = it => !it ? '' : `<article class="tl__card sea__card">
+          <div class="tl__meta"><span class="when">${esc(t(it.time))}</span>${it.est ? `<span class="est">${L('perkiraan', 'estimate')}</span>` : ''}<span>${esc(status(it).txt)}</span><span>${esc(catName(it.cat))}${it.national ? ' · ' + L('jalur nasional', 'national track') : ''}</span><span>${esc(t(it.org))}</span></div>
+          <h3>${esc(t(it.title))}</h3><p>${esc(t(it.sum))}</p>
+          ${it.est ? `<p class="sea__estnote">${L('Tanggal resmi 2027 belum diumumkan. Rentang ini perkiraan dari pola 2026, jadi cek situs resminya sebelum mendaftar.', 'The official 2027 dates are not out yet. This range is estimated from the 2026 pattern, so check the official site before you apply.')}</p>` : ''}
+          <div class="tl__cols"><div><h4>${L('Hal Penting yang Perlu Diketahui', 'Important things to know')}</h4><ul>${it.points.map(p => `<li>${esc(t(p))}</li>`).join('')}</ul></div>
+          <div><h4>${L('Tips', 'Tips')}</h4><p class="tipbox">${esc(t(it.tip))}</p>
+          <div class="btn-row sea__acts"><a class="btn btn--primary btn--sm" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(t(it.btn))}</a>${status(it).k !== 'past' ? `<button type="button" class="btn btn--secondary btn--sm" data-ics="${idx(it)}">${L('Simpan ke kalender', 'Add to calendar')}</button>` : ''}</div></div></div></article>`;
+    /* phones: a month list, each item once under the month it starts, the detail opening under its month */
+    const byMonth = MONTHS.map(m => [m, items.filter(it => { const s = day(it.s); return s.getFullYear() === m.getFullYear() && s.getMonth() === m.getMonth(); })]).filter(([, l]) => l.length);
+    let nowDone = false;
+    const mobile = byMonth.map(([m, l]) => {
+      let pre = '';
+      if (!nowDone && day(l[0].s) > n) { nowDone = true; pre = `<p class="seam__now"><span>${L('Hari ini', 'Today')} · ${esc(nowLbl)}</span></p>`; }
+      return `${pre}<div class="seam__m"><h3 class="seam__mh">${esc(monthName(m, true))}</h3><div class="seam__items">${l.map(it => `<button type="button" class="seam__it seam__it--${it.cat}${status(it).k === 'past' ? ' is-past' : ''}" data-pick="${idx(it)}" aria-expanded="${it === sel}"><b>${esc(t(it.sh || it.title))}</b><span>${esc(t(it.time))}${it.est ? ' · ' + L('perkiraan', 'estimate') : ''}</span></button>`).join('')}</div>
+        ${l.includes(sel) ? detail(sel) : ''}</div>`;
+    }).join('');
+    return `<section class="results results--tl" aria-labelledby="tl-h">
+        <div class="results__head"><div><p class="slate"><span class="slate__n">02</span><span>${L('Jadwal pelayaran', 'Sailing schedule')}</span></p><h2 id="tl-h">${esc(title)}</h2></div><span class="t-small muted" role="status">${L(`Menampilkan ${items.length} agenda`, `Showing ${items.length} ${items.length === 1 ? 'item' : 'items'}`)}</span></div>
+        ${!items.length ? `<div class="empty"><h3>${L('Tidak ada agenda yang cocok', 'No matching items')}</h3><p class="muted">${L('Coba kata kunci lain, misalnya SNBP, KIP, UTBK, atau nama beasiswa.', 'Try another keyword, such as SNBP, KIP, UTBK, or a scholarship name.')}</p><button class="btn btn--secondary" type="button" data-reset>${L('Reset Pencarian', 'Reset the search')}</button></div>` : `
+        ${next.length ? `<div class="deps"><div class="deps__head"><h3>${L('Papan keberangkatan', 'Departures board')}</h3><button type="button" class="btn btn--secondary btn--sm" data-ics="all">${L(`Simpan ${items.filter(it => status(it).k !== 'past').length} agenda ke kalender`, `Add ${items.filter(it => status(it).k !== 'past').length} items to your calendar`)}</button></div>
+          <ol class="deps__list">${next.map(it => { const st = status(it); return `<li class="dep dep--${it.cat}"><p class="dep__st dep__st--${st.k}">${esc(st.txt)}</p><h4>${esc(t(it.sh || it.title))}</h4><p class="dep__when">${esc(t(it.time))} ${estTag(it)}</p>
+            <div class="dep__acts"><button type="button" class="link" data-pick="${idx(it)}" data-jump>${L('Lihat detail', 'See details')}</button><button type="button" class="link" data-ics="${idx(it)}">${L('Ke kalender', 'To calendar')}</button></div></li>`; }).join('')}</ol></div>` : ''}
+        <div class="sea" role="group" aria-label="${L('Peta musim 2027: klik batang untuk melihat detail', 'Season map 2027: pick a bar to see the details')}">
+          <div class="sea__months" aria-hidden="true">${MONTHS.map(m => `<span${m.getMonth() === 0 ? ' class="is-y"' : ''}>${esc(monthName(m))}${m.getMonth() === 0 || m.getMonth() === 11 && m.getFullYear() === 2026 ? `<small>${m.getFullYear()}</small>` : ''}</span>`).join('')}</div>
+          <div class="sea__body">
+            <div class="sea__nowwrap" aria-hidden="true"><i class="sea__now" style="left:${nowP.toFixed(2)}%"><span>${L('Hari ini', 'Today')}</span></i></div>
+            ${LANES().map(([k, name]) => { const l = items.filter(it => it.cat === k); return !l.length ? '' : `<p class="sea__lane sea__lane--${k}">${esc(name)}</p>${l.map(it => `<div class="sea__row${it === sel ? ' is-sel' : ''}"><span class="sea__lab">${esc(t(it.sh || it.title))}</span><div class="sea__track">${bar(it)}</div></div>`).join('')}`; }).join('')}
+          </div>
+          <div class="sea__key" aria-hidden="true"><span><i class="k k--ptn"></i>${L('Seleksi PTN', 'State university intake')}</span><span><i class="k k--bea"></i>${L('Beasiswa', 'Scholarships')}</span><span><i class="k k--news"></i>${L('Kabar kampus', 'Campus news')}</span><span><i class="k k--est"></i>${L('Perkiraan (jadwal resmi belum keluar)', 'Estimate (official dates not out yet)')}</span><span><i class="k k--now"></i>${L('Hari ini', 'Today')}</span></div>
+          <div class="sea__detail" id="tl-detail" aria-live="polite">${detail(sel)}</div>
+        </div>
+        <div class="seam">${mobile}</div>
+        <p class="kdir__note t-small muted">${L('Tanggal SNPMB 2027 dari snpmb.id/jadwal-penting, dicek 20 Desember 2026. Kegiatan SNPMB pada hari yang ditentukan dimulai dan berakhir pukul 15.00 WIB. Jadwal beasiswa, KIP Kuliah dan seleksi mandiri 2027 belum diumumkan, jadi masih perkiraan.', 'SNPMB 2027 dates from snpmb.id/jadwal-penting, checked on 20 December 2026. SNPMB events on a set day open and close at 15.00 WIB. Scholarship, KIP Kuliah and independent-intake dates for 2027 are not out yet, so they are estimates.')}</p>`}
+      </section>`;
+  }
+
+  /* .ics: a range gives an "opens" and a "deadline" event (with a reminder two days before); a single day gives one event */
+  function icsFor(list) {
+    const f = d => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+    const x = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+    const fold = l => { const o = []; let cur = '', n = 0; for (const ch of l) { const b = new TextEncoder().encode(ch).length; if (n + b > 73) { o.push(cur); cur = ' '; n = 1; } cur += ch; n += b; } o.push(cur); return o.join('\r\n'); };
+    const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    const ev = (it, d, name, tag, alarm) => ['BEGIN:VEVENT', `UID:dh-${it.s}-${TL.indexOf(it)}-${tag}@dermaga-harapan.github.io`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${f(d)}`, `DTEND;VALUE=DATE:${f(new Date(d.getTime() + DAY * 1.5))}`,
+      `SUMMARY:${x((it.est ? L('(Perkiraan) ', '(Estimate) ') : '') + name)}`, `DESCRIPTION:${x(t(it.sum) + '\n' + t(it.time) + '\n' + it.url)}`, `URL:${it.url}`,
+      ...(alarm ? ['BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${x(name)}`, 'TRIGGER:-P2D', 'END:VALARM'] : []), 'END:VEVENT'];
+    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Dermaga Harapan//Linimasa 2027//ID', 'CALSCALE:GREGORIAN', `X-WR-CALNAME:${x(L('Linimasa Kampus 2027', 'Campus timeline 2027'))}`];
+    list.forEach(it => {
+      const name = t(it.title);
+      if (it.s === it.e) lines.push(...ev(it, day(it.s), name, 'd', true));
+      else { if (status(it).k === 'soon') lines.push(...ev(it, day(it.s), L('Dibuka: ', 'Opens: ') + name, 'a', false)); lines.push(...ev(it, day(it.e), L('Batas akhir: ', 'Deadline: ') + name, 'b', true)); }
+    });
+    lines.push('END:VCALENDAR');
+    return lines.map(fold).join('\r\n') + '\r\n';
+  }
+  function saveIcs(list, name) {
+    const url = URL.createObjectURL(new Blob([icsFor(list)], { type: 'text/calendar;charset=utf-8' }));
+    const a = document.createElement('a'); a.href = url; a.download = name + '.ics'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    DH.toast && DH.toast(L('File kalender diunduh. Buka file itu untuk menambahkannya ke kalendermu.', 'Calendar file downloaded. Open it to add it to your calendar.'));
+  }
+  const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 
   function dirSection() {
     const all = findCampus(dq, dg), shown = all.slice(0, dn);
@@ -133,6 +222,14 @@
     root.querySelectorAll('[data-quick]').forEach(b => b.onclick = () => { query = b.dataset.quick; runSearch(query); });
     root.querySelector('[data-close-res]')?.addEventListener('click', () => { searched = null; paint(); });
     root.querySelector('[data-reset]')?.addEventListener('click', () => { query = ''; filter = 'all'; searched = null; paint(); });
+    root.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => {
+      const it = TL[+b.dataset.pick], mob = !!b.closest('.seam');
+      sel = (mob && sel === it) ? false : it; focusPick = b.hasAttribute('data-jump') ? 'jump' : (mob ? 'm' : 'd') + b.dataset.pick; paint();
+    });
+    root.querySelectorAll('[data-ics]').forEach(b => b.onclick = () => {
+      if (b.dataset.ics === 'all') return saveIcs(TL.filter(tlMatch).filter(it => status(it).k !== 'past'), 'dermaga-harapan-linimasa-2027');
+      const it = TL[+b.dataset.ics]; saveIcs([it], 'dermaga-harapan-' + slug(t(it.sh || it.title)));
+    });
     root.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => { const i = +b.dataset.copy; try { await navigator.clipboard.writeText(searched.links[i].url); } catch {} copied = i; paint(); setTimeout(() => { copied = null; paint(); }, 2000); });
   }
 
