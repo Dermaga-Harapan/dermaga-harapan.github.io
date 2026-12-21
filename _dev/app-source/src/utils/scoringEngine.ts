@@ -27,10 +27,21 @@ import {
   EVERYDAY_COMPETENCY_TRANSLATIONS,
 } from '../data/indonesianEducationGuidance';
 
+/* Bank v2 (the funnel, rumpun → bidang → jurusan). The site registers its questions as one extra
+   chapter; they count only in a result whose answers use them, so v1 results stay exactly as before.
+   A funnel result also passes a score per major (0-100) and the bidang/rumpun of every major. */
+let FUNNEL_CHAPTER: any = null;
+export function setFunnelBank(chapter: any) { FUNNEL_CHAPTER = chapter; }
+export interface FunnelInput { majors: Record<string, number>; bidang: Record<string, string>; rumpun2?: string | null; }
+
 export function calculateAssessmentResult(
   profile: UserProfile,
-  responses: UserResponse[]
+  responses: UserResponse[],
+  funnel?: FunnelInput | null
 ): AssessmentResult {
+  const funnelIds = new Set<string>((FUNNEL_CHAPTER?.questions || []).map((q: any) => q.id));
+  const usesFunnel = responses.some((r) => funnelIds.has(r.questionId));
+  const CHAPS: any[] = usesFunnel ? [...CHAPTERS, FUNNEL_CHAPTER] : CHAPTERS;
   const competencyIds = Object.keys(COMPETENCIES) as CompetencyId[];
 
   const rawScores: Record<CompetencyId, number> = {} as any;
@@ -45,7 +56,7 @@ export function calculateAssessmentResult(
     evidenceMap[id] = [];
   });
 
-  CHAPTERS.forEach((chap) => {
+  CHAPS.forEach((chap: any) => {
     chap.questions.forEach((q) => {
       const questionMax: Partial<Record<CompetencyId, number>> = {};
       q.options.forEach((opt) => {
@@ -65,7 +76,7 @@ export function calculateAssessmentResult(
   });
 
   const questionMap = new Map<string, { q: any; chap: any }>();
-  CHAPTERS.forEach((chap) => {
+  CHAPS.forEach((chap: any) => {
     chap.questions.forEach((q) => {
       questionMap.set(q.id, { q, chap });
     });
@@ -568,7 +579,9 @@ export function calculateAssessmentResult(
 
     // Composite Weighted Fit Score (normalized smoothly to realistic 35-98% range)
     const baseWeightedFit = (primaryFitScore * 0.60) + (secondaryFitScore * 0.25) + (domainDimensionScore * 0.15);
-    const rawMatch = baseWeightedFit + probingSynergy + tagSynergy + literatureSynergy + clusterSignalSynergy;
+    const profileMatch = baseWeightedFit + probingSynergy + tagSynergy + literatureSynergy + clusterSignalSynergy;
+    /* v2: 60% from the funnel (what the student picked in the rumpun → bidang → jurusan tree), 40% from the profile */
+    const rawMatch = funnel ? (funnel.majors[m.id] || 0) * 0.6 + Math.min(98, Math.max(35, profileMatch)) * 0.4 : profileMatch;
     const calculatedMatchScore = Math.min(98, Math.max(35, Math.round(rawMatch)));
 
     // Generate contextual reason tied to user answers
@@ -611,6 +624,7 @@ export function calculateAssessmentResult(
     const reflectiveDisclaimer_en = 'This recommendation serves as an initial exploratory doorway based on your current response patterns, not a definitive decree on your life direction. Stay curious, adaptable, and open to continuous discovery!';
 
     return {
+      majorId: m.id,
       tier: 'primary' as const,
       tierLabel: 'Rekomendasi 1 — Kesesuaian Utama (Primary Fit)',
       tierLabel_en: 'Recommendation 1 — Primary Fit',
@@ -656,7 +670,8 @@ export function calculateAssessmentResult(
   };
 
   // 2) Alternative Pathway: Cross-disciplinary candidate from a DIFFERENT category or distinct cluster
-  const alternativeCandidate = rankedIndonesianMajors.find(
+  const bidOf = (x: any) => (funnel ? funnel.bidang[x.majorId] || '' : '');
+  const alternativeCandidate = funnel ? (rankedIndonesianMajors.find((m: any) => bidOf(m) !== bidOf(primaryFit) && m.majorName !== primaryFit.majorName) || rankedIndonesianMajors[1]) : rankedIndonesianMajors.find(
     (m) => m.category !== primaryFit.category && m.cluster !== primaryFit.cluster && m.majorName !== primaryFit.majorName
   ) || rankedIndonesianMajors.find(
     (m) => m.category !== primaryFit.category && m.majorName !== primaryFit.majorName
@@ -685,7 +700,13 @@ export function calculateAssessmentResult(
   };
 
   // 3) Exploratory Pathway: Emerging, interdisciplinary, or applied vocational pathway
-  const exploratoryCandidate = rankedIndonesianMajors.find(
+  const usedB = [bidOf(primaryFit), bidOf(alternativePathway)];
+  /* v2: the second rumpun's best major when it is still a real fit (≥ 75% of recommendation 2), else the best major of a third bidang */
+  const freeB = (m: any) => !usedB.includes(bidOf(m)) && m.majorName !== primaryFit.majorName && m.majorName !== alternativePathway.majorName;
+  const fromR2 = funnel && funnel.rumpun2 ? rankedIndonesianMajors.find((m: any) => bidOf(m)[0] === funnel.rumpun2 && freeB(m)) : undefined;
+  const exploratoryCandidate = funnel ? (
+    (fromR2 && fromR2.matchScoreExact >= alternativePathway.matchScoreExact * 0.75 ? fromR2 : undefined) ||
+    rankedIndonesianMajors.find(freeB) || rankedIndonesianMajors[2]) : rankedIndonesianMajors.find(
     (m) =>
       m.majorName !== primaryFit.majorName &&
       m.majorName !== alternativePathway.majorName &&

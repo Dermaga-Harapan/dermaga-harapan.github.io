@@ -1,0 +1,4425 @@
+[
+  {
+    "id": "M-S-1",
+    "stage": "mid",
+    "rumpun": "S",
+    "bidang": null,
+    "q": {
+      "id": "Kelasmu kemah tiga hari di bumi perkemahan dekat kaki gunung. Kamu boleh memilih satu tugas untuk dipegang. Bagian mana yang paling seru buatmu?",
+      "en": "Your class is camping for three days at a campsite near the foot of a mountain. You may pick one job to look after. Which part sounds most fun to you?"
+    },
+    "img": {
+      "scene": "Remaja berkemah di bumi perkemahan dekat kaki gunung, tenda, api unggun, langit sore berawan.",
+      "prompt": "Indonesian junior high students, some girls in hijab, set up tents at a campsite at the foot of a green mountain. A small campfire, cooking pots, and a cloudy late-afternoon sky."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Hitung jatah air dan beras",
+          "en": "Work out water and rice rations"
+        },
+        "full": {
+          "id": "Menghitung jatah air dan beras supaya pas untuk semua orang selama tiga hari",
+          "en": "Working out water and rice rations so they last everyone for three days"
+        },
+        "mean": {
+          "id": "Kamu senang memakai hitungan untuk membuat sesuatu pas dan adil, tidak kurang dan tidak berlebih.",
+          "en": "You enjoy using numbers to make things fit and fair, with nothing short and nothing wasted."
+        },
+        "ex": {
+          "id": "Saat patungan jajan, kamu yang cepat menghitung bagian tiap orang.",
+          "en": "When friends chip in for snacks, you are the one who quickly works out each share."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke menghitung supaya pembagian adil dan cukup, bukan mencari tahu kenapa alam bekerja.",
+          "en": "This is about counting so the shares are fair and enough, not about finding out why nature works as it does."
+        },
+        "calm": {
+          "id": "Salah hitung itu biasa, yang penting kamu senang mengeceknya lagi.",
+          "en": "Getting a sum wrong is normal; what counts is that you like checking it again."
+        },
+        "icon": "calculator",
+        "w": {
+          "quantitative": 3,
+          "structured": 2
+        },
+        "to": {
+          "bidang": {
+            "S1": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Tanya kegiatan favorit peserta",
+          "en": "Ask campers' favourite activity"
+        },
+        "full": {
+          "id": "Menanyai semua peserta kegiatan favorit mereka, lalu menyimpulkan acara apa yang perlu diulang",
+          "en": "Asking every camper about their favourite activity, then working out which event should be repeated"
+        },
+        "mean": {
+          "id": "Kamu senang mengumpulkan jawaban banyak orang lalu menemukan kesimpulan dari kumpulan jawaban itu.",
+          "en": "You like gathering answers from many people and finding a conclusion in them."
+        },
+        "ex": {
+          "id": "Kamu suka membuat polling di grup kelas lalu melihat pilihan mana yang paling banyak.",
+          "en": "You like running polls in the class group and seeing which choice wins."
+        },
+        "note": {
+          "id": "Berbeda dengan menghitung jatah, di sini angkanya datang dari jawaban orang dan kamu menarik kesimpulan darinya.",
+          "en": "Unlike working out rations, the numbers here come from people's answers and you draw a conclusion from them."
+        },
+        "calm": {
+          "id": "Rasa penasaran pada \"kebanyakan orang suka apa\" sudah jadi awal yang baik.",
+          "en": "Being curious about what most people like is already a good start."
+        },
+        "icon": "clipboard-list",
+        "w": {
+          "quantitative": 2,
+          "analytical": 2,
+          "social": 1
+        },
+        "to": {
+          "bidang": {
+            "S1": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Selidiki kenapa api cepat nyala",
+          "en": "Find out why some fires light fast"
+        },
+        "full": {
+          "id": "Mencari tahu kenapa kayu kering cepat terbakar tetapi kayu basah malah berasap tebal",
+          "en": "Finding out why dry wood burns fast but wet wood only makes thick smoke"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada perubahan benda dan alasan di balik kejadian yang kamu lihat langsung.",
+          "en": "You are curious about how materials change and the reasons behind what you see."
+        },
+        "ex": {
+          "id": "Saat memasak, kamu bertanya kenapa air mendidih lebih cepat kalau panci ditutup.",
+          "en": "When cooking, you wonder why water boils faster with the lid on."
+        },
+        "note": {
+          "id": "Fokusnya pada apa yang terjadi pada benda saat dipanaskan atau terbakar, bukan pada makhluk hidup.",
+          "en": "The focus is what happens to materials when they heat up or burn, not to living things."
+        },
+        "calm": {
+          "id": "Pertanyaan sederhana seperti ini adalah awal dari banyak penemuan.",
+          "en": "Simple questions like this are where many discoveries begin."
+        },
+        "icon": "flame",
+        "w": {
+          "scientific": 3,
+          "curiosity": 2
+        },
+        "to": {
+          "bidang": {
+            "S2": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Cari rasi bintang malam hari",
+          "en": "Spot star patterns at night"
+        },
+        "full": {
+          "id": "Berbaring di lapangan malam hari, mencari pola bintang dan memperhatikan letaknya berpindah",
+          "en": "Lying on the field at night, finding star patterns and watching them shift across the sky"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada langit dan benda-benda jauh di atas sana, serta cara mereka bergerak.",
+          "en": "You are drawn to the sky, the far-away objects in it, and how they move."
+        },
+        "ex": {
+          "id": "Saat malam cerah, kamu suka menatap langit lebih lama daripada teman-temanmu.",
+          "en": "On a clear night, you like gazing at the sky longer than your friends."
+        },
+        "note": {
+          "id": "Yang membedakan pilihan ini adalah langit malam: benda yang sangat jauh dan geraknya yang pelan tapi teratur.",
+          "en": "What sets this apart is the night sky: objects very far away and their slow, regular movement."
+        },
+        "calm": {
+          "id": "Banyak orang mulai menyukai langit hanya dari satu malam yang cerah.",
+          "en": "Many people fall for the sky after just one clear night."
+        },
+        "icon": "star",
+        "w": {
+          "curiosity": 3,
+          "scientific": 2
+        },
+        "to": {
+          "bidang": {
+            "S2": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Kenali jamur dan serangga",
+          "en": "Identify fungi and insects"
+        },
+        "full": {
+          "id": "Mencari jamur, lumut, dan serangga di sekitar tenda lalu mencatat bentuk dan kebiasaannya",
+          "en": "Looking for fungi, moss and insects around the tents and noting their shapes and habits"
+        },
+        "mean": {
+          "id": "Kamu senang mengamati makhluk hidup, sekecil apa pun, dan mencari tahu cara mereka hidup.",
+          "en": "You enjoy watching living things, however small, and learning how they live."
+        },
+        "ex": {
+          "id": "Kamu bisa lama jongkok memperhatikan barisan semut membawa remah makanan.",
+          "en": "You can squat for ages watching a line of ants carry crumbs."
+        },
+        "note": {
+          "id": "Kunci pilihan ini adalah makhluk hidup kecil di sekitar tenda, bentuknya, dan kebiasaannya.",
+          "en": "The key here is the small living things around the tents, their shapes and their habits."
+        },
+        "calm": {
+          "id": "Mata yang sabar mengamati adalah bekal yang sangat berharga.",
+          "en": "Patient, watchful eyes are a valuable thing to have."
+        },
+        "icon": "bug",
+        "w": {
+          "scientific": 3,
+          "curiosity": 2
+        },
+        "to": {
+          "bidang": {
+            "S3": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Selidiki nasi yang cepat basi",
+          "en": "Investigate rice that spoils fast"
+        },
+        "full": {
+          "id": "Mencari tahu kenapa nasi sisa semalam cepat basi dan berlendir, padahal kemarin masih enak",
+          "en": "Finding out why leftover rice goes stale and slimy overnight when it was fine yesterday"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada makhluk hidup yang terlalu kecil untuk dilihat tetapi pengaruhnya terasa.",
+          "en": "You are curious about living things too small to see whose effects you can still notice."
+        },
+        "ex": {
+          "id": "Kamu pernah bertanya kenapa roti berjamur lebih cepat di tempat lembap.",
+          "en": "You have wondered why bread goes mouldy faster in damp places."
+        },
+        "note": {
+          "id": "Lain dari mengamati serangga, yang diselidiki di sini adalah makhluk tak terlihat yang mengubah makanan.",
+          "en": "Unlike watching insects, here you investigate living things you cannot see that change food."
+        },
+        "calm": {
+          "id": "Penasaran pada hal kecil yang sering diabaikan orang itu justru istimewa.",
+          "en": "Being curious about small things others ignore is actually special."
+        },
+        "icon": "microscope",
+        "w": {
+          "scientific": 3,
+          "analytical": 2
+        },
+        "to": {
+          "bidang": {
+            "S3": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Tebak hujan dari awan",
+          "en": "Read the clouds for rain"
+        },
+        "full": {
+          "id": "Memperhatikan bentuk awan dan arah angin untuk menebak apakah sore ini akan hujan",
+          "en": "Watching cloud shapes and wind direction to guess whether it will rain this afternoon"
+        },
+        "mean": {
+          "id": "Kamu tertarik membaca tanda-tanda alam di sekitarmu, seperti awan, angin, dan cuaca.",
+          "en": "You are drawn to reading signs in nature around you, like clouds, wind and weather."
+        },
+        "ex": {
+          "id": "Sebelum berangkat sekolah, kamu sering menengok langit untuk memutuskan bawa payung atau tidak.",
+          "en": "Before school, you often look at the sky to decide whether to bring an umbrella."
+        },
+        "note": {
+          "id": "Pilihan ini menyoroti cuaca: membaca tanda dari awan dan angin untuk menebak apa yang akan terjadi.",
+          "en": "This pick is about weather: reading clues from clouds and wind to guess what comes next."
+        },
+        "calm": {
+          "id": "Tebakan yang meleset pun membuatmu makin peka pada tanda alam.",
+          "en": "Even wrong guesses make you more tuned in to nature."
+        },
+        "icon": "cloud-rain",
+        "w": {
+          "scientific": 2,
+          "systems": 2,
+          "analytical": 1
+        },
+        "to": {
+          "bidang": {
+            "S4": 3
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Pasang tenda agar kuat",
+          "en": "Pitch tents to stay strong"
+        },
+        "full": {
+          "id": "Mengatur tiang, tali, dan pasak tenda supaya tetap berdiri kokoh walau angin malam kencang",
+          "en": "Arranging poles, ropes and pegs so the tents stay up even in strong night winds"
+        },
+        "mean": {
+          "id": "Kamu senang membuat benda berdiri kokoh dan bekerja dengan baik memakai tangan dan akal.",
+          "en": "You like making things sturdy and working well using your hands and head."
+        },
+        "ex": {
+          "id": "Kamu suka memperbaiki rak atau jemuran yang miring di rumah.",
+          "en": "You like fixing a wobbly shelf or clothesline at home."
+        },
+        "note": {
+          "id": "Di antara pilihan yang bertanya \"kenapa\", hanya kartu ini yang soal membuat sesuatu berdiri kokoh dan berfungsi.",
+          "en": "Among the cards that ask \"why\", this is the only one about making something stand firm and work."
+        },
+        "calm": {
+          "id": "Mencoba, gagal, lalu membetulkan adalah bagian seru dari membuat sesuatu.",
+          "en": "Trying, failing and fixing is the fun part of building things."
+        },
+        "icon": "tent",
+        "w": {
+          "spatial": 3,
+          "problem_solving": 2
+        },
+        "to": {
+          "rumpun": {
+            "T": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "M-S-2",
+    "stage": "mid",
+    "rumpun": "S",
+    "bidang": null,
+    "q": {
+      "id": "Kelasmu mendapat proyek sebulan tentang sungai di dekat sekolah. Kelompokmu boleh memilih satu bagian. Bagian mana yang paling ingin kamu kerjakan?",
+      "en": "Your class has a month-long project about the river near school. Your group can pick one part. Which part would you most like to do?"
+    },
+    "img": {
+      "scene": "Remaja di tepi sungai kecil dekat sekolah, membawa buku catatan, ember, dan botol air.",
+      "prompt": "Indonesian high school students, some girls in hijab, stand on the bank of a small river near their school, holding notebooks, a bucket and water bottles. Trees and houses line the river."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Catat tinggi air tiap hari",
+          "en": "Log the water level daily"
+        },
+        "full": {
+          "id": "Mengukur tinggi air sungai setiap hari lalu membuat grafiknya untuk melihat kapan naik dan turun",
+          "en": "Measuring the river level every day and graphing it to see when it rises and falls"
+        },
+        "mean": {
+          "id": "Kamu senang mengubah catatan angka menjadi gambar yang memperlihatkan pola.",
+          "en": "You enjoy turning number records into a picture that shows a pattern."
+        },
+        "ex": {
+          "id": "Kamu suka mencatat berat badan atau uang saku tiap minggu lalu melihat naik turunnya.",
+          "en": "You like tracking your weight or pocket money each week and seeing it go up and down."
+        },
+        "note": {
+          "id": "Fokusnya pada catatan angka harian dan grafik yang memperlihatkan pola naik-turun air.",
+          "en": "The focus is daily measurements and a graph that shows how the water rises and falls."
+        },
+        "calm": {
+          "id": "Catatan kecil yang rutin bisa menceritakan banyak hal.",
+          "en": "Small, regular notes can tell a big story."
+        },
+        "icon": "chart-line",
+        "w": {
+          "quantitative": 3,
+          "structured": 2
+        },
+        "to": {
+          "bidang": {
+            "S1": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Survei kebiasaan warga",
+          "en": "Survey residents' habits"
+        },
+        "full": {
+          "id": "Menanyai warga tentang kebiasaan membuang sampah, lalu menghitung berapa bagian yang buang ke sungai",
+          "en": "Asking residents about their rubbish habits, then working out what share dumps it in the river"
+        },
+        "mean": {
+          "id": "Kamu tertarik mencari gambaran besar dari jawaban banyak orang.",
+          "en": "You are interested in finding the big picture from many people's answers."
+        },
+        "ex": {
+          "id": "Kamu penasaran berapa banyak teman sekelas yang sarapan sebelum sekolah.",
+          "en": "You wonder how many classmates eat breakfast before school."
+        },
+        "note": {
+          "id": "Berbeda dengan mengukur sungai langsung, di sini datanya berasal dari jawaban warga yang kamu hitung.",
+          "en": "Unlike measuring the river directly, the data here comes from residents' answers that you add up."
+        },
+        "calm": {
+          "id": "Setiap jawaban yang kamu kumpulkan menambah kepingan gambar besar.",
+          "en": "Every answer you collect adds a piece to the bigger picture."
+        },
+        "icon": "users",
+        "w": {
+          "analytical": 2,
+          "quantitative": 2,
+          "communication": 1
+        },
+        "to": {
+          "bidang": {
+            "S1": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Uji kejernihan air sungai",
+          "en": "Test how clean the water is"
+        },
+        "full": {
+          "id": "Mengambil air sungai di beberapa titik lalu menguji kejernihan, bau, dan perubahan warnanya",
+          "en": "Taking river water from several spots and testing its clearness, smell and colour change"
+        },
+        "mean": {
+          "id": "Kamu senang menguji bahan dan melihat apa yang terkandung di dalamnya.",
+          "en": "You enjoy testing materials and seeing what is inside them."
+        },
+        "ex": {
+          "id": "Kamu pernah membandingkan air sumur dan air keran dalam dua gelas bening.",
+          "en": "You have compared well water and tap water in two clear glasses."
+        },
+        "note": {
+          "id": "Kunci pilihan ini adalah menguji isi air itu sendiri: warna, bau, dan kejernihannya di tiap titik.",
+          "en": "The key here is testing the water itself: its colour, smell and clarity at each spot."
+        },
+        "calm": {
+          "id": "Ketelitianmu saat menguji adalah kekuatan, bukan kerepotan.",
+          "en": "Your care when testing is a strength, not a fuss."
+        },
+        "icon": "test-tube",
+        "w": {
+          "scientific": 3,
+          "structured": 2
+        },
+        "to": {
+          "bidang": {
+            "S2": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Cari hewan kecil di air",
+          "en": "Look for small water animals"
+        },
+        "full": {
+          "id": "Menyaring hewan-hewan kecil di sungai untuk menebak apakah airnya masih sehat atau sudah kotor",
+          "en": "Scooping up small river animals to guess whether the water is still healthy or polluted"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada makhluk hidup dan apa yang mereka ceritakan tentang tempat tinggalnya.",
+          "en": "You are interested in living things and what they reveal about where they live."
+        },
+        "ex": {
+          "id": "Kamu suka mengamati berudu dan capung di selokan atau kolam.",
+          "en": "You like watching tadpoles and dragonflies in ditches or ponds."
+        },
+        "note": {
+          "id": "Yang membedakan pilihan ini adalah memakai hewan kecil sebagai petunjuk sehat-tidaknya sungai.",
+          "en": "What sets this apart is using tiny animals as clues to how healthy the river is."
+        },
+        "calm": {
+          "id": "Hewan sekecil apa pun bisa menjadi petunjuk penting.",
+          "en": "Even the tiniest animal can be an important clue."
+        },
+        "icon": "fish",
+        "w": {
+          "scientific": 3,
+          "curiosity": 2
+        },
+        "to": {
+          "bidang": {
+            "S3": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Amati tumbuhan tepi sungai",
+          "en": "Study riverside plants"
+        },
+        "full": {
+          "id": "Mendata tumbuhan yang tumbuh di tepi sungai dan mencari tahu kenapa jenisnya beda di hulu dan hilir",
+          "en": "Listing plants on the riverbank and finding out why upstream and downstream ones differ"
+        },
+        "mean": {
+          "id": "Kamu senang memperhatikan tumbuhan dan cara mereka menyesuaikan diri dengan tempatnya.",
+          "en": "You enjoy noticing plants and how they adapt to where they grow."
+        },
+        "ex": {
+          "id": "Kamu memperhatikan bahwa tanaman di pot teras tumbuh beda dengan yang di halaman belakang.",
+          "en": "You notice the pot plants on the porch grow differently from those in the backyard."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke tumbuhan dan kenapa jenisnya berbeda di tiap tempat daripada ke air atau hewan.",
+          "en": "This one is more about plants and why they differ from place to place than about the water or animals."
+        },
+        "calm": {
+          "id": "Mata yang jeli pada perbedaan akan menuntunmu ke pertanyaan bagus.",
+          "en": "An eye for differences leads you to good questions."
+        },
+        "icon": "leaf",
+        "w": {
+          "scientific": 2,
+          "curiosity": 2,
+          "reflective": 1
+        },
+        "to": {
+          "bidang": {
+            "S3": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Petakan aliran dan titik banjir",
+          "en": "Map the flow and flood spots"
+        },
+        "full": {
+          "id": "Menggambar peta aliran sungai dan menandai bagian kampung yang paling sering tergenang saat hujan",
+          "en": "Drawing a map of the river and marking which parts of the area flood most when it rains"
+        },
+        "mean": {
+          "id": "Kamu senang melihat suatu tempat dari atas dan memahami hubungan antara alam dan permukiman.",
+          "en": "You like seeing a place from above and understanding how nature and homes connect."
+        },
+        "ex": {
+          "id": "Kamu suka menggambar denah jalan dari rumah ke sekolah lengkap dengan patokannya.",
+          "en": "You like sketching the route from home to school with all its landmarks."
+        },
+        "note": {
+          "id": "Bagian serunya ada pada letak tempat: ke mana air mengalir dan bagian kampung mana yang terkena.",
+          "en": "The fun part is about place: where the water flows and which part of the village it reaches."
+        },
+        "calm": {
+          "id": "Peta sederhana buatanmu bisa sangat berguna bagi banyak orang.",
+          "en": "A simple map you make can be very useful to many people."
+        },
+        "icon": "map",
+        "w": {
+          "spatial": 3,
+          "systems": 2
+        },
+        "to": {
+          "bidang": {
+            "S4": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Selidiki tanah tepi sungai",
+          "en": "Investigate the riverbank soil"
+        },
+        "full": {
+          "id": "Mencari tahu kenapa tebing di satu sisi sungai mudah longsor sementara sisi lain tetap kokoh",
+          "en": "Finding out why the bank on one side of the river slides easily while the other stays firm"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada tanah, batu, dan kekuatan alam yang membentuk permukaan bumi.",
+          "en": "You are curious about soil, rocks and the natural forces that shape the ground."
+        },
+        "ex": {
+          "id": "Kamu suka mengumpulkan batu dengan warna atau corak yang unik.",
+          "en": "You like collecting stones with unusual colours or patterns."
+        },
+        "note": {
+          "id": "Berbeda dengan memetakan aliran, di sini kamu menyelidiki tanah dan tebing yang membentuk sungai itu.",
+          "en": "Unlike mapping the flow, here you look into the soil and banks that shape the river."
+        },
+        "calm": {
+          "id": "Pertanyaan tentang tanah di bawah kakimu sama pentingnya dengan tentang langit.",
+          "en": "Questions about the ground beneath you matter as much as those about the sky."
+        },
+        "icon": "mountain",
+        "w": {
+          "scientific": 2,
+          "spatial": 2,
+          "curiosity": 1
+        },
+        "to": {
+          "bidang": {
+            "S4": 3
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Bantu warga tebar bibit ikan",
+          "en": "Help release young fish"
+        },
+        "full": {
+          "id": "Membantu warga menebar bibit ikan di kolam tepi sungai dan merawatnya sampai siap dipanen",
+          "en": "Helping residents release young fish into a riverside pond and caring for them until harvest"
+        },
+        "mean": {
+          "id": "Kamu senang merawat makhluk hidup sampai tumbuh dan memberi hasil yang bermanfaat.",
+          "en": "You enjoy caring for living things until they grow and give a useful harvest."
+        },
+        "ex": {
+          "id": "Kamu rajin memberi makan ikan atau ayam peliharaan di rumah.",
+          "en": "You faithfully feed the pet fish or chickens at home."
+        },
+        "note": {
+          "id": "Kartu ini soal merawat makhluk hidup sampai bisa dipanen, bukan menyelidiki sungainya.",
+          "en": "This card is about raising living things until they can be harvested, not studying the river."
+        },
+        "calm": {
+          "id": "Ketelatenan merawat adalah bakat yang tidak semua orang punya.",
+          "en": "Patient care is a gift not everyone has."
+        },
+        "icon": "sprout",
+        "w": {
+          "initiative": 2,
+          "systems": 2,
+          "social": 1
+        },
+        "to": {
+          "rumpun": {
+            "P": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "M-S-3",
+    "stage": "mid",
+    "rumpun": "S",
+    "bidang": null,
+    "q": {
+      "id": "Sekolahmu mengadakan pameran sains, dan kamu boleh menjaga satu meja percobaan. Meja mana yang paling ingin kamu jaga dan tunjukkan ke pengunjung?",
+      "en": "Your school is holding a science fair, and you may run one experiment table. Which table would you most like to run and show to visitors?"
+    },
+    "img": {
+      "scene": "Pameran sains di aula sekolah, beberapa meja percobaan, remaja menjelaskan kepada pengunjung.",
+      "prompt": "A science fair in an Indonesian school hall with several experiment tables. Teenage students, some girls in hijab, show simple experiments to visiting classmates and parents."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Meja teka-teki pola angka",
+          "en": "Number pattern puzzle table"
+        },
+        "full": {
+          "id": "Menjaga meja teka-teki pola angka dan menunjukkan kenapa jawabannya pasti benar",
+          "en": "Running a number pattern puzzle table and showing why the answer has to be right"
+        },
+        "mean": {
+          "id": "Kamu senang menemukan aturan di balik pola dan meyakinkan orang bahwa aturan itu selalu berlaku.",
+          "en": "You enjoy finding the rule behind a pattern and convincing people it always holds."
+        },
+        "ex": {
+          "id": "Kamu betah mengerjakan teka-teki angka di buku atau aplikasi sampai tuntas.",
+          "en": "You happily stick with number puzzles in books or apps until they are solved."
+        },
+        "note": {
+          "id": "Pilihan ini soal kepastian di balik angka: bukan sekadar menemukan jawaban, tetapi menunjukkan kenapa pasti benar.",
+          "en": "This is about certainty behind numbers: not just finding the answer but showing why it must be right."
+        },
+        "calm": {
+          "id": "Pikiran yang suka teka-teki akan terus tumbuh lewat latihan.",
+          "en": "A puzzle-loving mind keeps growing with practice."
+        },
+        "icon": "puzzle",
+        "w": {
+          "analytical": 3,
+          "quantitative": 2
+        },
+        "to": {
+          "bidang": {
+            "S1": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Meja air yang berubah warna",
+          "en": "Colour-changing water table"
+        },
+        "full": {
+          "id": "Menunjukkan air kubis ungu yang berubah warna saat diberi cuka atau air sabun",
+          "en": "Showing purple cabbage water changing colour when you add vinegar or soapy water"
+        },
+        "mean": {
+          "id": "Kamu senang melihat bahan berubah saat dicampur dan mencari tahu alasannya.",
+          "en": "You enjoy watching materials change when mixed and finding out why."
+        },
+        "ex": {
+          "id": "Kamu pernah iseng mencampur bahan dapur untuk melihat apa yang terjadi.",
+          "en": "You have mixed kitchen ingredients just to see what happens."
+        },
+        "note": {
+          "id": "Kunci meja ini adalah perubahan zat yang terlihat langsung, yaitu warna yang berganti saat bahan dicampur.",
+          "en": "The key at this table is a change you can see: colours switching when things are mixed."
+        },
+        "calm": {
+          "id": "Rasa \"wah, kok bisa?\" adalah tanda awal yang kuat.",
+          "en": "That \"wow, how?\" feeling is a strong first sign."
+        },
+        "icon": "flask-conical",
+        "w": {
+          "scientific": 3,
+          "curiosity": 2
+        },
+        "to": {
+          "bidang": {
+            "S2": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Meja cahaya dan bayangan",
+          "en": "Light and shadow table"
+        },
+        "full": {
+          "id": "Menunjukkan bagaimana sedotan tampak patah di gelas air dan bayangan berubah ukuran",
+          "en": "Showing how a straw looks bent in a glass of water and how shadows change size"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada aturan alam di balik kejadian sehari-hari seperti cahaya, gerak, dan suara.",
+          "en": "You are drawn to the rules of nature behind everyday things like light, motion and sound."
+        },
+        "ex": {
+          "id": "Kamu suka bermain bayangan tangan dengan senter saat mati lampu.",
+          "en": "You like making hand shadows with a torch during a power cut."
+        },
+        "note": {
+          "id": "Berbeda dengan meja kubis ungu, di sini yang diselidiki adalah cahaya dan cara mata kita tertipu olehnya.",
+          "en": "Unlike the purple cabbage table, here you look at light and how it fools our eyes."
+        },
+        "calm": {
+          "id": "Hal sederhana yang kamu amati bisa membuka pertanyaan besar.",
+          "en": "Simple things you notice can open big questions."
+        },
+        "icon": "lightbulb",
+        "w": {
+          "scientific": 3,
+          "spatial": 2
+        },
+        "to": {
+          "bidang": {
+            "S2": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Meja intip sel kulit bawang",
+          "en": "Peek at onion skin cells"
+        },
+        "full": {
+          "id": "Mengajak pengunjung mengintip lapisan tipis kulit bawang di bawah kaca pembesar",
+          "en": "Inviting visitors to peek at a thin layer of onion skin under a magnifier"
+        },
+        "mean": {
+          "id": "Kamu senang melihat bagian terkecil dari makhluk hidup yang biasanya tak terlihat.",
+          "en": "You enjoy seeing the tiniest parts of living things that are usually hidden."
+        },
+        "ex": {
+          "id": "Kamu suka memperhatikan urat daun atau sayap serangga dari dekat.",
+          "en": "You like looking closely at leaf veins or insect wings."
+        },
+        "note": {
+          "id": "Fokusnya pada bagian makhluk hidup yang terlalu kecil untuk dilihat tanpa alat bantu.",
+          "en": "The focus is parts of living things too small to see without help."
+        },
+        "calm": {
+          "id": "Dunia kecil itu luas, dan kamu baru mulai menjelajahinya.",
+          "en": "The tiny world is vast, and you are just starting to explore it."
+        },
+        "icon": "eye",
+        "w": {
+          "scientific": 3,
+          "structured": 1,
+          "curiosity": 1
+        },
+        "to": {
+          "bidang": {
+            "S3": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Meja ragi dan roti mengembang",
+          "en": "Yeast and rising dough table"
+        },
+        "full": {
+          "id": "Menunjukkan bagaimana ragi kecil membuat adonan mengembang dan balon di mulut botol menggembung",
+          "en": "Showing how tiny yeast makes dough rise and a balloon on a bottle swell up"
+        },
+        "mean": {
+          "id": "Kamu tertarik memanfaatkan makhluk hidup yang sangat kecil untuk membuat sesuatu yang berguna.",
+          "en": "You are interested in using very tiny living things to make something useful."
+        },
+        "ex": {
+          "id": "Kamu penasaran kenapa adonan donat harus didiamkan dulu sebelum digoreng.",
+          "en": "You wonder why doughnut dough has to rest before frying."
+        },
+        "note": {
+          "id": "Yang membedakan meja ini adalah makhluk hidup yang sedang bekerja: ragi tak terlihat, tetapi hasilnya bisa kamu saksikan.",
+          "en": "What sets this table apart is living things at work: you cannot see the yeast, but you can watch what it does."
+        },
+        "calm": {
+          "id": "Percobaan dapur sekalipun bisa menjadi pintu ke ilmu yang besar.",
+          "en": "Even kitchen experiments can be a door to big ideas."
+        },
+        "icon": "cookie",
+        "w": {
+          "scientific": 2,
+          "creative": 2,
+          "initiative": 1
+        },
+        "to": {
+          "bidang": {
+            "S3": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Meja gunung api mini",
+          "en": "Mini volcano table"
+        },
+        "full": {
+          "id": "Membuat gunung api mini dari tanah liat dan menjelaskan kenapa gunung bisa meletus",
+          "en": "Making a clay mini volcano and explaining why mountains can erupt"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada kekuatan besar di dalam bumi yang membentuk gunung dan daratan.",
+          "en": "You are curious about the big forces inside the earth that shape mountains and land."
+        },
+        "ex": {
+          "id": "Kamu suka menonton video gunung meletus dan bertanya apa yang terjadi di bawahnya.",
+          "en": "You like watching videos of eruptions and wondering what happens underneath."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke kekuatan di dalam bumi yang membentuk gunung daripada ke benda di atas meja.",
+          "en": "This is more about the forces inside the earth that shape mountains than about things on a table."
+        },
+        "calm": {
+          "id": "Rasa kagum pada alam adalah titik awal yang kuat.",
+          "en": "Awe at nature is a strong starting point."
+        },
+        "icon": "volcano",
+        "w": {
+          "scientific": 2,
+          "spatial": 2,
+          "communication": 1
+        },
+        "to": {
+          "bidang": {
+            "S4": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Meja peta timbul pulau",
+          "en": "Raised island map table"
+        },
+        "full": {
+          "id": "Membuat peta timbul sebuah pulau lengkap dengan gunung, sungai, dan tempat tinggal warga",
+          "en": "Building a raised map of an island with its mountains, rivers and where people live"
+        },
+        "mean": {
+          "id": "Kamu senang memahami suatu wilayah secara utuh: bentuk alamnya dan bagaimana orang hidup di sana.",
+          "en": "You enjoy understanding a whole area: its landscape and how people live there."
+        },
+        "ex": {
+          "id": "Kamu betah memperbesar peta di HP untuk melihat bentuk pulau dan jalan.",
+          "en": "You happily zoom into phone maps to look at islands and roads."
+        },
+        "note": {
+          "id": "Lain dari gunung api mini, sorotannya di sini adalah bentang sebuah tempat dan cara orang tinggal di dalamnya.",
+          "en": "Unlike the mini volcano, the spotlight here is the layout of a place and how people live in it."
+        },
+        "calm": {
+          "id": "Cara pandangmu yang luas pada sebuah tempat itu berharga.",
+          "en": "Your wide view of a place is valuable."
+        },
+        "icon": "globe",
+        "w": {
+          "spatial": 3,
+          "systems": 2
+        },
+        "to": {
+          "bidang": {
+            "S4": 3
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Meja detak jantung teman",
+          "en": "Friends' heartbeat table"
+        },
+        "full": {
+          "id": "Mengukur detak jantung teman sebelum dan sesudah lompat-lompat, lalu membandingkannya",
+          "en": "Measuring friends' heartbeat before and after jumping, then comparing the results"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada cara tubuh manusia bekerja dan berubah saat beraktivitas.",
+          "en": "You are interested in how the human body works and changes during activity."
+        },
+        "ex": {
+          "id": "Kamu penasaran kenapa napasmu tersengal setelah lari keliling lapangan.",
+          "en": "You wonder why you are out of breath after running round the field."
+        },
+        "note": {
+          "id": "Kartu ini menyoroti tubuh manusia yang bereaksi, bukan alam atau benda di luar dirinya.",
+          "en": "This card is about the human body reacting, not nature or objects outside it."
+        },
+        "calm": {
+          "id": "Peduli pada tubuh manusia adalah minat yang sangat berharga.",
+          "en": "Caring about the human body is a very worthwhile interest."
+        },
+        "icon": "heart-pulse",
+        "w": {
+          "scientific": 2,
+          "social": 2,
+          "analytical": 1
+        },
+        "to": {
+          "rumpun": {
+            "K": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "M-S-4",
+    "stage": "mid",
+    "rumpun": "S",
+    "bidang": null,
+    "q": {
+      "id": "Kelasmu liburan sehari ke pantai. Sambil menunggu makan siang, kamu boleh menjelajah sendiri. Hal apa yang paling ingin kamu selidiki?",
+      "en": "Your class takes a day trip to the beach. While waiting for lunch, you can explore on your own. What would you most like to look into?"
+    },
+    "img": {
+      "scene": "Remaja di pantai berpasir dengan batu karang, tebing, dan pengunjung lain.",
+      "prompt": "Indonesian teenagers, some girls in hijab, explore a sandy beach with rock pools and a small cliff. Families and food stalls are in the background under a bright sky."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Hitung peluang kerang langka",
+          "en": "Odds of finding a rare shell"
+        },
+        "full": {
+          "id": "Memungut kerang, menghitung berapa yang berwarna langka, lalu menebak peluang menemukannya lagi",
+          "en": "Collecting shells, counting the rare-coloured ones, then guessing the chance of finding another"
+        },
+        "mean": {
+          "id": "Kamu senang menebak \"seberapa mungkin\" sesuatu terjadi dengan memakai hitungan.",
+          "en": "You enjoy using numbers to guess how likely something is."
+        },
+        "ex": {
+          "id": "Saat main ular tangga, kamu suka menebak angka dadu mana yang paling sering keluar.",
+          "en": "Playing snakes and ladders, you like guessing which dice number comes up most."
+        },
+        "note": {
+          "id": "Kunci pilihan ini adalah menebak kemungkinan dari hitungan, bukan mencari tahu dari mana kerang berasal.",
+          "en": "The key here is guessing chances from counts, not finding out where the shells come from."
+        },
+        "calm": {
+          "id": "Tebakan berdasarkan hitungan adalah keterampilan yang bisa terus diasah.",
+          "en": "Guessing with numbers is a skill you can keep sharpening."
+        },
+        "icon": "dices",
+        "w": {
+          "quantitative": 3,
+          "curiosity": 2
+        },
+        "to": {
+          "bidang": {
+            "S1": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Catat pengunjung tiap jam",
+          "en": "Count visitors every hour"
+        },
+        "full": {
+          "id": "Menghitung pengunjung pantai tiap jam lalu menebak jam berapa pantai paling ramai",
+          "en": "Counting beach visitors every hour, then predicting the busiest time of day"
+        },
+        "mean": {
+          "id": "Kamu senang mengumpulkan angka dari waktu ke waktu dan menemukan polanya.",
+          "en": "You enjoy collecting numbers over time and spotting the pattern."
+        },
+        "ex": {
+          "id": "Kamu memperhatikan jam berapa antrean kantin paling panjang.",
+          "en": "You notice what time the canteen queue is longest."
+        },
+        "note": {
+          "id": "Berbeda dengan menghitung kerang, di sini yang kamu catat adalah orang, dan polanya berubah menurut jam.",
+          "en": "Unlike counting shells, here you record people, and the pattern changes with the hour."
+        },
+        "calm": {
+          "id": "Pola yang kamu temukan bisa membantu banyak orang mengatur waktu.",
+          "en": "The patterns you find can help many people plan their time."
+        },
+        "icon": "clock",
+        "w": {
+          "quantitative": 2,
+          "analytical": 2,
+          "structured": 1
+        },
+        "to": {
+          "bidang": {
+            "S1": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Kenapa air laut bisa jadi garam",
+          "en": "How seawater turns into salt"
+        },
+        "full": {
+          "id": "Menjemur sedikit air laut di wadah untuk melihat butir garam yang tertinggal dan mencari tahu sebabnya",
+          "en": "Drying a little seawater in a dish to see the salt left behind and finding out why"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada apa yang terkandung dalam benda dan bagaimana benda itu berubah.",
+          "en": "You are curious about what things are made of and how they change."
+        },
+        "ex": {
+          "id": "Kamu pernah bertanya kenapa gula larut di teh panas tapi sulit larut di es teh.",
+          "en": "You have wondered why sugar dissolves in hot tea but not in iced tea."
+        },
+        "note": {
+          "id": "Fokusnya pada isi air laut dan apa yang tertinggal ketika airnya menguap.",
+          "en": "The focus is what is in seawater and what is left behind when the water dries up."
+        },
+        "calm": {
+          "id": "Percobaan kecil di pinggir pantai pun bisa sangat bermakna.",
+          "en": "Even a small beachside experiment can mean a lot."
+        },
+        "icon": "droplets",
+        "w": {
+          "scientific": 3,
+          "curiosity": 2
+        },
+        "to": {
+          "bidang": {
+            "S2": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Pasir panas, air laut sejuk",
+          "en": "Hot sand, cool sea"
+        },
+        "full": {
+          "id": "Mencari tahu kenapa siang hari pasir terasa panas sekali tetapi air laut tetap sejuk",
+          "en": "Finding out why the sand gets so hot at midday while the sea stays cool"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada aturan alam tentang panas, gerak, dan energi di sekitarmu.",
+          "en": "You are drawn to nature's rules about heat, motion and energy around you."
+        },
+        "ex": {
+          "id": "Kamu penasaran kenapa jok motor hitam lebih panas daripada yang berwarna terang.",
+          "en": "You wonder why a black motorbike seat gets hotter than a light-coloured one."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke panas dan cara benda menyimpannya daripada ke isi air atau makhluk di pantai.",
+          "en": "This one is more about heat and how materials hold it than about what is in the water or living on the beach."
+        },
+        "calm": {
+          "id": "Pertanyaan sehari-hari seperti ini adalah ilmu dalam bentuk paling sederhana.",
+          "en": "Everyday questions like this are science at its simplest."
+        },
+        "icon": "thermometer-sun",
+        "w": {
+          "scientific": 3,
+          "analytical": 2
+        },
+        "to": {
+          "bidang": {
+            "S2": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Amati hewan di kolam karang",
+          "en": "Watch rock-pool animals"
+        },
+        "full": {
+          "id": "Mengamati kepiting, siput, dan ikan kecil di kolam karang saat air surut",
+          "en": "Watching crabs, snails and tiny fish in rock pools at low tide"
+        },
+        "mean": {
+          "id": "Kamu senang memperhatikan makhluk hidup di tempat aslinya dan cara mereka bertahan.",
+          "en": "You enjoy watching living things in their natural home and how they survive."
+        },
+        "ex": {
+          "id": "Kamu betah memperhatikan ikan di akuarium atau kolam tetangga.",
+          "en": "You can watch fish in an aquarium or a neighbour's pond for ages."
+        },
+        "note": {
+          "id": "Yang membedakan pilihan ini adalah hewan hidup di kolam karang dan cara mereka bertahan saat air surut.",
+          "en": "What sets this apart is the animals living in rock pools and how they cope when the tide is out."
+        },
+        "calm": {
+          "id": "Kesabaran mengamati akan membuka banyak cerita dari alam.",
+          "en": "Patient watching opens up many stories from nature."
+        },
+        "icon": "shell",
+        "w": {
+          "scientific": 3,
+          "curiosity": 2
+        },
+        "to": {
+          "bidang": {
+            "S3": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Selidiki ombak dan pasang surut",
+          "en": "Study waves and tides"
+        },
+        "full": {
+          "id": "Menandai garis air di pasir tiap jam untuk melihat laut maju dan mundur, lalu mencari sebabnya",
+          "en": "Marking the waterline on the sand every hour to see the sea move in and out, then finding out why"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada laut dan gerak besar air yang terjadi setiap hari.",
+          "en": "You are curious about the sea and the big daily movements of water."
+        },
+        "ex": {
+          "id": "Kamu memperhatikan bahwa perahu nelayan berangkat di jam yang berbeda-beda.",
+          "en": "You notice fishing boats set out at different times."
+        },
+        "note": {
+          "id": "Di sini yang diikuti adalah gerak laut yang besar dan teratur, dicatat dari jam ke jam.",
+          "en": "Here you follow the big, regular movement of the sea, recorded hour by hour."
+        },
+        "calm": {
+          "id": "Laut menyimpan banyak pertanyaan yang menunggu dijawab.",
+          "en": "The sea holds many questions waiting to be answered."
+        },
+        "icon": "waves",
+        "w": {
+          "scientific": 2,
+          "systems": 2,
+          "curiosity": 1
+        },
+        "to": {
+          "bidang": {
+            "S4": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Baca lapisan tebing pantai",
+          "en": "Read the cliff layers"
+        },
+        "full": {
+          "id": "Mengamati lapisan warna di tebing pantai dan menebak bagaimana lapisan itu terbentuk",
+          "en": "Looking at the coloured layers in a seaside cliff and guessing how they formed"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada cerita panjang bumi yang tersimpan di batu dan tanah.",
+          "en": "You are drawn to the long story of the earth stored in rock and soil."
+        },
+        "ex": {
+          "id": "Kamu suka memperhatikan batu kali yang bentuk dan warnanya unik.",
+          "en": "You like noticing river stones with unusual shapes and colours."
+        },
+        "note": {
+          "id": "Berbeda dengan mengamati air pasang, di sini kamu membaca tebing yang menyimpan jejak kejadian sangat lama.",
+          "en": "Unlike watching the tide, here you read a cliff that holds traces of events from long ago."
+        },
+        "calm": {
+          "id": "Menebak lalu mencari tahu adalah cara belajar yang menyenangkan.",
+          "en": "Guessing and then checking is a fun way to learn."
+        },
+        "icon": "layers",
+        "w": {
+          "scientific": 2,
+          "spatial": 2,
+          "persistence": 1
+        },
+        "to": {
+          "bidang": {
+            "S4": 3
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Bikin perahu dari botol bekas",
+          "en": "Build a bottle boat"
+        },
+        "full": {
+          "id": "Merakit perahu kecil dari botol bekas lalu mengubah bentuknya sampai mengapung lurus dan stabil",
+          "en": "Building a small boat from used bottles and adjusting it until it floats straight and steady"
+        },
+        "mean": {
+          "id": "Kamu senang merancang dan membuat benda yang benar-benar bekerja dengan baik.",
+          "en": "You enjoy designing and making things that actually work well."
+        },
+        "ex": {
+          "id": "Kamu suka membuat mainan dari kardus atau barang bekas.",
+          "en": "You like making toys from cardboard or used items."
+        },
+        "note": {
+          "id": "Pilihan ini soal membuat dan mengubah benda sampai berfungsi, bukan menyelidiki pantainya.",
+          "en": "This is about building and adjusting something until it works, not investigating the beach."
+        },
+        "calm": {
+          "id": "Perahu yang terbalik pada percobaan pertama itu bagian dari serunya.",
+          "en": "A boat that tips over on the first try is part of the fun."
+        },
+        "icon": "sailboat",
+        "w": {
+          "spatial": 2,
+          "problem_solving": 3
+        },
+        "to": {
+          "rumpun": {
+            "T": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "M-S-5",
+    "stage": "mid",
+    "rumpun": "S",
+    "bidang": null,
+    "q": {
+      "id": "Sekolahmu ikut lomba sekolah hijau, dan setiap siswa memegang satu proyek kecil selama sebulan. Proyek mana yang paling ingin kamu pegang?",
+      "en": "Your school has entered a green school contest, and each student leads one small project for a month. Which project would you most like to lead?"
+    },
+    "img": {
+      "scene": "Halaman sekolah dengan kebun kecil, tempat kompos, penampung air hujan, dan meja bazar.",
+      "prompt": "Indonesian students, some girls in hijab, work on green projects in a school yard: a small vegetable garden, a compost bin, a rain barrel and a little bazaar table with recycled crafts."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Timbang sampah tiap minggu",
+          "en": "Weigh the rubbish weekly"
+        },
+        "full": {
+          "id": "Menimbang sampah tiap kelas setiap minggu lalu membuat grafik kelas mana yang paling berkurang",
+          "en": "Weighing each class's rubbish every week and graphing which class cut it the most"
+        },
+        "mean": {
+          "id": "Kamu senang membuktikan perubahan dengan angka yang jelas, bukan hanya kesan.",
+          "en": "You like proving change with clear numbers, not just impressions."
+        },
+        "ex": {
+          "id": "Kamu suka membandingkan nilai ulanganmu dari waktu ke waktu.",
+          "en": "You like comparing your test scores over time."
+        },
+        "note": {
+          "id": "Fokusnya pada angka yang dikumpulkan rutin lalu dibandingkan, sehingga perubahan kecil pun terlihat.",
+          "en": "The focus is numbers collected regularly and compared, so even small changes show up."
+        },
+        "calm": {
+          "id": "Angka yang kamu kumpulkan bisa menyemangati satu sekolah.",
+          "en": "The numbers you gather can motivate a whole school."
+        },
+        "icon": "chart-column",
+        "w": {
+          "quantitative": 3,
+          "structured": 2
+        },
+        "to": {
+          "bidang": {
+            "S1": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Kuis kebiasaan buang sampah",
+          "en": "Quiz on rubbish habits"
+        },
+        "full": {
+          "id": "Membuat kuis singkat untuk teman-teman lalu mencari kebiasaan buang sampah yang paling umum",
+          "en": "Making a short quiz for schoolmates and finding the most common rubbish habit"
+        },
+        "mean": {
+          "id": "Kamu tertarik membaca kebiasaan banyak orang dari jawaban yang mereka berikan.",
+          "en": "You are interested in reading people's habits from the answers they give."
+        },
+        "ex": {
+          "id": "Kamu suka mengisi dan membuat kuis di media sosial lalu melihat hasilnya.",
+          "en": "You like taking and making social media quizzes and checking the results."
+        },
+        "note": {
+          "id": "Berbeda dengan menimbang sampah, bahanmu di sini adalah jawaban teman, dan tantangannya menyusun pertanyaan yang tepat.",
+          "en": "Unlike weighing rubbish, your material here is classmates' answers, and the challenge is asking the right questions."
+        },
+        "calm": {
+          "id": "Pertanyaan sederhana yang tepat bisa mengungkap banyak hal.",
+          "en": "A simple, well-chosen question can reveal a lot."
+        },
+        "icon": "scan-search",
+        "w": {
+          "analytical": 3,
+          "quantitative": 2
+        },
+        "to": {
+          "bidang": {
+            "S1": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Ubah minyak jelantah jadi sabun",
+          "en": "Turn used oil into soap"
+        },
+        "full": {
+          "id": "Mencoba mengubah minyak goreng bekas menjadi sabun dan mencari takaran yang paling pas",
+          "en": "Trying to turn used cooking oil into soap and finding the right amounts"
+        },
+        "mean": {
+          "id": "Kamu senang mengubah satu bahan menjadi bahan lain dan mencari tahu kenapa bisa berubah.",
+          "en": "You enjoy turning one material into another and finding out why it changes."
+        },
+        "ex": {
+          "id": "Kamu penasaran kenapa noda minyak di baju hilang kalau dicuci dengan sabun.",
+          "en": "You wonder why oil stains come out of clothes with soap."
+        },
+        "note": {
+          "id": "Kunci pilihan ini adalah mengubah satu bahan menjadi bahan lain dengan takaran yang tepat.",
+          "en": "The key here is turning one substance into another with exactly the right amounts."
+        },
+        "calm": {
+          "id": "Takaran yang belum pas adalah bagian wajar dari mencoba.",
+          "en": "Getting the amounts wrong at first is a normal part of trying."
+        },
+        "icon": "flask-round",
+        "w": {
+          "scientific": 3,
+          "initiative": 2
+        },
+        "to": {
+          "bidang": {
+            "S2": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Amati cacing di kompos",
+          "en": "Watch worms in the compost"
+        },
+        "full": {
+          "id": "Mengamati cacing dan serangga di tumpukan kompos dan mencatat bagaimana sisa daun berubah jadi tanah",
+          "en": "Watching worms and bugs in the compost and noting how leaves turn into soil"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada makhluk hidup kecil dan peran mereka dalam lingkungan.",
+          "en": "You are interested in small creatures and the role they play in nature."
+        },
+        "ex": {
+          "id": "Kamu tidak jijik memindahkan cacing dari jalan ke tanah basah setelah hujan.",
+          "en": "You do not mind moving worms from the path to damp soil after rain."
+        },
+        "note": {
+          "id": "Pilihan ini menyoroti makhluk kecil di tanah dan peran mereka mengubah sisa daun.",
+          "en": "This pick is about small creatures in the soil and their part in breaking down leaves."
+        },
+        "calm": {
+          "id": "Makhluk kecil yang sering diabaikan ternyata sangat penting.",
+          "en": "Small creatures people ignore turn out to be very important."
+        },
+        "icon": "worm",
+        "w": {
+          "scientific": 3,
+          "persistence": 2
+        },
+        "to": {
+          "bidang": {
+            "S3": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Buat pupuk cair dari sisa buah",
+          "en": "Make liquid fertiliser from fruit"
+        },
+        "full": {
+          "id": "Memakai ragi dan sisa buah untuk membuat pupuk cair, lalu mengujinya pada tanaman di pot",
+          "en": "Using yeast and fruit scraps to make liquid fertiliser, then testing it on potted plants"
+        },
+        "mean": {
+          "id": "Kamu senang memanfaatkan makhluk hidup yang sangat kecil untuk membuat sesuatu yang berguna.",
+          "en": "You like using very tiny living things to make something useful."
+        },
+        "ex": {
+          "id": "Kamu penasaran kenapa tapai bisa terasa manis dan berbau khas.",
+          "en": "You wonder why fermented cassava tastes sweet and smells so distinct."
+        },
+        "note": {
+          "id": "Yang membedakan pilihan ini adalah memanfaatkan makhluk hidup kecil untuk membuat sesuatu yang berguna.",
+          "en": "What sets this apart is putting tiny living things to work to make something useful."
+        },
+        "calm": {
+          "id": "Setiap percobaan yang berbau aneh pun tetap memberi pelajaran.",
+          "en": "Even a strange-smelling attempt still teaches you something."
+        },
+        "icon": "bubbles",
+        "w": {
+          "scientific": 2,
+          "creative": 2,
+          "initiative": 1
+        },
+        "to": {
+          "bidang": {
+            "S3": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Catat cuaca harian sekolah",
+          "en": "Keep a daily weather log"
+        },
+        "full": {
+          "id": "Membuat penakar hujan dari botol bekas dan mencatat hujan serta suhu sekolah setiap hari",
+          "en": "Making a rain gauge from a used bottle and logging rain and temperature at school daily"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada cuaca dan perubahan udara di sekitarmu dari hari ke hari.",
+          "en": "You are drawn to weather and how the air around you changes day by day."
+        },
+        "ex": {
+          "id": "Kamu memperhatikan bahwa hujan sering turun di jam yang hampir sama saat musim hujan.",
+          "en": "You notice the rain often comes at about the same time in the rainy season."
+        },
+        "note": {
+          "id": "Bagian serunya adalah cuaca harian yang kamu catat sendiri dengan alat buatanmu.",
+          "en": "The fun part is daily weather that you record yourself with a gauge you made."
+        },
+        "calm": {
+          "id": "Catatan cuaca harianmu bisa berguna untuk banyak orang.",
+          "en": "Your daily weather notes can be useful to many people."
+        },
+        "icon": "thermometer",
+        "w": {
+          "scientific": 2,
+          "structured": 2,
+          "systems": 1
+        },
+        "to": {
+          "bidang": {
+            "S4": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Rakit penampung air hujan",
+          "en": "Build a rainwater catcher"
+        },
+        "full": {
+          "id": "Merakit pipa, talang, dan keran supaya air hujan dari atap tertampung untuk menyiram kebun",
+          "en": "Fitting pipes, gutters and a tap so rain from the roof is stored to water the garden"
+        },
+        "mean": {
+          "id": "Kamu senang merakit benda dan membuat alat yang menyelesaikan masalah nyata.",
+          "en": "You enjoy assembling things and making tools that solve real problems."
+        },
+        "ex": {
+          "id": "Kamu suka membetulkan keran bocor atau selang yang lepas di rumah.",
+          "en": "You like fixing a leaky tap or loose hose at home."
+        },
+        "note": {
+          "id": "Lain dari proyek pengamatan, di sini kamu memasang dan menyambung alat sampai air benar-benar mengalir.",
+          "en": "Unlike the observing projects, here you fit and connect parts until the water actually flows."
+        },
+        "calm": {
+          "id": "Alat sederhana buatanmu bisa bermanfaat lama.",
+          "en": "A simple tool you make can be useful for a long time."
+        },
+        "icon": "wrench",
+        "w": {
+          "problem_solving": 3,
+          "spatial": 2
+        },
+        "to": {
+          "rumpun": {
+            "T": 2
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Jual kerajinan daur ulang",
+          "en": "Sell recycled crafts"
+        },
+        "full": {
+          "id": "Menjual kerajinan dari barang bekas di bazar dan menghitung untungnya untuk kas proyek",
+          "en": "Selling crafts made from used items at the bazaar and working out the profit for the project"
+        },
+        "mean": {
+          "id": "Kamu senang menawarkan sesuatu kepada orang dan mengatur agar usahanya menghasilkan.",
+          "en": "You enjoy offering things to people and making a small venture pay off."
+        },
+        "ex": {
+          "id": "Kamu pernah ikut berjualan jajanan saat acara sekolah dan senang melihat dagangan habis.",
+          "en": "You have sold snacks at school events and loved seeing everything sell out."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke menawarkan dan menjual daripada meneliti, dengan hasil yang langsung terlihat di kas.",
+          "en": "This is more about selling than researching, with results you can see straight away in the funds."
+        },
+        "calm": {
+          "id": "Belajar dari dagangan yang belum laku juga bagian dari serunya.",
+          "en": "Learning from unsold items is part of the fun too."
+        },
+        "icon": "coins",
+        "w": {
+          "initiative": 2,
+          "quantitative": 2,
+          "social": 1
+        },
+        "to": {
+          "rumpun": {
+            "E": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "M-S-6",
+    "stage": "mid",
+    "rumpun": "S",
+    "bidang": null,
+    "q": {
+      "id": "Malam ini ada gerhana bulan dan grup WhatsApp kelas ramai. Kalian sepakat menonton bersama di lapangan. Bagian mana yang paling ingin kamu urus?",
+      "en": "There is a lunar eclipse tonight and the class WhatsApp group is buzzing. You agree to watch it together on the field. Which part would you most like to handle?"
+    },
+    "img": {
+      "scene": "Remaja berkumpul di lapangan pada malam hari menatap bulan yang memerah, beberapa memegang HP dan senter.",
+      "prompt": "Indonesian teenagers, some girls in hijab, gather on a school field at night looking up at a reddish moon. Some hold phones and torches; younger children sit nearby."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Rapikan jam tiap tahap",
+          "en": "Sort the times of each stage"
+        },
+        "full": {
+          "id": "Mengumpulkan foto dan jam dari teman-teman, lalu menyusunnya jadi tabel urutan tahap gerhana",
+          "en": "Collecting photos and times from friends and arranging them into a table of eclipse stages"
+        },
+        "mean": {
+          "id": "Kamu senang menata kumpulan catatan yang berantakan menjadi rapi dan mudah dibaca.",
+          "en": "You enjoy turning messy notes into something neat and easy to read."
+        },
+        "ex": {
+          "id": "Kamu yang biasanya merapikan daftar tugas dan jadwal di grup kelas.",
+          "en": "You are usually the one who tidies up task lists and schedules in the class group."
+        },
+        "note": {
+          "id": "Kunci pilihan ini adalah merapikan banyak catatan menjadi urutan yang jelas, bukan mencari penyebab gerhana.",
+          "en": "The key here is turning lots of notes into a clear sequence, not working out what causes the eclipse."
+        },
+        "calm": {
+          "id": "Kerapianmu membantu semua orang memahami apa yang terjadi.",
+          "en": "Your neatness helps everyone understand what happened."
+        },
+        "icon": "table",
+        "w": {
+          "structured": 3,
+          "quantitative": 2
+        },
+        "to": {
+          "bidang": {
+            "S1": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Kenapa bulan jadi merah",
+          "en": "Why the moon turns red"
+        },
+        "full": {
+          "id": "Mencari tahu kenapa bulan tidak hilang saat gerhana, tetapi malah berwarna merah",
+          "en": "Finding out why the moon does not vanish in an eclipse but turns red instead"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada cahaya, warna, dan aturan alam di balik pemandangan yang indah.",
+          "en": "You are curious about light, colour and the natural rules behind beautiful sights."
+        },
+        "ex": {
+          "id": "Kamu pernah bertanya kenapa langit senja berwarna jingga.",
+          "en": "You have wondered why the evening sky turns orange."
+        },
+        "note": {
+          "id": "Fokusnya pada cahaya: kenapa bulan tetap terlihat dan warnanya berubah, padahal tertutup bayangan.",
+          "en": "The focus is light: why the moon stays visible and changes colour even while in shadow."
+        },
+        "calm": {
+          "id": "Pertanyaan yang muncul dari rasa kagum selalu layak dikejar.",
+          "en": "Questions born from wonder are always worth chasing."
+        },
+        "icon": "moon",
+        "w": {
+          "scientific": 3,
+          "curiosity": 2
+        },
+        "to": {
+          "bidang": {
+            "S2": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Tebak gerhana berikutnya",
+          "en": "Predict the next eclipse"
+        },
+        "full": {
+          "id": "Mencari tahu bagaimana orang bisa tahu jadwal gerhana bertahun-tahun sebelumnya",
+          "en": "Finding out how people can know the date of an eclipse years ahead"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada gerak bulan, bumi, dan benda langit lain yang teratur dan bisa ditebak.",
+          "en": "You are drawn to the regular, predictable movements of the moon, earth and other sky objects."
+        },
+        "ex": {
+          "id": "Kamu suka memperhatikan bentuk bulan yang berubah dari malam ke malam.",
+          "en": "You like watching the moon change shape from night to night."
+        },
+        "note": {
+          "id": "Berbeda dengan soal warna bulan, di sini yang menarik adalah gerak benda langit yang teratur dan bisa diramalkan.",
+          "en": "Unlike the moon's colour, the draw here is the regular movement of the sky that can be predicted."
+        },
+        "calm": {
+          "id": "Langit malam bisa dinikmati siapa saja, di mana saja.",
+          "en": "Anyone, anywhere, can enjoy the night sky."
+        },
+        "icon": "orbit",
+        "w": {
+          "curiosity": 3,
+          "quantitative": 2
+        },
+        "to": {
+          "bidang": {
+            "S2": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Amati hewan saat gelap mendadak",
+          "en": "Watch animals in sudden dark"
+        },
+        "full": {
+          "id": "Memperhatikan apakah jangkrik, burung, dan kelelawar berubah perilaku saat bulan meredup",
+          "en": "Noticing whether crickets, birds and bats change behaviour as the moon dims"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada perilaku makhluk hidup dan apa yang membuat mereka berubah.",
+          "en": "You are curious about how living things behave and what makes them change."
+        },
+        "ex": {
+          "id": "Kamu memperhatikan ayam yang selalu masuk kandang menjelang malam.",
+          "en": "You notice the chickens always go back to their coop at dusk."
+        },
+        "note": {
+          "id": "Pilihan ini menyoroti makhluk hidup dan cara mereka bereaksi pada perubahan cahaya.",
+          "en": "This pick is about living things and how they react when the light changes."
+        },
+        "calm": {
+          "id": "Pengamatan kecil sering membuka pertanyaan besar.",
+          "en": "Small observations often lead to big questions."
+        },
+        "icon": "bird",
+        "w": {
+          "scientific": 3,
+          "reflective": 1,
+          "curiosity": 1
+        },
+        "to": {
+          "bidang": {
+            "S3": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Pantau awan malam ini",
+          "en": "Watch the clouds tonight"
+        },
+        "full": {
+          "id": "Mengamati awan dan angin sejak sore untuk menebak apakah langit akan cerah saat gerhana",
+          "en": "Watching clouds and wind from the afternoon to guess if the sky will clear for the eclipse"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada cuaca dan senang menebak perubahan langit sebelum terjadi.",
+          "en": "You are drawn to weather and like guessing how the sky will change."
+        },
+        "ex": {
+          "id": "Kamu sering menebak hujan atau tidak sebelum menjemur pakaian.",
+          "en": "You often guess whether it will rain before hanging out the washing."
+        },
+        "note": {
+          "id": "Yang membedakan pilihan ini adalah cuaca di sekitar kita, bukan kejadian di langit yang jauh.",
+          "en": "What sets this apart is the weather around us, not events far out in space."
+        },
+        "calm": {
+          "id": "Tebakanmu akan makin tepat seiring makin sering mengamati.",
+          "en": "Your guesses get better the more you watch."
+        },
+        "icon": "cloudy",
+        "w": {
+          "scientific": 2,
+          "analytical": 2
+        },
+        "to": {
+          "bidang": {
+            "S4": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Bulan dan air laut pasang",
+          "en": "The moon and high tide"
+        },
+        "full": {
+          "id": "Mencari tahu kenapa air laut naik lebih tinggi saat bulan purnama atau gerhana",
+          "en": "Finding out why the sea rises higher at full moon or during an eclipse"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada hubungan antara langit, laut, dan bumi yang saling memengaruhi.",
+          "en": "You are curious about how the sky, sea and earth affect one another."
+        },
+        "ex": {
+          "id": "Kamu pernah mendengar air laut naik ke jalan dekat pantai saat bulan purnama.",
+          "en": "You have heard of seawater reaching coastal roads at full moon."
+        },
+        "note": {
+          "id": "Sorotannya pada hubungan bulan dan laut, dua hal yang tampak berjauhan tapi saling memengaruhi.",
+          "en": "The spotlight is the link between the moon and the sea, two things that seem far apart but affect each other."
+        },
+        "calm": {
+          "id": "Melihat hubungan antara banyak hal adalah cara berpikir yang berharga.",
+          "en": "Seeing links between things is a valuable way of thinking."
+        },
+        "icon": "waves",
+        "w": {
+          "scientific": 2,
+          "systems": 2,
+          "curiosity": 1
+        },
+        "to": {
+          "bidang": {
+            "S4": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Tanya warga soal musim tanam",
+          "en": "Ask neighbours about planting"
+        },
+        "full": {
+          "id": "Bertanya pada warga yang berkebun bagaimana mereka memakai bulan untuk menentukan waktu tanam",
+          "en": "Asking neighbours who garden how they use the moon to decide when to plant"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada tanaman dan pengetahuan warga tentang cara menanam yang baik.",
+          "en": "You are interested in plants and what local people know about growing them well."
+        },
+        "ex": {
+          "id": "Kamu suka membantu menanam atau memanen di kebun keluarga atau tetangga.",
+          "en": "You like helping plant or harvest in a family or neighbour's garden."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke pengetahuan warga dan pemakaiannya untuk bercocok tanam daripada ke penjelasan ilmiah.",
+          "en": "This is more about local knowledge and how it is used for growing crops than about scientific explanations."
+        },
+        "calm": {
+          "id": "Pengetahuan warga adalah sumber belajar yang sangat kaya.",
+          "en": "Local knowledge is a very rich source of learning."
+        },
+        "icon": "sprout",
+        "w": {
+          "curiosity": 2,
+          "social": 2,
+          "reflective": 1
+        },
+        "to": {
+          "rumpun": {
+            "P": 2
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Jelaskan gerhana ke adik-adik",
+          "en": "Explain it to younger kids"
+        },
+        "full": {
+          "id": "Menjelaskan gerhana kepada adik-adik yang ikut menonton memakai senter dan dua bola",
+          "en": "Explaining the eclipse to younger kids watching, using a torch and two balls"
+        },
+        "mean": {
+          "id": "Kamu senang membuat hal yang sulit jadi mudah dipahami oleh orang lain.",
+          "en": "You enjoy making hard things easy for others to understand."
+        },
+        "ex": {
+          "id": "Kamu sabar membantu adik atau sepupu mengerjakan PR.",
+          "en": "You patiently help a younger sibling or cousin with homework."
+        },
+        "note": {
+          "id": "Fokusnya bukan pada gerhananya sendiri, melainkan pada cara membuat adik-adik paham.",
+          "en": "The focus is not the eclipse itself but how to help the younger children understand it."
+        },
+        "calm": {
+          "id": "Senyum adik-adik yang akhirnya paham adalah hadiah tersendiri.",
+          "en": "The smiles of kids who finally get it are a reward in themselves."
+        },
+        "icon": "flashlight",
+        "w": {
+          "communication": 3,
+          "creative": 2
+        },
+        "to": {
+          "rumpun": {
+            "D": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "J-S1-1",
+    "stage": "small",
+    "rumpun": "S",
+    "bidang": "S1",
+    "q": {
+      "id": "Kelasmu membuka stan jajanan di bazar sekolah. Grup WhatsApp kelas ramai membahas angka-angka. Urusan hitungan mana yang paling ingin kamu pegang?",
+      "en": "Your class is running a snack stall at the school bazaar. The class WhatsApp group is busy with numbers. Which number job would you most like to take on?"
+    },
+    "img": {
+      "scene": "Stan jajanan kelas di bazar sekolah, meja penuh kue dan minuman, remaja mencatat di buku.",
+      "prompt": "Indonesian junior high students, some girls in hijab, run a snack stall at a school bazaar. A table holds cakes and drinks; one student writes in a notebook while others serve."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Tata kotak agar muat terbanyak",
+          "en": "Fit the most boxes on the table"
+        },
+        "full": {
+          "id": "Mencari susunan kotak kue di meja yang pasti muat paling banyak, dan membuktikan tak ada yang lebih baik",
+          "en": "Finding the box layout that surely fits the most cakes, and proving no layout does better"
+        },
+        "mean": {
+          "id": "Kamu senang mencari jawaban terbaik dan memastikan jawaban itu memang tidak bisa dikalahkan.",
+          "en": "You enjoy finding the best answer and making sure nothing can beat it."
+        },
+        "ex": {
+          "id": "Kamu suka menata isi tas atau lemari supaya semuanya muat rapi.",
+          "en": "You like packing a bag or cupboard so everything fits neatly."
+        },
+        "note": {
+          "id": "Yang membedakan pilihan ini adalah membuktikan, bukan sekadar mencoba: kamu ingin yakin tak ada susunan yang lebih baik.",
+          "en": "What sets this apart is proving rather than just trying: you want to be sure no arrangement beats it."
+        },
+        "calm": {
+          "id": "Mencoba banyak susunan sebelum menemukan yang terbaik itu wajar.",
+          "en": "Trying many layouts before finding the best one is normal."
+        },
+        "icon": "shapes",
+        "w": {
+          "analytical": 3,
+          "spatial": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_matematika": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Pecahkan teka-teki angka hadiah",
+          "en": "Solve the prize number puzzle"
+        },
+        "full": {
+          "id": "Memecahkan teka-teki angka di poster lomba bazar dan menjelaskan kenapa jawabannya pasti benar",
+          "en": "Solving the number puzzle on the bazaar contest poster and explaining why the answer must be right"
+        },
+        "mean": {
+          "id": "Kamu senang mencari alasan yang membuat sebuah jawaban pasti benar, bukan hanya kebetulan benar.",
+          "en": "You like finding the reason an answer must be right, not just right by luck."
+        },
+        "ex": {
+          "id": "Kamu suka berdebat seru dengan teman soal jawaban teka-teki yang viral.",
+          "en": "You enjoy lively debates with friends over viral puzzles."
+        },
+        "note": {
+          "id": "Fokusnya pada teka-teki dan alasan di balik jawabannya, bukan pada uang atau pembeli.",
+          "en": "The focus is the puzzle and the reasoning behind the answer, not money or customers."
+        },
+        "calm": {
+          "id": "Teka-teki yang lama terpecahkan justru terasa paling memuaskan.",
+          "en": "Puzzles that take a long time feel the most satisfying to crack."
+        },
+        "icon": "puzzle",
+        "w": {
+          "analytical": 3,
+          "problem_solving": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_matematika": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Cari aturan pola tumpukan gelas",
+          "en": "Find the rule in stacked cups"
+        },
+        "full": {
+          "id": "Menyusun gelas jadi piramida lalu mencari aturan berapa gelas yang dibutuhkan untuk tingkat berapa pun",
+          "en": "Stacking cups into a pyramid and finding the rule for how many cups any height needs"
+        },
+        "mean": {
+          "id": "Kamu senang menemukan aturan umum yang berlaku untuk semua kemungkinan, bukan hanya satu contoh.",
+          "en": "You enjoy finding a general rule that works for every case, not just one example."
+        },
+        "ex": {
+          "id": "Kamu penasaran kenapa jumlah jabat tangan dalam satu kelompok bisa ditebak.",
+          "en": "You wonder why the number of handshakes in a group can be predicted."
+        },
+        "note": {
+          "id": "Berbeda dengan teka-teki sekali jawab, di sini kamu mencari aturan umum yang berlaku untuk tingkat berapa pun.",
+          "en": "Unlike a one-off puzzle, here you look for a general rule that works for any number of levels."
+        },
+        "calm": {
+          "id": "Menemukan pola sendiri adalah rasa senang yang khas.",
+          "en": "Discovering a pattern yourself is a special kind of joy."
+        },
+        "icon": "infinity",
+        "w": {
+          "analytical": 2,
+          "curiosity": 3
+        },
+        "to": {
+          "majors": {
+            "mipa_matematika": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Survei jajanan favorit sekolah",
+          "en": "Survey the school's favourite snack"
+        },
+        "full": {
+          "id": "Menanyai sebagian siswa jajanan favoritnya, lalu menebak berapa porsi tiap jajanan yang akan laku",
+          "en": "Asking some students their favourite snack, then estimating how many of each will sell"
+        },
+        "mean": {
+          "id": "Kamu senang menebak keadaan banyak orang dari jawaban sebagian orang saja.",
+          "en": "You enjoy guessing what a large group is like from a smaller group's answers."
+        },
+        "ex": {
+          "id": "Kamu suka menebak hasil pemilihan ketua kelas sebelum diumumkan.",
+          "en": "You like predicting the class captain vote before the result is out."
+        },
+        "note": {
+          "id": "Kunci pilihan ini adalah menebak keadaan semua orang dari sebagian orang yang kamu tanyai.",
+          "en": "The key here is guessing about everyone from the few people you asked."
+        },
+        "calm": {
+          "id": "Tebakanmu tidak harus tepat; yang penting kamu senang menguji dan memperbaikinya.",
+          "en": "Your guess does not have to be exact; enjoying testing and improving it is what counts."
+        },
+        "icon": "clipboard-list",
+        "w": {
+          "quantitative": 3,
+          "analytical": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_statistika": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Baca pola penjualan tiap jam",
+          "en": "Read the hourly sales pattern"
+        },
+        "full": {
+          "id": "Mencatat jajanan yang laku setiap jam lalu mencari tahu kapan dan apa yang paling dicari pembeli",
+          "en": "Logging what sells each hour and finding when and what buyers want most"
+        },
+        "mean": {
+          "id": "Kamu senang mencari cerita dan pola dari kumpulan catatan angka.",
+          "en": "You enjoy finding stories and patterns in a pile of numbers."
+        },
+        "ex": {
+          "id": "Kamu suka melihat jumlah suka di unggahan dan menebak kenapa satu unggahan lebih ramai.",
+          "en": "You like checking likes on posts and guessing why one did better."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke membaca pola dari catatan yang terus bertambah daripada bertanya pada orang.",
+          "en": "This is more about reading patterns from a growing record than asking people."
+        },
+        "calm": {
+          "id": "Pola yang kamu temukan bisa membantu kelas menyiapkan bazar berikutnya.",
+          "en": "Patterns you find can help the class prepare the next bazaar."
+        },
+        "icon": "chart-line",
+        "w": {
+          "quantitative": 3,
+          "structured": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_statistika": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Siapkan uang cadangan kalau sepi",
+          "en": "Set aside money in case it is quiet"
+        },
+        "full": {
+          "id": "Menghitung berapa uang cadangan yang perlu disimpan kalau hujan turun dan pembeli jadi sepi",
+          "en": "Working out how much backup money to keep in case rain keeps buyers away"
+        },
+        "mean": {
+          "id": "Kamu senang menghitung kemungkinan buruk sejak awal supaya semua tetap aman.",
+          "en": "You like working out what could go wrong early so everything stays safe."
+        },
+        "ex": {
+          "id": "Kamu selalu menyisihkan sedikit uang saku untuk berjaga-jaga.",
+          "en": "You always set aside a little pocket money just in case."
+        },
+        "note": {
+          "id": "Sorotannya pada kemungkinan buruk yang belum terjadi dan berapa uang yang perlu disiapkan untuk menghadapinya.",
+          "en": "The spotlight is on bad things that might happen and how much money to set aside for them."
+        },
+        "calm": {
+          "id": "Berjaga-jaga itu tanda kamu memikirkan orang lain juga.",
+          "en": "Planning ahead shows you care about others too."
+        },
+        "icon": "umbrella",
+        "w": {
+          "quantitative": 2,
+          "systems": 2,
+          "structured": 1
+        },
+        "to": {
+          "majors": {
+            "mipa_aktuaria": 3,
+            "mipa_statistika": 1
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Iuran jaga-jaga barang rusak",
+          "en": "Run a fund for broken items"
+        },
+        "full": {
+          "id": "Mengatur iuran kecil dari tiap anggota sebagai tabungan bersama kalau ada barang pinjaman yang rusak",
+          "en": "Setting a small fee from each member as a shared fund in case borrowed items break"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada cara membagi risiko supaya beban tidak jatuh ke satu orang saja.",
+          "en": "You are interested in sharing risk so the burden does not fall on just one person."
+        },
+        "ex": {
+          "id": "Kamu yang mengusulkan kas kelas untuk membantu teman yang sedang kesulitan.",
+          "en": "You are the one who suggests a class fund to help a friend in trouble."
+        },
+        "note": {
+          "id": "Lain dari dana cadangan, di sini kamu merancang cara berbagi risiko yang adil di antara banyak orang.",
+          "en": "Unlike a reserve fund, here you design a fair way for many people to share a risk."
+        },
+        "calm": {
+          "id": "Ide sederhana untuk saling menjaga sangat berharga.",
+          "en": "A simple idea for looking after each other is very valuable."
+        },
+        "icon": "shield-check",
+        "w": {
+          "quantitative": 2,
+          "systems": 2,
+          "reflective": 1
+        },
+        "to": {
+          "majors": {
+            "mipa_aktuaria": 3
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Bikin catatan pesanan otomatis",
+          "en": "Make an automatic order sheet"
+        },
+        "full": {
+          "id": "Membuat lembar catatan di HP yang langsung menjumlahkan pesanan dan sisa barang secara otomatis",
+          "en": "Building a phone sheet that adds up orders and remaining stock automatically"
+        },
+        "mean": {
+          "id": "Kamu senang membuat alat digital yang mengerjakan tugas berulang secara otomatis.",
+          "en": "You enjoy making digital tools that do repetitive jobs automatically."
+        },
+        "ex": {
+          "id": "Kamu suka mengulik fitur aplikasi supaya pekerjaan jadi lebih cepat.",
+          "en": "You like exploring app features to get work done faster."
+        },
+        "note": {
+          "id": "Pilihan ini soal membuat alat yang menghitung sendiri, bukan menghitungnya dengan kepalamu.",
+          "en": "This one is about making a tool that does the counting for you, not doing the sums in your head."
+        },
+        "calm": {
+          "id": "Alat kecil buatanmu bisa menghemat waktu banyak orang.",
+          "en": "A small tool you make can save many people time."
+        },
+        "icon": "file-spreadsheet",
+        "w": {
+          "systems": 2,
+          "structured": 2,
+          "problem_solving": 1
+        },
+        "to": {
+          "bidang": {
+            "T1": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "J-S1-2",
+    "stage": "small",
+    "rumpun": "S",
+    "bidang": "S1",
+    "q": {
+      "id": "Sekolahmu mengadakan lomba tujuh belasan antarkelas, dan kamu ikut jadi panitia. Tugas mana yang paling ingin kamu kerjakan?",
+      "en": "Your school is holding inter-class Independence Day games, and you are on the committee. Which job would you most like to do?"
+    },
+    "img": {
+      "scene": "Lapangan sekolah saat lomba tujuh belasan, bendera merah putih, panitia remaja di meja dengan papan skor.",
+      "prompt": "An Indonesian school field during Independence Day games with red-and-white flags. Teenage committee members, some girls in hijab, sit at a table with a scoreboard and notebooks."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Susun jadwal agar adil",
+          "en": "Make a fair match schedule"
+        },
+        "full": {
+          "id": "Menyusun jadwal supaya setiap kelas bertemu kelas lain tepat satu kali tanpa ada yang bentrok",
+          "en": "Arranging a schedule so every class meets each other class exactly once with no clashes"
+        },
+        "mean": {
+          "id": "Kamu senang memecahkan masalah susunan dan memastikan semua syarat terpenuhi sekaligus.",
+          "en": "You enjoy solving arrangement problems where every condition must be met at once."
+        },
+        "ex": {
+          "id": "Kamu suka menyusun jadwal piket supaya tidak ada yang dapat giliran dua kali.",
+          "en": "You like arranging duty rotas so no one gets picked twice."
+        },
+        "note": {
+          "id": "Kunci pilihan ini adalah menyusun sampai semua syarat terpenuhi sekaligus, seperti memecahkan teka-teki.",
+          "en": "The key here is arranging things until every condition is met at once, like solving a puzzle."
+        },
+        "calm": {
+          "id": "Susunan yang beres setelah dicoba berkali-kali terasa sangat memuaskan.",
+          "en": "A layout that works after many tries feels very satisfying."
+        },
+        "icon": "grid-3x3",
+        "w": {
+          "analytical": 3,
+          "structured": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_matematika": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Kenapa jumlah laga selalu pasti",
+          "en": "Why the match count is fixed"
+        },
+        "full": {
+          "id": "Mencari tahu kenapa jumlah pertandingan sistem gugur selalu satu kurang dari jumlah peserta",
+          "en": "Figuring out why a knockout always has one fewer match than the number of teams"
+        },
+        "mean": {
+          "id": "Kamu senang menemukan alasan mendalam di balik fakta yang terlihat sederhana.",
+          "en": "You enjoy finding the deep reason behind simple-looking facts."
+        },
+        "ex": {
+          "id": "Kamu sering bertanya \"kenapa selalu begitu?\" saat melihat pola yang berulang.",
+          "en": "You often ask \"why is it always like that?\" when you see a repeating pattern."
+        },
+        "note": {
+          "id": "Yang membedakan pilihan ini adalah pertanyaan \"kenapa selalu begitu\", bukan sekadar menghitung jumlahnya.",
+          "en": "What sets this apart is the question \"why is it always so\", not just counting the total."
+        },
+        "calm": {
+          "id": "Rasa penasaran pada \"kenapa pasti\" itu langka dan berharga.",
+          "en": "Curiosity about \"why it must be so\" is rare and valuable."
+        },
+        "icon": "pi",
+        "w": {
+          "analytical": 3,
+          "curiosity": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_matematika": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Tebak calon juara dari skor",
+          "en": "Predict the winner from scores"
+        },
+        "full": {
+          "id": "Mencatat skor tiap kelas di babak awal lalu menebak kelas mana yang paling mungkin juara",
+          "en": "Recording each class's early scores and predicting which one is most likely to win"
+        },
+        "mean": {
+          "id": "Kamu senang membuat tebakan yang masuk akal dari angka-angka yang sudah ada.",
+          "en": "You enjoy making sensible predictions from the numbers you have."
+        },
+        "ex": {
+          "id": "Kamu suka menebak tim mana yang menang dari catatan pertandingan sebelumnya.",
+          "en": "You like predicting which team will win from past results."
+        },
+        "note": {
+          "id": "Fokusnya pada menebak hasil akhir dari angka babak awal, lalu melihat seberapa tepat tebakanmu.",
+          "en": "The focus is predicting the final result from early-round scores, then seeing how close you were."
+        },
+        "calm": {
+          "id": "Tebakan yang meleset pun membuatmu belajar membaca angka lebih baik.",
+          "en": "Even wrong predictions teach you to read numbers better."
+        },
+        "icon": "trending-up",
+        "w": {
+          "quantitative": 3,
+          "analytical": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_statistika": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Cari lomba favorit satu sekolah",
+          "en": "Find the school's favourite game"
+        },
+        "full": {
+          "id": "Menanyai sebagian penonton lomba favoritnya, lalu menebak lomba yang paling disukai satu sekolah",
+          "en": "Asking some spectators their favourite game, then estimating the whole school's favourite"
+        },
+        "mean": {
+          "id": "Kamu tertarik menebak pendapat banyak orang dari jawaban sebagian orang.",
+          "en": "You are interested in estimating many people's views from a few answers."
+        },
+        "ex": {
+          "id": "Kamu suka membuat polling di grup lalu menebak hasil akhirnya sebelum semua menjawab.",
+          "en": "You like running polls and guessing the final result before everyone votes."
+        },
+        "note": {
+          "id": "Berbeda dengan membaca skor, datamu di sini datang dari jawaban sebagian penonton yang kamu tanyai.",
+          "en": "Unlike reading scores, your data here comes from the answers of some spectators you asked."
+        },
+        "calm": {
+          "id": "Setiap jawaban kecil membantu menyusun gambaran yang lebih besar.",
+          "en": "Every small answer helps build the bigger picture."
+        },
+        "icon": "vote",
+        "w": {
+          "quantitative": 2,
+          "social": 2,
+          "analytical": 1
+        },
+        "to": {
+          "majors": {
+            "mipa_statistika": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Cek: latihan rajin pasti menang?",
+          "en": "Check: does practice mean winning?"
+        },
+        "full": {
+          "id": "Membandingkan kelas yang sering latihan dan yang jarang, lalu mengecek apakah latihan memang membuat menang",
+          "en": "Comparing classes that practised often and rarely, and checking whether practice really helps them win"
+        },
+        "mean": {
+          "id": "Kamu senang menguji anggapan orang dengan bukti dari angka, bukan dari kata orang.",
+          "en": "You like testing common beliefs with evidence from numbers, not hearsay."
+        },
+        "ex": {
+          "id": "Kamu penasaran apakah begadang memang membuat nilai ulangan turun.",
+          "en": "You wonder whether staying up late really lowers test scores."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke menguji dugaan dengan membandingkan dua kelompok daripada menebak juara.",
+          "en": "This is more about testing a hunch by comparing two groups than predicting a winner."
+        },
+        "calm": {
+          "id": "Sikap mengecek dulu sebelum percaya adalah kebiasaan yang baik.",
+          "en": "Checking before believing is a good habit."
+        },
+        "icon": "search",
+        "w": {
+          "analytical": 3,
+          "scientific": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_statistika": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Hitung dana jaga-jaga lomba",
+          "en": "Plan a just-in-case fund"
+        },
+        "full": {
+          "id": "Menghitung dana cadangan kalau ada peserta cedera atau hujan membuat lomba harus diulang",
+          "en": "Working out a backup fund in case someone gets hurt or rain forces a rerun"
+        },
+        "mean": {
+          "id": "Kamu senang memperkirakan hal yang mungkin terjadi dan menyiapkan uang untuk menghadapinya.",
+          "en": "You enjoy estimating what might happen and setting money aside for it."
+        },
+        "ex": {
+          "id": "Kamu yang mengingatkan teman membawa uang lebih saat jalan-jalan, untuk berjaga-jaga.",
+          "en": "You remind friends to bring extra money on trips, just in case."
+        },
+        "note": {
+          "id": "Di sini kamu bersiap untuk hal yang mungkin terjadi, lengkap dengan perkiraan biayanya.",
+          "en": "Here you prepare for what might happen, with its likely cost worked out."
+        },
+        "calm": {
+          "id": "Kehati-hatianmu membuat acara tetap aman untuk semua.",
+          "en": "Your caution keeps the event safe for everyone."
+        },
+        "icon": "shield",
+        "w": {
+          "quantitative": 2,
+          "systems": 2,
+          "reflective": 1
+        },
+        "to": {
+          "majors": {
+            "mipa_aktuaria": 3,
+            "mipa_statistika": 1
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Tentukan iuran yang aman",
+          "en": "Set a safe class fee"
+        },
+        "full": {
+          "id": "Menentukan iuran tiap kelas supaya hadiah tetap ada walaupun separuh sponsor batal membantu",
+          "en": "Setting each class's fee so prizes are still covered even if half the sponsors pull out"
+        },
+        "mean": {
+          "id": "Kamu senang menimbang angka dan kemungkinan supaya rencana tetap jalan dalam keadaan sulit.",
+          "en": "You enjoy weighing numbers and chances so plans hold up when things go wrong."
+        },
+        "ex": {
+          "id": "Kamu suka membandingkan paket kuota untuk memilih yang paling aman sampai akhir bulan.",
+          "en": "You like comparing data plans to pick the one that lasts safely to the end of the month."
+        },
+        "note": {
+          "id": "Sorotannya pada rencana yang tetap jalan walau ada yang batal, dengan beban yang dibagi rata.",
+          "en": "The spotlight is a plan that still works if some backers pull out, with the load shared evenly."
+        },
+        "calm": {
+          "id": "Rencana yang tahan banting dimulai dari pertanyaan sederhana.",
+          "en": "A sturdy plan starts with a simple question."
+        },
+        "icon": "scale",
+        "w": {
+          "quantitative": 3,
+          "systems": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_aktuaria": 3
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Catat kas panitia sampai cocok",
+          "en": "Balance the committee cash"
+        },
+        "full": {
+          "id": "Mencatat semua uang masuk dan keluar panitia lalu mengecek ulang sampai sisa uangnya cocok",
+          "en": "Recording all money in and out and checking again until the balance matches"
+        },
+        "mean": {
+          "id": "Kamu senang membuat catatan uang yang rapi dan memastikan semuanya tepat.",
+          "en": "You enjoy keeping tidy money records and making sure they add up."
+        },
+        "ex": {
+          "id": "Kamu yang biasanya dipercaya memegang uang kas kelas.",
+          "en": "You are usually trusted to hold the class cash."
+        },
+        "note": {
+          "id": "Berbeda dengan menghitung kemungkinan, pilihan ini soal mencatat uang yang benar-benar masuk dan keluar sampai cocok.",
+          "en": "Unlike working out what might happen, this is about recording money actually coming in and going out until it balances."
+        },
+        "calm": {
+          "id": "Ketelitianmu membuat semua orang merasa tenang.",
+          "en": "Your care puts everyone at ease."
+        },
+        "icon": "piggy-bank",
+        "w": {
+          "structured": 3,
+          "quantitative": 2
+        },
+        "to": {
+          "bidang": {
+            "E3": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "J-S2-1",
+    "stage": "small",
+    "rumpun": "S",
+    "bidang": "S2",
+    "q": {
+      "id": "Hari Minggu kamu membantu memasak di dapur rumah. Banyak hal kecil terjadi di sana. Hal mana yang paling ingin kamu selidiki?",
+      "en": "On Sunday you help cook in the kitchen at home. Lots of little things happen there. Which one would you most like to look into?"
+    },
+    "img": {
+      "scene": "Dapur rumah sederhana dengan kompor, panci, bumbu, dan jendela yang terkena sinar matahari pagi.",
+      "prompt": "An Indonesian teenager, a girl in hijab, and her younger brother help cook in a simple home kitchen with a gas stove, pots, spices and a sunny window."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Kunyit yang berubah warna",
+          "en": "Turmeric that changes colour"
+        },
+        "full": {
+          "id": "Mencari tahu kenapa air kunyit kuning berubah jadi merah saat terkena sabun",
+          "en": "Finding out why yellow turmeric water turns red when it touches soap"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada perubahan bahan saat bertemu bahan lain.",
+          "en": "You are curious about how materials change when they meet others."
+        },
+        "ex": {
+          "id": "Kamu pernah heran kenapa teh jadi lebih terang saat diberi perasan jeruk nipis.",
+          "en": "You have wondered why tea gets lighter with a squeeze of lime."
+        },
+        "note": {
+          "id": "Fokusnya pada warna yang berubah karena dua bahan bertemu, tanda ada zat baru yang terbentuk.",
+          "en": "The focus is a colour change when two ingredients meet, a sign that something new has formed."
+        },
+        "calm": {
+          "id": "Dapur adalah tempat percobaan pertama bagi banyak orang.",
+          "en": "The kitchen is many people's first lab."
+        },
+        "icon": "citrus",
+        "w": {
+          "scientific": 3,
+          "curiosity": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_kimia": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Takaran soda kue dan cuka",
+          "en": "Baking soda and vinegar amounts"
+        },
+        "full": {
+          "id": "Mencoba takaran soda kue dan cuka yang berbeda untuk melihat kapan busanya paling banyak",
+          "en": "Trying different amounts of baking soda and vinegar to see when they foam the most"
+        },
+        "mean": {
+          "id": "Kamu senang mencampur bahan dengan takaran berbeda dan membandingkan hasilnya.",
+          "en": "You enjoy mixing materials in different amounts and comparing results."
+        },
+        "ex": {
+          "id": "Kamu suka mencoba resep dengan sedikit perubahan untuk melihat bedanya.",
+          "en": "You like trying recipes with small changes to see the difference."
+        },
+        "note": {
+          "id": "Berbeda dengan sekadar melihat perubahan, di sini kamu mengatur takaran untuk mencari hasil yang paling kuat.",
+          "en": "Unlike just watching a change, here you adjust the amounts to find the strongest result."
+        },
+        "calm": {
+          "id": "Mencatat setiap percobaan membuatmu makin paham.",
+          "en": "Noting each attempt helps you understand more."
+        },
+        "icon": "bubbles",
+        "w": {
+          "scientific": 3,
+          "initiative": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_kimia": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Minyak dan air tak mau bersatu",
+          "en": "Oil and water will not mix"
+        },
+        "full": {
+          "id": "Mencari tahu kenapa minyak dan air tidak mau bercampur, tetapi bisa menyatu kalau diberi sabun",
+          "en": "Finding out why oil and water will not mix but come together with soap"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada sifat bahan dan alasan bahan tertentu bisa atau tidak bisa bercampur.",
+          "en": "You are interested in what materials are like and why some mix and others do not."
+        },
+        "ex": {
+          "id": "Kamu memperhatikan minyak yang mengambang di atas kuah sayur.",
+          "en": "You notice oil floating on top of soup."
+        },
+        "note": {
+          "id": "Kunci pilihan ini adalah kenapa dua cairan saling menolak dan apa yang membuatnya bisa menyatu.",
+          "en": "The key here is why two liquids refuse to mix and what lets them come together."
+        },
+        "calm": {
+          "id": "Pertanyaan dari dapur bisa membawa ke jawaban yang mengejutkan.",
+          "en": "Kitchen questions can lead to surprising answers."
+        },
+        "icon": "droplet",
+        "w": {
+          "scientific": 3,
+          "analytical": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_kimia": 3,
+            "mipa_fisika": 1
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Kenapa tutup panci berembun",
+          "en": "Why the pot lid gets misty"
+        },
+        "full": {
+          "id": "Mencari tahu kenapa tetes air muncul di balik tutup panci dan di luar gelas es teh",
+          "en": "Finding out why drops form under a pot lid and on the outside of an iced tea glass"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada panas, dingin, dan perubahan wujud yang terjadi di sekitarmu.",
+          "en": "You are curious about heat, cold and how things change state around you."
+        },
+        "ex": {
+          "id": "Kamu pernah menulis di kaca jendela yang berembun saat pagi.",
+          "en": "You have written on a misty window in the morning."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke panas dan dingin yang membuat air berubah wujud daripada ke bahan yang bercampur.",
+          "en": "This is more about heat and cold changing water's form than about ingredients mixing."
+        },
+        "calm": {
+          "id": "Kejadian kecil yang berulang sering menyimpan aturan alam yang besar.",
+          "en": "Small things that keep happening often hide big rules of nature."
+        },
+        "icon": "cup-soda",
+        "w": {
+          "scientific": 3,
+          "curiosity": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_fisika": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Sendok logam cepat panas",
+          "en": "Metal spoons heat up fast"
+        },
+        "full": {
+          "id": "Menguji kenapa sendok logam cepat panas di kuah, sedangkan sendok kayu tetap dingin",
+          "en": "Testing why a metal spoon heats up fast in soup while a wooden one stays cool"
+        },
+        "mean": {
+          "id": "Kamu senang menguji aturan alam lewat percobaan sederhana dan membandingkan hasilnya.",
+          "en": "You enjoy testing nature's rules with simple experiments and comparing results."
+        },
+        "ex": {
+          "id": "Kamu memperhatikan gagang panci tertentu tidak panas walau dipakai lama.",
+          "en": "You notice some pot handles stay cool even after long use."
+        },
+        "note": {
+          "id": "Yang membedakan pilihan ini adalah cara panas berpindah lewat benda yang berbeda.",
+          "en": "What sets this apart is how heat travels through different materials."
+        },
+        "calm": {
+          "id": "Percobaan sederhana adalah cara belajar yang sangat kuat.",
+          "en": "Simple experiments are a very powerful way to learn."
+        },
+        "icon": "magnet",
+        "w": {
+          "scientific": 3,
+          "analytical": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_fisika": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Sinar matahari yang bergeser",
+          "en": "The moving patch of sunlight"
+        },
+        "full": {
+          "id": "Menandai sinar matahari di lantai dapur tiap jam dan mencari tahu kenapa letaknya bergeser tiap bulan",
+          "en": "Marking the sunlight on the kitchen floor every hour and finding out why it shifts each month"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada gerak matahari, bumi, dan benda langit yang memengaruhi hari-harimu.",
+          "en": "You are drawn to how the sun, earth and sky objects move and shape your days."
+        },
+        "ex": {
+          "id": "Kamu memperhatikan bayanganmu pendek di siang hari dan panjang saat sore.",
+          "en": "You notice your shadow is short at noon and long in the afternoon."
+        },
+        "note": {
+          "id": "Sorotannya pada matahari dan gerak bumi, yang terlihat dari cahaya yang bergeser di lantai.",
+          "en": "The spotlight is the sun and the earth's movement, seen in light shifting across the floor."
+        },
+        "calm": {
+          "id": "Mengamati langit bisa dimulai dari lantai rumahmu sendiri.",
+          "en": "Watching the sky can start from your own floor."
+        },
+        "icon": "sun",
+        "w": {
+          "curiosity": 3,
+          "spatial": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_astronomi": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Bulan yang muncul di jam berbeda",
+          "en": "The moon rising at different times"
+        },
+        "full": {
+          "id": "Memperhatikan bulan dari jendela dapur dan mencari tahu kenapa ia muncul di jam berbeda tiap malam",
+          "en": "Watching the moon from the kitchen window and finding out why it rises at different times"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada benda langit dan keteraturan geraknya.",
+          "en": "You are curious about sky objects and how regularly they move."
+        },
+        "ex": {
+          "id": "Kamu suka mencatat bentuk bulan dan membandingkannya dari minggu ke minggu.",
+          "en": "You like noting the moon's shape and comparing it week to week."
+        },
+        "note": {
+          "id": "Lain dari cahaya matahari di lantai, di sini kamu mengikuti bulan dan jam munculnya yang berubah.",
+          "en": "Unlike sunlight on the floor, here you follow the moon and its changing rising time."
+        },
+        "calm": {
+          "id": "Langit malam selalu ada untuk siapa saja yang mau melihat.",
+          "en": "The night sky is always there for anyone who looks up."
+        },
+        "icon": "moon",
+        "w": {
+          "curiosity": 3,
+          "scientific": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_astronomi": 3,
+            "mipa_fisika": 1
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Kedelai yang jadi tempe",
+          "en": "Soybeans becoming tempeh"
+        },
+        "full": {
+          "id": "Mencari tahu bagaimana jamur kecil bisa mengubah kedelai rebus menjadi tempe yang padat",
+          "en": "Finding out how tiny fungi turn boiled soybeans into firm tempeh"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada makhluk hidup yang sangat kecil dan apa yang bisa mereka buat.",
+          "en": "You are interested in tiny living things and what they can make."
+        },
+        "ex": {
+          "id": "Kamu penasaran kenapa tempe dibungkus daun dan didiamkan beberapa hari.",
+          "en": "You wonder why tempeh is wrapped in leaves and left for days."
+        },
+        "note": {
+          "id": "Kartu ini menyoroti makhluk hidup kecil yang mengubah makanan, bukan bahan atau panas.",
+          "en": "This card is about tiny living things that change food, not ingredients or heat."
+        },
+        "calm": {
+          "id": "Makanan sehari-hari menyimpan ilmu yang menarik.",
+          "en": "Everyday food holds fascinating science."
+        },
+        "icon": "bean",
+        "w": {
+          "scientific": 2,
+          "curiosity": 2
+        },
+        "to": {
+          "bidang": {
+            "S3": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "J-S2-2",
+    "stage": "small",
+    "rumpun": "S",
+    "bidang": "S2",
+    "q": {
+      "id": "Listrik di lingkunganmu padam semalaman. Kamu dan teman duduk di teras dengan lilin dan senter. Hal mana yang paling membuatmu penasaran?",
+      "en": "The power in your area is out all night. You and friends sit on the porch with candles and torches. What makes you most curious?"
+    },
+    "img": {
+      "scene": "Teras rumah pada malam hari saat listrik padam, remaja duduk dengan lilin dan senter, langit berbintang.",
+      "prompt": "Indonesian teenagers, some girls in hijab, sit on a house porch at night during a power cut, lit by candles and torches. A starry sky is visible above the rooftops."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Tebak arah dari bintang",
+          "en": "Find directions from stars"
+        },
+        "full": {
+          "id": "Mencari pola bintang di langit gelap dan memakainya untuk menebak arah utara dan selatan",
+          "en": "Finding star patterns in the dark sky and using them to tell north from south"
+        },
+        "mean": {
+          "id": "Kamu senang membaca langit dan memakainya untuk memahami tempatmu di bumi.",
+          "en": "You enjoy reading the sky and using it to understand where you are."
+        },
+        "ex": {
+          "id": "Saat mati lampu, kamu justru senang karena bintang terlihat lebih banyak.",
+          "en": "During power cuts you are actually glad because more stars appear."
+        },
+        "note": {
+          "id": "Kunci pilihan ini adalah memakai pola bintang sebagai petunjuk arah, bukan sekadar menikmatinya.",
+          "en": "The key here is using star patterns to find your way, not just enjoying them."
+        },
+        "calm": {
+          "id": "Langit gelap adalah buku besar yang bisa dibaca siapa saja.",
+          "en": "A dark sky is a big book anyone can read."
+        },
+        "icon": "star",
+        "w": {
+          "curiosity": 3,
+          "spatial": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_astronomi": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Bintang yang berkelip dan tidak",
+          "en": "Stars that twinkle and do not"
+        },
+        "full": {
+          "id": "Mencari tahu kenapa sebagian titik terang berkelip, sedangkan yang lain bersinar tenang",
+          "en": "Finding out why some bright points twinkle while others shine steadily"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada benda-benda langit dan perbedaan di antara mereka.",
+          "en": "You are curious about sky objects and how they differ."
+        },
+        "ex": {
+          "id": "Kamu pernah menunjuk satu \"bintang\" yang paling terang dan bertanya apa itu sebenarnya.",
+          "en": "You have pointed at the brightest \"star\" and asked what it really is."
+        },
+        "note": {
+          "id": "Fokusnya pada perbedaan cahaya antarbenda langit dan apa yang bisa diketahui dari situ.",
+          "en": "The focus is how light differs between objects in the sky and what that tells you."
+        },
+        "calm": {
+          "id": "Pertanyaan tentang langit sudah ditanyakan orang sejak dulu, dan kamu ikut di dalamnya.",
+          "en": "People have asked about the sky for ages, and now you are part of that."
+        },
+        "icon": "sparkles",
+        "w": {
+          "curiosity": 3,
+          "scientific": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_astronomi": 3,
+            "mipa_fisika": 1
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Titik terang yang melintas",
+          "en": "A bright dot moving across"
+        },
+        "full": {
+          "id": "Mengikuti satu titik terang yang bergerak pelan melintasi langit dan menebak benda apa itu",
+          "en": "Following a bright dot moving slowly across the sky and guessing what it is"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada benda yang bergerak di langit dan jalur yang mereka tempuh.",
+          "en": "You are drawn to things that move across the sky and the paths they take."
+        },
+        "ex": {
+          "id": "Kamu suka berbaring di halaman sambil menghitung bintang jatuh.",
+          "en": "You like lying in the yard counting shooting stars."
+        },
+        "note": {
+          "id": "Berbeda dengan mencari pola bintang, di sini kamu mengikuti satu benda yang bergerak dan menebak apa itu.",
+          "en": "Unlike finding star patterns, here you follow one moving object and guess what it is."
+        },
+        "calm": {
+          "id": "Kesabaran menunggu di bawah langit akan terbayar.",
+          "en": "Patience under the sky pays off."
+        },
+        "icon": "satellite",
+        "w": {
+          "curiosity": 2,
+          "scientific": 2,
+          "persistence": 1
+        },
+        "to": {
+          "majors": {
+            "mipa_astronomi": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Senter yang makin redup",
+          "en": "A torch that keeps dimming"
+        },
+        "full": {
+          "id": "Menyelidiki kenapa senter makin redup saat baterainya lemah, dan apa yang terjadi di dalamnya",
+          "en": "Investigating why a torch dims as its battery runs down and what happens inside"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada listrik, cahaya, dan energi yang membuat benda bekerja.",
+          "en": "You are curious about electricity, light and the energy that makes things work."
+        },
+        "ex": {
+          "id": "Kamu pernah menggosok-gosok baterai karena berharap senter menyala lagi.",
+          "en": "You have rubbed batteries hoping the torch would come back on."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke cara listrik dan energi bekerja di dalam alat daripada ke langit atau nyala api.",
+          "en": "This is more about how electricity and energy work inside a device than about the sky or a flame."
+        },
+        "calm": {
+          "id": "Pertanyaan sederhana tentang benda sehari-hari bisa membawamu jauh.",
+          "en": "Simple questions about everyday things can take you far."
+        },
+        "icon": "battery",
+        "w": {
+          "scientific": 3,
+          "analytical": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_fisika": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Bayangan tangan yang membesar",
+          "en": "Hand shadows that grow"
+        },
+        "full": {
+          "id": "Bermain bayangan tangan di dinding dan menyelidiki kenapa bayangan membesar saat tangan mendekati lilin",
+          "en": "Making hand shadows on the wall and finding out why they grow as your hand nears the candle"
+        },
+        "mean": {
+          "id": "Kamu senang menemukan aturan alam lewat permainan sederhana.",
+          "en": "You enjoy discovering nature's rules through simple play."
+        },
+        "ex": {
+          "id": "Kamu suka bermain dengan pantulan cahaya dari cermin kecil.",
+          "en": "You like playing with light reflected from a small mirror."
+        },
+        "note": {
+          "id": "Yang membedakan pilihan ini adalah cahaya dan bayangan, yang bisa kamu ubah sambil bermain.",
+          "en": "What sets this apart is light and shadow, which you can change as you play."
+        },
+        "calm": {
+          "id": "Bermain sambil bertanya adalah cara belajar yang menyenangkan.",
+          "en": "Playing while asking questions is a fun way to learn."
+        },
+        "icon": "hand-heart",
+        "w": {
+          "scientific": 2,
+          "spatial": 2,
+          "creative": 1
+        },
+        "to": {
+          "majors": {
+            "mipa_fisika": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Apa yang terbakar di lilin",
+          "en": "What burns in a candle"
+        },
+        "full": {
+          "id": "Mencari tahu bagian lilin mana yang sebenarnya terbakar dan ke mana lilin yang habis menghilang",
+          "en": "Finding out which part of a candle actually burns and where the used-up wax goes"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada perubahan bahan dan ke mana bahan itu pergi saat berubah.",
+          "en": "You are curious about how materials change and where they go."
+        },
+        "ex": {
+          "id": "Kamu pernah bertanya kenapa asap muncul saat lilin ditiup.",
+          "en": "You have wondered why smoke appears when you blow out a candle."
+        },
+        "note": {
+          "id": "Bagian serunya adalah apa yang terjadi pada lilin saat terbakar: bahan yang berubah dan berpindah ke udara.",
+          "en": "The fun part is what happens to a candle as it burns: material changing and moving into the air."
+        },
+        "calm": {
+          "id": "Satu nyala lilin pun bisa menyimpan banyak pertanyaan.",
+          "en": "Even one candle flame can hold many questions."
+        },
+        "icon": "flame",
+        "w": {
+          "scientific": 3,
+          "curiosity": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_kimia": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Korek api yang menyala",
+          "en": "How a match lights"
+        },
+        "full": {
+          "id": "Mencari tahu kenapa ujung korek api langsung menyala saat digesekkan ke kotaknya",
+          "en": "Finding out why a match head bursts into flame when struck on the box"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada bahan yang bereaksi cepat dan alasan di baliknya.",
+          "en": "You are interested in materials that react quickly and why."
+        },
+        "ex": {
+          "id": "Kamu penasaran kenapa kembang api punya warna yang berbeda-beda.",
+          "en": "You wonder why fireworks come in different colours."
+        },
+        "note": {
+          "id": "Lain dari lilin yang terbakar pelan, pilihan ini soal perubahan yang terjadi sekejap karena gesekan.",
+          "en": "Unlike a slowly burning candle, this is about a change that happens in an instant from friction."
+        },
+        "calm": {
+          "id": "Rasa penasaran yang hati-hati adalah bekal yang sangat baik.",
+          "en": "Careful curiosity is a great thing to have."
+        },
+        "icon": "test-tubes",
+        "w": {
+          "scientific": 3,
+          "structured": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_kimia": 3,
+            "mipa_fisika": 1
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Rakit lampu darurat",
+          "en": "Build an emergency lamp"
+        },
+        "full": {
+          "id": "Merakit lampu darurat dari baterai bekas, kabel, dan lampu kecil supaya teras tetap terang",
+          "en": "Building an emergency lamp from old batteries, wire and a small bulb to light the porch"
+        },
+        "mean": {
+          "id": "Kamu senang merakit alat yang langsung berguna di saat dibutuhkan.",
+          "en": "You enjoy building tools that are useful right when needed."
+        },
+        "ex": {
+          "id": "Kamu suka memperbaiki kipas angin atau lampu meja yang rusak.",
+          "en": "You like fixing a broken fan or desk lamp."
+        },
+        "note": {
+          "id": "Pilihan ini soal merakit alat yang langsung berguna, bukan mencari tahu penyebab sesuatu.",
+          "en": "This one is about building a device that is useful right away, not finding out why something happens."
+        },
+        "calm": {
+          "id": "Alat sederhana yang kamu rakit bisa sangat menolong.",
+          "en": "A simple tool you build can be a real help."
+        },
+        "icon": "zap",
+        "w": {
+          "problem_solving": 3,
+          "spatial": 2
+        },
+        "to": {
+          "bidang": {
+            "T3": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "J-S3-1",
+    "stage": "small",
+    "rumpun": "S",
+    "bidang": "S3",
+    "q": {
+      "id": "Kelasmu mengurus kebun sekolah selama sebulan untuk tugas IPA. Kamu boleh memilih satu kegiatan. Kegiatan mana yang paling ingin kamu kerjakan?",
+      "en": "Your class is looking after the school garden for a month as a science task. You may choose one activity. Which would you most like to do?"
+    },
+    "img": {
+      "scene": "Kebun sekolah dengan bedengan sayur, pot tanaman, botol bekas, dan remaja yang sedang mengamati.",
+      "prompt": "Indonesian junior high students, some girls in hijab, work in a school garden with vegetable beds, potted plants and recycled bottles. One looks closely at a leaf with a magnifying glass."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Catat serangga yang datang",
+          "en": "Log the insects that visit"
+        },
+        "full": {
+          "id": "Mencatat serangga yang hinggap di bunga setiap pagi dan mencari tahu bunga mana yang paling disukai",
+          "en": "Logging the insects that land on flowers each morning and finding which flowers they like best"
+        },
+        "mean": {
+          "id": "Kamu senang mengamati makhluk hidup dengan sabar dan menemukan kebiasaan mereka.",
+          "en": "You enjoy watching living things patiently and discovering their habits."
+        },
+        "ex": {
+          "id": "Kamu suka memperhatikan kupu-kupu yang selalu kembali ke tanaman yang sama.",
+          "en": "You like noticing butterflies that keep returning to the same plant."
+        },
+        "note": {
+          "id": "Fokusnya pada hubungan antara serangga dan bunga, dicatat dari pengamatan setiap pagi.",
+          "en": "The focus is the link between insects and flowers, recorded from watching every morning."
+        },
+        "calm": {
+          "id": "Catatan sabarmu bisa mengungkap hal yang tidak disadari orang lain.",
+          "en": "Your patient notes can reveal things others miss."
+        },
+        "icon": "flower",
+        "w": {
+          "scientific": 3,
+          "persistence": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_biologi": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Tanaman teduh vs tanaman terang",
+          "en": "Compare shade and sun plants"
+        },
+        "full": {
+          "id": "Menanam bibit yang sama di tempat teduh dan terang, lalu membandingkan tumbuhnya setiap minggu",
+          "en": "Planting the same seedlings in shade and sun and comparing their growth each week"
+        },
+        "mean": {
+          "id": "Kamu senang mencari tahu bagaimana makhluk hidup menanggapi keadaan di sekitarnya.",
+          "en": "You enjoy finding out how living things respond to their surroundings."
+        },
+        "ex": {
+          "id": "Kamu memperhatikan tanaman di dekat jendela selalu condong ke arah cahaya.",
+          "en": "You notice plants by the window always lean towards the light."
+        },
+        "note": {
+          "id": "Berbeda dengan sekadar mengamati, di sini kamu menyusun percobaan yang adil untuk membandingkan dua keadaan.",
+          "en": "Unlike just watching, here you set up a fair test comparing two conditions."
+        },
+        "calm": {
+          "id": "Percobaan yang butuh waktu lama justru memberi jawaban paling jelas.",
+          "en": "Slow experiments often give the clearest answers."
+        },
+        "icon": "sun",
+        "w": {
+          "scientific": 3,
+          "analytical": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_biologi": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Kenapa ulat pilih daun tertentu",
+          "en": "Why caterpillars pick some leaves"
+        },
+        "full": {
+          "id": "Mencari tahu kenapa ulat lahap memakan daun sawi, tetapi tidak menyentuh daun kemangi di sebelahnya",
+          "en": "Finding out why caterpillars devour mustard greens but leave the basil next to them alone"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada hubungan antarmakhluk hidup: siapa makan apa, dan kenapa.",
+          "en": "You are curious about how living things relate: who eats what, and why."
+        },
+        "ex": {
+          "id": "Kamu memperhatikan kucing di rumah hanya mau makan rumput tertentu.",
+          "en": "You notice the cat at home only eats certain grasses."
+        },
+        "note": {
+          "id": "Kunci pilihan ini adalah kebiasaan makan makhluk hidup dan alasan di balik pilihannya.",
+          "en": "The key here is a creature's eating habits and the reason behind its choices."
+        },
+        "calm": {
+          "id": "Pertanyaan \"kenapa yang ini dan bukan yang itu\" adalah awal yang hebat.",
+          "en": "\"Why this one and not that one?\" is a great place to start."
+        },
+        "icon": "bug",
+        "w": {
+          "scientific": 2,
+          "curiosity": 3
+        },
+        "to": {
+          "majors": {
+            "mipa_biologi": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Intip daun di kaca pembesar",
+          "en": "Look at leaves up close"
+        },
+        "full": {
+          "id": "Mengamati permukaan daun dan akar di bawah kaca pembesar lalu menggambar bagian-bagian kecilnya",
+          "en": "Looking at leaf and root surfaces under a magnifier and drawing their tiny parts"
+        },
+        "mean": {
+          "id": "Kamu senang melihat bagian terkecil dari makhluk hidup dan memahami fungsinya.",
+          "en": "You enjoy seeing the smallest parts of living things and understanding what they do."
+        },
+        "ex": {
+          "id": "Kamu suka memperhatikan urat daun yang tersisa setelah daun kering.",
+          "en": "You like looking at the veins left in a dried leaf."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke bentuk dan bagian kecil tumbuhan daripada ke cara memanfaatkannya.",
+          "en": "This is more about the shape and tiny parts of plants than about how to use them."
+        },
+        "calm": {
+          "id": "Dunia kecil di sehelai daun itu menakjubkan.",
+          "en": "The tiny world on a single leaf is amazing."
+        },
+        "icon": "microscope",
+        "w": {
+          "scientific": 3,
+          "structured": 1,
+          "curiosity": 1
+        },
+        "to": {
+          "majors": {
+            "mipa_biologi": 3,
+            "agr_bioteknologi": 1
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Pupuk cair dari sisa sayur",
+          "en": "Liquid fertiliser from scraps"
+        },
+        "full": {
+          "id": "Membuat pupuk cair dari sisa sayur dengan bantuan ragi, lalu menguji mana yang membuat tanaman paling subur",
+          "en": "Making liquid fertiliser from vegetable scraps with yeast, then testing which one helps plants most"
+        },
+        "mean": {
+          "id": "Kamu senang memanfaatkan makhluk hidup yang sangat kecil untuk membuat sesuatu yang berguna.",
+          "en": "You like using very tiny living things to make something useful."
+        },
+        "ex": {
+          "id": "Kamu penasaran kenapa sisa makanan yang didiamkan bisa berbau dan berubah.",
+          "en": "You wonder why food scraps left out start to smell and change."
+        },
+        "note": {
+          "id": "Yang membedakan pilihan ini adalah memanfaatkan makhluk hidup kecil untuk membuat sesuatu yang berguna bagi tanaman.",
+          "en": "What sets this apart is using tiny living things to make something useful for plants."
+        },
+        "calm": {
+          "id": "Percobaan yang gagal pun memberi petunjuk untuk percobaan berikutnya.",
+          "en": "Even failed attempts give clues for the next one."
+        },
+        "icon": "recycle",
+        "w": {
+          "scientific": 2,
+          "initiative": 2,
+          "creative": 1
+        },
+        "to": {
+          "majors": {
+            "agr_bioteknologi": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Tanaman baru dari potongan kecil",
+          "en": "Grow plants from tiny cuttings"
+        },
+        "full": {
+          "id": "Menumbuhkan tanaman baru dari potongan kecil batang atau daun di botol bersih yang tertutup",
+          "en": "Growing new plants from small stem or leaf pieces in clean, closed bottles"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada cara memperbanyak makhluk hidup dengan teliti dan bersih.",
+          "en": "You are interested in carefully and cleanly multiplying living things."
+        },
+        "ex": {
+          "id": "Kamu pernah menaruh potongan batang di gelas air dan menunggu akarnya muncul.",
+          "en": "You have put a stem cutting in a glass of water and waited for roots."
+        },
+        "note": {
+          "id": "Sorotannya pada menumbuhkan tanaman baru dari potongan kecil, di wadah yang dijaga tetap bersih.",
+          "en": "The spotlight is growing new plants from small cuttings in a container kept clean."
+        },
+        "calm": {
+          "id": "Ketelitian dan kesabaranmu adalah kunci di sini.",
+          "en": "Your care and patience are the key here."
+        },
+        "icon": "test-tube",
+        "w": {
+          "scientific": 3,
+          "structured": 2
+        },
+        "to": {
+          "majors": {
+            "agr_bioteknologi": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Kuman baik pelindung tanaman",
+          "en": "Find helpful germs for plants"
+        },
+        "full": {
+          "id": "Mencari tahu apakah air rendaman tertentu berisi kuman baik yang membuat tanaman lebih tahan hama",
+          "en": "Testing whether certain soaking water holds helpful germs that make plants resist pests"
+        },
+        "mean": {
+          "id": "Kamu senang mencari cara memakai makhluk hidup kecil untuk menolong makhluk hidup lain.",
+          "en": "You like finding ways to use tiny living things to help others."
+        },
+        "ex": {
+          "id": "Kamu pernah mendengar bahwa ada bakteri baik di dalam yoghurt dan tapai.",
+          "en": "You have heard there are good bacteria in yoghurt and fermented cassava."
+        },
+        "note": {
+          "id": "Lain dari pupuk cair, di sini kamu mencari kuman baik yang bisa melindungi tanaman dari hama.",
+          "en": "Unlike liquid fertiliser, here you look for helpful microbes that protect plants from pests."
+        },
+        "calm": {
+          "id": "Ide untuk menolong tanaman tanpa bahan keras itu sangat berharga.",
+          "en": "Ideas to help plants without harsh chemicals are very valuable."
+        },
+        "icon": "shield-check",
+        "w": {
+          "scientific": 2,
+          "problem_solving": 2,
+          "curiosity": 1
+        },
+        "to": {
+          "majors": {
+            "agr_bioteknologi": 3,
+            "mipa_biologi": 1
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Rawat cabai sampai berbuah",
+          "en": "Grow chillies until they fruit"
+        },
+        "full": {
+          "id": "Merawat cabai di pot, menyiram, memberi pupuk, dan mengusir hama sampai berbuah lebat",
+          "en": "Caring for potted chillies, watering, feeding and keeping pests off until they fruit well"
+        },
+        "mean": {
+          "id": "Kamu senang merawat tanaman dengan telaten sampai memberi hasil.",
+          "en": "You enjoy tending plants patiently until they give a harvest."
+        },
+        "ex": {
+          "id": "Kamu rajin menyiram tanaman di rumah tanpa perlu diingatkan.",
+          "en": "You water the plants at home without being reminded."
+        },
+        "note": {
+          "id": "Pilihan ini soal merawat tanaman sampai panen, bukan menyelidiki atau mengubahnya.",
+          "en": "This is about caring for plants until harvest, not studying or changing them."
+        },
+        "calm": {
+          "id": "Panen pertamamu, sekecil apa pun, adalah pencapaian.",
+          "en": "Your first harvest, however small, is an achievement."
+        },
+        "icon": "sprout",
+        "w": {
+          "persistence": 2,
+          "structured": 2,
+          "initiative": 1
+        },
+        "to": {
+          "bidang": {
+            "P1": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "J-S3-2",
+    "stage": "small",
+    "rumpun": "S",
+    "bidang": "S3",
+    "q": {
+      "id": "Keluargamu membuat tempe dan tapai untuk acara kampung. Kamu ikut membantu dari awal sampai jadi. Bagian mana yang paling seru buatmu?",
+      "en": "Your family is making tempeh and fermented cassava for a neighbourhood event. You help from start to finish. Which part is most fun for you?"
+    },
+    "img": {
+      "scene": "Dapur rumah dengan kedelai rebus, daun pembungkus, singkong, dan wadah tapai; remaja membantu keluarga.",
+      "prompt": "An Indonesian teenager helps family members in a home kitchen, wrapping boiled soybeans in banana leaves and preparing cassava. A girl in hijab looks at a tempeh block up close."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Ragi yang membuat singkong manis",
+          "en": "Why yeast makes cassava sweet"
+        },
+        "full": {
+          "id": "Mencari tahu bagaimana sedikit ragi bisa mengubah singkong keras menjadi tapai yang lembut dan manis",
+          "en": "Finding out how a little yeast turns hard cassava into soft, sweet tapai"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada makhluk hidup yang sangat kecil yang bisa mengubah bahan menjadi sesuatu yang baru.",
+          "en": "You are curious about tiny living things that turn ingredients into something new."
+        },
+        "ex": {
+          "id": "Kamu pernah heran kenapa adonan kue bisa mengembang setelah didiamkan.",
+          "en": "You have wondered why dough rises after resting."
+        },
+        "note": {
+          "id": "Kunci pilihan ini adalah perubahan besar yang dibuat makhluk kecil: singkong keras menjadi tapai manis.",
+          "en": "The key here is a big change made by tiny organisms: hard cassava turning into sweet tapai."
+        },
+        "calm": {
+          "id": "Makanan tradisional menyimpan ilmu yang sangat menarik.",
+          "en": "Traditional food holds fascinating science."
+        },
+        "icon": "flask-conical",
+        "w": {
+          "scientific": 3,
+          "curiosity": 2
+        },
+        "to": {
+          "majors": {
+            "agr_bioteknologi": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Bikin tempe lebih cepat jadi",
+          "en": "Make tempeh set faster"
+        },
+        "full": {
+          "id": "Mencoba cara membungkus dan tempat menyimpan yang berbeda supaya tempe lebih cepat jadi dan jamurnya rata",
+          "en": "Trying different wrapping and storage spots so tempeh sets faster and the mould spreads evenly"
+        },
+        "mean": {
+          "id": "Kamu senang mengatur keadaan supaya makhluk hidup kecil bekerja lebih baik untuk kita.",
+          "en": "You enjoy adjusting conditions so tiny living things work better for us."
+        },
+        "ex": {
+          "id": "Kamu suka mencoba cara baru supaya hasil masakan lebih baik dari sebelumnya.",
+          "en": "You like trying new ways to make a dish better than before."
+        },
+        "note": {
+          "id": "Berbeda dengan sekadar mengamati, di sini kamu mengatur cara dan tempat supaya prosesnya berjalan lebih baik.",
+          "en": "Unlike just watching, here you adjust the method and place so the process works better."
+        },
+        "calm": {
+          "id": "Setiap percobaan memberimu petunjuk baru.",
+          "en": "Every attempt gives you a new clue."
+        },
+        "icon": "timer",
+        "w": {
+          "scientific": 2,
+          "problem_solving": 2,
+          "initiative": 1
+        },
+        "to": {
+          "majors": {
+            "agr_bioteknologi": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Bayangkan jamur kecil jadi obat",
+          "en": "Imagine fungi as medicine"
+        },
+        "full": {
+          "id": "Membayangkan jamur kecil seperti di tempe dipakai untuk membuat obat, pupuk, atau bahan bakar",
+          "en": "Imagining tiny fungi like those in tempeh being used to make medicine, fertiliser or fuel"
+        },
+        "mean": {
+          "id": "Kamu senang membayangkan cara baru memanfaatkan makhluk hidup untuk menolong banyak orang.",
+          "en": "You enjoy imagining new ways to use living things to help many people."
+        },
+        "ex": {
+          "id": "Kamu penasaran kenapa ada obat yang katanya dibuat dari jamur.",
+          "en": "You wonder why some medicines are said to come from mould."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke membayangkan kegunaan baru makhluk kecil daripada mengamati yang sudah ada.",
+          "en": "This is more about imagining new uses for tiny organisms than observing what already exists."
+        },
+        "calm": {
+          "id": "Ide besar sering berawal dari dapur sederhana.",
+          "en": "Big ideas often start in a simple kitchen."
+        },
+        "icon": "lightbulb",
+        "w": {
+          "creative": 2,
+          "curiosity": 2,
+          "scientific": 1
+        },
+        "to": {
+          "majors": {
+            "agr_bioteknologi": 3,
+            "mipa_biologi": 1
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Lihat benang jamur di tempe",
+          "en": "Look at the threads in tempeh"
+        },
+        "full": {
+          "id": "Mengamati benang-benang putih di tempe dengan kaca pembesar dan menggambar bentuknya",
+          "en": "Looking at the white threads in tempeh with a magnifier and drawing their shape"
+        },
+        "mean": {
+          "id": "Kamu senang melihat makhluk hidup dari dekat dan memahami bentuk tubuhnya.",
+          "en": "You enjoy looking at living things up close and understanding their form."
+        },
+        "ex": {
+          "id": "Kamu suka memperhatikan jamur yang tumbuh di batang kayu basah.",
+          "en": "You like noticing fungi growing on damp logs."
+        },
+        "note": {
+          "id": "Fokusnya pada bentuk makhluk kecil itu sendiri, diamati dari dekat lalu digambar.",
+          "en": "The focus is the shape of the tiny organism itself, looked at up close and then drawn."
+        },
+        "calm": {
+          "id": "Mengamati dengan teliti adalah awal dari banyak penemuan.",
+          "en": "Careful looking is the start of many discoveries."
+        },
+        "icon": "eye",
+        "w": {
+          "scientific": 3,
+          "structured": 1,
+          "curiosity": 1
+        },
+        "to": {
+          "majors": {
+            "mipa_biologi": 3,
+            "agr_bioteknologi": 1
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Semut dan lalat di sisa tapai",
+          "en": "Ants and flies at the leftovers"
+        },
+        "full": {
+          "id": "Memperhatikan semut dan lalat yang datang ke sisa tapai dan mencari tahu bagaimana mereka menemukannya",
+          "en": "Watching ants and flies come to leftover tapai and finding out how they find it"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada perilaku hewan dan cara mereka mengenali lingkungannya.",
+          "en": "You are curious about animal behaviour and how they sense their surroundings."
+        },
+        "ex": {
+          "id": "Kamu heran kenapa semut cepat datang begitu ada gula tumpah.",
+          "en": "You wonder why ants arrive so fast when sugar is spilled."
+        },
+        "note": {
+          "id": "Yang membedakan pilihan ini adalah tingkah hewan dan cara mereka menemukan makanan.",
+          "en": "What sets this apart is how animals behave and find their food."
+        },
+        "calm": {
+          "id": "Pertanyaan tentang hewan kecil bisa sangat dalam.",
+          "en": "Questions about small animals can go very deep."
+        },
+        "icon": "bug",
+        "w": {
+          "scientific": 3,
+          "curiosity": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_biologi": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Kenapa tangan kotor bikin busuk",
+          "en": "Why dirty hands spoil it"
+        },
+        "full": {
+          "id": "Mencari tahu kenapa tapai cepat busuk kalau disentuh tangan yang tidak dicuci",
+          "en": "Finding out why tapai spoils quickly if touched with unwashed hands"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada makhluk hidup tak terlihat yang ada di sekitar kita dan pengaruhnya.",
+          "en": "You are interested in invisible living things around us and their effects."
+        },
+        "ex": {
+          "id": "Kamu penasaran kenapa luka kecil bisa bengkak kalau tidak dibersihkan.",
+          "en": "You wonder why a small cut swells if it is not cleaned."
+        },
+        "note": {
+          "id": "Di sini kuncinya kuman dan kebersihan: kenapa sentuhan kecil bisa membuat makanan cepat rusak.",
+          "en": "Here the key is germs and hygiene: why a small touch can make food spoil fast."
+        },
+        "calm": {
+          "id": "Rasa penasaranmu bisa membantu banyak orang hidup lebih sehat.",
+          "en": "Your curiosity can help many people live healthier lives."
+        },
+        "icon": "hand-heart",
+        "w": {
+          "scientific": 2,
+          "analytical": 2,
+          "reflective": 1
+        },
+        "to": {
+          "majors": {
+            "mipa_biologi": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Cari suhu terbaik untuk jamur",
+          "en": "Find the best warmth for fungi"
+        },
+        "full": {
+          "id": "Menyimpan tempe di tempat hangat dan sejuk, lalu mencatat hari dan suhu saat jamur tumbuh paling cepat",
+          "en": "Keeping tempeh in warm and cool spots and noting the day and temperature when fungi grow fastest"
+        },
+        "mean": {
+          "id": "Kamu senang mencatat dengan teliti bagaimana makhluk hidup tumbuh dalam keadaan berbeda.",
+          "en": "You enjoy carefully recording how living things grow in different conditions."
+        },
+        "ex": {
+          "id": "Kamu suka mencatat tinggi kecambah kacang hijau setiap hari.",
+          "en": "You like recording the height of mung bean sprouts every day."
+        },
+        "note": {
+          "id": "Lain dari menebak penyebab, di sini kamu mencatat suhu dan waktu untuk membuktikan keadaan yang paling cocok.",
+          "en": "Unlike guessing the cause, here you record temperature and time to prove which conditions work best."
+        },
+        "calm": {
+          "id": "Catatan sederhanamu adalah bukti yang berharga.",
+          "en": "Your simple notes are valuable evidence."
+        },
+        "icon": "thermometer",
+        "w": {
+          "scientific": 3,
+          "structured": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_biologi": 3,
+            "agr_bioteknologi": 1
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Kemas tempe agar awet",
+          "en": "Pack tempeh to keep longer"
+        },
+        "full": {
+          "id": "Mencoba cara mengemas tempe dan tapai supaya awet lebih lama, rapi, dan menarik untuk dibagikan",
+          "en": "Trying ways to pack tempeh and tapai so they last longer and look neat for sharing"
+        },
+        "mean": {
+          "id": "Kamu senang mengolah makanan menjadi produk yang awet, rapi, dan siap dibagikan ke banyak orang.",
+          "en": "You enjoy turning food into a long-lasting, neat product ready for many people."
+        },
+        "ex": {
+          "id": "Kamu suka membungkus kue untuk hantaran supaya terlihat rapi dan tahan lama.",
+          "en": "You like wrapping cakes as gifts so they look neat and keep well."
+        },
+        "note": {
+          "id": "Pilihan ini menyoroti makanan yang sudah jadi dan cara membuatnya awet serta menarik.",
+          "en": "This pick is about finished food and how to make it last and look appealing."
+        },
+        "calm": {
+          "id": "Kemasan yang baik membuat kerja keras di dapur makin bermanfaat.",
+          "en": "Good packaging makes kitchen work even more worthwhile."
+        },
+        "icon": "soup",
+        "w": {
+          "creative": 2,
+          "structured": 2,
+          "initiative": 1
+        },
+        "to": {
+          "bidang": {
+            "P3": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "J-S4-1",
+    "stage": "small",
+    "rumpun": "S",
+    "bidang": "S4",
+    "q": {
+      "id": "Karyawisata kelasmu melewati gunung berapi dengan pemandian air panas, lalu berakhir di pantai. Bagian perjalanan mana yang paling ingin kamu selidiki?",
+      "en": "Your class trip passes a volcano with hot springs and ends at the beach. Which part of the trip would you most like to look into?"
+    },
+    "img": {
+      "scene": "Rombongan remaja di jalur pegunungan dekat pemandian air panas, dengan pemandangan laut di kejauhan.",
+      "prompt": "Indonesian teenagers, some girls in hijab, on a school trip walk along a mountain path near steaming hot springs, with a view of the sea in the distance."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Asal air panas dari tanah",
+          "en": "Where the hot water comes from"
+        },
+        "full": {
+          "id": "Mencari tahu kenapa air yang keluar dari tanah bisa panas, padahal tidak ada yang memanaskannya",
+          "en": "Finding out why water coming out of the ground is hot when nothing is heating it"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada panas dan kekuatan yang tersembunyi di bawah permukaan bumi.",
+          "en": "You are curious about the heat and forces hidden beneath the ground."
+        },
+        "ex": {
+          "id": "Kamu pernah bertanya kenapa sumur di daerah tertentu airnya hangat.",
+          "en": "You have wondered why well water in some places is warm."
+        },
+        "note": {
+          "id": "Fokusnya pada panas di bawah tanah yang tak terlihat, dan cara mengetahuinya dari permukaan.",
+          "en": "The focus is the unseen heat underground and how to tell it is there from the surface."
+        },
+        "calm": {
+          "id": "Pertanyaan tentang isi bumi adalah petualangan tersendiri.",
+          "en": "Asking about the inside of the earth is an adventure of its own."
+        },
+        "icon": "droplets",
+        "w": {
+          "scientific": 3,
+          "curiosity": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_geofisika": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Alat pencatat getaran tanah",
+          "en": "The ground-shaking recorder"
+        },
+        "full": {
+          "id": "Melihat alat di pos pengamatan yang mencatat getaran tanah, lalu mencari tahu cara membaca garis-garisnya",
+          "en": "Seeing a device at the watch post that records ground shaking, and learning to read its lines"
+        },
+        "mean": {
+          "id": "Kamu tertarik membaca tanda-tanda dari dalam bumi yang tidak bisa dilihat langsung.",
+          "en": "You are drawn to reading signals from inside the earth that you cannot see directly."
+        },
+        "ex": {
+          "id": "Kamu penasaran kenapa HP bisa memberi tanda saat ada gempa.",
+          "en": "You wonder how phones can send alerts when there is an earthquake."
+        },
+        "note": {
+          "id": "Berbeda dengan air panas, di sini kamu membaca getaran bumi lewat catatan sebuah alat.",
+          "en": "Unlike the hot spring, here you read the earth's shaking from a machine's record."
+        },
+        "calm": {
+          "id": "Membaca tanda yang tersembunyi adalah keterampilan yang berharga.",
+          "en": "Reading hidden signals is a valuable skill."
+        },
+        "icon": "activity",
+        "w": {
+          "scientific": 2,
+          "analytical": 2,
+          "systems": 1
+        },
+        "to": {
+          "majors": {
+            "mipa_geofisika": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Kumpulkan batu berbeda warna",
+          "en": "Collect different coloured rocks"
+        },
+        "full": {
+          "id": "Mengumpulkan batu berbeda warna dan bentuk di sepanjang jalan, lalu menebak bagaimana batu itu terbentuk",
+          "en": "Collecting rocks of different colours and shapes along the way and guessing how they formed"
+        },
+        "mean": {
+          "id": "Kamu senang mengamati batu dan tanah serta cerita panjang di baliknya.",
+          "en": "You enjoy studying rocks and soil and the long story behind them."
+        },
+        "ex": {
+          "id": "Kamu suka membawa pulang batu unik dari tempat yang kamu kunjungi.",
+          "en": "You like taking home unusual stones from places you visit."
+        },
+        "note": {
+          "id": "Kunci pilihan ini adalah batu yang bisa kamu pegang dan bandingkan untuk menebak asal-usulnya.",
+          "en": "The key here is rocks you can hold and compare to guess how they formed."
+        },
+        "calm": {
+          "id": "Setiap batu menyimpan cerita yang menunggu kamu baca.",
+          "en": "Every rock holds a story waiting for you."
+        },
+        "icon": "gem",
+        "w": {
+          "scientific": 2,
+          "curiosity": 2,
+          "spatial": 1
+        },
+        "to": {
+          "majors": {
+            "mipa_geologi": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Baca lapisan tanah di tebing",
+          "en": "Read the layers in a cut bank"
+        },
+        "full": {
+          "id": "Mengamati lapisan tanah di tebing pinggir jalan dan menebak kejadian apa yang membentuk tiap lapisan",
+          "en": "Looking at soil layers in a roadside bank and guessing what event formed each one"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada sejarah bumi yang tersimpan dalam lapisan tanah dan batu.",
+          "en": "You are drawn to the earth's history stored in layers of soil and rock."
+        },
+        "ex": {
+          "id": "Kamu memperhatikan warna tanah di kampungmu berbeda dengan di tempat lain.",
+          "en": "You notice the soil colour at home differs from other places."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke urutan kejadian yang tersimpan di lapisan tanah daripada ke satu batu.",
+          "en": "This is more about the order of events stored in layers of earth than about a single rock."
+        },
+        "calm": {
+          "id": "Menebak lalu memeriksa adalah cara belajar yang seru.",
+          "en": "Guessing and checking is an exciting way to learn."
+        },
+        "icon": "layers",
+        "w": {
+          "scientific": 2,
+          "spatial": 2,
+          "persistence": 1
+        },
+        "to": {
+          "majors": {
+            "mipa_geologi": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Kabut dan udara makin dingin",
+          "en": "Mist and colder air up high"
+        },
+        "full": {
+          "id": "Mencari tahu kenapa udara makin dingin dan kabut turun saat bus naik ke pegunungan",
+          "en": "Finding out why the air gets colder and mist rolls in as the bus climbs the mountain"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada udara, awan, dan cuaca yang berubah dari satu tempat ke tempat lain.",
+          "en": "You are curious about air, clouds and weather that change from place to place."
+        },
+        "ex": {
+          "id": "Kamu memperhatikan napas berasap saat pagi dingin di dataran tinggi.",
+          "en": "You notice your breath turning misty on cold highland mornings."
+        },
+        "note": {
+          "id": "Yang membedakan pilihan ini adalah udara: suhu dan kabut yang berubah saat tempat makin tinggi.",
+          "en": "What sets this apart is the air: temperature and mist changing as you climb higher."
+        },
+        "calm": {
+          "id": "Merasakan perubahan cuaca dengan sadar adalah langkah awal yang baik.",
+          "en": "Noticing weather changes is a good first step."
+        },
+        "icon": "cloud",
+        "w": {
+          "scientific": 3,
+          "systems": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_meteorologi": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Gambar peta desa di lereng",
+          "en": "Map a village on the slope"
+        },
+        "full": {
+          "id": "Menggambar peta desa di lereng: letak rumah, sawah, sungai, dan alasan warga memilih tempat itu",
+          "en": "Drawing a map of a hillside village: homes, fields, rivers and why people settled there"
+        },
+        "mean": {
+          "id": "Kamu senang memahami hubungan antara bentuk alam dan cara orang hidup di suatu tempat.",
+          "en": "You enjoy understanding how the land shapes the way people live in a place."
+        },
+        "ex": {
+          "id": "Kamu suka memperhatikan kenapa rumah di kampung tertentu dibangun berderet di tepi jalan.",
+          "en": "You like noticing why homes in some villages line the road."
+        },
+        "note": {
+          "id": "Sorotannya pada manusia dan tempat: kenapa warga memilih tinggal dan bercocok tanam di titik tertentu.",
+          "en": "The spotlight is people and place: why residents choose to live and farm in certain spots."
+        },
+        "calm": {
+          "id": "Cara pandangmu yang menyeluruh membantu orang memahami tempat tinggalnya.",
+          "en": "Your big-picture view helps people understand where they live."
+        },
+        "icon": "map-pin",
+        "w": {
+          "spatial": 3,
+          "systems": 2
+        },
+        "to": {
+          "majors": {
+            "soshum_geografi": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Lihat karang dari perahu kaca",
+          "en": "See coral from a glass boat"
+        },
+        "full": {
+          "id": "Melihat karang dan ikan kecil dari perahu berlantai kaca, lalu mencari tahu kenapa karang bisa memutih",
+          "en": "Watching coral and small fish from a glass-bottom boat and finding out why coral turns white"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada laut dan kehidupan di dalamnya, serta apa yang membuatnya berubah.",
+          "en": "You are curious about the sea, the life in it and what makes it change."
+        },
+        "ex": {
+          "id": "Kamu suka menonton video bawah laut dan bertanya bagaimana ikan bisa hidup di sana.",
+          "en": "You like watching underwater videos and wondering how fish live there."
+        },
+        "note": {
+          "id": "Di sini yang menarik adalah kehidupan di laut dan apa yang membuat karang sehat atau sakit.",
+          "en": "Here the draw is life in the sea and what makes coral healthy or sick."
+        },
+        "calm": {
+          "id": "Laut yang luas selalu punya cerita baru.",
+          "en": "The wide sea always has new stories."
+        },
+        "icon": "fish",
+        "w": {
+          "scientific": 2,
+          "curiosity": 3
+        },
+        "to": {
+          "majors": {
+            "agr_ilmu_kelautan": 3,
+            "mipa_biologi": 1
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Ukur jalur dan ketinggian",
+          "en": "Measure the route and height"
+        },
+        "full": {
+          "id": "Mengukur panjang jalur dan perbedaan ketinggian dari bus sampai puncak, lalu menandainya di peta",
+          "en": "Measuring the path length and height gain from the bus to the top, then marking them on a map"
+        },
+        "mean": {
+          "id": "Kamu senang mengukur tempat dengan tepat dan menuangkannya ke dalam peta.",
+          "en": "You enjoy measuring places accurately and putting them on a map."
+        },
+        "ex": {
+          "id": "Kamu suka mengecek jarak dan waktu tempuh sebelum bepergian.",
+          "en": "You like checking distance and travel time before a trip."
+        },
+        "note": {
+          "id": "Lain dari menyelidiki sebab, pilihan ini soal mengukur jalur dengan tepat supaya bisa dipakai orang lain.",
+          "en": "Unlike looking for causes, this is about measuring the route precisely so others can use it."
+        },
+        "calm": {
+          "id": "Ketepatanmu bisa membuat perjalanan orang lain lebih aman.",
+          "en": "Your accuracy can make other people's trips safer."
+        },
+        "icon": "route",
+        "w": {
+          "spatial": 3,
+          "quantitative": 2
+        },
+        "to": {
+          "bidang": {
+            "T2": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "J-S4-2",
+    "stage": "small",
+    "rumpun": "S",
+    "bidang": "S4",
+    "q": {
+      "id": "Kelasmu mengisi mading bertema \"Alam di Sekitar Kita\". Setiap siswa memilih satu topik untuk diselidiki. Topik mana yang paling ingin kamu pilih?",
+      "en": "Your class is filling the wall magazine with the theme \"Nature Around Us\". Each student picks one topic to investigate. Which topic would you most like?"
+    },
+    "img": {
+      "scene": "Remaja menempelkan gambar dan peta di mading sekolah bertema alam sekitar.",
+      "prompt": "Indonesian students, some girls in hijab, pin drawings, maps and photos of clouds, beaches and hills onto a school wall magazine board in a corridor."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Catat awan dan tebak cuaca",
+          "en": "Log clouds and guess weather"
+        },
+        "full": {
+          "id": "Memotret awan setiap sore selama seminggu, mencatat hujan atau tidak, lalu menebak cuaca esok hari",
+          "en": "Photographing clouds each afternoon for a week, noting rain, then guessing tomorrow's weather"
+        },
+        "mean": {
+          "id": "Kamu senang membaca tanda-tanda di langit dan memakainya untuk menebak hari esok.",
+          "en": "You enjoy reading signs in the sky and using them to guess what comes next."
+        },
+        "ex": {
+          "id": "Kamu sering menebak hujan atau tidak sebelum berangkat sekolah, dan tebakanmu kadang tepat.",
+          "en": "You often guess whether it will rain before school, and sometimes you are right."
+        },
+        "note": {
+          "id": "Kunci pilihan ini adalah menebak cuaca esok dari catatan langit yang kamu kumpulkan sendiri.",
+          "en": "The key here is predicting tomorrow's weather from sky records you collected yourself."
+        },
+        "calm": {
+          "id": "Tebakan yang makin tepat adalah tanda kamu makin peka.",
+          "en": "Better guesses show you are becoming more tuned in."
+        },
+        "icon": "cloud-sun",
+        "w": {
+          "scientific": 2,
+          "analytical": 2,
+          "structured": 1
+        },
+        "to": {
+          "majors": {
+            "mipa_meteorologi": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Angin kencang sebelum hujan",
+          "en": "Strong wind before rain"
+        },
+        "full": {
+          "id": "Mencari tahu kenapa angin tiba-tiba kencang dan udara terasa sejuk sesaat sebelum hujan deras turun",
+          "en": "Finding out why wind suddenly picks up and the air cools just before heavy rain"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada gerak udara dan perubahan cuaca yang terjadi dengan cepat.",
+          "en": "You are curious about moving air and fast weather changes."
+        },
+        "ex": {
+          "id": "Kamu suka memperhatikan jemuran yang tiba-tiba berkibar sebelum hujan.",
+          "en": "You like noticing washing flapping suddenly before rain."
+        },
+        "note": {
+          "id": "Berbeda dengan mencatat awan, di sini kamu mencari penyebab angin dan udara berubah tepat sebelum hujan.",
+          "en": "Unlike recording clouds, here you look for why the wind and air change just before rain."
+        },
+        "calm": {
+          "id": "Merasakan alam dengan penuh perhatian adalah awal dari banyak penemuan.",
+          "en": "Paying close attention to nature starts many discoveries."
+        },
+        "icon": "wind",
+        "w": {
+          "scientific": 3,
+          "curiosity": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_meteorologi": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Pasang surut dua kali sehari",
+          "en": "Tides twice a day"
+        },
+        "full": {
+          "id": "Mencari tahu kenapa air laut naik dan turun dua kali sehari, dan kenapa jamnya bergeser setiap hari",
+          "en": "Finding out why the sea rises and falls twice a day and why the times shift daily"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada gerak besar air laut dan hal-hal yang memengaruhinya.",
+          "en": "You are interested in the sea's big movements and what drives them."
+        },
+        "ex": {
+          "id": "Kamu pernah melihat perahu nelayan tertambat di pasir saat air surut.",
+          "en": "You have seen fishing boats stranded on sand at low tide."
+        },
+        "note": {
+          "id": "Fokusnya pada gerak laut yang teratur dan jamnya yang bergeser setiap hari.",
+          "en": "The focus is the regular movement of the sea and its timing that shifts each day."
+        },
+        "calm": {
+          "id": "Laut adalah teka-teki besar yang seru untuk dipecahkan.",
+          "en": "The sea is a big, exciting puzzle to solve."
+        },
+        "icon": "anchor",
+        "w": {
+          "scientific": 2,
+          "systems": 2,
+          "curiosity": 1
+        },
+        "to": {
+          "majors": {
+            "agr_ilmu_kelautan": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Pantai yang makin terkikis",
+          "en": "A beach that keeps shrinking"
+        },
+        "full": {
+          "id": "Membandingkan foto lama dan baru sebuah pantai, lalu mencari tahu kenapa garis pantainya mundur",
+          "en": "Comparing old and new photos of a beach and finding out why the shoreline has moved back"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada perubahan pantai dan laut yang terjadi pelan-pelan dari tahun ke tahun.",
+          "en": "You are curious about slow changes to coasts and seas over the years."
+        },
+        "ex": {
+          "id": "Kamu memperhatikan pohon kelapa di tepi pantai yang akarnya mulai terlihat.",
+          "en": "You notice coconut trees on the shore with their roots showing."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke perubahan pantai dalam waktu lama daripada ke gerak air harian.",
+          "en": "This is more about how a coastline changes over years than about the daily movement of water."
+        },
+        "calm": {
+          "id": "Memperhatikan perubahan pelan butuh kesabaran, dan kamu memilikinya.",
+          "en": "Noticing slow change takes patience, and you have it."
+        },
+        "icon": "sailboat",
+        "w": {
+          "scientific": 2,
+          "spatial": 2,
+          "systems": 1
+        },
+        "to": {
+          "majors": {
+            "agr_ilmu_kelautan": 3,
+            "soshum_geografi": 1
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Peta rumah teman ke sekolah",
+          "en": "Map friends' homes to school"
+        },
+        "full": {
+          "id": "Memetakan rumah teman-teman sekelas dan jarak ke sekolah, lalu mencari pola cara mereka berangkat",
+          "en": "Mapping classmates' homes and distances to school, then finding patterns in how they travel"
+        },
+        "mean": {
+          "id": "Kamu senang melihat pola dari letak tempat dan cara orang bergerak di antaranya.",
+          "en": "You enjoy seeing patterns in where places are and how people move between them."
+        },
+        "ex": {
+          "id": "Kamu suka menebak jalan tercepat saat pergi ke tempat baru.",
+          "en": "You like guessing the fastest route to a new place."
+        },
+        "note": {
+          "id": "Yang membedakan pilihan ini adalah peta orang-orang di sekitarmu dan pola perjalanan mereka sehari-hari.",
+          "en": "What sets this apart is a map of the people around you and how they travel each day."
+        },
+        "calm": {
+          "id": "Peta buatanmu bisa membantu banyak orang memahami lingkungannya.",
+          "en": "Your map can help many people understand their area."
+        },
+        "icon": "navigation",
+        "w": {
+          "spatial": 3,
+          "analytical": 2
+        },
+        "to": {
+          "majors": {
+            "soshum_geografi": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Desa dataran dan pegunungan",
+          "en": "Lowland vs highland villages"
+        },
+        "full": {
+          "id": "Membandingkan kehidupan di desa dataran rendah dan pegunungan: rumah, tanaman, dan kegiatan warganya",
+          "en": "Comparing life in lowland and highland villages: homes, crops and daily activities"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada cara bentuk alam memengaruhi cara orang hidup.",
+          "en": "You are interested in how the landscape shapes the way people live."
+        },
+        "ex": {
+          "id": "Kamu memperhatikan saudaramu di daerah lain punya kebiasaan yang berbeda karena alamnya.",
+          "en": "You notice relatives elsewhere have different habits because of their surroundings."
+        },
+        "note": {
+          "id": "Lain dari memetakan jarak, di sini kamu membandingkan cara hidup orang di dua bentang alam.",
+          "en": "Unlike mapping distances, here you compare how people live in two different landscapes."
+        },
+        "calm": {
+          "id": "Rasa ingin tahu tentang tempat dan orang adalah perpaduan yang bagus.",
+          "en": "Curiosity about places and people is a great combination."
+        },
+        "icon": "trees",
+        "w": {
+          "systems": 2,
+          "reflective": 2,
+          "spatial": 1
+        },
+        "to": {
+          "majors": {
+            "soshum_geografi": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Gempa terasa di sini saja",
+          "en": "Felt here, not there"
+        },
+        "full": {
+          "id": "Mencari tahu kenapa getaran gempa terasa kuat di satu kota tetapi hampir tidak terasa di kota sebelahnya",
+          "en": "Finding out why an earthquake is felt strongly in one town but barely in the next"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada apa yang terjadi di dalam bumi dan bagaimana getarannya menjalar.",
+          "en": "You are curious about what happens inside the earth and how shaking travels."
+        },
+        "ex": {
+          "id": "Kamu pernah membaca kabar gempa dan bertanya kenapa daerahmu tidak merasakannya.",
+          "en": "You have read about a quake and wondered why your area did not feel it."
+        },
+        "note": {
+          "id": "Sorotannya pada getaran bumi dan kenapa kekuatannya berbeda dari satu tempat ke tempat lain.",
+          "en": "The spotlight is the earth's shaking and why it feels stronger in some places than others."
+        },
+        "calm": {
+          "id": "Memahami bumi bisa membantu orang merasa lebih aman.",
+          "en": "Understanding the earth can help people feel safer."
+        },
+        "icon": "radar",
+        "w": {
+          "scientific": 3,
+          "analytical": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_geofisika": 3
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Kerang di atas bukit",
+          "en": "Seashells on a hilltop"
+        },
+        "full": {
+          "id": "Mencari tahu bagaimana sisa kerang laut bisa ditemukan di dalam batu di atas bukit yang jauh dari pantai",
+          "en": "Finding out how seashell remains end up inside rocks on a hill far from the sea"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada sejarah panjang bumi dan perubahan daratan dari masa ke masa.",
+          "en": "You are drawn to the earth's long history and how land changed over time."
+        },
+        "ex": {
+          "id": "Kamu suka mendengar cerita tentang hewan purba dan tempat ditemukannya.",
+          "en": "You like hearing about ancient animals and where they were found."
+        },
+        "note": {
+          "id": "Bagian serunya adalah jejak masa lalu yang tersimpan di batu, dan cerita tentang bumi yang berubah sangat lama.",
+          "en": "The fun part is traces of the past stored in rock, and the story of an earth that changed over ages."
+        },
+        "calm": {
+          "id": "Satu pertanyaan aneh bisa membawamu menjelajah jutaan tahun.",
+          "en": "One strange question can take you across millions of years."
+        },
+        "icon": "pickaxe",
+        "w": {
+          "scientific": 2,
+          "curiosity": 3
+        },
+        "to": {
+          "majors": {
+            "mipa_geologi": 3
+          }
+        }
+      }
+    ]
+  }
+]

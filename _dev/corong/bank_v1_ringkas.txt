@@ -1,0 +1,300 @@
+
+q01 [bab 1] Kalau sekolah memberimu satu hari bebas untuk mencoba hal baru, apa yang paling ingin kamu coba?
+  A) Ruang percobaan untuk menguji campuran bahan dan melihat reaksi uniknya  ::{"scientific":3,"analytical":2}
+  B) Sudut kerja perkakas untuk membongkar, merakit, atau memperbaiki peralatan  ::{"spatial":3,"systems":2}
+  C) Ruang berkarya untuk merekam cerita, menggambar, atau menyusun tata visual  ::{"creative":3,"spatial":1}
+  D) Ruang kumpul santai untuk mengobrolkan gagasan dan mencari kesepakatan bersama  ::{"social":3,"communication":2}
+  E) Ruang kerja digital untuk mengamati alur data dan mencoba perangkat baru  ::{"quantitative":3,"systems":2}
+  F) Taman terbuka untuk mengamati kebiasaan tumbuhan, tanah, dan ekosistem sekitar  ::{"scientific":2,"systems":2,"analytical":1}
+  G) Sudut hening berisi koleksi catatan untuk menelusuri kisah dan gagasan masa lalu  ::{"reflective":3,"curiosity":2}
+  H) Ruang rencana bersama untuk merancang kegiatan baru yang memberi manfaat nyata  ::{"initiative":3,"leadership":2,"structured":1}
+
+q02 [bab 1] Saat melihat sesuatu yang belum pernah kamu lihat sebelumnya, apa yang biasanya paling membuat kamu penasaran?
+  A) "Bagaimana cara kerjanya?"  ::{"systems":3,"analytical":2}
+  B) "Kenapa hal ini bisa terjadi?"  ::{"scientific":3,"analytical":2}
+  C) "Siapa yang membuatnya dan untuk apa?"  ::{"social":2,"reflective":3}
+  D) "Apa yang bisa saya buat atau ubah dari benda ini?"  ::{"creative":3,"initiative":2}
+  E) "Apa yang bisa dipelajari dari data atau angkanya?"  ::{"analytical":3,"quantitative":2}
+  F) "Bagaimana dampaknya bagi kehidupan orang banyak atau lingkungan sekitar?"  ::{"reflective":3,"social":2,"systems":1}
+  G) "Apa dampak atau nilai etis dari keberadaan hal ini bagi masyarakat?"  ::{"reflective":3,"social":2}
+  H) "Seberapa efektif dan efisien benda ini dibanding alternatif lain yang sudah ada?"  ::{"analytical":3,"quantitative":2}
+
+q03 [bab 1] Kalau kamu tiba-tiba menemukan video yang menarik di internet, video seperti apa yang paling mungkin kamu tonton sampai selesai?
+  A) Uji coba rasa ingin tahu yang membuktikan kebenaran sebuah tebakan atau fenomena  ::{"scientific":3,"curiosity":2}
+  B) Proses langkah demi langkah saat sebuah benda rumit dirakit dan digerakkan dari nol  ::{"spatial":3,"systems":2}
+  C) Cerita di balik proses pembuatan karya kreasi, animasi, atau alur visual  ::{"creative":3,"reflective":2}
+  D) Obrolan dua orang yang saling bertukar pandangan tentang kejadian sehari-hari di masyarakat  ::{"social":3,"communication":2}
+  E) Penjelasan sederhana tentang angka di balik tren yang sedang ramai dibicarakan  ::{"quantitative":3,"analytical":2}
+  F) Kisah sekelompok orang yang bahu-membahu menolong sesama yang kesulitan  ::{"collaboration":3,"leadership":2,"social":1}
+  G) Perjalanan hidup seseorang yang teguh memperjuangkan apa yang ia yakini  ::{"reflective":3,"persistence":2,"leadership":1}
+  H) Panduan tahap demi tahap untuk melatih suatu kebiasaan atau keterampilan baru  ::{"structured":3,"initiative":2}
+
+q04 [bab 1] Dari kegiatan berikut, mana yang paling membuat kamu lupa waktu saat melakukannya?
+  A) Membaca, meneliti, atau mencari tahu hal baru secara mendalam  ::{"scientific":3,"curiosity":2}
+  B) Menggambar, mendesain, atau menulis cerita kreatif  ::{"creative":3,"spatial":2}
+  C) Mengutak-atik barang, merakit komponen, atau membuat kerajinan tangan  ::{"spatial":3,"systems":2}
+  D) Mengobrol mendalam, mendengarkan curhat, atau berdiskusi dengan teman  ::{"social":3,"communication":2}
+  E) Menyelesaikan teka-teki logika, catur, atau strategi analitis  ::{"analytical":3,"problem_solving":2}
+  F) Merapikan jadwal, menyusun daftar rencana kerja, atau menata barang agar teratur  ::{"structured":3,"systems":2}
+  G) Mengatur, merapikan, dan mengkategorikan informasi atau barang agar teratur  ::{"structured":3,"systems":2}
+  H) Membimbing atau mengajari teman yang sedang kesulitan memahami materi pelajaran  ::{"social":3,"communication":2,"leadership":1}
+
+q05 [bab 1] Kalau boleh memilih satu proyek bebas selama sebulan, proyek mana yang paling ingin kamu coba?
+  A) Mengamati dan mencatat suatu kebiasaan alam atau kejadian unik yang jarang disadari orang  ::{"scientific":3,"analytical":2}
+  B) Membuat satu karya kreasi utuh (seperti kumpulan cerita bergambar atau rekaman audio pendek)  ::{"creative":3,"communication":2}
+  C) Membuat alat bantu sederhana dari bahan sekitar untuk mempermudah kegiatan sehari-hari  ::{"spatial":3,"problem_solving":2}
+  D) Mengajak teman-teman melakukan aksi kecil yang meringankan beban orang di sekitar  ::{"social":3,"leadership":2}
+  E) Mengumpulkan catatan pola kejadian lalu menyusun rangkumannya agar mudah dibaca  ::{"quantitative":3,"analytical":2}
+  F) Menjadi koordinator yang membagi tugas, menyusun jadwal, dan memastikan rencana berjalan rapi  ::{"structured":3,"leadership":2,"systems":2}
+  G) Menuliskan renungan dan catatan pandangan pribadi tentang hal-hal penting di sekitar  ::{"creative":3,"reflective":2,"communication":1}
+  H) Membuat ajakan sederhana agar teman-teman lebih peduli pada kebersihan lingkungan dan kenyamanan bersama  ::{"initiative":3,"social":2,"leadership":2}
+
+q06 [bab 2] Kamu melihat pola urutan angka: 2 → 6 → 12 → 20 → ? Angka berikutnya adalah:
+  A) 30, karena selisih antardua angka selalu bertambah 2 (+4, +6, +8, +10)  ::{"analytical":3,"quantitative":2}
+  B) 30, karena polanya adalah perkalian faktor bertingkat (1×2, 2×3, 3×4, 4×5, 5×6)  ::{"quantitative":3,"systems":2}
+  C) 30, setelah mencoba beberapa coretan kemungkinan di atas kertas  ::{"problem_solving":3,"persistence":2}
+  D) Membayangkan grafik visual kurva naik untuk memperkirakan kelengkungan angkanya  ::{"spatial":3,"creative":2}
+  E) Membuat tabel selisih tingkat dua untuk memastikan polanya terbukti konsisten  ::{"structured":3,"analytical":2}
+  F) Penasaran apakah angka ini dapat dirumuskan menjadi aturan matematika umum n(n+1)  ::{"scientific":3,"curiosity":2}
+  G) 30 — karena selisih antar-angkanya bertambah: +4, +6, +8, maka berikutnya +10  ::{"quantitative":3,"analytical":3}
+  H) 30 — dengan membayangkan persegi panjang: 1x2, 2x3, 3x4, 4x5, maka berikutnya 5x6  ::{"spatial":3,"quantitative":2}
+
+q07 [bab 2] Sebuah alat tiba-tiba tidak bekerja. Apa yang pertama kali ingin kamu lakukan?
+  A) Membuka atau memeriksa bagian fisiknya untuk mencari bagian yang longgar atau patah  ::{"spatial":3,"systems":2}
+  B) Mencari buku petunjuk resmi atau diagram alur perbaikan langkah demi langkah  ::{"structured":3,"analytical":2}
+  C) Menelusuri kronologi kejadian: apa yang terjadi tepat sebelum alat itu berhenti  ::{"analytical":3,"scientific":2}
+  D) Mencari cara alternatif yang cerdas untuk menyelesaikan tugas tanpa alat itu  ::{"creative":3,"initiative":2}
+  E) Menguji suplai daya dan sambungan kabel satu demi satu dengan alat ukur  ::{"systems":3,"problem_solving":2}
+  F) Berdiskusi dengan rekan atau bertanya pada orang yang pernah mengalami hal serupa  ::{"collaboration":2,"communication":3,"social":1}
+  G) Membaca buku panduan (manual) atau menelusuri artikel solusi resmi di internet  ::{"structured":3,"analytical":2}
+  H) Menghubungi orang yang lebih ahli untuk berkonsultasi dan mengamati cara mereka memperbaikinya  ::{"collaboration":3,"social":2,"curiosity":1}
+
+q08 [bab 2] Kamu mendapat tugas: "Buat sesuatu yang bisa membantu orang lain." Apa yang pertama kali kamu lakukan?
+  A) Menyelidiki masalah paling mendesak yang sedang dihadapi oleh orang-orang di sekitar  ::{"analytical":3,"curiosity":2}
+  B) Mengumpulkan data, fakta, dan referensi tentang penyebab terjadinya persoalan tersebut  ::{"structured":3,"quantitative":2}
+  C) Bertukar ide dengan bebas untuk menemukan berbagai kemungkinan solusi kreatif baru  ::{"creative":3,"initiative":2}
+  D) Langsung membuat rancangan contoh awal atau prototipe sederhana yang bisa diuji  ::{"problem_solving":3,"spatial":2}
+  E) Berbicara langsung dengan calon penerima bantuan untuk memahami kebutuhan dan perasaan mereka  ::{"social":4,"reflective":2,"communication":2}
+  F) Menyusun sistem alur kerja dan pembagian tahapan eksekusi dari awal hingga akhir  ::{"systems":3,"structured":3}
+  G) Menyusun rencana anggaran, jadwal kerja, dan pembagian tugas yang realistis  ::{"structured":3,"systems":2}
+  H) Mengajak warga atau komunitas berdialog bersama untuk merumuskan solusi secara inklusif  ::{"social":3,"collaboration":3,"leadership":2}
+
+q09 [bab 2] Kamu membaca sebuah artikel yang mengatakan, "Cara ini terbukti berhasil." Apa reaksi pertama kamu?
+  A) Percaya jika diterbitkan oleh institusi tepercaya dan didukung pakar bereputasi  ::{"structured":2,"reflective":2}
+  B) Mencari tahu bagaimana cara penelitian dilakukan, berapa banyak orang yang diamati, dan apa bukti datanya  ::{"scientific":3,"analytical":2}
+  C) Langsung mencoba menerapkan cara tersebut secara mandiri untuk melihat efeknya  ::{"initiative":3,"scientific":2}
+  D) Memikirkan bagaimana cara ini bisa disesuaikan atau dimodifikasi untuk konteks lain  ::{"creative":3,"systems":2}
+  E) Membandingkannya dengan artikel lain yang mungkin memiliki kesimpulan bertolak belakang  ::{"analytical":3,"reflective":2}
+  F) Mendiskusikannya dengan teman atau guru untuk mendengarkan pandangan mereka  ::{"social":2,"communication":3}
+  G) "Apakah metode ini bisa diterapkan dengan adil dan aman untuk semua orang tanpa diskriminasi?"  ::{"reflective":3,"social":2}
+  H) "Berapa biaya, waktu, dan energi yang dibutuhkan jika ingin menerapkannya dalam skala besar?"  ::{"systems":3,"quantitative":2}
+
+q10 [bab 2] Kamu harus mempelajari sesuatu yang benar-benar baru. Cara mana yang paling nyaman bagi kamu?
+  A) Melihat gambar, diagram, video, atau demonstrasi visual  ::{"spatial":3,"creative":2}
+  B) Mendengarkan penjelasan lisan, audio, atau rekaman diskusi  ::{"communication":3,"social":2}
+  C) Mencoba dan mempraktikkan secara langsung dengan tangan sendiri  ::{"scientific":3,"initiative":2}
+  D) Membaca materi, menelaah buku, dan membuat catatan intisari ringkas  ::{"structured":3,"analytical":2}
+  E) Berdiskusi serta menjelaskan kembali konsep tersebut kepada orang lain  ::{"collaboration":3,"social":3,"communication":2}
+  F) Mencari pola dari contoh nyata atau informasi yang terkumpul sebelum membaca teorinya  ::{"analytical":3,"quantitative":2,"systems":2}
+  G) Merenungkan nilai filosofis, sejarah, dan relevansi makna konsep tersebut bagi hidup  ::{"reflective":3,"curiosity":2}
+  H) Menyelesaikan tantangan masalah nyata atau teka-teki logika yang belum terpecahkan  ::{"problem_solving":3,"analytical":2,"initiative":1}
+
+q11 [bab 3] Kamu sudah mengerjakan tugas selama dua jam, tetapi hasilnya ternyata salah. Apa yang paling mungkin kamu lakukan?
+  A) Istirahat sejenak untuk menenangkan pikiran, lalu membaca ulang petunjuk dengan tenang  ::{"reflective":3,"persistence":2}
+  B) Memeriksa langkah demi langkah untuk menemukan di mana letak kesalahan mulai terjadi  ::{"analytical":3,"structured":2}
+  C) Mencoba pendekatan baru yang sama sekali berbeda dari cara pertama  ::{"creative":3,"adaptability":2}
+  D) Bertanya kepada teman atau mentor untuk melihat bagaimana cara mereka mengerjakannya  ::{"social":2,"communication":3}
+  E) Terus mencoba tanpa menyerah sampai berhasil menemukan sendiri jawabannya  ::{"persistence":4,"problem_solving":2}
+  F) Menuliskan skema ulang rencana kerja agar langkah selanjutnya tidak acak-acakan  ::{"structured":3,"systems":2}
+  G) Beristirahat sejenak untuk menyegarkan pikiran, lalu kembali melihatnya dengan sudut pandang baru  ::{"adaptability":3,"reflective":2}
+  H) Mengurai tugas tersebut menjadi bagian-bagian yang jauh lebih kecil dan mengerjakannya satu per satu  ::{"structured":3,"problem_solving":2,"persistence":2}
+
+q12 [bab 3] Kelompokmu mendapat kritik bahwa hasil pekerjaan kalian kurang bagus. Apa reaksi pertama kamu?
+  A) Membaca kritik dengan cermat untuk memisahkan poin fakta objektif dari opini subjektif  ::{"analytical":3,"reflective":2}
+  B) Langsung memikirkan solusi konkret untuk memperbaiki bagian yang dinilai kurang  ::{"problem_solving":3,"initiative":2}
+  C) Mengajukan pertanyaan klarifikasi untuk memahami standar ekspektasi yang diinginkan pemberi kritik  ::{"communication":3,"social":2}
+  D) Mengajak anggota kelompok berkumpul dan membagi tugas perbaikan bersama-sama secara adil  ::{"collaboration":3,"leadership":2}
+  E) Melihat kritik sebagai masukan berharga yang akan membuat karya kami jauh lebih matang  ::{"reflective":3,"adaptability":2}
+  F) Membuat daftar prioritas revisi agar perbaikan berjalan teratur dan tepat waktu  ::{"structured":3,"systems":2}
+  G) Memisahkan kritik terhadap pekerjaan dari harga diri pribadi, lalu mencatat poin yang bisa diperbaiki  ::{"reflective":3,"adaptability":3}
+  H) Meminta contoh karya acuan atau standar ekspektasi yang jelas agar perbaikan berikutnya tepat sasaran  ::{"structured":3,"communication":2}
+
+q13 [bab 3] Saat sesuatu yang kamu buat mengalami kegagalan, sikap mana yang paling menggambarkan dirimu?
+  A) Merasa tertantang untuk segera membongkar dan mencari tahu penyebab ilmiah kegagalan itu  ::{"curiosity":3,"analytical":2}
+  B) Semangat membuat versi baru dengan ide-ide liar yang belum sempat dicoba sebelumnya  ::{"creative":3,"adaptability":2}
+  C) Meminta pendapat teman tentang apa yang mereka rasakan saat mencoba karya tersebut  ::{"social":3,"communication":2}
+  D) Menerimanya sebagai bagian wajar dari belajar, lalu bangkit mencoba lagi dengan tekad baru  ::{"persistence":3,"reflective":3}
+  E) Memeriksa kembali parameter dan prosedur pembuatan untuk memastikan tidak ada cacat teknis  ::{"structured":3,"systems":2}
+  F) Mencatat pelajaran penting yang didapat agar kesalahan yang sama tidak terulang di masa depan  ::{"reflective":3,"structured":2}
+  G) "Kegagalan ini adalah petunjuk berharga bahwa ada hal atau bagian yang perlu diubah dan diperbaiki."  ::{"scientific":3,"analytical":2,"persistence":2}
+  H) "Setiap orang hebat pernah gagal berkali-kali. Yang membedakan adalah keberanian untuk bangkit lagi."  ::{"persistence":3,"initiative":2,"reflective":2}
+
+q14 [bab 3] Dua orang dalam kelompokmu berbeda pendapat dan suasana mulai tegang. Apa yang paling mungkin kamu lakukan?
+  A) Mendengarkan kedua pihak dan mengurai inti pokok perbedaan pandangan mereka secara jernih  ::{"social":3,"analytical":2}
+  B) Mengusulkan solusi alternatif yang menggabungkan kelebihan dari ide kedua pihak  ::{"collaboration":3,"communication":2,"creative":2}
+  C) Mengingatkan kembali target bersama kelompok dan mengajak mereka fokus pada tujuan utama  ::{"leadership":3,"structured":2}
+  D) Mencatat argumen masing-masing secara tertulis agar bisa ditimbang bersama secara tenang  ::{"reflective":3,"communication":2}
+  E) Menetapkan tolok ukur atau kriteria penilaian yang jelas agar keputusan diambil secara objektif  ::{"structured":3,"systems":2}
+  F) Mengajak istirahat sejenak sambil mencairkan suasana dengan obrolan ringan agar emosi mereda  ::{"social":3,"adaptability":2}
+  G) Mengingatkan kembali tujuan utama bersama dan nilai saling menghargai di dalam tim  ::{"leadership":3,"social":2,"reflective":2}
+  H) Membagi eksperimen kecil untuk menguji kedua ide tersebut secara paralel dalam skala mini  ::{"problem_solving":3,"scientific":2,"adaptability":2}
+
+q15 [bab 3] Kamu mendapat tugas yang belum pernah kamu lakukan sebelumnya dan tidak tahu harus mulai dari mana. Apa tindakanmu?
+  A) Mencari contoh karya serupa yang pernah dibuat orang lain untuk dijadikan referensi awal  ::{"analytical":3,"structured":2}
+  B) Memecah tugas besar tersebut menjadi tahapan-tahapan kecil yang bisa segera dieksekusi  ::{"systems":3,"structured":3}
+  C) Bertanya kepada orang yang berpengalaman atau guru untuk meminta bimbingan arah  ::{"communication":3,"social":2}
+  D) Langsung mulai mencoba mengerjakan bagian yang paling saya pahami terlebih dahulu  ::{"initiative":3,"problem_solving":2}
+  E) Mencari tahu tujuan mendasar mengapa tugas ini penting sebelum memilih metode pengerjaan  ::{"curiosity":3,"reflective":2}
+  F) Mengajak teman satu tim mengadakan sesi tukar pikiran bersama untuk menyamakan langkah  ::{"collaboration":3,"leadership":2}
+  G) Mengajukan pertanyaan klarifikasi kepada pemberi tugas untuk mempersempit ruang ambiguitas  ::{"communication":3,"structured":2}
+  H) Melihat ketidakpastian sebagai kanvas kebebasan untuk bereksperimen dengan pendekatan unik  ::{"creative":3,"adaptability":3,"initiative":2}
+
+q16 [bab 4] Dalam sebuah tugas kelompok, bagian mana yang paling membuat kamu bersemangat?
+  A) Saat menyumbangkan ide-ide baru dan merancang konsep awal proyek  ::{"creative":3,"initiative":2}
+  B) Saat meneliti data, mencari referensi akurat, dan memvalidasi kebenaran materi  ::{"analytical":3,"scientific":2}
+  C) Saat membagi tugas anggota, menyusun jadwal, dan memastikan target tercapai  ::{"structured":3,"leadership":2}
+  D) Saat menyiapkan materi presentasi visual atau berbicara mewakili kelompok  ::{"communication":3,"social":2}
+  E) Saat membuat prototipe fisik atau mengeksekusi pengerjaan teknisnya secara teliti  ::{"problem_solving":3,"spatial":2}
+  F) Saat menghubungkan karya tim dengan kebutuhan orang di luar kelompok  ::{"social":3,"collaboration":2}
+  G) Memeriksa detail, akurasi, dan konsistensi seluruh hasil akhir sebelum dikumpulkan  ::{"structured":3,"analytical":2}
+  H) Membangun suasana tim yang akrab, saling percaya, dan memastikan semua anggota merasa dihargai  ::{"social":3,"collaboration":3,"reflective":1}
+
+q17 [bab 4] Ada seorang teman yang sebenarnya punya ide bagus tetapi jarang berbicara dalam forum. Apa yang kamu lakukan?
+  A) Mengajaknya mengobrol santai berdua di luar rapat untuk mendengarkan idenya tanpa tekanan  ::{"social":4,"reflective":2}
+  B) Memberikan pertanyaan pembuka yang ramah saat rapat agar dia memiliki kesempatan berbicara  ::{"communication":3,"collaboration":2}
+  C) Membaca catatannya dan membantunya mengutarakan gagasan tersebut di depan tim dengan izinnya  ::{"collaboration":3,"leadership":2}
+  D) Mendorong suasana kelompok agar lebih hangat dan mengapresiasi setiap pendapat yang muncul  ::{"reflective":3,"social":3}
+  E) Mengusulkan aturan giliran bicara teratur agar setiap anggota memiliki alokasi waktu yang sama  ::{"structured":3,"leadership":2}
+  F) Menyediakan papan catatan digital atau kertas agar ide bisa disampaikan lewat tulisan  ::{"creative":2,"structured":2,"communication":2}
+  G) Mengajaknya berkolaborasi berdua terlebih dahulu untuk menyusun idenya sebelum dibawa ke forum besar  ::{"collaboration":3,"social":2,"leadership":1}
+  H) Menyarankan metode curah gagasan tertulis (seperti sticky notes) agar semua orang punya hak suara setara  ::{"systems":3,"social":2,"structured":2}
+
+q18 [bab 4] Kamu harus menjelaskan sebuah konsep yang sulit kepada siswa SMP. Cara apa yang paling mungkin kamu pilih?
+  A) Menghubungkannya dengan analogi sederhana dan contoh kejadian sehari-hari yang mereka kenal  ::{"communication":3,"reflective":2}
+  B) Menggambar sketsa visual, diagram warna-warni, atau ilustrasi alur yang mudah dilihat  ::{"spatial":3,"creative":2}
+  C) Membuat permainan peran interaktif atau simulasi mini agar mereka merasakannya langsung  ::{"creative":3,"systems":2,"social":2}
+  D) Menguraikannya menjadi 3-4 poin langkah utama yang sangat runtut dan jelas  ::{"structured":3,"analytical":2}
+  E) Mengajak mereka tanya-jawab interaktif dan membimbing mereka menemukan jawabannya sendiri  ::{"collaboration":3,"communication":2}
+  F) Mengemas penjelasan ke dalam bentuk cerita petualangan yang memiliki karakter menarik  ::{"communication":3,"creative":3}
+  G) Membuat permainan interaktif atau kuis berhadiah kecil yang menguji konsep secara menyenangkan  ::{"creative":3,"social":2,"initiative":2}
+  H) Mengajak mereka mengamati fenomena di sekeliling sekolah yang sebenarnya mencerminkan konsep tersebut  ::{"scientific":3,"spatial":2,"communication":2}
+
+q19 [bab 4] Kamu mendengar seseorang menyampaikan pandangan yang sangat berbeda dengan keyakinanmu. Apa yang pertama kali muncul di benakmu?
+  A) "Pengalaman hidup apa yang membuat dia bisa memiliki cara pandang seperti itu?"  ::{"reflective":4,"social":3}
+  B) "Data, bukti, dan fakta apa yang melandasi pendapatnya tersebut?"  ::{"analytical":4,"scientific":2}
+  C) "Apakah ada bagian dari kedua pandangan kami yang sebenarnya memiliki tujuan sama?"  ::{"collaboration":3,"communication":3}
+  D) "Bagaimana saya bisa menjelaskan perspektif saya dengan bahasa yang runut dan tidak menyinggung?"  ::{"communication":3,"analytical":2}
+  E) "Mungkinkah sudut pandang ini justru menunjukkan celah yang terlewat dalam pemikiran saya?"  ::{"adaptability":3,"reflective":3}
+  F) "Bagaimana nilai-nilai budaya dan lingkungan sekitarnya membentuk sudut pandang tersebut?"  ::{"curiosity":3,"social":2}
+  G) Mencari tahu apakah ada definisi kata atau asumsi dasar yang berbeda di antara kami berdua  ::{"analytical":3,"reflective":2}
+  H) Mencari jalan tengah atau titik temu di mana kedua gagasan bisa saling melengkapi  ::{"collaboration":3,"social":2,"adaptability":2}
+
+q20 [bab 4] Kalau sebuah kelompok mulai merasa lelah dan kehilangan semangat kerja, tindakan apa yang paling mungkin kamu ambil?
+  A) Mengajak mereka rehat bersama sambil mengobrol santai dari hati ke hati tanpa membahas tugas  ::{"social":4,"reflective":2}
+  B) Menyederhanakan tugas dan membaginya menjadi target-target kecil yang mudah dicapai cepat  ::{"structured":3,"systems":3}
+  C) Mengingatkan kembali visi utama dan dampak positif yang akan dirasakan saat karya ini selesai  ::{"leadership":3,"communication":3}
+  D) Mengapresiasi kemajuan yang sudah berhasil diraih sejauh ini agar rekan tim merasa dihargai  ::{"reflective":3,"social":2}
+  E) Mengambil inisiatif mengerjakan bagian yang paling menantang agar beban rekan-rekan berkurang  ::{"initiative":3,"persistence":3}
+  F) Mengubah format cara kerja dengan ide baru yang lebih seru dan tidak monoton  ::{"creative":3,"adaptability":2}
+  G) Mengingatkan bahwa hasil kerja kita akan sangat bermanfaat bagi orang lain yang menantikannya  ::{"reflective":3,"social":2,"leadership":2}
+  H) Memutar musik santai, membagikan camilan, dan memberi ruang jeda tawa sebelum lanjut  ::{"social":3,"adaptability":2}
+
+q21 [bab 5] Kalau diberi kesempatan memperbaiki atau mengembangkan satu hal di lingkungan sekitarmu (komunitas, lingkungan tempat tinggal, atau ruang publik), apa yang paling ingin kamu lakukan?
+  A) Mengobrol dengan warga sekitar untuk memetakan kesulitan nyata yang sering mereka rasakan  ::{"social":3,"analytical":2}
+  B) Memperbaiki dan mempercantik sudut ruang bersama agar lebih nyaman, bersih, dan enak dipakai  ::{"spatial":4,"creative":2}
+  C) Mengajak adik-adik atau lansia di sekitar berkegiatan bersama agar mereka merasa didampingi  ::{"social":4,"reflective":3}
+  D) Membuat acara kumpul warga dengan pertunjukan sederhana atau pameran karya kreasi  ::{"creative":4,"communication":3}
+  E) Menata alur pemilahan sampah dan jadwal kerja bakti agar lingkungan selalu rapi  ::{"systems":4,"structured":3}
+  F) Mengajak teman sebaya bergotong-royong merawat lingkungan sekitar  ::{"leadership":3,"collaboration":4}
+  G) Memajang karya kreasi warga agar bisa dinikmati dan diapresiasi bersama  ::{"creative":3,"social":2,"leadership":1}
+  H) Mengolah kembali sisa bahan organik dan sampah rumah tangga agar bisa bermanfaat kembali  ::{"scientific":2,"systems":3,"initiative":2}
+
+q22 [bab 5] Kamu mendapat sebuah ruangan kosong yang luas. Apa yang pertama kali terlintas di pikiranmu?
+  A) "Bagaimana membagi zonasi ruangan ini agar efisien dan setiap sudut punya fungsi jelas?"  ::{"spatial":4,"systems":2}
+  B) "Tema visual, palet warna, dan atmosfer artistik apa yang akan membuatnya memukau?"  ::{"creative":4,"spatial":2}
+  C) "Siapa yang akan beraktivitas di sini dan bagaimana membuat mereka merasa nyaman dan terhubung?"  ::{"social":4,"reflective":2}
+  D) "Bagaimana membuat perabotannya modular dan fleksibel untuk berbagai kebutuhan kegiatan?"  ::{"structured":3,"systems":3}
+  E) "Bagaimana pencahayaan alami, aliran sirkulasi udara, dan efisiensi energinya?"  ::{"scientific":3,"systems":2}
+  F) "Bagaimana estimasi anggaran pengadaan barang agar mendapatkan kualitas terbaik dengan biaya optimal?"  ::{"quantitative":3,"structured":2}
+  G) Ruang hening dengan peredam suara yang nyaman untuk berkonsentrasi atau bercerita  ::{"communication":3,"creative":2,"spatial":2}
+  H) Sudut hijau dengan tanaman rindang dan aliran udara alami yang menyegarkan  ::{"scientific":3,"spatial":2,"reflective":1}
+
+q23 [bab 5] Sebuah karya sedang kamu buat. Bagian mana dari proses pembuatan yang paling kamu nikmati?
+  A) Saat percikan ide pertama kali muncul dan konsep imajinatif mulai terbayang  ::{"creative":4,"initiative":2}
+  B) Saat menguji coba prototipe, menemukan kekurangan, dan melakukan perbaikan berulang  ::{"problem_solving":3,"analytical":3}
+  C) Saat menyempurnakan detail akhir hingga karyanya rapi, presisi, dan sempurna  ::{"structured":4,"spatial":2}
+  D) Saat karya itu dicoba atau dilihat orang lain dan memberi manfaat bagi mereka  ::{"social":4,"communication":3}
+  E) Saat merangkai bagian-bagian terpisah menjadi satu kesatuan sistem yang bekerja selaras  ::{"systems":4,"structured":2}
+  F) Saat berhasil bertahan melewati proses rumit dan menyelesaikannya sampai tuntas  ::{"persistence":4,"reflective":2}
+  G) Melihat reaksi emosional dan senyuman orang saat pertama kali menikmati hasil karyamu  ::{"social":3,"reflective":2,"creative":1}
+  H) Mendokumentasikan seluruh proses pembuatan agar orang lain bisa meniru dan belajar dari langkahmu  ::{"structured":3,"communication":2,"collaboration":1}
+
+q24 [bab 5] Sebuah benda mekanik atau elektronik di rumah mengalami kerusakan. Mana yang paling menggambarkan dirimu?
+  A) Ingin segera membukanya untuk melihat susunan bagian dalamnya dan mencari letak kerusakan fisik  ::{"spatial":3,"systems":3}
+  B) Mencari video tutorial atau buku panduan perbaikan sebelum menyentuh komponennya  ::{"structured":3,"analytical":2}
+  C) Memikirkan apakah suku cadangnya bisa dialihfungsikan menjadi barang kreasi yang lain  ::{"creative":3,"spatial":2}
+  D) Mengajak orang yang lebih ahli untuk memperbaikinya bersama agar bisa belajar dari pengalamannya  ::{"social":2,"collaboration":3}
+  E) Memeriksa jalur rangkaian listrik atau komponennya dengan alat tes untuk mendeteksi anomali  ::{"analytical":3,"scientific":2}
+  F) Mencari solusi alternatif darurat agar fungsi terpenting dari benda itu tetap bisa dipakai  ::{"problem_solving":3,"adaptability":2}
+  G) Mencari komponen pengganti secara daring dan membandingkan harga serta kualitasnya  ::{"quantitative":2,"analytical":2,"structured":2}
+  H) Mengamati apakah ada peluang mendaur ulang bagian yang masih bagus menjadi benda bermanfaat lain  ::{"creative":3,"spatial":2,"initiative":2}
+
+q25 [bab 5] Ketika kamu dan teman-teman ingin menyelesaikan sebuah masalah bersama, langkah awal mana yang paling membuatmu penasaran untuk kamu mulai?
+  A) Membayangkan bentuk tampilan visual atau alur pengalaman yang mudah dirasakan orang  ::{"creative":3,"spatial":2}
+  B) Mengobrol dengan orang-orang yang menghadapi masalah itu untuk memahami perasaan dan kebutuhan mereka  ::{"social":4,"reflective":2,"communication":2}
+  C) Membedah aturan main, alur logika, dan hubungan sebab-akibat di balik masalah tersebut  ::{"systems":4,"structured":2}
+  D) Mencari referensi dan membandingkan bagaimana situasi serupa pernah diatasi sebelumnya  ::{"analytical":3,"structured":2,"curiosity":2}
+  E) Langsung mencoba merakit contoh percobaan kecil untuk melihat apakah cara itu bisa bekerja  ::{"problem_solving":3,"initiative":3}
+  F) Mengumpulkan teman untuk bertukar pikiran dan membagi siapa mengerjakan bagian mana  ::{"collaboration":3,"communication":2,"leadership":2}
+  G) Menulis cerita atau skenario tentang bagaimana perubahan kecil bisa mempermudah kebiasaan sehari-hari  ::{"reflective":3,"communication":2,"creative":1}
+  H) Memeriksa risiko tersembunyi dan memastikan solusi tersebut aman serta tidak merugikan siapa pun  ::{"systems":3,"structured":2,"analytical":2}
+
+q26 [bab 6] Jika kamu diberi waktu luang untuk mencari tahu satu hal secara mendalam dari awal sampai tuntas, pertanyaan mana yang paling ingin kamu temukan jawabannya?
+  A) Bagaimana cara tubuh dan makhluk hidup bertahan, pulih, dan merawat daya tahan tubuhnya  ::{"scientific":4,"analytical":2,"social":2}
+  B) Bagaimana benda-benda fisik, struktur bangunan, dan alat kerja bisa dirangkai hingga berfungsi kokoh  ::{"spatial":4,"systems":3,"quantitative":2}
+  C) Bagaimana susunan aturan instruksi, pola angka, dan alur informasi otomatis bisa memecahkan persoalan rumit  ::{"systems":4,"quantitative":3,"analytical":3}
+  D) Bagaimana keseimbangan tanah, air, tumbuhan, dan ekosistem alam saling menjaga kelangsungan bumi  ::{"scientific":3,"spatial":2,"analytical":2}
+  E) Bagaimana cerita, gambar, dan cara bertutur bisa menyentuh perasaan dan menggerakkan banyak orang  ::{"social":4,"reflective":3,"communication":2}
+  F) Bagaimana kesepakatan, pertukaran nilai, dan pengelolaan sumber daya diatur agar kelompok berkembang maju  ::{"quantitative":3,"analytical":3,"systems":2}
+  G) Apa yang membuat seseorang mengambil keputusan tertentu dan bagaimana lingkungan membentuk pilihan mereka  ::{"social":3,"analytical":2,"reflective":2}
+  H) Bagaimana aturan bersama dan musyawarah disepakati secara adil untuk menyelesaikan perselisihan warga  ::{"leadership":3,"communication":2,"systems":2}
+
+q27 [bab 6] Dari persoalan-persoalan besar berikut, mana yang paling memanggil kepedulianmu untuk dipecahkan?
+  A) Bagaimana memulihkan sungai yang tercemar dan menghentikan kerusakan ekosistem alami  ::{"scientific":4,"systems":2,"analytical":2}
+  B) Bagaimana menciptakan sumber energi terbarukan yang bersih, murah, dan efisien  ::{"spatial":4,"systems":3,"quantitative":2}
+  C) Mengapa banyak generasi muda merasa kesepian dan bagaimana memulihkan kesehatan mental mereka  ::{"social":4,"reflective":3,"communication":2}
+  D) Bagaimana membuat karya media kreatif yang mampu menggerakkan empati dan kepedulian masyarakat luas  ::{"creative":4,"communication":3,"social":2}
+  E) Bagaimana memanfaatkan teknologi cerdas untuk deteksi dini bencana dan mitigasi darurat  ::{"systems":4,"quantitative":3,"analytical":3}
+  F) Bagaimana menata fasilitas publik dan ruang kota agar ramah, tertata, dan inklusif bagi semua kalangan  ::{"spatial":3,"structured":3,"social":2}
+  G) Ketimpangan kesempatan pendidikan dan akses teknologi bagi siswa di daerah terpencil  ::{"social":3,"leadership":2,"reflective":2}
+  H) Bagaimana memastikan alat dan teknologi baru digunakan dengan bijak serta tidak merugikan orang lain  ::{"reflective":3,"systems":2,"analytical":2}
+
+q28 [bab 6] Di antara misteri dan cara kerja hal-hal berikut, mana yang paling membuat kamu penasaran?
+  A) Mengapa tubuh manusia bisa sakit dan bagaimana mekanisme sel menyembuhkannya  ::{"scientific":3,"analytical":2,"social":2}
+  B) Bagaimana rancangan fisik yang rumit dan struktur bergerak bisa menahan beban serta bekerja selaras  ::{"spatial":3,"systems":3}
+  C) Bagaimana pola logika dan alur data bisa mengenali kebiasaan dan memberi petunjuk tanpa diarahkan satu per satu  ::{"systems":4,"quantitative":3,"analytical":3}
+  D) Mengapa kebiasaan bersama dalam sebuah komunitas bisa bergeser dan berubah seiring waktu  ::{"social":4,"reflective":3}
+  E) Bagaimana informasi yang tersebar setiap hari bisa membentuk apa yang dipercaya dan dirasakan orang banyak  ::{"communication":4,"social":3,"creative":1}
+  F) Bagaimana perputaran pertukaran barang, kebutuhan orang, dan peluang baru bisa menghidupkan sebuah daerah  ::{"quantitative":3,"analytical":3,"systems":2}
+  G) Bagaimana kisah perjalanan kelompok manusia di masa lalu bisa bertahan dan meninggalkan jejak nilai hingga hari ini  ::{"reflective":3,"curiosity":2}
+  H) Bagaimana harapan, rasa percaya, dan perkiraan risiko orang-orang bisa memengaruhi naik turunnya nilai suatu hal  ::{"quantitative":3,"analytical":2,"systems":2}
+
+q29 [bab 6] Ketika membayangkan kesibukan sehari-hari yang paling memuaskan bagi dirimu, kamu merasa paling bermakna saat menghabiskan waktu untuk...
+  A) Menguji dugaan dan mencari jawaban atas hal-hal yang belum terbukti melalui percobaan teliti  ::{"scientific":3,"analytical":3,"curiosity":2}
+  B) Merancang, membentuk, atau merangkai karya nyata yang wujud fisiknya bisa dilihat dan diraba langsung  ::{"spatial":3,"creative":3,"systems":2}
+  C) Mendengarkan kisah sesama, memahami kesulitan mereka, dan mendampingi orang lain agar berkembang  ::{"social":4,"reflective":3}
+  D) Mencurahkan gagasan lewat visual, tulisan, nada, atau cerita yang membangkitkan imajinasi orang  ::{"creative":4,"communication":3}
+  E) Menemukan pola di balik kumpulan angka atau catatan informasi untuk membantu mengambil langkah yang tepat  ::{"quantitative":4,"analytical":3}
+  F) Mengatur pembagian langkah, menyusun rencana kerja, dan menjaga agar sebuah tujuan bersama tercapai rapi  ::{"structured":4,"systems":3,"leadership":3}
+  G) Bekerja secara mandiri dengan ritme leluasa, menjelajah tempat baru sambil tetap menyelesaikan tanggung jawab  ::{"adaptability":3,"initiative":2}
+  H) Mengabdikan tenaga untuk mendampingi kelompok yang membutuhkan perhatian agar mendapatkan hak dan kesempatan yang layak  ::{"social":3,"reflective":2,"persistence":2}
+
+q30 [bab 6] Kalau tidak ada yang menilai atau membatasi kamu, mana yang paling ingin kamu coba lakukan?
+  A) Mencari rahasia tentang bagaimana alam sekitar bekerja dari hal paling kecil sampai yang terluas  ::{"scientific":4,"curiosity":3}
+  B) Menciptakan karya orisinal dari nol yang sepenuhnya lahir dari ide saya sendiri  ::{"creative":4,"initiative":2}
+  C) Memecahkan tantangan rumit yang banyak orang anggap mustahil untuk diselesaikan  ::{"analytical":4,"problem_solving":3}
+  D) Mengabdikan diri membantu orang banyak dan memperbaiki kondisi lingkungan sekitar  ::{"social":4,"reflective":2}
+  E) Menghasilkan karya yang bisa dilihat, dinikmati, dan dikenang oleh generasi berikutnya  ::{"creative":3,"communication":3}
+  F) Mempelajari bagaimana sistem-sistem besar di dunia saling terhubung dan memengaruhinya  ::{"systems":3,"analytical":2,"curiosity":2}
+  G) Mendampingi dan membuka jalan bagi orang-orang yang belum menemukan rasa percaya diri mereka  ::{"social":3,"leadership":2,"reflective":2}
+  H) Mencoba rute atau gagasan baru yang belum pernah disentuh oleh orang lain sebelumnya  ::{"creative":3,"curiosity":3,"initiative":2}

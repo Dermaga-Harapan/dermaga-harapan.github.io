@@ -1,0 +1,4470 @@
+[
+  {
+    "id": "M-E-1",
+    "stage": "mid",
+    "rumpun": "E",
+    "bidang": null,
+    "q": {
+      "id": "Kamu dipilih jadi bendahara kelas. Uang kas dipakai untuk acara kelas, fotokopi, dan jalan-jalan akhir tahun. Bagian mana yang paling ingin kamu pegang?",
+      "en": "You've been chosen as class treasurer. The class fund pays for class events, photocopies and an end-of-year outing. Which part would you most like to handle?"
+    },
+    "img": {
+      "scene": "Ruang kelas saat istirahat; seorang siswa memegang buku kas dan kaleng kas, teman-teman berkerumun di mejanya.",
+      "prompt": "An Indonesian junior high classroom at break time. A student holds a small notebook and a tin money box while classmates gather around the desk; some girls wear hijab; white-and-blue uniforms."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Rencana kas satu tahun",
+          "en": "A year-long fund plan"
+        },
+        "full": {
+          "id": "Menyusun rencana pemakaian kas setahun dan membagi siapa mengurus acara apa",
+          "en": "Draw up a plan for the year's fund and decide who looks after which event"
+        },
+        "mean": {
+          "id": "Kamu senang melihat gambaran besar: uang, waktu, dan orang diatur supaya semua rencana kelas jalan.",
+          "en": "You enjoy the big picture: arranging money, time and people so every class plan happens."
+        },
+        "ex": {
+          "id": "Kamu yang pertama membuat daftar acara kelas lengkap dengan penanggung jawabnya.",
+          "en": "You're the first to list the class events with a person in charge of each."
+        },
+        "note": {
+          "id": "Fokus kartu ini ada pada rencana dan pembagian tugas, bukan pada mencatat angka uangnya.",
+          "en": "This card is about the plan and who does what, not about recording the numbers."
+        },
+        "calm": {
+          "id": "Rencana pertama boleh berubah, yang penting kamu suka menyusunnya.",
+          "en": "Your first plan can change; what matters is that you enjoy making it."
+        },
+        "icon": "calendar-days",
+        "w": {
+          "structured": 2,
+          "leadership": 2,
+          "systems": 1
+        },
+        "to": {
+          "bidang": {
+            "E2": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Buku kas cocok sampai rupiah",
+          "en": "Books that balance to the rupiah"
+        },
+        "full": {
+          "id": "Mencatat setiap uang masuk dan keluar sampai sisa kas cocok dengan isi kaleng",
+          "en": "Record every coin in and out until the balance matches what's in the tin"
+        },
+        "mean": {
+          "id": "Kamu puas kalau angka-angka rapi dan bisa dipertanggungjawabkan.",
+          "en": "You feel satisfied when the numbers are neat and can be accounted for."
+        },
+        "ex": {
+          "id": "Kamu menghitung ulang uang kas sampai selisih lima ratus rupiah pun ketemu sebabnya.",
+          "en": "You recount the class fund until even a 500-rupiah gap has an explanation."
+        },
+        "note": {
+          "id": "Berbeda dengan menyusun rencana, kartu ini soal ketelitian mencatat sampai sisa kas cocok persis.",
+          "en": "Unlike planning ahead, this one is about careful records until the balance matches exactly."
+        },
+        "calm": {
+          "id": "Salah hitung itu biasa; yang penting kamu senang mencari letak salahnya.",
+          "en": "Miscounting happens; what counts is that you like tracking down where it went wrong."
+        },
+        "icon": "notebook-pen",
+        "w": {
+          "structured": 3,
+          "quantitative": 2
+        },
+        "to": {
+          "bidang": {
+            "E3": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Kenapa telat bayar akhir bulan?",
+          "en": "Why late payments at month-end?"
+        },
+        "full": {
+          "id": "Mencari tahu kenapa banyak teman telat bayar kas setiap akhir bulan",
+          "en": "Figure out why so many classmates pay late at the end of each month"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada alasan di balik kebiasaan orang memakai uangnya.",
+          "en": "You're curious about the reasons behind how people use their money."
+        },
+        "ex": {
+          "id": "Kamu memperhatikan teman lebih lancar bayar di awal bulan, lalu menebak sebabnya.",
+          "en": "You notice friends pay more easily early in the month and try to work out why."
+        },
+        "note": {
+          "id": "Yang membedakan pilihan ini adalah rasa penasaran pada alasan orang memakai uang, bukan mengurus uangnya.",
+          "en": "What sets this apart is curiosity about why people handle money as they do, rather than managing the money."
+        },
+        "calm": {
+          "id": "Tebakanmu tidak harus benar; rasa penasaranmu sudah berharga.",
+          "en": "Your guess doesn't have to be right; your curiosity is already valuable."
+        },
+        "icon": "search",
+        "w": {
+          "analytical": 3,
+          "curiosity": 2
+        },
+        "to": {
+          "bidang": {
+            "E1": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Merancang jalan-jalan kelas",
+          "en": "Planning the class outing"
+        },
+        "full": {
+          "id": "Memilih tujuan jalan-jalan akhir tahun dan menyusun acaranya supaya semua senang",
+          "en": "Choose where to go for the end-of-year outing and plan the day so everyone enjoys it"
+        },
+        "mean": {
+          "id": "Kamu senang membayangkan pengalaman yang menyenangkan bagi banyak orang di sebuah tempat.",
+          "en": "You enjoy picturing a good experience for a group of people at a place."
+        },
+        "ex": {
+          "id": "Kamu yang paling semangat mencari tempat seru dan menyusun urutan kegiatannya.",
+          "en": "You're the most eager to find a fun spot and set the order of activities."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke merancang pengalaman yang menyenangkan bagi rombongan daripada mengurus uang kas.",
+          "en": "This leans toward designing a fun experience for the group rather than handling the class fund."
+        },
+        "calm": {
+          "id": "Tempat dekat rumah pun bisa jadi tujuan seru kalau dirancang dengan baik.",
+          "en": "Even a place near home can be a great trip if it is planned well."
+        },
+        "icon": "map",
+        "w": {
+          "creative": 2,
+          "structured": 2,
+          "social": 1
+        },
+        "to": {
+          "bidang": {
+            "E4": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Pengumuman kas yang jelas",
+          "en": "Clear fund announcements"
+        },
+        "full": {
+          "id": "Menulis pengumuman kas di grup WhatsApp kelas yang jelas, sopan, dan enak dibaca",
+          "en": "Write fund updates for the class WhatsApp group that are clear, polite and easy to read"
+        },
+        "mean": {
+          "id": "Kamu senang memilih kata yang tepat supaya pesan diterima dengan baik.",
+          "en": "You like choosing the right words so a message lands well."
+        },
+        "ex": {
+          "id": "Kamu menulis ulang pesan tagihan supaya tidak terdengar galak.",
+          "en": "You rewrite a payment reminder so it doesn't sound harsh."
+        },
+        "note": {
+          "id": "Kuncinya ada di cara menyampaikan pesan: kata-kata yang jelas dan sopan, bukan hitungan atau rencananya.",
+          "en": "The key here is how the message comes across: clear, polite wording, not the sums or the plan."
+        },
+        "calm": {
+          "id": "Kalimatmu bisa terus diperbaiki, yang penting kamu menikmatinya.",
+          "en": "Your sentences can always be improved; what matters is that you enjoy it."
+        },
+        "icon": "message-circle",
+        "w": {
+          "communication": 3,
+          "social": 1
+        },
+        "to": {
+          "rumpun": {
+            "H": 2
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Menyimpan kas dengan aman",
+          "en": "Keeping the fund safe"
+        },
+        "full": {
+          "id": "Menimbang apakah kas lebih aman di kaleng, dititipkan ke wali kelas, atau ditabung",
+          "en": "Weigh whether the fund is safer in the tin, with the homeroom teacher, or in a savings account"
+        },
+        "mean": {
+          "id": "Kamu suka memikirkan cara menjaga dan mengembangkan uang supaya tidak hilang dan tetap cukup.",
+          "en": "You like thinking about how to protect and grow money so it doesn't vanish and stays enough."
+        },
+        "ex": {
+          "id": "Kamu membandingkan untung-rugi tiap tempat menyimpan uang sebelum memutuskan.",
+          "en": "You compare the pros and cons of each place to keep money before deciding."
+        },
+        "note": {
+          "id": "Kartu ini menimbang tempat menyimpan uang dari sisi aman dan untung-rugi, bukan mencatat atau membelanjakannya.",
+          "en": "This card weighs where money is safest and most useful, not how it is recorded or spent."
+        },
+        "calm": {
+          "id": "Tidak ada pilihan yang sempurna; menimbangnya dengan tenang itu yang penting.",
+          "en": "No option is perfect; weighing them calmly is what counts."
+        },
+        "icon": "piggy-bank",
+        "w": {
+          "analytical": 2,
+          "quantitative": 2,
+          "reflective": 1
+        },
+        "to": {
+          "bidang": {
+            "E3": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Harga fotokopi kok naik?",
+          "en": "Why do photocopies cost more?"
+        },
+        "full": {
+          "id": "Mencari tahu kenapa harga fotokopi dan kertas di dekat sekolah naik sejak bulan lalu",
+          "en": "Find out why photocopy and paper prices near school have gone up since last month"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada sebab naik-turunnya harga barang yang dipakai banyak orang.",
+          "en": "You're drawn to why the prices of everyday things go up and down."
+        },
+        "ex": {
+          "id": "Kamu bertanya ke penjual dan membandingkan harga di beberapa toko.",
+          "en": "You ask the seller and compare prices at a few shops."
+        },
+        "note": {
+          "id": "Sorotannya keluar kelas: perubahan harga di sekitar sekolah dan apa penyebabnya.",
+          "en": "The spotlight moves outside the class: price changes around the school and what causes them."
+        },
+        "calm": {
+          "id": "Pertanyaan sederhana soal harga bisa membuka banyak hal menarik.",
+          "en": "A simple question about prices can open up a lot."
+        },
+        "icon": "trending-up",
+        "w": {
+          "curiosity": 3,
+          "analytical": 2
+        },
+        "to": {
+          "bidang": {
+            "E1": 3
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Bikin teman semangat bayar",
+          "en": "Getting friends keen to pay"
+        },
+        "full": {
+          "id": "Mencari cara seru agar teman-teman mau membayar kas tepat waktu tanpa merasa ditagih",
+          "en": "Find a fun way to get classmates paying on time without feeling chased"
+        },
+        "mean": {
+          "id": "Kamu senang menggerakkan orang lewat ide dan cara yang membuat mereka mau ikut.",
+          "en": "You enjoy moving people with ideas and approaches that make them want to join in."
+        },
+        "ex": {
+          "id": "Kamu membuat papan tantangan: kelompok yang lunas duluan dapat hadiah kecil.",
+          "en": "You set up a challenge board where the first group to pay in full gets a small prize."
+        },
+        "note": {
+          "id": "Berbeda dengan menagih, inti kartu ini adalah mencari cara yang membuat orang mau bergerak dengan senang hati.",
+          "en": "Rather than chasing payments, this card is about finding ways that make people happy to act."
+        },
+        "calm": {
+          "id": "Kalau satu cara belum berhasil, kamu bisa mencoba cara lain.",
+          "en": "If one approach doesn't work, you can try another."
+        },
+        "icon": "users",
+        "w": {
+          "initiative": 2,
+          "social": 2,
+          "leadership": 1
+        },
+        "to": {
+          "bidang": {
+            "E2": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "M-E-2",
+    "stage": "mid",
+    "rumpun": "E",
+    "bidang": null,
+    "q": {
+      "id": "Kelasmu membuka stan makanan di bazar sekolah. Pengunjungnya siswa, guru, dan orang tua dari berbagai sekolah. Bagian mana yang paling seru kamu kerjakan?",
+      "en": "Your class runs a food stall at the school bazaar. Visitors include students, teachers and parents from several schools. Which part would be the most fun for you?"
+    },
+    "img": {
+      "scene": "Bazar di lapangan sekolah dengan tenda dan meja makanan; siswa melayani pengunjung.",
+      "prompt": "A school bazaar on an Indonesian schoolyard with small tents and tables of snacks. Teenage students serve visiting parents and students; some girls wear hijab; a mix of school uniforms and casual clothes."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Hitung modal dan untung",
+          "en": "Costs and profit"
+        },
+        "full": {
+          "id": "Menghitung modal, uang masuk, dan untung bersih stan kalian di akhir hari",
+          "en": "Work out the stall's costs, takings and net profit at the end of the day"
+        },
+        "mean": {
+          "id": "Kamu senang tahu dengan pasti apakah sebuah usaha untung atau rugi.",
+          "en": "You like knowing exactly whether a venture made or lost money."
+        },
+        "ex": {
+          "id": "Kamu menyimpan semua nota belanja bahan supaya hitungannya lengkap.",
+          "en": "You keep every receipt for ingredients so the sums are complete."
+        },
+        "note": {
+          "id": "Titik beratnya ada pada angka akhir: modal, pemasukan, dan untung bersih setelah bazar selesai.",
+          "en": "The weight is on the final numbers: costs, takings and net profit once the bazaar is over."
+        },
+        "calm": {
+          "id": "Hasil hitunganmu membantu kelas belajar untuk bazar berikutnya.",
+          "en": "Your numbers help the class do better at the next bazaar."
+        },
+        "icon": "calculator",
+        "w": {
+          "quantitative": 3,
+          "structured": 2
+        },
+        "to": {
+          "bidang": {
+            "E3": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Tata stan dan giliran jaga",
+          "en": "Stall layout and shifts"
+        },
+        "full": {
+          "id": "Mengatur tata letak stan dan jadwal siapa berjaga, memasak, dan melayani",
+          "en": "Arrange the stall layout and a rota for who keeps watch, cooks and serves"
+        },
+        "mean": {
+          "id": "Kamu senang membuat kerja tim berjalan lancar dan tidak ada yang kebingungan.",
+          "en": "You like making teamwork run smoothly so no one is confused."
+        },
+        "ex": {
+          "id": "Kamu membuat jadwal jaga yang adil dan menempelnya di tiang tenda.",
+          "en": "You make a fair rota and tape it to the tent pole."
+        },
+        "note": {
+          "id": "Pilihan ini soal menata orang dan tempat supaya stan berjalan lancar, bukan soal menarik pembeli.",
+          "en": "This is about arranging people and space so the stall runs smoothly, not about drawing customers in."
+        },
+        "calm": {
+          "id": "Jadwal yang belum pas bisa diubah di tengah jalan, dan itu wajar.",
+          "en": "A rota that doesn't fit can be changed midway, and that's normal."
+        },
+        "icon": "clipboard-list",
+        "w": {
+          "structured": 2,
+          "leadership": 2,
+          "collaboration": 1
+        },
+        "to": {
+          "bidang": {
+            "E2": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Kenapa stan sebelah lebih ramai?",
+          "en": "Why is the next stall busier?"
+        },
+        "full": {
+          "id": "Mengamati kenapa ada stan yang ramai dan ada yang sepi, padahal jualannya mirip",
+          "en": "Watch why some stalls are packed and others quiet even though they sell similar things"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada cara orang memilih ketika membeli sesuatu.",
+          "en": "You're curious about how people choose when they buy something."
+        },
+        "ex": {
+          "id": "Kamu memperhatikan harga yang beda sedikit saja bisa membuat antrean pindah.",
+          "en": "You notice a small price difference can make a queue move to another stall."
+        },
+        "note": {
+          "id": "Yang dicari di sini adalah pola di seluruh bazar, yaitu kenapa pembeli memilih stan tertentu, bukan mengurus stan sendiri.",
+          "en": "What you are after here is the pattern across the bazaar, why buyers pick certain stalls, not running your own."
+        },
+        "calm": {
+          "id": "Pengamatan kecil di bazar bisa jadi awal pertanyaan besar.",
+          "en": "A small observation at a bazaar can start a big question."
+        },
+        "icon": "eye",
+        "w": {
+          "analytical": 3,
+          "curiosity": 2
+        },
+        "to": {
+          "bidang": {
+            "E1": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Menyambut tamu sekolah lain",
+          "en": "Welcoming visiting guests"
+        },
+        "full": {
+          "id": "Menyambut tamu dari sekolah lain, menunjukkan arah, dan memastikan mereka betah",
+          "en": "Greet guests from other schools, point the way and make sure they feel at home"
+        },
+        "mean": {
+          "id": "Kamu senang membuat orang yang baru datang merasa diterima dan nyaman.",
+          "en": "You enjoy making newcomers feel welcome and comfortable."
+        },
+        "ex": {
+          "id": "Kamu menawari orang tua yang kebingungan tempat duduk dan segelas air.",
+          "en": "You offer a confused parent a seat and a glass of water."
+        },
+        "note": {
+          "id": "Fokusnya pada pengunjung sebagai tamu: menyambut, menunjukkan jalan, dan membuat mereka betah, bukan menjual.",
+          "en": "The focus is on visitors as guests: welcoming them, showing the way and making them comfortable, not selling."
+        },
+        "calm": {
+          "id": "Senyum dan perhatian kecil sering paling diingat tamu.",
+          "en": "Guests often remember a smile and small kindnesses most."
+        },
+        "icon": "concierge-bell",
+        "w": {
+          "social": 3,
+          "communication": 1
+        },
+        "to": {
+          "bidang": {
+            "E4": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Promo biar orang mampir",
+          "en": "A deal to draw people in"
+        },
+        "full": {
+          "id": "Memikirkan promo dan cara menawarkan makanan supaya orang yang lewat mau mampir",
+          "en": "Come up with deals and ways of offering the food so passers-by stop in"
+        },
+        "mean": {
+          "id": "Kamu senang mencari cara supaya sesuatu yang kamu tawarkan dilirik orang.",
+          "en": "You like finding ways to get people to notice what you offer."
+        },
+        "ex": {
+          "id": "Kamu mengusulkan paket beli dua lebih hemat dan menyapa pembeli dengan ramah.",
+          "en": "You suggest a two-for-less deal and greet buyers warmly."
+        },
+        "note": {
+          "id": "Berbeda dengan melayani tamu, kartu ini soal menarik perhatian orang yang belum berniat mampir.",
+          "en": "Unlike looking after guests, this card is about catching the eye of people who were not planning to stop."
+        },
+        "calm": {
+          "id": "Promo yang gagal pun memberi pelajaran soal pembeli.",
+          "en": "Even a deal that flops teaches you about buyers."
+        },
+        "icon": "megaphone",
+        "w": {
+          "initiative": 2,
+          "creative": 2,
+          "communication": 1
+        },
+        "to": {
+          "bidang": {
+            "E2": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Sisihkan untung untuk nanti",
+          "en": "Setting profit aside"
+        },
+        "full": {
+          "id": "Memutuskan berapa untung yang masuk kas dan berapa jadi modal bazar berikutnya",
+          "en": "Decide how much profit goes into the class fund and how much funds the next bazaar"
+        },
+        "mean": {
+          "id": "Kamu senang merencanakan uang untuk masa depan, bukan hanya untuk hari ini.",
+          "en": "You like planning money for later, not just for today."
+        },
+        "ex": {
+          "id": "Kamu mengusulkan sebagian untung disimpan supaya bazar tahun depan tidak perlu iuran lagi.",
+          "en": "You suggest saving part of the profit so next year's bazaar needs no extra collection."
+        },
+        "note": {
+          "id": "Kuncinya adalah keputusan ke depan: berapa yang disimpan dan berapa yang diputar lagi jadi modal.",
+          "en": "The key is a forward-looking decision: how much to keep and how much to put back in as capital."
+        },
+        "calm": {
+          "id": "Keputusan soal uang bisa didiskusikan bersama, kamu tidak sendirian.",
+          "en": "Money decisions can be talked through together; you're not alone."
+        },
+        "icon": "coins",
+        "w": {
+          "quantitative": 2,
+          "reflective": 2,
+          "structured": 1
+        },
+        "to": {
+          "bidang": {
+            "E3": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Bazar jadi tempat seru",
+          "en": "Making the bazaar a fun outing"
+        },
+        "full": {
+          "id": "Merancang bazar sebagai tempat seru dikunjungi: alur jalan, pojok istirahat, dan papan petunjuk",
+          "en": "Design the bazaar as a fun place to visit: the walking route, rest spots and signposts"
+        },
+        "mean": {
+          "id": "Kamu senang memikirkan pengalaman pengunjung dari datang sampai pulang.",
+          "en": "You like thinking through a visitor's experience from arrival to leaving."
+        },
+        "ex": {
+          "id": "Kamu menggambar denah supaya pengunjung tidak berdesakan di satu sudut.",
+          "en": "You sketch a layout so visitors don't crowd into one corner."
+        },
+        "note": {
+          "id": "Pilihan ini memandang bazar sebagai tempat yang dikunjungi, jadi yang dirancang adalah alur dan kenyamanan seluruh area.",
+          "en": "This sees the bazaar as a place to visit, so you design the flow and comfort of the whole area."
+        },
+        "calm": {
+          "id": "Kunjungan yang nyaman berawal dari rancangan kecil.",
+          "en": "A comfortable visit starts with small bits of planning."
+        },
+        "icon": "map-pin",
+        "w": {
+          "systems": 2,
+          "social": 2,
+          "spatial": 1
+        },
+        "to": {
+          "bidang": {
+            "E4": 3
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Formulir pesanan otomatis",
+          "en": "An automatic order form"
+        },
+        "full": {
+          "id": "Membuat formulir pesanan daring dan tabel yang otomatis menjumlah pesanan",
+          "en": "Make an online order form and a sheet that adds up orders automatically"
+        },
+        "mean": {
+          "id": "Kamu senang membuat alat digital yang membuat pekerjaan lebih cepat.",
+          "en": "You enjoy building digital tools that speed up the work."
+        },
+        "ex": {
+          "id": "Kamu mengutak-atik formulir sampai pesanan langsung masuk ke tabel.",
+          "en": "You tinker with a form until orders flow straight into a sheet."
+        },
+        "note": {
+          "id": "Bedanya, kartu ini menyelesaikan masalah lewat alat digital yang bekerja otomatis, bukan lewat orang.",
+          "en": "The difference: this card solves the problem with a digital tool that works automatically, not with people."
+        },
+        "calm": {
+          "id": "Kalau formulirnya error, memperbaikinya justru bagian serunya.",
+          "en": "If the form breaks, fixing it is the fun part."
+        },
+        "icon": "file-spreadsheet",
+        "w": {
+          "systems": 3,
+          "problem_solving": 2
+        },
+        "to": {
+          "rumpun": {
+            "T": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "M-E-3",
+    "stage": "mid",
+    "rumpun": "E",
+    "bidang": null,
+    "q": {
+      "id": "Angkatanmu merencanakan study tour dua hari ke kota lain, dan kamu masuk panitia. Bagian mana yang paling ingin kamu kerjakan?",
+      "en": "Your year group is planning a two-day study trip to another town, and you're on the committee. Which part would you most like to work on?"
+    },
+    "img": {
+      "scene": "Rapat panitia di kelas; peta kertas, buku catatan, dan HP di atas meja.",
+      "prompt": "A small group of Indonesian high school students sit around desks in a classroom with a paper map, notebooks and a phone, planning a trip; some girls wear hijab; grey-and-white uniforms."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Menyusun rute dua hari",
+          "en": "Mapping out the two days"
+        },
+        "full": {
+          "id": "Menyusun rute dan urutan tempat yang dikunjungi supaya dua hari terasa seru dan tidak terburu-buru",
+          "en": "Plan the route and order of stops so the two days feel fun and unhurried"
+        },
+        "mean": {
+          "id": "Kamu senang merancang perjalanan yang meninggalkan kesan baik.",
+          "en": "You like designing trips that leave good memories."
+        },
+        "ex": {
+          "id": "Kamu membandingkan beberapa tempat dan memilih yang paling cocok untuk angkatanmu.",
+          "en": "You compare several places and pick the ones that best suit your year group."
+        },
+        "note": {
+          "id": "Fokus opsi ini ada pada alur perjalanan: urutan tempat dan waktu supaya dua hari terasa pas.",
+          "en": "This option centres on the flow of the trip: the order of places and the timing so two days feel right."
+        },
+        "calm": {
+          "id": "Rute yang bagus lahir dari beberapa kali coretan.",
+          "en": "A good route comes out of a few rough drafts."
+        },
+        "icon": "route",
+        "w": {
+          "structured": 2,
+          "creative": 2
+        },
+        "to": {
+          "bidang": {
+            "E4": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Memastikan semua nyaman",
+          "en": "Making sure everyone's comfortable"
+        },
+        "full": {
+          "id": "Memastikan tempat menginap, makan, dan istirahat rombongan bersih, cukup, dan nyaman",
+          "en": "Make sure the group's lodging, meals and rest stops are clean, sufficient and comfortable"
+        },
+        "mean": {
+          "id": "Kamu senang merawat kenyamanan orang lain sampai hal-hal kecil.",
+          "en": "You enjoy looking after others' comfort down to the small details."
+        },
+        "ex": {
+          "id": "Kamu mengecek apakah ada teman yang butuh makanan khusus atau kamar dekat tangga.",
+          "en": "You check whether anyone needs special food or a room near the stairs."
+        },
+        "note": {
+          "id": "Berbeda dengan menyusun rute, kartu ini mengurus kenyamanan saat rombongan berhenti: tidur, makan, dan istirahat.",
+          "en": "Unlike planning the route, this card looks after comfort when the group stops: sleep, meals and rest."
+        },
+        "calm": {
+          "id": "Perhatian kecilmu bisa membuat perjalanan terasa jauh lebih menyenangkan.",
+          "en": "Your small attentions can make the whole trip feel much better."
+        },
+        "icon": "bed-double",
+        "w": {
+          "social": 3,
+          "structured": 1
+        },
+        "to": {
+          "bidang": {
+            "E4": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Biaya per orang",
+          "en": "Cost per person"
+        },
+        "full": {
+          "id": "Menghitung biaya per orang, mencatat iuran yang masuk, dan menjaga agar dananya cukup",
+          "en": "Work out the cost per person, log the payments coming in and keep the budget on track"
+        },
+        "mean": {
+          "id": "Kamu senang memastikan uang bersama terkumpul, tercatat, dan tidak kurang.",
+          "en": "You like making sure shared money is collected, recorded and never short."
+        },
+        "ex": {
+          "id": "Kamu membuat tabel siapa sudah bayar dan sisa dana untuk tiap kebutuhan.",
+          "en": "You keep a table of who has paid and what's left for each need."
+        },
+        "note": {
+          "id": "Yang dipegang di sini adalah sisi uangnya: biaya per orang, iuran yang masuk, dan sisa dana.",
+          "en": "Here you hold the money side: cost per person, payments received and what is left."
+        },
+        "calm": {
+          "id": "Selisih kecil bisa dicari bersama, itu bagian dari prosesnya.",
+          "en": "Small gaps can be traced together; that's part of the process."
+        },
+        "icon": "wallet",
+        "w": {
+          "structured": 3,
+          "quantitative": 2
+        },
+        "to": {
+          "bidang": {
+            "E3": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Membagi tugas panitia",
+          "en": "Dividing committee jobs"
+        },
+        "full": {
+          "id": "Membagi tugas panitia, menetapkan tenggat, dan mengecek semuanya berjalan sesuai rencana",
+          "en": "Split up committee jobs, set deadlines and check everything goes to plan"
+        },
+        "mean": {
+          "id": "Kamu senang menyatukan banyak orang supaya bergerak ke tujuan yang sama.",
+          "en": "You enjoy getting many people moving toward the same goal."
+        },
+        "ex": {
+          "id": "Kamu mengadakan rapat singkat tiap minggu untuk melihat kemajuan tiap seksi.",
+          "en": "You hold a short weekly check-in to see how each team is doing."
+        },
+        "note": {
+          "id": "Kunci pilihan ini adalah menggerakkan tim panitia dan menjaga tenggat, bukan mengerjakan satu bagian sendiri.",
+          "en": "The key is keeping the committee moving and on deadline, not doing one part yourself."
+        },
+        "calm": {
+          "id": "Rencana yang meleset bisa disusun ulang bersama tim.",
+          "en": "A plan that slips can be reworked with the team."
+        },
+        "icon": "list-checks",
+        "w": {
+          "leadership": 3,
+          "structured": 2
+        },
+        "to": {
+          "bidang": {
+            "E2": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Kenapa tiket mahal saat libur?",
+          "en": "Why are fares higher in holidays?"
+        },
+        "full": {
+          "id": "Mencari tahu kenapa harga tiket dan penginapan melonjak saat musim libur",
+          "en": "Find out why ticket and lodging prices jump during the holidays"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada hubungan antara banyaknya pembeli dan harga barang.",
+          "en": "You're curious about how the number of buyers affects prices."
+        },
+        "ex": {
+          "id": "Kamu membandingkan harga tiket bus di hari biasa dan menjelang libur panjang.",
+          "en": "You compare bus fares on a normal day and just before a long holiday."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke memahami pola harga yang berubah mengikuti musim daripada mengatur perjalanannya.",
+          "en": "This leans toward understanding how prices shift with the season rather than organising the trip."
+        },
+        "calm": {
+          "id": "Pertanyaan sehari-hari seperti ini adalah awal yang bagus.",
+          "en": "Everyday questions like this are a great start."
+        },
+        "icon": "ticket",
+        "w": {
+          "analytical": 3,
+          "quantitative": 1,
+          "curiosity": 1
+        },
+        "to": {
+          "bidang": {
+            "E1": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Dampak rombongan bagi warga",
+          "en": "What visitors mean for locals"
+        },
+        "full": {
+          "id": "Memikirkan apakah rombongan seperti kalian ikut menambah penghasilan warga di sekitar tempat wisata",
+          "en": "Think about whether groups like yours actually raise the income of people living near the sights"
+        },
+        "mean": {
+          "id": "Kamu tertarik melihat bagaimana uang berpindah dan siapa yang ikut merasakannya.",
+          "en": "You're interested in how money moves around and who ends up feeling it."
+        },
+        "ex": {
+          "id": "Kamu bertanya ke pedagang kecil apakah jualannya lebih laris saat musim study tour.",
+          "en": "You ask a small vendor whether sales pick up during school-trip season."
+        },
+        "note": {
+          "id": "Sorotannya pada dampak kunjungan bagi warga setempat, bukan pada kenyamanan rombonganmu sendiri.",
+          "en": "The spotlight is on what the visit means for local people, not on your own group's comfort."
+        },
+        "calm": {
+          "id": "Rasa penasaranmu pada keadaan orang lain itu berharga.",
+          "en": "Your curiosity about how others are doing is valuable."
+        },
+        "icon": "store",
+        "w": {
+          "reflective": 2,
+          "analytical": 2,
+          "systems": 1
+        },
+        "to": {
+          "bidang": {
+            "E1": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Olah hasil polling kelas",
+          "en": "Crunching the class poll"
+        },
+        "full": {
+          "id": "Mengolah hasil polling tujuan wisata jadi grafik supaya terlihat pilihan terbanyak",
+          "en": "Turn the destination poll results into a chart so the top choice is clear"
+        },
+        "mean": {
+          "id": "Kamu senang membaca kumpulan jawaban dan menemukan polanya.",
+          "en": "You like reading a pile of answers and finding the pattern."
+        },
+        "ex": {
+          "id": "Kamu menghitung suara tiap pilihan dan menampilkannya dalam diagram batang.",
+          "en": "You tally the votes and show them as a bar chart."
+        },
+        "note": {
+          "id": "Yang membedakan kartu ini adalah mengubah suara teman-teman jadi angka dan gambar yang mudah dibaca.",
+          "en": "What sets this apart is turning classmates' votes into numbers and a picture that is easy to read."
+        },
+        "calm": {
+          "id": "Grafik sederhana sudah membantu semua orang memutuskan.",
+          "en": "A simple chart already helps everyone decide."
+        },
+        "icon": "chart-column",
+        "w": {
+          "quantitative": 3,
+          "analytical": 2
+        },
+        "to": {
+          "rumpun": {
+            "S": 2
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Cerita di balik tempat tujuan",
+          "en": "The story behind the place"
+        },
+        "full": {
+          "id": "Mencari cerita sejarah dan budaya tempat tujuan untuk dibagikan selama perjalanan",
+          "en": "Dig up the history and culture of the destination to share on the journey"
+        },
+        "mean": {
+          "id": "Kamu senang menggali makna dan kisah di balik sebuah tempat.",
+          "en": "You enjoy digging into the meaning and stories behind a place."
+        },
+        "ex": {
+          "id": "Kamu membaca asal-usul nama kota itu lalu menceritakannya di bus.",
+          "en": "You read about where the town's name comes from and share it on the bus."
+        },
+        "note": {
+          "id": "Inti kartu ini adalah cerita masa lalu sebuah tempat, bukan urusan teknis perjalanannya.",
+          "en": "At its heart is the story of a place's past, not the practical side of the trip."
+        },
+        "calm": {
+          "id": "Cerita kecil sering membuat perjalanan lebih berkesan.",
+          "en": "Small stories often make a trip more memorable."
+        },
+        "icon": "scroll-text",
+        "w": {
+          "curiosity": 2,
+          "reflective": 2,
+          "communication": 1
+        },
+        "to": {
+          "rumpun": {
+            "H": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "M-E-4",
+    "stage": "mid",
+    "rumpun": "E",
+    "bidang": null,
+    "q": {
+      "id": "Kamu membantu di warung makan keluarga atau tetangga di pinggir jalan yang ramai pengunjung saat libur. Bagian mana yang paling seru buatmu?",
+      "en": "You help out at a family member's or neighbour's roadside eatery that fills up with travellers during the holidays. Which part is the most fun for you?"
+    },
+    "img": {
+      "scene": "Warung makan sederhana di pinggir jalan yang ramai; remaja membantu melayani dan mencatat.",
+      "prompt": "A simple roadside eatery in Indonesia busy with holiday travellers. A teenager serves a table while another stands by the counter with a notebook; one girl wears hijab; casual clothes."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Kenapa kampung ini lebih maju?",
+          "en": "Why some villages do better"
+        },
+        "full": {
+          "id": "Mencari tahu kenapa kampung di pinggir jalan ramai lebih cepat maju daripada kampung yang jauh dari jalan",
+          "en": "Work out why villages on a busy road get ahead faster than villages far from it"
+        },
+        "mean": {
+          "id": "Kamu penasaran kenapa kesempatan dan penghasilan tidak sama di setiap tempat.",
+          "en": "You're curious why opportunities and income differ from place to place."
+        },
+        "ex": {
+          "id": "Kamu membandingkan jumlah warung dan lapangan kerja di kampungmu dengan kampung di balik bukit.",
+          "en": "You compare the number of shops and jobs in your village with a village over the hill."
+        },
+        "note": {
+          "id": "Kartu ini melihat lebih jauh dari warung: kenapa satu tempat bisa lebih cepat maju daripada tempat lain.",
+          "en": "This card looks beyond the stall: why one place can get ahead faster than another."
+        },
+        "calm": {
+          "id": "Tebakanmu boleh meleset; mencoba memahami itu yang seru.",
+          "en": "Your guesses can miss; trying to understand is the fun part."
+        },
+        "icon": "map",
+        "w": {
+          "analytical": 3,
+          "curiosity": 2
+        },
+        "to": {
+          "bidang": {
+            "E1": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Atur stok dan pembagian kerja",
+          "en": "Stock and shifts"
+        },
+        "full": {
+          "id": "Mengatur stok bahan dan pembagian kerja supaya warung tetap lancar walau sedang ramai",
+          "en": "Manage ingredient stock and who does what so the eatery keeps running when it's busy"
+        },
+        "mean": {
+          "id": "Kamu senang membuat sebuah usaha berjalan rapi dari hari ke hari.",
+          "en": "You like keeping a business running smoothly day to day."
+        },
+        "ex": {
+          "id": "Kamu membuat daftar belanja sebelum libur panjang supaya bahan tidak habis.",
+          "en": "You draw up a shopping list before the long holiday so nothing runs out."
+        },
+        "note": {
+          "id": "Fokusnya pada kelancaran kerja di balik layar: bahan cukup dan setiap orang tahu tugasnya.",
+          "en": "The focus is on smooth work behind the scenes: enough supplies and everyone knowing their job."
+        },
+        "calm": {
+          "id": "Kehabisan bahan sesekali itu wajar, kamu bisa belajar darinya.",
+          "en": "Running out now and then is normal; you can learn from it."
+        },
+        "icon": "package",
+        "w": {
+          "structured": 2,
+          "systems": 2,
+          "leadership": 1
+        },
+        "to": {
+          "bidang": {
+            "E2": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Tamu pulang dengan senang",
+          "en": "Guests leave happy"
+        },
+        "full": {
+          "id": "Melayani tamu yang mampir dengan ramah sampai mereka ingin kembali lagi lain kali",
+          "en": "Serve passing guests so warmly that they want to come back next time"
+        },
+        "mean": {
+          "id": "Kamu senang membuat orang merasa diperhatikan saat mereka singgah.",
+          "en": "You enjoy making people feel looked after when they stop by."
+        },
+        "ex": {
+          "id": "Kamu ingat tamu langganan yang suka teh tidak terlalu manis.",
+          "en": "You remember the regular who likes their tea not too sweet."
+        },
+        "note": {
+          "id": "Berbeda dengan mengurus stok, pilihan ini soal hubungan langsung dengan tamu sampai mereka ingin kembali.",
+          "en": "Unlike handling stock, this is about direct contact with guests until they want to come back."
+        },
+        "calm": {
+          "id": "Pelayanan yang hangat bisa dipelajari sedikit demi sedikit.",
+          "en": "Warm service can be learned bit by bit."
+        },
+        "icon": "coffee",
+        "w": {
+          "social": 3,
+          "communication": 2
+        },
+        "to": {
+          "bidang": {
+            "E4": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Catat uang masuk dan keluar",
+          "en": "Tracking money in and out"
+        },
+        "full": {
+          "id": "Mencatat uang masuk dan belanja harian supaya tahu warung untung berapa tiap minggu",
+          "en": "Record daily takings and spending so you know the weekly profit"
+        },
+        "mean": {
+          "id": "Kamu senang melihat angka yang jelas tentang keadaan sebuah usaha.",
+          "en": "You like seeing clear numbers on how a business is doing."
+        },
+        "ex": {
+          "id": "Kamu memisahkan uang belanja dan uang hasil jualan di dua amplop.",
+          "en": "You keep shopping money and sales money in two separate envelopes."
+        },
+        "note": {
+          "id": "Yang dicari di sini adalah gambaran jelas untung-rugi lewat catatan harian yang rapi.",
+          "en": "What you are after is a clear picture of profit and loss through tidy daily records."
+        },
+        "calm": {
+          "id": "Catatan yang belum sempurna tetap lebih baik daripada tidak ada.",
+          "en": "Imperfect records are still better than none."
+        },
+        "icon": "receipt",
+        "w": {
+          "structured": 3,
+          "quantitative": 2
+        },
+        "to": {
+          "bidang": {
+            "E3": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Info jalan-jalan untuk tamu",
+          "en": "Local tips for travellers"
+        },
+        "full": {
+          "id": "Memberi tahu tamu tempat menarik di sekitar dan menjadikan warung tempat singgah favorit",
+          "en": "Tell travellers about nearby sights and make the eatery a favourite stop"
+        },
+        "mean": {
+          "id": "Kamu senang mengenalkan daerahmu dan membuat pendatang ingin menjelajah.",
+          "en": "You like showing off your area and making visitors want to explore."
+        },
+        "ex": {
+          "id": "Kamu menempel peta kecil berisi air terjun dan pasar terdekat di dinding warung.",
+          "en": "You pin a small map of the nearest waterfall and market on the eatery wall."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke menghubungkan warung dengan tempat menarik di sekitarnya daripada melayani di dalam warung.",
+          "en": "This leans toward linking the stall with interesting places nearby rather than serving inside it."
+        },
+        "calm": {
+          "id": "Saran sederhana darimu bisa membuat hari seseorang lebih baik.",
+          "en": "A simple tip from you can make someone's day."
+        },
+        "icon": "compass",
+        "w": {
+          "communication": 2,
+          "social": 2,
+          "initiative": 1
+        },
+        "to": {
+          "bidang": {
+            "E4": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Menu baru untuk libur panjang",
+          "en": "A new menu for the holidays"
+        },
+        "full": {
+          "id": "Mengusulkan menu atau paket baru untuk musim libur lalu melihat apakah pembeli suka",
+          "en": "Suggest a new dish or set meal for the holiday season and see if customers like it"
+        },
+        "mean": {
+          "id": "Kamu senang mencoba ide baru untuk menarik lebih banyak pembeli.",
+          "en": "You like trying new ideas to attract more customers."
+        },
+        "ex": {
+          "id": "Kamu mengusulkan paket nasi dan minum untuk keluarga yang lewat.",
+          "en": "You suggest a rice-and-drink bundle for families passing through."
+        },
+        "note": {
+          "id": "Kuncinya adalah mencoba ide jualan baru lalu melihat tanggapan pembeli.",
+          "en": "The key is trying a new selling idea and watching how buyers respond."
+        },
+        "calm": {
+          "id": "Ide yang kurang laku bisa diganti dengan ide berikutnya.",
+          "en": "An idea that doesn't sell can be swapped for the next one."
+        },
+        "icon": "lightbulb",
+        "w": {
+          "initiative": 3,
+          "creative": 2
+        },
+        "to": {
+          "bidang": {
+            "E2": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Warung kecil dan toko besar",
+          "en": "Small eateries, big stores"
+        },
+        "full": {
+          "id": "Memikirkan apa yang terjadi pada warung-warung kecil kalau ada toko besar baru di dekatnya",
+          "en": "Think about what happens to small eateries when a big new store opens nearby"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada dampak perubahan besar terhadap usaha kecil dan warga.",
+          "en": "You're interested in how big changes affect small businesses and residents."
+        },
+        "ex": {
+          "id": "Kamu membandingkan jumlah pembeli warung sebelum dan sesudah toko besar buka.",
+          "en": "You compare customer numbers before and after the big store opened."
+        },
+        "note": {
+          "id": "Sorotannya pada perubahan besar di sekitar warung dan nasib para pedagang kecil, bukan pada satu warung saja.",
+          "en": "The spotlight is on a big change in the area and what it means for small sellers, not on one stall."
+        },
+        "calm": {
+          "id": "Pertanyaanmu menunjukkan kepedulian pada lingkungan sekitar.",
+          "en": "Your question shows you care about your surroundings."
+        },
+        "icon": "building-2",
+        "w": {
+          "reflective": 2,
+          "systems": 2,
+          "analytical": 1
+        },
+        "to": {
+          "bidang": {
+            "E1": 3
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Cari pasokan dari petani",
+          "en": "Sourcing from local farmers"
+        },
+        "full": {
+          "id": "Mencari petani atau peternak terdekat yang bisa memasok sayur, telur, dan ayam segar",
+          "en": "Find nearby farmers who can supply fresh vegetables, eggs and chicken"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada asal bahan makanan dan orang-orang yang menghasilkannya.",
+          "en": "You're interested in where food comes from and the people who produce it."
+        },
+        "ex": {
+          "id": "Kamu ikut ke kebun tetangga dan menanyakan kapan sayurnya siap dipanen.",
+          "en": "You visit a neighbour's plot and ask when the vegetables will be ready."
+        },
+        "note": {
+          "id": "Bedanya, kartu ini menelusuri asal bahan makanan sampai ke kebun dan kandang.",
+          "en": "The difference: this card traces food back to the fields and farms it comes from."
+        },
+        "calm": {
+          "id": "Penasaran pada asal makanan berarti kamu peka pada hubungan antara dapur, pasar, dan kebun.",
+          "en": "Wondering where food comes from shows you notice the links between kitchen, market and farm."
+        },
+        "icon": "sprout",
+        "w": {
+          "curiosity": 2,
+          "social": 1,
+          "systems": 1
+        },
+        "to": {
+          "rumpun": {
+            "P": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "M-E-5",
+    "stage": "mid",
+    "rumpun": "E",
+    "bidang": null,
+    "q": {
+      "id": "Kamu dan dua teman menjual keripik buatan sendiri lewat WhatsApp, dan pesanannya mulai banyak. Bagian mana yang paling ingin kamu urus?",
+      "en": "You and two friends sell homemade crisps over WhatsApp, and orders are picking up. Which part would you most like to take care of?"
+    },
+    "img": {
+      "scene": "Di teras rumah, tiga remaja mengemas keripik ke plastik kecil; HP tergeletak di dekat mereka.",
+      "prompt": "Three Indonesian teenagers on a house porch packing homemade cassava crisps into small plastic bags, a phone on the mat beside them; one girl wears hijab; casual clothes."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Promosi di status dan grup",
+          "en": "Promoting in statuses and groups"
+        },
+        "full": {
+          "id": "Membuat foto, tulisan promosi, dan membalas chat pembeli supaya pesanan terus datang",
+          "en": "Take photos, write promo posts and reply to buyers so orders keep coming"
+        },
+        "mean": {
+          "id": "Kamu senang memikirkan cara agar barang dilirik dan dibeli lewat layar HP.",
+          "en": "You enjoy figuring out how to get things noticed and bought through a phone screen."
+        },
+        "ex": {
+          "id": "Kamu mencoba jam unggah berbeda dan melihat kapan pesanan paling banyak.",
+          "en": "You try posting at different times and watch when the most orders come in."
+        },
+        "note": {
+          "id": "Fokus opsi ini ada pada menarik dan menjaga pembeli lewat unggahan dan obrolan, bukan pada membuat keripiknya.",
+          "en": "This option centres on attracting and keeping buyers through posts and chats, not on making the crisps."
+        },
+        "calm": {
+          "id": "Unggahan yang sepi peminat juga memberi pelajaran.",
+          "en": "Posts that get few responses teach you something too."
+        },
+        "icon": "smartphone",
+        "w": {
+          "creative": 2,
+          "communication": 2,
+          "initiative": 1
+        },
+        "to": {
+          "bidang": {
+            "E2": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Modal, harga, dan untung",
+          "en": "Costs, price and profit"
+        },
+        "full": {
+          "id": "Menghitung modal tiap bungkus lalu menentukan harga jual supaya tetap untung",
+          "en": "Work out the cost of each pack and set a price that still turns a profit"
+        },
+        "mean": {
+          "id": "Kamu senang memastikan setiap rupiah jelas asal dan hasilnya.",
+          "en": "You like making sure every rupiah is accounted for, coming and going."
+        },
+        "ex": {
+          "id": "Kamu menghitung harga singkong, minyak, dan plastik untuk satu bungkus.",
+          "en": "You add up cassava, oil and plastic for one pack."
+        },
+        "note": {
+          "id": "Yang membedakan pilihan ini adalah hitungan biaya per bungkus sebagai dasar menentukan harga.",
+          "en": "What sets this apart is working out the cost per pack as the basis for setting the price."
+        },
+        "calm": {
+          "id": "Harga bisa disesuaikan lagi kalau hitungannya belum pas.",
+          "en": "The price can be adjusted if the numbers aren't right yet."
+        },
+        "icon": "tag",
+        "w": {
+          "quantitative": 3,
+          "analytical": 1
+        },
+        "to": {
+          "bidang": {
+            "E3": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Bagi kerja tim kecil",
+          "en": "Running a small team"
+        },
+        "full": {
+          "id": "Membagi siapa menggoreng, mengemas, dan mengantar supaya pesanan selesai tepat waktu",
+          "en": "Decide who fries, packs and delivers so orders go out on time"
+        },
+        "mean": {
+          "id": "Kamu senang menyusun kerja sama supaya hasilnya lebih banyak dengan tenaga yang sama.",
+          "en": "You like arranging teamwork so you get more done with the same effort."
+        },
+        "ex": {
+          "id": "Kamu membuat jadwal menggoreng tiap Sabtu dan mengantar tiap Minggu.",
+          "en": "You set up frying on Saturdays and deliveries on Sundays."
+        },
+        "note": {
+          "id": "Berbeda dengan promosi, kartu ini mengatur alur kerja dari dapur sampai pesanan terkirim.",
+          "en": "Unlike promotion, this card organises the workflow from the kitchen to delivery."
+        },
+        "calm": {
+          "id": "Pembagian kerja bisa diatur ulang kalau ada yang kewalahan.",
+          "en": "Jobs can be reshuffled if someone gets swamped."
+        },
+        "icon": "handshake",
+        "w": {
+          "collaboration": 2,
+          "structured": 2,
+          "leadership": 1
+        },
+        "to": {
+          "bidang": {
+            "E2": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Pinjam uang atau menabung?",
+          "en": "Borrow or save first?"
+        },
+        "full": {
+          "id": "Menimbang apakah lebih aman meminjam uang untuk beli wajan besar atau menabung dulu",
+          "en": "Weigh whether it's safer to borrow for a big frying pan or save up first"
+        },
+        "mean": {
+          "id": "Kamu senang menimbang risiko dan manfaat sebelum memakai uang.",
+          "en": "You like weighing risks and benefits before spending money."
+        },
+        "ex": {
+          "id": "Kamu menghitung berapa lama menabung kalau tiap minggu menyisihkan sebagian untung.",
+          "en": "You work out how long it takes if you set aside part of the profit each week."
+        },
+        "note": {
+          "id": "Kuncinya adalah menimbang risiko meminjam dibandingkan menunggu sambil menabung.",
+          "en": "The key is weighing the risk of borrowing against waiting and saving up."
+        },
+        "calm": {
+          "id": "Keputusan soal uang bisa dibicarakan dengan orang tua atau guru.",
+          "en": "Money decisions can be talked over with parents or teachers."
+        },
+        "icon": "scale",
+        "w": {
+          "analytical": 2,
+          "reflective": 2,
+          "quantitative": 1
+        },
+        "to": {
+          "bidang": {
+            "E3": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Kalau semua ikut jualan",
+          "en": "When everyone starts selling"
+        },
+        "full": {
+          "id": "Mengamati apa yang terjadi pada para penjual ketika makin banyak teman ikut menjual camilan yang sama",
+          "en": "Watch what happens to sellers when more and more friends start selling the same snack"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada cara pasar bekerja ketika jumlah penjual dan pembeli berubah.",
+          "en": "You're curious about how markets behave when the number of buyers and sellers changes."
+        },
+        "ex": {
+          "id": "Kamu memperhatikan grup kelas penuh tawaran sejak tiga kelas lain ikut berjualan, lalu menebak siapa yang bertahan.",
+          "en": "You notice the class group filling with offers once three other classes join in, and guess who will last."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke memperhatikan nasib semua penjual ketika pasar makin ramai daripada mengurus usahamu sendiri.",
+          "en": "This leans toward what happens to all sellers as the market gets crowded rather than running your own business."
+        },
+        "calm": {
+          "id": "Pengamatanmu sudah langkah awal untuk mengerti hal besar.",
+          "en": "Your observation is already a first step to understanding bigger things."
+        },
+        "icon": "users",
+        "w": {
+          "analytical": 3,
+          "systems": 2
+        },
+        "to": {
+          "bidang": {
+            "E1": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Keripik jadi oleh-oleh khas",
+          "en": "Crisps as a local souvenir"
+        },
+        "full": {
+          "id": "Mengemas keripik sebagai oleh-oleh khas daerah untuk pendatang yang berkunjung",
+          "en": "Package the crisps as a local souvenir for people visiting your area"
+        },
+        "mean": {
+          "id": "Kamu senang memikirkan apa yang dicari pengunjung dari sebuah daerah.",
+          "en": "You like thinking about what visitors look for in a place."
+        },
+        "ex": {
+          "id": "Kamu menitipkan keripik di dekat terminal atau tempat wisata dengan cerita asal-usulnya.",
+          "en": "You place the crisps near the bus terminal or a tourist spot with a note on their origin."
+        },
+        "note": {
+          "id": "Sorotannya pada pendatang: keripik dijadikan kenang-kenangan khas daerah, bukan camilan biasa.",
+          "en": "The spotlight is on visitors: the crisps become a local keepsake, not just a snack."
+        },
+        "calm": {
+          "id": "Hal sederhana dari daerahmu bisa jadi kenangan bagi orang lain.",
+          "en": "Something simple from your area can become someone else's memory."
+        },
+        "icon": "gift",
+        "w": {
+          "creative": 2,
+          "social": 1,
+          "initiative": 1
+        },
+        "to": {
+          "bidang": {
+            "E4": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Mengajari adik-adik tetangga",
+          "en": "Teaching the neighbourhood kids"
+        },
+        "full": {
+          "id": "Mengajari adik-adik di sekitar rumah cara membuat dan menjual keripik sendiri",
+          "en": "Teach younger kids nearby how to make and sell their own crisps"
+        },
+        "mean": {
+          "id": "Kamu senang membagikan apa yang kamu bisa supaya orang lain ikut bisa.",
+          "en": "You enjoy passing on what you know so others can do it too."
+        },
+        "ex": {
+          "id": "Kamu membuat langkah-langkah bergambar supaya adik-adik mudah mengikutinya.",
+          "en": "You draw step-by-step pictures so the kids can follow easily."
+        },
+        "note": {
+          "id": "Inti kartu ini adalah membantu orang lain bisa melakukannya sendiri, bukan menjual lebih banyak.",
+          "en": "At its heart is helping others learn to do it themselves, not selling more."
+        },
+        "calm": {
+          "id": "Mengajar sambil belajar itu hal biasa.",
+          "en": "Learning while teaching is perfectly normal."
+        },
+        "icon": "graduation-cap",
+        "w": {
+          "social": 2,
+          "communication": 2
+        },
+        "to": {
+          "rumpun": {
+            "D": 2
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Logo dan bungkus yang lucu",
+          "en": "A cute logo and packaging"
+        },
+        "full": {
+          "id": "Menggambar logo dan desain bungkus yang lucu supaya keripikmu mudah dikenali",
+          "en": "Draw a cute logo and pack design so your crisps are easy to recognise"
+        },
+        "mean": {
+          "id": "Kamu senang membuat tampilan yang menarik dan punya ciri khas.",
+          "en": "You enjoy creating a look that's eye-catching and distinctive."
+        },
+        "ex": {
+          "id": "Kamu mencoba beberapa warna dan bentuk huruf sampai merasa pas.",
+          "en": "You try several colours and lettering styles until it feels right."
+        },
+        "note": {
+          "id": "Kartu ini soal tampilan: bentuk dan warna yang membuat bungkus mudah dikenali.",
+          "en": "This card is about looks: shapes and colours that make the packet easy to recognise."
+        },
+        "calm": {
+          "id": "Desain pertama boleh sederhana, nanti bisa diperbaiki.",
+          "en": "A first design can be simple; you can improve it later."
+        },
+        "icon": "palette",
+        "w": {
+          "creative": 3,
+          "spatial": 1
+        },
+        "to": {
+          "rumpun": {
+            "A": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "M-E-6",
+    "stage": "mid",
+    "rumpun": "E",
+    "bidang": null,
+    "q": {
+      "id": "Kampungmu mengadakan festival seminggu dan banyak pengunjung datang dari luar daerah. Kamu ikut jadi relawan. Bagian mana yang paling seru buatmu?",
+      "en": "Your neighbourhood is holding a week-long festival and lots of visitors are coming from out of town. You've signed up to volunteer. Which part is the most fun for you?"
+    },
+    "img": {
+      "scene": "Jalan kampung dihias umbul-umbul, stan warga, pengunjung berjalan; relawan remaja memakai rompi.",
+      "prompt": "A decorated neighbourhood street in Indonesia with colourful flags, small stalls and visitors walking by. Teenage volunteers in matching vests help out; some girls wear hijab."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Memandu pengunjung keliling",
+          "en": "Guiding visitors around"
+        },
+        "full": {
+          "id": "Merancang rute keliling festival dan memandu rombongan pengunjung sambil bercerita",
+          "en": "Plan a route around the festival and guide groups of visitors while telling stories"
+        },
+        "mean": {
+          "id": "Kamu senang membuat pendatang menikmati dan memahami sebuah tempat.",
+          "en": "You enjoy helping newcomers enjoy and understand a place."
+        },
+        "ex": {
+          "id": "Kamu menyiapkan urutan stan yang wajib dikunjungi dan cerita singkat tiap stan.",
+          "en": "You prepare a must-see order of stalls with a short story for each."
+        },
+        "note": {
+          "id": "Fokusnya pada pengunjung yang diajak berkeliling sambil mendengar cerita, bukan pada tempat menginap.",
+          "en": "The focus is on visitors you lead around with stories, not on where they stay."
+        },
+        "calm": {
+          "id": "Gugup saat memandu pertama kali itu wajar.",
+          "en": "Feeling nervous the first time you guide is normal."
+        },
+        "icon": "flag",
+        "w": {
+          "communication": 2,
+          "social": 2,
+          "structured": 1
+        },
+        "to": {
+          "bidang": {
+            "E4": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Rumah warga untuk tamu menginap",
+          "en": "Homes ready for guests"
+        },
+        "full": {
+          "id": "Membantu menyiapkan rumah warga sebagai tempat menginap tamu yang bersih dan ramah",
+          "en": "Help get residents' homes ready as clean, welcoming places for guests to stay"
+        },
+        "mean": {
+          "id": "Kamu senang memastikan tamu beristirahat dengan nyaman dan merasa diterima.",
+          "en": "You like making sure guests rest well and feel welcome."
+        },
+        "ex": {
+          "id": "Kamu menyiapkan handuk, air minum, dan catatan kecil berisi jadwal acara di tiap kamar.",
+          "en": "You set out towels, drinking water and a little note with the schedule in each room."
+        },
+        "note": {
+          "id": "Berbeda dengan memandu, kartu ini menyiapkan rumah warga supaya tamu merasa nyaman saat beristirahat.",
+          "en": "Unlike guiding, this card gets local homes ready so guests feel at ease when they rest."
+        },
+        "calm": {
+          "id": "Tamu biasanya menghargai keramahan lebih dari kemewahan.",
+          "en": "Guests usually value warmth more than luxury."
+        },
+        "icon": "house",
+        "w": {
+          "social": 2,
+          "structured": 2
+        },
+        "to": {
+          "bidang": {
+            "E4": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Laporan uang tiket ke warga",
+          "en": "Reporting ticket money"
+        },
+        "full": {
+          "id": "Mencatat uang tiket masuk dan menyusun laporan yang bisa dibaca semua warga",
+          "en": "Record entry ticket money and put together a report every resident can read"
+        },
+        "mean": {
+          "id": "Kamu senang membuat uang bersama tercatat jujur dan terbuka.",
+          "en": "You like making sure shared money is recorded honestly and openly."
+        },
+        "ex": {
+          "id": "Kamu menempel ringkasan pemasukan harian di papan pengumuman balai warga.",
+          "en": "You pin a daily income summary on the community hall noticeboard."
+        },
+        "note": {
+          "id": "Yang dipegang di sini adalah keterbukaan uang: catatan tiket yang bisa dibaca dan dipercaya semua warga.",
+          "en": "Here you take care of open accounts: ticket records every resident can read and trust."
+        },
+        "calm": {
+          "id": "Laporan yang jelas membuat warga makin percaya.",
+          "en": "A clear report builds residents' trust."
+        },
+        "icon": "clipboard-check",
+        "w": {
+          "structured": 3,
+          "communication": 1
+        },
+        "to": {
+          "bidang": {
+            "E3": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Dana jaga-jaga bersama",
+          "en": "A shared safety fund"
+        },
+        "full": {
+          "id": "Mengusulkan dana bersama dari para pedagang untuk berjaga kalau ada yang rugi karena hujan",
+          "en": "Propose a shared fund from the stallholders in case anyone loses out because of rain"
+        },
+        "mean": {
+          "id": "Kamu senang memikirkan cara melindungi orang dari kerugian yang tak terduga.",
+          "en": "You like thinking about ways to protect people from unexpected losses."
+        },
+        "ex": {
+          "id": "Kamu menghitung iuran kecil tiap pedagang supaya dananya cukup untuk satu hari hujan.",
+          "en": "You work out a small fee per stall so the fund covers one rainy day."
+        },
+        "note": {
+          "id": "Kunci pilihan ini adalah berjaga-jaga sebelum rugi terjadi, dengan dana yang ditanggung bersama.",
+          "en": "The key is preparing before losses happen, with a fund everyone shares."
+        },
+        "calm": {
+          "id": "Ide perlindungan sederhana pun bisa sangat membantu.",
+          "en": "Even a simple safety-net idea can help a lot."
+        },
+        "icon": "umbrella",
+        "w": {
+          "quantitative": 2,
+          "systems": 2,
+          "social": 1
+        },
+        "to": {
+          "bidang": {
+            "E3": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Penghasilan warga saat festival",
+          "en": "What the festival earns locals"
+        },
+        "full": {
+          "id": "Mencari tahu apakah penghasilan warga benar-benar naik selama festival dan berapa lama",
+          "en": "Find out whether residents really earn more during the festival, and for how long"
+        },
+        "mean": {
+          "id": "Kamu tertarik mengukur dampak sebuah kegiatan bagi kehidupan banyak orang.",
+          "en": "You're interested in measuring how an event affects many people's lives."
+        },
+        "ex": {
+          "id": "Kamu menanyai beberapa pedagang soal hasil jualan sebelum, saat, dan sesudah festival.",
+          "en": "You ask a few stallholders about sales before, during and after the festival."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke mengukur apakah festival benar-benar mengubah penghasilan warga daripada menjalankan acaranya.",
+          "en": "This leans toward checking whether the festival really changes residents' income rather than running it."
+        },
+        "calm": {
+          "id": "Jawaban yang berbeda-beda justru membuatnya menarik.",
+          "en": "Mixed answers are what make it interesting."
+        },
+        "icon": "chart-bar",
+        "w": {
+          "analytical": 2,
+          "curiosity": 2,
+          "social": 1
+        },
+        "to": {
+          "bidang": {
+            "E1": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Siapa untung, siapa rugi?",
+          "en": "Who gains, who loses?"
+        },
+        "full": {
+          "id": "Menimbang siapa yang untung dan siapa yang rugi kalau jalan utama kampung ditutup selama festival",
+          "en": "Weigh up who gains and who loses if the village's main road is closed during the festival"
+        },
+        "mean": {
+          "id": "Kamu penasaran bagaimana satu keputusan bersama bisa berdampak berbeda bagi tiap orang.",
+          "en": "You're curious how one shared decision can affect different people in different ways."
+        },
+        "ex": {
+          "id": "Kamu bertanya ke pedagang di jalan itu, warga yang perlu lewat, dan pengunjung yang parkir jauh.",
+          "en": "You ask sellers on that road, residents who need to get through and visitors who park far away."
+        },
+        "note": {
+          "id": "Yang membedakan kartu ini adalah melihat satu keputusan dari sisi semua pihak: siapa untung dan siapa rugi.",
+          "en": "What sets this apart is seeing one decision from every side: who gains and who loses."
+        },
+        "calm": {
+          "id": "Pertanyaan sederhana bisa berujung pada pemahaman besar.",
+          "en": "Simple questions can lead to big understanding."
+        },
+        "icon": "scale",
+        "w": {
+          "quantitative": 2,
+          "analytical": 2,
+          "curiosity": 1
+        },
+        "to": {
+          "bidang": {
+            "E1": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Koordinasi relawan dan stan",
+          "en": "Coordinating volunteers and stalls"
+        },
+        "full": {
+          "id": "Mengatur jadwal relawan dan posisi stan supaya festival berjalan lancar setiap hari",
+          "en": "Organise volunteer rotas and stall positions so the festival runs smoothly each day"
+        },
+        "mean": {
+          "id": "Kamu senang mengatur orang dan sumber daya agar acara besar berjalan baik.",
+          "en": "You like arranging people and resources so a big event runs well."
+        },
+        "ex": {
+          "id": "Kamu memegang daftar relawan dan cepat mencari pengganti kalau ada yang berhalangan.",
+          "en": "You keep the volunteer list and quickly find a stand-in if someone can't come."
+        },
+        "note": {
+          "id": "Sorotannya pada jalannya acara hari demi hari: jadwal orang dan letak stan.",
+          "en": "The spotlight is on running the event day by day: people's schedules and where the stalls go."
+        },
+        "calm": {
+          "id": "Acara besar selalu punya kejutan; menanganinya bisa dipelajari.",
+          "en": "Big events always have surprises; handling them can be learned."
+        },
+        "icon": "calendar-days",
+        "w": {
+          "leadership": 2,
+          "structured": 2,
+          "adaptability": 1
+        },
+        "to": {
+          "bidang": {
+            "E2": 3
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Menata panggung dan hiasan",
+          "en": "Stage and decorations"
+        },
+        "full": {
+          "id": "Menata panggung, hiasan, dan penampilan seni supaya festival terlihat meriah",
+          "en": "Set up the stage, decorations and performances so the festival looks lively"
+        },
+        "mean": {
+          "id": "Kamu senang menciptakan suasana lewat tampilan dan pertunjukan.",
+          "en": "You enjoy creating an atmosphere through visuals and performances."
+        },
+        "ex": {
+          "id": "Kamu memilih warna umbul-umbul dan menyusun urutan tampil grup tari dan musik.",
+          "en": "You choose the flag colours and set the running order for dance and music groups."
+        },
+        "note": {
+          "id": "Bedanya, kartu ini mengurus suasana dan keindahan festival, bukan pengunjung atau uangnya.",
+          "en": "The difference: this card looks after the festival's mood and look, not the visitors or the money."
+        },
+        "calm": {
+          "id": "Hiasan sederhana dengan ide yang bagus sudah bisa membuat meriah.",
+          "en": "Simple decorations with a good idea can already make it lively."
+        },
+        "icon": "sparkles",
+        "w": {
+          "creative": 3,
+          "spatial": 1
+        },
+        "to": {
+          "rumpun": {
+            "A": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "J-E1-1",
+    "stage": "small",
+    "rumpun": "E",
+    "bidang": "E1",
+    "q": {
+      "id": "Keluargamu mengeluh harga beras dan minyak goreng naik lagi bulan ini, dan tetangga juga membicarakannya. Bagian mana yang paling ingin kamu cari tahu?",
+      "en": "Your family complains that rice and cooking oil have gone up again this month, and the neighbours are talking about it too. Which part would you most like to dig into?"
+    },
+    "img": {
+      "scene": "Pasar tradisional; seorang remaja dan anggota keluarganya di depan lapak beras dan minyak goreng.",
+      "prompt": "An Indonesian teenager with a family member at a traditional market stall selling rice and cooking oil, looking at the goods and talking with the seller; nearby shoppers include a woman in hijab."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Rantai sebab harga naik",
+          "en": "The chain behind price rises"
+        },
+        "full": {
+          "id": "Menelusuri kenapa harga bisa naik di banyak kota sekaligus, dari sawah sampai ke warung",
+          "en": "Trace why prices can rise in many towns at once, from the rice field to the corner shop"
+        },
+        "mean": {
+          "id": "Kamu senang memahami bagaimana banyak hal saling terhubung dan memengaruhi harga.",
+          "en": "You enjoy understanding how many things connect and push prices around."
+        },
+        "ex": {
+          "id": "Kamu menggambar panah dari cuaca, panen, ongkos angkut, sampai harga di warung.",
+          "en": "You draw arrows from weather to harvest to transport costs to the shop price."
+        },
+        "note": {
+          "id": "Fokus opsi ini adalah merangkai jalan panjang harga dari sawah ke warung, bukan dampaknya pada satu keluarga.",
+          "en": "This option traces the long path of prices from field to shop, not the effect on one family."
+        },
+        "calm": {
+          "id": "Gambaran pertamamu boleh belum lengkap; itu justru bagian serunya.",
+          "en": "Your first picture can be incomplete; that's part of the fun."
+        },
+        "icon": "workflow",
+        "w": {
+          "systems": 3,
+          "analytical": 2
+        },
+        "to": {
+          "majors": {
+            "econ_ilmu_ekonomi": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Menebak harga bulan depan",
+          "en": "Guessing next month's price"
+        },
+        "full": {
+          "id": "Mengumpulkan harga beberapa bulan terakhir lalu menebak apakah bulan depan akan turun",
+          "en": "Collect the last few months' prices and predict whether next month's will drop"
+        },
+        "mean": {
+          "id": "Kamu senang memakai angka untuk memperkirakan apa yang akan terjadi.",
+          "en": "You like using numbers to forecast what will happen."
+        },
+        "ex": {
+          "id": "Kamu membuat grafik harga beras dari catatan belanja keluarga.",
+          "en": "You chart rice prices from your family's shopping notes."
+        },
+        "note": {
+          "id": "Yang membedakan pilihan ini adalah mengumpulkan angka dari waktu ke waktu lalu menebak arah berikutnya.",
+          "en": "What sets this apart is gathering numbers over time and guessing what comes next."
+        },
+        "calm": {
+          "id": "Tebakan yang meleset membantumu menebak lebih baik lain kali.",
+          "en": "A wrong guess helps you guess better next time."
+        },
+        "icon": "chart-line",
+        "w": {
+          "quantitative": 3,
+          "analytical": 2
+        },
+        "to": {
+          "majors": {
+            "econ_ilmu_ekonomi": 3,
+            "econ_ekonomi_pembangunan": 1
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Keluarga yang paling terbebani",
+          "en": "Families hit hardest"
+        },
+        "full": {
+          "id": "Mencari tahu keluarga mana di sekitarmu yang paling berat menanggung kenaikan harga",
+          "en": "Find out which families around you struggle most with the price rises"
+        },
+        "mean": {
+          "id": "Kamu peduli pada bagaimana perubahan ekonomi dirasakan berbeda oleh tiap keluarga.",
+          "en": "You care about how economic changes land differently on each family."
+        },
+        "ex": {
+          "id": "Kamu memperhatikan tetangga yang mulai mengurangi lauk sejak harga naik.",
+          "en": "You notice neighbours cutting back on side dishes since prices went up."
+        },
+        "note": {
+          "id": "Kartu ini memusatkan perhatian pada siapa yang paling terdampak, bukan pada sebab harga naik.",
+          "en": "This card puts the attention on who is hit hardest, not on why prices rose."
+        },
+        "calm": {
+          "id": "Kepedulianmu adalah awal dari banyak perubahan baik.",
+          "en": "Your care is where many good changes begin."
+        },
+        "icon": "hand-heart",
+        "w": {
+          "social": 2,
+          "reflective": 2,
+          "analytical": 1
+        },
+        "to": {
+          "majors": {
+            "econ_ekonomi_pembangunan": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Kenapa di daerah lain mahal?",
+          "en": "Why pricier in other areas?"
+        },
+        "full": {
+          "id": "Membandingkan kenapa beras yang sama lebih mahal di daerah yang jauh dari kota",
+          "en": "Compare why the same rice costs more in areas far from town"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada kesenjangan antardaerah dan cara mengatasinya.",
+          "en": "You're interested in gaps between regions and how to close them."
+        },
+        "ex": {
+          "id": "Kamu bertanya ke saudara di daerah lain berapa harga beras di sana.",
+          "en": "You ask relatives elsewhere what rice costs where they live."
+        },
+        "note": {
+          "id": "Sorotannya pada jarak dan wilayah: kenapa tempat yang jauh dari kota menanggung harga lebih mahal.",
+          "en": "The spotlight is on distance and region: why places far from towns pay more."
+        },
+        "calm": {
+          "id": "Perbedaan yang kamu temukan bisa jadi pertanyaan besar yang berharga.",
+          "en": "The differences you find can become valuable big questions."
+        },
+        "icon": "map",
+        "w": {
+          "analytical": 2,
+          "systems": 2,
+          "curiosity": 1
+        },
+        "to": {
+          "majors": {
+            "econ_ekonomi_pembangunan": 3,
+            "econ_ilmu_ekonomi": 1
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Adil tidaknya cara berdagang",
+          "en": "Whether the trading is fair"
+        },
+        "full": {
+          "id": "Mencari tahu apakah menimbun barang supaya harganya naik itu adil menurut ajaran agamamu dan aturan negara",
+          "en": "Find out whether hoarding goods to push prices up is fair by your own faith's teaching and by the law"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada jual-beli yang adil dan sesuai nilai yang kamu yakini.",
+          "en": "You're interested in fair trade that fits the values you believe in."
+        },
+        "ex": {
+          "id": "Kamu membaca dan bertanya ke guru agama soal aturan jual-beli yang jujur.",
+          "en": "You read up and ask your religion teacher about the rules of honest trading."
+        },
+        "note": {
+          "id": "Kuncinya adalah adil atau tidaknya sebuah cara berdagang, dilihat dari nilai agama yang kamu yakini dan aturan negara.",
+          "en": "The key is whether a way of trading is fair, judged by the faith values you hold and by the law."
+        },
+        "calm": {
+          "id": "Pertanyaan soal keadilan selalu layak dicari jawabannya.",
+          "en": "Questions about fairness are always worth exploring."
+        },
+        "icon": "scale",
+        "w": {
+          "reflective": 3,
+          "analytical": 1
+        },
+        "to": {
+          "majors": {
+            "econ_ekonomi_islam": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Patungan dengan bagi hasil adil",
+          "en": "Pooling money, sharing fairly"
+        },
+        "full": {
+          "id": "Merancang cara warga membeli beras bersama dengan uang patungan dan bagi hasil yang adil",
+          "en": "Design a way for residents to buy rice in bulk with pooled money and a fair profit share"
+        },
+        "mean": {
+          "id": "Kamu senang memikirkan cara mengelola uang bersama secara jujur dan saling menguntungkan.",
+          "en": "You like thinking about managing shared money honestly so everyone benefits."
+        },
+        "ex": {
+          "id": "Kamu menghitung pembagian hasil kalau sepuluh keluarga patungan membeli satu karung.",
+          "en": "You work out the profit split if ten families chip in for one sack."
+        },
+        "note": {
+          "id": "Berbeda dengan mencari sebab, kartu ini merancang cara berbagi yang adil supaya beban warga lebih ringan.",
+          "en": "Unlike finding causes, this card designs a fair way to share so the burden on residents is lighter."
+        },
+        "calm": {
+          "id": "Rancangan awalmu bisa disempurnakan bersama warga.",
+          "en": "Your first design can be refined together with neighbours."
+        },
+        "icon": "handshake",
+        "w": {
+          "systems": 2,
+          "social": 2,
+          "quantitative": 1
+        },
+        "to": {
+          "majors": {
+            "econ_ekonomi_islam": 3,
+            "econ_ekonomi_pembangunan": 1
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Mengatur belanja bulanan",
+          "en": "Stretching the monthly budget"
+        },
+        "full": {
+          "id": "Membantu keluarga menyusun ulang daftar belanja bulanan supaya uangnya tetap cukup",
+          "en": "Help your family rework the monthly shopping list so the money still lasts"
+        },
+        "mean": {
+          "id": "Kamu senang mengatur uang dengan teliti supaya kebutuhan tetap terpenuhi.",
+          "en": "You like handling money carefully so needs are still met."
+        },
+        "ex": {
+          "id": "Kamu mencatat pengeluaran seminggu dan menandai yang bisa dikurangi.",
+          "en": "You note a week of spending and mark what could be cut."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke mengatur uang satu keluarga daripada memahami harga di banyak tempat.",
+          "en": "This leans toward managing one family's money rather than understanding prices in many places."
+        },
+        "calm": {
+          "id": "Setiap catatan kecil membantu keluarga merencanakan lebih baik.",
+          "en": "Every little note helps the family plan better."
+        },
+        "icon": "wallet",
+        "w": {
+          "structured": 3,
+          "quantitative": 2
+        },
+        "to": {
+          "bidang": {
+            "E3": 2
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Ngobrol dengan petani padi",
+          "en": "Talking to rice farmers"
+        },
+        "full": {
+          "id": "Bertanya ke petani berapa harga jual panennya dibanding harga beras di warung",
+          "en": "Ask farmers what they get for their harvest compared with the shop price of rice"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada orang yang menghasilkan bahan pangan dan usaha mereka.",
+          "en": "You're interested in the people who grow food and how their farming pays."
+        },
+        "ex": {
+          "id": "Kamu kaget mendengar selisih harga dari sawah ke warung, lalu ingin tahu kenapa.",
+          "en": "You're surprised by the gap between field and shop prices and want to know why."
+        },
+        "note": {
+          "id": "Bedanya, kartu ini mendengar sisi petani sebagai penjual pertama dalam rantai harga.",
+          "en": "The difference: this card listens to the farmer, the first seller in the price chain."
+        },
+        "calm": {
+          "id": "Rasa ingin tahumu bisa membuka cerita yang jarang didengar.",
+          "en": "Your curiosity can uncover stories rarely heard."
+        },
+        "icon": "wheat",
+        "w": {
+          "curiosity": 2,
+          "social": 2
+        },
+        "to": {
+          "bidang": {
+            "P4": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "J-E1-2",
+    "stage": "small",
+    "rumpun": "E",
+    "bidang": "E1",
+    "q": {
+      "id": "Kampungmu mendapat dana bantuan untuk usaha kecil warga, seperti warung, jahitan, dan bengkel. Bagian mana yang paling ingin kamu pikirkan?",
+      "en": "Your neighbourhood has received a grant for residents' small businesses, like food stalls, tailors and repair shops. Which part would you most like to think through?"
+    },
+    "img": {
+      "scene": "Rapat warga di balai; warga dewasa dan beberapa remaja duduk di tikar menghadap papan tulis.",
+      "prompt": "A community hall meeting in an Indonesian neighbourhood: adults and a few teenagers sit on mats facing a whiteboard, one teenager takes notes; some women and girls wear hijab."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Kalau semua dapat uang sekaligus",
+          "en": "If everyone gets money at once"
+        },
+        "full": {
+          "id": "Memperkirakan apa yang terjadi pada harga di kampung kalau banyak warga tiba-tiba punya uang lebih",
+          "en": "Predict what happens to local prices if lots of residents suddenly have extra money"
+        },
+        "mean": {
+          "id": "Kamu senang memikirkan efek berantai dari uang yang beredar.",
+          "en": "You like thinking through the ripple effects of money moving around."
+        },
+        "ex": {
+          "id": "Kamu menebak apakah pedagang akan menaikkan harga setelah bantuan cair.",
+          "en": "You guess whether sellers will raise prices once the grant is paid out."
+        },
+        "note": {
+          "id": "Fokusnya pada akibat berantai: apa yang terjadi pada seluruh kampung ketika banyak orang tiba-tiba punya uang.",
+          "en": "The focus is on chain effects: what happens to the whole village when many people suddenly have money."
+        },
+        "calm": {
+          "id": "Pemikiranmu boleh diuji dan diubah, begitulah cara belajarnya.",
+          "en": "Your thinking can be tested and changed; that's how learning works."
+        },
+        "icon": "trending-up",
+        "w": {
+          "analytical": 3,
+          "systems": 2
+        },
+        "to": {
+          "majors": {
+            "econ_ilmu_ekonomi": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Dibelanjakan atau ditabung?",
+          "en": "Spent or saved?"
+        },
+        "full": {
+          "id": "Menghitung berapa bagian bantuan yang dibelanjakan warga dan berapa yang ditabung",
+          "en": "Work out how much of the grant residents spend and how much they save"
+        },
+        "mean": {
+          "id": "Kamu senang mengolah angka untuk memahami kebiasaan banyak orang.",
+          "en": "You like working with numbers to understand how lots of people behave."
+        },
+        "ex": {
+          "id": "Kamu membuat survei singkat ke dua puluh keluarga dan merangkum hasilnya.",
+          "en": "You run a quick survey of twenty families and sum up the results."
+        },
+        "note": {
+          "id": "Yang dicari di sini adalah kebiasaan warga memakai uang, dilihat dari hitungan belanja dan tabungan.",
+          "en": "What you are after is how residents use money, seen through what they spend and what they save."
+        },
+        "calm": {
+          "id": "Data yang kamu kumpulkan sendiri selalu menarik untuk diolah.",
+          "en": "Data you've collected yourself is always interesting to work with."
+        },
+        "icon": "chart-bar",
+        "w": {
+          "quantitative": 3,
+          "analytical": 2
+        },
+        "to": {
+          "majors": {
+            "econ_ilmu_ekonomi": 3,
+            "econ_ekonomi_pembangunan": 1
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Siapa yang dibantu dulu",
+          "en": "Who gets help first"
+        },
+        "full": {
+          "id": "Menyusun cara memilih siapa yang dibantu lebih dulu supaya keluarga paling susah ikut maju",
+          "en": "Work out how to choose who gets help first so the families struggling most can catch up"
+        },
+        "mean": {
+          "id": "Kamu peduli pada keadilan dan cara mengurangi kesenjangan.",
+          "en": "You care about fairness and ways to narrow the gaps between people."
+        },
+        "ex": {
+          "id": "Kamu mengusulkan syarat yang jelas supaya pemilihan tidak pilih kasih.",
+          "en": "You suggest clear criteria so the choice isn't based on favourites."
+        },
+        "note": {
+          "id": "Kunci pilihan ini adalah keadilan: menentukan siapa yang paling perlu dibantu lebih dulu.",
+          "en": "The key is fairness: deciding who most needs help first."
+        },
+        "calm": {
+          "id": "Tidak ada cara yang sempurna; mencari yang paling adil itu sudah berarti.",
+          "en": "No method is perfect; looking for the fairest one already matters."
+        },
+        "icon": "list-ordered",
+        "w": {
+          "reflective": 2,
+          "analytical": 2,
+          "social": 1
+        },
+        "to": {
+          "majors": {
+            "econ_ekonomi_pembangunan": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Setahun kemudian, lebih baik?",
+          "en": "A year on, better off?"
+        },
+        "full": {
+          "id": "Mengecek setahun kemudian apakah bantuan itu benar-benar membuat kampung lebih maju",
+          "en": "Check a year later whether the grant actually helped the neighbourhood move forward"
+        },
+        "mean": {
+          "id": "Kamu senang menilai apakah sebuah program benar-benar berhasil.",
+          "en": "You like judging whether a programme really worked."
+        },
+        "ex": {
+          "id": "Kamu membandingkan jumlah warung yang masih buka sebelum dan sesudah bantuan.",
+          "en": "You compare how many stalls are still open before and after the grant."
+        },
+        "note": {
+          "id": "Berbeda dengan membagi bantuan, kartu ini menilai hasilnya setelah waktu berjalan.",
+          "en": "Unlike handing out the aid, this card judges the results once time has passed."
+        },
+        "calm": {
+          "id": "Hasil yang kurang bagus pun memberi pelajaran penting.",
+          "en": "Even disappointing results teach important lessons."
+        },
+        "icon": "history",
+        "w": {
+          "analytical": 2,
+          "systems": 2,
+          "persistence": 1
+        },
+        "to": {
+          "majors": {
+            "econ_ekonomi_pembangunan": 3,
+            "econ_ilmu_ekonomi": 1
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Pinjaman bergilir tanpa bunga",
+          "en": "Interest-free rotating loans"
+        },
+        "full": {
+          "id": "Mengatur dana itu dipinjamkan bergiliran tanpa bunga, dengan bagi hasil yang disepakati",
+          "en": "Lend the fund out in turns without interest, with an agreed profit share"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada cara mengelola uang yang adil dan tidak memberatkan.",
+          "en": "You're drawn to ways of managing money that are fair and not burdensome."
+        },
+        "ex": {
+          "id": "Kamu menyusun giliran pinjam dan cara membagi hasil kalau usahanya untung.",
+          "en": "You set up a borrowing rota and how to share profits if a business does well."
+        },
+        "note": {
+          "id": "Kartu ini soal aturan pinjam-meminjam yang terasa adil bagi kedua pihak, tanpa ada yang terbebani bunga.",
+          "en": "This card is about lending rules that feel fair to both sides, with no one weighed down by interest."
+        },
+        "calm": {
+          "id": "Rancanganmu bisa dibicarakan dan disempurnakan bersama.",
+          "en": "Your plan can be discussed and improved together."
+        },
+        "icon": "repeat",
+        "w": {
+          "systems": 2,
+          "reflective": 2,
+          "structured": 1
+        },
+        "to": {
+          "majors": {
+            "econ_ekonomi_islam": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Sumbangan warga jadi modal",
+          "en": "Donations as business capital"
+        },
+        "full": {
+          "id": "Mengelola sumbangan warga dan dana rumah ibadah supaya berputar jadi modal usaha",
+          "en": "Manage residents' donations and place-of-worship funds so they circulate as business capital"
+        },
+        "mean": {
+          "id": "Kamu senang memikirkan cara agar kebaikan bersama terus memberi manfaat.",
+          "en": "You like finding ways for shared generosity to keep doing good."
+        },
+        "ex": {
+          "id": "Kamu mengusulkan sebagian sumbangan dipakai membeli mesin jahit yang dipinjamkan ke warga.",
+          "en": "You suggest using some donations to buy a sewing machine lent out to residents."
+        },
+        "note": {
+          "id": "Sorotannya pada dana kebaikan bersama yang dikelola supaya terus berputar dan bermanfaat lebih lama.",
+          "en": "The spotlight is on shared charity funds managed so they keep circulating and help for longer."
+        },
+        "calm": {
+          "id": "Niat baikmu agar manfaatnya bertahan lama sudah berharga.",
+          "en": "Your wish to make good things last is already valuable."
+        },
+        "icon": "hand-coins",
+        "w": {
+          "social": 2,
+          "systems": 2,
+          "initiative": 1
+        },
+        "to": {
+          "majors": {
+            "econ_ekonomi_islam": 3,
+            "econ_ekonomi_pembangunan": 1
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Mendampingi satu usaha warga",
+          "en": "Coaching one local business"
+        },
+        "full": {
+          "id": "Mendampingi satu warung warga menyusun rencana usaha supaya bantuannya terpakai dengan baik",
+          "en": "Help one resident's stall draw up a business plan so the grant is well used"
+        },
+        "mean": {
+          "id": "Kamu senang terjun langsung membantu sebuah usaha tumbuh.",
+          "en": "You like getting hands-on in helping a business grow."
+        },
+        "ex": {
+          "id": "Kamu duduk bersama pemilik warung dan menyusun apa yang dibeli lebih dulu.",
+          "en": "You sit down with the stall owner and decide what to buy first."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke mendampingi satu usaha dari dekat daripada memikirkan seluruh kampung.",
+          "en": "This leans toward coaching one business closely rather than thinking about the whole village."
+        },
+        "calm": {
+          "id": "Rencana bisa diubah sambil jalan, itu wajar dalam usaha.",
+          "en": "Plans change along the way; that's normal in business."
+        },
+        "icon": "briefcase",
+        "w": {
+          "initiative": 2,
+          "structured": 2,
+          "social": 1
+        },
+        "to": {
+          "bidang": {
+            "E2": 2
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Laporan dana yang bisa dicek",
+          "en": "A fund report anyone can check"
+        },
+        "full": {
+          "id": "Mencatat setiap rupiah bantuan yang keluar supaya laporannya bisa dicek semua warga",
+          "en": "Record every rupiah of the grant paid out so all residents can check the report"
+        },
+        "mean": {
+          "id": "Kamu senang membuat urusan uang bersama rapi dan terbuka.",
+          "en": "You like keeping shared money matters tidy and open."
+        },
+        "ex": {
+          "id": "Kamu menyimpan semua kuitansi dan menempel ringkasannya di balai warga.",
+          "en": "You keep every receipt and pin a summary in the community hall."
+        },
+        "note": {
+          "id": "Bedanya, kartu ini menjaga setiap rupiah tercatat jujur supaya semua warga bisa ikut mengecek.",
+          "en": "The difference: this card keeps every rupiah honestly recorded so all residents can check."
+        },
+        "calm": {
+          "id": "Catatan yang rapi membuat semua orang tenang.",
+          "en": "Tidy records put everyone at ease."
+        },
+        "icon": "file-text",
+        "w": {
+          "structured": 3,
+          "communication": 1
+        },
+        "to": {
+          "bidang": {
+            "E3": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "J-E2-1",
+    "stage": "small",
+    "rumpun": "E",
+    "bidang": "E2",
+    "q": {
+      "id": "Camilan buatanmu dan teman-teman laris di grup WhatsApp, dan kalian ingin usaha kecil ini tumbuh. Bagian mana yang paling ingin kamu pegang?",
+      "en": "The snacks you and your friends make are selling well in WhatsApp groups, and you want this small business to grow. Which part would you most like to take on?"
+    },
+    "img": {
+      "scene": "Ruang tamu dengan toples camilan, HP, dan buku catatan; beberapa remaja berdiskusi.",
+      "prompt": "Indonesian teenagers in a living room surrounded by jars of homemade snacks, phones and a notebook, discussing how to grow their small business; one girl wears hijab; casual clothes."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Mencoba produk baru dari nol",
+          "en": "A new product from scratch"
+        },
+        "full": {
+          "id": "Memikirkan produk baru yang belum ada lalu berani mencoba menjualnya dari nol",
+          "en": "Think up a product nobody else sells and dare to start selling it from scratch"
+        },
+        "mean": {
+          "id": "Kamu senang memulai sesuatu yang baru dan menghadapi tantangannya.",
+          "en": "You enjoy starting something new and taking on the challenge."
+        },
+        "ex": {
+          "id": "Kamu mencoba rasa camilan yang belum pernah ada lalu menawarkannya ke sepuluh teman dulu.",
+          "en": "You try a flavour nobody's done and offer it to ten friends first."
+        },
+        "note": {
+          "id": "Fokus opsi ini ada pada memulai sesuatu yang baru dari nol, bukan memperbesar yang sudah jalan.",
+          "en": "This option centres on starting something new from scratch, not growing what already works."
+        },
+        "calm": {
+          "id": "Gagal di percobaan pertama itu bagian biasa dari memulai usaha.",
+          "en": "Failing on the first try is a normal part of starting out."
+        },
+        "icon": "rocket",
+        "w": {
+          "initiative": 3,
+          "creative": 1,
+          "adaptability": 1
+        },
+        "to": {
+          "majors": {
+            "econ_kewirausahaan": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Memahami pola pembeli",
+          "en": "Understanding buyer patterns"
+        },
+        "full": {
+          "id": "Mempelajari data pesanan: siapa yang sering beli, kapan, dan kenapa mereka balik lagi",
+          "en": "Study the order data: who buys often, when, and why they come back"
+        },
+        "mean": {
+          "id": "Kamu senang memahami kenapa sebuah cara jualan daring berhasil.",
+          "en": "You like understanding why an online selling approach works."
+        },
+        "ex": {
+          "id": "Kamu menyalin semua pesanan ke tabel lalu melihat hari apa paling ramai.",
+          "en": "You copy every order into a table and see which day is busiest."
+        },
+        "note": {
+          "id": "Yang membedakan pilihan ini adalah membaca pola dari data pesanan, bukan membuat unggahan promosinya.",
+          "en": "What sets this apart is reading patterns in order data, not making the promotional posts."
+        },
+        "calm": {
+          "id": "Pola yang kamu temukan, sekecil apa pun, berguna untuk tim.",
+          "en": "Any pattern you find, however small, helps the team."
+        },
+        "icon": "chart-column",
+        "w": {
+          "analytical": 3,
+          "quantitative": 2
+        },
+        "to": {
+          "majors": {
+            "econ_bisnis_digital": 3,
+            "vokasi_pemasaran_digital": 1
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Latihan unggah sampai mahir",
+          "en": "Posting practice till it clicks"
+        },
+        "full": {
+          "id": "Setiap hari mencoba foto, tulisan, dan jam unggah sampai kamu mahir membuat pesanan naik",
+          "en": "Try photos, captions and posting times every day until you're good at lifting orders"
+        },
+        "mean": {
+          "id": "Kamu senang belajar dengan langsung praktik berulang sampai terampil.",
+          "en": "You like learning by practising again and again until you're skilled."
+        },
+        "ex": {
+          "id": "Kamu memotret camilan dari berbagai sudut sampai menemukan yang paling menggugah.",
+          "en": "You shoot the snacks from every angle until you find the most tempting one."
+        },
+        "note": {
+          "id": "Berbeda dengan membaca data, kartu ini soal latihan langsung membuat unggahan sampai makin mahir.",
+          "en": "Unlike reading data, this card is hands-on practice making posts until you get good at it."
+        },
+        "calm": {
+          "id": "Keterampilan tumbuh dari latihan, bukan dari bakat sejak lahir.",
+          "en": "Skill grows from practice, not from being born with it."
+        },
+        "icon": "camera",
+        "w": {
+          "persistence": 2,
+          "creative": 2,
+          "adaptability": 1
+        },
+        "to": {
+          "majors": {
+            "vokasi_pemasaran_digital": 3,
+            "econ_bisnis_digital": 1
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Membagi peran di tim",
+          "en": "Giving everyone a role"
+        },
+        "full": {
+          "id": "Membagi peran: siapa memasak, mengantar, dan membalas chat, lalu menjaga tim tetap kompak",
+          "en": "Assign roles for cooking, delivering and answering chats, and keep the team working together"
+        },
+        "mean": {
+          "id": "Kamu senang mengatur dan menyemangati orang supaya tim bekerja baik.",
+          "en": "You enjoy organising and encouraging people so a team works well."
+        },
+        "ex": {
+          "id": "Kamu menengahi saat dua teman sama-sama ingin jadi pengantar.",
+          "en": "You step in when two friends both want to do deliveries."
+        },
+        "note": {
+          "id": "Kuncinya ada pada orang: membagi peran dan menjaga tim tetap kompak.",
+          "en": "The key is people: sharing out roles and keeping the team together."
+        },
+        "calm": {
+          "id": "Tim yang sesekali berselisih itu wajar dan bisa diatur.",
+          "en": "Teams that clash now and then are normal and manageable."
+        },
+        "icon": "users",
+        "w": {
+          "leadership": 3,
+          "collaboration": 2
+        },
+        "to": {
+          "majors": {
+            "econ_manajemen": 3,
+            "econ_manajemen_bisnis": 1
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Dijual ke negara tetangga",
+          "en": "Selling to a neighbouring country"
+        },
+        "full": {
+          "id": "Mencari cara supaya camilanmu bisa dibeli orang di negara tetangga",
+          "en": "Find a way for people in a neighbouring country to buy your snacks"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada jual-beli yang melewati batas negara dan budaya.",
+          "en": "You're drawn to buying and selling across borders and cultures."
+        },
+        "ex": {
+          "id": "Kamu mencari tahu camilan apa yang disukai orang di Malaysia atau Singapura.",
+          "en": "You look up which snacks people in Malaysia or Singapore like."
+        },
+        "note": {
+          "id": "Sorotannya melewati batas negara: bagaimana camilanmu bisa sampai ke pembeli di luar negeri.",
+          "en": "The spotlight crosses borders: how your snack could reach buyers abroad."
+        },
+        "calm": {
+          "id": "Langkah kecil pun bisa membawa usahamu lebih jauh.",
+          "en": "Even small steps can take your business further."
+        },
+        "icon": "globe",
+        "w": {
+          "curiosity": 2,
+          "initiative": 2,
+          "communication": 1
+        },
+        "to": {
+          "majors": {
+            "econ_bisnis_internasional": 3,
+            "vokasi_bisnis_internasional": 2
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Pemasok, nota, dan izin",
+          "en": "Suppliers, receipts and permits"
+        },
+        "full": {
+          "id": "Mengurus pesanan bahan ke pemasok, menyimpan nota, dan mencari tahu izin usaha yang perlu",
+          "en": "Order supplies, file receipts and find out which business permits you need"
+        },
+        "mean": {
+          "id": "Kamu senang membuat urusan usaha tertata dan sesuai aturan.",
+          "en": "You like keeping a business's dealings orderly and by the rules."
+        },
+        "ex": {
+          "id": "Kamu mencari tahu syarat label makanan rumahan supaya bisa dijual di toko.",
+          "en": "You look up what a home-made food label needs before it can go into shops."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke urusan berkas dan pemasok yang membuat usaha tertib daripada urusan menjual.",
+          "en": "This leans toward the paperwork and suppliers that keep a business in order rather than the selling."
+        },
+        "calm": {
+          "id": "Urusan berkas yang rapi membuat usaha lebih tenang.",
+          "en": "Tidy paperwork makes a business run calmer."
+        },
+        "icon": "folder-open",
+        "w": {
+          "structured": 3,
+          "systems": 1
+        },
+        "to": {
+          "majors": {
+            "soshum_administrasi_bisnis": 3,
+            "vokasi_administrasi_bisnis": 2
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Jadwal rapat dan catatan",
+          "en": "Meetings and minutes"
+        },
+        "full": {
+          "id": "Mengatur jadwal rapat tim, mencatat keputusan, dan mengingatkan janji dengan pelanggan",
+          "en": "Schedule team meetings, note decisions and keep track of appointments with customers"
+        },
+        "mean": {
+          "id": "Kamu senang menjadi orang yang membuat semua tetap teratur dan tidak ada yang terlupa.",
+          "en": "You like being the one who keeps everything organised so nothing is forgotten."
+        },
+        "ex": {
+          "id": "Kamu menulis ringkasan rapat dan mengirimnya ke grup supaya semua ingat.",
+          "en": "You write up meeting notes and send them to the group so everyone remembers."
+        },
+        "note": {
+          "id": "Inti kartu ini adalah menjaga jadwal, catatan rapat, dan janji supaya tidak ada yang terlewat.",
+          "en": "At its heart is keeping schedules, meeting notes and promises so nothing slips."
+        },
+        "calm": {
+          "id": "Orang yang menjaga keteraturan sangat dibutuhkan dalam tim mana pun.",
+          "en": "Every team needs someone who keeps things in order."
+        },
+        "icon": "calendar-days",
+        "w": {
+          "structured": 3,
+          "communication": 2
+        },
+        "to": {
+          "majors": {
+            "vokasi_sekretaris_administrasi": 3
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Cek untung tiap minggu",
+          "en": "Weekly profit check"
+        },
+        "full": {
+          "id": "Menghitung modal, penjualan, dan untung tiap minggu supaya usaha tidak rugi diam-diam",
+          "en": "Tally costs, sales and profit each week so the business doesn't quietly lose money"
+        },
+        "mean": {
+          "id": "Kamu senang memastikan angka usaha jelas dan benar.",
+          "en": "You like making sure a business's numbers are clear and correct."
+        },
+        "ex": {
+          "id": "Kamu menemukan bahwa satu rasa ternyata rugi karena bahannya mahal.",
+          "en": "You discover one flavour actually loses money because its ingredients are pricey."
+        },
+        "note": {
+          "id": "Bedanya, kartu ini mengawasi angka untung-rugi tiap minggu, bukan mengurus orang atau promosi.",
+          "en": "The difference: this card watches the weekly profit-and-loss numbers, not people or promotion."
+        },
+        "calm": {
+          "id": "Menemukan kerugian lebih awal justru menyelamatkan usaha.",
+          "en": "Spotting a loss early actually saves the business."
+        },
+        "icon": "calculator",
+        "w": {
+          "quantitative": 3,
+          "structured": 2
+        },
+        "to": {
+          "bidang": {
+            "E3": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "J-E2-2",
+    "stage": "small",
+    "rumpun": "E",
+    "bidang": "E2",
+    "q": {
+      "id": "Koperasi sekolahmu ingin berkembang: lebih banyak barang, lebih banyak pembeli, dan pengurus baru. Kamu ikut jadi pengurus. Bagian mana yang paling ingin kamu kerjakan?",
+      "en": "Your school co-op shop wants to grow: more goods, more customers and new helpers. You've joined its committee. Which part would you most like to work on?"
+    },
+    "img": {
+      "scene": "Koperasi sekolah kecil dengan rak alat tulis dan makanan ringan; siswa pengurus berdiskusi di balik meja.",
+      "prompt": "A small Indonesian school co-op shop with shelves of stationery and snacks; student volunteers in uniform talk behind the counter while classmates browse; some girls wear hijab."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Buka pos di acara sekolah",
+          "en": "Pop-up stands at school events"
+        },
+        "full": {
+          "id": "Merencanakan koperasi membuka pos jualan di setiap acara sekolah dan bekerja sama dengan kantin",
+          "en": "Plan pop-up co-op stands at every school event and team up with the canteen"
+        },
+        "mean": {
+          "id": "Kamu senang memikirkan cara membuat usaha yang sudah ada tumbuh lebih besar.",
+          "en": "You like thinking about how to grow a business that already exists."
+        },
+        "ex": {
+          "id": "Kamu menghitung acara mana yang paling ramai untuk membuka pos tambahan.",
+          "en": "You work out which events draw the biggest crowds for an extra stand."
+        },
+        "note": {
+          "id": "Fokusnya pada arah pertumbuhan koperasi: tempat jualan baru dan kerja sama dengan pihak lain.",
+          "en": "The focus is on where the co-op grows next: new selling spots and partnerships."
+        },
+        "calm": {
+          "id": "Rencana besar boleh dimulai dari satu langkah kecil.",
+          "en": "Big plans can start with one small step."
+        },
+        "icon": "store",
+        "w": {
+          "systems": 2,
+          "initiative": 2,
+          "leadership": 1
+        },
+        "to": {
+          "majors": {
+            "econ_manajemen_bisnis": 3,
+            "econ_manajemen": 1
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Melatih pengurus baru",
+          "en": "Training new helpers"
+        },
+        "full": {
+          "id": "Memilih, melatih, dan menyemangati pengurus baru supaya mereka betah dan kompak",
+          "en": "Pick, train and encourage new committee members so they stay and work well together"
+        },
+        "mean": {
+          "id": "Kamu senang mengembangkan orang dan menjaga semangat tim.",
+          "en": "You enjoy developing people and keeping team spirit up."
+        },
+        "ex": {
+          "id": "Kamu membuat sesi perkenalan singkat dan memasangkan pengurus lama dengan yang baru.",
+          "en": "You run a short welcome session and pair old members with new ones."
+        },
+        "note": {
+          "id": "Berbeda dengan memperluas usaha, kartu ini merawat orang-orangnya supaya betah dan kompak.",
+          "en": "Unlike expanding the business, this card looks after its people so they stay and work well together."
+        },
+        "calm": {
+          "id": "Membimbing orang itu bisa dipelajari sambil jalan.",
+          "en": "Guiding people is something you learn as you go."
+        },
+        "icon": "heart-handshake",
+        "w": {
+          "leadership": 2,
+          "social": 2,
+          "collaboration": 1
+        },
+        "to": {
+          "majors": {
+            "econ_manajemen": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Usul barang yang belum ada",
+          "en": "Pitching something new to sell"
+        },
+        "full": {
+          "id": "Mengusulkan barang baru yang belum pernah dijual koperasi lalu mengujinya seminggu",
+          "en": "Suggest a new item the shop has never sold and test it for a week"
+        },
+        "mean": {
+          "id": "Kamu senang menemukan peluang dan berani mencobanya.",
+          "en": "You like spotting opportunities and daring to try them."
+        },
+        "ex": {
+          "id": "Kamu memperhatikan teman sering butuh tali sepatu dan mengusulkan menjualnya.",
+          "en": "You notice friends often need shoelaces and suggest selling them."
+        },
+        "note": {
+          "id": "Yang dicari di sini adalah keberanian menguji barang baru dan melihat hasilnya dalam waktu singkat.",
+          "en": "What you are after is the nerve to test a new product and see the results quickly."
+        },
+        "calm": {
+          "id": "Ide yang tidak laku tetap memberi tahu apa yang dibutuhkan pembeli.",
+          "en": "An idea that doesn't sell still tells you what buyers need."
+        },
+        "icon": "lightbulb",
+        "w": {
+          "initiative": 3,
+          "curiosity": 1,
+          "creative": 1
+        },
+        "to": {
+          "majors": {
+            "econ_kewirausahaan": 3,
+            "econ_manajemen_bisnis": 1
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Barang luar negeri kok murah?",
+          "en": "Why are foreign goods cheap?"
+        },
+        "full": {
+          "id": "Mencari tahu kenapa alat tulis buatan luar negeri bisa lebih murah dan bagaimana bersaing",
+          "en": "Find out why stationery made abroad can be cheaper and how to compete"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada perdagangan antarnegara dan alasan di baliknya.",
+          "en": "You're curious about trade between countries and the reasons behind it."
+        },
+        "ex": {
+          "id": "Kamu membandingkan pulpen dari tiga negara dan mencari tahu di mana dibuatnya.",
+          "en": "You compare pens from three countries and look up where they were made."
+        },
+        "note": {
+          "id": "Kunci pilihan ini adalah memahami persaingan dengan barang dari negara lain.",
+          "en": "The key is understanding competition with goods from other countries."
+        },
+        "calm": {
+          "id": "Pertanyaanmu membuka jendela ke dunia yang lebih luas.",
+          "en": "Your question opens a window onto the wider world."
+        },
+        "icon": "globe",
+        "w": {
+          "analytical": 2,
+          "curiosity": 2,
+          "systems": 1
+        },
+        "to": {
+          "majors": {
+            "econ_bisnis_internasional": 3,
+            "vokasi_bisnis_internasional": 1
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Latihan kirim ke luar negeri",
+          "en": "Practising cross-border shipping"
+        },
+        "full": {
+          "id": "Berlatih langkah demi langkah memesan dan mengirim barang lintas negara sampai lancar",
+          "en": "Practise ordering and shipping goods across borders step by step until it's smooth"
+        },
+        "mean": {
+          "id": "Kamu senang menguasai prosedur dengan latihan sampai bisa mengerjakannya sendiri.",
+          "en": "You like mastering a procedure through practice until you can do it yourself."
+        },
+        "ex": {
+          "id": "Kamu menyimak video cara mengurus kiriman ke luar negeri lalu membuat daftar langkahnya sendiri.",
+          "en": "You watch a how-to on sending parcels abroad and write your own checklist of steps."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke melatih langkah praktis mengirim barang lintas negara daripada memikirkan persaingannya.",
+          "en": "This leans toward practising the hands-on steps of shipping abroad rather than thinking about the competition."
+        },
+        "calm": {
+          "id": "Prosedur yang rumit jadi mudah setelah dilatih beberapa kali.",
+          "en": "Complicated procedures get easy after a few rounds of practice."
+        },
+        "icon": "truck",
+        "w": {
+          "structured": 2,
+          "persistence": 2,
+          "systems": 1
+        },
+        "to": {
+          "majors": {
+            "vokasi_bisnis_internasional": 3,
+            "econ_bisnis_internasional": 1
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Stok gudang tidak pernah kosong",
+          "en": "Never running out of stock"
+        },
+        "full": {
+          "id": "Mengatur stok di gudang koperasi dan memesan ulang barang sebelum habis",
+          "en": "Manage the shop's storeroom stock and reorder before things run out"
+        },
+        "mean": {
+          "id": "Kamu senang menjalankan urusan sehari-hari supaya usaha tidak tersendat.",
+          "en": "You like running day-to-day operations so the business never stalls."
+        },
+        "ex": {
+          "id": "Kamu menandai rak dan menghitung stok buku tulis setiap Jumat.",
+          "en": "You label the shelves and count exercise books every Friday."
+        },
+        "note": {
+          "id": "Sorotannya pada gudang: barang tercatat dan dipesan ulang tepat waktu.",
+          "en": "The spotlight is on the storeroom: stock recorded and reordered on time."
+        },
+        "calm": {
+          "id": "Kalau sesekali kehabisan barang, kamu bisa memperbaiki sistemnya.",
+          "en": "If you run out now and then, you can fix the system."
+        },
+        "icon": "archive",
+        "w": {
+          "structured": 3,
+          "systems": 2
+        },
+        "to": {
+          "majors": {
+            "vokasi_administrasi_bisnis": 3,
+            "soshum_administrasi_bisnis": 1
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Surat, pesan, dan jadwal rapat",
+          "en": "Letters, messages and meetings"
+        },
+        "full": {
+          "id": "Membalas surat dan pesan dari guru dan pemasok, lalu mengatur jadwal rapat pengurus",
+          "en": "Reply to letters and messages from teachers and suppliers, and schedule committee meetings"
+        },
+        "mean": {
+          "id": "Kamu senang menjadi penghubung yang rapi dan bisa diandalkan.",
+          "en": "You enjoy being a tidy, reliable go-between."
+        },
+        "ex": {
+          "id": "Kamu menyusun pesan sopan untuk meminta waktu bertemu kepala sekolah.",
+          "en": "You write a polite message asking for a meeting with the principal."
+        },
+        "note": {
+          "id": "Bedanya, kartu ini menjadi penghubung surat dan jadwal antara pengurus, guru, dan pemasok.",
+          "en": "The difference: this card is the link for letters and schedules between the board, teachers and suppliers."
+        },
+        "calm": {
+          "id": "Gaya menulis resmi bisa dipelajari dari contoh.",
+          "en": "A formal writing style can be learned from examples."
+        },
+        "icon": "mail",
+        "w": {
+          "communication": 3,
+          "structured": 2
+        },
+        "to": {
+          "majors": {
+            "vokasi_sekretaris_administrasi": 3,
+            "soshum_administrasi_bisnis": 1
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Mengurus toko daring koperasi",
+          "en": "Running the shop's online store"
+        },
+        "full": {
+          "id": "Membuka toko daring koperasi dan mengurus foto, pesanan, serta ulasan pembeli setiap hari",
+          "en": "Set up an online store for the shop and handle photos, orders and reviews every day"
+        },
+        "mean": {
+          "id": "Kamu senang mengerjakan jualan daring secara langsung dan rutin.",
+          "en": "You enjoy doing online selling hands-on and regularly."
+        },
+        "ex": {
+          "id": "Kamu membalas ulasan pembeli dan memperbarui foto barang yang baru datang.",
+          "en": "You reply to reviews and update photos when new stock arrives."
+        },
+        "note": {
+          "id": "Inti kartu ini adalah toko daring yang diurus setiap hari, dari foto sampai ulasan pembeli.",
+          "en": "At its heart is an online shop you run every day, from photos to customer reviews."
+        },
+        "calm": {
+          "id": "Setiap pesanan yang masuk adalah kesempatan belajar.",
+          "en": "Every order that comes in is a chance to learn."
+        },
+        "icon": "shopping-cart",
+        "w": {
+          "initiative": 2,
+          "communication": 2,
+          "adaptability": 1
+        },
+        "to": {
+          "majors": {
+            "vokasi_pemasaran_digital": 3,
+            "econ_bisnis_digital": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "J-E3-1",
+    "stage": "small",
+    "rumpun": "E",
+    "bidang": "E3",
+    "q": {
+      "id": "Kamu membantu bendahara OSIS mengurus uang kegiatan sekolah selama satu semester. Bagian mana yang paling ingin kamu kerjakan?",
+      "en": "You're helping the student council treasurer manage school activity money for a semester. Which part would you most like to do?"
+    },
+    "img": {
+      "scene": "Ruang OSIS; dua-tiga siswa di meja dengan map, kalkulator, dan buku kas.",
+      "prompt": "Indonesian high school students in a small student council room, sitting at a table with folders, a calculator and a ledger; one girl in hijab points at a page; grey-and-white uniforms."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Saldo cocok sampai rupiah",
+          "en": "Balancing to the last rupiah"
+        },
+        "full": {
+          "id": "Mencatat setiap uang masuk dan keluar lalu memastikan saldonya cocok sampai rupiah terakhir",
+          "en": "Record all money in and out and make sure the balance matches to the last rupiah"
+        },
+        "mean": {
+          "id": "Kamu puas ketika catatan uang lengkap, rapi, dan benar.",
+          "en": "You feel satisfied when money records are complete, tidy and correct."
+        },
+        "ex": {
+          "id": "Kamu menelusuri nota satu per satu sampai selisih kecil ketemu.",
+          "en": "You go through receipts one by one until a small gap is found."
+        },
+        "note": {
+          "id": "Fokus opsi ini ada pada kecocokan catatan dan saldo sampai rupiah terakhir.",
+          "en": "This option centres on records and balance matching to the last rupiah."
+        },
+        "calm": {
+          "id": "Menemukan salah catat adalah bagian biasa dari pekerjaan ini.",
+          "en": "Finding a recording mistake is a normal part of this work."
+        },
+        "icon": "notebook-pen",
+        "w": {
+          "structured": 3,
+          "quantitative": 2
+        },
+        "to": {
+          "majors": {
+            "econ_akuntansi": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Laporan dana untuk satu sekolah",
+          "en": "A fund report for the whole school"
+        },
+        "full": {
+          "id": "Menyusun laporan pemakaian dana kegiatan yang bisa dibaca dan dicek seluruh warga sekolah",
+          "en": "Prepare a report on activity spending that the whole school community can read and check"
+        },
+        "mean": {
+          "id": "Kamu senang membuat uang milik bersama dipertanggungjawabkan dengan terbuka.",
+          "en": "You like making shared money openly accountable."
+        },
+        "ex": {
+          "id": "Kamu memajang ringkasan dana di mading supaya semua tahu uangnya ke mana.",
+          "en": "You post a fund summary on the noticeboard so everyone knows where the money went."
+        },
+        "note": {
+          "id": "Berbeda dengan mencatat, kartu ini menyajikan hasilnya sebagai laporan yang bisa dibaca dan dicek semua orang.",
+          "en": "Unlike recording, this card presents the results as a report everyone can read and check."
+        },
+        "calm": {
+          "id": "Laporan sederhana yang jujur lebih dihargai daripada yang rumit.",
+          "en": "A simple, honest report is valued more than a complicated one."
+        },
+        "icon": "file-text",
+        "w": {
+          "structured": 2,
+          "communication": 2,
+          "reflective": 1
+        },
+        "to": {
+          "majors": {
+            "vokasi_akuntansi": 3,
+            "econ_akuntansi": 1
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Di mana dana paling aman?",
+          "en": "Where is the money safest?"
+        },
+        "full": {
+          "id": "Membandingkan menyimpan dana di bank, koperasi, atau brankas: mana paling aman dan untung",
+          "en": "Compare keeping the money in a bank, a co-op or a safe: which is safest and most rewarding"
+        },
+        "mean": {
+          "id": "Kamu senang menimbang cara menyimpan dan mengembangkan uang dengan bijak.",
+          "en": "You like weighing up wise ways to keep and grow money."
+        },
+        "ex": {
+          "id": "Kamu bertanya ke beberapa tempat soal biaya dan keuntungan menabung di sana.",
+          "en": "You ask a few places about the costs and benefits of saving with them."
+        },
+        "note": {
+          "id": "Yang membedakan pilihan ini adalah membandingkan tempat menyimpan uang dari sisi aman dan untung.",
+          "en": "What sets this apart is comparing where to keep money for safety and return."
+        },
+        "calm": {
+          "id": "Membandingkan pilihan dengan tenang adalah kebiasaan yang baik.",
+          "en": "Calmly comparing options is a good habit."
+        },
+        "icon": "landmark",
+        "w": {
+          "analytical": 3,
+          "quantitative": 1,
+          "reflective": 1
+        },
+        "to": {
+          "majors": {
+            "econ_keuangan_perbankan": 3,
+            "vokasi_keuangan_perbankan": 1
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Melayani setor dan pinjam",
+          "en": "Handling deposits and loans"
+        },
+        "full": {
+          "id": "Melayani teman yang menabung atau meminjam uang kas dengan ramah, cepat, dan tercatat rapi",
+          "en": "Serve friends who save or borrow from the fund in a friendly, quick and neatly logged way"
+        },
+        "mean": {
+          "id": "Kamu senang melayani orang soal uang dengan cekatan dan bisa dipercaya.",
+          "en": "You enjoy helping people with money in a quick, trustworthy way."
+        },
+        "ex": {
+          "id": "Kamu punya buku kecil untuk mencatat setiap setoran dan memberi tanda terima.",
+          "en": "You keep a little book logging each deposit and hand out receipts."
+        },
+        "note": {
+          "id": "Kuncinya adalah melayani orang yang menabung atau meminjam secara langsung dan tertib.",
+          "en": "The key is serving people who save or borrow, face to face and in good order."
+        },
+        "calm": {
+          "id": "Melayani dengan ramah lebih penting daripada sempurna sejak awal.",
+          "en": "Serving kindly matters more than being perfect from the start."
+        },
+        "icon": "banknote",
+        "w": {
+          "social": 2,
+          "structured": 2,
+          "persistence": 1
+        },
+        "to": {
+          "majors": {
+            "vokasi_keuangan_perbankan": 3,
+            "econ_keuangan_perbankan": 1
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Dana cadangan untuk musibah",
+          "en": "A fund for emergencies"
+        },
+        "full": {
+          "id": "Menyiapkan dana cadangan bersama untuk membantu siswa yang tiba-tiba terkena musibah",
+          "en": "Set up a shared reserve to help students suddenly hit by misfortune"
+        },
+        "mean": {
+          "id": "Kamu senang memikirkan cara melindungi orang dari kerugian tak terduga.",
+          "en": "You like thinking about how to protect people from unexpected losses."
+        },
+        "ex": {
+          "id": "Kamu mengusulkan iuran kecil tiap bulan supaya ada dana saat teman sakit atau kebanjiran.",
+          "en": "You propose a small monthly fee so there is money when a friend falls ill or is flooded."
+        },
+        "note": {
+          "id": "Sorotannya pada musibah yang belum terjadi: menyiapkan bantuan bersama sebelum dibutuhkan.",
+          "en": "The spotlight is on mishaps that have not happened yet: setting aside shared help before it is needed."
+        },
+        "calm": {
+          "id": "Ide melindungi orang lain selalu berharga, sekecil apa pun.",
+          "en": "An idea that protects others is always valuable, however small."
+        },
+        "icon": "shield-check",
+        "w": {
+          "systems": 2,
+          "social": 2,
+          "quantitative": 1
+        },
+        "to": {
+          "majors": {
+            "vokasi_asuransi_aktuaria": 3,
+            "mipa_aktuaria": 1
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Bagian yang disetor ke sekolah",
+          "en": "The share paid to the school"
+        },
+        "full": {
+          "id": "Mencari tahu berapa bagian hasil bazar yang wajib disetor ke sekolah, dipakai untuk apa, dan kenapa",
+          "en": "Find out what share of bazaar takings must go to the school, what it's spent on, and why"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada aturan tentang uang yang dikumpulkan untuk kepentingan bersama.",
+          "en": "You're interested in the rules for money collected for the common good."
+        },
+        "ex": {
+          "id": "Kamu membaca aturan sekolah dan bertanya ke guru soal pembagian hasil kegiatan.",
+          "en": "You read the school's rules and ask a teacher how event earnings are split."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke memahami kenapa uang wajib disetor dan dipakai untuk apa daripada menghitungnya.",
+          "en": "This leans toward understanding why money must be handed over and what it is used for rather than counting it."
+        },
+        "calm": {
+          "id": "Pertanyaanmu membantu semua orang lebih paham dan adil.",
+          "en": "Your questions help everyone understand and be fair."
+        },
+        "icon": "badge-percent",
+        "w": {
+          "analytical": 2,
+          "structured": 2,
+          "curiosity": 1
+        },
+        "to": {
+          "majors": {
+            "soshum_administrasi_fiskal": 3,
+            "vokasi_administrasi_perpajakan": 1
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Kegiatan mana yang didanai",
+          "en": "Deciding what gets funded"
+        },
+        "full": {
+          "id": "Menimbang bersama pengurus kegiatan mana yang paling layak didanai semester ini",
+          "en": "Weigh up with the council which activities most deserve funding this semester"
+        },
+        "mean": {
+          "id": "Kamu senang menentukan prioritas dan mengarahkan rencana bersama.",
+          "en": "You like setting priorities and steering shared plans."
+        },
+        "ex": {
+          "id": "Kamu membuat daftar usulan kegiatan dan mengajak pengurus memilih tiga teratas.",
+          "en": "You list proposed activities and get the council to pick the top three."
+        },
+        "note": {
+          "id": "Bedanya, kartu ini memilih kegiatan mana yang layak didanai, bukan mengurus uangnya.",
+          "en": "The difference: this card chooses which activities deserve funding, not how the money is handled."
+        },
+        "calm": {
+          "id": "Keputusan bersama bisa ditinjau ulang kalau keadaan berubah.",
+          "en": "Group decisions can be revisited if things change."
+        },
+        "icon": "target",
+        "w": {
+          "leadership": 2,
+          "structured": 2,
+          "reflective": 1
+        },
+        "to": {
+          "bidang": {
+            "E2": 2
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Menebak dari catatan lama",
+          "en": "Predicting from old records"
+        },
+        "full": {
+          "id": "Melihat catatan tahun-tahun lalu untuk menebak berapa kali dana darurat akan terpakai",
+          "en": "Look at past years' records to estimate how often the emergency fund will be needed"
+        },
+        "mean": {
+          "id": "Kamu senang memakai data masa lalu untuk memperkirakan peluang ke depan.",
+          "en": "You like using past data to estimate future chances."
+        },
+        "ex": {
+          "id": "Kamu menghitung berapa siswa yang butuh bantuan tiap tahun lalu mencari rata-ratanya.",
+          "en": "You count how many students needed help each year and find the average."
+        },
+        "note": {
+          "id": "Inti kartu ini adalah memakai catatan lama untuk memperkirakan seberapa sering hal tak terduga terjadi.",
+          "en": "At its heart is using past records to estimate how often the unexpected happens."
+        },
+        "calm": {
+          "id": "Perkiraan tidak harus tepat; mendekati saja sudah berguna.",
+          "en": "Estimates don't need to be exact; close is already useful."
+        },
+        "icon": "chart-bar",
+        "w": {
+          "quantitative": 3,
+          "analytical": 2
+        },
+        "to": {
+          "majors": {
+            "mipa_aktuaria": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "J-E3-2",
+    "stage": "small",
+    "rumpun": "E",
+    "bidang": "E3",
+    "q": {
+      "id": "Tetanggamu baru membuka usaha laundry kecil dan minta tolong kamu soal urusan uangnya. Bagian mana yang paling ingin kamu bantu?",
+      "en": "A neighbour has just opened a small laundry business and asks for your help with the money side. Which part would you most like to help with?"
+    },
+    "img": {
+      "scene": "Usaha laundry kecil di depan rumah; mesin cuci dan baju terlipat; remaja dan pemilik usaha di meja kecil.",
+      "prompt": "A small home-based laundry shop in an Indonesian neighbourhood with a washing machine and stacks of folded clothes; a teenager sits at a small table with the owner, a woman in hijab, looking over a notebook and a phone."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Merapikan catatan usaha",
+          "en": "Sorting out the books"
+        },
+        "full": {
+          "id": "Merapikan catatan usaha supaya jelas berapa pemasukan, pengeluaran, dan untungnya tiap bulan",
+          "en": "Tidy up the business records so monthly income, costs and profit are clear"
+        },
+        "mean": {
+          "id": "Kamu senang mengubah catatan yang berantakan jadi gambaran yang jelas.",
+          "en": "You like turning messy records into a clear picture."
+        },
+        "ex": {
+          "id": "Kamu memisahkan biaya sabun, listrik, dan air supaya terlihat mana yang paling besar.",
+          "en": "You separate soap, electricity and water costs to see which is biggest."
+        },
+        "note": {
+          "id": "Fokusnya pada catatan bulanan yang rapi sehingga untung usaha terlihat jelas.",
+          "en": "The focus is on tidy monthly records so the business's profit is clear."
+        },
+        "calm": {
+          "id": "Catatan yang awalnya kacau bisa dirapikan pelan-pelan.",
+          "en": "Messy records can be tidied up bit by bit."
+        },
+        "icon": "file-spreadsheet",
+        "w": {
+          "structured": 3,
+          "analytical": 2
+        },
+        "to": {
+          "majors": {
+            "econ_akuntansi": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Latihan isi formulir pajak",
+          "en": "Practising the tax form"
+        },
+        "full": {
+          "id": "Berlatih mengisi formulir pajak usahanya di aplikasi resmi sampai bisa melakukannya sendiri",
+          "en": "Practise filling in the business's tax form in the official app until you can do it alone"
+        },
+        "mean": {
+          "id": "Kamu senang menguasai prosedur lewat latihan sampai benar-benar terampil.",
+          "en": "You like mastering a procedure through practice until you're truly skilled."
+        },
+        "ex": {
+          "id": "Kamu mengikuti panduan langkah demi langkah dan mencatat bagian yang sering salah.",
+          "en": "You follow a step-by-step guide and note the parts people often get wrong."
+        },
+        "note": {
+          "id": "Kunci pilihan ini adalah praktik langsung mengisi formulir sampai lancar, bukan memahami alasannya.",
+          "en": "The key is hands-on practice filling in the form until it is easy, not understanding the reasons."
+        },
+        "calm": {
+          "id": "Formulir yang membingungkan jadi mudah setelah beberapa kali dicoba.",
+          "en": "Confusing forms get easy after a few tries."
+        },
+        "icon": "clipboard-check",
+        "w": {
+          "structured": 2,
+          "persistence": 2,
+          "problem_solving": 1
+        },
+        "to": {
+          "majors": {
+            "vokasi_administrasi_perpajakan": 3,
+            "soshum_administrasi_fiskal": 1
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Kenapa usaha kecil bayar pajak?",
+          "en": "Why do small businesses pay tax?"
+        },
+        "full": {
+          "id": "Mencari tahu kenapa usaha kecil juga membayar pajak dan uangnya dipakai negara untuk apa",
+          "en": "Find out why small businesses pay tax too and what the government spends it on"
+        },
+        "mean": {
+          "id": "Kamu senang memahami alasan dan aturan di balik uang yang dikumpulkan negara.",
+          "en": "You like understanding the reasons and rules behind money the state collects."
+        },
+        "ex": {
+          "id": "Kamu menghubungkan aturan pajak usaha kecil dengan jalan dan sekolah yang dibangun di daerahmu.",
+          "en": "You link the small-business tax rules to the roads and schools built in your area."
+        },
+        "note": {
+          "id": "Berbeda dengan mengisi formulir, kartu ini bertanya kenapa pajak ada dan ke mana uangnya pergi.",
+          "en": "Unlike filling in forms, this card asks why tax exists and where the money goes."
+        },
+        "calm": {
+          "id": "Memahami alasan suatu aturan itu langkah yang cerdas.",
+          "en": "Understanding why a rule exists is a smart step."
+        },
+        "icon": "landmark",
+        "w": {
+          "analytical": 2,
+          "curiosity": 2,
+          "systems": 1
+        },
+        "to": {
+          "majors": {
+            "soshum_administrasi_fiskal": 3,
+            "vokasi_administrasi_perpajakan": 1
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Menimbang pinjam ke bank",
+          "en": "Weighing a bank loan"
+        },
+        "full": {
+          "id": "Menimbang apakah dia sebaiknya meminjam ke bank untuk mesin baru atau menabung dulu",
+          "en": "Weigh whether your neighbour should borrow from a bank for a new machine or save up first"
+        },
+        "mean": {
+          "id": "Kamu senang menimbang untung-rugi keputusan uang untuk masa depan.",
+          "en": "You like weighing the pros and cons of money decisions for the future."
+        },
+        "ex": {
+          "id": "Kamu menghitung total cicilan dan membandingkannya dengan lama menabung.",
+          "en": "You add up the total repayments and compare them with how long saving would take."
+        },
+        "note": {
+          "id": "Yang dicari di sini adalah keputusan yang matang soal meminjam atau menabung untuk membeli mesin.",
+          "en": "What you are after is a sound decision on borrowing or saving for a new machine."
+        },
+        "calm": {
+          "id": "Tidak ada jawaban yang selalu benar; menimbang dengan jernih itu intinya.",
+          "en": "There's no always-right answer; weighing it clearly is the point."
+        },
+        "icon": "scale",
+        "w": {
+          "analytical": 2,
+          "quantitative": 2,
+          "reflective": 1
+        },
+        "to": {
+          "majors": {
+            "econ_keuangan_perbankan": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Menemani urus pinjaman",
+          "en": "Helping with a loan application"
+        },
+        "full": {
+          "id": "Menemaninya ke bank dan membantu mengurus pengajuan pinjaman langkah demi langkah",
+          "en": "Go with your neighbour to the bank and help with the loan application step by step"
+        },
+        "mean": {
+          "id": "Kamu senang menjalankan prosedur keuangan secara langsung dan membantu orang melewatinya.",
+          "en": "You like carrying out money procedures in person and guiding people through them."
+        },
+        "ex": {
+          "id": "Kamu menyiapkan daftar dokumen dan mengecek semuanya sebelum berangkat.",
+          "en": "You prepare a list of documents and check it all before setting off."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke menemani langkah demi langkah di bank daripada menimbang keputusannya.",
+          "en": "This leans toward going through the bank's steps together rather than weighing the decision."
+        },
+        "calm": {
+          "id": "Prosedur yang asing akan terasa biasa setelah dijalani.",
+          "en": "Unfamiliar procedures feel normal once you've been through them."
+        },
+        "icon": "building-2",
+        "w": {
+          "structured": 2,
+          "social": 2,
+          "persistence": 1
+        },
+        "to": {
+          "majors": {
+            "vokasi_keuangan_perbankan": 3,
+            "econ_keuangan_perbankan": 1
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Melindungi usaha dari musibah",
+          "en": "Protecting against disaster"
+        },
+        "full": {
+          "id": "Menghitung untung-rugi melindungi mesin dan tempat usahanya dari kebakaran atau banjir",
+          "en": "Work out whether it's worth protecting the machines and shop against fire or flood"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada cara memperkirakan risiko dan menyiapkan perlindungan.",
+          "en": "You're interested in estimating risks and preparing protection."
+        },
+        "ex": {
+          "id": "Kamu mencari tahu berapa kali daerahmu banjir dalam lima tahun terakhir.",
+          "en": "You look up how often your area has flooded in the past five years."
+        },
+        "note": {
+          "id": "Sorotannya pada perlindungan dari kejadian buruk, seperti kebakaran atau banjir, sebelum terjadi.",
+          "en": "The spotlight is on protection from bad events like fire or flood before they happen."
+        },
+        "calm": {
+          "id": "Bersiap untuk kemungkinan buruk adalah bentuk kepedulian.",
+          "en": "Preparing for the worst is a way of caring."
+        },
+        "icon": "umbrella",
+        "w": {
+          "analytical": 2,
+          "systems": 2,
+          "quantitative": 1
+        },
+        "to": {
+          "majors": {
+            "vokasi_asuransi_aktuaria": 3,
+            "mipa_aktuaria": 1
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Catat dana bantuan pemerintah",
+          "en": "Logging a government grant"
+        },
+        "full": {
+          "id": "Mencatat dana bantuan pemerintah yang dia terima supaya pemakaiannya bisa dipertanggungjawabkan",
+          "en": "Record the government grant your neighbour received so its use can be properly accounted for"
+        },
+        "mean": {
+          "id": "Kamu senang memastikan uang dari pihak umum dipakai dan dilaporkan dengan benar.",
+          "en": "You like making sure public money is used and reported properly."
+        },
+        "ex": {
+          "id": "Kamu menyimpan setiap kuitansi pembelian dan mencocokkannya dengan daftar yang diajukan.",
+          "en": "You keep every receipt and match it to the list that was submitted."
+        },
+        "note": {
+          "id": "Bedanya, kartu ini menyiapkan catatan khusus untuk dana bantuan agar pemakaiannya bisa dipertanggungjawabkan.",
+          "en": "The difference: this card keeps a separate record of aid money so its use can be accounted for."
+        },
+        "calm": {
+          "id": "Laporan yang tertib membuat bantuan berikutnya lebih mudah didapat.",
+          "en": "Orderly reports make the next grant easier to get."
+        },
+        "icon": "receipt",
+        "w": {
+          "structured": 3,
+          "reflective": 1
+        },
+        "to": {
+          "majors": {
+            "vokasi_akuntansi": 3,
+            "econ_akuntansi": 1
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Menambah pelanggan",
+          "en": "Bringing in more customers"
+        },
+        "full": {
+          "id": "Memikirkan cara agar pelanggan laundry bertambah, misalnya layanan antar-jemput",
+          "en": "Think of ways to win more laundry customers, such as pick-up and drop-off"
+        },
+        "mean": {
+          "id": "Kamu senang mencari cara membuat usaha lebih dikenal dan dipilih orang.",
+          "en": "You like finding ways to make a business better known and chosen."
+        },
+        "ex": {
+          "id": "Kamu membagikan selebaran kecil ke kos dan asrama terdekat.",
+          "en": "You hand out small flyers at nearby boarding houses and dorms."
+        },
+        "note": {
+          "id": "Inti kartu ini adalah menambah pelanggan lewat layanan baru, bukan mengurus uangnya.",
+          "en": "At its heart is winning more customers with a new service, not handling the money."
+        },
+        "calm": {
+          "id": "Ide yang belum berhasil bisa jadi bahan ide berikutnya.",
+          "en": "An idea that hasn't worked can feed the next one."
+        },
+        "icon": "megaphone",
+        "w": {
+          "initiative": 2,
+          "creative": 2,
+          "communication": 1
+        },
+        "to": {
+          "bidang": {
+            "E2": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "J-E4-1",
+    "stage": "small",
+    "rumpun": "E",
+    "bidang": "E4",
+    "q": {
+      "id": "Sekolahmu kedatangan rombongan siswa dari daerah lain yang menginap tiga hari. Kamu ikut panitia penyambutan. Bagian mana yang paling ingin kamu pegang?",
+      "en": "A group of students from another region is visiting your school and staying three days. You're on the welcome committee. Which part would you most like to take on?"
+    },
+    "img": {
+      "scene": "Gerbang sekolah; panitia siswa menyambut rombongan tamu yang membawa ransel, minibus di belakang.",
+      "prompt": "At an Indonesian school gate, student hosts welcome a group of visiting students carrying backpacks; some girls on both sides wear hijab; a minibus is parked behind them."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Rute keliling tiga hari",
+          "en": "A three-day route"
+        },
+        "full": {
+          "id": "Menyusun rute jalan-jalan keliling daerahmu selama tiga hari supaya tamu tidak bosan",
+          "en": "Plan a three-day route around your area so the guests never get bored"
+        },
+        "mean": {
+          "id": "Kamu senang merancang perjalanan yang membuat orang mengenal sebuah tempat.",
+          "en": "You enjoy designing trips that help people get to know a place."
+        },
+        "ex": {
+          "id": "Kamu menyusun urutan tempat supaya perjalanan tidak bolak-balik.",
+          "en": "You order the stops so the trip doesn't double back."
+        },
+        "note": {
+          "id": "Fokus opsi ini ada pada rencana perjalanan tiga hari secara utuh supaya tamu tidak bosan.",
+          "en": "This option centres on planning the full three days so the guests do not get bored."
+        },
+        "calm": {
+          "id": "Rute pertamamu boleh diubah setelah mendengar masukan.",
+          "en": "Your first route can change after you hear feedback."
+        },
+        "icon": "route",
+        "w": {
+          "structured": 2,
+          "creative": 2,
+          "spatial": 1
+        },
+        "to": {
+          "majors": {
+            "soshum_pariwisata": 3,
+            "vokasi_pariwisata": 1
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Tempat unik yang belum dikenal",
+          "en": "Hidden local gems"
+        },
+        "full": {
+          "id": "Mencari tempat unik di daerahmu yang belum banyak dikenal untuk dikenalkan ke tamu",
+          "en": "Find unusual places in your area few people know, to show the guests"
+        },
+        "mean": {
+          "id": "Kamu senang menemukan potensi sebuah tempat dan membuat orang lain ikut menghargainya.",
+          "en": "You like discovering a place's potential and getting others to value it too."
+        },
+        "ex": {
+          "id": "Kamu mengajak tamu ke bukit kecil yang pemandangan paginya indah.",
+          "en": "You take the guests to a small hill with a lovely morning view."
+        },
+        "note": {
+          "id": "Yang membedakan pilihan ini adalah mencari tempat yang belum banyak dikenal, bukan menyusun jadwalnya.",
+          "en": "What sets this apart is finding little-known places, not drawing up the schedule."
+        },
+        "calm": {
+          "id": "Tempat yang biasa bagimu bisa istimewa bagi pendatang.",
+          "en": "A place that's ordinary to you can be special to a visitor."
+        },
+        "icon": "compass",
+        "w": {
+          "curiosity": 2,
+          "creative": 2,
+          "initiative": 1
+        },
+        "to": {
+          "majors": {
+            "soshum_pariwisata": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Kamar tamu yang nyaman",
+          "en": "Comfortable guest rooms"
+        },
+        "full": {
+          "id": "Menyiapkan kamar tamu dan perlengkapan mandi, lalu memastikan mereka nyaman sampai pulang",
+          "en": "Get the guest rooms and toiletries ready and make sure they're comfortable until they leave"
+        },
+        "mean": {
+          "id": "Kamu senang memperhatikan detail kecil yang membuat orang merasa di rumah.",
+          "en": "You enjoy the small details that make people feel at home."
+        },
+        "ex": {
+          "id": "Kamu mengecek tiap kamar punya kipas, selimut, dan air minum.",
+          "en": "You check each room has a fan, a blanket and drinking water."
+        },
+        "note": {
+          "id": "Kuncinya ada pada kamar dan perlengkapan: kenyamanan tamu selama menginap.",
+          "en": "The key is rooms and supplies: the guests' comfort during their stay."
+        },
+        "calm": {
+          "id": "Hal kecil yang kamu siapkan sering paling diingat tamu.",
+          "en": "The little things you prepare are often what guests remember most."
+        },
+        "icon": "bed-double",
+        "w": {
+          "structured": 2,
+          "social": 2
+        },
+        "to": {
+          "majors": {
+            "soshum_perhotelan": 3,
+            "vokasi_pariwisata": 1
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Menyambut dan menampung keluhan",
+          "en": "Greeting guests, handling complaints"
+        },
+        "full": {
+          "id": "Menyambut tamu, mengingat kesukaan mereka, dan menangani keluhan dengan tenang",
+          "en": "Greet guests, remember what they like and handle complaints calmly"
+        },
+        "mean": {
+          "id": "Kamu senang melayani orang dengan hangat dan tetap tenang saat ada masalah.",
+          "en": "You enjoy serving people warmly and staying calm when problems come up."
+        },
+        "ex": {
+          "id": "Kamu dengan sopan mencarikan kamar lain saat seorang tamu merasa kamarnya terlalu panas.",
+          "en": "You politely find another room when a guest finds theirs too hot."
+        },
+        "note": {
+          "id": "Berbeda dengan menyiapkan kamar, kartu ini soal menghadapi tamu secara langsung, termasuk saat mereka mengeluh.",
+          "en": "Unlike preparing rooms, this card is about dealing with guests directly, including when they complain."
+        },
+        "calm": {
+          "id": "Menghadapi keluhan dengan tenang bisa dilatih.",
+          "en": "Handling complaints calmly can be practised."
+        },
+        "icon": "concierge-bell",
+        "w": {
+          "social": 3,
+          "adaptability": 2
+        },
+        "to": {
+          "majors": {
+            "soshum_perhotelan": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Memandu rombongan",
+          "en": "Guiding the group"
+        },
+        "full": {
+          "id": "Memandu rombongan: bercerita di setiap tempat dan menjaga rombongan tetap lengkap",
+          "en": "Lead the group: tell stories at every stop and keep everyone together"
+        },
+        "mean": {
+          "id": "Kamu senang terjun langsung mendampingi orang selama perjalanan.",
+          "en": "You like being hands-on, accompanying people throughout a trip."
+        },
+        "ex": {
+          "id": "Kamu menghitung jumlah tamu setiap naik bus dan menyiapkan cerita singkat tiap tempat.",
+          "en": "You count heads each time the bus leaves and prepare a short story for each stop."
+        },
+        "note": {
+          "id": "Sorotannya pada perjalanan itu sendiri: bercerita di lokasi dan menjaga rombongan tetap utuh.",
+          "en": "The spotlight is on the trip itself: telling stories on site and keeping the group together."
+        },
+        "calm": {
+          "id": "Senang mendampingi orang selama perjalanan berarti kamu nyaman berada di tengah rombongan.",
+          "en": "Enjoying looking after people on a trip means you feel at ease in the middle of a group."
+        },
+        "icon": "flag",
+        "w": {
+          "communication": 2,
+          "leadership": 2,
+          "social": 1
+        },
+        "to": {
+          "majors": {
+            "vokasi_pariwisata": 3,
+            "soshum_pariwisata": 1
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Tiket, jemputan, dan jadwal",
+          "en": "Tickets, pick-ups and timings"
+        },
+        "full": {
+          "id": "Berlatih memesan tiket, mengatur jemputan, dan menyusun jadwal sampai semuanya lancar",
+          "en": "Practise booking tickets, arranging pick-ups and setting timings until it all runs smoothly"
+        },
+        "mean": {
+          "id": "Kamu senang menguasai urusan teknis perjalanan lewat latihan berulang.",
+          "en": "You like mastering the practical side of travel through repeated practice."
+        },
+        "ex": {
+          "id": "Kamu membuat daftar cek keberangkatan dan memakainya lagi di setiap acara.",
+          "en": "You make a departure checklist and reuse it at every event."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke urusan di belakang layar, seperti tiket dan jemputan, daripada tampil di depan tamu.",
+          "en": "This leans toward the backstage work, like tickets and pick-ups, rather than being in front of the guests."
+        },
+        "calm": {
+          "id": "Semakin sering dilatih, semakin sedikit yang terlewat.",
+          "en": "The more you practise, the less slips through."
+        },
+        "icon": "ticket",
+        "w": {
+          "structured": 3,
+          "persistence": 1,
+          "adaptability": 1
+        },
+        "to": {
+          "majors": {
+            "vokasi_pariwisata": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Memasak hidangan khas",
+          "en": "Cooking a local dish"
+        },
+        "full": {
+          "id": "Memasak hidangan khas daerahmu untuk menjamu tamu di malam perpisahan",
+          "en": "Cook a local speciality to treat the guests on the farewell night"
+        },
+        "mean": {
+          "id": "Kamu senang mengolah makanan sebagai cara menyambut dan berbagi.",
+          "en": "You enjoy cooking as a way of welcoming and sharing."
+        },
+        "ex": {
+          "id": "Kamu belajar resep dari keluarga atau tetangga lalu memasaknya bersama teman.",
+          "en": "You learn a recipe from family or neighbours and cook it with friends."
+        },
+        "note": {
+          "id": "Bedanya, kartu ini menyambut tamu lewat rasa masakan khas daerah.",
+          "en": "The difference: this card welcomes guests through the taste of local food."
+        },
+        "calm": {
+          "id": "Masakan yang dibuat bersama-sama selalu punya cerita.",
+          "en": "Food made together always comes with a story."
+        },
+        "icon": "utensils",
+        "w": {
+          "creative": 2,
+          "social": 2
+        },
+        "to": {
+          "majors": {
+            "art_tata_boga": 2
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Melatih adik kelas",
+          "en": "Training juniors as hosts"
+        },
+        "full": {
+          "id": "Melatih adik kelas cara menyambut dan memandu tamu supaya kunjungan berikutnya lancar",
+          "en": "Train younger students to welcome and guide visitors so the next visit runs smoothly"
+        },
+        "mean": {
+          "id": "Kamu senang membagikan keterampilan melayani tamu kepada orang lain.",
+          "en": "You enjoy passing on hosting skills to others."
+        },
+        "ex": {
+          "id": "Kamu membuat latihan bermain peran: satu jadi tamu, satu jadi penyambut.",
+          "en": "You run role-plays where one plays the guest and another the host."
+        },
+        "note": {
+          "id": "Inti kartu ini adalah menurunkan cara menyambut tamu ke adik kelas supaya bisa diteruskan.",
+          "en": "At its heart is passing on how to host guests to younger students so it carries on."
+        },
+        "calm": {
+          "id": "Mengajar orang lain juga membuatmu makin paham.",
+          "en": "Teaching others makes you understand it better too."
+        },
+        "icon": "presentation",
+        "w": {
+          "communication": 2,
+          "social": 2,
+          "leadership": 1
+        },
+        "to": {
+          "majors": {
+            "edu_manajemen_pemasaran_pariwisata": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "J-E4-2",
+    "stage": "small",
+    "rumpun": "E",
+    "bidang": "E4",
+    "q": {
+      "id": "Kampungmu ingin jadi tempat wisata kecil karena punya sawah, sungai, dan kerajinan warga. Kamu diajak membantu. Bagian mana yang paling seru buatmu?",
+      "en": "Your village wants to become a small tourist spot thanks to its rice fields, river and local crafts. You've been asked to help. Which part is the most fun for you?"
+    },
+    "img": {
+      "scene": "Tepi kampung dengan sawah dan sungai kecil; remaja dan warga memasang papan penunjuk kayu polos dan merapikan jalan setapak.",
+      "prompt": "The edge of an Indonesian village with rice fields and a small river; teenagers and adult residents put up a blank wooden signpost and tidy a footpath; some women and girls wear hijab."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Apa yang membuat orang datang?",
+          "en": "What would draw people here?"
+        },
+        "full": {
+          "id": "Mencari tahu apa yang membuat orang mau datang jauh-jauh ke kampungmu dan siapa yang tertarik",
+          "en": "Work out what would make people travel all the way to your village, and who would be interested"
+        },
+        "mean": {
+          "id": "Kamu senang memahami daya tarik sebuah tempat dan siapa pengunjungnya.",
+          "en": "You like understanding a place's appeal and who its visitors are."
+        },
+        "ex": {
+          "id": "Kamu bertanya ke teman dari kota tentang kegiatan desa yang paling ingin mereka coba.",
+          "en": "You ask friends from the city what village activity they'd most like to try."
+        },
+        "note": {
+          "id": "Fokusnya pada pertanyaan awal: apa daya tarik kampung dan siapa yang mungkin datang.",
+          "en": "The focus is on the first question: what draws people here and who might come."
+        },
+        "calm": {
+          "id": "Pendapat yang berbeda-beda membantumu melihat lebih jelas.",
+          "en": "Different opinions help you see more clearly."
+        },
+        "icon": "search",
+        "w": {
+          "curiosity": 2,
+          "analytical": 2,
+          "social": 1
+        },
+        "to": {
+          "majors": {
+            "soshum_pariwisata": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Warga ikut mengelola",
+          "en": "Residents running it together"
+        },
+        "full": {
+          "id": "Mengajak warga ikut mengelola wisata supaya hasilnya dirasakan bersama dan alam tetap terjaga",
+          "en": "Get residents involved in running it so everyone benefits and nature stays protected"
+        },
+        "mean": {
+          "id": "Kamu senang merancang wisata yang adil bagi warga dan ramah lingkungan.",
+          "en": "You like shaping tourism that's fair to locals and kind to the environment."
+        },
+        "ex": {
+          "id": "Kamu mengusulkan pembagian tugas: ada yang jaga parkir, ada yang jual kerajinan.",
+          "en": "You suggest sharing the jobs: some run parking, others sell crafts."
+        },
+        "note": {
+          "id": "Yang dicari di sini adalah wisata yang hasilnya dinikmati bersama warga dan tidak merusak alam.",
+          "en": "What you are after is tourism whose benefits are shared by residents and that does not harm nature."
+        },
+        "calm": {
+          "id": "Perubahan di kampung biasanya pelan; itu wajar.",
+          "en": "Change in a village usually comes slowly; that's normal."
+        },
+        "icon": "leaf",
+        "w": {
+          "social": 2,
+          "systems": 2,
+          "leadership": 1
+        },
+        "to": {
+          "majors": {
+            "soshum_pariwisata": 3,
+            "vokasi_pariwisata": 1
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Penginapan di rumah warga",
+          "en": "Homestays with residents"
+        },
+        "full": {
+          "id": "Membantu menata rumah warga jadi penginapan yang bersih, ramah, dan membuat tamu betah",
+          "en": "Help turn residents' homes into clean, friendly lodgings where guests feel at ease"
+        },
+        "mean": {
+          "id": "Kamu senang menciptakan tempat istirahat yang nyaman bagi orang lain.",
+          "en": "You enjoy creating comfortable places for others to rest."
+        },
+        "ex": {
+          "id": "Kamu mencoba menginap semalam di kamar itu untuk merasakan apa yang kurang.",
+          "en": "You spend a night in the room yourself to see what's missing."
+        },
+        "note": {
+          "id": "Kunci pilihan ini adalah mengubah rumah warga menjadi tempat menginap yang membuat tamu betah.",
+          "en": "The key is turning residents' homes into places where guests feel at home."
+        },
+        "calm": {
+          "id": "Kamar sederhana pun terasa istimewa kalau disiapkan dengan hati.",
+          "en": "Even a simple room feels special when it's prepared with care."
+        },
+        "icon": "house",
+        "w": {
+          "social": 2,
+          "structured": 2,
+          "spatial": 1
+        },
+        "to": {
+          "majors": {
+            "soshum_perhotelan": 3,
+            "vokasi_pariwisata": 1
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Sarapan dan jadwal petugas",
+          "en": "Breakfasts and staff rotas"
+        },
+        "full": {
+          "id": "Mengatur menu sarapan, kebersihan kamar, dan jadwal petugas penginapan setiap hari",
+          "en": "Organise breakfast menus, room cleaning and the homestay staff rota every day"
+        },
+        "mean": {
+          "id": "Kamu senang menjalankan layanan untuk tamu supaya rapi dan konsisten.",
+          "en": "You like running guest services so they're tidy and consistent."
+        },
+        "ex": {
+          "id": "Kamu membuat daftar tugas harian supaya tidak ada kamar yang terlewat dibersihkan.",
+          "en": "You make a daily task list so no room is missed at cleaning time."
+        },
+        "note": {
+          "id": "Berbeda dengan menata kamar, kartu ini menjalankan layanan harian: sarapan, kebersihan, dan jadwal petugas.",
+          "en": "Unlike setting up rooms, this card runs the daily service: breakfast, cleaning and the helpers' rota."
+        },
+        "calm": {
+          "id": "Layanan yang rapi dibangun dari kebiasaan kecil.",
+          "en": "Smooth service is built from small habits."
+        },
+        "icon": "coffee",
+        "w": {
+          "structured": 3,
+          "leadership": 1,
+          "social": 1
+        },
+        "to": {
+          "majors": {
+            "soshum_perhotelan": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Latihan memandu tur kampung",
+          "en": "Practising the village tour"
+        },
+        "full": {
+          "id": "Berlatih memandu tur keliling sawah dan sungai sampai lancar bercerita dan menjawab pertanyaan",
+          "en": "Practise guiding the field-and-river tour until you can tell stories and answer questions with ease"
+        },
+        "mean": {
+          "id": "Kamu senang menjadi terampil lewat praktik langsung bersama pengunjung.",
+          "en": "You like getting skilled through hands-on practice with visitors."
+        },
+        "ex": {
+          "id": "Kamu berlatih memandu teman-temanmu dulu sebelum tamu sungguhan datang.",
+          "en": "You practise guiding your friends before real visitors arrive."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke tampil langsung di depan tamu sambil berkeliling daripada mengurus penginapan.",
+          "en": "This leans toward being out front with guests on a tour rather than running the lodging."
+        },
+        "calm": {
+          "id": "Setiap tur membuatmu makin percaya diri.",
+          "en": "Each tour makes you more confident."
+        },
+        "icon": "map-pin",
+        "w": {
+          "communication": 2,
+          "persistence": 2,
+          "social": 1
+        },
+        "to": {
+          "majors": {
+            "vokasi_pariwisata": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Mengurus rombongan dan acara",
+          "en": "Handling groups and events"
+        },
+        "full": {
+          "id": "Mengurus pemesanan rombongan sekolah dan acara pertemuan yang ingin datang ke kampung",
+          "en": "Handle bookings from school groups and meetings that want to come to the village"
+        },
+        "mean": {
+          "id": "Kamu senang mengatur kedatangan banyak orang sampai semuanya beres.",
+          "en": "You like arranging visits by big groups until everything is sorted."
+        },
+        "ex": {
+          "id": "Kamu menyusun jadwal kedatangan supaya dua rombongan tidak datang bersamaan.",
+          "en": "You set arrival times so two groups don't turn up at once."
+        },
+        "note": {
+          "id": "Sorotannya pada pemesanan rombongan dan acara: mencatat, mencocokkan jadwal, dan menyiapkan kedatangan.",
+          "en": "The spotlight is on group bookings and events: logging them, matching dates and preparing arrivals."
+        },
+        "calm": {
+          "id": "Jadwal yang bentrok sesekali bisa diselesaikan dengan tenang.",
+          "en": "Occasional clashes can be sorted out calmly."
+        },
+        "icon": "calendar-days",
+        "w": {
+          "structured": 2,
+          "systems": 2,
+          "adaptability": 1
+        },
+        "to": {
+          "majors": {
+            "vokasi_pariwisata": 3,
+            "soshum_perhotelan": 1
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Paket wisata di media sosial",
+          "en": "Tour packages on social media"
+        },
+        "full": {
+          "id": "Menawarkan paket wisata dan kerajinan kampung lewat media sosial supaya makin dikenal",
+          "en": "Promote tour packages and village crafts on social media so more people hear about them"
+        },
+        "mean": {
+          "id": "Kamu senang membuat sesuatu yang kamu tawarkan dikenal banyak orang.",
+          "en": "You enjoy getting what you offer known by many people."
+        },
+        "ex": {
+          "id": "Kamu mengunggah video singkat tamu yang ikut menanam padi.",
+          "en": "You post a short video of guests planting rice."
+        },
+        "note": {
+          "id": "Bedanya, kartu ini membuat kampung dikenal lewat promosi di media sosial.",
+          "en": "The difference: this card makes the village known through social media promotion."
+        },
+        "calm": {
+          "id": "Unggahan yang sepi pun memberi pelajaran.",
+          "en": "Even quiet posts teach you something."
+        },
+        "icon": "smartphone",
+        "w": {
+          "creative": 2,
+          "initiative": 2,
+          "communication": 1
+        },
+        "to": {
+          "bidang": {
+            "E2": 2
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Cerita adat dan sejarah kampung",
+          "en": "Village customs and history"
+        },
+        "full": {
+          "id": "Menggali cerita sejarah dan adat kampung dari para sesepuh untuk diceritakan ke tamu",
+          "en": "Gather stories of the village's history and customs from elders to share with guests"
+        },
+        "mean": {
+          "id": "Kamu senang menggali makna dan cerita yang hidup di sebuah tempat.",
+          "en": "You like uncovering the meanings and stories alive in a place."
+        },
+        "ex": {
+          "id": "Kamu merekam obrolan dengan tetangga lansia tentang asal-usul nama sungai.",
+          "en": "You record a chat with an elderly neighbour about how the river got its name."
+        },
+        "note": {
+          "id": "Inti kartu ini adalah cerita sejarah dan adat yang digali dari sesepuh, bukan layanan untuk tamu.",
+          "en": "At its heart are history and customs gathered from elders, not services for guests."
+        },
+        "calm": {
+          "id": "Cerita kecil dari sesepuh bisa jadi daya tarik terbesar.",
+          "en": "A small story from an elder can become the biggest draw."
+        },
+        "icon": "scroll-text",
+        "w": {
+          "curiosity": 2,
+          "reflective": 2,
+          "communication": 1
+        },
+        "to": {
+          "bidang": {
+            "H5": 2
+          }
+        }
+      }
+    ]
+  }
+]

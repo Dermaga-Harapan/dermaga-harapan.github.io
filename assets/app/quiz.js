@@ -112,7 +112,7 @@
       b.disabled = true; b.innerHTML = `<span class="spin" aria-hidden="true"></span>${L('Menyiapkan Asesmen...', 'Preparing the assessment...')}`;
       setTimeout(() => {
         const old = DH.run();
-        LS.set('dh_run', old && old.order && old.order.length && !DH.result() ? old : { order: ['q01'], answers: {}, idx: 0, started: Date.now() });
+        LS.set('dh_run', old && old.order && old.order.length && !DH.result() ? old : Object.assign({ order: ['q01'], answers: {}, idx: 0, started: Date.now() }, DH.bankWanted && DH.bankWanted() === 'v2' ? { bank: 'v2' } : {}));
         view = 'quiz'; history.replaceState(null, '', 'tes.html?lanjut=1'); DH.sfx('step'); render(); window.scrollTo(0, 0);
       }, 650);
     };
@@ -278,7 +278,7 @@
     return `<section class="voyage" aria-label="${L('Perjalanan', 'Voyage')}">
       <div class="voyage__top">
         <p class="voyage__count"><span class="voyage__tag">${L('Rute pelayaran', 'Voyage route')}</span><b>${L(`Soal ${pos}`, `Question ${pos}`)}</b> · ${left > 0 ? L(`paling banyak ${left} lagi`, `at most ${left} to go`) : L('soal terakhir', 'last question')}</p>
-        <p class="voyage__lamps"><span class="voyage__bulb" aria-hidden="true"></span>${L(`${answered} dari 30 lampu menyala`, `${answered} of 30 lamps lit`)}</p>
+        <p class="voyage__lamps"><span class="voyage__bulb" aria-hidden="true"></span>${L(`${answered} dari ${DH.MAX} lampu menyala`, `${answered} of ${DH.MAX} lamps lit`)}</p>
       </div>
       ${useMap ? '<div class="voyage__sea voyage__sea--map" data-map></div>' : `<div class="voyage__sea"><ol class="lamps" aria-hidden="true">${lamps}</ol><span class="voyage__ship" style="--p:${(pos - 0.5) / DH.MAX}" aria-hidden="true">${SHIP}</span></div>`}
       <ol class="stages3">${[1, 2, 3].map(n => `<li class="${n === stage ? 'is-on' : n < stage ? 'is-done' : ''}"${n === stage ? ' aria-current="step"' : ''}><span class="n">${L('Tahap', 'Stage')} ${n}</span><b>${esc(t(DH.STAGES[n]))}</b><span class="isle">${esc(t(ISLANDS[n]))}</span></li>`).join('')}</ol>
@@ -314,9 +314,9 @@
           </div>
         </div>
         <header class="qhero">
-          <figure class="qhero__art"><img src="assets/art/q/${qid}.jpg" width="800" height="446" alt="" decoding="async"><span class="sticker sticker--${['', 'sun', 'sky', 'coral'][stage]}">${L('Soal', 'Q')} ${pos}</span></figure>
+          <figure class="qhero__art"><img src="${DH.art ? DH.art(qid) : `assets/art/q/${qid}.jpg`}" width="800" height="446" alt="" decoding="async"><span class="sticker sticker--${['', 'sun', 'sky', 'coral'][stage]}">${L('Soal', 'Q')} ${pos}</span></figure>
           <div class="qhero__text">
-            <p class="chips"><span class="chip chip--ink">${stage === 1 ? L('Tahap Dasar (1–10)', 'Core stage (1–10)') : L('Soal Mengikuti Jawabanmu', 'Guided adaptive exploration')}</span>${isLast ? `<span class="chip chip--coral">${L('Ini adalah pertanyaan penutup!', 'This is the closing question!')}</span>` : ''}</p>
+            <p class="chips"><span class="chip chip--ink">${stage === 1 ? (DH.isles && DH.isles()[0] !== 10 ? L('Lingkaran Besar (1–13)', 'Wide circle (1–13)') : L('Tahap Dasar (1–10)', 'Core stage (1–10)')) : L('Soal Mengikuti Jawabanmu', 'Guided adaptive exploration')}</span>${isLast ? `<span class="chip chip--coral">${L('Ini adalah pertanyaan penutup!', 'This is the closing question!')}</span>` : ''}</p>
             <h1 class="qtext" id="qtext">${esc(t(q.q))}</h1>
             <p class="qhint">${icon('circle-help')}<span>${L('Ketuk kartu untuk memilih. Bingung? Ketuk <b>Apa maksudnya?</b> dan kartunya berbalik.', 'Tap a card to choose it. Unsure? Tap <b>What does it mean?</b> and the card turns over.')}</span></p>
             <p class="qkeys" aria-hidden="true">${icon('keyboard')}<span>${L('Ketik', 'Type')} <kbd>A</kbd>–<kbd>${q.opts[q.opts.length - 1].k}</kbd> ${L('untuk memilih,', 'to choose,')} <kbd>Enter</kbd> ${L('untuk lanjut', 'to continue')}</span></p>
@@ -326,7 +326,7 @@
         ${warn ? `<div class="alert alert--err" role="alert">${esc(warn)}</div>` : ''}
         ${info ? `<div class="alert alert--info" role="status">${esc(info)}</div>` : ''}
         <div class="qnav qnav--stick">
-          <div class="qtrack" aria-hidden="true"><i class="qtrack__done"></i>${[10, 23, 30].map(n => `<b class="qtrack__isle${pos > n || (n === pos && chosen) ? ' is-lit' : ''}" style="--p:${n / DH.MAX}"></b>`).join('')}<span class="qtrack__ship">${SHIP}</span></div>
+          <div class="qtrack" aria-hidden="true"><i class="qtrack__done"></i>${(DH.isles ? DH.isles() : [10, 23, 30]).map(n => `<b class="qtrack__isle${pos > n || (n === pos && chosen) ? ' is-lit' : ''}" style="--p:${n / DH.MAX}"></b>`).join('')}<span class="qtrack__ship">${SHIP}</span></div>
           <p class="qnav__hint">${L('Tidak ada jawaban salah.', 'There are no wrong answers.')}</p>
           <div class="btn-row">
             ${run.idx > 0 ? `<button class="btn btn--secondary" type="button" data-back>← ${L('Kembali', 'Back')}</button>` : ''}
@@ -445,7 +445,7 @@
     const before = DH.q(qid).ch; r.idx++; LS.set('dh_run', r);
     const now = DH.q(r.order[r.idx]).ch;
     warn = info = '';
-    if (r.idx === 10 || r.idx === 23) return milestone(r.idx === 10 ? 1 : 2);
+    { const [i1, i2] = DH.isles ? DH.isles() : [10, 23]; if (r.idx === i1 || r.idx === i2) return milestone(r.idx === i1 ? 1 : 2); }
     if (now !== before) camarPop(L(`Masuk Bab ${String(now).padStart(2, '0')}: ${t(DH.CH_SHORT[now])}`, `On to chapter ${now}: ${t(DH.CH_SHORT[now])}`));
     DH.sfx('step'); sailIn = !reduced; quiz(); focusTop();
   }
@@ -484,7 +484,7 @@
     const r = DH.run(); if (!r || finishing) return; finishing = true; clearTimeout(advTimer);
     const order = r.order.filter(id => r.answers[id]);
     const answers = Object.fromEntries(order.map(id => [id, r.answers[id]]));
-    const res = { bio, answers, order, at: Date.now(), cert: DH.newCertNo() };
+    const res = Object.assign({ bio, answers, order, at: Date.now(), cert: DH.newCertNo() }, r.bank ? { bank: r.bank } : {});
     try {
       const out = DH.compute(res); res.brief = DH.brief(out);
       DH.sendToSheet(res, out);

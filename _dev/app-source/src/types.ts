@@ -311,6 +311,7 @@ export interface SwotAnalysis {
 }
 
 export interface CuratedPathwayItem {
+  majorId?: string;
   tier: 'primary' | 'alternative' | 'exploratory';
   tierLabel: string;
   tierLabel_en: string;

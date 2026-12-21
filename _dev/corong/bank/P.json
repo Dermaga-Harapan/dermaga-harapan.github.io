@@ -1,0 +1,4381 @@
+[
+  {
+    "id": "M-P-1",
+    "stage": "mid",
+    "rumpun": "P",
+    "bidang": null,
+    "q": {
+      "id": "Sekolahmu dapat lahan kosong di belakang kantin untuk proyek kelas selama satu semester. Bagian mana yang paling ingin kamu pegang?",
+      "en": "Your school gets an empty plot behind the canteen for a one-semester class project. Which part would you most like to take on?"
+    },
+    "img": {
+      "scene": "Siswa SMP berseragam putih-biru berdiri di lahan kosong di belakang kantin sekolah sambil membawa cangkul kecil, polybag, dan ember.",
+      "prompt": "A group of Indonesian junior high students in white-and-blue uniforms, some girls in hijab, stand on an empty patch of land behind a school canteen holding small hoes, plant bags and buckets, discussing a plan."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Merawat cabai sampai berbuah",
+          "en": "Growing chillies until they fruit"
+        },
+        "full": {
+          "id": "Memilih bibit cabai dan merawatnya setiap hari sampai berbuah lebat",
+          "en": "Choose chilli seedlings and tend them every day until they bear plenty of fruit"
+        },
+        "mean": {
+          "id": "Kamu senang mengurus tanaman dari kecil dan melihatnya tumbuh sedikit demi sedikit.",
+          "en": "You enjoy looking after plants from the start and watching them grow little by little."
+        },
+        "ex": {
+          "id": "Kamu betah menyiram pot di rumah dan memperhatikan daun baru yang muncul.",
+          "en": "You happily water the pots at home and notice every new leaf that appears."
+        },
+        "note": {
+          "id": "Fokus pilihan ini ada pada satu tanaman yang dirawat tiap hari sampai benar-benar berbuah.",
+          "en": "This choice focuses on one crop cared for every day until it really bears fruit."
+        },
+        "calm": {
+          "id": "Senang menunggu tanaman tumbuh hari demi hari menunjukkan kesabaran dan ketekunan yang jarang dimiliki.",
+          "en": "Enjoying watching a plant grow day by day shows a rare kind of patience and steadiness."
+        },
+        "icon": "sprout",
+        "w": {
+          "scientific": 2,
+          "persistence": 2
+        },
+        "to": {
+          "bidang": {
+            "P1": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Menanam pohon peneduh",
+          "en": "Planting shade trees"
+        },
+        "full": {
+          "id": "Menanam pohon peneduh di pinggir lahan dan mencatat burung yang mulai datang",
+          "en": "Plant shade trees along the edge and record the birds that start to visit"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada pohon dan makhluk yang hidup bersamanya dalam waktu panjang.",
+          "en": "You are drawn to trees and the creatures that live with them over a long time."
+        },
+        "ex": {
+          "id": "Kamu suka duduk di bawah pohon rindang dan menebak burung apa yang sedang berkicau.",
+          "en": "You like sitting under a leafy tree and guessing which bird is singing."
+        },
+        "note": {
+          "id": "Berbeda dengan menanam cabai, kartu ini merawat pohon yang tumbuh lama dan mengundang makhluk lain datang.",
+          "en": "Unlike growing chillies, this card tends trees that grow for years and draw other creatures in."
+        },
+        "calm": {
+          "id": "Tertarik pada pohon dan burung berarti kamu peka pada hubungan antarmakhluk hidup dalam waktu panjang.",
+          "en": "Being drawn to trees and birds means you notice how living things connect over a long time."
+        },
+        "icon": "trees",
+        "w": {
+          "reflective": 2,
+          "curiosity": 2,
+          "persistence": 1
+        },
+        "to": {
+          "bidang": {
+            "P1": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Memelihara ikan di kolam kecil",
+          "en": "Keeping fish in a small pond"
+        },
+        "full": {
+          "id": "Membuat kolam terpal kecil dan memelihara ikan lele sampai siap dipanen",
+          "en": "Build a small tarpaulin pond and raise catfish until they are ready to harvest"
+        },
+        "mean": {
+          "id": "Kamu senang mengurus hewan air dan menjaga tempat hidupnya tetap nyaman.",
+          "en": "You enjoy caring for water animals and keeping their home comfortable."
+        },
+        "ex": {
+          "id": "Kamu suka mengganti air akuarium dan memperhatikan ikan yang makannya lahap.",
+          "en": "You like changing aquarium water and watching which fish eat eagerly."
+        },
+        "note": {
+          "id": "Yang membedakan pilihan ini adalah merawat hewan air dan menjaga kolamnya tetap layak dihuni.",
+          "en": "What sets this apart is raising water animals and keeping their pond fit to live in."
+        },
+        "calm": {
+          "id": "Mau mengurus kolam dengan telaten menandakan kamu bisa menjaga keseimbangan sebuah tempat hidup.",
+          "en": "Looking after a pond with care shows you can keep a living space in balance."
+        },
+        "icon": "fish",
+        "w": {
+          "systems": 2,
+          "persistence": 2
+        },
+        "to": {
+          "bidang": {
+            "P2": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Mengurus ayam petelur kelas",
+          "en": "Looking after the class hens"
+        },
+        "full": {
+          "id": "Merawat ayam kelas, mengatur pakannya, dan mencatat berapa telur yang didapat",
+          "en": "Care for the class hens, plan their feed and record how many eggs they lay"
+        },
+        "mean": {
+          "id": "Kamu senang mengurus hewan secara rutin dan melihat hasilnya dari hari ke hari.",
+          "en": "You like caring for animals on a routine and seeing results day by day."
+        },
+        "ex": {
+          "id": "Kamu senang memberi makan ayam tetangga atau membersihkan kandang kucing di rumah.",
+          "en": "You enjoy feeding a neighbour's chickens or cleaning the cat's cage at home."
+        },
+        "note": {
+          "id": "Kunci kartu ini adalah rutinitas: memberi pakan, merawat, dan mencatat hasil telur setiap hari.",
+          "en": "The key to this card is routine: feeding, caring, and recording the eggs each day."
+        },
+        "calm": {
+          "id": "Rajin merawat dan mencatat setiap hari menandakan kamu bisa diandalkan untuk pekerjaan yang butuh konsistensi.",
+          "en": "Caring and recording every day shows you can be relied on for work that needs consistency."
+        },
+        "icon": "egg",
+        "w": {
+          "structured": 2,
+          "persistence": 2
+        },
+        "to": {
+          "bidang": {
+            "P2": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Mengolah panen jadi sambal botol",
+          "en": "Turning the harvest into bottled sambal"
+        },
+        "full": {
+          "id": "Mengolah cabai hasil panen jadi sambal botol yang enak dan tidak cepat basi",
+          "en": "Turn the chilli harvest into bottled sambal that tastes good and does not spoil quickly"
+        },
+        "mean": {
+          "id": "Kamu tertarik mengubah hasil kebun menjadi makanan yang tahan lama dan siap dibagikan.",
+          "en": "You are interested in turning garden produce into food that lasts and is ready to share."
+        },
+        "ex": {
+          "id": "Kamu suka bereksperimen di dapur, misalnya membuat selai atau sambal sendiri.",
+          "en": "You like experimenting in the kitchen, such as making your own jam or sambal."
+        },
+        "note": {
+          "id": "Pilihan ini mulai bekerja setelah panen, mengubah hasil kebun jadi makanan yang tahan lama.",
+          "en": "This choice starts after the harvest, turning produce into food that keeps."
+        },
+        "calm": {
+          "id": "Penasaran mengubah panen jadi makanan awet berarti kamu suka memadukan ilmu dan kreativitas di dapur.",
+          "en": "Wanting to turn a harvest into food that keeps means you like mixing science and creativity in the kitchen."
+        },
+        "icon": "package",
+        "w": {
+          "creative": 2,
+          "scientific": 2
+        },
+        "to": {
+          "bidang": {
+            "P3": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Membuat penyiram otomatis",
+          "en": "Building an automatic waterer"
+        },
+        "full": {
+          "id": "Merakit penyiram otomatis dari botol bekas dan selang supaya tanaman tetap basah saat libur",
+          "en": "Rig an automatic waterer from old bottles and hoses so plants stay watered during the holidays"
+        },
+        "mean": {
+          "id": "Kamu senang membuat alat sederhana yang meringankan pekerjaan merawat tanaman.",
+          "en": "You enjoy making simple tools that make plant care easier."
+        },
+        "ex": {
+          "id": "Kamu suka mengutak-atik barang bekas jadi sesuatu yang berguna di rumah.",
+          "en": "You like tinkering with old things to make something useful at home."
+        },
+        "note": {
+          "id": "Di sini yang seru adalah merakit alat yang membuat kebun tetap terurus meski tidak ada orang.",
+          "en": "Here the fun is building a device that keeps the garden cared for even when no one is around."
+        },
+        "calm": {
+          "id": "Suka merakit penyiram sendiri menunjukkan pikiran yang cerdik dalam memecahkan masalah sehari-hari.",
+          "en": "Wanting to build your own sprinkler shows a clever mind for everyday problems."
+        },
+        "icon": "droplets",
+        "w": {
+          "problem_solving": 2,
+          "spatial": 2
+        },
+        "to": {
+          "bidang": {
+            "P3": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Menjual hasil panen",
+          "en": "Selling the harvest"
+        },
+        "full": {
+          "id": "Menjual hasil panen ke guru dan orang tua murid, lalu menghitung untungnya",
+          "en": "Sell the harvest to teachers and parents, then work out the profit"
+        },
+        "mean": {
+          "id": "Kamu senang membawa hasil kerja ke pembeli dan melihat apakah usahanya menguntungkan.",
+          "en": "You enjoy taking produce to buyers and seeing whether the effort pays off."
+        },
+        "ex": {
+          "id": "Kamu bersemangat saat bazar kelas dan suka menghitung uang hasil jualan.",
+          "en": "You get excited at class bazaars and like counting the takings."
+        },
+        "note": {
+          "id": "Kartu ini lebih ke membawa hasil panen ke pembeli dan menghitung untungnya daripada menanam.",
+          "en": "This card is more about getting the harvest to buyers and counting the profit than growing it."
+        },
+        "calm": {
+          "id": "Tertarik menjual dan menghitung untung menandakan kamu peka pada nilai dari sebuah kerja keras.",
+          "en": "Being drawn to selling and counting profit shows you see the value of hard work."
+        },
+        "icon": "store",
+        "w": {
+          "initiative": 2,
+          "quantitative": 2
+        },
+        "to": {
+          "bidang": {
+            "P4": 3
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Mengamati serangga dan cacing",
+          "en": "Observing insects and worms"
+        },
+        "full": {
+          "id": "Mengamati serangga dan cacing tanah di lahan dengan kaca pembesar lalu mencatat jenisnya",
+          "en": "Study the insects and earthworms on the plot with a magnifying glass and record each kind"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada makhluk kecil dan ingin tahu cara mereka hidup.",
+          "en": "You are curious about small creatures and how they live."
+        },
+        "ex": {
+          "id": "Kamu bisa lama berjongkok memperhatikan semut yang berbaris membawa makanan.",
+          "en": "You can crouch for ages watching ants carry food in a line."
+        },
+        "note": {
+          "id": "Bedanya, pilihan ini mengamati makhluk kecil yang hidup di tanah, bukan mengurus tanaman atau ternak.",
+          "en": "The difference is that this choice studies the small creatures living in the soil, not tending crops or animals."
+        },
+        "calm": {
+          "id": "Betah mengamati makhluk kecil menandakan rasa penasaran ilmiah yang tajam.",
+          "en": "Happily watching tiny creatures shows a sharp, scientific curiosity."
+        },
+        "icon": "bug",
+        "w": {
+          "curiosity": 3,
+          "scientific": 2
+        },
+        "to": {
+          "rumpun": {
+            "S": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "M-P-2",
+    "stage": "mid",
+    "rumpun": "P",
+    "bidang": null,
+    "q": {
+      "id": "Desa nenekmu mengadakan hari pasar hasil desa di lapangan. Kamu ikut panitia remaja. Bagian mana yang paling seru untuk kamu kerjakan?",
+      "en": "Your grandmother's village holds a village produce market day on the field. You join the youth committee. Which part would be the most fun for you?"
+    },
+    "img": {
+      "scene": "Lapangan desa penuh lapak sayur, ikan, dan jajanan; remaja panitia memakai kaus seragam dan tanda pengenal.",
+      "prompt": "An Indonesian village field filled with stalls of vegetables, fish and snacks; teenage committee members, some girls in hijab, wear matching T-shirts and name tags while helping farmers set up."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Membagikan bibit sayur",
+          "en": "Handing out vegetable seedlings"
+        },
+        "full": {
+          "id": "Menyiapkan bibit sayur untuk dibagikan dan menunjukkan cara menanamnya ke pengunjung",
+          "en": "Prepare vegetable seedlings to hand out and show visitors how to plant them"
+        },
+        "mean": {
+          "id": "Kamu senang menumbuhkan tanaman dan berbagi cara merawatnya.",
+          "en": "You enjoy raising plants and sharing how to look after them."
+        },
+        "ex": {
+          "id": "Kamu suka memberi stek tanaman ke teman lalu menanyakan kabarnya.",
+          "en": "You like giving plant cuttings to friends and checking how they are doing."
+        },
+        "note": {
+          "id": "Fokus kartu ini adalah berbagi cara menanam, supaya pengunjung bisa menumbuhkan sayur sendiri di rumah.",
+          "en": "This card focuses on sharing how to plant, so visitors can grow vegetables at home."
+        },
+        "calm": {
+          "id": "Senang berbagi cara menanam menunjukkan kamu suka membuat orang lain ikut bisa.",
+          "en": "Liking to share how to plant shows you enjoy helping others succeed too."
+        },
+        "icon": "sprout",
+        "w": {
+          "social": 2,
+          "scientific": 2
+        },
+        "to": {
+          "bidang": {
+            "P1": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Mengurus pameran ternak warga",
+          "en": "Running the livestock display"
+        },
+        "full": {
+          "id": "Mengurus pajangan kambing dan ayam warga, memastikan pakan, minum, dan kandangnya nyaman",
+          "en": "Run the display of villagers' goats and chickens, making sure feed, water and pens are comfortable"
+        },
+        "mean": {
+          "id": "Kamu senang menjaga hewan tetap nyaman dan terurus selama acara.",
+          "en": "You enjoy keeping animals comfortable and well looked after during an event."
+        },
+        "ex": {
+          "id": "Kamu ingat memberi minum kucing atau ayam di rumah meski sedang sibuk.",
+          "en": "You remember to give water to the cat or chickens at home even when busy."
+        },
+        "note": {
+          "id": "Pilihan ini menjaga kenyamanan hewan ternak selama acara: pakan, minum, dan kandangnya.",
+          "en": "This choice keeps the livestock comfortable during the event: food, water, and pens."
+        },
+        "calm": {
+          "id": "Peduli pada kenyamanan hewan menandakan kepekaan pada makhluk yang tidak bisa bicara.",
+          "en": "Caring about animals' comfort shows sensitivity to creatures that cannot speak."
+        },
+        "icon": "egg",
+        "w": {
+          "structured": 2,
+          "persistence": 2
+        },
+        "to": {
+          "bidang": {
+            "P2": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Menjaga kolam pajangan ikan",
+          "en": "Tending the fish display pond"
+        },
+        "full": {
+          "id": "Menyiapkan kolam pajangan ikan nila warga dan menjelaskan cara membesarkannya",
+          "en": "Set up a display pond of the villagers' tilapia and explain how they raise them"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada cara ikan dibesarkan dan senang menceritakannya.",
+          "en": "You are interested in how fish are raised and like telling others about it."
+        },
+        "ex": {
+          "id": "Kamu suka berhenti di penjual ikan hias dan bertanya cara merawatnya.",
+          "en": "You like stopping at ornamental fish sellers to ask how to care for them."
+        },
+        "note": {
+          "id": "Berbeda dengan pameran ternak, kartu ini mengurus ikan sekaligus menjelaskan cara membesarkannya.",
+          "en": "Unlike the livestock show, this card looks after fish and explains how they are raised."
+        },
+        "calm": {
+          "id": "Ingin menjelaskan cara membesarkan ikan berarti kamu senang membawa pengetahuan ke banyak orang.",
+          "en": "Wanting to explain how fish are raised means you enjoy bringing knowledge to many people."
+        },
+        "icon": "fish",
+        "w": {
+          "communication": 2,
+          "systems": 2
+        },
+        "to": {
+          "bidang": {
+            "P2": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Mengolah singkong jadi keripik",
+          "en": "Turning cassava into chips"
+        },
+        "full": {
+          "id": "Mengolah singkong warga jadi keripik yang renyah dan tetap enak meski disimpan lama",
+          "en": "Turn villagers' cassava into crunchy chips that stay tasty even after long storage"
+        },
+        "mean": {
+          "id": "Kamu senang mengubah hasil kebun menjadi produk yang bisa dijual dan tahan lama.",
+          "en": "You enjoy turning farm produce into products that can be sold and kept."
+        },
+        "ex": {
+          "id": "Kamu penasaran kenapa kerupuk bisa melempem kalau toplesnya lupa ditutup.",
+          "en": "You wonder why crackers go soft when the jar is left open."
+        },
+        "note": {
+          "id": "Yang membedakan pilihan ini adalah mengolah hasil kebun jadi camilan yang renyah dan awet.",
+          "en": "What sets this apart is turning farm produce into a crunchy snack that keeps well."
+        },
+        "calm": {
+          "id": "Tertarik membuat camilan yang awet menunjukkan kamu jeli melihat nilai lebih dari bahan sederhana.",
+          "en": "Wanting to make a snack that keeps shows you can see extra value in simple ingredients."
+        },
+        "icon": "cookie",
+        "w": {
+          "creative": 2,
+          "scientific": 1,
+          "persistence": 1
+        },
+        "to": {
+          "bidang": {
+            "P3": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Merakit pengering surya",
+          "en": "Building a solar dryer"
+        },
+        "full": {
+          "id": "Merakit pengering tenaga matahari untuk jagung dan kopi warga dari plastik dan kayu",
+          "en": "Build a solar dryer from plastic sheets and wood for the villagers' corn and coffee"
+        },
+        "mean": {
+          "id": "Kamu senang membuat alat yang membantu mengurus hasil panen.",
+          "en": "You enjoy building tools that help handle the harvest."
+        },
+        "ex": {
+          "id": "Kamu suka memikirkan cara menjemur pakaian supaya cepat kering saat mendung.",
+          "en": "You like figuring out how to dry laundry faster on cloudy days."
+        },
+        "note": {
+          "id": "Kunci kartu ini adalah merakit alat yang memakai panas matahari untuk mengeringkan hasil panen.",
+          "en": "The key to this card is building a device that uses the sun's heat to dry the harvest."
+        },
+        "calm": {
+          "id": "Ingin merakit pengering dari bahan sederhana menandakan kamu cerdik memanfaatkan alam.",
+          "en": "Wanting to build a dryer from simple materials shows you are clever at using nature."
+        },
+        "icon": "sun",
+        "w": {
+          "problem_solving": 2,
+          "spatial": 2
+        },
+        "to": {
+          "bidang": {
+            "P3": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Menentukan harga yang adil",
+          "en": "Setting fair prices"
+        },
+        "full": {
+          "id": "Membantu petani menentukan harga jual yang adil bagi mereka dan bagi pembeli",
+          "en": "Help farmers set selling prices that are fair to them and to buyers"
+        },
+        "mean": {
+          "id": "Kamu peduli supaya hasil kerja petani dihargai dengan pantas.",
+          "en": "You care that farmers' work is paid fairly."
+        },
+        "ex": {
+          "id": "Kamu sering membandingkan harga barang yang sama di beberapa warung.",
+          "en": "You often compare prices of the same item at different shops."
+        },
+        "note": {
+          "id": "Di sini tantangannya menimbang harga yang adil bagi penjual dan pembeli sekaligus.",
+          "en": "Here the challenge is weighing up a price that is fair to sellers and buyers alike."
+        },
+        "calm": {
+          "id": "Memikirkan harga yang adil menunjukkan rasa keadilan dan penghargaan pada kerja orang lain.",
+          "en": "Thinking about fair prices shows a sense of fairness and respect for other people's work."
+        },
+        "icon": "scale",
+        "w": {
+          "analytical": 2,
+          "social": 2
+        },
+        "to": {
+          "bidang": {
+            "P4": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Mengajak petani jualan bersama",
+          "en": "Getting farmers to sell together"
+        },
+        "full": {
+          "id": "Mengajak petani menjual bersama lewat grup WhatsApp dan layanan antar ke rumah",
+          "en": "Get farmers to sell together through a WhatsApp group and home delivery"
+        },
+        "mean": {
+          "id": "Kamu senang mempertemukan penjual dengan pembeli lewat cara yang praktis.",
+          "en": "You enjoy connecting sellers and buyers in practical ways."
+        },
+        "ex": {
+          "id": "Kamu sering membantu orang tua menawarkan dagangan di grup keluarga.",
+          "en": "You often help your parents offer goods in the family chat group."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke membuka jalan jualan baru daripada menentukan harga.",
+          "en": "This choice is more about opening new ways to sell than setting prices."
+        },
+        "calm": {
+          "id": "Senang mempertemukan penjual dan pembeli berarti kamu pandai membuka jalan baru bagi orang lain.",
+          "en": "Enjoying connecting sellers and buyers means you are good at opening new paths for others."
+        },
+        "icon": "smartphone",
+        "w": {
+          "initiative": 2,
+          "communication": 2
+        },
+        "to": {
+          "bidang": {
+            "P4": 3
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Mengatur uang kas panitia",
+          "en": "Managing the committee funds"
+        },
+        "full": {
+          "id": "Mengatur uang kas panitia dan sewa lapak supaya acaranya tidak rugi",
+          "en": "Manage the committee's cash and stall fees so the event does not lose money"
+        },
+        "mean": {
+          "id": "Kamu senang mengatur uang dan memastikan catatannya rapi dan cocok.",
+          "en": "You enjoy handling money and keeping the records neat and balanced."
+        },
+        "ex": {
+          "id": "Kamu yang biasanya dipercaya memegang uang kas kelas.",
+          "en": "You are usually the one trusted with the class cash."
+        },
+        "note": {
+          "id": "Kartu ini mengurus keuangan acaranya sendiri, bukan hasil kebun atau ternak warga.",
+          "en": "This card handles the event's own money, not the villagers' crops or animals."
+        },
+        "calm": {
+          "id": "Tertarik mengatur kas menandakan kamu teliti dan bisa dipercaya.",
+          "en": "Being drawn to managing the cash shows you are careful and trustworthy."
+        },
+        "icon": "wallet",
+        "w": {
+          "structured": 2,
+          "quantitative": 2
+        },
+        "to": {
+          "rumpun": {
+            "E": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "M-P-3",
+    "stage": "mid",
+    "rumpun": "P",
+    "bidang": null,
+    "q": {
+      "id": "Kantin sekolahmu ingin memakai bahan dari petani dan peternak sekitar. Kamu masuk tim siswa yang membantu. Tugas mana yang paling ingin kamu kerjakan?",
+      "en": "Your school canteen wants to use ingredients from local farmers and livestock keepers. You join the student team helping out. Which task would you most like to do?"
+    },
+    "img": {
+      "scene": "Kantin sekolah yang ramai; tim siswa membawa keranjang sayur, telur, dan buku catatan sambil berbincang dengan ibu kantin.",
+      "prompt": "A busy Indonesian school canteen; a team of high school students in white-and-grey uniforms, some girls in hijab, carry baskets of vegetables and eggs and talk with the canteen cook."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Mengusir ulat dengan cara alami",
+          "en": "Keeping caterpillars off naturally"
+        },
+        "full": {
+          "id": "Mencari cara alami mengusir ulat dari sayur kebun sekolah tanpa semprotan berbahaya",
+          "en": "Find natural ways to keep caterpillars off the school's vegetables without harmful sprays"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada penyebab tanaman rusak dan cara menjaganya tetap sehat.",
+          "en": "You are curious about what damages plants and how to keep them healthy."
+        },
+        "ex": {
+          "id": "Kamu pernah heran kenapa daun tanaman di rumah tiba-tiba bolong-bolong.",
+          "en": "You have wondered why the leaves of a plant at home suddenly had holes."
+        },
+        "note": {
+          "id": "Fokusnya ada pada melindungi sayur dari ulat dengan cara yang aman bagi kebun dan yang memakannya.",
+          "en": "The focus is on protecting vegetables from caterpillars in a way that is safe for the garden and for whoever eats them."
+        },
+        "calm": {
+          "id": "Mencari cara alami mengusir ulat menunjukkan kamu ingin menyelesaikan masalah tanpa merusak hal lain.",
+          "en": "Looking for natural ways to stop caterpillars shows you want to solve problems without harming anything else."
+        },
+        "icon": "bug-off",
+        "w": {
+          "scientific": 2,
+          "curiosity": 2
+        },
+        "to": {
+          "bidang": {
+            "P1": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Mencari hasil hutan warga",
+          "en": "Finding forest products"
+        },
+        "full": {
+          "id": "Mencari madu dan buah dari warga sekitar hutan yang dipanen tanpa menebang pohon",
+          "en": "Find honey and fruit from people near the forest, harvested without cutting trees down"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada hutan yang tetap terjaga sambil memberi hasil untuk warga.",
+          "en": "You are interested in forests that stay protected while still providing for people."
+        },
+        "ex": {
+          "id": "Kamu suka cerita tentang kampung yang hidup berdampingan dengan hutan.",
+          "en": "You like stories of villages living side by side with the forest."
+        },
+        "note": {
+          "id": "Berbeda dengan berkebun, pilihan ini mencari hasil alam yang didapat sambil menjaga hutan tetap utuh.",
+          "en": "Unlike gardening, this choice looks for natural produce gathered while keeping the forest whole."
+        },
+        "calm": {
+          "id": "Peduli pada hutan dan warganya sekaligus berarti kamu melihat alam dan manusia sebagai satu kesatuan.",
+          "en": "Caring about both the forest and its people means you see nature and people as one whole."
+        },
+        "icon": "trees",
+        "w": {
+          "social": 2,
+          "reflective": 2
+        },
+        "to": {
+          "bidang": {
+            "P1": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Menengok peternak susu dan telur",
+          "en": "Visiting milk and egg farmers"
+        },
+        "full": {
+          "id": "Mendatangi peternak telur dan susu terdekat dan melihat cara mereka memberi pakan",
+          "en": "Visit the nearest egg and milk farmers and see how they feed their animals"
+        },
+        "mean": {
+          "id": "Kamu penasaran bagaimana hewan dirawat supaya bisa menghasilkan makanan untuk banyak orang.",
+          "en": "You wonder how animals are cared for so they can produce food for many people."
+        },
+        "ex": {
+          "id": "Kamu pernah bertanya-tanya kenapa ada telur yang kuningnya lebih oranye.",
+          "en": "You have wondered why some eggs have more orange yolks."
+        },
+        "note": {
+          "id": "Yang membedakan kartu ini adalah melihat langsung bagaimana hewan dirawat supaya menghasilkan susu dan telur.",
+          "en": "What sets this card apart is seeing first-hand how animals are cared for so they give milk and eggs."
+        },
+        "calm": {
+          "id": "Mau datang dan melihat langsung menandakan rasa ingin tahu yang membumi tentang asal-usul makanan.",
+          "en": "Wanting to go and see for yourself shows a grounded curiosity about where food comes from."
+        },
+        "icon": "milk",
+        "w": {
+          "curiosity": 2,
+          "systems": 2
+        },
+        "to": {
+          "bidang": {
+            "P2": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Menguji resep roti singkong",
+          "en": "Testing a cassava bread recipe"
+        },
+        "full": {
+          "id": "Menguji resep roti dari tepung singkong supaya enak dan tidak cepat berjamur",
+          "en": "Test a cassava flour bread recipe so it tastes good and does not go mouldy quickly"
+        },
+        "mean": {
+          "id": "Kamu senang mencoba-coba resep sampai rasa dan daya tahannya pas.",
+          "en": "You enjoy trying recipes until both taste and shelf life are right."
+        },
+        "ex": {
+          "id": "Kamu pernah mencoba membuat kue dan membandingkan hasil dari dua resep.",
+          "en": "You have tried baking and compared results from two recipes."
+        },
+        "note": {
+          "id": "Pilihan ini menguji resep berulang kali sampai rasanya enak dan lebih lama awetnya.",
+          "en": "This choice tests a recipe again and again until it tastes good and lasts longer."
+        },
+        "calm": {
+          "id": "Mencoba resep berulang kali menunjukkan ketekunan dan cara berpikir yang suka menguji.",
+          "en": "Trying a recipe again and again shows persistence and a mind that likes to test things."
+        },
+        "icon": "croissant",
+        "w": {
+          "scientific": 2,
+          "creative": 2
+        },
+        "to": {
+          "bidang": {
+            "P3": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Menata alur dapur kantin",
+          "en": "Organising the kitchen flow"
+        },
+        "full": {
+          "id": "Menata alur dapur supaya ratusan porsi selesai tepat waktu, bersih, dan tidak ada bahan terbuang",
+          "en": "Organise the kitchen flow so hundreds of portions are ready on time, clean, with no wasted food"
+        },
+        "mean": {
+          "id": "Kamu senang membuat pekerjaan besar berjalan lancar dan rapi.",
+          "en": "You enjoy making big jobs run smoothly and neatly."
+        },
+        "ex": {
+          "id": "Kamu suka mengatur urutan kerja saat piket atau masak bersama.",
+          "en": "You like arranging the order of tasks during class duty or group cooking."
+        },
+        "note": {
+          "id": "Kunci kartu ini adalah alur kerja: ratusan porsi selesai tepat waktu tanpa bahan terbuang.",
+          "en": "The key to this card is workflow: hundreds of portions ready on time with nothing wasted."
+        },
+        "calm": {
+          "id": "Senang menata alur kerja berarti kamu pandai melihat gambaran besar dan membuatnya berjalan lancar.",
+          "en": "Enjoying organising a workflow means you see the big picture and keep it running smoothly."
+        },
+        "icon": "list-checks",
+        "w": {
+          "systems": 2,
+          "structured": 2
+        },
+        "to": {
+          "bidang": {
+            "P3": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Bersepakat harga dengan petani",
+          "en": "Making a deal with farmers"
+        },
+        "full": {
+          "id": "Membuat kesepakatan harga dengan petani supaya kantin dan petani sama-sama untung",
+          "en": "Agree on prices with farmers so both the canteen and the farmers benefit"
+        },
+        "mean": {
+          "id": "Kamu senang mencari jalan tengah yang menguntungkan semua pihak.",
+          "en": "You enjoy finding middle ground that works for everyone."
+        },
+        "ex": {
+          "id": "Kamu sering jadi penengah saat teman berebut pembagian tugas.",
+          "en": "You often mediate when friends argue over dividing tasks."
+        },
+        "note": {
+          "id": "Di sini perannya menjadi penengah, mencari kesepakatan yang menguntungkan dua pihak.",
+          "en": "Here your role is the go-between, finding a deal that works for both sides."
+        },
+        "calm": {
+          "id": "Ingin dua pihak sama-sama untung menandakan kamu pandai mendengar dan mencari jalan tengah.",
+          "en": "Wanting both sides to gain shows you listen well and find middle ground."
+        },
+        "icon": "handshake",
+        "w": {
+          "communication": 2,
+          "social": 2
+        },
+        "to": {
+          "bidang": {
+            "P4": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Menghitung jalur bahan dari desa",
+          "en": "Planning how food gets in"
+        },
+        "full": {
+          "id": "Menghitung jarak dan ongkos supaya bahan dari desa tiba segar dengan harga terjangkau",
+          "en": "Work out distance and cost so ingredients from the village arrive fresh and affordable"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada perjalanan bahan makanan dari ladang sampai ke piring.",
+          "en": "You are interested in how food travels from the field to the plate."
+        },
+        "ex": {
+          "id": "Kamu suka mencari rute paling hemat saat pergi bersama teman.",
+          "en": "You like finding the cheapest route when going out with friends."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke menghitung perjalanan bahan, jarak dan ongkosnya, daripada tawar-menawar.",
+          "en": "This choice is more about working out how ingredients travel, distance and cost, than bargaining."
+        },
+        "calm": {
+          "id": "Menghitung jarak dan ongkos menunjukkan pikiran yang suka mencari cara paling efisien.",
+          "en": "Working out distance and cost shows a mind that looks for the most efficient way."
+        },
+        "icon": "truck",
+        "w": {
+          "analytical": 2,
+          "quantitative": 2
+        },
+        "to": {
+          "bidang": {
+            "P4": 3
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Menyusun menu aman dan sehat",
+          "en": "Planning safe, healthy menus"
+        },
+        "full": {
+          "id": "Menyusun menu seimbang supaya teman yang punya alergi atau pantangan tetap aman makan",
+          "en": "Plan balanced menus so friends with allergies or food limits can still eat safely"
+        },
+        "mean": {
+          "id": "Kamu peduli pada apa yang dibutuhkan tubuh tiap orang dari makanannya.",
+          "en": "You care about what each person's body needs from food."
+        },
+        "ex": {
+          "id": "Kamu ingat teman mana yang tidak boleh makan kacang atau udang.",
+          "en": "You remember which friends cannot eat peanuts or shrimp."
+        },
+        "note": {
+          "id": "Kartu ini memikirkan kebutuhan tubuh tiap teman, terutama yang punya alergi atau pantangan.",
+          "en": "This card thinks about each friend's body, especially those with allergies or foods they avoid."
+        },
+        "calm": {
+          "id": "Memikirkan teman yang punya pantangan menunjukkan kepedulian yang teliti dan cerdas.",
+          "en": "Thinking of friends who must avoid certain foods shows careful, thoughtful kindness."
+        },
+        "icon": "salad",
+        "w": {
+          "social": 2,
+          "structured": 2
+        },
+        "to": {
+          "rumpun": {
+            "K": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "M-P-4",
+    "stage": "mid",
+    "rumpun": "P",
+    "bidang": null,
+    "q": {
+      "id": "Kelasmu karyawisata dua hari ke desa di kaki gunung yang punya hutan, sawah, kolam ikan, dan peternakan sapi. Kegiatan mana yang paling ingin kamu ikuti?",
+      "en": "Your class takes a two-day trip to a village at the foot of a mountain with forest, rice fields, fish ponds and a dairy farm. Which activity would you most like to join?"
+    },
+    "img": {
+      "scene": "Rombongan siswa turun dari bus di desa kaki gunung; tampak sawah, hutan, kolam, dan kandang sapi di kejauhan.",
+      "prompt": "Indonesian high school students in casual clothes, some girls in hijab, step off a bus in a village at the foot of a mountain, with rice terraces, forest, fish ponds and a cow shed in the background."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Mengukur pohon-pohon besar",
+          "en": "Measuring big trees"
+        },
+        "full": {
+          "id": "Ikut petugas mengukur pohon besar di hutan dan menandai pohon yang perlu dijaga",
+          "en": "Join the rangers measuring big trees in the forest and marking the ones to protect"
+        },
+        "mean": {
+          "id": "Kamu senang berada di hutan dan ikut menjaga pohon yang umurnya panjang.",
+          "en": "You enjoy being in the forest and helping protect long-lived trees."
+        },
+        "ex": {
+          "id": "Kamu paling semangat saat kemah Pramuka di dekat hutan.",
+          "en": "You are most excited during scout camps near the forest."
+        },
+        "note": {
+          "id": "Fokus pilihan ini ada pada hutan: mengenal pohon besar dan menentukan mana yang perlu dijaga.",
+          "en": "This choice focuses on the forest: getting to know big trees and deciding which need protecting."
+        },
+        "calm": {
+          "id": "Ingin menjaga pohon besar menandakan kamu menghargai hal yang tumbuh lintas generasi.",
+          "en": "Wanting to protect big trees shows you value things that grow across generations."
+        },
+        "icon": "tree-pine",
+        "w": {
+          "spatial": 2,
+          "persistence": 2
+        },
+        "to": {
+          "bidang": {
+            "P1": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Menanam padi bersama petani",
+          "en": "Planting rice with farmers"
+        },
+        "full": {
+          "id": "Ikut petani menanam padi dan bertanya kenapa jarak tanamnya diatur seperti itu",
+          "en": "Plant rice with the farmers and ask why the spacing between plants is set that way"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada alasan di balik cara petani menanam.",
+          "en": "You are curious about the reasons behind how farmers plant."
+        },
+        "ex": {
+          "id": "Kamu suka bertanya ke orang tua kenapa tanaman di rumah ditaruh di tempat tertentu.",
+          "en": "You like asking your parents why plants at home are put in certain spots."
+        },
+        "note": {
+          "id": "Berbeda dengan ke hutan, kartu ini turun ke sawah dan tertarik pada alasan di balik cara menanam.",
+          "en": "Unlike the forest trip, this card heads into the rice field, curious about the reasons behind how it is planted."
+        },
+        "calm": {
+          "id": "Bertanya kenapa cara menanam diatur begitu menunjukkan pikiran yang suka mencari alasan di balik kebiasaan.",
+          "en": "Asking why planting is done a certain way shows a mind that looks for the reasons behind habits."
+        },
+        "icon": "wheat",
+        "w": {
+          "scientific": 2,
+          "curiosity": 2
+        },
+        "to": {
+          "bidang": {
+            "P1": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Membantu di kandang sapi perah",
+          "en": "Helping in the dairy shed"
+        },
+        "full": {
+          "id": "Membantu memerah susu sapi dan menimbang pakan yang dimakan setiap hari",
+          "en": "Help milk the cows and weigh the feed they eat every day"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada cara merawat hewan ternak supaya sehat dan menghasilkan.",
+          "en": "You are interested in caring for farm animals so they stay healthy and productive."
+        },
+        "ex": {
+          "id": "Kamu suka memperhatikan cara kambing atau sapi makan dan menebak mana yang paling sehat.",
+          "en": "You like watching how goats or cows eat and guessing which one is healthiest."
+        },
+        "note": {
+          "id": "Yang membedakan pilihan ini adalah bekerja dekat dengan hewan besar dan mencatat apa yang mereka makan.",
+          "en": "What sets this apart is working close to large animals and recording what they eat."
+        },
+        "calm": {
+          "id": "Mau bekerja dekat hewan besar menandakan keberanian dan kepedulian yang berjalan bersama.",
+          "en": "Being willing to work close to big animals shows courage and care going hand in hand."
+        },
+        "icon": "milk",
+        "w": {
+          "structured": 2,
+          "quantitative": 1,
+          "persistence": 1
+        },
+        "to": {
+          "bidang": {
+            "P2": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Menebar benih ikan ke kolam",
+          "en": "Releasing fish fry into ponds"
+        },
+        "full": {
+          "id": "Ikut menebar benih ikan ke kolam dan memeriksa apakah airnya cocok untuk mereka",
+          "en": "Help release fish fry into the ponds and check whether the water suits them"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada cara ikan kecil dibesarkan dan air yang membuatnya tumbuh baik.",
+          "en": "You are curious about how young fish are raised and what water helps them grow."
+        },
+        "ex": {
+          "id": "Kamu suka memperhatikan ikan di kolam masjid, pura, gereja, atau taman kota.",
+          "en": "You like watching fish in ponds at places of worship or city parks."
+        },
+        "note": {
+          "id": "Kunci kartu ini adalah memastikan air kolam cocok sebelum ikan-ikan kecil mulai dibesarkan.",
+          "en": "The key to this card is making sure the pond water suits young fish before they are raised."
+        },
+        "calm": {
+          "id": "Memperhatikan apakah air cocok untuk ikan menunjukkan kamu peka pada hal kecil yang menentukan hidup makhluk lain.",
+          "en": "Checking whether the water suits the fish shows you notice small things that matter to other lives."
+        },
+        "icon": "droplet",
+        "w": {
+          "scientific": 2,
+          "systems": 2
+        },
+        "to": {
+          "bidang": {
+            "P2": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Mengolah biji kopi petani",
+          "en": "Processing farmers' coffee beans"
+        },
+        "full": {
+          "id": "Mencoba mengolah biji kopi petani dari dijemur, disangrai, sampai dikemas rapi",
+          "en": "Try processing farmers' coffee beans from drying and roasting to neat packaging"
+        },
+        "mean": {
+          "id": "Kamu senang mengikuti perjalanan hasil panen sampai menjadi produk jadi.",
+          "en": "You enjoy following a harvest all the way to a finished product."
+        },
+        "ex": {
+          "id": "Kamu penasaran bagaimana biji hijau bisa berubah jadi bubuk kopi harum.",
+          "en": "You wonder how green beans become fragrant coffee powder."
+        },
+        "note": {
+          "id": "Pilihan ini mengikuti hasil panen setelah dipetik, dari biji mentah sampai siap dijual.",
+          "en": "This choice follows the harvest after picking, from raw beans to a product ready to sell."
+        },
+        "calm": {
+          "id": "Menikmati proses dari biji sampai produk berarti kamu suka melihat sesuatu bertambah nilainya di tanganmu.",
+          "en": "Enjoying the journey from bean to product means you like seeing something gain value in your hands."
+        },
+        "icon": "bean",
+        "w": {
+          "structured": 2,
+          "creative": 2
+        },
+        "to": {
+          "bidang": {
+            "P3": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Mewawancarai petani soal jualan",
+          "en": "Interviewing farmers about sales"
+        },
+        "full": {
+          "id": "Mewawancarai petani tentang ke mana hasil panennya dijual dan berapa harganya",
+          "en": "Interview farmers about where their harvest is sold and for how much"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada cerita di balik harga hasil panen dan orang-orang yang terlibat.",
+          "en": "You are interested in the story behind crop prices and the people involved."
+        },
+        "ex": {
+          "id": "Kamu suka mengobrol dengan pedagang pasar dan bertanya dari mana barangnya.",
+          "en": "You like chatting with market sellers and asking where their goods come from."
+        },
+        "note": {
+          "id": "Di sini yang menarik adalah cerita orangnya: ke mana hasil panen pergi dan berapa harganya.",
+          "en": "Here what draws you is people's stories: where the harvest goes and what it sells for."
+        },
+        "calm": {
+          "id": "Penasaran pada cerita orang lain menandakan kamu pandai memahami kehidupan di balik angka.",
+          "en": "Being curious about people's stories shows you can understand the lives behind the numbers."
+        },
+        "icon": "notebook-pen",
+        "w": {
+          "social": 2,
+          "analytical": 2
+        },
+        "to": {
+          "bidang": {
+            "P4": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Menelusuri mata air dan batuan",
+          "en": "Tracing springs and rocks"
+        },
+        "full": {
+          "id": "Mendaki ke mata air dan mengamati batuan serta aliran sungai di sekitarnya",
+          "en": "Hike up to the spring and observe the rocks and streams around it"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada bentuk alam: dari mana air datang dan kenapa batu berbeda-beda.",
+          "en": "You are curious about the land itself: where water comes from and why rocks differ."
+        },
+        "ex": {
+          "id": "Kamu suka memungut batu unik saat jalan-jalan.",
+          "en": "You like picking up interesting stones on walks."
+        },
+        "note": {
+          "id": "Kartu ini lebih ke membaca alam itu sendiri, air dan batuannya, daripada kegiatan bertani.",
+          "en": "This card is more about reading nature itself, its water and rocks, than farm work."
+        },
+        "calm": {
+          "id": "Tertarik pada mata air dan batuan menunjukkan rasa ingin tahu tentang cara alam terbentuk.",
+          "en": "Being drawn to springs and rocks shows curiosity about how nature takes shape."
+        },
+        "icon": "mountain",
+        "w": {
+          "curiosity": 2,
+          "scientific": 2
+        },
+        "to": {
+          "rumpun": {
+            "S": 2
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Melihat kincir air listrik desa",
+          "en": "Seeing the water-wheel power"
+        },
+        "full": {
+          "id": "Melihat cara kincir air kampung menghasilkan listrik untuk rumah-rumah warga",
+          "en": "See how the village water wheel makes electricity for people's homes"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada cara kerja mesin dan alat yang dipakai banyak orang.",
+          "en": "You are interested in how machines and shared tools work."
+        },
+        "ex": {
+          "id": "Kamu suka membongkar mainan untuk melihat isinya.",
+          "en": "You like taking toys apart to see what is inside."
+        },
+        "note": {
+          "id": "Bedanya, pilihan ini penasaran pada cara kerja alat yang mengubah aliran air jadi listrik.",
+          "en": "The difference is that this choice is curious about how a machine turns flowing water into electricity."
+        },
+        "calm": {
+          "id": "Penasaran pada kincir air berarti kamu senang memahami cara alat bekerja untuk banyak orang.",
+          "en": "Being curious about a water wheel means you like understanding how machines serve many people."
+        },
+        "icon": "zap",
+        "w": {
+          "systems": 2,
+          "problem_solving": 2
+        },
+        "to": {
+          "rumpun": {
+            "T": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "M-P-5",
+    "stage": "mid",
+    "rumpun": "P",
+    "bidang": null,
+    "q": {
+      "id": "Kompleks rumahmu padat dan halamannya sempit, tapi warga ingin punya kebun bersama. Kamu ikut kelompok remaja yang mengurusnya. Bagian mana yang paling ingin kamu pegang?",
+      "en": "Your housing area is crowded with tiny yards, but residents want a shared garden. You join the youth group running it. Which part would you most like to take on?"
+    },
+    "img": {
+      "scene": "Gang sempit di perkotaan dengan rak tanaman bertingkat, ember ikan, dan kandang ayam kecil; remaja dan warga bekerja bersama.",
+      "prompt": "A narrow urban alley in an Indonesian city with tiered plant racks, fish buckets and a small chicken coop; teenagers, some girls in hijab, work alongside neighbours."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Menanam sayur di rak bertingkat",
+          "en": "Growing greens on tiered racks"
+        },
+        "full": {
+          "id": "Menanam sayur di rak bertingkat dan pot gantung sambil mencoba pupuk dari sisa dapur",
+          "en": "Grow greens on tiered racks and hanging pots while trying fertiliser from kitchen scraps"
+        },
+        "mean": {
+          "id": "Kamu senang mencari cara supaya tanaman tumbuh subur meski tempatnya terbatas.",
+          "en": "You enjoy finding ways for plants to thrive even in tight spaces."
+        },
+        "ex": {
+          "id": "Kamu suka menanam ulang daun bawang atau kangkung sisa masakan.",
+          "en": "You like regrowing spring onions or water spinach from kitchen leftovers."
+        },
+        "note": {
+          "id": "Fokusnya ada pada membuat tanaman tumbuh subur di ruang yang sempit dan bertingkat.",
+          "en": "The focus is on helping plants thrive in a small, stacked space."
+        },
+        "calm": {
+          "id": "Mencari cara menanam di tempat sempit menunjukkan kreativitas di tengah keterbatasan.",
+          "en": "Finding ways to grow in a small space shows creativity within limits."
+        },
+        "icon": "leafy-green",
+        "w": {
+          "scientific": 2,
+          "creative": 1,
+          "persistence": 1
+        },
+        "to": {
+          "bidang": {
+            "P1": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Ikan dan kangkung dalam ember",
+          "en": "Fish and greens in a bucket"
+        },
+        "full": {
+          "id": "Memelihara lele di ember dengan kangkung tumbuh di atasnya, lalu menjaga airnya tetap sehat",
+          "en": "Raise catfish in a bucket with water spinach growing on top, keeping the water healthy"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada cara memelihara ikan di tempat kecil dengan hasil yang nyata.",
+          "en": "You are interested in raising fish in small spaces with real results."
+        },
+        "ex": {
+          "id": "Kamu penasaran kenapa air akuarium bisa keruh dan bau.",
+          "en": "You wonder why aquarium water turns cloudy and smelly."
+        },
+        "note": {
+          "id": "Yang membedakan kartu ini adalah memadukan ikan dan sayur dalam satu wadah yang saling menghidupi.",
+          "en": "What sets this card apart is combining fish and vegetables in one container where each keeps the other going."
+        },
+        "calm": {
+          "id": "Tertarik memadukan ikan dan sayur menandakan kamu suka melihat sesuatu sebagai satu sistem yang saling mendukung.",
+          "en": "Wanting to combine fish and vegetables shows you like seeing things as one system that supports itself."
+        },
+        "icon": "fish",
+        "w": {
+          "systems": 2,
+          "problem_solving": 2
+        },
+        "to": {
+          "bidang": {
+            "P2": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Mengurus ayam petelur warga",
+          "en": "Caring for the shared hens"
+        },
+        "full": {
+          "id": "Merawat ayam petelur di kandang kecil supaya bersih, tidak bau, dan rajin bertelur",
+          "en": "Care for hens in a small coop so it stays clean, does not smell, and they lay well"
+        },
+        "mean": {
+          "id": "Kamu senang merawat hewan dengan rutin sampai hasilnya terlihat.",
+          "en": "You enjoy caring for animals on a routine until you see results."
+        },
+        "ex": {
+          "id": "Kamu rajin membersihkan tempat makan hewan peliharaan di rumah.",
+          "en": "You keep your pet's food bowl clean at home."
+        },
+        "note": {
+          "id": "Pilihan ini merawat ayam dengan rutin supaya kandangnya bersih dan telurnya terus ada.",
+          "en": "This choice looks after chickens on a steady routine so the coop stays clean and the eggs keep coming."
+        },
+        "calm": {
+          "id": "Merawat ayam dengan teratur menunjukkan kamu bisa diandalkan untuk menjaga sesuatu tetap baik setiap hari.",
+          "en": "Keeping chickens on a steady routine shows you can be counted on to keep things well every day."
+        },
+        "icon": "egg",
+        "w": {
+          "structured": 2,
+          "persistence": 2
+        },
+        "to": {
+          "bidang": {
+            "P2": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Membuat alat penyiram sendiri",
+          "en": "Making a self-watering device"
+        },
+        "full": {
+          "id": "Membuat alat yang menyiram sendiri saat tanah mulai kering, dari barang murah",
+          "en": "Build a cheap device that waters the plants by itself when the soil gets dry"
+        },
+        "mean": {
+          "id": "Kamu senang merancang alat yang memudahkan pekerjaan merawat kebun.",
+          "en": "You enjoy designing tools that make garden work easier."
+        },
+        "ex": {
+          "id": "Kamu suka mencari cara supaya tugas rumah bisa beres dengan sedikit tenaga.",
+          "en": "You like finding ways to get chores done with less effort."
+        },
+        "note": {
+          "id": "Kunci kartu ini adalah merancang alat yang bisa tahu sendiri kapan tanaman butuh air.",
+          "en": "The key to this card is designing a device that can tell by itself when plants need water."
+        },
+        "calm": {
+          "id": "Ingin membuat alat dari barang murah berarti kamu pandai mengubah ide menjadi sesuatu yang berguna.",
+          "en": "Wanting to build a tool from cheap things means you are good at turning ideas into something useful."
+        },
+        "icon": "gauge",
+        "w": {
+          "problem_solving": 2,
+          "systems": 2
+        },
+        "to": {
+          "bidang": {
+            "P3": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Mengolah panen jadi acar",
+          "en": "Turning the harvest into pickles"
+        },
+        "full": {
+          "id": "Mengolah panen sayur yang berlebih jadi acar atau keripik yang bisa disimpan lama",
+          "en": "Turn extra vegetables into pickles or chips that keep for a long time"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada cara membuat makanan lebih awet tanpa kehilangan rasanya.",
+          "en": "You are interested in making food last longer without losing its taste."
+        },
+        "ex": {
+          "id": "Kamu suka membantu membuat kerupuk atau asinan di rumah.",
+          "en": "You like helping make crackers or pickles at home."
+        },
+        "note": {
+          "id": "Berbeda dengan merawat kebun, pilihan ini mengolah panen yang berlebih supaya tidak terbuang.",
+          "en": "Unlike tending the garden, this choice processes the extra harvest so none goes to waste."
+        },
+        "calm": {
+          "id": "Tidak mau panen terbuang menandakan kamu menghargai bahan dan pandai memberinya bentuk baru.",
+          "en": "Not wanting a harvest wasted shows you value ingredients and can give them a new form."
+        },
+        "icon": "package-open",
+        "w": {
+          "creative": 2,
+          "scientific": 2
+        },
+        "to": {
+          "bidang": {
+            "P3": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Mengatur jadwal panen dan jualan",
+          "en": "Scheduling harvests and sales"
+        },
+        "full": {
+          "id": "Mengatur jadwal panen dan menjual hasilnya ke warga lewat grup WhatsApp kompleks",
+          "en": "Plan harvest days and sell the produce to neighbours through the area's WhatsApp group"
+        },
+        "mean": {
+          "id": "Kamu senang mengatur supaya hasil kebun sampai ke pembeli tepat waktu.",
+          "en": "You enjoy making sure produce reaches buyers at the right time."
+        },
+        "ex": {
+          "id": "Kamu suka membuat jadwal piket atau daftar pesanan di grup kelas.",
+          "en": "You like making duty rosters or order lists in the class group."
+        },
+        "note": {
+          "id": "Di sini yang diurus adalah waktu dan pembeli: kapan panen dan ke siapa hasilnya dijual.",
+          "en": "Here what you manage is timing and buyers: when to harvest and who to sell to."
+        },
+        "calm": {
+          "id": "Senang mengatur jadwal dan pesanan menunjukkan kemampuan menata banyak hal sekaligus.",
+          "en": "Enjoying managing schedules and orders shows you can organise many things at once."
+        },
+        "icon": "calendar",
+        "w": {
+          "structured": 2,
+          "initiative": 2
+        },
+        "to": {
+          "bidang": {
+            "P4": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Merawat kucing kompleks",
+          "en": "Caring for sick neighbourhood cats"
+        },
+        "full": {
+          "id": "Merawat kucing-kucing liar di kompleks yang sakit atau terluka sampai pulih",
+          "en": "Look after the stray cats in the area that are sick or hurt until they recover"
+        },
+        "mean": {
+          "id": "Kamu tidak tega melihat hewan sakit dan ingin membuatnya sembuh.",
+          "en": "You cannot bear to see animals unwell and want to help them heal."
+        },
+        "ex": {
+          "id": "Kamu pernah membawa pulang anak kucing yang kehujanan.",
+          "en": "You have taken home a kitten caught in the rain."
+        },
+        "note": {
+          "id": "Kartu ini lebih ke menolong hewan yang sakit daripada memelihara hewan untuk diambil hasilnya.",
+          "en": "This card is more about helping sick animals than keeping animals for what they produce."
+        },
+        "calm": {
+          "id": "Tidak tega melihat hewan sakit menandakan kepedulian yang dalam dan keinginan untuk menolong.",
+          "en": "Not being able to bear seeing an animal unwell shows deep care and a wish to help."
+        },
+        "icon": "paw-print",
+        "w": {
+          "social": 2,
+          "persistence": 2
+        },
+        "to": {
+          "rumpun": {
+            "K": 2
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Menghias kebun dengan mural",
+          "en": "Decorating with a mural"
+        },
+        "full": {
+          "id": "Mendesain mural dan papan nama kebun yang membuat warga betah berkumpul",
+          "en": "Design a mural and garden sign that make neighbours enjoy gathering there"
+        },
+        "mean": {
+          "id": "Kamu senang membuat tempat terlihat menarik dan nyaman.",
+          "en": "You enjoy making places look appealing and welcoming."
+        },
+        "ex": {
+          "id": "Kamu suka menghias kelas saat lomba kebersihan.",
+          "en": "You like decorating the classroom for cleanliness contests."
+        },
+        "note": {
+          "id": "Pilihan ini membuat kebun terasa menarik dan nyaman lewat gambar, warna, dan tata letak.",
+          "en": "This choice makes the garden inviting through pictures, colour, and layout."
+        },
+        "calm": {
+          "id": "Ingin kebun terasa nyaman berarti kamu punya mata yang peka pada keindahan dan suasana.",
+          "en": "Wanting the garden to feel welcoming means you have an eye for beauty and atmosphere."
+        },
+        "icon": "palette",
+        "w": {
+          "creative": 3,
+          "spatial": 1
+        },
+        "to": {
+          "rumpun": {
+            "A": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "M-P-6",
+    "stage": "mid",
+    "rumpun": "P",
+    "bidang": null,
+    "q": {
+      "id": "Sepupumu tinggal di kampung nelayan. Katanya hasil laut melimpah, tapi harganya sering jatuh. Kalian membuat proyek liburan. Bagian mana yang paling ingin kamu kerjakan?",
+      "en": "Your cousin lives in a fishing village. The catch is plentiful, but prices often drop. You start a holiday project together. Which part would you most like to do?"
+    },
+    "img": {
+      "scene": "Pantai kampung nelayan dengan perahu kayu, jaring, hutan bakau, dan tempat pelelangan ikan; dua remaja berjalan di dermaga.",
+      "prompt": "An Indonesian fishing village beach with wooden boats, nets, mangroves and a fish auction hall; two teenage cousins, one girl in hijab, walk along a small jetty."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Menanam bakau di pantai",
+          "en": "Planting mangroves on the shore"
+        },
+        "full": {
+          "id": "Menanam bakau di pantai yang terkikis dan menjaga bibitnya sampai kuat",
+          "en": "Plant mangroves on the eroding shore and look after the saplings until they are strong"
+        },
+        "mean": {
+          "id": "Kamu tertarik menjaga pepohonan yang melindungi kampung dan tempat ikan bertelur.",
+          "en": "You care about trees that protect the village and the places fish breed."
+        },
+        "ex": {
+          "id": "Kamu ikut bersemangat saat ada kegiatan tanam pohon bersama.",
+          "en": "You get excited when there is a group tree-planting event."
+        },
+        "note": {
+          "id": "Fokus pilihan ini ada pada menanam pohon yang melindungi pantai dari kikisan ombak.",
+          "en": "This choice focuses on planting trees that protect the shore from being worn away by waves."
+        },
+        "calm": {
+          "id": "Menanam bakau menunjukkan kamu berpikir jauh ke depan untuk melindungi tempat tinggal banyak orang.",
+          "en": "Planting mangroves shows you think far ahead to protect many people's homes."
+        },
+        "icon": "trees",
+        "w": {
+          "persistence": 2,
+          "collaboration": 2
+        },
+        "to": {
+          "bidang": {
+            "P1": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Mencari tanaman tahan tanah asin",
+          "en": "Finding plants for salty soil"
+        },
+        "full": {
+          "id": "Mencoba sayur dan buah yang bisa tumbuh di pekarangan pesisir yang tanahnya asin",
+          "en": "Try vegetables and fruit that can grow in coastal yards with salty soil"
+        },
+        "mean": {
+          "id": "Kamu penasaran tanaman apa yang tetap bisa tumbuh di tempat yang sulit.",
+          "en": "You are curious which plants can still grow in difficult places."
+        },
+        "ex": {
+          "id": "Kamu pernah heran kenapa tanaman tertentu bisa hidup di pinggir jalan berdebu.",
+          "en": "You have wondered how some plants survive on dusty roadsides."
+        },
+        "note": {
+          "id": "Berbeda dengan menanam di pantai, kartu ini menguji tanaman pangan yang bisa tumbuh di tanah asin.",
+          "en": "Unlike planting on the shore, this card tests food plants that can grow in salty soil."
+        },
+        "calm": {
+          "id": "Mencoba tanaman di tanah yang sulit menandakan kamu senang mencari jawaban untuk tantangan nyata.",
+          "en": "Testing plants in tough soil shows you like finding answers to real challenges."
+        },
+        "icon": "sprout",
+        "w": {
+          "scientific": 2,
+          "problem_solving": 2
+        },
+        "to": {
+          "bidang": {
+            "P1": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Ikut nelayan melaut",
+          "en": "Going out with the fishers"
+        },
+        "full": {
+          "id": "Ikut nelayan melaut dan belajar cara menjaga ikan tetap segar sampai ke darat",
+          "en": "Go out to sea with the fishers and learn how they keep the catch fresh until it lands"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada cara ikan ditangkap dan dijaga mutunya dari laut sampai pasar.",
+          "en": "You are interested in how fish are caught and kept fresh from sea to market."
+        },
+        "ex": {
+          "id": "Kamu suka memilih ikan paling segar saat menemani keluarga ke pasar.",
+          "en": "You like picking the freshest fish when you go to the market with family."
+        },
+        "note": {
+          "id": "Yang membedakan pilihan ini adalah belajar langsung di laut, termasuk cara menjaga tangkapan tetap segar.",
+          "en": "What sets this apart is learning out at sea, including how to keep the catch fresh."
+        },
+        "calm": {
+          "id": "Ingin belajar langsung di laut berarti kamu berani terjun ke lapangan dan belajar dari pengalaman.",
+          "en": "Wanting to learn out at sea means you are ready to get into the field and learn by doing."
+        },
+        "icon": "anchor",
+        "w": {
+          "adaptability": 2,
+          "curiosity": 2
+        },
+        "to": {
+          "bidang": {
+            "P2": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Mengolah ikan jadi abon",
+          "en": "Turning fish into floss or crackers"
+        },
+        "full": {
+          "id": "Mengolah ikan yang tidak terjual jadi abon atau kerupuk yang awet dan enak",
+          "en": "Turn unsold fish into fish floss or crackers that last and taste good"
+        },
+        "mean": {
+          "id": "Kamu senang mengubah bahan yang hampir terbuang jadi produk baru.",
+          "en": "You enjoy turning food that might be wasted into new products."
+        },
+        "ex": {
+          "id": "Kamu suka mencoba resep olahan dari sisa bahan di rumah.",
+          "en": "You like trying recipes that use leftover ingredients at home."
+        },
+        "note": {
+          "id": "Kunci kartu ini adalah mengubah ikan yang tidak terjual menjadi produk awet dengan nilai baru.",
+          "en": "The key to this card is turning unsold fish into a long-lasting product with new value."
+        },
+        "calm": {
+          "id": "Mengubah ikan tak terjual jadi produk baru menunjukkan kamu pandai melihat peluang dari masalah.",
+          "en": "Turning unsold fish into new products shows you can spot opportunity in a problem."
+        },
+        "icon": "soup",
+        "w": {
+          "creative": 2,
+          "scientific": 2
+        },
+        "to": {
+          "bidang": {
+            "P3": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Mengamati lelang ikan pagi",
+          "en": "Watching the morning fish auction"
+        },
+        "full": {
+          "id": "Ikut lelang ikan pagi hari dan mencatat kenapa harga ikan naik turun",
+          "en": "Join the early fish auction and note why fish prices rise and fall"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada hal yang membuat harga berubah dan siapa yang diuntungkan.",
+          "en": "You are curious about what makes prices change and who benefits."
+        },
+        "ex": {
+          "id": "Kamu memperhatikan harga cabai atau telur yang berubah setiap minggu.",
+          "en": "You notice the price of chillies or eggs changing each week."
+        },
+        "note": {
+          "id": "Pilihan ini mengamati dan mencatat kenapa harga naik turun, sebelum mencari jalan keluarnya.",
+          "en": "This choice watches and records why prices go up and down before looking for a way forward."
+        },
+        "calm": {
+          "id": "Mencatat kenapa harga naik turun menandakan pikiran yang tajam dan peduli pada orang di baliknya.",
+          "en": "Recording why prices rise and fall shows a sharp mind that cares about the people behind them."
+        },
+        "icon": "chart-line",
+        "w": {
+          "analytical": 2,
+          "quantitative": 2
+        },
+        "to": {
+          "bidang": {
+            "P4": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Menyambungkan nelayan ke pembeli",
+          "en": "Linking fishers with buyers"
+        },
+        "full": {
+          "id": "Membantu nelayan menjual ikan langsung ke rumah makan di kota tanpa banyak perantara",
+          "en": "Help fishers sell straight to restaurants in town without many middlemen"
+        },
+        "mean": {
+          "id": "Kamu senang mencari jalan supaya penjual dan pembeli sama-sama puas.",
+          "en": "You enjoy finding ways that leave both seller and buyer happy."
+        },
+        "ex": {
+          "id": "Kamu sering menghubungkan teman yang butuh barang dengan yang punya.",
+          "en": "You often connect friends who need something with those who have it."
+        },
+        "note": {
+          "id": "Di sini tujuannya memendekkan jalan dari laut ke pembeli supaya hasil tangkapan lebih dihargai.",
+          "en": "Here the aim is to shorten the path from the sea to buyers so the catch is valued more."
+        },
+        "calm": {
+          "id": "Ingin memendekkan jalan ke pembeli berarti kamu peduli supaya kerja keras orang lain dihargai pantas.",
+          "en": "Wanting a shorter path to buyers means you care that other people's hard work is fairly rewarded."
+        },
+        "icon": "handshake",
+        "w": {
+          "initiative": 2,
+          "communication": 2
+        },
+        "to": {
+          "bidang": {
+            "P4": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Mengamati terumbu karang",
+          "en": "Observing the coral reef"
+        },
+        "full": {
+          "id": "Berenang di laut dangkal untuk mengamati terumbu karang dan menghitung jenis ikannya",
+          "en": "Swim in the shallows to observe the coral reef and count the kinds of fish"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada kehidupan bawah laut dan cara lautnya bekerja.",
+          "en": "You are curious about underwater life and how the sea works."
+        },
+        "ex": {
+          "id": "Kamu betah menonton video tentang laut dan hewan-hewannya.",
+          "en": "You can watch videos about the sea and its creatures for hours."
+        },
+        "note": {
+          "id": "Kartu ini lebih ke meneliti kehidupan laut itu sendiri daripada hasil tangkapannya.",
+          "en": "This card is more about studying sea life itself than the catch."
+        },
+        "calm": {
+          "id": "Penasaran pada terumbu karang menunjukkan minat pada dunia yang jarang terlihat orang.",
+          "en": "Being curious about coral reefs shows interest in a world few people get to see."
+        },
+        "icon": "shell",
+        "w": {
+          "curiosity": 3,
+          "scientific": 2
+        },
+        "to": {
+          "rumpun": {
+            "S": 2
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Mengajak wisatawan tur perahu",
+          "en": "Running boat tours for visitors"
+        },
+        "full": {
+          "id": "Mengajak wisatawan naik perahu keliling kampung sambil bercerita tentang kehidupan nelayan",
+          "en": "Take visitors on boat rides around the village while telling stories of fishing life"
+        },
+        "mean": {
+          "id": "Kamu senang menyambut orang baru dan membuat mereka betah.",
+          "en": "You enjoy welcoming new people and making them feel at home."
+        },
+        "ex": {
+          "id": "Kamu suka mengajak saudara dari kota jalan-jalan keliling kampung.",
+          "en": "You like showing visiting relatives around your neighbourhood."
+        },
+        "note": {
+          "id": "Bedanya, pilihan ini menyambut tamu dan menceritakan kehidupan kampung, bukan mengurus ikannya.",
+          "en": "The difference is that this choice welcomes visitors and shares village life, rather than handling the fish."
+        },
+        "calm": {
+          "id": "Senang menyambut tamu dan bercerita menandakan kamu pandai membuat orang merasa dekat dengan tempat baru.",
+          "en": "Enjoying welcoming guests and telling stories shows you can make people feel at home in a new place."
+        },
+        "icon": "sailboat",
+        "w": {
+          "social": 2,
+          "communication": 2
+        },
+        "to": {
+          "rumpun": {
+            "E": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "J-P1-1",
+    "stage": "small",
+    "rumpun": "P",
+    "bidang": "P1",
+    "q": {
+      "id": "Sekolahmu ikut lomba sekolah hijau. Setiap siswa boleh memilih satu tugas di kebun dan taman sekolah. Tugas mana yang paling ingin kamu kerjakan?",
+      "en": "Your school enters a green school contest. Each student may pick one task in the school garden and grounds. Which task would you most like to do?"
+    },
+    "img": {
+      "scene": "Kebun dan taman sekolah dengan pot cabai, rak pipa berisi sayur, pohon peneduh, dan siswa yang membawa alat kebun.",
+      "prompt": "An Indonesian school garden with chilli pots, a pipe rack of leafy greens and young shade trees; students in white-and-blue uniforms, some girls in hijab, carry watering cans and notebooks."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Membandingkan beberapa pupuk",
+          "en": "Comparing fertilisers"
+        },
+        "full": {
+          "id": "Mencoba beberapa jenis pupuk dan mencatat pot mana yang tumbuh paling subur",
+          "en": "Try several kinds of fertiliser and record which pot grows best"
+        },
+        "mean": {
+          "id": "Kamu senang menguji cara merawat tanaman dan melihat mana yang paling berhasil.",
+          "en": "You enjoy testing ways of caring for plants and seeing what works best."
+        },
+        "ex": {
+          "id": "Kamu pernah membandingkan tanaman yang disiram air cucian beras dan air biasa.",
+          "en": "You have compared a plant watered with rice-rinse water against plain water."
+        },
+        "note": {
+          "id": "Fokusnya ada pada percobaan: membandingkan beberapa pupuk dan mencatat mana yang bekerja paling baik.",
+          "en": "The focus is on experimenting: comparing several fertilisers and recording which works best."
+        },
+        "calm": {
+          "id": "Senang membandingkan hasil percobaan menunjukkan cara berpikir yang teliti dan berdasar bukti.",
+          "en": "Liking to compare experiment results shows careful, evidence-based thinking."
+        },
+        "icon": "flask-conical",
+        "w": {
+          "scientific": 3,
+          "structured": 1
+        },
+        "to": {
+          "majors": {
+            "agr_agronomi": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Memilih bibit yang cocok",
+          "en": "Choosing the right seeds"
+        },
+        "full": {
+          "id": "Memilih bibit cabai yang paling cocok dengan panas dan hujan di daerahmu",
+          "en": "Pick the chilli seeds that best suit the heat and rain where you live"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada tanaman mana yang paling cocok untuk tempat dan musim tertentu.",
+          "en": "You are interested in which plants suit a certain place and season best."
+        },
+        "ex": {
+          "id": "Kamu memperhatikan tanaman tetangga yang tetap segar saat kemarau.",
+          "en": "You notice the neighbour's plants that stay fresh in the dry season."
+        },
+        "note": {
+          "id": "Pilihan ini mencocokkan bibit dengan cuaca setempat sebelum mulai menanam.",
+          "en": "This choice matches seedlings to the local weather before planting starts."
+        },
+        "calm": {
+          "id": "Memilih bibit sesuai cuaca menandakan kamu suka merencanakan sebelum bertindak.",
+          "en": "Choosing seedlings to suit the weather shows you like to plan before you act."
+        },
+        "icon": "sun-medium",
+        "w": {
+          "analytical": 2,
+          "scientific": 2
+        },
+        "to": {
+          "majors": {
+            "agr_agronomi": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Menanam sayur tanpa tanah",
+          "en": "Growing greens without soil"
+        },
+        "full": {
+          "id": "Menanam sayur di pipa berisi air yang dialiri pupuk cair, tanpa tanah sama sekali",
+          "en": "Grow greens in pipes of flowing water with liquid fertiliser and no soil at all"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada cara baru menanam yang hemat tempat dan rapi.",
+          "en": "You are curious about new, tidy ways of growing that save space."
+        },
+        "ex": {
+          "id": "Kamu pernah melihat kebun sayur di atap gedung dan ingin mencobanya.",
+          "en": "You have seen a rooftop vegetable garden and wanted to try one."
+        },
+        "note": {
+          "id": "Yang membedakan kartu ini adalah mencoba menanam tanpa tanah, memakai air yang membawa makanan tanaman.",
+          "en": "What sets this card apart is growing plants without soil, using water that carries plant food."
+        },
+        "calm": {
+          "id": "Tertarik menanam tanpa tanah berarti kamu terbuka pada cara baru dan berani mencoba.",
+          "en": "Being drawn to growing without soil means you are open to new methods and willing to try."
+        },
+        "icon": "leafy-green",
+        "w": {
+          "systems": 2,
+          "problem_solving": 2
+        },
+        "to": {
+          "majors": {
+            "agr_agronomi": 3,
+            "agr_teknik_pertanian": 1
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Menyelidiki daun yang berbintik",
+          "en": "Investigating spotted leaves"
+        },
+        "full": {
+          "id": "Mencari tahu kenapa daun tomat berbintik dan cara mengatasinya tanpa racun berbahaya",
+          "en": "Find out why tomato leaves get spots and how to fix it without harmful poisons"
+        },
+        "mean": {
+          "id": "Kamu senang menyelidiki penyebab tanaman sakit dan mencari jalan keluarnya.",
+          "en": "You enjoy investigating why plants get sick and finding solutions."
+        },
+        "ex": {
+          "id": "Kamu memperhatikan daun yang menguning dan bertanya-tanya penyebabnya.",
+          "en": "You notice yellowing leaves and wonder what caused them."
+        },
+        "note": {
+          "id": "Kunci pilihan ini adalah menyelidiki tanaman yang sakit sampai ketemu sebab dan cara aman mengatasinya.",
+          "en": "The key here is investigating a sick plant until you find the cause and a safe fix."
+        },
+        "calm": {
+          "id": "Menyelidiki daun berbintik menunjukkan kamu punya naluri detektif untuk mencari sebab.",
+          "en": "Investigating spotted leaves shows a detective's instinct for finding causes."
+        },
+        "icon": "search",
+        "w": {
+          "scientific": 2,
+          "analytical": 2
+        },
+        "to": {
+          "majors": {
+            "agr_agriekoteknologi": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Mengundang pemakan hama",
+          "en": "Inviting pest-eaters in"
+        },
+        "full": {
+          "id": "Mengundang kepik, capung, dan burung pemakan hama supaya kebun terjaga secara alami",
+          "en": "Attract ladybirds, dragonflies and birds that eat pests so the garden protects itself"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada cara alam saling menjaga keseimbangan.",
+          "en": "You are interested in how nature keeps itself in balance."
+        },
+        "ex": {
+          "id": "Kamu senang melihat capung dan kepik di halaman rumah.",
+          "en": "You like spotting dragonflies and ladybirds in the yard."
+        },
+        "note": {
+          "id": "Berbeda dengan mengobati tanaman, kartu ini mengundang hewan pemakan hama supaya alam ikut menjaga kebun.",
+          "en": "Unlike treating plants, this card invites pest-eating animals so nature helps guard the garden."
+        },
+        "calm": {
+          "id": "Mengundang hewan pemakan hama menandakan kamu memahami bahwa alam bisa saling menjaga.",
+          "en": "Inviting pest-eating animals shows you understand that nature can look after itself."
+        },
+        "icon": "bird",
+        "w": {
+          "systems": 2,
+          "curiosity": 2
+        },
+        "to": {
+          "majors": {
+            "agr_agriekoteknologi": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Menanam pohon peneduh sekolah",
+          "en": "Planting school shade trees"
+        },
+        "full": {
+          "id": "Menanam pohon peneduh di sekeliling sekolah dan menjaganya sampai tumbuh besar",
+          "en": "Plant shade trees around the school and look after them until they grow tall"
+        },
+        "mean": {
+          "id": "Kamu senang merawat sesuatu yang hasilnya baru terasa bertahun-tahun kemudian.",
+          "en": "You enjoy caring for something whose results show years later."
+        },
+        "ex": {
+          "id": "Kamu suka membayangkan halaman sekolah yang teduh untuk adik kelasmu nanti.",
+          "en": "You like imagining a shady schoolyard for younger students one day."
+        },
+        "note": {
+          "id": "Di sini yang dirawat adalah pohon untuk jangka panjang, yang hasilnya terasa bertahun-tahun kemudian.",
+          "en": "Here you care for trees for the long run, with results felt years later."
+        },
+        "calm": {
+          "id": "Mau merawat pohon bertahun-tahun berarti kamu peduli pada orang yang akan datang sesudahmu.",
+          "en": "Wanting to care for trees for years means you care about the people who come after you."
+        },
+        "icon": "tree-deciduous",
+        "w": {
+          "persistence": 2,
+          "reflective": 2
+        },
+        "to": {
+          "majors": {
+            "agr_kehutanan": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Mendata pohon dan burung",
+          "en": "Surveying trees and birds"
+        },
+        "full": {
+          "id": "Mendata jenis pohon dan burung di taman dekat sekolah, lalu membuat peta kecilnya",
+          "en": "Survey the kinds of trees and birds in the park near school and draw a small map"
+        },
+        "mean": {
+          "id": "Kamu senang mengenali isi alam di sekitarmu dan mencatatnya rapi.",
+          "en": "You enjoy getting to know nature around you and recording it neatly."
+        },
+        "ex": {
+          "id": "Kamu suka memotret pohon atau burung unik dengan ponsel.",
+          "en": "You like taking photos of unusual trees or birds on a phone."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke mendata dan memetakan isi alam daripada menanam.",
+          "en": "This choice is more about recording and mapping nature than planting."
+        },
+        "calm": {
+          "id": "Senang mendata pohon dan burung menunjukkan mata yang jeli dan kebiasaan mencatat yang rapi.",
+          "en": "Enjoying recording trees and birds shows a sharp eye and tidy note-taking."
+        },
+        "icon": "binoculars",
+        "w": {
+          "curiosity": 2,
+          "structured": 2
+        },
+        "to": {
+          "majors": {
+            "agr_kehutanan": 3
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Mengeringkan dan mengemas panen",
+          "en": "Drying and packing the harvest"
+        },
+        "full": {
+          "id": "Mengeringkan cabai dan daun herbal hasil kebun lalu mengemasnya untuk dijual di bazar",
+          "en": "Dry the garden's chillies and herbs and pack them to sell at the school bazaar"
+        },
+        "mean": {
+          "id": "Kamu lebih tertarik pada apa yang terjadi pada hasil kebun setelah dipanen.",
+          "en": "You are more interested in what happens to the harvest after it is picked."
+        },
+        "ex": {
+          "id": "Kamu suka membantu menjemur kerupuk atau ikan asin di rumah.",
+          "en": "You like helping dry crackers or salted fish at home."
+        },
+        "note": {
+          "id": "Kartu ini bekerja setelah panen: mengeringkan, mengemas, dan menyiapkannya untuk dijual.",
+          "en": "This card works after the harvest: drying, packing, and getting it ready to sell."
+        },
+        "calm": {
+          "id": "Tertarik mengemas hasil kebun menandakan kamu suka melihat kerja panjang berakhir jadi sesuatu yang siap dinikmati.",
+          "en": "Being drawn to packing the harvest shows you like seeing long work end as something ready to enjoy."
+        },
+        "icon": "package",
+        "w": {
+          "creative": 2,
+          "structured": 2
+        },
+        "to": {
+          "bidang": {
+            "P3": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "J-P1-2",
+    "stage": "small",
+    "rumpun": "P",
+    "bidang": "P1",
+    "q": {
+      "id": "Desa kakekmu dekat hutan. Akhir-akhir ini sering longsor kecil dan hasil kebun warga menurun. Remaja diajak membantu. Bagian mana yang paling ingin kamu kerjakan?",
+      "en": "Your grandfather's village is near a forest. Lately there are small landslides and harvests are falling. Young people are asked to help. Which part would you most like to do?"
+    },
+    "img": {
+      "scene": "Desa di lereng bukit dekat hutan, dengan kebun kopi, sawah, dan lereng gundul; remaja dan warga membawa bibit pohon.",
+      "prompt": "A hillside Indonesian village near a forest, with coffee gardens, rice fields and a bare slope; teenagers, some girls in hijab, and villagers carry tree seedlings up a path."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Menghijaukan lereng gundul",
+          "en": "Replanting the bare slope"
+        },
+        "full": {
+          "id": "Menanam pohon di lereng yang gundul dan memilih jenis yang akarnya kuat menahan tanah",
+          "en": "Plant trees on the bare slope and choose kinds with roots strong enough to hold the soil"
+        },
+        "mean": {
+          "id": "Kamu senang memulihkan alam yang rusak dengan cara yang hasilnya bertahan lama.",
+          "en": "You enjoy restoring damaged land in ways that last."
+        },
+        "ex": {
+          "id": "Kamu sedih melihat bukit yang dulu hijau menjadi gundul.",
+          "en": "It saddens you to see once-green hills turn bare."
+        },
+        "note": {
+          "id": "Fokus pilihan ini ada pada memulihkan lereng gundul dengan pohon yang akarnya kuat menahan tanah.",
+          "en": "This choice focuses on restoring bare slopes with trees whose roots hold the soil in place."
+        },
+        "calm": {
+          "id": "Ingin menghijaukan lereng menunjukkan kepedulian yang nyata pada keselamatan kampung.",
+          "en": "Wanting to replant the slopes shows real care for the village's safety."
+        },
+        "icon": "tree-pine",
+        "w": {
+          "problem_solving": 2,
+          "persistence": 2
+        },
+        "to": {
+          "majors": {
+            "agr_kehutanan": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Ikut menjaga hutan desa",
+          "en": "Helping guard the village forest"
+        },
+        "full": {
+          "id": "Ikut warga berkeliling menjaga hutan dan mencatat jejak satwa yang ditemui",
+          "en": "Walk the forest with villagers to guard it and record any animal tracks found"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada hutan, satwanya, dan cara warga menjaganya bersama.",
+          "en": "You are interested in forests, their wildlife, and how people protect them together."
+        },
+        "ex": {
+          "id": "Kamu suka cerita petualangan di hutan dan mengenali suara binatang.",
+          "en": "You like forest adventure stories and recognising animal sounds."
+        },
+        "note": {
+          "id": "Berbeda dengan menanam, kartu ini menjaga hutan yang sudah ada dan mencatat satwa di dalamnya.",
+          "en": "Unlike planting, this card guards the existing forest and records the wildlife in it."
+        },
+        "calm": {
+          "id": "Tertarik menjaga hutan bersama warga berarti kamu menghargai kerja bersama dan alam liar.",
+          "en": "Being drawn to guarding the forest with residents means you value teamwork and the wild."
+        },
+        "icon": "footprints",
+        "w": {
+          "curiosity": 2,
+          "collaboration": 2
+        },
+        "to": {
+          "majors": {
+            "agr_kehutanan": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Memanen madu tanpa menebang",
+          "en": "Harvesting honey without felling"
+        },
+        "full": {
+          "id": "Membantu warga memanen madu dan buah hutan tanpa menebang pohon",
+          "en": "Help villagers harvest honey and forest fruit without cutting down trees"
+        },
+        "mean": {
+          "id": "Kamu ingin hutan tetap utuh sekaligus memberi penghasilan bagi warga.",
+          "en": "You want the forest to stay whole while still giving people an income."
+        },
+        "ex": {
+          "id": "Kamu suka mencicipi madu hutan dan bertanya dari mana asalnya.",
+          "en": "You like tasting forest honey and asking where it comes from."
+        },
+        "note": {
+          "id": "Yang membedakan pilihan ini adalah mengambil hasil hutan untuk warga tanpa merusak pohonnya.",
+          "en": "What sets this apart is gathering forest produce for residents without harming the trees."
+        },
+        "calm": {
+          "id": "Mencari cara memanen tanpa menebang menandakan kamu bisa menyeimbangkan kebutuhan orang dan alam.",
+          "en": "Finding ways to harvest without cutting down trees shows you can balance people's needs and nature."
+        },
+        "icon": "flower",
+        "w": {
+          "social": 2,
+          "reflective": 2
+        },
+        "to": {
+          "majors": {
+            "agr_kehutanan": 3,
+            "agr_agribisnis": 1
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Membuat kebun bertingkat",
+          "en": "Building terraced beds"
+        },
+        "full": {
+          "id": "Mengubah lahan miring menjadi kebun sayur bertingkat supaya tanah tidak terbawa hujan",
+          "en": "Turn a sloping plot into terraced vegetable beds so rain does not wash the soil away"
+        },
+        "mean": {
+          "id": "Kamu senang mengatur lahan supaya tanaman tumbuh baik dan tanahnya terjaga.",
+          "en": "You enjoy arranging land so plants grow well and the soil stays put."
+        },
+        "ex": {
+          "id": "Kamu suka menyusun pot di tangga rumah supaya semua dapat sinar matahari.",
+          "en": "You like arranging pots on steps so every plant gets sunlight."
+        },
+        "note": {
+          "id": "Kunci kartu ini adalah membentuk lahan miring supaya kebun subur dan tanahnya tidak hanyut.",
+          "en": "The key to this card is shaping sloped land so the garden thrives and the soil stays put."
+        },
+        "calm": {
+          "id": "Membayangkan kebun bertingkat menunjukkan kemampuan melihat bentuk ruang dan memecahkan masalah lahan.",
+          "en": "Picturing terraced gardens shows you can see space and solve land problems."
+        },
+        "icon": "shovel",
+        "w": {
+          "spatial": 2,
+          "problem_solving": 2
+        },
+        "to": {
+          "majors": {
+            "agr_agronomi": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Memeriksa tanah kebun warga",
+          "en": "Checking the garden soil"
+        },
+        "full": {
+          "id": "Memeriksa tanah kebun yang hasilnya menurun dan mencoba campuran kompos yang tepat",
+          "en": "Check the soil in gardens with falling harvests and try the right compost mix"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada apa yang membuat tanah subur atau tidak.",
+          "en": "You are curious about what makes soil fertile or not."
+        },
+        "ex": {
+          "id": "Kamu pernah memperhatikan tanah yang hitam gembur dan yang keras retak.",
+          "en": "You have noticed soil that is dark and crumbly versus hard and cracked."
+        },
+        "note": {
+          "id": "Pilihan ini menyelidiki tanahnya sendiri: apa yang membuat kebun kurang subur dan bagaimana memperbaikinya.",
+          "en": "This choice investigates the soil itself: what makes a garden less fertile and how to improve it."
+        },
+        "calm": {
+          "id": "Penasaran pada tanah menandakan kamu tertarik pada dasar yang menopang semua tanaman.",
+          "en": "Being curious about soil shows interest in the foundation that supports every plant."
+        },
+        "icon": "flask-conical",
+        "w": {
+          "scientific": 2,
+          "curiosity": 2
+        },
+        "to": {
+          "majors": {
+            "agr_agronomi": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Menyelidiki kopi yang layu",
+          "en": "Investigating wilting coffee"
+        },
+        "full": {
+          "id": "Mencari penyebab tanaman kopi warga layu dan mencegahnya menular ke kebun lain",
+          "en": "Find out why villagers' coffee plants are wilting and stop it spreading to other gardens"
+        },
+        "mean": {
+          "id": "Kamu senang menyelidiki masalah tanaman sampai ketemu penyebabnya.",
+          "en": "You enjoy tracking down what is wrong with plants."
+        },
+        "ex": {
+          "id": "Kamu suka menebak kenapa tanaman di rumah tiba-tiba layu.",
+          "en": "You like guessing why a plant at home suddenly wilts."
+        },
+        "note": {
+          "id": "Di sini tantangannya melacak penyakit tanaman dan mencegahnya menyebar ke kebun lain.",
+          "en": "Here the challenge is tracking a plant disease and stopping it from spreading to other gardens."
+        },
+        "calm": {
+          "id": "Ingin menghentikan penyakit tanaman menyebar menunjukkan pikiran yang teliti dan bertanggung jawab.",
+          "en": "Wanting to stop plant disease from spreading shows a careful, responsible mind."
+        },
+        "icon": "bug",
+        "w": {
+          "analytical": 2,
+          "scientific": 2
+        },
+        "to": {
+          "majors": {
+            "agr_agriekoteknologi": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Burung hantu pemburu tikus",
+          "en": "Using owls against rats"
+        },
+        "full": {
+          "id": "Mengamati tikus yang merusak sawah dan membuat rumah burung hantu sebagai pemburunya",
+          "en": "Study the rats damaging rice fields and build owl boxes so owls can hunt them"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada cara memakai bantuan alam untuk mengatasi hama.",
+          "en": "You are interested in using nature's help to deal with pests."
+        },
+        "ex": {
+          "id": "Kamu suka menonton video tentang hewan pemburu dan mangsanya.",
+          "en": "You enjoy watching videos about hunters and their prey in nature."
+        },
+        "note": {
+          "id": "Kartu ini lebih ke meminta bantuan hewan pemangsa daripada cara lain untuk mengatasi hama.",
+          "en": "This card is more about letting predators do the work than other ways of dealing with pests."
+        },
+        "calm": {
+          "id": "Berpikir tentang pemangsa dan mangsa berarti kamu senang melihat rantai sebab-akibat di alam.",
+          "en": "Thinking about predators and prey means you like seeing chains of cause and effect in nature."
+        },
+        "icon": "rat",
+        "w": {
+          "systems": 2,
+          "problem_solving": 2
+        },
+        "to": {
+          "majors": {
+            "agr_agriekoteknologi": 3
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Menjernihkan mata air desa",
+          "en": "Cleaning the village spring"
+        },
+        "full": {
+          "id": "Membuat saringan sederhana untuk mata air desa yang menjadi keruh setelah longsor",
+          "en": "Build a simple filter for the village spring that turned muddy after the landslides"
+        },
+        "mean": {
+          "id": "Kamu lebih tertarik membuat alat yang menjaga air dan lingkungan tetap bersih.",
+          "en": "You are more drawn to building things that keep water and the environment clean."
+        },
+        "ex": {
+          "id": "Kamu pernah mencoba menyaring air keruh dengan pasir dan arang di pelajaran IPA.",
+          "en": "You have tried filtering muddy water with sand and charcoal in science class."
+        },
+        "note": {
+          "id": "Bedanya, pilihan ini membuat alat untuk menjernihkan air, bukan mengurus tanaman atau hutan.",
+          "en": "The difference is that this choice builds something to clean water, not tending plants or forest."
+        },
+        "calm": {
+          "id": "Ingin menjernihkan air desa menandakan keinginan memakai akal untuk menolong banyak orang.",
+          "en": "Wanting to clear the village's water shows a wish to use your wits to help many people."
+        },
+        "icon": "droplets",
+        "w": {
+          "problem_solving": 2,
+          "systems": 2
+        },
+        "to": {
+          "majors": {
+            "eng_teknik_lingkungan": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "J-P2-1",
+    "stage": "small",
+    "rumpun": "P",
+    "bidang": "P2",
+    "q": {
+      "id": "Pamanmu di kampung punya kandang ayam, beberapa kambing, dan kolam ikan. Selama liburan kamu boleh ikut membantu. Bagian mana yang paling ingin kamu pegang?",
+      "en": "Your uncle in the village keeps chickens, a few goats and a fish pond. During the holidays you can help out. Which part would you most like to take on?"
+    },
+    "img": {
+      "scene": "Pekarangan desa dengan kandang ayam, kambing, dan kolam ikan; seorang remaja membantu pamannya membawa ember pakan.",
+      "prompt": "A village yard in Indonesia with a chicken coop, a few goats and a fish pond; a teenager helps an uncle carry a bucket of feed while a cousin in hijab checks the pond."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Meracik pakan kambing",
+          "en": "Mixing goat feed"
+        },
+        "full": {
+          "id": "Meracik pakan kambing dari rumput dan ampas tahu lalu menimbang beratnya tiap minggu",
+          "en": "Mix goat feed from grass and tofu pulp and weigh the goats every week"
+        },
+        "mean": {
+          "id": "Kamu senang mencari cara supaya hewan tumbuh sehat dan besar.",
+          "en": "You enjoy finding ways to help animals grow healthy and strong."
+        },
+        "ex": {
+          "id": "Kamu penasaran kenapa kucingmu gemuk saat makanannya diganti.",
+          "en": "You wondered why your cat got chubby when its food changed."
+        },
+        "note": {
+          "id": "Fokusnya ada pada pakan: meracik campuran yang pas lalu melihat hasilnya lewat timbangan.",
+          "en": "The focus is on feed: mixing the right blend and seeing the results on the scale."
+        },
+        "calm": {
+          "id": "Senang meracik pakan dan menimbang hasilnya menunjukkan kamu suka melihat usaha berubah jadi bukti nyata.",
+          "en": "Liking to mix feed and weigh the results shows you enjoy seeing effort turn into real proof."
+        },
+        "icon": "scale",
+        "w": {
+          "quantitative": 2,
+          "scientific": 2
+        },
+        "to": {
+          "majors": {
+            "agr_peternakan": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Menata kandang ayam",
+          "en": "Setting up the hen house"
+        },
+        "full": {
+          "id": "Mengatur kandang ayam supaya sejuk dan bersih sehingga ayam bertelur lebih banyak",
+          "en": "Arrange the hen house so it is cool and clean and the hens lay more eggs"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada cara membuat tempat hidup hewan nyaman dan teratur.",
+          "en": "You are interested in making animals' living spaces comfortable and orderly."
+        },
+        "ex": {
+          "id": "Kamu suka menata ulang kamar supaya lebih sejuk dan lega.",
+          "en": "You like rearranging your room so it feels cooler and roomier."
+        },
+        "note": {
+          "id": "Pilihan ini menata tempat tinggal hewan supaya sejuk dan bersih, dan hasilnya ikut naik.",
+          "en": "This choice sets up the animals' home so it is cool and clean, and the output rises too."
+        },
+        "calm": {
+          "id": "Ingin kandang yang nyaman menandakan kamu peka pada kebutuhan makhluk yang kamu rawat.",
+          "en": "Wanting a comfortable coop shows you notice the needs of the creatures you look after."
+        },
+        "icon": "egg",
+        "w": {
+          "systems": 2,
+          "structured": 2
+        },
+        "to": {
+          "majors": {
+            "agr_peternakan": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Memilih induk kambing terbaik",
+          "en": "Choosing the best breeding goats"
+        },
+        "full": {
+          "id": "Memilih induk dan pejantan kambing terbaik supaya anak-anaknya tumbuh kuat dan besar",
+          "en": "Choose the best mother and father goats so their kids grow strong and big"
+        },
+        "mean": {
+          "id": "Kamu penasaran bagaimana sifat baik bisa diturunkan dari induk ke anaknya.",
+          "en": "You are curious how good traits pass from parents to young."
+        },
+        "ex": {
+          "id": "Kamu suka memperhatikan anak kucing mana yang mirip induknya.",
+          "en": "You like noticing which kitten looks like its mother."
+        },
+        "note": {
+          "id": "Yang membedakan kartu ini adalah memikirkan generasi berikutnya: sifat baik apa yang diturunkan ke anak-anaknya.",
+          "en": "What sets this card apart is thinking about the next generation: which good traits pass to the young."
+        },
+        "calm": {
+          "id": "Tertarik memilih induk terbaik berarti kamu berpikir jauh ke generasi berikutnya.",
+          "en": "Being drawn to choosing the best parents means you think ahead to the next generation."
+        },
+        "icon": "baby",
+        "w": {
+          "analytical": 2,
+          "persistence": 2
+        },
+        "to": {
+          "majors": {
+            "agr_peternakan": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Menjaga air kolam tetap jernih",
+          "en": "Keeping the pond water clear"
+        },
+        "full": {
+          "id": "Memeriksa air kolam setiap pagi dan menjaganya tetap jernih supaya ikan sehat",
+          "en": "Check the pond water every morning and keep it clear so the fish stay healthy"
+        },
+        "mean": {
+          "id": "Kamu senang merawat tempat hidup ikan supaya mereka tumbuh dengan baik.",
+          "en": "You enjoy looking after the fish's home so they grow well."
+        },
+        "ex": {
+          "id": "Kamu langsung sadar kalau air akuarium mulai keruh.",
+          "en": "You notice right away when aquarium water turns cloudy."
+        },
+        "note": {
+          "id": "Kunci pilihan ini adalah menjaga mutu air setiap hari, karena air itulah rumah ikan.",
+          "en": "The key here is keeping the water right every day, because the water is the fish's home."
+        },
+        "calm": {
+          "id": "Memperhatikan air kolam setiap pagi menunjukkan ketelatenan dan mata yang awas.",
+          "en": "Checking the pond water every morning shows steadiness and a watchful eye."
+        },
+        "icon": "droplet",
+        "w": {
+          "scientific": 2,
+          "persistence": 2
+        },
+        "to": {
+          "majors": {
+            "agr_akuakultur": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Memilih benih ikan nila",
+          "en": "Picking tilapia fry"
+        },
+        "full": {
+          "id": "Memilih benih ikan nila yang sehat dan menghitung berapa banyak pakan yang dibutuhkan",
+          "en": "Pick healthy tilapia fry and work out how much feed they need"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada cara membesarkan ikan dari kecil sampai siap panen.",
+          "en": "You are interested in raising fish from tiny to harvest size."
+        },
+        "ex": {
+          "id": "Kamu suka membandingkan ikan kecil di penjual ikan hias.",
+          "en": "You like comparing small fish at ornamental fish stalls."
+        },
+        "note": {
+          "id": "Berbeda dengan merawat air kolam, kartu ini memilih benih dan menghitung pakan untuk membesarkannya.",
+          "en": "Unlike tending the pond water, this card picks young fish and works out the feed to raise them."
+        },
+        "calm": {
+          "id": "Memilih benih dan menghitung pakan menandakan kamu bisa memadukan pengamatan dengan hitungan.",
+          "en": "Choosing young fish and working out their feed shows you can combine observation with numbers."
+        },
+        "icon": "fish-symbol",
+        "w": {
+          "quantitative": 2,
+          "structured": 2
+        },
+        "to": {
+          "majors": {
+            "agr_akuakultur": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Menjala ikan di waduk",
+          "en": "Netting fish at the reservoir"
+        },
+        "full": {
+          "id": "Ikut menjala ikan di waduk dan mencatat ukuran ikan yang sudah boleh diambil",
+          "en": "Go netting at the reservoir and note which fish are big enough to keep"
+        },
+        "mean": {
+          "id": "Kamu senang menangkap ikan di alam sambil menjaga supaya ikannya tidak habis.",
+          "en": "You enjoy catching wild fish while making sure they do not run out."
+        },
+        "ex": {
+          "id": "Kamu suka memancing bersama keluarga atau teman.",
+          "en": "You like fishing with family or friends."
+        },
+        "note": {
+          "id": "Di sini ikannya hidup bebas di alam, dan tantangannya mengambil secukupnya supaya tidak habis.",
+          "en": "Here the fish live in the wild, and the challenge is taking only enough so they do not run out."
+        },
+        "calm": {
+          "id": "Ingin mengambil ikan secukupnya berarti kamu memikirkan alam untuk jangka panjang.",
+          "en": "Wanting to take only enough fish means you think about nature in the long run."
+        },
+        "icon": "waves",
+        "w": {
+          "adaptability": 2,
+          "curiosity": 2
+        },
+        "to": {
+          "majors": {
+            "agr_perikanan": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Menjaga ikan panen tetap segar",
+          "en": "Keeping the catch fresh"
+        },
+        "full": {
+          "id": "Menjaga ikan hasil panen tetap segar dengan es sampai tiba di pasar",
+          "en": "Keep the harvested fish fresh on ice until they reach the market"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada cara menjaga mutu ikan dari air sampai ke pembeli.",
+          "en": "You are interested in keeping fish in good condition from water to buyer."
+        },
+        "ex": {
+          "id": "Kamu bisa membedakan ikan segar dari mata dan insangnya.",
+          "en": "You can tell fresh fish by their eyes and gills."
+        },
+        "note": {
+          "id": "Pilihan ini bekerja setelah ikan diangkat dari air, menjaga mutunya sampai tiba di pasar.",
+          "en": "This choice starts once the fish leave the water, keeping them fresh all the way to market."
+        },
+        "calm": {
+          "id": "Menjaga ikan tetap segar menunjukkan kamu teliti dan cekatan saat waktu terbatas.",
+          "en": "Keeping fish fresh shows you are careful and quick when time is short."
+        },
+        "icon": "snowflake",
+        "w": {
+          "structured": 2,
+          "problem_solving": 2
+        },
+        "to": {
+          "majors": {
+            "agr_perikanan": 3
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Merawat kambing yang pincang",
+          "en": "Treating a limping goat"
+        },
+        "full": {
+          "id": "Memeriksa kambing yang pincang dan mencari tahu sakitnya supaya bisa diobati",
+          "en": "Examine a limping goat and find out what is wrong so it can be treated"
+        },
+        "mean": {
+          "id": "Kamu paling tergerak saat ada hewan yang sakit dan butuh pertolongan.",
+          "en": "You are most moved when an animal is sick and needs help."
+        },
+        "ex": {
+          "id": "Kamu pernah merawat hewan peliharaan yang terluka sampai sembuh.",
+          "en": "You have nursed an injured pet back to health."
+        },
+        "note": {
+          "id": "Kartu ini lebih ke mengobati hewan yang sakit daripada membesarkan ternak supaya menghasilkan.",
+          "en": "This card is more about treating a sick animal than raising livestock to produce."
+        },
+        "calm": {
+          "id": "Tergerak menolong kambing yang pincang menandakan kepedulian yang tenang pada hewan.",
+          "en": "Being moved to help a limping goat shows calm care for animals."
+        },
+        "icon": "stethoscope",
+        "w": {
+          "social": 2,
+          "scientific": 2
+        },
+        "to": {
+          "majors": {
+            "med_kedokteran_hewan": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "J-P2-2",
+    "stage": "small",
+    "rumpun": "P",
+    "bidang": "P2",
+    "q": {
+      "id": "Kelasmu berkunjung ke pelabuhan ikan dan tambak di pesisir. Kamu boleh ikut satu kelompok selama sehari. Kelompok mana yang paling ingin kamu ikuti?",
+      "en": "Your class visits a fishing harbour and coastal ponds. You can join one group for the day. Which group would you most like to join?"
+    },
+    "img": {
+      "scene": "Pelabuhan ikan dengan perahu nelayan, tambak udang, tali rumput laut, kandang bebek, dan siswa berseragam membawa buku catatan.",
+      "prompt": "An Indonesian coastal harbour with fishing boats, shrimp ponds, seaweed lines and a duck pen; high school students in white-and-grey uniforms, some girls in hijab, hold notebooks."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Memilih jaring yang ramah",
+          "en": "Choosing gentler nets"
+        },
+        "full": {
+          "id": "Ikut nelayan memilih jaring yang tidak ikut menangkap ikan kecil dan penyu",
+          "en": "Help fishers choose nets that do not catch small fish and turtles"
+        },
+        "mean": {
+          "id": "Kamu ingin ikan tetap bisa ditangkap tanpa merusak laut.",
+          "en": "You want fish to be caught without harming the sea."
+        },
+        "ex": {
+          "id": "Kamu sedih melihat foto penyu yang terjerat jaring.",
+          "en": "It upsets you to see photos of turtles caught in nets."
+        },
+        "note": {
+          "id": "Fokus pilihan ini ada pada alat tangkap yang menjaga ikan kecil dan penyu tetap aman.",
+          "en": "This choice focuses on fishing gear that keeps young fish and turtles safe."
+        },
+        "calm": {
+          "id": "Peduli pada penyu dan ikan kecil menunjukkan kamu ingin laut tetap lestari untuk semua.",
+          "en": "Caring about turtles and young fish shows you want the sea to stay healthy for everyone."
+        },
+        "icon": "anchor",
+        "w": {
+          "reflective": 2,
+          "problem_solving": 2
+        },
+        "to": {
+          "majors": {
+            "agr_perikanan": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Menghitung tangkapan tiap bulan",
+          "en": "Counting the monthly catch"
+        },
+        "full": {
+          "id": "Menghitung banyaknya ikan yang ditangkap tiap bulan supaya laut tidak kehabisan ikan",
+          "en": "Count how many fish are caught each month so the sea does not run out"
+        },
+        "mean": {
+          "id": "Kamu senang membaca angka untuk menjaga sesuatu tetap cukup di masa depan.",
+          "en": "You like reading numbers to make sure something lasts into the future."
+        },
+        "ex": {
+          "id": "Kamu suka menghitung stok jajan di rumah supaya tidak cepat habis.",
+          "en": "You like counting the snacks at home so they do not run out."
+        },
+        "note": {
+          "id": "Berbeda dengan memilih jaring, kartu ini memakai angka tangkapan untuk menjaga laut tetap cukup ikan.",
+          "en": "Unlike choosing nets, this card uses catch numbers to keep the sea stocked with fish."
+        },
+        "calm": {
+          "id": "Memakai angka untuk menjaga laut berarti kamu bisa melihat masa depan dari data hari ini.",
+          "en": "Using numbers to protect the sea means you can see the future in today's data."
+        },
+        "icon": "chart-bar",
+        "w": {
+          "quantitative": 3,
+          "analytical": 1
+        },
+        "to": {
+          "majors": {
+            "agr_perikanan": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Mengurus tambak udang",
+          "en": "Looking after shrimp ponds"
+        },
+        "full": {
+          "id": "Membantu di tambak udang dan mencari tahu kenapa udang mudah lemas saat cuaca berubah",
+          "en": "Help at the shrimp ponds and find out why shrimp weaken when the weather changes"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada cara membesarkan hewan air dalam jumlah banyak.",
+          "en": "You are curious about raising water animals in large numbers."
+        },
+        "ex": {
+          "id": "Kamu suka memperhatikan udang hias atau ikan di akuarium temanmu.",
+          "en": "You like watching the ornamental shrimp or fish in a friend's tank."
+        },
+        "note": {
+          "id": "Yang membedakan pilihan ini adalah membesarkan hewan air di kolam, lalu mencari tahu kenapa mereka mudah lemas.",
+          "en": "What sets this apart is raising water animals in ponds and finding out why they weaken so easily."
+        },
+        "calm": {
+          "id": "Penasaran kenapa hewan air mudah lemas menandakan kamu peka pada perubahan kecil di lingkungan.",
+          "en": "Wondering why water animals weaken shows you notice small changes in the environment."
+        },
+        "icon": "shrimp",
+        "w": {
+          "scientific": 2,
+          "analytical": 2
+        },
+        "to": {
+          "majors": {
+            "agr_akuakultur": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Merawat rumput laut",
+          "en": "Tending seaweed lines"
+        },
+        "full": {
+          "id": "Membantu warga mengikat dan merawat rumput laut di tali-tali di laut dangkal",
+          "en": "Help villagers tie and tend seaweed on lines in the shallow sea"
+        },
+        "mean": {
+          "id": "Kamu senang ikut menanam dan memanen tanaman laut bersama warga.",
+          "en": "You enjoy farming sea plants alongside local people."
+        },
+        "ex": {
+          "id": "Kamu suka bermain di pantai dan memperhatikan rumput laut yang terdampar.",
+          "en": "You like playing on the beach and noticing washed-up seaweed."
+        },
+        "note": {
+          "id": "Pilihan ini menanam dan merawat tanaman laut bersama warga, langsung di perairan dangkal.",
+          "en": "This choice grows and tends sea plants with residents, right in the shallow water."
+        },
+        "calm": {
+          "id": "Ingin merawat rumput laut bersama warga menunjukkan kamu senang bekerja langsung dan bergotong royong.",
+          "en": "Wanting to tend seaweed with residents shows you enjoy hands-on work and pitching in together."
+        },
+        "icon": "waves",
+        "w": {
+          "collaboration": 2,
+          "persistence": 2
+        },
+        "to": {
+          "majors": {
+            "agr_akuakultur": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Mengurus bebek di pinggir tambak",
+          "en": "Raising ducks by the ponds"
+        },
+        "full": {
+          "id": "Mengurus bebek di pinggir tambak dan membuat pakan murah dari sisa ikan",
+          "en": "Raise ducks beside the ponds and make cheap feed from leftover fish"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada cara beternak yang hemat dan memanfaatkan bahan sekitar.",
+          "en": "You are interested in raising animals cheaply using local materials."
+        },
+        "ex": {
+          "id": "Kamu suka memperhatikan bebek yang berbaris pulang ke kandang.",
+          "en": "You like watching ducks march back to their pen."
+        },
+        "note": {
+          "id": "Kunci kartu ini adalah beternak dengan hemat, memanfaatkan sisa bahan yang ada di sekitar tambak.",
+          "en": "The key to this card is raising animals thriftily, using leftovers found around the ponds."
+        },
+        "calm": {
+          "id": "Membuat pakan dari sisa ikan menandakan akal yang hemat dan kreatif.",
+          "en": "Making feed from fish scraps shows a thrifty, creative mind."
+        },
+        "icon": "bird",
+        "w": {
+          "problem_solving": 2,
+          "systems": 2
+        },
+        "to": {
+          "majors": {
+            "agr_peternakan": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Menjaga sapi tetap gemuk",
+          "en": "Keeping the cattle well fed"
+        },
+        "full": {
+          "id": "Mencari cara supaya sapi warga pesisir tetap gemuk saat musim kemarau",
+          "en": "Find ways to keep coastal villagers' cattle well fed through the dry season"
+        },
+        "mean": {
+          "id": "Kamu senang memikirkan cara menjaga ternak tetap sehat dan produktif.",
+          "en": "You enjoy figuring out how to keep livestock healthy and productive."
+        },
+        "ex": {
+          "id": "Kamu memperhatikan sapi atau kambing yang mencari rumput saat kemarau.",
+          "en": "You notice cows or goats hunting for grass in the dry season."
+        },
+        "note": {
+          "id": "Di sini tantangannya menjaga hewan besar tetap sehat saat pakan sulit dicari.",
+          "en": "Here the challenge is keeping large animals healthy when feed is hard to find."
+        },
+        "calm": {
+          "id": "Mencari cara menjaga sapi saat kemarau berarti kamu senang memecahkan masalah yang dihadapi banyak orang.",
+          "en": "Finding ways to keep cattle well in the dry season means you like solving problems many people face."
+        },
+        "icon": "beef",
+        "w": {
+          "structured": 2,
+          "problem_solving": 2
+        },
+        "to": {
+          "majors": {
+            "agr_peternakan": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Merawat kucing pelabuhan",
+          "en": "Caring for the harbour cats"
+        },
+        "full": {
+          "id": "Memeriksa dan merawat kucing pelabuhan yang terluka atau terlihat lemas",
+          "en": "Check and care for harbour cats that are hurt or look weak"
+        },
+        "mean": {
+          "id": "Kamu paling peduli pada hewan yang sakit dan ingin menyembuhkannya.",
+          "en": "You care most about animals that are sick and want to heal them."
+        },
+        "ex": {
+          "id": "Kamu sering memberi makan dan memperhatikan kucing di sekitar rumah.",
+          "en": "You often feed and keep an eye on the cats near your home."
+        },
+        "note": {
+          "id": "Kartu ini lebih ke merawat hewan yang terluka daripada membesarkan hewan untuk dipanen.",
+          "en": "This card is more about caring for injured animals than raising animals for harvest."
+        },
+        "calm": {
+          "id": "Tergerak merawat kucing yang terluka menunjukkan hati yang lembut sekaligus berani.",
+          "en": "Being moved to care for an injured cat shows a heart that is both gentle and brave."
+        },
+        "icon": "paw-print",
+        "w": {
+          "social": 2,
+          "scientific": 2
+        },
+        "to": {
+          "majors": {
+            "med_kedokteran_hewan": 2
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Menyelidiki karang yang memutih",
+          "en": "Investigating bleached coral"
+        },
+        "full": {
+          "id": "Mencari tahu kenapa air dekat pantai berubah warna dan sebagian karang memutih",
+          "en": "Find out why the water near shore changed colour and some coral turned white"
+        },
+        "mean": {
+          "id": "Kamu lebih penasaran pada lautnya sendiri: arus, airnya, dan karang.",
+          "en": "You are more curious about the sea itself: currents, water and coral."
+        },
+        "ex": {
+          "id": "Kamu suka menonton video tentang kehidupan bawah laut.",
+          "en": "You enjoy watching videos about underwater life."
+        },
+        "note": {
+          "id": "Bedanya, pilihan ini menyelidiki lautnya sendiri, air dan karangnya, bukan hewan yang ditangkap atau dipelihara.",
+          "en": "The difference is that this choice investigates the sea itself, its water and coral, not animals caught or raised."
+        },
+        "calm": {
+          "id": "Bertanya kenapa karang memutih menandakan rasa penasaran ilmiah pada kesehatan laut.",
+          "en": "Asking why coral turns white shows scientific curiosity about the health of the sea."
+        },
+        "icon": "shell",
+        "w": {
+          "curiosity": 3,
+          "scientific": 2
+        },
+        "to": {
+          "majors": {
+            "agr_ilmu_kelautan": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "J-P3-1",
+    "stage": "small",
+    "rumpun": "P",
+    "bidang": "P3",
+    "q": {
+      "id": "Usaha keripik pisang keluargamu mulai banyak pesanan dari luar kota. Semua anggota keluarga ikut sibuk. Bagian mana yang paling ingin kamu bantu?",
+      "en": "Your family's banana chip business is getting lots of orders from other towns. Everyone is busy helping. Which part would you most like to help with?"
+    },
+    "img": {
+      "scene": "Dapur rumah yang dijadikan tempat produksi keripik pisang, dengan tandan pisang, wajan, dan tumpukan kemasan.",
+      "prompt": "A home kitchen in Indonesia turned into a small banana chip workshop, with banana bunches, a frying pan and stacks of packages; a teenage girl in hijab and her brother help their parents."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Membuat keripik tetap renyah",
+          "en": "Keeping chips crunchy"
+        },
+        "full": {
+          "id": "Mencari cara supaya keripik tetap renyah sebulan tanpa bahan pengawet berbahaya",
+          "en": "Find a way to keep the chips crunchy for a month without harmful preservatives"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada apa yang membuat makanan tahan lama dan tetap aman.",
+          "en": "You are curious about what keeps food lasting and safe."
+        },
+        "ex": {
+          "id": "Kamu pernah heran kenapa roti di rumah berjamur lebih cepat dari roti toko.",
+          "en": "You have wondered why homemade bread goes mouldy faster than shop bread."
+        },
+        "note": {
+          "id": "Fokusnya ada pada makanannya: apa yang membuat keripik tetap renyah dan aman dalam waktu lama.",
+          "en": "The focus is on the food itself: what keeps chips crunchy and safe for a long time."
+        },
+        "calm": {
+          "id": "Mencari cara supaya keripik tetap renyah menunjukkan kamu suka menyelidiki apa yang terjadi di dalam makanan.",
+          "en": "Looking for ways to keep chips crunchy shows you like investigating what happens inside food."
+        },
+        "icon": "timer",
+        "w": {
+          "scientific": 3,
+          "persistence": 1
+        },
+        "to": {
+          "majors": {
+            "agr_teknologi_pangan": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Mengadakan uji rasa",
+          "en": "Running a taste test"
+        },
+        "full": {
+          "id": "Mengadakan uji rasa ke teman-teman untuk memilih bumbu keripik yang paling disukai",
+          "en": "Run a taste test with friends to choose the most popular chip seasoning"
+        },
+        "mean": {
+          "id": "Kamu senang meracik rasa dan mencari tahu apa yang disukai banyak orang.",
+          "en": "You enjoy creating flavours and learning what most people like."
+        },
+        "ex": {
+          "id": "Kamu suka mencoba jajanan baru dan memberi nilai pada rasanya.",
+          "en": "You like trying new snacks and rating their taste."
+        },
+        "note": {
+          "id": "Pilihan ini mencari rasa yang paling disukai lewat pendapat banyak orang.",
+          "en": "This choice finds the best-loved flavour by asking many people."
+        },
+        "calm": {
+          "id": "Mau mendengar selera banyak orang berarti kamu peka pada apa yang diinginkan orang lain.",
+          "en": "Wanting to hear many people's tastes means you are tuned in to what others want."
+        },
+        "icon": "utensils",
+        "w": {
+          "creative": 2,
+          "social": 2
+        },
+        "to": {
+          "majors": {
+            "agr_teknologi_pangan": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Menata urutan kerja produksi",
+          "en": "Organising the production line"
+        },
+        "full": {
+          "id": "Menata urutan kerja dari mengupas sampai mengemas supaya produksi lebih cepat dan rapi",
+          "en": "Arrange the steps from peeling to packing so production is faster and tidier"
+        },
+        "mean": {
+          "id": "Kamu senang membuat pekerjaan banyak orang berjalan lancar dan efisien.",
+          "en": "You enjoy making a team's work run smoothly and efficiently."
+        },
+        "ex": {
+          "id": "Kamu suka mengatur siapa mengerjakan apa saat kerja kelompok.",
+          "en": "You like sorting out who does what in group work."
+        },
+        "note": {
+          "id": "Yang membedakan kartu ini adalah melihat seluruh urutan kerja dan membuatnya lebih cepat dan rapi.",
+          "en": "What sets this card apart is looking at the whole sequence of work and making it faster and neater."
+        },
+        "calm": {
+          "id": "Senang menata urutan kerja menandakan kamu pandai membuat banyak tangan bekerja selaras.",
+          "en": "Enjoying arranging the workflow shows you can get many hands working in step."
+        },
+        "icon": "list-checks",
+        "w": {
+          "systems": 2,
+          "structured": 2
+        },
+        "to": {
+          "majors": {
+            "agr_industri_pertanian": 3,
+            "eng_teknologi_agroindustri": 1
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Mengolah kulit pisang sisa",
+          "en": "Using the leftover peels"
+        },
+        "full": {
+          "id": "Mengolah kulit pisang sisa jadi pakan ternak atau pupuk supaya tidak ada yang terbuang",
+          "en": "Turn leftover banana peels into animal feed or fertiliser so nothing is wasted"
+        },
+        "mean": {
+          "id": "Kamu tertarik mengubah sisa produksi menjadi sesuatu yang berguna.",
+          "en": "You are interested in turning production waste into something useful."
+        },
+        "ex": {
+          "id": "Kamu suka memisahkan sampah dapur untuk kompos.",
+          "en": "You like sorting kitchen scraps for compost."
+        },
+        "note": {
+          "id": "Kunci pilihan ini adalah memberi guna baru pada sisa produksi supaya tidak ada yang terbuang.",
+          "en": "The key here is giving leftovers from production a new use so nothing is wasted."
+        },
+        "calm": {
+          "id": "Mengolah sisa jadi sesuatu yang berguna menunjukkan pikiran yang hemat dan peduli lingkungan.",
+          "en": "Turning leftovers into something useful shows a thrifty, earth-friendly way of thinking."
+        },
+        "icon": "recycle",
+        "w": {
+          "creative": 2,
+          "systems": 2
+        },
+        "to": {
+          "majors": {
+            "agr_industri_pertanian": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Menjaga mutu pisang dari petani",
+          "en": "Checking banana quality"
+        },
+        "full": {
+          "id": "Memastikan pisang dari petani dipilih, dicuci, dan diiris dengan mutu yang sama setiap hari",
+          "en": "Make sure bananas from farmers are sorted, washed and sliced to the same quality every day"
+        },
+        "mean": {
+          "id": "Kamu senang menjaga supaya hasil olahan selalu sama baiknya.",
+          "en": "You enjoy making sure every batch comes out equally good."
+        },
+        "ex": {
+          "id": "Kamu teliti memilih buah yang paling bagus saat belanja.",
+          "en": "You are careful to choose the best fruit when shopping."
+        },
+        "note": {
+          "id": "Berbeda dengan mengatur urutan kerja, kartu ini menjaga pisang dari petani selalu sama baiknya setiap hari.",
+          "en": "Unlike arranging the workflow, this card keeps the bananas from farmers equally good every day."
+        },
+        "calm": {
+          "id": "Menjaga mutu tetap sama setiap hari menandakan ketelitian dan rasa tanggung jawab yang kuat.",
+          "en": "Keeping quality the same every day shows precision and a strong sense of responsibility."
+        },
+        "icon": "apple",
+        "w": {
+          "structured": 3,
+          "analytical": 1
+        },
+        "to": {
+          "majors": {
+            "eng_teknologi_agroindustri": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Menghitung pasokan pisang",
+          "en": "Planning the banana supply"
+        },
+        "full": {
+          "id": "Menghitung berapa pisang yang perlu dibeli dari petani tiap minggu supaya tidak kurang atau menumpuk",
+          "en": "Work out how many bananas to buy from farmers each week so there is never too few or too many"
+        },
+        "mean": {
+          "id": "Kamu senang merencanakan bahan supaya produksi lancar dan tidak ada yang busuk.",
+          "en": "You enjoy planning supplies so production flows and nothing rots."
+        },
+        "ex": {
+          "id": "Kamu suka menghitung kebutuhan belanja untuk acara keluarga.",
+          "en": "You like working out the shopping list for family events."
+        },
+        "note": {
+          "id": "Di sini yang diurus adalah jumlah: berapa yang dibeli supaya pasokan pas, tidak kurang, tidak menumpuk.",
+          "en": "Here you manage quantity: how much to buy so supply is just right, never short or piling up."
+        },
+        "calm": {
+          "id": "Menghitung pasokan supaya pas berarti kamu pandai merencanakan dengan angka.",
+          "en": "Working out supply so it is just right means you are good at planning with numbers."
+        },
+        "icon": "calculator",
+        "w": {
+          "quantitative": 2,
+          "systems": 2
+        },
+        "to": {
+          "majors": {
+            "eng_teknologi_agroindustri": 3,
+            "agr_industri_pertanian": 1
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Merakit alat pengiris pisang",
+          "en": "Building a banana slicer"
+        },
+        "full": {
+          "id": "Merakit alat pengiris yang membuat irisan pisang sama tipis dan lebih cepat",
+          "en": "Build a slicer that cuts banana slices evenly thin and faster"
+        },
+        "mean": {
+          "id": "Kamu senang membuat alat yang mempercepat pekerjaan tangan.",
+          "en": "You enjoy building tools that speed up handwork."
+        },
+        "ex": {
+          "id": "Kamu suka mengutak-atik alat dapur supaya lebih praktis.",
+          "en": "You like tinkering with kitchen tools to make them handier."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke merakit alat yang mempercepat kerja tangan daripada mengatur orangnya.",
+          "en": "This choice is more about building a tool that speeds up handwork than organising people."
+        },
+        "calm": {
+          "id": "Ingin merakit alat pengiris menunjukkan kamu senang membuat kerja tangan jadi lebih ringan.",
+          "en": "Wanting to build a slicer shows you enjoy making handwork lighter."
+        },
+        "icon": "cog",
+        "w": {
+          "spatial": 2,
+          "problem_solving": 2
+        },
+        "to": {
+          "majors": {
+            "agr_teknik_pertanian": 3
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Membuat pengering surya",
+          "en": "Making a solar dryer"
+        },
+        "full": {
+          "id": "Membuat pengering tenaga matahari supaya pisang tetap cepat kering saat musim hujan",
+          "en": "Make a solar dryer so bananas still dry quickly in the rainy season"
+        },
+        "mean": {
+          "id": "Kamu senang merancang alat yang memanfaatkan panas, udara, dan cahaya.",
+          "en": "You enjoy designing tools that use heat, air and light."
+        },
+        "ex": {
+          "id": "Kamu suka mencari cara mengeringkan sepatu basah lebih cepat.",
+          "en": "You like finding ways to dry wet shoes faster."
+        },
+        "note": {
+          "id": "Kartu ini memanfaatkan panas matahari lewat alat buatan sendiri supaya pengeringan tidak bergantung cuaca.",
+          "en": "This card uses the sun's heat through a homemade device so drying does not depend on the weather."
+        },
+        "calm": {
+          "id": "Memanfaatkan panas matahari menandakan kamu cerdik memakai apa yang disediakan alam.",
+          "en": "Using the sun's heat shows you are clever with what nature provides."
+        },
+        "icon": "sun",
+        "w": {
+          "problem_solving": 2,
+          "systems": 2
+        },
+        "to": {
+          "majors": {
+            "agr_teknik_pertanian": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "J-P3-2",
+    "stage": "small",
+    "rumpun": "P",
+    "bidang": "P3",
+    "q": {
+      "id": "Petani kopi di desa temanmu menjual biji mentah dengan harga murah. Kelasmu ingin membantu mereka lewat proyek bersama. Bagian mana yang paling ingin kamu kerjakan?",
+      "en": "Coffee farmers in your friend's village sell raw beans cheaply. Your class wants to help them through a joint project. Which part would you most like to do?"
+    },
+    "img": {
+      "scene": "Halaman rumah petani kopi di desa dengan biji kopi dijemur di terpal, alat sangrai, dan siswa yang mencatat.",
+      "prompt": "A coffee farmer's yard in an Indonesian village, with beans drying on tarps and a small roaster; high school students, some girls in hijab, take notes and help the farmers."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Mencari sangrai paling harum",
+          "en": "Finding the best roast"
+        },
+        "full": {
+          "id": "Menguji lama dan panas sangrai yang membuat aroma kopi paling harum",
+          "en": "Test roasting times and heat to find what makes the coffee smell best"
+        },
+        "mean": {
+          "id": "Kamu penasaran bagaimana cara mengolah bisa mengubah rasa dan aroma makanan.",
+          "en": "You are curious how the way food is processed changes its taste and smell."
+        },
+        "ex": {
+          "id": "Kamu suka mencium aroma masakan dan menebak bumbunya.",
+          "en": "You like smelling food and guessing the spices."
+        },
+        "note": {
+          "id": "Fokus pilihan ini ada pada aroma: menguji lama dan panas sangrai sampai hasilnya paling harum.",
+          "en": "This choice focuses on aroma: testing roasting time and heat until the smell is at its best."
+        },
+        "calm": {
+          "id": "Penasaran pada aroma sangrai menunjukkan indra yang peka dan semangat bereksperimen.",
+          "en": "Being curious about roasting aroma shows keen senses and a love of experimenting."
+        },
+        "icon": "flame",
+        "w": {
+          "scientific": 2,
+          "creative": 2
+        },
+        "to": {
+          "majors": {
+            "agr_teknologi_pangan": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Membuat kopi botol yang aman",
+          "en": "Making safe bottled coffee"
+        },
+        "full": {
+          "id": "Membuat kopi susu dalam botol yang tetap aman dan enak diminum beberapa hari",
+          "en": "Make bottled coffee with milk that stays safe and tasty for several days"
+        },
+        "mean": {
+          "id": "Kamu tertarik membuat minuman yang aman meski disimpan dan dikirim jauh.",
+          "en": "You are interested in drinks that stay safe even when stored and shipped."
+        },
+        "ex": {
+          "id": "Kamu pernah melihat tanggal kedaluwarsa dan bertanya kenapa bisa selama itu.",
+          "en": "You have looked at an expiry date and wondered how it can last so long."
+        },
+        "note": {
+          "id": "Berbeda dengan menyangrai, kartu ini membuat minuman siap minum yang tetap aman setelah disimpan beberapa hari.",
+          "en": "Unlike roasting, this card makes a ready-to-drink coffee that stays safe after a few days."
+        },
+        "calm": {
+          "id": "Ingin minuman tetap aman berarti kamu memikirkan orang yang akan menikmatinya nanti.",
+          "en": "Wanting the drink to stay safe means you think about the people who will enjoy it later."
+        },
+        "icon": "milk",
+        "w": {
+          "scientific": 2,
+          "structured": 2
+        },
+        "to": {
+          "majors": {
+            "agr_teknologi_pangan": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Merancang tempat olah di desa",
+          "en": "Planning a village workshop"
+        },
+        "full": {
+          "id": "Merancang tempat olah kopi kecil di desa: alurnya, alatnya, dan biayanya",
+          "en": "Plan a small coffee workshop in the village: its flow, its tools and its costs"
+        },
+        "mean": {
+          "id": "Kamu senang melihat gambaran besar: bagaimana bahan, alat, dan orang bekerja bersama.",
+          "en": "You enjoy seeing the big picture of how materials, tools and people work together."
+        },
+        "ex": {
+          "id": "Kamu suka merencanakan acara kelas dari awal sampai akhir.",
+          "en": "You like planning class events from start to finish."
+        },
+        "note": {
+          "id": "Yang membedakan pilihan ini adalah merancang seluruh tempat olah: alur, alat, dan biayanya.",
+          "en": "What sets this apart is planning the whole processing site: the flow, the tools, and the cost."
+        },
+        "calm": {
+          "id": "Merancang tempat olah menandakan kamu suka melihat bagaimana bahan, alat, dan orang bekerja bersama.",
+          "en": "Planning a processing site shows you like seeing how materials, tools, and people work together."
+        },
+        "icon": "factory",
+        "w": {
+          "systems": 2,
+          "leadership": 1,
+          "quantitative": 1
+        },
+        "to": {
+          "majors": {
+            "agr_industri_pertanian": 3,
+            "eng_teknologi_agroindustri": 1
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Memilah dan menjaga mutu biji",
+          "en": "Sorting beans for quality"
+        },
+        "full": {
+          "id": "Memilah biji kopi yang cacat dan menyamakan cara jemurnya supaya mutunya selalu baik",
+          "en": "Sort out defective beans and make drying the same each time so quality stays high"
+        },
+        "mean": {
+          "id": "Kamu senang memastikan hasil panen diolah dengan cara yang tepat dan seragam.",
+          "en": "You enjoy making sure the harvest is processed correctly and consistently."
+        },
+        "ex": {
+          "id": "Kamu suka memilih beras atau kacang yang bagus sebelum dimasak.",
+          "en": "You like picking out the good rice or beans before cooking."
+        },
+        "note": {
+          "id": "Kunci kartu ini adalah keseragaman: memilah biji dan menyamakan cara jemur supaya mutunya terjaga.",
+          "en": "The key to this card is consistency: sorting beans and drying them the same way so quality holds."
+        },
+        "calm": {
+          "id": "Sabar memilah biji menunjukkan ketelitian yang membuat hasil kerja bisa dipercaya.",
+          "en": "Patiently sorting beans shows the precision that makes work trustworthy."
+        },
+        "icon": "scan-search",
+        "w": {
+          "structured": 2,
+          "analytical": 2
+        },
+        "to": {
+          "majors": {
+            "eng_teknologi_agroindustri": 3,
+            "agr_industri_pertanian": 1
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Merancang mesin pengupas kopi",
+          "en": "Designing a coffee huller"
+        },
+        "full": {
+          "id": "Merancang mesin pengupas kulit kopi yang bisa dipakai bergantian oleh warga",
+          "en": "Design a coffee husking machine that villagers can take turns using"
+        },
+        "mean": {
+          "id": "Kamu senang membayangkan dan membuat alat yang memudahkan kerja petani.",
+          "en": "You enjoy imagining and building tools that make farm work easier."
+        },
+        "ex": {
+          "id": "Kamu suka melihat cara kerja mesin penggiling di pasar.",
+          "en": "You like watching how the grinding machines at the market work."
+        },
+        "note": {
+          "id": "Pilihan ini memusatkan perhatian pada mesin pengupas yang bisa dipakai bersama oleh warga.",
+          "en": "This choice centres on a husking machine that residents can share."
+        },
+        "calm": {
+          "id": "Ingin merancang mesin bersama berarti kamu senang membuat alat yang meringankan kerja banyak orang.",
+          "en": "Wanting to design a shared machine means you like making tools that lighten many people's work."
+        },
+        "icon": "wrench",
+        "w": {
+          "spatial": 2,
+          "problem_solving": 2
+        },
+        "to": {
+          "majors": {
+            "agr_teknik_pertanian": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Membuat penanda biji kering",
+          "en": "Making a dryness indicator"
+        },
+        "full": {
+          "id": "Membuat alat sederhana yang memberi tanda kapan biji kopi sudah cukup kering",
+          "en": "Make a simple device that signals when the coffee beans are dry enough"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada alat yang membantu orang tahu kapan sesuatu sudah siap.",
+          "en": "You are interested in devices that tell people when something is ready."
+        },
+        "ex": {
+          "id": "Kamu suka bereksperimen dengan lampu, kabel, atau alarm sederhana.",
+          "en": "You like experimenting with lights, wires or simple alarms."
+        },
+        "note": {
+          "id": "Di sini yang dibuat adalah alat kecil yang memberi tanda di saat yang tepat, bukan mesin besar.",
+          "en": "Here you build a small device that gives a signal at the right moment, not a big machine."
+        },
+        "calm": {
+          "id": "Membuat penanda sederhana menandakan kamu suka mengubah masalah kecil jadi alat yang cerdik.",
+          "en": "Making a simple indicator shows you like turning small problems into clever tools."
+        },
+        "icon": "thermometer",
+        "w": {
+          "systems": 2,
+          "problem_solving": 2
+        },
+        "to": {
+          "majors": {
+            "agr_teknik_pertanian": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Membuat versi yang lebih sehat",
+          "en": "Making a healthier version"
+        },
+        "full": {
+          "id": "Menghitung gula dalam kopi susu dan membuat versi yang lebih sehat untuk anak muda",
+          "en": "Work out the sugar in coffee with milk and create a healthier version for young people"
+        },
+        "mean": {
+          "id": "Kamu lebih peduli pada pengaruh makanan dan minuman terhadap tubuh orang.",
+          "en": "You care more about how food and drink affect people's bodies."
+        },
+        "ex": {
+          "id": "Kamu suka membaca label gizi di kemasan jajanan.",
+          "en": "You like reading nutrition labels on snack packs."
+        },
+        "note": {
+          "id": "Kartu ini lebih ke pengaruh minuman pada tubuh peminumnya daripada cara mengolah kopinya.",
+          "en": "This card is more about how the drink affects the body than how the coffee is processed."
+        },
+        "calm": {
+          "id": "Memikirkan gula dalam minuman menunjukkan kepedulian pada kesehatan teman sebayamu.",
+          "en": "Thinking about the sugar in drinks shows care for the health of people your age."
+        },
+        "icon": "heart-pulse",
+        "w": {
+          "social": 2,
+          "scientific": 2
+        },
+        "to": {
+          "majors": {
+            "med_ilmu_gizi": 2
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Merendam kopi dengan ragi",
+          "en": "Soaking coffee beans with yeast"
+        },
+        "full": {
+          "id": "Mencoba merendam biji kopi dengan ragi untuk menciptakan rasa yang baru",
+          "en": "Try soaking coffee beans with yeast to create a new flavour"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada makhluk kecil tak terlihat yang bisa mengubah rasa makanan.",
+          "en": "You are curious about tiny unseen organisms that can change how food tastes."
+        },
+        "ex": {
+          "id": "Kamu pernah heran bagaimana tempe atau tapai bisa terbentuk.",
+          "en": "You have wondered how tempeh or tapai forms."
+        },
+        "note": {
+          "id": "Bedanya, pilihan ini memakai makhluk hidup kecil seperti ragi untuk menciptakan rasa yang baru.",
+          "en": "The difference is that this choice uses tiny living things like yeast to create a new flavour."
+        },
+        "calm": {
+          "id": "Penasaran pada ragi dan rasa baru menandakan kamu tertarik pada makhluk kecil yang bekerja diam-diam.",
+          "en": "Being curious about yeast and new flavours shows interest in tiny living things that work quietly."
+        },
+        "icon": "microscope",
+        "w": {
+          "curiosity": 2,
+          "scientific": 2
+        },
+        "to": {
+          "majors": {
+            "agr_bioteknologi": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "J-P4-1",
+    "stage": "small",
+    "rumpun": "P",
+    "bidang": "P4",
+    "q": {
+      "id": "Kamu membantu budemu berjualan di pasar pagi: sayur dari petani dan ikan dari nelayan. Harganya sering naik turun. Bagian mana yang paling ingin kamu urus?",
+      "en": "You help your aunt sell at the morning market: vegetables from farmers and fish from fishers. Prices keep going up and down. Which part would you most like to handle?"
+    },
+    "img": {
+      "scene": "Lapak pasar pagi dengan tumpukan sayur dan baskom ikan; seorang remaja membantu budenya melayani pembeli.",
+      "prompt": "A morning market stall in Indonesia piled with vegetables and basins of fish; a teenager helps an aunt in hijab serve customers while holding a phone and a notebook."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Mencari pembeli langsung",
+          "en": "Finding direct buyers"
+        },
+        "full": {
+          "id": "Mencari pembeli tetap seperti warung dan katering supaya sayur petani dihargai lebih baik",
+          "en": "Find regular buyers like food stalls and caterers so farmers get a better price"
+        },
+        "mean": {
+          "id": "Kamu senang membuka jalan baru supaya hasil petani sampai ke pembeli yang tepat.",
+          "en": "You enjoy opening new paths so farm produce reaches the right buyers."
+        },
+        "ex": {
+          "id": "Kamu suka menawarkan dagangan teman ke kenalanmu.",
+          "en": "You like offering a friend's goods to people you know."
+        },
+        "note": {
+          "id": "Fokusnya ada pada mencari pembeli tetap, supaya sayur dari kebun dihargai lebih baik.",
+          "en": "The focus is on finding regular buyers so the vegetables fetch a better price."
+        },
+        "calm": {
+          "id": "Ingin mencari pembeli tetap menunjukkan kamu berani membuka hubungan baru demi orang lain.",
+          "en": "Wanting to find regular buyers shows you dare to build new connections for others."
+        },
+        "icon": "store",
+        "w": {
+          "initiative": 2,
+          "communication": 2
+        },
+        "to": {
+          "majors": {
+            "agr_agribisnis": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Mencatat musim paling untung",
+          "en": "Tracking the best seasons"
+        },
+        "full": {
+          "id": "Mencatat modal, hasil panen, dan harga supaya tahu musim tanam mana yang paling untung",
+          "en": "Record costs, harvests and prices to find which growing season pays best"
+        },
+        "mean": {
+          "id": "Kamu senang membaca angka untuk membantu orang mengambil keputusan.",
+          "en": "You enjoy reading numbers to help people make decisions."
+        },
+        "ex": {
+          "id": "Kamu suka mencatat uang saku dan melihat ke mana saja perginya.",
+          "en": "You like tracking your pocket money and where it goes."
+        },
+        "note": {
+          "id": "Pilihan ini membaca catatan modal dan harga untuk menemukan musim tanam yang paling menguntungkan.",
+          "en": "This choice reads records of costs and prices to find the most profitable planting season."
+        },
+        "calm": {
+          "id": "Mencatat modal dan harga berarti kamu suka mengambil keputusan dengan dasar yang jelas.",
+          "en": "Recording costs and prices means you like making decisions on clear grounds."
+        },
+        "icon": "notebook-pen",
+        "w": {
+          "quantitative": 2,
+          "analytical": 2
+        },
+        "to": {
+          "majors": {
+            "agr_agribisnis": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Mengajak petani jualan bersama",
+          "en": "Getting farmers to sell together"
+        },
+        "full": {
+          "id": "Mengajak petani tetangga menjual bersama supaya lebih kuat saat menawar harga",
+          "en": "Bring neighbouring farmers together to sell as a group so they bargain better"
+        },
+        "mean": {
+          "id": "Kamu senang menyatukan orang supaya mereka lebih kuat bersama.",
+          "en": "You enjoy bringing people together so they are stronger as a group."
+        },
+        "ex": {
+          "id": "Kamu sering mengajak teman patungan supaya belanja lebih hemat.",
+          "en": "You often get friends to chip in together to save money."
+        },
+        "note": {
+          "id": "Yang membedakan kartu ini adalah menyatukan banyak penjual supaya posisi tawar mereka lebih kuat.",
+          "en": "What sets this card apart is bringing many sellers together so they bargain from a stronger position."
+        },
+        "calm": {
+          "id": "Mengajak tetangga bersatu menandakan kamu percaya pada kekuatan kerja sama.",
+          "en": "Bringing neighbours together shows you believe in the power of working as one."
+        },
+        "icon": "users",
+        "w": {
+          "leadership": 2,
+          "social": 2
+        },
+        "to": {
+          "majors": {
+            "agr_agribisnis": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Berbagi cara baru ke petani",
+          "en": "Sharing new ideas with farmers"
+        },
+        "full": {
+          "id": "Membuat video pendek untuk menjelaskan cara menanam dan menjual yang baru ke petani",
+          "en": "Make short videos that explain new ways of growing and selling to farmers"
+        },
+        "mean": {
+          "id": "Kamu senang menjelaskan hal baru supaya mudah dipahami dan dipakai orang lain.",
+          "en": "You enjoy explaining new things so others can understand and use them."
+        },
+        "ex": {
+          "id": "Kamu sering mengajari kakek-nenek cara memakai ponsel.",
+          "en": "You often teach your grandparents how to use a phone."
+        },
+        "note": {
+          "id": "Kunci pilihan ini adalah menjelaskan cara baru lewat video yang mudah dipahami dan dicoba.",
+          "en": "The key here is explaining new methods through videos that are easy to follow and try."
+        },
+        "calm": {
+          "id": "Senang menjelaskan lewat video menunjukkan kamu pandai membuat hal baru mudah dipahami.",
+          "en": "Enjoying explaining through video shows you can make new things easy to understand."
+        },
+        "icon": "megaphone",
+        "w": {
+          "communication": 2,
+          "social": 2
+        },
+        "to": {
+          "majors": {
+            "agr_agribisnis": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Menyelidiki harga ikan jatuh",
+          "en": "Looking into falling fish prices"
+        },
+        "full": {
+          "id": "Menanyakan ke nelayan kenapa harga ikan jatuh saat tangkapan melimpah dan mencari jalan keluarnya",
+          "en": "Ask fishers why fish prices drop when catches are big and look for a way out"
+        },
+        "mean": {
+          "id": "Kamu penasaran pada hal yang membuat harga hasil laut berubah.",
+          "en": "You are curious about what makes seafood prices change."
+        },
+        "ex": {
+          "id": "Kamu memperhatikan harga ikan di pasar yang berbeda tiap minggu.",
+          "en": "You notice fish prices at the market changing every week."
+        },
+        "note": {
+          "id": "Berbeda dengan urusan sayur, kartu ini menyelidiki kenapa harga ikan jatuh justru saat tangkapan melimpah.",
+          "en": "Unlike the vegetable cards, this one investigates why fish prices drop just when the catch is plentiful."
+        },
+        "calm": {
+          "id": "Bertanya kenapa harga jatuh menandakan pikiran yang kritis dan peduli pada keadilan.",
+          "en": "Asking why prices fall shows a critical mind that cares about fairness."
+        },
+        "icon": "trending-up",
+        "w": {
+          "analytical": 2,
+          "curiosity": 2
+        },
+        "to": {
+          "majors": {
+            "agr_agrobisnis_perikanan": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Mengatur pembelian dari nelayan",
+          "en": "Arranging purchases from fishers"
+        },
+        "full": {
+          "id": "Mengatur pembelian ikan dari nelayan supaya adil dan ikan tetap segar sampai ke lapak",
+          "en": "Arrange buying fish from fishers so it is fair and the fish stay fresh to the stall"
+        },
+        "mean": {
+          "id": "Kamu senang membuat kerja sama dengan pemasok berjalan adil dan teratur.",
+          "en": "You enjoy making deals with suppliers fair and orderly."
+        },
+        "ex": {
+          "id": "Kamu suka mengatur pembagian makanan supaya semua kebagian.",
+          "en": "You like organising food sharing so everyone gets some."
+        },
+        "note": {
+          "id": "Di sini yang diatur adalah cara membeli dari pemasok: adil bagi mereka dan tetap segar sampai lapak.",
+          "en": "Here you arrange how to buy from suppliers: fair to them and still fresh when it reaches the stall."
+        },
+        "calm": {
+          "id": "Mengatur pembelian yang adil berarti kamu bisa menjaga hubungan baik sambil tetap teratur.",
+          "en": "Arranging fair buying means you can keep good relationships while staying organised."
+        },
+        "icon": "handshake",
+        "w": {
+          "social": 2,
+          "structured": 2
+        },
+        "to": {
+          "majors": {
+            "agr_agrobisnis_perikanan": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Membuka pesan antar ikan",
+          "en": "Starting fish delivery"
+        },
+        "full": {
+          "id": "Membuka pesan antar ikan segar ke rumah-rumah lewat grup WhatsApp kompleks",
+          "en": "Start fresh fish delivery to homes through a neighbourhood WhatsApp group"
+        },
+        "mean": {
+          "id": "Kamu senang mencari cara baru menjual hasil laut supaya lebih mudah dibeli.",
+          "en": "You enjoy finding new ways to sell seafood so it is easier to buy."
+        },
+        "ex": {
+          "id": "Kamu sering membantu orang tua mencatat pesanan dari tetangga.",
+          "en": "You often help your parents take orders from neighbours."
+        },
+        "note": {
+          "id": "Pilihan ini lebih ke membuka cara jual baru langsung ke rumah pembeli daripada mengatur pasokan.",
+          "en": "This choice is more about opening a new way to sell straight to buyers' homes than managing supply."
+        },
+        "calm": {
+          "id": "Membuka pesan antar menunjukkan kamu jeli melihat cara baru yang memudahkan orang.",
+          "en": "Starting a delivery service shows you can spot new ways to make life easier for people."
+        },
+        "icon": "smartphone",
+        "w": {
+          "initiative": 2,
+          "structured": 2
+        },
+        "to": {
+          "majors": {
+            "agr_agrobisnis_perikanan": 3
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Mengolah sayur yang tidak laku",
+          "en": "Using unsold vegetables"
+        },
+        "full": {
+          "id": "Mengolah sayur yang tidak laku jadi asinan atau keripik supaya tidak terbuang",
+          "en": "Turn unsold vegetables into pickles or chips so nothing goes to waste"
+        },
+        "mean": {
+          "id": "Kamu lebih tertarik mengubah hasil panen menjadi produk olahan.",
+          "en": "You are more interested in turning produce into processed products."
+        },
+        "ex": {
+          "id": "Kamu suka mencoba resep dari bahan yang hampir terbuang.",
+          "en": "You like trying recipes with food that might be thrown away."
+        },
+        "note": {
+          "id": "Kartu ini mengolah sayur yang tidak laku jadi produk baru, bukan mengurus harga atau pembeli.",
+          "en": "This card turns unsold vegetables into new products rather than dealing with prices or buyers."
+        },
+        "calm": {
+          "id": "Tidak rela sayur terbuang menandakan kamu kreatif memberi nilai baru pada bahan sisa.",
+          "en": "Not wanting vegetables wasted shows you are creative at giving leftovers new value."
+        },
+        "icon": "package-open",
+        "w": {
+          "creative": 2,
+          "problem_solving": 2
+        },
+        "to": {
+          "bidang": {
+            "P3": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "J-P4-2",
+    "stage": "small",
+    "rumpun": "P",
+    "bidang": "P4",
+    "q": {
+      "id": "Karang taruna desamu ingin membuat usaha bersama dari hasil kebun dan tambak warga. Kamu ikut rapat perencanaan. Bagian mana yang paling ingin kamu pegang?",
+      "en": "Your village youth group wants to start a shared business from local gardens and fish ponds. You join the planning meeting. Which part would you most like to take on?"
+    },
+    "img": {
+      "scene": "Balai desa tempat remaja rapat dengan papan tulis, contoh hasil kebun, dan udang dalam baskom.",
+      "prompt": "Indonesian teenagers, some girls in hijab, meet in a village hall around a whiteboard, with sample vegetables and a basin of shrimp on the table."
+    },
+    "opts": [
+      {
+        "k": "A",
+        "t": {
+          "id": "Menghitung untung-rugi tanaman",
+          "en": "Comparing crop profits"
+        },
+        "full": {
+          "id": "Menghitung untung-rugi menanam melon dibanding jagung sebelum warga memutuskan",
+          "en": "Compare the profit of growing melons versus corn before the villagers decide"
+        },
+        "mean": {
+          "id": "Kamu senang menimbang pilihan dengan angka sebelum mengambil keputusan.",
+          "en": "You enjoy weighing choices with numbers before deciding."
+        },
+        "ex": {
+          "id": "Kamu suka membandingkan harga dan manfaat sebelum membeli sesuatu.",
+          "en": "You like comparing price and value before buying something."
+        },
+        "note": {
+          "id": "Fokus pilihan ini ada pada membandingkan angka sebelum keputusan diambil: tanaman mana yang lebih menguntungkan.",
+          "en": "This choice focuses on comparing figures before a decision is made: which crop pays off more."
+        },
+        "calm": {
+          "id": "Menimbang untung-rugi sebelum memutuskan menunjukkan pikiran yang hati-hati dan bijak.",
+          "en": "Weighing gains and losses before deciding shows a careful, wise mind."
+        },
+        "icon": "calculator",
+        "w": {
+          "quantitative": 2,
+          "analytical": 2
+        },
+        "to": {
+          "majors": {
+            "agr_agribisnis": 3
+          }
+        }
+      },
+      {
+        "k": "B",
+        "t": {
+          "id": "Mengajari petani mencatat jualan",
+          "en": "Teaching farmers phone records"
+        },
+        "full": {
+          "id": "Mengajari petani mencatat penjualan di ponsel supaya tahu hasil kerjanya",
+          "en": "Teach farmers to record sales on a phone so they can see how they are doing"
+        },
+        "mean": {
+          "id": "Kamu senang membantu orang lain memakai cara baru yang memudahkan.",
+          "en": "You enjoy helping others use new ways that make life easier."
+        },
+        "ex": {
+          "id": "Kamu sabar mengajari orang tua memakai aplikasi baru.",
+          "en": "You patiently teach parents to use new apps."
+        },
+        "note": {
+          "id": "Berbeda dengan menghitung sendiri, kartu ini mengajari orang lain mencatat supaya mereka paham hasil kerjanya.",
+          "en": "Unlike doing the sums yourself, this card teaches others to keep records so they understand their own results."
+        },
+        "calm": {
+          "id": "Sabar mengajari orang lain berarti kamu senang melihat orang di sekitarmu ikut maju.",
+          "en": "Patiently teaching others means you like seeing the people around you move forward."
+        },
+        "icon": "smartphone",
+        "w": {
+          "social": 2,
+          "communication": 2
+        },
+        "to": {
+          "majors": {
+            "agr_agribisnis": 3
+          }
+        }
+      },
+      {
+        "k": "C",
+        "t": {
+          "id": "Mencari pasar di kota",
+          "en": "Finding city markets"
+        },
+        "full": {
+          "id": "Mencari toko dan pasar di kota yang mau membeli hasil desa secara rutin",
+          "en": "Find shops and markets in town that will buy the village's produce regularly"
+        },
+        "mean": {
+          "id": "Kamu senang membuka hubungan baru supaya hasil desa punya pembeli tetap.",
+          "en": "You enjoy building new connections so village produce has steady buyers."
+        },
+        "ex": {
+          "id": "Kamu suka mencari tahu dari mana sayur di supermarket berasal.",
+          "en": "You like finding out where supermarket vegetables come from."
+        },
+        "note": {
+          "id": "Yang membedakan pilihan ini adalah membangun hubungan rutin dengan pembeli di kota.",
+          "en": "What sets this apart is building regular links with buyers in the city."
+        },
+        "calm": {
+          "id": "Mencari pasar di kota menandakan keberanian membuka pintu baru bagi desamu.",
+          "en": "Looking for city markets shows the courage to open new doors for your village."
+        },
+        "icon": "route",
+        "w": {
+          "initiative": 2,
+          "systems": 2
+        },
+        "to": {
+          "majors": {
+            "agr_agribisnis": 3
+          }
+        }
+      },
+      {
+        "k": "D",
+        "t": {
+          "id": "Mengurus koperasi petambak",
+          "en": "Running a fish farmers' co-op"
+        },
+        "full": {
+          "id": "Mengurus koperasi petambak supaya bisa membeli pakan bersama dengan harga lebih murah",
+          "en": "Run a co-op for pond farmers so they can buy feed together more cheaply"
+        },
+        "mean": {
+          "id": "Kamu senang mengatur kerja sama supaya banyak orang ikut untung.",
+          "en": "You enjoy organising cooperation so many people benefit."
+        },
+        "ex": {
+          "id": "Kamu sering mengatur iuran atau patungan di kelas.",
+          "en": "You often organise class contributions or group buys."
+        },
+        "note": {
+          "id": "Kunci kartu ini adalah kerja sama: membeli kebutuhan bersama-sama supaya semua anggota lebih hemat.",
+          "en": "The key to this card is cooperation: buying supplies together so every member saves."
+        },
+        "calm": {
+          "id": "Ingin mengurus koperasi menunjukkan kamu jujur, rapi, dan senang membuat banyak orang ikut untung.",
+          "en": "Wanting to run a co-op shows you are honest, organised, and like helping many people gain."
+        },
+        "icon": "users",
+        "w": {
+          "leadership": 2,
+          "structured": 2
+        },
+        "to": {
+          "majors": {
+            "agr_agrobisnis_perikanan": 3
+          }
+        }
+      },
+      {
+        "k": "E",
+        "t": {
+          "id": "Mempelajari lelang ikan",
+          "en": "Learning how fish auctions work"
+        },
+        "full": {
+          "id": "Mempelajari cara kerja lelang ikan supaya harga adil bagi nelayan dan pembeli",
+          "en": "Learn how fish auctions work so prices are fair to fishers and buyers"
+        },
+        "mean": {
+          "id": "Kamu tertarik pada aturan main yang membuat jual-beli hasil laut lebih adil.",
+          "en": "You are interested in the rules that make seafood trade fairer."
+        },
+        "ex": {
+          "id": "Kamu suka menonton acara lelang atau tawar-menawar di pasar.",
+          "en": "You enjoy watching auctions or bargaining at the market."
+        },
+        "note": {
+          "id": "Pilihan ini mempelajari aturan main jual-beli hasil laut supaya harganya adil.",
+          "en": "This choice studies how seafood trading works so that prices are fair."
+        },
+        "calm": {
+          "id": "Tertarik pada lelang yang adil berarti kamu peduli pada aturan main yang melindungi semua pihak.",
+          "en": "Being drawn to fair auctions means you care about rules that protect everyone."
+        },
+        "icon": "scale",
+        "w": {
+          "analytical": 2,
+          "reflective": 2
+        },
+        "to": {
+          "majors": {
+            "agr_agrobisnis_perikanan": 3
+          }
+        }
+      },
+      {
+        "k": "F",
+        "t": {
+          "id": "Mencari pembeli udang jauh",
+          "en": "Finding distant shrimp buyers"
+        },
+        "full": {
+          "id": "Mencari pembeli udang dari kota lain dan pulau lain, lalu mengatur pengirimannya",
+          "en": "Find shrimp buyers in other towns and islands, then arrange the shipping"
+        },
+        "mean": {
+          "id": "Kamu senang membawa hasil laut desa ke pasar yang lebih luas.",
+          "en": "You enjoy taking the village's seafood to wider markets."
+        },
+        "ex": {
+          "id": "Kamu suka melacak paket kiriman sampai tiba di tujuan.",
+          "en": "You like tracking parcels until they arrive."
+        },
+        "note": {
+          "id": "Di sini tantangannya menjangkau pembeli yang jauh dan memastikan kirimannya sampai dengan baik.",
+          "en": "Here the challenge is reaching faraway buyers and making sure shipments arrive in good shape."
+        },
+        "calm": {
+          "id": "Ingin menjangkau pembeli jauh menandakan kamu berani berpikir luas.",
+          "en": "Wanting to reach faraway buyers shows you dare to think big."
+        },
+        "icon": "ship",
+        "w": {
+          "initiative": 2,
+          "communication": 2
+        },
+        "to": {
+          "majors": {
+            "agr_agrobisnis_perikanan": 3
+          }
+        }
+      },
+      {
+        "k": "G",
+        "t": {
+          "id": "Memilih tanaman yang cocok",
+          "en": "Choosing suitable crops"
+        },
+        "full": {
+          "id": "Memilih tanaman yang paling cocok dengan tanah dan cuaca desa sebelum usaha dimulai",
+          "en": "Choose the crops that best suit the village's soil and weather before starting"
+        },
+        "mean": {
+          "id": "Kamu lebih tertarik pada tanamannya sendiri dan cara merawatnya.",
+          "en": "You are more interested in the plants themselves and how to grow them."
+        },
+        "ex": {
+          "id": "Kamu suka bertanya tanaman apa yang cocok ditanam di rumah.",
+          "en": "You like asking which plants would grow well at home."
+        },
+        "note": {
+          "id": "Kartu ini lebih ke memilih tanaman yang cocok dengan tanah dan cuaca daripada urusan jualan.",
+          "en": "This card is more about choosing plants that suit the soil and weather than the selling side."
+        },
+        "calm": {
+          "id": "Memikirkan tanaman yang cocok sebelum mulai menunjukkan kamu suka membangun sesuatu dari dasar yang kuat.",
+          "en": "Thinking about the right plants before starting shows you like building on a strong base."
+        },
+        "icon": "sprout",
+        "w": {
+          "scientific": 2,
+          "analytical": 2
+        },
+        "to": {
+          "bidang": {
+            "P1": 2
+          }
+        }
+      },
+      {
+        "k": "H",
+        "t": {
+          "id": "Merancang merek usaha desa",
+          "en": "Creating the village brand"
+        },
+        "full": {
+          "id": "Merancang nama, kemasan, dan cerita usaha desa supaya mudah dikenal orang",
+          "en": "Create the name, packaging and story of the village business so people remember it"
+        },
+        "mean": {
+          "id": "Kamu senang membuat sebuah usaha punya wajah dan cerita yang menarik.",
+          "en": "You enjoy giving a business an appealing face and story."
+        },
+        "ex": {
+          "id": "Kamu suka memperhatikan kemasan jajanan yang menarik di warung.",
+          "en": "You like noticing eye-catching snack packaging at shops."
+        },
+        "note": {
+          "id": "Bedanya, pilihan ini memberi usaha desa nama, kemasan, dan cerita yang mudah diingat.",
+          "en": "The difference is that this choice gives the village business a name, packaging, and a memorable story."
+        },
+        "calm": {
+          "id": "Merancang nama dan kemasan berarti kamu pandai memberi wajah yang menarik pada sebuah usaha.",
+          "en": "Designing a name and packaging means you are good at giving a business an appealing face."
+        },
+        "icon": "tag",
+        "w": {
+          "creative": 2,
+          "communication": 2
+        },
+        "to": {
+          "bidang": {
+            "E2": 2
+          }
+        }
+      }
+    ]
+  }
+]

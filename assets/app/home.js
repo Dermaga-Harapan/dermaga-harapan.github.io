@@ -38,7 +38,7 @@
     if (run && run.order && run.order.length && !DH.result()) {
       const n = Object.keys(run.answers || {}).filter(k => run.order.includes(k)).length;
       el.hidden = false;
-      el.querySelector('[data-resume-text]').textContent = L(`Tes tersimpan: ${n} dari 30 jawaban. Lanjutkan dari soal terakhir.`, `Saved test: ${n} of 30 answers. Continue where you left off.`);
+      el.querySelector('[data-resume-text]').textContent = run.bank === 'v2' ? L(`Tes tersimpan: ${n} jawaban. Lanjutkan dari soal terakhir.`, `Saved test: ${n} answers. Continue where you left off.`) : L(`Tes tersimpan: ${n} dari 30 jawaban. Lanjutkan dari soal terakhir.`, `Saved test: ${n} of 30 answers. Continue where you left off.`);
     } else el.hidden = true;
   }
 
@@ -83,13 +83,15 @@
   function heroShip() {
     const hero = document.querySelector('.harbour'); if (!hero) return;
     const run = DH.run(), res = DH.LS.get('dh_result', null);
-    const n = res ? 30 : run && run.answers ? Object.keys(run.answers).length : 0;
+    /* bank v2 runs have their own length (21 to 26 questions), so they never say "of 30" */
+    const v2 = res ? res.bank === 'v2' : !!(run && run.bank === 'v2'), of = v2 ? '' : '/30';
+    const n = res ? (v2 && res.order ? res.order.length : 30) : run && run.answers ? Object.keys(run.answers).length : 0;
     if (!n) return;
     const note = hero.querySelector('.hero-notice'), sec = hero.querySelector('a.btn--secondary');
     [note, sec].forEach(el => { if (el) { el.removeAttribute('data-en'); delete el.dataset.id; } });
-    if (note) note.textContent = res ? L('30 lampu menyala di kapalmu. Pelayaranmu sudah merapat.', 'All 30 lamps are lit on your ship. Your voyage has docked.')
-      : L(`Kapalmu sudah menyalakan ${n} dari 30 lampu.`, `Your ship has lit ${n} of 30 lamps.`);
-    if (sec) { sec.href = res ? 'hasil.html' : 'tes.html?lanjut=1'; sec.textContent = res ? L('Lihat hasil pelayaranmu', 'See your voyage results') : L(`Lanjutkan pelayaran (${n}/30)`, `Continue the voyage (${n}/30)`); }
+    if (note) note.textContent = res ? L(`${n} lampu menyala di kapalmu. Pelayaranmu sudah merapat.`, `All ${n} lamps are lit on your ship. Your voyage has docked.`)
+      : v2 ? L(`Kapalmu sudah menyalakan ${n} lampu.`, `Your ship has lit ${n} lamps.`) : L(`Kapalmu sudah menyalakan ${n} dari 30 lampu.`, `Your ship has lit ${n} of 30 lamps.`);
+    if (sec) { sec.href = res ? 'hasil.html' : 'tes.html?lanjut=1'; sec.textContent = res ? L('Lihat hasil pelayaranmu', 'See your voyage results') : L(`Lanjutkan pelayaran (${n}${of})`, `Continue the voyage (${n}${of})`); }
   }
   function paint() { paintSamples(); paintMini(); resume(); heroShip(); }
   document.addEventListener('DOMContentLoaded', () => { paint(); form(); });
