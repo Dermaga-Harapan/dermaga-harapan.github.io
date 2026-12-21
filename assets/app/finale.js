@@ -49,9 +49,10 @@
       <div class="finale__night" aria-hidden="true"><h2>${L('Lenteramu sudah menyala.', 'Your lantern is lit.')}</h2><p>${L('Setiap jawabanmu tadi menambah terangnya.', 'Every answer you gave made it a little brighter.')}</p></div>
       <div class="finale__msg" aria-live="polite"><p class="finale__k">${L('Akhir pelayaran', 'End of the voyage')}</p>
         <h2>${L('Arahmu belum ditentukan.', 'Your direction is not decided yet.')}</h2>
-        <p>${L('Kamu yang menentukannya. Peta tadi baru titik awal; jalan di depanmu masih banyak, dan semuanya boleh kamu coba.', 'You decide it. The map was only a starting point; there are many roads ahead, and you are free to try them.')}</p></div>
+        <p>${L('Kamu yang menentukannya. Kampus-kampus di seberang teluk itu menunggu, dan jalan ke sana dimulai dari minat yang tadi kamu temukan.', 'You decide it. The campuses across the bay are waiting, and the road there starts with the interests you just found.')}</p></div>
       <div class="finale__dusk" aria-live="polite"><h2>${L('Terima kasih sudah berlayar bersama kami.', 'Thank you for sailing with us.')}</h2>
         <p>${L('Bawa petamu dan jaga lenteramu tetap menyala. Kapan pun kamu ingin menengok lagi, dermaga ini selalu terbuka.', 'Take your map and keep your lantern lit. Whenever you want to look again, this harbour is always open.')}</p></div>
+      <p class="finale__credit">${L('Gedung rektorat UI, UGM, UB, Unpad, UNM dan IPB digambar ulang secara sederhana sebagai ilustrasi. Dermaga Harapan tidak berafiliasi dengan kampus-kampus ini.', 'The rectorates of UI, UGM, UB, Unpad, UNM and IPB are redrawn in simple form as an illustration. Dermaga Harapan is not affiliated with these universities.')}</p>
       <p class="finale__hint" aria-hidden="true"><span>${L('Ketuk layar untuk melanjutkan', 'Tap anywhere to continue')}</span></p>
       <button type="button" class="finale__close" aria-label="${L('Tutup dan kembali ke hasil', 'Close and return to the results')}">×</button>
       <div class="finale__land" aria-hidden="true"></div>

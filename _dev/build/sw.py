@@ -1,7 +1,7 @@
 """Writes sw.js: the list of files to keep on the device, and a cache name that changes with them."""
 import os, sys, hashlib
 ROOT = sys.argv[1]
-SKIP_DIRS = {'_dev', '.claude', '.taste-skill', 'shots', 'node_modules'}
+SKIP_DIRS = {'_dev', '.claude', '.taste-skill', 'shots', 'node_modules', 'research_notes', 'reports'}
 SKIP_EXT = {'.md', '.mjs', '.py', '.sh', '.json'}
 files = []
 for d, dirs, fs in os.walk(ROOT):
