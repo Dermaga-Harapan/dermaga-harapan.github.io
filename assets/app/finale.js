@@ -1,11 +1,12 @@
-/* Dermaga Harapan: the end of the voyage. After the last results card the student can close the trip:
-   a full-screen scene opens on a hilltop at night, one lantern lit (assets/app/finale-scene.js, or drawn stills
-   where 3D cannot run), Dema beside them. Each tap moves on to the next scene of one continuous shot:
-   day breaks over an open world; then the sun goes down over the bay and the goodbye shows; then we look up
-   into the evening sky and back down onto the home page's own harbour, settling on its opening frame.
-   The home page then opens on that same picture and moment, so the trip loops back to where it began. */
+/* Dermaga Harapan: the arrival cinematic. It plays over the results page as soon as the test is finished,
+   before the first story slide (Kilas 1), and can be replayed from the end of the full results.
+   A short black opening line, then five scenes aboard the ship, one tap each (assets/app/finale-scene.js,
+   or a drawn still where 3D cannot run): the cabin at night, the foot of the stairs, sunrise on deck,
+   the walk to the bow, and the harbour of Dermaga Harapan. The last tap looks up into the morning sky,
+   which turns into the colour of the page underneath, and the cinematic lifts away. */
 (() => {
   const L = (i, e) => (window.DH && DH.lang === 'en' ? e : i);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const capable = () => {
     if (new URL(location.href).searchParams.get('3d') === '1') return true;
     const c = navigator.connection || {};
@@ -16,105 +17,107 @@
     try { const t = document.createElement('canvas'); if (!(t.getContext('webgl2') || t.getContext('webgl'))) return false; } catch { return false; }
     return true;
   };
-  /* the drawn still: the same island, used without WebGL */
-  /* the drawn stills, used without WebGL: the lantern at night, then the open world by day */
-  const STILL = `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" focusable="false">
-    <rect width="320" height="180" fill="#0d0a08"/><circle cx="214" cy="84" r="70" fill="#2a1a0c"/><circle cx="214" cy="84" r="40" fill="#4a2e10"/><circle cx="214" cy="84" r="18" fill="#a8721f"/>
-    <path d="M196 160 V44 Q196 28 214 28 Q230 28 230 44 V60" stroke="#8a6230" stroke-width="2" fill="none"/><rect x="224" y="62" width="12" height="20" rx="2" fill="#ffe2a0"/><path d="M221 62 L230 55 L239 62Z" fill="#8a6230"/>
-    <path d="M0 140 Q80 126 160 134 T320 130 V180 H0Z" fill="#241608"/><g fill="#7a5420"><path d="M60 150 l4 -22 l3 22z M90 146 l3 -18 l4 18z M250 148 l3 -20 l3 20z M280 150 l4 -24 l3 24z M170 152 l3 -16 l3 16z M120 156 l3 -20 l3 20z"/></g>
-    <ellipse cx="150" cy="150" rx="16" ry="8" fill="#5a4630"/><ellipse cx="276" cy="160" rx="22" ry="10" fill="#5a4630"/><path d="M200 156 h56 l-6 10 h-50z" fill="#f3d9a0"/>
-    <g fill="#ffcc66"><circle cx="190" cy="70" r="1.4"/><circle cx="246" cy="96" r="1.4"/><circle cx="252" cy="62" r="1.2"/><circle cx="182" cy="104" r="1.2"/><circle cx="262" cy="80" r="1"/></g></svg>`;
-  const STILL_DAY = `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" focusable="false">
-    <rect width="320" height="180" fill="#7fb6e4"/><rect y="60" width="320" height="40" fill="#a9cdea"/><circle cx="130" cy="40" r="12" fill="#fff6dc"/>
-    <path d="M0 86 L40 60 80 76 120 52 160 70 210 46 260 66 320 50 V100 H0Z" fill="#c8d8e6"/><path d="M28 64 L40 60 50 66Z M112 56 L120 52 128 57Z M202 50 L210 46 218 51Z" fill="#fff"/>
-    <rect y="98" width="320" height="40" fill="#2f97ba"/><path d="M0 100 Q30 76 70 90 L90 116 0 120Z" fill="#4f8a3a"/><path d="M220 112 Q250 70 320 74 V116Z" fill="#5a9440"/>
-    <g fill="#f3ecdc"><rect x="248" y="84" width="6" height="7"/><rect x="258" y="80" width="6" height="8"/><rect x="268" y="86" width="6" height="6"/><rect x="280" y="78" width="6" height="8"/><rect x="292" y="84" width="6" height="7"/><rect x="304" y="80" width="6" height="7"/></g>
-    <g fill="#fff"><path d="M120 120 l8 -14 v14z"/><path d="M170 116 l6 -12 v12z"/><path d="M200 126 l7 -13 v13z"/></g><path d="M96 118 h40 l-6 6 h-28z" fill="#e8dcc6"/>
-    <path d="M0 180 V140 Q120 118 320 150 V180Z" fill="#6aa83c"/><path d="M60 180 Q100 160 150 156 Q190 152 230 160" stroke="#efe6d2" stroke-width="4" fill="none"/>
-    <path d="M118 148 V124" stroke="#6b4a2a" stroke-width="5"/><circle cx="118" cy="112" r="24" fill="#5f9a34"/><circle cx="102" cy="122" r="13" fill="#6fae3e"/><circle cx="134" cy="104" r="12" fill="#86b23e"/>
-    <g fill="#e07a4a"><circle cx="160" cy="156" r="2"/><circle cx="180" cy="154" r="2"/><circle cx="96" cy="166" r="2"/></g><path d="M170 60 l5 -7 l5 7 l-5 7z" fill="#f08a4b"/></svg>`;
+  /* the drawn still, used without WebGL: one horizon whose sky changes with each scene */
+  const STILL = `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" focusable="false">
+    <circle class="fs-sun" cx="236" cy="104" r="9" fill="#ffe7b0"/>
+    <path class="fs-coast" d="M60 112 L96 96 120 102 150 84 182 98 214 92 260 112Z" fill="#4c6a5a"/>
+    <rect class="fs-sea" y="110" width="320" height="70"/>
+    <path d="M0 180 V150 Q160 132 320 150 V180Z" fill="#3a2618"/><path d="M0 150 Q160 132 320 150" stroke="#6b4a2e" stroke-width="4" fill="none"/>
+    <path d="M-10 14 Q80 52 160 30 T330 18" stroke="#2a1b12" stroke-width="1" fill="none" opacity=".7"/>
+    <g fill="#ffd27a"><circle cx="20" cy="24" r="1.8"/><circle cx="60" cy="36" r="1.8"/><circle cx="100" cy="40" r="1.8"/><circle cx="140" cy="34" r="1.8"/><circle cx="180" cy="28" r="1.8"/><circle cx="220" cy="25" r="1.8"/><circle cx="260" cy="22" r="1.8"/><circle cx="300" cy="20" r="1.8"/>
+    <circle cx="40" cy="146" r="1.6"/><circle cx="80" cy="141" r="1.6"/><circle cx="120" cy="139" r="1.6"/><circle cx="200" cy="139" r="1.6"/><circle cx="240" cy="141" r="1.6"/><circle cx="280" cy="146" r="1.6"/></g></svg>`;
+  /* how long each walk takes in the 3D scene (finale-scene.js PATHS), so the words come in as it arrives */
+  const WALK = [0, 4.6, 5.6, 5.6, 7.5];
 
   let busy = false;
   window.DH = window.DH || {};
-  DH.finale = () => {
+  DH.finale = (opts = {}) => {
     if (busy) return; busy = true;
+    const done = typeof opts.onDone === 'function' ? opts.onDone : () => {};
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'off';
     const back = document.activeElement;
+    const name = String(opts.name || '').trim();
+    const lines = [
+      [L('Semua pulau sudah kamu singgahi.', 'You have called at every island.'), ''],
+      [name ? L(`${esc(name)}, kita sebentar lagi sampai.`, `${esc(name)}, we are almost there.`) : L('Kita sebentar lagi sampai.', 'We are almost there.'), L('Bersiaplah.', 'Get ready.')],
+      [L('Terima kasih sudah berlayar bersama kami.', 'Thank you for sailing with us.'), L('Semoga pelayaran ini berkesan untukmu.', 'We hope this voyage stays with you.')],
+      [L('Matahari mulai terbit.', 'The sun is rising.'), L('Mimpi dan asamu kini mulai terlihat jelas.', 'Your dreams and hopes are coming clearly into view.')],
+      [L('Melangkahlah.', 'Step forward.'), L('Sambut masa depanmu dengan percaya diri.', 'Meet your future with confidence.')],
+      [L('Kita sudah tiba di Dermaga Harapan.', 'We have arrived at Dermaga Harapan.'), L('Buka dan baca hasilmu.', 'Open and read your results.')]
+    ];
     const el = document.createElement('div');
-    el.className = 'finale'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', L('Penutup pelayaran', 'The end of the voyage')); el.tabIndex = -1;
+    el.className = 'finale'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', L('Tiba di Dermaga Harapan', 'Arriving at Dermaga Harapan')); el.tabIndex = -1;
+    el.dataset.s = '0';
     el.innerHTML = `<canvas class="finale__gl" aria-hidden="true"></canvas>
-      <div class="finale__still" aria-hidden="true">${STILL}<div class="finale__day">${STILL_DAY}</div></div>
+      <div class="finale__still" aria-hidden="true">${STILL}</div>
       <div class="finale__shade" aria-hidden="true"></div>
-      <div class="finale__dema" aria-hidden="true"><span class="finale__say">${L('Kita sudah sampai!', 'We made it!')}</span>${DH.camar ? DH.camar('') : ''}</div>
-      <div class="finale__night" aria-hidden="true"><h2>${L('Lenteramu sudah menyala.', 'Your lantern is lit.')}</h2><p>${L('Setiap jawabanmu tadi menambah terangnya.', 'Every answer you gave made it a little brighter.')}</p></div>
-      <div class="finale__msg" aria-live="polite"><p class="finale__k">${L('Akhir pelayaran', 'End of the voyage')}</p>
-        <h2>${L('Arahmu belum ditentukan.', 'Your direction is not decided yet.')}</h2>
-        <p>${L('Kamu yang menentukannya. Kampus-kampus di seberang teluk itu menunggu, dan jalan ke sana dimulai dari minat yang tadi kamu temukan.', 'You decide it. The campuses across the bay are waiting, and the road there starts with the interests you just found.')}</p></div>
-      <div class="finale__dusk" aria-live="polite"><h2>${L('Terima kasih sudah berlayar bersama kami.', 'Thank you for sailing with us.')}</h2>
-        <p>${L('Bawa petamu dan jaga lenteramu tetap menyala. Kapan pun kamu ingin menengok lagi, dermaga ini selalu terbuka.', 'Take your map and keep your lantern lit. Whenever you want to look again, this harbour is always open.')}</p></div>
+      <div class="finale__lines" aria-live="polite">${lines.map(([h, p], i) => `<div class="finale__line${i ? '' : ' finale__line--open'}" data-line="${i}">${i ? `<h2>${h}</h2>` : `<p class="finale__open">${h}</p>`}${p ? `<p>${p}</p>` : ''}</div>`).join('')}</div>
       <p class="finale__hint" aria-hidden="true"><span>${L('Ketuk layar untuk melanjutkan', 'Tap anywhere to continue')}</span></p>
-      <button type="button" class="finale__close" aria-label="${L('Tutup dan kembali ke hasil', 'Close and return to the results')}">×</button>
-      <div class="finale__land" aria-hidden="true"></div>
-      <div class="finale__veil" aria-hidden="true"></div>`;
+      <button type="button" class="finale__skip">${L('Lewati', 'Skip')}</button>
+      <div class="finale__land" aria-hidden="true"></div>`;
+    /* the colour the sky turns into: the page underneath, the first story slide when it is there */
+    const under = document.querySelector('.story') || document.body;
+    let land = getComputedStyle(under).backgroundColor;
+    if (!land || land === 'rgba(0, 0, 0, 0)') land = getComputedStyle(document.documentElement).backgroundColor || '#7cc6ff';
+    el.style.setProperty('--land', land);
     document.body.append(el);
-    const fit = () => el.querySelectorAll('.finale__still svg').forEach(v => v.setAttribute('preserveAspectRatio', innerWidth / innerHeight < 1 ? 'xMaxYMid slice' : 'xMidYMid slice'));
-    fit(); addEventListener('resize', fit);
     document.documentElement.classList.add('finale-open');
     const hint = el.querySelector('.finale__hint span');
-    const dema = el.querySelector('.dh-camar');
-    let scene = null, stage = 0;
-    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-in')));
+    let scene = null, ready = false, stage = 0, moving = true, ended = false;
+    const show = i => { el.querySelectorAll('[data-line]').forEach(n => n.classList.toggle('is-on', +n.dataset.line === i)); };
+    requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add('is-in'); show(0); }));
     el.focus({ preventScroll: true });
 
-    if (capable()) {
+    /* the opening line holds on black until the scene is ready and at least a moment has passed */
+    const opened = new Promise(r => setTimeout(r, reduced ? 600 : 2600));
+    const loaded = new Promise(r => {
+      if (!capable()) { el.classList.add('is-still'); return r(); }
       import(new URL('assets/app/finale-scene.js', document.baseURI).href)
         .then(m => m.start(el.querySelector('canvas'), { reduced }))
-        .then(api => { scene = api; if (busy) el.classList.add('is-3d'); else api.stop(); })
-        .catch(e => { console.warn('finale:', e); el.classList.add('is-still'); });
-    } else el.classList.add('is-still');
+        .then(api => { if (!busy) { api.stop(); return r(); } scene = api; el.classList.add('is-3d'); r(); })
+        .catch(e => { console.warn('finale:', e); el.classList.add('is-still'); r(); });
+    });
+    Promise.all([opened, loaded]).then(() => {
+      if (ended) return;
+      ready = true; el.classList.add('is-ready'); el.dataset.s = '1'; show(-1);
+      setTimeout(() => { show(1); moving = false; el.classList.add('is-hint'); }, reduced ? 0 : 1400);
+    });
 
-    const close = () => {
-      if (stage >= 3) return;
-      busy = false; if (scene) scene.stop();
-      el.classList.remove('is-in'); document.documentElement.classList.remove('finale-open');
+    const finish = (quick = false) => {
+      if (ended) return; ended = true; busy = false;
       document.removeEventListener('keydown', onKey);
-      setTimeout(() => el.remove(), 500); if (back && back.focus) back.focus({ preventScroll: true });
+      el.classList.add('is-land');
+      setTimeout(() => {
+        if (scene) scene.stop();
+        done();
+        el.classList.add('is-out'); document.documentElement.classList.remove('finale-open');
+        setTimeout(() => el.remove(), 700);
+        const h = document.querySelector('.story h2, main h1, main h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } else if (back && back.focus) back.focus({ preventScroll: true });
+      }, quick ? 450 : 1000);
     };
     const next = () => {
-      if (stage === 0) {
-        stage = 1; el.classList.add('is-msg');
-        if (scene) scene.reveal();
-        if (dema) setTimeout(() => dema.classList.add('dh-wave'), reduced ? 0 : 2600);
-      } else if (stage === 1) {
-        stage = 2; el.classList.add('is-dusk');
-        if (scene) scene.dusk();
-        hint.textContent = L('Ketuk sekali lagi untuk kembali ke dermaga', 'Tap once more to sail back to the harbour');
-      } else if (stage === 2) {
-        stage = 3; el.classList.add('is-pan');
-        const go = t => {
-          try { sessionStorage.setItem('dh_loop', '1'); if (t != null) sessionStorage.setItem('dh_loop_t', String(t)); } catch (e) { /* private mode */ }
-          location.href = 'index.html';
-        };
-        if (scene && !reduced) {
-          /* 3D: we look up into the evening sky, the harbour takes the hill's place, and we look down onto the home page's own frame */
-          scene.pan().then(() => {
-            el.classList.add('is-land');
-            setTimeout(() => { const t = scene.harbourTime(); go(t == null ? null : t + 0.5); }, 750);
-          });
-        } else {
-          /* the drawn still, or reduced motion: slide and dissolve into the home page's poster */
-          setTimeout(() => el.classList.add('is-veil'), reduced ? 0 : 1600);
-          setTimeout(() => go(null), reduced ? 300 : 3200);
-        }
+      if (!ready || moving || ended) return;
+      if (stage < 4) {
+        const to = ++stage; moving = true; el.classList.remove('is-hint'); show(-1); el.dataset.s = String(to + 1);
+        const walk = scene ? scene.go(to + 0) : new Promise(r => setTimeout(r, reduced ? 0 : 1600));
+        const T = scene && !reduced ? WALK[to] * 1000 : (reduced ? 0 : 1400);
+        setTimeout(() => { if (!ended) show(to + 1); }, T * 0.62);
+        walk.then(() => setTimeout(() => {
+          if (ended) return; show(to + 1); moving = false; el.classList.add('is-hint');
+          if (to === 4) hint.textContent = L('Ketuk untuk membuka hasilmu', 'Tap to open your results');
+        }, reduced ? 0 : 500));
+      } else {
+        moving = true; el.classList.remove('is-hint'); show(-1); el.classList.add('is-rise');
+        (scene && !reduced ? scene.rise() : new Promise(r => setTimeout(r, reduced ? 0 : 900))).then(() => finish());
       }
     };
-    el.addEventListener('click', e => { if (e.target.closest('.finale__close')) return close(); next(); });
+    el.addEventListener('click', e => { if (e.target.closest('.finale__skip')) return finish(true); next(); });
     const onKey = e => {
-      if (e.key === 'Escape') { e.preventDefault(); close(); }
-      else if ((e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') && !e.target.closest('.finale__close')) { e.preventDefault(); next(); }
-      else if (e.key === 'Tab') { e.preventDefault(); el.querySelector('.finale__close').focus(); }
+      if (e.key === 'Escape') { e.preventDefault(); finish(true); }
+      else if ((e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') && !e.target.closest('.finale__skip')) { e.preventDefault(); next(); }
+      else if (e.key === 'Tab') { e.preventDefault(); el.querySelector('.finale__skip').focus(); }
     };
     document.addEventListener('keydown', onKey);
   };
-  document.addEventListener('click', e => { const b = e.target.closest('[data-finale]'); if (b) { e.preventDefault(); DH.finale(); } });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-finale]'); if (b) { e.preventDefault(); DH.finale({ name: b.dataset.name || '' }); } });
 })();

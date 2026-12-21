@@ -306,7 +306,7 @@
     const stage = DH.stageOf(pos);
     root.innerHTML = `
       ${voyage(run, pos)}
-      ${enough ? `<div class="enough"><span class="enough__ic">${icon('sparkles')}</span><p>${L('Kecukupan informasi telah tercapai: polamu sudah cukup jelas. Kamu boleh lanjut sampai 30 soal, atau langsung buka peti hasilmu.', 'There is enough information: your pattern is clear. Carry on to 30 questions, or open your results chest now.')}</p><button class="btn btn--secondary" type="button" data-finish>${L('Lihat Hasil Sekarang (Informasi Cukup)', 'See results now (enough information)')}</button></div>` : ''}
+      ${enough ? `<div class="enough"><span class="enough__ic">${icon('sparkles')}</span><p>${L('Kecukupan informasi telah tercapai: polamu sudah cukup jelas. Kamu boleh lanjut sampai 30 soal, atau langsung lihat hasilmu.', 'There is enough information: your pattern is clear. Carry on to 30 questions, or see your results now.')}</p><button class="btn btn--secondary" type="button" data-finish>${L('Lihat Hasil Sekarang (Informasi Cukup)', 'See results now (enough information)')}</button></div>` : ''}
       <article class="qcard game${sailIn ? ' is-sail' : ''}" aria-labelledby="qtext">
         <div class="qcard__top">
           <div class="qcard__ch"><b>${L('BAB', 'CHAPTER')} 0${q.ch} · ${esc(t(DH.CH_SHORT[q.ch]))}</b><span>${esc(sentence(t(ch.title)))}</span></div>
@@ -492,8 +492,8 @@
       DH.registerCert(res.cert, { name: bio.name, school: bio.school, grade: bio.grade, arch: res.brief.badge || res.brief.dna, at: res.at });
     } catch (e) { console.warn(e); }
     LS.set('dh_result', res); LS.del('dh_run');
-    DH.toast(L('Asesmen selesai. Peti hasilmu siap dibuka.', 'Assessment complete. Your results chest is ready.'), 'ok');
-    setTimeout(() => location.href = 'hasil.html?kilas=1&peti=1', 600);
+    DH.toast(L('Asesmen selesai. Kapalmu hampir tiba.', 'Assessment complete. Your ship is almost in.'), 'ok');
+    setTimeout(() => location.href = 'hasil.html?kilas=1&tiba=1', 600);
   }
 
   function render() { view === 'guide' ? guide() : quiz(); }

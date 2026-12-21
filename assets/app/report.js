@@ -1,4 +1,4 @@
-/* Dermaga Harapan: results. The chest, the five-slide story (Kilas Cerita), the student's own
+/* Dermaga Harapan: results. The arrival cinematic (finale.js), the five-slide story (Kilas Cerita), the student's own
    summary, the full report in five cards, the downloads (infographic, certificate, PDF) and the
    accuracy rating. Every finding, label and recommendation here comes from the app's own engine
    (window.DHE: calculateAssessmentResult, the navigation badges, the majors catalogue, the target
@@ -24,7 +24,9 @@
     if (!R) { location.replace('index.html#mulai'); return; }
   }
   const P = DH.compute(R);
-  let view = url.searchParams.get('peti') ? 'chest' : url.searchParams.get('kilas') ? 'story' : 'report';
+  /* straight from the test (tiba=1; peti=1 from older links): the arrival cinematic plays, then Kilas 1 */
+  const arrive = !!(url.searchParams.get('tiba') || url.searchParams.get('peti'));
+  let view = arrive || url.searchParams.get('kilas') ? 'story' : 'report';
   let slide = 0, card = 0, clScope = 'all', clPick = null, catCat = 'all', catSort = 'match', mode = LS.get('dh_mode', 'tab'), careerTab = 0, targetSrc = 'self', target = null, talkTo = 'parent', catFilter = 'all', badgePick = null;
   const subTab = [0, 0, 0];
 
@@ -83,6 +85,7 @@
     let body = '';
     if (s === 0) body = `<p class="eyebrow">${L('Kilas 1', 'Snapshot 1')}</p><h2>${L(`Hai ${esc(name)}, ini gaya pikirmu`, `Hi ${esc(name)}, this is how you think`)}</h2>
       <p class="big">${mk(esc(X(dna[0], 'name')))}</p><p class="story__lead">${esc(X(dna[0], 'description'))}</p>
+      ${badge ? `<p class="story__badge"><span aria-hidden="true">${esc(badge.icon)}</span><span class="story__badge-t">${L('Lencana pelayaranmu', 'Your voyage badge')}: <b>${esc(X(badge, 'title'))}</b></span></p>` : ''}
       <div class="story__grid">${dna.slice(1, 4).map((a, i) => `<div class="scard"><span class="n">${L('Pendukung', 'Supporting')} ${n2(i + 1)}</span><h3>${esc(X(a, 'name'))}</h3><p>${esc(X(a, 'description'))}</p></div>`).join('')}</div>`;
     if (s === 1) body = `<p class="eyebrow">${L('Kilas 2', 'Snapshot 2')}</p><h2>${L('3 kebiasaan terkuatmu', 'Your 3 strongest habits')}</h2>
       <div class="story__grid">${top.slice(0, 3).map((a, i) => `<div class="scard"><span class="n">${n2(i + 1)}</span><h3>${esc(X(a.ev, 'everydayName'))}</h3><p>${esc(X(a.ev, 'dailyHabit'))}</p></div>`).join('')}</div>`;
@@ -110,7 +113,7 @@
     root.innerHTML = `<section class="story story--${SLIDE_BG[s]}" aria-roledescription="${L('cerita', 'story')}" aria-label="${L('Kilas Cerita', 'Story snapshots')}">
       <div class="wrap"><div class="story__segs" aria-hidden="true">${segs}</div>
         <div class="story__meta"><span class="t-label">${L(`Kilas ${s + 1} dari 5`, `Snapshot ${s + 1} of 5`)} · ${esc(SLIDES()[s])}</span>
-        <div class="btn-row" style="margin:0;align-items:center">${langSwitch()}<button class="link" type="button" data-to-report>${L('Lewati ke hasil lengkap', 'Skip to the full results')}</button></div></div></div>
+        <div class="btn-row" style="margin:0;align-items:center"><button class="link" type="button" data-to-report>${L('Lewati ke hasil lengkap', 'Skip to the full results')}</button></div></div></div>
       <div class="wrap story__slide" aria-live="polite">${body}</div>
       <div class="wrap story__nav"><button class="btn btn--secondary" type="button" data-prev ${s === 0 ? 'disabled' : ''}>← ${L('Sebelumnya', 'Previous')}</button><button class="btn btn--primary" type="button" data-next>${s === 4 ? L('Buka hasil lengkap', 'Open the full results') : L('Lanjut', 'Next')}${arrow}</button></div>
     </section>`;
@@ -231,7 +234,7 @@
     const cards = [c1, c2, c3, c4, c5];
     const foot = `<nav class="cardfoot" aria-label="${L('Pindah kartu', 'Move between cards')}">${card > 0 ? `<button class="btn btn--secondary" type="button" data-card="${card - 1}">← ${esc(CARDS()[card - 1][0])}</button>` : '<span></span>'}${card < 4 ? `<button class="btn btn--primary" type="button" data-card="${card + 1}" data-scrolltop>${L(`Lanjut ke Kartu ${card + 2}`, `On to card ${card + 2}`)}: ${esc(CARDS()[card + 1][0])}${arrow}</button>` : `<button class="btn btn--secondary" type="button" data-mode="all">${L('Lihat semua kartu sekaligus', 'See every card at once')}</button>`}</nav>`;
     /* after the last card: close the voyage (assets/app/finale.js) */
-    const finaleCta = DH.finale ? `<div class="finale-cta">${DH.camar ? DH.camar('dh-wave') : ''}<div><p class="t-label">${L('Pelabuhan terakhir', 'The last port')}</p><h3>${L('Semua pulau sudah kamu jelajahi.', 'You have explored every island.')}</h3><p>${L('Tutup pelayaran ini bersama Dema, lalu kembali ke dermaga.', 'Close the voyage with Dema, then sail back to the harbour.')}</p></div><button class="btn btn--primary" type="button" data-finale>${L('Akhiri pelayaran', 'End the voyage')}${arrow}</button></div>` : '';
+    const finaleCta = DH.finale ? `<div class="finale-cta">${DH.camar ? DH.camar('dh-wave') : ''}<div><p class="t-label">${L('Pelabuhan terakhir', 'The last port')}</p><h3>${L('Ingin melihat kedatanganmu lagi?', 'Want to see your arrival again?')}</h3><p>${L('Putar ulang perjalanan dari kabin kapal sampai ke Dermaga Harapan.', 'Replay the trip from the ship\'s cabin to Dermaga Harapan.')}</p></div><button class="btn btn--primary" type="button" data-finale data-name="${esc(name)}">${L('Putar ulang sinematik', 'Replay the cinematic')}${arrow}</button></div>` : '';
     const body = mode === 'tab' ? `<section class="rcard" data-ch="${card + 1}" id="card-${card}" role="tabpanel" aria-labelledby="rh-${card}">${isle(card)}${cards[card]()}${card === 4 ? finaleCta : ''}${foot}</section>`
       : cards.map((f, i) => `<section class="rcard" data-ch="${i + 1}" id="card-${i}" aria-labelledby="rh-${i}">${isle(i)}${f()}${i === 4 ? finaleCta : ''}</section>`).join('');
     const bar = `<nav class="chapbar" data-ch="${card + 1}" aria-label="${L('Penanda bab', 'Chapter marker')}"><div class="wrap chapbar__in"><p class="chapbar__now"><span class="chapbar__n mono" data-chapbar-n>${card + 1}/5</span><b data-chapbar-t>${esc(ISLES()[card][0])}</b><span class="chapbar__sub" data-chapbar-s>${esc(CARDS()[card][1])}</span></p>
@@ -849,56 +852,6 @@
           <button class="btn btn--secondary" type="button" data-dl="all">${L('Unduh Semua sebagai PDF', 'Download everything as PDF')}</button></div></div>`;
   }
 
-  /* ---------------- the chest: the end of the voyage ---------------- */
-  function chest() {
-    root.innerHTML = `<section class="chest" aria-labelledby="chest-h">
-      <div class="chest__sky" aria-hidden="true"></div>
-      <div class="chest__rays" aria-hidden="true"></div>
-      <div class="chest__lh" aria-hidden="true"><span class="chest__beam"></span><svg viewBox="0 0 60 160"><path d="M18 150 22 40h16l4 110z" fill="#1c3049"/><path d="M20.5 96h19l.6 14H19.9zM21.6 62h16.8l.5 12H21.1z" fill="#2b4664"/><rect x="21" y="26" width="18" height="14" rx="2" fill="#ffd48a"/><path d="M17 27 30 12l13 15z" fill="#1c3049"/><rect x="6" y="148" width="48" height="12" rx="2" fill="#1c3049"/></svg></div>
-      <div class="chest__sea" aria-hidden="true"><i></i><i></i></div>
-      <div class="wrap chest__inner">
-        <p class="eyebrow">${L(`${R.order.length} lampu menyala · tiba di Pelabuhan Tujuan`, `${R.order.length} lamps lit · arrived at the destination port`)}</p>
-        <h1 id="chest-h">${L('Kapalmu sudah merapat.', 'Your ship has docked.')}</h1>
-        <p class="chest__lead">${L('Di dalam peti ini ada lencana pelayaranmu dan gaya pikir yang paling sering muncul dari pilihanmu.', 'Inside this chest are your voyage badge and the thinking style that showed up most in your choices.')}</p>
-        <div class="chest__stage" data-stage>
-          <button type="button" class="chest__box" data-open aria-label="${L('Buka peti hasil', 'Open the results chest')}">
-            <svg viewBox="0 0 200 150" aria-hidden="true"><g class="chest__lid"><path d="M20 62 Q100 0 180 62 Z" fill="#ff8a3d" stroke="#1d2340" stroke-width="5"/><rect x="20" y="56" width="160" height="12" fill="#ffd23f" stroke="#1d2340" stroke-width="3"/></g><rect x="20" y="66" width="160" height="72" rx="8" fill="#e8582f" stroke="#1d2340" stroke-width="5"/><rect x="20" y="92" width="160" height="10" fill="#ffd23f"/><rect x="88" y="80" width="24" height="30" rx="4" fill="#ffd23f" stroke="#1d2340" stroke-width="4"/></svg>
-            <span class="chest__glow"></span>
-          </button>
-          <p class="chest__tap">${L('Ketuk peti untuk membuka', 'Tap the chest to open it')}</p>
-        </div>
-        <article class="archcard" data-card hidden aria-live="polite">
-          ${badge ? `<span class="archcard__mark" aria-hidden="true">${esc(badge.icon)}</span><p class="t-label">${L('Lencana pelayaranmu', 'Your voyage badge')}</p><h2>${esc(X(badge, 'title'))}</h2>` : `<h2>${esc(X(dna[0], 'name'))}</h2>`}
-          <p>${L('Gaya pikir utamamu', 'Your main thinking style')}: <b>${esc(X(dna[0], 'name'))}</b>. ${esc(X(dna[0], 'description'))}</p>
-          <ol>${top.slice(0, 3).map(a => `<li>${esc(X(a.ev, 'everydayName'))}</li>`).join('')}</ol>
-          ${window.DHMap && R.order && R.order.length ? `<div class="archcard__route"><p class="t-label">${L('Rute pelayaranmu', 'Your voyage route')}</p><canvas data-route aria-hidden="true"></canvas></div>` : ''}
-          <div class="btn-row"><button class="btn btn--primary" type="button" data-to-story>${L('Lihat Kilas Cerita', 'See the story')}${arrow}</button><button class="btn btn--secondary" type="button" data-share>${L('Bagikan kartu', 'Share the card')}</button></div>
-          <p class="t-small" data-share-st role="status"></p>
-        </article>
-      </div></section>`;
-    const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const open = () => {
-      DH.sfx('big');
-      const sec = root.querySelector('.chest'), box = root.querySelector('[data-open]').getBoundingClientRect(), sr = sec.getBoundingClientRect();
-      sec.classList.add('is-open');
-      if (window.DHSparks) DHSparks.burst(sec, { kind: 'chest', x: box.left - sr.left + box.width / 2, y: box.top - sr.top + box.height * 0.42 });
-      setTimeout(() => { const rc = root.querySelector('[data-route]'); if (!rc) return; const d = Math.min(2, devicePixelRatio || 1); rc.width = rc.clientWidth * d; rc.height = rc.clientHeight * d; DHMap.still(rc, DHMap.stateOf(R.order, R.answers, 0), d); }, rm ? 10 : 950);
-      setTimeout(() => { root.querySelector('[data-stage]').hidden = true; const c = root.querySelector('[data-card]'); c.hidden = false; c.querySelector('h2').setAttribute('tabindex', '-1'); c.querySelector('h2').focus(); }, rm ? 0 : 900);
-    };
-    root.querySelector('[data-open]').onclick = open;
-    root.querySelector('[data-to-story]').onclick = () => { view = 'story'; slide = 0; history.replaceState(null, '', location.pathname + (sampleId ? `?profil=${sampleId}&kilas=1` : '?kilas=1')); render(); window.scrollTo(0, 0); };
-    root.querySelector('[data-share]').onclick = async () => {
-      const st = root.querySelector('[data-share-st]'); st.textContent = L('Menyiapkan kartu...', 'Preparing the card...');
-      try {
-        const c = await infographic(); const blob = await new Promise(r => c.toBlob(r, 'image/png'));
-        const file = new File([blob], `dermaga-harapan-${slug}.png`, { type: 'image/png' });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Dermaga Harapan', text: badge ? L(`Lencanaku: ${badge.title_id}`, `My badge: ${badge.title_en}`) : 'Dermaga Harapan' }); st.textContent = ''; }
-        else { DH.download(blob, file.name); st.textContent = L('Kartu terunduh. Bagikan dari galeri atau file-mu.', 'Card downloaded. Share it from your gallery or files.'); }
-      } catch (e) { st.textContent = e && e.name === 'AbortError' ? '' : L('Gagal menyiapkan kartu. Coba lagi.', 'Could not prepare the card. Try again.'); }
-    };
-    root.querySelector('[data-open]').focus();
-  }
-
   function wireCommon() {
     root.querySelectorAll('[data-dl]').forEach(b => b.onclick = () => doDownload(b.dataset.dl, b));
     root.querySelectorAll('[data-link]').forEach(b => b.onclick = linkDialog);
@@ -911,7 +864,13 @@
   /* "Ulangi Tes": keep the profile, clear the run and the result, go to the guide */
   document.addEventListener('click', e => { const a = e.target.closest('[data-retake]'); if (!a) return; if (!sample) { LS.del('dh_run'); LS.del('dh_result'); } if (!DH.bio()) { e.preventDefault(); location.href = 'index.html#mulai'; } });
 
-  function render() { view === 'chest' ? chest() : view === 'story' ? story() : report(); }
-  document.addEventListener('DOMContentLoaded', render);
+  function render() { view === 'story' ? story() : report(); }
+  document.addEventListener('DOMContentLoaded', () => {
+    render();
+    if (arrive) {
+      if (DH.finale) DH.finale({ name });
+      history.replaceState(null, '', location.pathname + (sampleId ? `?profil=${sampleId}&kilas=1` : '?kilas=1'));
+    }
+  });
   document.addEventListener('dh:lang', render);
 })();
