@@ -114,7 +114,7 @@
     el.addEventListener('click', e => { if (e.target.closest('.finale__skip')) return finish(true); next(); });
     const onKey = e => {
       if (e.key === 'Escape') { e.preventDefault(); finish(true); }
-      else if ((e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') && !e.target.closest('.finale__skip')) { e.preventDefault(); next(); }
+      else if ((e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') && !(e.target instanceof Element && e.target.closest('.finale__skip'))) { e.preventDefault(); next(); }
       else if (e.key === 'Tab') { e.preventDefault(); el.querySelector('.finale__skip').focus(); }
     };
     document.addEventListener('keydown', onKey);

@@ -8,7 +8,9 @@
    4  we stand at the bow as the ship comes in to the harbour: a pier with people on it, a lighthouse,
       palms, a town on the shore and the six university rectorates (finale-campus.js) on the slopes behind.
    rise(): we look up into the morning sky, which the page then turns into the first story slide's colour.
-   The world is built in code, in the same low-poly style as the home page's harbour (harbour-scene.js). */
+   The world is built in code. Wood, sailcloth, stone and the sea's ripples carry photo-scanned CC0 textures
+   (assets/app/tex, from Poly Haven; the ripple map from three.js, MIT), lit by the sky itself for reflections.
+   If the textures cannot load in time, the same materials fall back to drawn wood and flat colour. */
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -24,6 +26,7 @@ export async function start(canvas, { reduced = false } = {}) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
+  const TEX = await loadTextures(renderer);
   const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(new THREE.Color('#08101e'), 0.0016);
   const camera = new THREE.PerspectiveCamera(48, 16 / 9, 0.05, 5000);
@@ -83,10 +86,10 @@ export async function start(canvas, { reduced = false } = {}) {
   /* ---------------- the sea ---------------- */
   const waterCol = C('#000');
   const sea = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000, 1, 1), new THREE.ShaderMaterial({
-    fog: false, uniforms: Object.assign({ uWater: { value: waterCol }, uHaze: { value: C('#000') }, uFogD: { value: 0.001 } }, U),
+    fog: false, uniforms: Object.assign({ uWater: { value: waterCol }, uHaze: { value: C('#000') }, uFogD: { value: 0.001 }, uNor: { value: TEX.water_nor || null }, uHasNor: { value: TEX.water_nor ? 1 : 0 } }, U),
     vertexShader: `varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
     fragmentShader: SKY_GLSL + `
-      uniform float uT, uFogD; uniform vec3 uWater, uHaze; varying vec3 vW;
+      uniform float uT, uFogD, uHasNor; uniform vec3 uWater, uHaze; uniform sampler2D uNor; varying vec3 vW;
       vec2 wave(vec2 p, vec2 dir, float f, float a, float sp){ float ph = dot(p, dir) * f + uT * sp; return dir * cos(ph) * a * f; }
       void main(){
         vec3 V = normalize(cameraPosition - vW); float dist = length(cameraPosition - vW);
@@ -96,7 +99,14 @@ export async function start(canvas, { reduced = false } = {}) {
         g += wave(p, normalize(vec2(-0.7, 0.6)), 0.33, 0.18, 1.3);
         g += wave(p, normalize(vec2(0.9, 0.2)), 0.79, 0.09 * fade, 1.9);
         g += wave(p, normalize(vec2(-0.2, -1.0)), 1.63, 0.05 * fade * fade, 2.7);
-        vec3 N = normalize(vec3(-g.x, 1.0, -g.y));
+        vec2 rip = vec2(0.0);
+        if (uHasNor > 0.5) {
+          vec3 a = texture2D(uNor, p * 0.045 + vec2(uT * 0.012, uT * 0.018)).rgb * 2.0 - 1.0;
+          vec3 b = texture2D(uNor, p * 0.011 - vec2(uT * 0.006, uT * 0.004)).rgb * 2.0 - 1.0;
+          vec3 c2 = texture2D(uNor, p * 0.17 + vec2(-uT * 0.03, uT * 0.02)).rgb * 2.0 - 1.0;
+          rip = (a.xy * 0.55 + b.xy * 0.45 + c2.xy * 0.35 * fade) * mix(0.35, 0.9, fade);
+        }
+        vec3 N = normalize(vec3(-g.x + rip.x, 1.0, -g.y + rip.y));
         vec3 R = reflect(-V, N); R.y = abs(R.y);
         float fres = 0.04 + 0.96 * pow(1.0 - max(dot(N, V), 0.0), 5.0);
         vec3 c = mix(uWater, skyCol(R), clamp(fres * 1.15, 0.0, 0.92));
@@ -109,21 +119,30 @@ export async function start(canvas, { reduced = false } = {}) {
   sea.rotation.x = -Math.PI / 2; scene.add(sea);
 
   /* ---------------- materials ---------------- */
-  const woodTex = makeWood(), wood2 = woodTex.clone(); wood2.needsUpdate = true;
+  const woodTex = makeWood();
   const M = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.85, ...o });
-  const deckMat = M('#bf9468', { map: woodTex });
-  const plankMat = M('#7a5638', { map: wood2, side: THREE.DoubleSide });
-  const darkWood = M('#3a271a', { roughness: 0.9 });
-  const midWood = M('#5e4129');
+  /* a textured material: photo maps when they loaded, the drawn wood otherwise. tile: metres one texture covers */
+  const KIT = (set, tinted, plain, o = {}, tile = 2.4) => {
+    const d = TEX[set + '_diff'];
+    const { noWood, ...rest } = o;
+    const m = M(d ? tinted : plain, Object.assign(d ? { map: d, normalMap: TEX[set + '_nor'] || null, roughnessMap: TEX[set + '_arm'] || null, aoMap: TEX[set + '_arm'] || null, aoMapIntensity: 0.8 } : { map: noWood ? null : woodTex }, rest));
+    m.userData.tile = tile; return m;
+  };
+  const deckMat = KIT('deck', '#f1e2cf', '#bf9468', {}, 2.2);
+  const plankMat = KIT('planks', '#d9c6b2', '#7a5638', { side: THREE.DoubleSide }, 2.4);
+  const darkWood = KIT('planks', '#6e5646', '#3a271a', { roughness: 0.9 }, 2.4);
+  const midWood = KIT('table', '#a88a6c', '#5e4129', {}, 1.6);
+  const tableMat = KIT('table', '#e8d6c0', '#7a5534', {}, 1.4);
+  const hullMat = KIT('planks', '#9c7c62', '#4a3020', { side: THREE.DoubleSide }, 2.4);
   const brass = M('#b88a3e', { roughness: 0.38, metalness: 0.75 });
   const iron = M('#2a2a2c', { roughness: 0.6, metalness: 0.5 });
-  const sailMat = new THREE.MeshStandardMaterial({ color: '#eee4cf', roughness: 0.9, side: THREE.DoubleSide });
+  const sailMat = KIT('linen', '#f6eedf', '#eee4cf', { roughness: 0.95, side: THREE.DoubleSide, noWood: true, normalScale: new THREE.Vector2(0.6, 0.6) }, 1.2);
   const ropeMat = new THREE.LineBasicMaterial({ color: '#2b2016', transparent: true, opacity: 0.8 });
   const bulbMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 1.6, 0.6) });
   const glassMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.8, 1.25, 0.55) });
 
   const ship = new THREE.Group(); scene.add(ship);
-  const add = (geo, mat, x = 0, y = 0, z = 0, parent = ship, shadow = true) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); if (shadow) { m.castShadow = true; m.receiveShadow = true; } parent.add(m); return m; };
+  const add = (geo, mat, x = 0, y = 0, z = 0, parent = ship, shadow = true) => { if (mat && mat.userData && mat.userData.tile) worldUV(geo, mat.userData.tile); const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); if (shadow) { m.castShadow = true; m.receiveShadow = true; } parent.add(m); return m; };
   const box = (w, h, d, mat, x, y, z, parent) => add(new THREE.BoxGeometry(w, h, d), mat, x, y, z, parent);
   const cyl = (a, b, r0, r1, mat, parent = ship, seg = 8) => {
     const len = a.distanceTo(b), g = new THREE.CylinderGeometry(r1, r0, len, seg); g.translate(0, len / 2, 0);
@@ -145,7 +164,7 @@ export async function start(canvas, { reduced = false } = {}) {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
     const m = new THREE.Mesh(g, double ? Object.assign(mat.clone(), { side: THREE.DoubleSide }) : mat); m.castShadow = true; m.receiveShadow = true; ship.add(m); return m;
   }
-  const deckUV = (a, b) => [a.z / 4, a.x / 2, b.z / 4, b.x / 2];
+  const deckUV = (a, b) => [a.z / 2.2, a.x / 2.2, b.z / 2.2, b.x / 2.2];
   {
     /* the deck, with the companion-way hole between z 4.2 and 8.6 */
     const HL = 0.8;
@@ -159,8 +178,8 @@ export async function start(canvas, { reduced = false } = {}) {
     for (const s of [-1, 1]) {
       const lo = [], hi = [], out = [], keel = [];
       zs.forEach(z => { const w = hb(z) * s, y = deckH(z); lo.push(V(w, y, z)); hi.push(V(w, y + 1.0, z)); out.push(V(w * 1.03, y + 1.0, z)); keel.push(V(w * 0.78, -FREE - 0.8, z)); });
-      strip(lo, hi, plankMat, (a, b, i) => [a.z / 4, 0, b.z / 4, 0.3]);
-      strip(keel, out, M('#4a3020', { map: woodTex }), (a, b) => [a.z / 4, 0, b.z / 4, 1.2], true);
+      strip(lo, hi, plankMat, (a, b, i) => [a.z / 2.4, 0, b.z / 2.4, 1.0 / 2.4]);
+      strip(keel, out, hullMat, (a, b) => [a.z / 2.4, 0, b.z / 2.4, 5 / 2.4]);
       const rail = new THREE.CatmullRomCurve3(zs.filter((z, i) => i % 3 === 0 || z === STERN).map(z => V(hb(z) * s * 1.01, deckH(z) + 1.05, z)), false, 'catmullrom', 0);
       add(new THREE.TubeGeometry(rail, 260, 0.09, 6), midWood);
       for (let z = BOW + 3; z < STERN; z += 1.6) if (Math.abs(z - FCZ) > 0.3) box(0.16, 1.0, 0.16, darkWood, hb(z) * s * 0.985, deckH(z) + 0.5, z);
@@ -175,9 +194,8 @@ export async function start(canvas, { reduced = false } = {}) {
   /* ---------------- the cabin below deck at the stern ---------------- */
   const CF = -2.7, CC = -0.25, CZ0 = 8.6, CZ1 = STERN, CW = 3.0;
   {
-    const floor = add(new THREE.PlaneGeometry(CW * 2, CZ1 - CZ0).rotateX(-Math.PI / 2), M('#6e4e32', { map: woodTex }), 0, CF, (CZ0 + CZ1) / 2);
-    floor.material.map = woodTex;
-    add(new THREE.PlaneGeometry(CW * 2, CZ1 - CZ0).rotateX(Math.PI / 2), M('#4a3423', { map: wood2 }), 0, CC, (CZ0 + CZ1) / 2);
+    add(new THREE.PlaneGeometry(CW * 2, CZ1 - CZ0).rotateX(-Math.PI / 2), KIT('deck', '#a88a72', '#6e4e32', {}, 2.2), 0, CF, (CZ0 + CZ1) / 2);
+    add(new THREE.PlaneGeometry(CW * 2, CZ1 - CZ0).rotateX(Math.PI / 2), KIT('planks', '#8a705e', '#4a3423', {}, 2.4), 0, CC, (CZ0 + CZ1) / 2);
     for (let z = CZ0 + 0.6; z < CZ1; z += 1.3) box(CW * 2, 0.22, 0.2, darkWood, 0, CC - 0.11, z);
     for (const s of [-1, 1]) { const w = add(new THREE.PlaneGeometry(CZ1 - CZ0, CC - CF).rotateY(-s * Math.PI / 2), plankMat, s * CW, (CF + CC) / 2, (CZ0 + CZ1) / 2); w.material = plankMat; }
     /* forward wall with the doorway to the stairs */
@@ -198,7 +216,7 @@ export async function start(canvas, { reduced = false } = {}) {
     box(CW * 2, 0.1, 0.4, darkWood, 0, WB - 0.03, CZ1 - 0.28);
     /* the desk and what lies on it */
     const DY = CF + 0.78, DZ = CZ1 - 0.95;
-    box(3.0, 0.08, 1.15, M('#7a5534', { map: woodTex, roughness: 0.7 }), 0, DY, DZ);
+    box(3.0, 0.08, 1.15, tableMat, 0, DY, DZ);
     box(2.9, 0.7, 0.9, midWood, 0, DY - 0.39, DZ + 0.1);
     for (const s of [-1, 1]) { box(0.7, 0.18, 0.02, darkWood, s * 0.75, DY - 0.2, DZ - 0.36); add(new THREE.SphereGeometry(0.03, 8, 6), brass, s * 0.75, DY - 0.2, DZ - 0.38); }
     const top = DY + 0.04;
@@ -243,7 +261,7 @@ export async function start(canvas, { reduced = false } = {}) {
       const wl = new THREE.Group(); wl.position.set(s * (CW - 0.12), -0.85, 10.2); ship.add(wl);
       add(new THREE.CylinderGeometry(0.07, 0.07, 0.16, 10), glassMat, 0, 0, 0, wl, false); add(new THREE.ConeGeometry(0.09, 0.08, 10), brass, 0, 0.12, 0, wl); add(new THREE.CylinderGeometry(0.08, 0.06, 0.04, 10), brass, 0, -0.1, 0, wl);
     }
-    box(1.1, 0.55, 0.6, M('#6a4428', { map: woodTex }), -2.1, CF + 0.28, 10.0); box(1.14, 0.08, 0.64, iron, -2.1, CF + 0.5, 10.0);
+    box(1.1, 0.55, 0.6, KIT('table', '#b08a66', '#6a4428', {}, 1.2), -2.1, CF + 0.28, 10.0); box(1.14, 0.08, 0.64, iron, -2.1, CF + 0.5, 10.0);
     box(1.6, 0.04, 1.1, M('#7a2e26', { roughness: 1 }), 0, CF + 0.02, 11.4);
   }
   const deskLamp = new THREE.PointLight('#ffb25c', 5, 9, 1.6); deskLamp.position.set(1.05, CF + 0.97, CZ1 - 1.0); ship.add(deskLamp);
@@ -254,7 +272,7 @@ export async function start(canvas, { reduced = false } = {}) {
     for (const s of [-1, 1]) add(new THREE.PlaneGeometry(4.4, -CF).rotateY(-s * Math.PI / 2), plankMat, s * 0.8, CF / 2, 6.4);
     for (let i = 0; i < 9; i++) {
       const y = CF + (i + 1) * 0.3, z = 8.3 - i * 0.46;
-      box(1.5, 0.07, 0.4, M('#8b6644', { map: woodTex }), 0, y - 0.035, z);
+      box(1.5, 0.07, 0.4, deckMat, 0, y - 0.035, z);
       box(1.5, 0.3, 0.04, darkWood, 0, y - 0.18, z + 0.2);
     }
     for (const s of [-1, 1]) {
@@ -272,7 +290,7 @@ export async function start(canvas, { reduced = false } = {}) {
     for (const s of [-1, 1]) box(0.12, 2.1, 0.16, darkWood, s * (HW - 0.06), 1.05, HZ0);
     for (const s of [-1, 1]) {
       const d = new THREE.Group(); d.position.set(s * 0.94, 0, HZ0 - 0.05); d.rotation.y = s * -2.45; ship.add(d);
-      add(new THREE.BoxGeometry(0.92, 2.05, 0.06), M('#6a4a30', { map: woodTex }), -s * 0.46, 1.03, 0, d);
+      add(new THREE.BoxGeometry(0.92, 2.05, 0.06), plankMat, -s * 0.46, 1.03, 0, d);
       for (const y of [0.45, 1.6]) add(new THREE.BoxGeometry(0.94, 0.1, 0.08), darkWood, -s * 0.46, y, 0, d);
       add(new THREE.TorusGeometry(0.05, 0.012, 6, 12), iron, -s * 0.8, 1.0, -0.06, d);
       /* a lamp each side of the doorway */
@@ -350,7 +368,7 @@ export async function start(canvas, { reduced = false } = {}) {
       for (const s of [-1, 1]) add(new THREE.CylinderGeometry(0.24, 0.24, 0.08, 10).rotateZ(Math.PI / 2), darkWood, 0, 0.2, s * 0.55, c).rotation.x = Math.PI / 2;
       void barrel;
     }
-    for (const [x, z] of [[-2.9, -7.4], [-2.5, -6.7], [3.0, 1.6], [-3.0, 2.2]]) { add(new THREE.CylinderGeometry(0.33, 0.33, 0.9, 12), M('#6b4a2e', { map: woodTex }), x, 0.45, z); add(new THREE.TorusGeometry(0.33, 0.03, 6, 16).rotateX(Math.PI / 2), iron, x, 0.7, z); }
+    for (const [x, z] of [[-2.9, -7.4], [-2.5, -6.7], [3.0, 1.6], [-3.0, 2.2]]) { add(new THREE.CylinderGeometry(0.33, 0.33, 0.9, 12), KIT('table', '#b08a66', '#6b4a2e', {}, 0), x, 0.45, z); add(new THREE.TorusGeometry(0.33, 0.03, 6, 16).rotateX(Math.PI / 2), iron, x, 0.7, z); }
     for (const [x, z] of [[2.4, -7.6], [-1.6, 1.8], [2.8, FCZ - 2]]) for (let k = 0; k < 3; k++) add(new THREE.TorusGeometry(0.32 - k * 0.07, 0.045, 6, 18).rotateX(Math.PI / 2), M('#a58a5c'), x, deckH(z) + 0.05 + k * 0.06, z);
   }
 
@@ -383,7 +401,7 @@ export async function start(canvas, { reduced = false } = {}) {
     }
     for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) { const a = j * (NX + 1) + i; idx.push(a, a + 1, a + NX + 1, a + 1, a + NX + 2, a + NX + 1); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
-    const land = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, flatShading: true })); land.receiveShadow = true; scene.add(land);
+    const land = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 })); land.receiveShadow = true; scene.add(land);
   }
   /* far ranges */
   const ridgeMats = [];
@@ -406,7 +424,7 @@ export async function start(canvas, { reduced = false } = {}) {
   /* the harbour: a stone pier with lamp posts and people waiting, a breakwater with the lighthouse, flags */
   const PIER = { x: -34, z0: -156, z1: -36, w: 7, y: 2.2 };
   const harbour = new THREE.Group(); scene.add(harbour);
-  const stone = M('#cfc8b8', { roughness: 0.95 }), stoneD = M('#8d877a');
+  const stone = KIT('stone', '#f0e8dc', '#cfc8b8', { roughness: 0.95, noWood: true }, 4), stoneD = KIT('stone', '#a09888', '#8d877a', { noWood: true }, 4);
   {
     const len = PIER.z1 - PIER.z0;
     add(new THREE.BoxGeometry(PIER.w, PIER.y + 4, len), stone, PIER.x, (PIER.y - 4) / 2, (PIER.z0 + PIER.z1) / 2, harbour);
@@ -416,7 +434,7 @@ export async function start(canvas, { reduced = false } = {}) {
       const lp = V(PIER.x + PIER.w / 2 - 0.4, PIER.y, z + 4.5); cyl(lp, lp.clone().setY(PIER.y + 4), 0.08, 0.06, iron, harbour);
       add(new THREE.BoxGeometry(0.3, 0.4, 0.3), glassMat, lp.x, PIER.y + 4.2, lp.z, harbour, false); bulb(V(lp.x, PIER.y + 4.2, lp.z), 0.13, harbour);
     }
-    for (let i = 0; i < 3; i++) add(new THREE.BoxGeometry(1.1, 1.1, 1.1), M('#8a6440', { map: woodTex }), PIER.x - 2 + i * 1.2, PIER.y + 0.55, PIER.z1 + 12 + (i % 2) * 1.2, harbour);
+    for (let i = 0; i < 3; i++) add(new THREE.BoxGeometry(1.1, 1.1, 1.1), KIT('planks', '#c8a888', '#8a6440', {}, 1.1), PIER.x - 2 + i * 1.2, PIER.y + 0.55, PIER.z1 + 12 + (i % 2) * 1.2, harbour);
     /* breakwater and lighthouse */
     const bw = new THREE.CatmullRomCurve3([V(64, 0, -150), V(44, 0, -132), V(25, 0, -114), V(15, 0, -105)]);
     const rockG = new THREE.IcosahedronGeometry(1, 0), rocks = new THREE.InstancedMesh(rockG, M('#7d7a72', { flatShading: true }), 110), d = new THREE.Object3D();
@@ -438,7 +456,7 @@ export async function start(canvas, { reduced = false } = {}) {
   const lhGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: radial(), color: new THREE.Color(1.6, 1.25, 0.8), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); lhGlow.position.copy(harbour.userData.lh); lhGlow.scale.setScalar(16); scene.add(lhGlow);
   /* trees, palms along the shore, and the town */
   {
-    const N = 2600, tops = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), M('#ffffff', { flatShading: true, roughness: 0.9 }), N);
+    const N = 2600, tops = new THREE.InstancedMesh(lumpy(2), M('#ffffff', { roughness: 0.9 }), N);
     const tc = ['#3d6e2a', '#4b7d30', '#5f9036', '#78a040', '#2f5f28'].map(C); const d = new THREE.Object3D(); let k = 0;
     for (let tries = 0; tries < 30000 && k < N; tries++) {
       const x = (rnd() * 2 - 1) * 700, z = -170 - rnd() * 700, h = H(x, z);
@@ -563,6 +581,13 @@ export async function start(canvas, { reduced = false } = {}) {
     clouds.forEach(c => { c.material.opacity = sm(1, 2.5, h) * 0.38; c.material.color.copy(U.uGlow.value).lerp(C('#ffffff'), sm(2, 4, h)); });
   }
 
+  /* the sky lights the scene and shows in wood, brass and glass: one reflection map per hour, made once */
+  const pmrem = new THREE.PMREMGenerator(renderer), envScene = new THREE.Scene();
+  envScene.add(new THREE.Mesh(sky.geometry, sky.material));
+  const envs = HOURS.map((_, i) => { applyHour(i); return pmrem.fromScene(envScene, 0, 1, 5000).texture; });
+  pmrem.dispose();
+  const ENV_I = [0.35, 0.45, 0.6, 0.7, 0.75, 0.8];
+
   /* ---------------- the five frames and the walk between them (ship frame; yaw 0 looks to the stern) ---------------- */
   const KEYS = [
     { p: V(0, -0.98, 11.5), yaw: 0, pitch: -0.12, hour: 0, z: 700 },
@@ -620,6 +645,7 @@ export async function start(canvas, { reduced = false } = {}) {
     let lookUp = 0;
     if (rise) { const k = Math.min(1, (now - rise.t0) / 1000 / rise.T); lookUp = ease(k); hour = 4 + sm(0, 1, k); if (k >= 1 && !rise.done) { rise.done = true; rise.res(); } }
     applyHour(hour);
+    { const i = Math.min(H5, Math.round(hour)); scene.environment = envs[i]; scene.environmentIntensity = ENV_I[i]; hemi.intensity *= 0.7; }
     shipPos.set(-22, FREE + Math.sin(t * 0.7) * 0.12 * (1 - docked * 0.6), cur.z - creep);
     ship.position.copy(shipPos);
     e3.set(Math.sin(t * 0.55) * 0.012 * (1 - docked * 0.6), 0, Math.sin(t * 0.45 + 1) * 0.016 * (1 - docked * 0.6)); ship.quaternion.setFromEuler(e3);
@@ -670,15 +696,16 @@ export async function start(canvas, { reduced = false } = {}) {
     },
     /* look up into the morning sky; resolves once only sky is in view */
     rise() { return new Promise(res => { if (reduced) return res(); rise = { t0: performance.now(), T: 2.8, res, done: false }; }); },
-    stop() { alive = false; ro.disconnect(); removeEventListener('pointermove', onMove); renderer.dispose(); }
+    stop() { alive = false; ro.disconnect(); removeEventListener('pointermove', onMove); envs.forEach(e => e.dispose()); composer.dispose(); renderer.dispose(); }
   };
 
   /* ---------------- helpers ---------------- */
   function sailMesh(wTop, wBot, h, belly) {
     const nx = 10, ny = 8, pos = [], idx = [];
-    for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) { const v = j / ny, u = i / nx, w = wBot + (wTop - wBot) * v; pos.push((u - 0.5) * w, v * h, -Math.sin(Math.PI * u) * Math.sin(Math.PI * (0.12 + v * 0.76)) * belly); }
+    const uv = [];
+    for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) { const v = j / ny, u = i / nx, w = wBot + (wTop - wBot) * v; pos.push((u - 0.5) * w, v * h, -Math.sin(Math.PI * u) * Math.sin(Math.PI * (0.12 + v * 0.76)) * belly); uv.push((u - 0.5) * w / 1.2, v * h / 1.2); }
     for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i; idx.push(a, a + 1, a + nx + 1, a + 1, a + nx + 2, a + nx + 1); }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
     const m = new THREE.Mesh(g, sailMat); m.castShadow = true; return m;
   }
   function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
@@ -696,6 +723,40 @@ export async function start(canvas, { reduced = false } = {}) {
   function cloudTexture() {
     return canvasTex(256, 128, x => { const R = mulberry(7); for (let i = 0; i < 26; i++) { const cx = 40 + R() * 176, cy = 60 + (R() - 0.5) * 34, r = 18 + R() * 30, g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); } });
   }
+}
+
+/* boxes and planes get texture coordinates in metres, so a plank is the same size on every surface */
+function worldUV(geo, tile) {
+  if (geo.userData.worldUV) return; geo.userData.worldUV = true;
+  const P = geo.parameters || {}, uv = geo.attributes.uv; if (!uv) return;
+  if (geo.type === 'BoxGeometry') {
+    const dims = [[P.depth, P.height], [P.depth, P.height], [P.width, P.depth], [P.width, P.depth], [P.width, P.height], [P.width, P.height]];
+    const per = uv.count / 6;
+    for (let i = 0; i < uv.count; i++) { const [a, b] = dims[Math.floor(i / per)]; uv.setXY(i, uv.getX(i) * a / tile, uv.getY(i) * b / tile); }
+  } else if (geo.type === 'PlaneGeometry') {
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * P.width / tile, uv.getY(i) * P.height / tile);
+  } else if (geo.type === 'CylinderGeometry' && tile) {
+    const c = Math.PI * (P.radiusTop + P.radiusBottom);
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * c / tile, uv.getY(i) * P.height / tile);
+  }
+  uv.needsUpdate = true;
+}
+/* the CC0 texture set; whatever has not arrived within a few seconds is left out */
+async function loadTextures(renderer) {
+  const names = ['deck_diff', 'deck_nor', 'deck_arm', 'planks_diff', 'planks_nor', 'planks_arm', 'table_diff', 'table_nor', 'table_arm', 'linen_diff', 'linen_nor', 'stone_diff', 'stone_nor', 'water_nor'];
+  const out = {}, loader = new THREE.TextureLoader(), an = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const all = Promise.all(names.map(n => loader.loadAsync(new URL(`tex/${n}.jpg`, import.meta.url).href).then(t => {
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = an; if (n.endsWith('_diff')) t.colorSpace = THREE.SRGBColorSpace; out[n] = t;
+  }).catch(() => {})));
+  await Promise.race([all, new Promise(r => setTimeout(r, 9000))]);
+  return out;
+}
+
+/* a round but uneven blob for tree crowns, with soft normals */
+function lumpy(detail) {
+  const g = new THREE.IcosahedronGeometry(1, detail), a = g.attributes.position, n = g.attributes.normal, v = new THREE.Vector3();
+  for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i).normalize(); n.setXYZ(i, v.x, v.y, v.z); const k = 1 + 0.16 * Math.sin(v.x * 5.1 + v.y * 3.3) * Math.cos(v.z * 4.7 - v.y * 2.1); a.setXYZ(i, v.x * k, v.y * k, v.z * k); }
+  return g;
 }
 
 function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }

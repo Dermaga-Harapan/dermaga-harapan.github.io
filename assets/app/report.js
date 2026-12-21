@@ -124,6 +124,8 @@
   }
   function toReport() { view = 'report'; card = 0; history.replaceState(null, '', location.pathname + (sampleId ? `?profil=${sampleId}` : '')); render(); window.scrollTo(0, 0); }
   document.addEventListener('keydown', e => {
+    /* the arrival cinematic on top takes the keys and swipes for itself */
+    if (document.documentElement.classList.contains('finale-open')) return;
     if (view !== 'story' || (e.target instanceof Element && e.target.closest('input, textarea'))) return;
     if (e.key === 'ArrowRight' && slide < 4) { slide++; story(); } else if (e.key === 'ArrowLeft' && slide > 0) { slide--; story(); }
   });
@@ -132,6 +134,7 @@
   document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { sx = e.clientX; sy = e.clientY; } });
   document.addEventListener('pointerup', e => {
     if (sx == null) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = sy = null;
+    if (document.documentElement.classList.contains('finale-open')) return;
     if (Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * 0.6) return;
     if (e.target instanceof Element && e.target.closest('input, .tabs, .ctabs, .scroller')) return;
     if (view === 'story') { if (dx < 0 && slide < 4) slide++; else if (dx > 0 && slide > 0) slide--; else return; story(); }
