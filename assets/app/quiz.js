@@ -270,9 +270,10 @@
     const answered = run.order.filter(id => run.answers[id]).length;
     const left = DH.MAX - pos;
     const stage = DH.stageOf(pos);
+    const isl = DH.isles ? DH.isles() : [10, 23, 30];
     const lamps = Array.from({ length: DH.MAX }, (_, i) => {
       const n = i + 1; const lit = n <= answered; const cur = n === pos;
-      const isle = n === 10 ? 1 : n === 23 ? 2 : n === 30 ? 3 : 0;
+      const isle = isl.indexOf(n) + 1;
       return `<li class="lamp${lit ? ' is-lit' : ''}${cur ? ' is-cur' : ''}${isle ? ' is-isle' : ''}${n === justPicked ? ' is-new' : ''}"${isle ? ` title="${esc(t(ISLANDS[isle]))}"` : ''}></li>`;
     }).join('');
     return `<section class="voyage" aria-label="${L('Perjalanan', 'Voyage')}">

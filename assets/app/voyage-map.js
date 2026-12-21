@@ -5,7 +5,7 @@
    DHMap.ok says whether to use it (weak or data-saving devices keep the plain lamp bar),
    DHMap.mount(host, state) shows the live map, DHMap.still(canvas, state) draws one frame. */
 (function () {
-  const TOTAL = 30, ISLES = [10, 23, 30];
+  const TOTAL0 = 30, ISLES0 = [10, 23, 30];   /* the old 30-question test; a v2 run brings its own count and islands */
   const LIFT = { 1: 0, 2: 0.12, 3: -0.55, 4: 0.55, 5: -0.3, 6: 0.25 };   /* how far each chapter bends the route */
   const AMBER = '255,196,107';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -19,7 +19,8 @@
   })();
 
   /* ---------- geometry: where lamp k sits for a canvas of W x H ---------- */
-  function route(W, H, chs) {
+  function route(W, H, st) {
+    const chs = st.chs, TOTAL = st.total || TOTAL0, ISLES = st.isles || ISLES0;
     const padL = Math.max(34, W * 0.045), padR = Math.max(26, W * 0.03);
     const step = (W - padL - padR) / (TOTAL - 1);
     const mid = H * 0.52, amp = H * 0.24;
@@ -35,7 +36,7 @@
     return pts;
   }
   function at(pts, p) {
-    const i = Math.max(0, Math.min(TOTAL - 1, Math.floor(p))), f = Math.max(0, Math.min(1, p - i));
+    const i = Math.max(0, Math.min(pts.length - 2, Math.floor(p))), f = Math.max(0, Math.min(1, p - i));
     const a = pts[i], b = pts[i + 1];
     /* a soft curve between lamps rather than a straight segment */
     const e = f * f * (3 - 2 * f);
@@ -135,7 +136,7 @@
     if (Math.abs(st.target - live.p) < 0.002) live.p = st.target;
     paint(g, W, H, st, t, s, live.p, live.flashes);
     /* the wake behind the ship, and the sparks of a lamp that just lit */
-    const pts = route(W, H, st.chs), sh = at(pts, live.p);
+    const pts = route(W, H, st), sh = at(pts, live.p);
     if (!reduced && Math.abs(live.p - prevP) > 0.0005) live.wake.push({ x: sh.x - 12 * s, y: sh.y + 3 * s, life: 1 });
     live.wake = live.wake.filter(w => (w.life -= dt * 1.3) > 0);
     live.wake.forEach(w => { g.fillStyle = `rgba(255,255,255,${w.life * 0.35})`; g.beginPath(); g.arc(w.x - (1 - w.life) * 8, w.y + (1 - w.life) * 2, 1.2 + (1 - w.life) * 2, 0, Math.PI * 2); g.fill(); });
@@ -154,7 +155,7 @@
   }
   function paint(g, W, H, st, t, s, p, flashes) {
     drawSea(g, W, H, reduced ? 0 : t);
-    const pts = route(W, H, st.chs);
+    const pts = route(W, H, st), TOTAL = st.total || TOTAL0, ISLES = st.isles || ISLES0;
     /* the route: sailed in amber, ahead in dashes */
     g.lineWidth = 2; g.lineCap = 'round';
     g.setLineDash([3, 6]); g.strokeStyle = 'rgba(255,255,255,0.20)';
@@ -184,7 +185,7 @@
     size();
     /* a lamp lit since the last view: flash it and throw a few sparks */
     if (prev && state.lit > prev.lit && !reduced) {
-      const pts = route(live.W, live.H, state.chs);
+      const pts = route(live.W, live.H, state), ISLES = state.isles || ISLES0;
       for (let k = prev.lit + 1; k <= state.lit; k++) {
         live.flashes[k] = 1;
         spark(pts[k].x, pts[k].y, ISLES.includes(k) ? 34 : 14, ISLES.includes(k) ? 3.2 : 2);
@@ -198,15 +199,25 @@
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     const s = Math.max(0.72, Math.min(1.4, W / 900));
     paint(g, W, H, state, 0, s, state.target, {});
-    const sh = at(route(W, H, state.chs), state.target);
+    const sh = at(route(W, H, state), state.target);
     drawShip(g, sh.x, sh.y, sh.ang, 0, s);
   }
 
   /* the state for a run: chapter of each question in order, lamps lit, where the ship sails to */
   function stateOf(order, answers, curPos) {
-    const chs = order.slice(0, TOTAL).map(id => answers[id] && window.DH ? DH.q(id).ch : null);
+    let total = TOTAL0, isles = ISLES0;
+    const c = order.indexOf('C00');
+    if (c >= 0) {
+      /* v2: the islands sit where the stages change. A live run asks the funnel (its plan may still grow);
+         a finished one reads them off its own order: after the rumpun choice, after the last middle question, at the end. */
+      const r = window.DH && DH.run && DH.run();
+      if (r && DH.isles && r.order && r.order.length === order.length && r.order[0] === order[0]) { isles = DH.isles(); total = DH.MAX; }
+      else { let m = c; order.forEach((id, i) => { if (/^M-/.test(id)) m = i; }); total = order.length; isles = [c + 1, m + 1, total]; }
+      if (total < order.length) total = order.length;
+    }
+    const chs = order.slice(0, total).map(id => answers[id] && window.DH ? DH.q(id).ch : null);
     const lit = order.filter(id => answers[id]).length;
-    return { chs, lit, cur: curPos || 0, target: Math.min(TOTAL, lit) };
+    return { chs, lit, cur: curPos || 0, target: Math.min(total, lit), total, isles };
   }
 
   window.DHMap = { ok, mount, still, stateOf };

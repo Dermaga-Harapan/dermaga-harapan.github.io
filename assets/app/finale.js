@@ -1,6 +1,6 @@
 /* Dermaga Harapan: the end of the voyage. After the last results card the student can close the trip:
-   a full-screen scene opens on an island at dusk (assets/app/finale-scene.js, or a drawn still where 3D
-   cannot run) with Dema beside them. Tap once: the goodbye. Tap again: the camera turns from right to
+   a full-screen scene opens on a hilltop at night, one lantern lit (assets/app/finale-scene.js, or drawn stills
+   where 3D cannot run), Dema beside them. Tap once: day breaks over an open world and the goodbye shows. Tap again: the camera turns from right to
    left, faster and faster, into the home page's own harbour, and settles on the home page's opening frame;
    the home page then opens on that same picture and moment, so the trip loops back to where it began. */
 (() => {
@@ -16,34 +16,22 @@
     return true;
   };
   /* the drawn still: the same island, used without WebGL */
-  const STILL = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" focusable="false">
-    <defs><linearGradient id="fn-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1424"/><stop offset=".42" stop-color="#3a2a3e"/><stop offset=".62" stop-color="#b9643f"/><stop offset=".7" stop-color="#f2a35f"/></linearGradient>
-    <linearGradient id="fn-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5243"/><stop offset=".35" stop-color="#2c3346"/><stop offset="1" stop-color="#101a26"/></linearGradient>
-    <linearGradient id="fn-sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5a44"/><stop offset="1" stop-color="#c99a6a"/></linearGradient>
-    <radialGradient id="fn-sun"><stop offset="0" stop-color="#fff3d6"/><stop offset=".25" stop-color="#ffc77d" stop-opacity=".9"/><stop offset="1" stop-color="#ff9a52" stop-opacity="0"/></radialGradient>
-    <linearGradient id="fn-beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe1a8" stop-opacity=".75"/><stop offset="1" stop-color="#ffe1a8" stop-opacity="0"/></linearGradient>
-    <radialGradient id="fn-fire"><stop offset="0" stop-color="#fff2c8"/><stop offset=".3" stop-color="#ffa64a" stop-opacity=".8"/><stop offset="1" stop-color="#ff7a2a" stop-opacity="0"/></radialGradient>
-    <symbol id="fn-palm" viewBox="0 0 200 400"><path d="M100 400 C102 300 112 200 132 118" stroke="#3b2a20" stroke-width="11" fill="none" stroke-linecap="round"/>
-      <g fill="#33482a"><path d="M132 118 Q80 70 14 112 Q78 92 132 124Z"/><path d="M132 118 Q184 70 198 128 Q170 96 132 124Z"/><path d="M132 118 Q100 150 66 214 Q104 160 136 124Z"/><path d="M132 118 Q170 150 186 206 Q160 158 130 124Z"/><path d="M132 118 Q120 60 150 26 Q134 72 138 120Z"/><path d="M132 118 Q60 120 30 170 Q76 134 132 124Z"/></g></symbol></defs>
-    <rect width="1600" height="900" fill="url(#fn-sky)"/>
-    <circle cx="720" cy="560" r="260" fill="url(#fn-sun)"/><circle cx="720" cy="566" r="34" fill="#fff1d2"/>
-    <path d="M0 560 L120 500 260 532 380 470 520 540 640 548 760 552 900 520 1040 470 1180 512 1320 452 1460 506 1600 480 V600 H0Z" fill="#6f4c4f"/>
-    <path d="M0 588 L160 530 300 566 460 512 600 578 820 586 980 548 1140 520 1300 562 1460 528 1600 556 V610 H0Z" fill="#2c2f3d"/>
-    <rect y="596" width="1600" height="304" fill="url(#fn-sea)"/>
-    <path d="M690 600h60l-8 120h-44z" fill="#ffc77d" opacity=".35"/>
-    <path d="M1130 612 Q1240 520 1420 540 Q1560 560 1600 600 V700 H1080Z" fill="#1d1f27"/>
-    <g class="fn-lh"><path d="M1302 548 h40 l-8 -190 h-24z" fill="#efe3cc"/><path d="M1300 500 h44 l-2 -34 h-40z M1306 430 h32 l-2 -34 h-28z" fill="#b8452c"/>
-      <rect x="1296" y="342" width="52" height="8" fill="#1c1f27"/><rect x="1306" y="314" width="32" height="28" fill="#ffd98a"/><path d="M1300 314 L1322 290 1344 314Z" fill="#1c1f27"/>
-      <g class="fn-beam"><path d="M1322 328 L-200 240 L-200 420Z" fill="url(#fn-beam)"/></g><circle cx="1322" cy="328" r="16" fill="#fff4d8"/></g>
-    <path d="M0 760 Q300 700 640 730 T1180 700 Q1400 690 1600 730 V900 H0Z" fill="url(#fn-sand)"/>
-    <path d="M180 742 q60 -22 120 -4 l-8 18 q-56 10 -104 0z" fill="#4a3022"/>
-    <use href="#fn-palm" x="-40" y="300" width="240" height="480"/><use href="#fn-palm" x="90" y="390" width="180" height="360"/>
-    <use href="#fn-palm" x="1060" y="330" width="200" height="400"/><use href="#fn-palm" x="1430" y="300" width="240" height="480"/>
-    <g fill="#33482a"><ellipse cx="300" cy="736" rx="60" ry="26"/><ellipse cx="1150" cy="712" rx="54" ry="22"/><ellipse cx="1480" cy="720" rx="70" ry="28"/></g>
-    <g fill="#ff8a5c"><circle cx="282" cy="724" r="4"/><circle cx="318" cy="728" r="4"/><circle cx="1140" cy="702" r="4"/><circle cx="1490" cy="706" r="4"/></g>
-    <circle cx="560" cy="800" r="120" fill="url(#fn-fire)"/><path d="M548 812 q12 -50 12 -64 q14 30 14 64z" fill="#ffd27a"/>
-    <g fill="#ffb15a"><circle cx="980" cy="690" r="7"/><circle cx="1060" cy="672" r="6"/></g>
-  </svg>`;
+  /* the drawn stills, used without WebGL: the lantern at night, then the open world by day */
+  const STILL = `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <rect width="320" height="180" fill="#0d0a08"/><circle cx="214" cy="84" r="70" fill="#2a1a0c"/><circle cx="214" cy="84" r="40" fill="#4a2e10"/><circle cx="214" cy="84" r="18" fill="#a8721f"/>
+    <path d="M196 160 V44 Q196 28 214 28 Q230 28 230 44 V60" stroke="#8a6230" stroke-width="2" fill="none"/><rect x="224" y="62" width="12" height="20" rx="2" fill="#ffe2a0"/><path d="M221 62 L230 55 L239 62Z" fill="#8a6230"/>
+    <path d="M0 140 Q80 126 160 134 T320 130 V180 H0Z" fill="#241608"/><g fill="#7a5420"><path d="M60 150 l4 -22 l3 22z M90 146 l3 -18 l4 18z M250 148 l3 -20 l3 20z M280 150 l4 -24 l3 24z M170 152 l3 -16 l3 16z M120 156 l3 -20 l3 20z"/></g>
+    <ellipse cx="150" cy="150" rx="16" ry="8" fill="#5a4630"/><ellipse cx="276" cy="160" rx="22" ry="10" fill="#5a4630"/><path d="M200 156 h56 l-6 10 h-50z" fill="#f3d9a0"/>
+    <g fill="#ffcc66"><circle cx="190" cy="70" r="1.4"/><circle cx="246" cy="96" r="1.4"/><circle cx="252" cy="62" r="1.2"/><circle cx="182" cy="104" r="1.2"/><circle cx="262" cy="80" r="1"/></g></svg>`;
+  const STILL_DAY = `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <rect width="320" height="180" fill="#7fb6e4"/><rect y="60" width="320" height="40" fill="#a9cdea"/><circle cx="130" cy="40" r="12" fill="#fff6dc"/>
+    <path d="M0 86 L40 60 80 76 120 52 160 70 210 46 260 66 320 50 V100 H0Z" fill="#c8d8e6"/><path d="M28 64 L40 60 50 66Z M112 56 L120 52 128 57Z M202 50 L210 46 218 51Z" fill="#fff"/>
+    <rect y="98" width="320" height="40" fill="#2f97ba"/><path d="M0 100 Q30 76 70 90 L90 116 0 120Z" fill="#4f8a3a"/><path d="M220 112 Q250 70 320 74 V116Z" fill="#5a9440"/>
+    <g fill="#f3ecdc"><rect x="248" y="84" width="6" height="7"/><rect x="258" y="80" width="6" height="8"/><rect x="268" y="86" width="6" height="6"/><rect x="280" y="78" width="6" height="8"/><rect x="292" y="84" width="6" height="7"/><rect x="304" y="80" width="6" height="7"/></g>
+    <g fill="#fff"><path d="M120 120 l8 -14 v14z"/><path d="M170 116 l6 -12 v12z"/><path d="M200 126 l7 -13 v13z"/></g><path d="M96 118 h40 l-6 6 h-28z" fill="#e8dcc6"/>
+    <path d="M0 180 V140 Q120 118 320 150 V180Z" fill="#6aa83c"/><path d="M60 180 Q100 160 150 156 Q190 152 230 160" stroke="#efe6d2" stroke-width="4" fill="none"/>
+    <path d="M118 148 V124" stroke="#6b4a2a" stroke-width="5"/><circle cx="118" cy="112" r="24" fill="#5f9a34"/><circle cx="102" cy="122" r="13" fill="#6fae3e"/><circle cx="134" cy="104" r="12" fill="#86b23e"/>
+    <g fill="#e07a4a"><circle cx="160" cy="156" r="2"/><circle cx="180" cy="154" r="2"/><circle cx="96" cy="166" r="2"/></g><path d="M170 60 l5 -7 l5 7 l-5 7z" fill="#f08a4b"/></svg>`;
 
   let busy = false;
   window.DH = window.DH || {};
@@ -54,18 +42,19 @@
     const el = document.createElement('div');
     el.className = 'finale'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', L('Penutup pelayaran', 'The end of the voyage')); el.tabIndex = -1;
     el.innerHTML = `<canvas class="finale__gl" aria-hidden="true"></canvas>
-      <div class="finale__still" aria-hidden="true">${STILL}</div>
+      <div class="finale__still" aria-hidden="true">${STILL}<div class="finale__day">${STILL_DAY}</div></div>
       <div class="finale__shade" aria-hidden="true"></div>
       <div class="finale__dema" aria-hidden="true"><span class="finale__say">${L('Kita sudah sampai!', 'We made it!')}</span>${DH.camar ? DH.camar('') : ''}</div>
+      <div class="finale__night" aria-hidden="true"><h2>${L('Lenteramu sudah menyala.', 'Your lantern is lit.')}</h2><p>${L('Setiap jawabanmu tadi menambah terangnya.', 'Every answer you gave made it a little brighter.')}</p></div>
       <div class="finale__msg" aria-live="polite"><p class="finale__k">${L('Akhir pelayaran', 'End of the voyage')}</p>
-        <h2>${L('Terima kasih sudah berlayar bersama kami.', 'Thank you for sailing with us.')}</h2>
-        <p>${L('Pulau ini baru permulaan. Bawa petamu, jaga lenteramu tetap menyala, dan kapan pun kamu ingin menengok lagi, dermaga ini selalu terbuka.', 'This island is only the beginning. Take your map, keep your lantern lit, and whenever you want to look again, the harbour is always open.')}</p></div>
+        <h2>${L('Arahmu belum ditentukan.', 'Your direction is not decided yet.')}</h2>
+        <p>${L('Kamu yang menentukannya. Bawa petamu, jaga lenteramu tetap menyala, dan kapan pun kamu ingin menengok lagi, dermaga ini selalu terbuka. Terima kasih sudah berlayar bersama kami.', 'You decide it. Take your map, keep your lantern lit, and whenever you want to look again, this harbour is always open. Thank you for sailing with us.')}</p></div>
       <p class="finale__hint" aria-hidden="true"><span>${L('Ketuk layar untuk melanjutkan', 'Tap anywhere to continue')}</span></p>
       <button type="button" class="finale__close" aria-label="${L('Tutup dan kembali ke hasil', 'Close and return to the results')}">×</button>
       <div class="finale__land" aria-hidden="true"></div>
       <div class="finale__veil" aria-hidden="true"></div>`;
     document.body.append(el);
-    const fit = () => el.querySelector('.finale__still svg').setAttribute('preserveAspectRatio', innerWidth / innerHeight < 1 ? 'xMaxYMid slice' : 'xMidYMid slice');
+    const fit = () => el.querySelectorAll('.finale__still svg').forEach(v => v.setAttribute('preserveAspectRatio', innerWidth / innerHeight < 1 ? 'xMaxYMid slice' : 'xMidYMid slice'));
     fit(); addEventListener('resize', fit);
     document.documentElement.classList.add('finale-open');
     const hint = el.querySelector('.finale__hint span');
@@ -91,7 +80,8 @@
     const next = () => {
       if (stage === 0) {
         stage = 1; el.classList.add('is-msg');
-        if (dema) dema.classList.add('dh-wave');
+        if (scene) scene.reveal();
+        if (dema) setTimeout(() => dema.classList.add('dh-wave'), reduced ? 0 : 2600);
         hint.textContent = L('Ketuk sekali lagi untuk kembali ke dermaga', 'Tap once more to sail back to the harbour');
       } else if (stage === 1) {
         stage = 2; el.classList.add('is-pan');
