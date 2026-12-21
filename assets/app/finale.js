@@ -1,8 +1,9 @@
 /* Dermaga Harapan: the end of the voyage. After the last results card the student can close the trip:
    a full-screen scene opens on a hilltop at night, one lantern lit (assets/app/finale-scene.js, or drawn stills
-   where 3D cannot run), Dema beside them. Tap once: day breaks over an open world and the goodbye shows. Tap again: the camera turns from right to
-   left, faster and faster, into the home page's own harbour, and settles on the home page's opening frame;
-   the home page then opens on that same picture and moment, so the trip loops back to where it began. */
+   where 3D cannot run), Dema beside them. Each tap moves on to the next scene of one continuous shot:
+   day breaks over an open world; then the sun goes down over the bay and the goodbye shows; then we look up
+   into the evening sky and back down onto the home page's own harbour, settling on its opening frame.
+   The home page then opens on that same picture and moment, so the trip loops back to where it began. */
 (() => {
   const L = (i, e) => (window.DH && DH.lang === 'en' ? e : i);
   const capable = () => {
@@ -48,7 +49,9 @@
       <div class="finale__night" aria-hidden="true"><h2>${L('Lenteramu sudah menyala.', 'Your lantern is lit.')}</h2><p>${L('Setiap jawabanmu tadi menambah terangnya.', 'Every answer you gave made it a little brighter.')}</p></div>
       <div class="finale__msg" aria-live="polite"><p class="finale__k">${L('Akhir pelayaran', 'End of the voyage')}</p>
         <h2>${L('Arahmu belum ditentukan.', 'Your direction is not decided yet.')}</h2>
-        <p>${L('Kamu yang menentukannya. Bawa petamu, jaga lenteramu tetap menyala, dan kapan pun kamu ingin menengok lagi, dermaga ini selalu terbuka. Terima kasih sudah berlayar bersama kami.', 'You decide it. Take your map, keep your lantern lit, and whenever you want to look again, this harbour is always open. Thank you for sailing with us.')}</p></div>
+        <p>${L('Kamu yang menentukannya. Peta tadi baru titik awal; jalan di depanmu masih banyak, dan semuanya boleh kamu coba.', 'You decide it. The map was only a starting point; there are many roads ahead, and you are free to try them.')}</p></div>
+      <div class="finale__dusk" aria-live="polite"><h2>${L('Terima kasih sudah berlayar bersama kami.', 'Thank you for sailing with us.')}</h2>
+        <p>${L('Bawa petamu dan jaga lenteramu tetap menyala. Kapan pun kamu ingin menengok lagi, dermaga ini selalu terbuka.', 'Take your map and keep your lantern lit. Whenever you want to look again, this harbour is always open.')}</p></div>
       <p class="finale__hint" aria-hidden="true"><span>${L('Ketuk layar untuk melanjutkan', 'Tap anywhere to continue')}</span></p>
       <button type="button" class="finale__close" aria-label="${L('Tutup dan kembali ke hasil', 'Close and return to the results')}">×</button>
       <div class="finale__land" aria-hidden="true"></div>
@@ -71,7 +74,7 @@
     } else el.classList.add('is-still');
 
     const close = () => {
-      if (stage >= 2) return;
+      if (stage >= 3) return;
       busy = false; if (scene) scene.stop();
       el.classList.remove('is-in'); document.documentElement.classList.remove('finale-open');
       document.removeEventListener('keydown', onKey);
@@ -82,15 +85,18 @@
         stage = 1; el.classList.add('is-msg');
         if (scene) scene.reveal();
         if (dema) setTimeout(() => dema.classList.add('dh-wave'), reduced ? 0 : 2600);
-        hint.textContent = L('Ketuk sekali lagi untuk kembali ke dermaga', 'Tap once more to sail back to the harbour');
       } else if (stage === 1) {
-        stage = 2; el.classList.add('is-pan');
+        stage = 2; el.classList.add('is-dusk');
+        if (scene) scene.dusk();
+        hint.textContent = L('Ketuk sekali lagi untuk kembali ke dermaga', 'Tap once more to sail back to the harbour');
+      } else if (stage === 2) {
+        stage = 3; el.classList.add('is-pan');
         const go = t => {
           try { sessionStorage.setItem('dh_loop', '1'); if (t != null) sessionStorage.setItem('dh_loop_t', String(t)); } catch (e) { /* private mode */ }
           location.href = 'index.html';
         };
         if (scene && !reduced) {
-          /* 3D: the camera whips left into the home page's own frame; the hero's shade comes up over it, then the home page opens on the same picture */
+          /* 3D: we look up into the evening sky, the harbour takes the hill's place, and we look down onto the home page's own frame */
           scene.pan().then(() => {
             el.classList.add('is-land');
             setTimeout(() => { const t = scene.harbourTime(); go(t == null ? null : t + 0.5); }, 750);

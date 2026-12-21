@@ -2817,3 +2817,15 @@ html[data-theme="dark"] .finale-cta .btn--primary { color: #1d2340 !important; }
 .finale__day svg { width: 100%; height: 100%; display: block; }
 .finale.is-msg .finale__day { opacity: 1; }
 @media (max-width: 639px) { .finale__night, .finale__msg { top: clamp(64px, 10svh, 100px); } .finale__msg p:last-child { font-size: 15px; } }
+
+/* v112: a third scene, dusk over the bay, carries the thank-you; the harbour is reached by looking up into the sky and down again */
+.finale__dusk { position: absolute; left: clamp(22px, 7vw, 120px); top: clamp(76px, 13svh, 150px); width: min(640px, calc(100% - 44px)); text-align: left; pointer-events: none; text-shadow: 0 2px 22px rgb(0 0 0 / .45); opacity: 0; transform: translateY(14px); transition: opacity .8s ease, transform .9s ease; }
+.finale__dusk h2 { margin: 0; font: 600 clamp(34px, 3.8vw + 10px, 72px)/1.04 var(--font-display); letter-spacing: -.025em; color: #fbf4e8; text-wrap: balance; }
+.finale__dusk p { margin: 18px 0 0; max-width: 44ch; font-size: clamp(15px, .4vw + 13px, 19px); line-height: 1.55; color: rgb(251 244 232 / .88); }
+.finale.is-dusk .finale__msg { opacity: 0; transform: translateY(-10px); transition: opacity .8s ease, transform .9s ease; transition-delay: 0s; }
+.finale.is-dusk .finale__dusk { opacity: 1; transform: none; transition: opacity 1.2s ease 2.2s, transform 1.4s cubic-bezier(.2,.7,.2,1) 2.2s; }
+.finale.is-pan .finale__dusk { opacity: 0; transform: translateY(-24px); transition: opacity .7s ease, transform 1s ease; }
+.finale.is-3d.is-pan .finale__dema { transition: transform 2.4s cubic-bezier(.55,0,.45,1), opacity 1s ease .4s; transform: translateY(60vh); opacity: 0; }
+.finale__day svg { transition: filter 3s ease .3s; }
+.finale.is-dusk .finale__day svg { filter: sepia(.45) saturate(1.35) hue-rotate(-18deg) brightness(.78); }
+@media (max-width: 639px) { .finale__dusk { top: clamp(64px, 10svh, 100px); } .finale__dusk p { font-size: 15px; } }

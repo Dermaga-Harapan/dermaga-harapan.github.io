@@ -50,6 +50,7 @@ export async function start(canvas, { reduced = false } = {}) {
       vec3 zen = vec3(0.028, 0.055, 0.12), mid = vec3(0.52, 0.25, 0.17);
       vec3 hz = mix(vec3(0.78, 0.40, 0.26), vec3(1.0, 0.56, 0.24), pow(az, 6.0));
       vec3 k = mix(hz, mid, smoothstep(0.0, 0.07, e)); k = mix(k, zen, smoothstep(0.05, 0.30, e));
+      k = mix(k, k * vec3(0.45, 0.55, 0.85), smoothstep(-0.25, 0.6, -d.x) * smoothstep(0.0, 0.2, e) * 0.85);
       k += vec3(1.0, 0.5, 0.2) * pow(s, 22.0) * 0.5 * (1.0 - smoothstep(0.02, 0.28, e)) + vec3(1.0, 0.68, 0.38) * pow(s, 140.0) * 0.6 + vec3(1.3, 1.0, 0.7) * smoothstep(0.99955, 0.9998, s) * 1.6;
       vec3 c = n * wN + dc * wD + k * wK;
       float dawn = 4.0 * wN * wD;
@@ -497,14 +498,21 @@ export async function start(canvas, { reduced = false } = {}) {
   const onMove = e => { ptr.tx = e.clientX / innerWidth - 0.5; ptr.ty = e.clientY / innerHeight - 0.5; };
   if (!reduced) addEventListener('pointermove', onMove);
 
-  /* reveal: night to day while the camera pulls back and up. pan: the sun sinks while we turn a little left,
-     then the whip (A seconds speeding up, cut to the harbour, B seconds slowing onto the hero's frame) */
-  const REV = 4.6, DUSK = 2.1, A = 1.25, TURN = 1.35, B = 1.7, OFF = TURN * 3 / A * B / 3;
-  let t = 0, last = performance.now(), alive = true, rev = null, revK = 0, pan = null, inHarbour = false, yawX = 0;
+  /* three scenes, one per tap, each flowing out of the last:
+     reveal: night opens into day while the camera pulls back and up.
+     dusk:   the sun goes down over the bay while we drift towards the tree.
+     pan:    we look up into the evening sky (the same deep blue the harbour's sky has overhead),
+             the harbour takes the place of the hill while only sky is in view,
+             and we look back down onto the home page's own frame. */
+  const REV = 4.6, DUSK = 5.5, UP_T = 2.6, DOWN_T = 3.0, TOP = Math.PI / 2 * 0.9;
+  let t = 0, last = performance.now(), alive = true, rev = null, revK = 0, dk = null, dkK = 0, pan = null, inHarbour = false;
   const camPos = new THREE.Vector3(), camTgt = new THREE.Vector3(), dir = new THREE.Vector3(), hp = new THREE.Vector3(), hd = new THREE.Vector3();
+  const KOFF = new THREE.Vector3(1.5, 0.5, 3), DRIFT = new THREE.Vector3(-0.3, 0, -1);
   const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   const dayTarget = () => narrow ? D_T.clone().add(new THREE.Vector3(-46, 4, 0)) : D_T;
   const nightTarget = () => narrow ? N_T.clone().add(new THREE.Vector3(0.6, 0.1, 0.4)) : N_T;
+  /* tip a view direction up towards the zenith by k (0 = as it is, 1 = TOP) */
+  const tilt = (d, k) => { const el = Math.asin(Math.max(-1, Math.min(1, d.y))), yaw = Math.atan2(d.x, d.z), e2 = el + (TOP - el) * k; return d.set(Math.sin(yaw) * Math.cos(e2), Math.sin(e2), Math.cos(yaw) * Math.cos(e2)); };
   function toHarbour() {
     inHarbour = true; buildH();
     pass.scene = Hb.scene; pass.camera = camH;
@@ -512,28 +520,36 @@ export async function start(canvas, { reduced = false } = {}) {
   }
   function step(dt) {
     t += dt; U.uT.value = t;
-    let speed = 0;
-    if (rev) { revK = Math.min(1, (performance.now() - rev.t0) / 1000 / REV); if (revK >= 1 && !rev.done) { rev.done = true; rev.res(); } }
+    const now = performance.now();
+    if (rev) { revK = Math.min(1, (now - rev.t0) / 1000 / REV); if (revK >= 1 && !rev.done) { rev.done = true; rev.res(); } }
+    if (dk) dkK = Math.min(1, (now - dk.t0) / 1000 / DUSK);
+    let up = 0, down = 0;
     if (pan) {
-      const s = (performance.now() - pan.t0) / 1000;
-      W.K = sm(0, 1, s / (DUSK + A * 0.85)); W.D = 1 - W.K; W.N = 0;
-      if (s < DUSK) yawX = 0.22 * ease(s / DUSK);
-      else if (s < DUSK + A) { const k = (s - DUSK) / A; yawX = 0.22 + TURN * k * k * k; speed = TURN * 3 * k * k / A; }
+      const s = (now - pan.t0) / 1000;
+      if (s < UP_T) up = ease(s / UP_T);
       else {
         if (!inHarbour) toHarbour();
-        const k = Math.min(1, (s - DUSK - A) / B); pan.off = -OFF * Math.pow(1 - k, 3); speed = OFF * 3 * Math.pow(1 - k, 2) / B;
+        const k = Math.min(1, (s - UP_T) / DOWN_T); down = 1 - (1 - Math.pow(1 - k, 3));
         if (k >= 1 && !pan.landed) { pan.landed = true; setTimeout(() => pan.done(), 250); }
       }
-    } else if (rev) { const k = sm(0.05, 0.8, revK); W.D = k; W.N = 1 - k; W.K = 0; }
-    canvas.style.filter = speed > 0.25 ? `blur(${Math.min(9, (speed - 0.25) * 3).toFixed(2)}px)` : '';
+    }
     if (inHarbour) {
       hT += dt; Hb.step(hT);
       heroCamPos(hf, hT, hp); camH.position.copy(hp);
-      hd.copy(hf.look).sub(hp).applyAxisAngle(UP, pan ? pan.off : 0);
+      hd.copy(hf.look).sub(hp).normalize(); tilt(hd, down);
       camH.lookAt(hp.add(hd));
       return;
     }
+    if (dk) { const k = sm(0, 1, dkK); W.K = k; W.D = 1 - k; W.N = 0; }
+    else if (rev) { const k = sm(0.05, 0.8, revK); W.D = k; W.N = 1 - k; W.K = 0; }
     applyHour();
+    if (up > 0) {
+      /* meet the harbour's light on the way up */
+      renderer.toneMappingExposure += (0.78 - renderer.toneMappingExposure) * up;
+      bloom.strength += (0.42 - bloom.strength) * up; bloom.threshold += (0.92 - bloom.threshold) * up;
+      stars.material.uniforms.uA.value *= 1 - up;
+      clouds.forEach(c => { c.material.opacity *= 1 - up; });
+    }
     ffMat.uniforms.uA.value = W.N + W.K * 0.5; ffMat.uniforms.uRise.value = rev ? sm(0, 0.7, revK) * (1 - W.K) : 0;
     /* the scene's own life: lantern flicker, boats, people, clouds, kites, leaves */
     const fl = 1 + Math.sin(t * 9) * 0.04 + Math.sin(t * 23 + 1) * 0.03;
@@ -545,14 +561,18 @@ export async function start(canvas, { reduced = false } = {}) {
     kites.forEach(k => { const p = new THREE.Vector3(k.from.x - 6 + Math.sin(t * 0.5 + k.ph) * 2.5, k.from.y + 16 + Math.sin(t * 0.8 + k.ph) * 1.5, k.from.z - 10); k.k.position.copy(p); k.k.rotation.set(0.3, 0.6, Math.sin(t * 1.4 + k.ph) * 0.3); k.line.geometry.setFromPoints([k.from, p]); });
     leafGroup.rotation.z = Math.sin(t * 0.7) * 0.008; leafGroup.rotation.x = Math.sin(t * 0.5 + 1) * 0.006;
     /* where we stand */
-    const e = ease(revK);
+    const e = ease(revK), kd = ease(dkK);
     camPos.copy(N_P).lerp(D_P, e); camPos.y += Math.sin(Math.PI * e) * 5;
     camTgt.copy(nightTarget()).lerp(dayTarget(), sm(0, 1, e * 1.15));
     if (!rev && !reduced) camPos.z -= Math.min(t * 0.05, 0.6);
-    if (revK >= 1 && !reduced) camPos.addScaledVector(new THREE.Vector3(-0.3, 0, -1), Math.min((performance.now() - rev.t0) / 1000 - REV, 20) * 0.12);
-    camPos.y += Math.sin(t * 0.5) * 0.03;
+    if (revK >= 1 && !reduced) camPos.addScaledVector(DRIFT, Math.min((now - rev.t0) / 1000 - REV, 16) * 0.1);
+    camPos.addScaledVector(KOFF, kd);
+    if (dk && !reduced) camPos.addScaledVector(DRIFT, Math.min((now - dk.t0) / 1000 - DUSK, 12) * Math.min(1, dkK) * 0.04);
+    camPos.y += Math.sin(t * 0.5) * 0.03 + up * 1.5;
     ptr.x += (ptr.tx - ptr.x) * 0.03; ptr.y += (ptr.ty - ptr.y) * 0.03;
-    dir.copy(camTgt).sub(camPos).normalize().applyAxisAngle(UP, yawX - ptr.x * 0.05); dir.y -= ptr.y * 0.03;
+    const calm = 1 - up;
+    dir.copy(camTgt).sub(camPos).normalize().applyAxisAngle(UP, (narrow ? 0.12 : 0.26) * kd - ptr.x * 0.05 * calm); dir.y -= ptr.y * 0.03 * calm; dir.normalize();
+    tilt(dir, up);
     camera.position.copy(camPos); camera.lookAt(camPos.x + dir.x * 100, camPos.y + dir.y * 100, camPos.z + dir.z * 100);
   }
   function loop(now) {
@@ -574,8 +594,16 @@ export async function start(canvas, { reduced = false } = {}) {
         rev = { t0: performance.now(), done: false, res };
       });
     },
-    /* dusk falls, then the turn into the home page's frame; resolves once it has settled there */
-    pan() { return new Promise(res => { if (reduced) return res(null); buildH(); if (!rev) { rev = { t0: performance.now() - REV * 1000, done: true, res: () => {} }; revK = 1; } pan = { t0: performance.now(), off: -OFF, done: res }; }); },
+    /* the sun goes down over the bay */
+    dusk() {
+      if (dk) return;
+      if (!rev) { rev = { t0: performance.now() - REV * 1000, done: true, res: () => {} }; revK = 1; }
+      buildH();
+      if (reduced) { dk = { t0: performance.now() - DUSK * 1000 }; dkK = 1; step(0); composer.render(); return; }
+      dk = { t0: performance.now() };
+    },
+    /* up into the sky, across into the harbour, down onto the home page's frame; resolves once it has settled there */
+    pan() { return new Promise(res => { if (reduced) return res(null); buildH(); if (!rev) { rev = { t0: performance.now() - REV * 1000, done: true, res: () => {} }; revK = 1; } if (!dk) { dk = { t0: performance.now() - DUSK * 1000 }; dkK = 1; } pan = { t0: performance.now(), done: res }; }); },
     /* the harbour's clock, for the home page to carry on from */
     harbourTime() { return inHarbour ? hT : null; },
     stop() { alive = false; ro.disconnect(); removeEventListener('pointermove', onMove); renderer.dispose(); }
