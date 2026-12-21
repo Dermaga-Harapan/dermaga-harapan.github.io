@@ -308,13 +308,8 @@ export async function start(canvas, { reduced = false } = {}) {
   const winMat = new THREE.PointsMaterial({ size: 0.9, color: new THREE.Color(2.4, 1.6, 0.7), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true });
   { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(windows, 3)); scene.add(new THREE.Points(g, winMat)); }
 
-  /* ---------------- six university rectorates round the bay (finale-campus.js), and their name tags ---------------- */
+  /* ---------------- six university rectorates round the bay (finale-campus.js) ---------------- */
   const campus = buildCampuses(H); scene.add(campus.group);
-  const tags = campus.labels.map(l => {
-    const e = document.createElement('div'); e.className = 'finale__tag'; e.setAttribute('aria-hidden', 'true');
-    e.innerHTML = `<b>${l.short}</b><span>${l.city}</span>`; canvas.parentElement.appendChild(e); return { e, at: l.at, foot: l.foot };
-  });
-  const tp = new THREE.Vector3();
 
   /* ---------------- sailboats in the bay ---------------- */
   const boats = [], sailMats = [];
@@ -544,7 +539,6 @@ export async function start(canvas, { reduced = false } = {}) {
       }
     }
     if (inHarbour) {
-      if (tags[0].e.style.opacity !== '0') tags.forEach(tg => { tg.e.style.opacity = '0'; });
       hT += dt; Hb.step(hT);
       heroCamPos(hf, hT, hp); camH.position.copy(hp);
       hd.copy(hf.look).sub(hp).normalize(); tilt(hd, down);
@@ -585,25 +579,6 @@ export async function start(canvas, { reduced = false } = {}) {
     dir.copy(camTgt).sub(camPos).normalize().applyAxisAngle(UP, (narrow ? 0.12 : 0.26) * kd - ptr.x * 0.05 * calm); dir.y -= ptr.y * 0.03 * calm; dir.normalize();
     tilt(dir, up);
     camera.position.copy(camPos); camera.lookAt(camPos.x + dir.x * 100, camPos.y + dir.y * 100, camPos.z + dir.z * 100);
-    /* the campus name tags follow their buildings while the day and the dusk are on screen */
-    const show = rev ? sm(0.82, 1, revK) * (1 - sm(0, 0.25, up)) : 0;
-    camera.updateMatrixWorld();
-    const cw = canvas.clientWidth, ch = canvas.clientHeight;
-    /* a tag never sits on the words: the text block on screen is kept clear */
-    let box = null;
-    if (show > 0.01) for (const sel of ['.finale__dusk', '.finale__msg']) { const te = canvas.parentElement.querySelector(sel); if (te && +getComputedStyle(te).opacity > 0.05) { box = te.getBoundingClientRect(); const cb = canvas.getBoundingClientRect(); box = { l: box.left - cb.left - 12, r: box.right - cb.left + 12, t: box.top - cb.top - 12, b: box.bottom - cb.top + 30 }; break; } }
-    for (const tg of tags) {
-      /* over the roof, or under the building's foot when the roof is behind the words */
-      let below = false;
-      tp.copy(tg.at).project(camera);
-      let sx = (tp.x + 1) / 2 * cw, sy = (1 - tp.y) / 2 * ch;
-      const inBox = (x, y) => box && x > box.l && x < box.r && y > box.t && y < box.b;
-      if (inBox(sx, sy)) { tp.copy(tg.foot).project(camera); sx = (tp.x + 1) / 2 * cw; sy = (1 - tp.y) / 2 * ch + 16; below = true; }
-      const on = show > 0.01 && tp.z < 1 && Math.abs(tp.x) < 0.96 && tp.y < 0.92 && tp.y > -0.9 && !inBox(sx, sy + (below ? 30 : 0));
-      tg.e.style.opacity = on ? show.toFixed(3) : '0';
-      tg.e.classList.toggle('is-below', below);
-      if (on) tg.e.style.transform = `translate(${sx.toFixed(1)}px, ${sy.toFixed(1)}px) translate(-50%, ${below ? '0' : '-100%'})`;
-    }
   }
   function loop(now) {
     if (!alive) return;
@@ -636,7 +611,7 @@ export async function start(canvas, { reduced = false } = {}) {
     pan() { return new Promise(res => { if (reduced) return res(null); buildH(); if (!rev) { rev = { t0: performance.now() - REV * 1000, done: true, res: () => {} }; revK = 1; } if (!dk) { dk = { t0: performance.now() - DUSK * 1000 }; dkK = 1; } pan = { t0: performance.now(), done: res }; }); },
     /* the harbour's clock, for the home page to carry on from */
     harbourTime() { return inHarbour ? hT : null; },
-    stop() { alive = false; tags.forEach(tg => tg.e.remove()); ro.disconnect(); removeEventListener('pointermove', onMove); renderer.dispose(); }
+    stop() { alive = false; ro.disconnect(); removeEventListener('pointermove', onMove); renderer.dispose(); }
   };
 
   /* ---------------- helpers ---------------- */
