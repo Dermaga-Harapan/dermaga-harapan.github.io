@@ -1,5 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><g transform="translate(0.00 89.68) scale(0.81529)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><g transform="translate(12.4 97.8) scale(0.7757)">
   <defs><clipPath id="dh-sky-fav"><path d="M0 0H628V224H593L325 364 33 224H0Z"/></clipPath></defs>
+  <g fill="#fff" stroke="#fff" stroke-width="28" stroke-linejoin="round">
+    <circle cx="331" cy="25" r="25"/>
+    <circle cx="327.5" cy="293" r="212" clip-path="url(#dh-sky-fav)" stroke="none"/>
+    <path d="M118 258A212 212 0 0 1 537 258L325 364Z"/>
+    <path d="M33 224 325 364 593 224 627 266 358 408H295L1 266Z"/><path d="M87 216 325 335 559 214 578 232 325 364 64 240Z"/>
+  </g>
   <circle cx="331" cy="25" r="25" fill="#ecc256"/>
   <g clip-path="url(#dh-sky-fav)">
     <circle cx="327.5" cy="293" r="212" fill="#f0d765"/>

@@ -18,6 +18,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildCampuses, levelGround, nearSite } from './finale-campus.js';
+import { furnishCabin, mooredShips } from './finale-props.js';
 
 export async function start(canvas, { reduced = false } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -237,7 +238,7 @@ export async function start(canvas, { reduced = false } = {}) {
       x.setLineDash([]); x.beginPath(); x.moveTo(198, 111); x.lineTo(212, 125); x.moveTo(212, 111); x.lineTo(198, 125); x.stroke();
     });
     const map = add(new THREE.PlaneGeometry(0.95, 0.6).rotateX(-Math.PI / 2), M('#ffffff', { map: chart, roughness: 0.95 }), 0.25, top + 0.006, DZ + 0.02); map.rotation.y = -0.06;
-    cyl(V(0.74, top + 0.05, DZ - 0.25), V(0.9, top + 0.05, DZ + 0.3), 0.05, 0.05, M('#e6d6b0'));
+    cyl(V(0.74, top + 0.05, DZ - 0.25), V(0.9, top + 0.05, DZ + 0.3), 0.05, 0.05, M('#8c7a56'));
     const dv = new THREE.Group(); dv.position.set(0.3, top + 0.02, DZ + 0.05); ship.add(dv);
     cyl(V(0, 0, 0), V(0.16, 0, -0.2), 0.008, 0.004, brass, dv); cyl(V(0, 0, 0), V(0.22, 0, -0.08), 0.008, 0.004, brass, dv);
     /* compass */
@@ -268,6 +269,8 @@ export async function start(canvas, { reduced = false } = {}) {
     box(1.1, 0.55, 0.6, KIT('table', '#b08a66', '#6a4428', {}, 1.2), -2.1, CF + 0.28, 10.0); box(1.14, 0.08, 0.64, iron, -2.1, CF + 0.5, 10.0);
     box(1.6, 0.04, 1.1, M('#7a2e26', { roughness: 1 }), 0, CF + 0.02, 11.4);
   }
+  const PROP = { midWood, darkWood, tableMat, deckMat, brass, iron, glassMat, sailMat, ropeMat };
+  furnishCabin({ ship, add, box, cyl, M, KIT, mats: PROP, canvasTex, rnd: mulberry(77), CF, CC, CZ0, CZ1, CW });
   const deskLamp = new THREE.PointLight('#ffb25c', 5, 9, 1.6); deskLamp.position.set(1.05, CF + 0.97, CZ1 - 1.0); ship.add(deskLamp);
   const cabinFill = new THREE.PointLight('#ff9a4a', 3.2, 9, 1.4); cabinFill.position.set(0, -0.6, 11.6); ship.add(cabinFill);
 
@@ -633,7 +636,7 @@ export async function start(canvas, { reduced = false } = {}) {
     const c = document.createElement('canvas'); c.width = 512; c.height = 342; const x = c.getContext('2d');
     x.fillStyle = '#24408e'; x.fillRect(0, 0, 512, 342); x.fillStyle = '#f6f1e6'; x.fillRect(14, 14, 484, 314);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
-    const img = new Image(); img.onload = () => { const w = 330, h = w * 408 / 628; x.drawImage(img, (512 - w) / 2, (342 - h) / 2, w, h); t.needsUpdate = true; };
+    const img = new Image(); img.onload = () => { const w = 330, h = w * 440 / 660; x.drawImage(img, (512 - w) / 2, (342 - h) / 2, w, h); t.needsUpdate = true; };
     img.src = new URL('../brand/logo.svg', import.meta.url).href;
     return t;
   })();
@@ -665,6 +668,8 @@ export async function start(canvas, { reduced = false } = {}) {
       arm.rotation.z = -2.6; harbour.add(p); people.push({ p, arm, wave: i % 3 !== 2, ph: rnd() * 6 });
     }
   }
+  /* ships that arrived before us, made fast on both sides of the pier */
+  const moored = mooredShips({ harbour, add, cyl, M, KIT, mats: PROP, canvasTex, rnd: mulberry(58), PIER });
   /* small boats in the bay, gulls */
   const boats = [];
   {
@@ -694,7 +699,7 @@ export async function start(canvas, { reduced = false } = {}) {
 
   /* the ship and the rectorates are hundreds of small parts that never move against each other: joined into one mesh per material,
      the graphics card gets a few dozen drawing orders per picture in place of more than a thousand */
-  bake(ship); bake(campus.group);
+  bake(ship); bake(campus.group); moored.forEach(o => bake(o.g));
 
   /* ---------------- light ---------------- */
   const hemi = new THREE.HemisphereLight('#2a3a62', '#0b0d12', 0.3); scene.add(hemi);
@@ -814,7 +819,9 @@ export async function start(canvas, { reduced = false } = {}) {
     /* the camera, in the ship's frame, with a walking sway and the pointer's small pull */
     ptr.x += (ptr.tx - ptr.x) * 0.04; ptr.y += (ptr.ty - ptr.y) * 0.04;
     const bob = Math.sin(bobPh) * 0.035, sway = Math.sin(bobPh * 0.5) * 0.02;
-    const yaw = cur.yaw - ptr.x * 0.12 * (1 - lookUp) - 0.55 * lookUp, pitch = cur.pitch - ptr.y * 0.06 * (1 - lookUp) + (Math.PI / 2 * 0.92 - cur.pitch) * lookUp;
+    /* held upright, the last frame turns a little to the left, so the pier and the ships along it are in the picture */
+    const aside = narrow ? 0.24 * (stage === 4 && !move ? 1 : move && move.to === 4 ? sm(0.35, 1, move.el / move.T) : 0) * (1 - lookUp) : 0;
+    const yaw = cur.yaw + aside - ptr.x * 0.12 * (1 - lookUp) - 0.55 * lookUp, pitch = cur.pitch - ptr.y * 0.06 * (1 - lookUp) + (Math.PI / 2 * 0.92 - cur.pitch) * lookUp;
     camW.set(cur.p.x + sway, cur.p.y + bob + lookUp * 0.4, cur.p.z).applyMatrix4(ship.matrixWorld);
     dirL.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).applyQuaternion(ship.quaternion);
     /* the near plane moves out once we are in the open: depth is then fine enough that windows on the far shore do not flicker */
@@ -827,10 +834,11 @@ export async function start(canvas, { reduced = false } = {}) {
     const fl = 1 + Math.sin(t * 9) * 0.05 + Math.sin(t * 23 + 1) * 0.03;
     bulbMat.color.setRGB(2.6 * lampK * fl, 1.6 * lampK * fl, 0.6 * lampK);
     glassMat.color.setRGB(1.8 * fl * (0.5 + 0.5 * lampK), 1.25 * fl * (0.5 + 0.5 * lampK), 0.55 * (0.5 + 0.5 * lampK));
-    deskLamp.intensity = 7 * fl; cabinFill.intensity = 3.2 * fl; stairL.intensity = 4 * fl; doorL.intensity = 3 * lampK * fl; foreL.forEach(l => { l.intensity = 2.6 * lampK * fl; });
+    deskLamp.intensity = 7 * fl; cabinFill.intensity = 4.6 * fl; stairL.intensity = 4 * fl; doorL.intensity = 3 * lampK * fl; foreL.forEach(l => { l.intensity = 2.6 * lampK * fl; });
     flags.forEach(({ f, base }, i) => { const a = f.geometry.attributes.position; for (let k = 0; k < a.count; k++) { const x = base[k * 3]; a.array[k * 3 + 2] = Math.sin(x * 2 - t * 4 - i) * 0.18 * (x / 3); } a.needsUpdate = true; });
     const greet = sm(0.3, 1, docked);
     people.forEach(o => { o.arm.rotation.z = o.wave ? -2.6 + Math.sin(t * 6 + o.ph) * 0.45 * greet : -0.2; });
+    moored.forEach(o => { const k = o.big ? 1 : 1.8; o.g.position.y = Math.sin(t * 0.8 + o.ph) * 0.06 * k; o.g.rotation.z = Math.sin(t * 0.6 + o.ph) * 0.009 * k; });
     boats.forEach(o => { o.b.position.y = 0.1 + Math.sin(t * 1.1 + o.ph) * 0.12; o.b.rotation.z = Math.sin(t * 0.9 + o.ph) * 0.05; });
     gulls.forEach(o => { const a = o.ph + t * o.sp; o.g.position.set(o.cx + Math.cos(a) * o.r, o.y + Math.sin(t * 0.7 + o.ph) * 2, o.cz + Math.sin(a) * o.r); o.g.rotation.y = -a; const w = o.g.geometry.attributes.position, fl2 = Math.sin(t * 7 + o.ph) * 0.35; w.array[4] = 0.1 + fl2; w.array[13] = 0.1 + fl2; w.needsUpdate = true; o.g.visible = cur.hour > 2.2; });
     clouds.forEach(c => { c.position.x = c.userData.x + t * c.userData.v; });

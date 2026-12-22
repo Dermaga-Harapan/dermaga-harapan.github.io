@@ -537,7 +537,6 @@
         ${box('sun', L('Yang Bisa Kamu Latih', 'What you can practise'), 'sunrise', sw.weaknesses, it => `<p class="t-small"><b>${L('Langkah', 'Next step')}:</b> ${esc(X(it, 'development_action'))}</p>`)}
         ${box('sky', L('Tempat untuk Mencoba', 'Places to try things'), 'telescope', sw.opportunities, it => `<p class="t-small"><b>${L('Coba', 'Try')}:</b> ${esc(arrX(it, 'suggested_experiments').join(' · '))}</p>`)}
         ${box('coral', L('Tantangan & Cara Mengatasinya', 'Challenges and how to handle them'), 'life-buoy', sw.threats, it => `<p class="t-small">${esc(X(it, 'mitigation'))}</p>`)}</div>
-      ${X(sw, 'disclaimer') ? `<p class="t-small muted">${esc(X(sw, 'disclaimer'))}</p>` : ''}
       ${X(P, 'insight') ? `<div class="grid2"><div>${sub(L('Yang Kami Amati', 'What we notice'), 'search', 'sky')}${list(arrX(P, 'whatWeNotice'))}</div><div>${sub(L('Pola Unik Berpikirmu', 'Your distinctive thinking pattern'), 'lightbulb', 'sun')}<p>${esc(X(P, 'insight'))}</p></div></div>` : `<div>${sub(L('Yang Kami Amati', 'What we notice'), 'search', 'sky')}${list(arrX(P, 'whatWeNotice'))}</div>`}
       <div class="grid2"><div>${sub(L('Ruang Bertumbuhmu', 'Your room to grow'), 'sprout', 'leaf')}<p>${esc(X(P, 'growthEdge'))}</p></div><div>${sub(L('Topik untuk Dijelajahi Berikutnya', 'Topics to explore next'), 'map', 'coral')}<ul class="chips">${arrX(P, 'areasToExplore').map(a => `<li class="chip">${esc(a)}</li>`).join('')}</ul></div></div>
       ${sub(L('Kartu Ringkas untuk Bahan Diskusi', 'A short card to start a conversation'), 'message-square-heart', 'teal')}
@@ -792,7 +791,7 @@
     body(`${stageLabel()}: ${stageValue()}`, 22, 2, colW); if (targetDirection() !== stageValue()) body(targetDirection(), 22, 2, colW); y += 8;
     tiers.slice(0, 3).forEach(m => { body(`• ${X(m, 'tierLabel')}: ${X(m, 'majorName')} (${m.matchScore}%)`, 22, 2, colW); y += 6; });
     careers.slice(0, 2).forEach(c => { body(`• ${L('Bidang kerja', 'Field of work')}: ${X(c, 'title')} (${c.matchScore}%)`, 22, 2, colW); y += 6; });
-    DH.qrDraw(x, link(), qx, yDir - 8, qr); x.strokeStyle = K.ink; x.lineWidth = 2; x.strokeRect(qx, yDir - 8, qr, qr);
+    DH.qrDraw(x, R.sample ? link() : DH.qrLink(R), qx, yDir - 8, qr); x.strokeStyle = K.ink; x.lineWidth = 2; x.strokeRect(qx, yDir - 8, qr, qr);
     x.fillStyle = K.muted; x.font = F(500, 17, 't'); x.textAlign = 'center'; x.fillText(L('Pindai untuk membuka', 'Scan to open the'), qx + qr / 2, yDir + qr + 24); x.fillText(L('hasil lengkap', 'full results'), qx + qr / 2, yDir + qr + 46); x.textAlign = 'left';
     /* page 2: for parents, things to talk about, this week, notes and signatures */
     pg(2); const ps = P.parentSummary || {};
@@ -823,9 +822,9 @@
       <div class="linkdlg__url"><input type="text" readonly value="${DH.esc(u)}" aria-label="${L('Tautan hasil', 'Result link')}"><button class="btn btn--primary btn--sm" type="button" data-copy-link>${icon('copy')}${L('Salin', 'Copy')}</button></div>
       <p class="t-small" data-link-st role="status"></p>
       <div class="btn-row"><a class="btn btn--secondary" href="${DH.esc(wa)}" target="_blank" rel="noopener">${L('Kirim lewat WhatsApp', 'Send on WhatsApp')}</a>${navigator.share ? `<button class="btn btn--secondary" type="button" data-share-link>${L('Bagikan…', 'Share…')}</button>` : ''}<button class="btn btn--secondary" type="button" data-qr-dl>${L('Unduh QR', 'Download QR')}</button></div>
-      ${R.sample ? '' : `<p class="t-small muted linkdlg__warn">${icon('shield')}<span>${L('Seluruh hasil tersimpan di dalam tautan ini, tidak di server kami. Siapa pun yang memegang tautan atau QR ini bisa membuka hasilmu, jadi bagikan hanya ke orang yang kamu percaya.', 'The whole result lives inside this link, not on our servers. Anyone holding this link or QR code can open your results, so share it only with people you trust.')}</span></p>`}
+      ${R.sample ? '' : `<p class="t-small muted linkdlg__warn">${icon('shield')}<span>${L('Seluruh hasil ada di dalam tautan ini. Salinannya juga masuk ke catatan tim Dermaga Harapan untuk ditinjau ulang. Siapa pun yang memegang tautan atau QR ini bisa membuka hasilmu, jadi bagikan hanya ke orang yang kamu percaya.', 'The whole result is inside this link. A copy also goes to the records of the Dermaga Harapan team for review. Anyone holding this link or QR code can open your results, so share it only with people you trust.')}</span></p>`}
       <div class="btn-row"><button class="btn btn--secondary" type="button" data-close>${L('Tutup', 'Close')}</button></div></div>`;
-    const qc = DH.qrCanvas(u, 720); qc.setAttribute('role', 'img'); qc.setAttribute('aria-label', L('Kode QR tautan hasil', 'QR code of the result link')); dlg.querySelector('[data-qr]').appendChild(qc);
+    const qc = DH.qrCanvas(R.sample ? u : DH.qrLink(R), 720); qc.setAttribute('role', 'img'); qc.setAttribute('aria-label', L('Kode QR tautan hasil', 'QR code of the result link')); dlg.querySelector('[data-qr]').appendChild(qc);
     const st = dlg.querySelector('[data-link-st]');
     dlg.querySelector('[data-copy-link]').onclick = async () => { try { await navigator.clipboard.writeText(u); st.textContent = L('Tautan tersalin.', 'Link copied.'); } catch (e) { dlg.querySelector('input').select(); st.textContent = L('Tekan Ctrl/⌘ + C untuk menyalin.', 'Press Ctrl/⌘ + C to copy.'); } };
     const sh = dlg.querySelector('[data-share-link]'); if (sh) sh.onclick = async () => { try { await navigator.share({ title: 'Dermaga Harapan', text: L(`Hasil asesmen ${name}`, `${name}'s results`), url: u }); } catch (e) { /* closed */ } };

@@ -22,6 +22,15 @@ Kunci API Gemini **tidak boleh** ditaruh di situs: GitHub Pages bisa dibaca siap
 
 Setiap tes yang selesai akan menambah satu baris di tab "Form Responses 1", dengan kolom yang sama seperti baris contoh yang sudah ada.
 
+Tautan hasil masuk ke dua kolom terakhir tab itu. QR-nya masuk ke tab "QR Hasil", yang dibuat sendiri oleh skrip saat pengisi pertama masuk.
+
+### Memperbarui skrip (URL tetap sama)
+
+1. Ekstensi > Apps Script, ganti seluruh isi `Code.gs` dengan `_dev/backend/sheet.gs`, simpan.
+2. Terapkan > Kelola penerapan > ikon pensil > Versi: Versi baru > Terapkan.
+
+Jangan pilih "Penerapan baru": alamatnya akan berganti dan situs tidak lagi terhubung.
+
 ## 2. AI Labs
 
 Yang dibutuhkan:

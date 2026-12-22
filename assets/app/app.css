@@ -2366,9 +2366,9 @@ html[data-theme="dark"] .hub__node rect { stroke: #1d2340; }
 .dlcard .btn-row { flex-wrap: wrap; }
 
 /* the Dermaga Harapan logo (assets/brand/logo.svg): book, sun and compass star */
-.nav__logo .brand-mark { height: 30px; width: auto; flex: none; filter: drop-shadow(0 0 .6px #fdf8f0) drop-shadow(0 0 .6px #fdf8f0) drop-shadow(0 0 .6px #fdf8f0); }
-.sitefoot .nav__logo .brand-mark { height: 38px; }
-@media (max-width: 639px) { .nav__logo .brand-mark { height: 26px; } }
+.nav__logo .brand-mark { height: 34px; width: auto; flex: none; }   /* the white border is part of the drawing */
+.sitefoot .nav__logo .brand-mark { height: 42px; }
+@media (max-width: 639px) { .nav__logo .brand-mark { height: 30px; } }
 
 /* v88: the results chest and the story grow with their card; the system's one-screen height
    (fixed from 1280px up) cut the opened card off and left nothing to scroll */
@@ -2387,7 +2387,7 @@ main > section.chest, main > section.story { height: auto !important; min-height
 }
 @media (min-width: 1024px) and (max-width: 1099px) {
   .nav__logo { font-size: 19px; gap: 6px; }
-  .nav__logo .brand-mark { height: 26px; }
+  .nav__logo .brand-mark { height: 30px; }
   .nav__links .nav__link { padding-inline: 7px; font-size: 15px; }
   .nav__actions .btn { padding-inline: 12px; }
 }

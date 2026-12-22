@@ -98,7 +98,7 @@
   DH.bio = () => LS.get('dh_bio', null);
   DH.run = () => LS.get('dh_run', null);
   DH.result = () => LS.get('dh_result', null);
-  /* the result link: the whole result packed into the link's #hash (never sent to any server).
+  /* the result link: the whole result packed into the link's #hash (a browser never sends that part when the link is opened).
      Fields: version, name, school, grade, level, dream, time (base 36), certificate no., answers as "07C" per question in order */
   const b64u = {
     enc: s => { let b = ''; new TextEncoder().encode(s).forEach(c => { b += String.fromCharCode(c); }); return btoa(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); },
@@ -120,6 +120,8 @@
     } catch (e) { return null; }
   };
   DH.resultLink = r => location.origin + location.pathname.replace(/[^/]*$/, '') + 'hasil.html#h=' + DH.packResult(r);
+  /* the same link for a QR code, which holds at most 666 characters: only a very long dream has to be shortened for it */
+  DH.qrLink = r => { let u = DH.resultLink(r), d = String((r.bio || {}).dream || ''); while (u.length > 660 && d) { d = d.slice(0, -10); u = DH.resultLink({ ...r, bio: { ...r.bio, dream: d } }); } return u; };
   /* Dema, the voyage mascot (a seagull) (assets/css/animasi.css). cls: '' still, 'dh-wave' waving, 'dh-cheer' cheering.
      Decorative: no id (it can appear many times on a page) and hidden from screen readers. */
   DH.camar = (cls = '') => `<svg class="dh-camar${cls ? ' ' + cls : ''}" viewBox="0 0 200 225" aria-hidden="true" focusable="false">
@@ -252,7 +254,8 @@
 
   /* one row for the team's spreadsheet (Form Responses 1), sent once when a real test finishes.
      The columns follow the sheet: time, name, school, grade, learning, field, major, badge, strength,
-     submission id, then each answer as its option id and its words. Needs sheetEndpoint in config.js. */
+     submission id, then 30 answers as option id and words, then the certificate number and the result link.
+     qr is the same link as a small picture, made here (no outside QR service sees a student's result). */
   DH.sendToSheet = (res, out) => {
     const ep = window.DH_CONFIG && window.DH_CONFIG.sheetEndpoint; if (!ep || !out) return;
     try {
@@ -270,6 +273,11 @@
         learning: out.learningPreference ? out.learningPreference.title : '', field: field ? field.name : '',
         major: pf ? `${pf.majorName} (${pf.matchScore}%)` : '', badge: out.badge ? `${out.badge.title_id}${out.badge.title_en ? ` (${out.badge.title_en})` : ''}` : '',
         strength: out.insight || (out.dna[0] && out.dna[0].description) || '', id: 'dh_sub_' + res.cert.replace(/\W/g, '') + '_' + Math.random().toString(16).slice(2, 10), answers: ans };
+      while (row.answers.length < 30) row.answers.push(['', '']);
+      try {
+        row.link = DH.resultLink(res); row.answers.push([res.cert, row.link]);
+        const ql = DH.qrLink(res), n = DH.qr(ql).length + 8; row.qr = DH.qrCanvas(ql, n * 4).toDataURL('image/png');
+      } catch (e) { console.warn(e); }
       fetch(ep, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(row) }).catch(() => {});
     } catch (e) { console.warn(e); }
   };
