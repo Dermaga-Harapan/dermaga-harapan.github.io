@@ -40,8 +40,15 @@
   const phase = isSmp ? 'smp' : 'kuliah';
   const C = id => E.COMPETENCIES[id];
   const EV = id => E.EVERYDAY_COMPETENCY_TRANSLATIONS[id];
-  const top = Object.values(P.scores).filter(s => C(s.id)).sort((a, b) => b.normalizedScore - a.normalizedScore)
-    .map(s => ({ id: s.id, v: Math.round(s.normalizedScore), s, meta: C(s.id), ev: EV(s.id) }));
+  /* an aspect that was never picked is shown as 1 to 5, not 0: rarely chosen does not mean unable. The higher the aspects
+     closest to it, the nearer to 5. Only what is shown changes; the match with majors uses the engine's own scores. */
+  const KIN = { analytical: ['quantitative', 'problem_solving'], quantitative: ['analytical', 'systems'], spatial: ['creative', 'systems'], systems: ['analytical', 'structured'], scientific: ['curiosity', 'analytical'], creative: ['curiosity', 'spatial'],
+    social: ['collaboration', 'communication'], communication: ['social', 'leadership'], structured: ['systems', 'persistence'], reflective: ['social', 'curiosity'], initiative: ['leadership', 'persistence'], adaptability: ['collaboration', 'curiosity'],
+    persistence: ['structured', 'initiative'], curiosity: ['scientific', 'reflective'], problem_solving: ['analytical', 'initiative'], leadership: ['initiative', 'collaboration'], collaboration: ['leadership', 'social'] };
+  const raw = id => (P.scores[id] && P.scores[id].normalizedScore) || 0;
+  const shown = s => Math.max(Math.round(s.normalizedScore), Math.min(5, 1 + Math.round(Math.max(0, ...(KIN[s.id] || []).map(raw)) / 20)));
+  const top = Object.values(P.scores).filter(s => C(s.id)).sort((a, b) => shown(b) - shown(a) || b.normalizedScore - a.normalizedScore)
+    .map(s => ({ id: s.id, v: shown(s), s, meta: C(s.id), ev: EV(s.id) }));
   const badge = P.badge;
   const dna = P.dna || [];
   const learn = P.learningPreference || {};
@@ -294,7 +301,7 @@
   function c2() {
     const hy = P.hybridInsight || {}; const tr = P.evidenceTrail || {};
     const COLS = ['sun', 'sky', 'coral', 'leaf'];
-    return `<div class="sonar"><div class="sonar__lead"><p class="chap__k">${icon('radar')}${L('Peta utama pulau ini', "This island's main map")}</p><h3 class="sonar__h">${L('Jaring Potensi: 17 aspek dalam satu gambar', 'Potential web: 17 aspects in one picture')}</h3><p>${L('Makin jauh titiknya dari tengah, makin sering kebiasaan itu muncul di pilihanmu. Empat teratas dibahas satu per satu di bawah.', 'The further a point sits from the centre, the more often that habit showed up in your choices. The top four are explained below.')}</p></div>
+    return `<div class="sonar"><div class="sonar__lead"><p class="chap__k">${icon('radar')}${L('Peta utama pulau ini', "This island's main map")}</p><h3 class="sonar__h">${L('Jaring Potensi: 17 aspek dalam satu gambar', 'Potential web: 17 aspects in one picture')}</h3><p>${L('Makin jauh titiknya dari tengah, makin sering kebiasaan itu muncul di pilihanmu. Empat teratas dibahas satu per satu di bawah. Angka 1 sampai 5 berarti jarang muncul, bukan tidak mampu.', 'The further a point sits from the centre, the more often that habit showed up in your choices. The top four are explained below. A score of 1 to 5 means rarely chosen, not unable.')}</p></div>
       <div class="radarbox">${DH.radar(top.map(a => a.v), top.map(a => X(a.meta, 'name')), { size: 560, pad: 128, label: L(`Jaring 17 aspek ${name}`, `${name}'s 17-aspect web`) })}
         <ol class="radarlist">${top.map(a => `<li><span>${esc(X(a.meta, 'name'))}</span>${meter(a.v)}<b class="mono">${a.v}</b></li>`).join('')}</ol></div></div>
       ${sub(L('4 Kekuatan Utamamu', 'Your 4 main strengths'), 'sparkles', 'sun')}

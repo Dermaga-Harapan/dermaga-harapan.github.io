@@ -276,9 +276,12 @@ export async function start(canvas, { reduced = false } = {}) {
     for (const s of [-1, 1]) add(new THREE.PlaneGeometry(4.4, -CF).rotateY(-s * Math.PI / 2), plankMat, s * 0.8, CF / 2, 6.4);
     for (let i = 0; i < 9; i++) {
       const y = CF + (i + 1) * 0.3, z = 8.3 - i * 0.46;
-      box(1.5, 0.07, 0.4, deckMat, 0, y - 0.035, z);
-      box(1.5, 0.3, 0.04, darkWood, 0, y - 0.18, z + 0.2);
+      box(1.6, 0.07, 0.5, deckMat, 0, y - 0.035, z - 0.05);
+      box(1.6, 0.3, 0.04, darkWood, 0, y - 0.18, z + 0.2);
     }
+    /* the landing at the top joins the deck, and the stairwell is closed below: on a tall phone screen the sky showed through here */
+    box(1.64, 0.07, 0.54, deckMat, 0, -0.038, 4.2);   /* the deck's last row of points is at z 4.0 */
+    box(1.7, -CF, 0.06, darkWood, 0, CF / 2 - 0.04, 3.97); box(1.7, 0.06, 4.7, darkWood, 0, CF - 0.03, 6.3);
     for (const s of [-1, 1]) {
       const a = V(s * 0.66, CF + 1.0, 8.7), b = V(s * 0.66, 1.0, 4.2);
       cyl(a, b, 0.04, 0.04, midWood);

@@ -1574,19 +1574,19 @@
     "rumpun": null,
     "bidang": null,
     "q": {
-      "id": "Bayangkan seseorang datang dan berterima kasih padamu dengan tulus. Ucapan terima kasih untuk apa yang paling membuatmu bangga?",
-      "en": "Imagine someone comes to thank you sincerely. Which thank-you would make you proudest?"
+      "id": "Di akhir tahun, sekolahmu memberi piala kecil kepada siswa yang sudah membantu orang lain. Kamu paling ingin mendapat piala itu karena apa?",
+      "en": "At the end of the year, your school gives a small trophy to students who have helped others. What would you most like to earn it for?"
     },
     "img": {
-      "scene": "Seorang remaja tersenyum malu saat seorang tetangga menjabat tangannya dan berterima kasih di depan rumah.",
-      "prompt": "An Indonesian teenager smiles shyly as an older neighbour shakes their hand warmly to say thank you in front of a modest house."
+      "scene": "Seorang siswa menerima piala kecil dari guru di halaman sekolah; orang-orang yang pernah ia bantu bertepuk tangan.",
+      "prompt": "In an Indonesian schoolyard, a smiling teacher in batik hands a small golden trophy to a shy, happy teenage student on a low wooden stage, while the people the student has helped clap: a canteen seller, an elderly man with a walking stick, a younger pupil with a book, a neighbour with a basket of chillies and tomatoes."
     },
     "opts": [
       {
         "k": "A",
         "t": {
-          "id": "Dagangan kantin jadi laris",
-          "en": "The canteen stall sells out"
+          "id": "Membuat dagangan kantin laris",
+          "en": "Making the canteen sell out"
         },
         "full": {
           "id": "Membantu penjual kantin menyusun harga paket hemat sampai dagangannya laris dan untungnya naik",
@@ -1608,7 +1608,7 @@
           "id": "Bantuan kecil seperti ide nama paket pun bisa membuat perbedaan besar.",
           "en": "Even small help, like an idea for a bundle name, can make a big difference."
         },
-        "icon": "piggy-bank",
+        "icon": "store",
         "w": {
           "quantitative": 2,
           "initiative": 2
@@ -1622,8 +1622,8 @@
       {
         "k": "B",
         "t": {
-          "id": "Kebun tetangga panen lagi",
-          "en": "A neighbour's garden harvests again"
+          "id": "Menyelamatkan kebun dari hama",
+          "en": "Saving a garden from pests"
         },
         "full": {
           "id": "Membantu tetangga mengatasi hama sampai tanaman cabai dan tomatnya bisa dipanen lagi",
@@ -1645,7 +1645,7 @@
           "id": "Merawat makhluk hidup butuh sabar, dan kesabaranmu adalah kekuatan.",
           "en": "Caring for living things takes patience, and your patience is a strength."
         },
-        "icon": "leaf",
+        "icon": "sprout",
         "w": {
           "problem_solving": 2,
           "persistence": 2
@@ -1659,8 +1659,8 @@
       {
         "k": "C",
         "t": {
-          "id": "Video kenangan yang bikin haru",
-          "en": "A farewell video that moves people"
+          "id": "Membuat video perpisahan kelas",
+          "en": "Making the class farewell video"
         },
         "full": {
           "id": "Membuat video kenangan perpisahan kelas yang membuat semua orang tertawa lalu terharu",
@@ -1682,7 +1682,7 @@
           "id": "Karyamu tidak harus viral; satu orang yang tersentuh sudah sangat berarti.",
           "en": "Your work does not need to go viral; touching one person already means a lot."
         },
-        "icon": "video",
+        "icon": "clapperboard",
         "w": {
           "creative": 3,
           "communication": 2
@@ -1696,8 +1696,8 @@
       {
         "k": "D",
         "t": {
-          "id": "Keluhan warga akhirnya didengar",
-          "en": "Residents finally get heard"
+          "id": "Menyampaikan keluhan warga",
+          "en": "Speaking up for residents"
         },
         "full": {
           "id": "Membantu warga menulis surat yang rapi sampai keluhan soal lampu jalan didengar pihak desa",
@@ -1719,7 +1719,7 @@
           "id": "Perubahan kecil seperti satu lampu jalan yang menyala lagi tetap patut dibanggakan.",
           "en": "A small change, like one street light working again, is still worth being proud of."
         },
-        "icon": "landmark",
+        "icon": "megaphone",
         "w": {
           "communication": 3,
           "social": 2
@@ -1733,8 +1733,8 @@
       {
         "k": "E",
         "t": {
-          "id": "Kakek bisa berjalan lagi",
-          "en": "Grandpa can walk again"
+          "id": "Menemani kakek belajar jalan lagi",
+          "en": "Helping Grandpa walk again"
         },
         "full": {
           "id": "Menemani kakek atau nenek berlatih berjalan tiap sore sampai kuat ke teras sendiri lagi",
@@ -1756,7 +1756,7 @@
           "id": "Kemajuan kecil setiap hari sama berharganya dengan kesembuhan besar.",
           "en": "Small progress each day is just as valuable as a full recovery."
         },
-        "icon": "heart",
+        "icon": "footprints",
         "w": {
           "social": 3,
           "persistence": 2
@@ -1770,8 +1770,8 @@
       {
         "k": "F",
         "t": {
-          "id": "Pengingat tugas otomatis",
-          "en": "An automatic homework reminder"
+          "id": "Membuat pengingat tugas otomatis",
+          "en": "Making an automatic task reminder"
         },
         "full": {
           "id": "Membuat pengingat jadwal otomatis untuk grup kelas sehingga tidak ada lagi yang lupa tugas",
@@ -1793,7 +1793,7 @@
           "id": "Tidak apa-apa kalau caramu masih coba-coba; banyak alat hebat lahir dari utak-atik.",
           "en": "It is fine if you are still experimenting; many great tools come from tinkering."
         },
-        "icon": "laptop",
+        "icon": "calendar-clock",
         "w": {
           "systems": 3,
           "problem_solving": 2
@@ -1807,8 +1807,8 @@
       {
         "k": "G",
         "t": {
-          "id": "Adik kelas makin percaya diri",
-          "en": "A younger student gains confidence"
+          "id": "Mengajari adik kelas sampai paham",
+          "en": "Teaching a younger student"
         },
         "full": {
           "id": "Menemani adik kelas belajar tiap minggu sampai nilai ulangannya naik dan ia lebih percaya diri",
@@ -1830,7 +1830,7 @@
           "id": "Setiap orang belajar dengan kecepatan berbeda, dan sabarmu sangat berarti.",
           "en": "Everyone learns at their own pace, and your patience means a lot."
         },
-        "icon": "school",
+        "icon": "book-open",
         "w": {
           "social": 2,
           "communication": 2,
@@ -1845,11 +1845,11 @@
       {
         "k": "H",
         "t": {
-          "id": "Hitunganku pas tanpa memanjat",
-          "en": "My sums were right, no climbing"
+          "id": "Menghitung tinggi pohon dari bawah",
+          "en": "Working out a tree's height"
         },
         "full": {
-          "id": "Menebak tinggi pohon dari panjang bayangannya sehingga tali spanduk yang dibeli panitia pas",
+          "id": "Menghitung tinggi pohon dari panjang bayangannya, jadi tali spanduk yang dibeli panitia pas",
           "en": "Working out a tree's height from the length of its shadow so the banner rope the organisers bought fits exactly"
         },
         "mean": {
@@ -1868,7 +1868,7 @@
           "id": "Kalau tebakanmu meleset, mencari tahu kenapa melesetnya justru bagian yang paling seru.",
           "en": "If your guess is off, figuring out why is actually the most fun part."
         },
-        "icon": "search-check",
+        "icon": "ruler",
         "w": {
           "quantitative": 3,
           "scientific": 1,

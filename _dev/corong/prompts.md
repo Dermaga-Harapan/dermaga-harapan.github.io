@@ -40,10 +40,10 @@ Two Indonesian high school students in white and grey uniforms, one girl in a hi
 ```
 
 ## B06
-Seorang remaja tersenyum malu saat seorang tetangga menjabat tangannya dan berterima kasih di depan rumah.
+Seorang siswa menerima piala kecil dari guru di halaman sekolah; orang-orang yang pernah ia bantu bertepuk tangan.
 
 ```
-An Indonesian teenager smiles shyly as an older neighbour shakes their hand warmly to say thank you in front of a modest house. Hand-drawn illustration with confident dark ink outlines and soft, warm watercolour-style flat colour fills, like a detailed editorial storybook drawing. Wide landscape 16:9 frame, eye-level view, rich background detail, natural daylight, warm greens, terracotta, soft blues and sunny yellows. Characters are Indonesian teenagers (SMP/SMA age) with varied skin tones and hairstyles; some girls wear a hijab; school uniforms (white shirt with grey or blue) or casual clothes as the scene needs. Friendly, curious expressions. No text, letters, numbers, signs with writing, logos or watermarks anywhere in the image.
+In an Indonesian schoolyard, a smiling teacher in batik hands a small golden trophy to a shy, happy teenage student on a low wooden stage, while the people the student has helped clap: a canteen seller, an elderly man with a walking stick, a younger pupil with a book, a neighbour with a basket of chillies and tomatoes. Hand-drawn illustration with confident dark ink outlines and soft, warm watercolour-style flat colour fills, like a detailed editorial storybook drawing. Wide landscape 16:9 frame, eye-level view, rich background detail, natural daylight, warm greens, terracotta, soft blues and sunny yellows. Characters are Indonesian teenagers (SMP/SMA age) with varied skin tones and hairstyles; some girls wear a hijab; school uniforms (white shirt with grey or blue) or casual clothes as the scene needs. Friendly, curious expressions. No text, letters, numbers, signs with writing, logos or watermarks anywhere in the image.
 ```
 
 ## M-S-1

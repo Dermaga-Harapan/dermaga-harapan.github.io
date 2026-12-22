@@ -369,7 +369,9 @@
     g += `<polygon class="rd__area" points="${vals.map((v, i) => pt(i, R * Math.max(0.04, v / 100)).join(',')).join(' ')}"/>`;
     vals.forEach((v, i) => { const [x, y] = pt(i, R * Math.max(0.04, v / 100)); g += `<circle class="rd__dot" cx="${x}" cy="${y}" r="3.5"/>`; });
     labels.forEach((l, i) => {
-      const [x, y] = pt(i, R + 14); const anchor = Math.abs(x - c) < 8 ? 'middle' : x > c ? 'start' : 'end';
+      /* near the top and bottom the names stand closest: the ones beside the middle go a little further out */
+      const up = Math.abs(Math.sin(-Math.PI / 2 + i * 2 * Math.PI / n)), out = n > 12 && up > 0.94 && up < 0.999 ? 14 + (up - 0.94) * 380 : n > 12 && i === 0 ? 34 : 14;
+      const [x, y] = pt(i, R + out); const anchor = Math.abs(x - c) < 8 ? 'middle' : x > c ? 'start' : 'end';
       /* a long name wraps to two lines at the space nearest its middle */
       let parts = [l];
       if (l.length > 13) { const sp = [...l.matchAll(/ /g)].map(m => m.index); if (sp.length) { const k = sp.reduce((b, p) => Math.abs(p - l.length / 2) < Math.abs(b - l.length / 2) ? p : b); parts = [l.slice(0, k), l.slice(k + 1)]; } }
