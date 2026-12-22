@@ -27,6 +27,7 @@ export function buildCampuses(H) {
   const M = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.82, flatShading: true, ...o });
   /* the windows: dark glass by day, warm light at dusk and night (the scene sets emissiveIntensity) */
   const win = new THREE.MeshStandardMaterial({ color: '#2c333c', emissive: new THREE.Color('#ffbf73'), emissiveIntensity: 0, roughness: 0.35 });
+  const glows = [win];
   const plinthM = M('#d6cdb4');
   const R2 = Math.SQRT2;
 
@@ -124,23 +125,39 @@ export function buildCampuses(H) {
       const sh = new THREE.Shape();
       sh.moveTo(-L / 2, 0); sh.quadraticCurveTo(0, Wd, L / 2, 0); sh.quadraticCurveTo(0, -Wd, -L / 2, 0);
       const geo = new THREE.ExtrudeGeometry(sh, { depth: Ht, bevelEnabled: false, curveSegments: 18, steps: 12 }).rotateX(-Math.PI / 2).toNonIndexed();
-      const p = geo.attributes.position, cols = [], c = new THREE.Color();
-      const grey = new THREE.Color('#8c9196'), red = new THREE.Color('#b5462e'), white = new THREE.Color('#f1ece0');
-      for (let i = 0; i < p.count; i++) {
-        const x = p.getX(i), y = p.getY(i), z = p.getZ(i), u = (x + L / 2) / L;
-        /* the sail: the top rises from the grey (back) edge to a peak over the white leading edge, and the leading edge leans out */
-        const top = Ht - 14 + 18 * Math.pow(u, 1.6);
-        const yy = y / Ht * top;
-        p.setXYZ(i, x + Math.pow(yy / top, 2) * 4 * u, yy, z);
-        if (z < 0) c.copy(grey); else if (u > 0.72) c.copy(white); else if (u > 0.6) c.copy(red); else c.copy(white).lerp(grey, 0.15);
-        if (z < 0 && u > 0.85) c.copy(red);
-        cols.push(c.r, c.g, c.b);
+      const p = geo.attributes.position, uv = geo.attributes.uv;
+      for (let i = 0; i < p.count; i += 3) {
+        const back = (p.getZ(i) + p.getZ(i + 1) + p.getZ(i + 2)) < 0;
+        for (let j = i; j < i + 3; j++) {
+          const x = p.getX(j), y = p.getY(j), z = p.getZ(j), u = (x + L / 2) / L;
+          /* the sail: the top rises from the grey (back) edge to a peak over the white leading edge, and the leading edge leans out */
+          const top = Ht - 14 + 18 * Math.pow(u, 1.6), yy = y / Ht * top;
+          p.setXYZ(j, x + Math.pow(yy / top, 2) * 4 * u, yy, z);
+          uv.setXY(j, (back ? 0.5 : 0) + 0.002 + u * 0.496, yy / 64);
+        }
       }
-      geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3)); geo.computeVertexNormals();
-      add(g, geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, flatShading: true }), 0, 12, 0);
-      for (let k = 1; k < 12; k++) box(g, L * 0.62, 0.6, 0.2, win, -4, 12 + k * 4.2, Wd * 0.47);
+      geo.computeVertexNormals();
+      /* the face is painted, not built: the red band and the window rows follow the curve of the sail (left half front, right half back) */
+      const paint = glow => {
+        const c = document.createElement('canvas'); c.width = 2048; c.height = 1024; const x = c.getContext('2d');
+        const px = (col, u0, u1, y0, y1, o = 0) => { x.fillStyle = col; x.fillRect((o + u0) * 1024, (1 - y1 / 64) * 1024, (u1 - u0) * 1024, (y1 - y0) / 64 * 1024); };
+        px(glow ? '#000' : '#e4e0d8', 0, 1, 0, 64); px(glow ? '#000' : '#8c9196', 0, 1, 0, 64, 1);
+        if (!glow) { px('#f1ece0', 0.72, 1, 0, 64); px('#b5462e', 0.6, 0.72, 0, 64); px('#b5462e', 0.85, 1, 0, 64, 1); }
+        for (let k = 1; k < 15; k++) {
+          const y = k * 4.2, topAt = u => Ht - 14 + 18 * Math.pow(u, 1.6);
+          for (let i = 0; i < 24; i++) {
+            const u0 = 0.05 + i * 0.0222, u1 = u0 + 0.0192; if (y + 2.4 > topAt(u0)) continue;
+            px(glow ? '#fff' : '#2c333c', u0, u1, y, y + 1.3); px(glow ? '#fff' : '#3a4048', u0, u1, y, y + 1.3, 1);
+          }
+          if (!glow && y + 2.4 < topAt(0.6)) px('#7e2c1c', 0.6, 0.72, y, y + 0.35);
+        }
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+      };
+      const face = new THREE.MeshStandardMaterial({ map: paint(false), roughness: 0.6, emissive: new THREE.Color('#ffbf73'), emissiveMap: paint(true), emissiveIntensity: 0 });
+      glows.push(face);
+      add(g, geo, face, 0, 12, 0);
       const steel = M('#9aa0a6', { metalness: 0.5 });
-      for (let i = 0; i < 3; i++) { const m = add(g, new THREE.CylinderGeometry(0.15, 0.3, 20, 5), steel, L / 2 - 1.5 + (i - 1) * 1.2, 12 + Ht + 3 + 10, (i - 1) * 0.6); m.rotation.z = (i - 1) * 0.08; }
+      for (let i = 0; i < 3; i++) { const m = add(g, new THREE.CylinderGeometry(0.15, 0.3, 24, 5), steel, L / 2 - 1.5 + (i - 1) * 1.2, 12 + Ht - 4 + 12, (i - 1) * 0.6); m.rotation.z = (i - 1) * 0.08; }
       box(g, 66, 12, 32, M('#ede3c8'), 0, 0, 2);
       for (let k = 0; k < 2; k++) box(g, 66.4, 1.4, 32.4, win, 0, 3 + k * 4.5, 2);
       box(g, 66.6, 1.2, 32.6, M('#c8553a'), 0, 10.4, 2);
@@ -181,5 +198,5 @@ export function buildCampuses(H) {
     group.add(g);
     labels.push({ ...s, at: new THREE.Vector3(s.x, y + s.top * (s.k || 1) + 5, s.z), foot: new THREE.Vector3(s.x + Math.sin(g.rotation.y) * s.r * 0.7, y, s.z + Math.cos(g.rotation.y) * s.r * 0.7) });
   }
-  return { group, win, labels };
+  return { group, win, glows, labels };
 }

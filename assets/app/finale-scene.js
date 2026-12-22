@@ -93,7 +93,7 @@ export async function start(canvas, { reduced = false } = {}) {
       vec2 wave(vec2 p, vec2 dir, float f, float a, float sp){ float ph = dot(p, dir) * f + uT * sp; return dir * cos(ph) * a * f; }
       void main(){
         vec3 V = normalize(cameraPosition - vW); float dist = length(cameraPosition - vW);
-        float fade = clamp(1.0 - dist / 600.0, 0.0, 1.0);
+        float fade = clamp(1.0 - dist / 600.0, 0.0, 1.0), near = exp(-dist / 70.0);
         vec2 p = vW.xz, g = vec2(0.0);
         g += wave(p, normalize(vec2(0.3, 1.0)), 0.16, 0.34, 0.9);
         g += wave(p, normalize(vec2(-0.7, 0.6)), 0.33, 0.18, 1.3);
@@ -104,12 +104,15 @@ export async function start(canvas, { reduced = false } = {}) {
           vec3 a = texture2D(uNor, p * 0.045 + vec2(uT * 0.012, uT * 0.018)).rgb * 2.0 - 1.0;
           vec3 b = texture2D(uNor, p * 0.011 - vec2(uT * 0.006, uT * 0.004)).rgb * 2.0 - 1.0;
           vec3 c2 = texture2D(uNor, p * 0.17 + vec2(-uT * 0.03, uT * 0.02)).rgb * 2.0 - 1.0;
-          rip = (a.xy * 0.55 + b.xy * 0.45 + c2.xy * 0.35 * fade) * mix(0.35, 0.9, fade);
+          rip = (a.xy * 0.5 + b.xy * 0.5 + c2.xy * 0.3 * near) * mix(0.06, 0.3, near);
         }
+        g *= mix(0.3, 1.0, near);
         vec3 N = normalize(vec3(-g.x + rip.x, 1.0, -g.y + rip.y));
         vec3 R = reflect(-V, N); R.y = abs(R.y);
         float fres = 0.04 + 0.96 * pow(1.0 - max(dot(N, V), 0.0), 5.0);
-        vec3 c = mix(uWater, skyCol(R), clamp(fres * 1.15, 0.0, 0.92));
+        /* small waves seen from afar mirror a wide patch of sky, not one point of it: blend towards the low sky */
+        vec3 Rl = normalize(vec3(R.x, R.y * 0.45 + 0.03, R.z));
+        vec3 c = mix(uWater, mix(skyCol(Rl), skyCol(R), 0.35), clamp(fres * 1.05, 0.0, 0.8));
         c += vec3(1.0, 0.8, 0.55) * (pow(max(dot(R, uSun), 0.0), 700.0) * 3.0 + pow(max(dot(R, uSun), 0.0), 50.0) * 0.18) * uSunI * step(0.0, uSun.y);
         c += vec3(0.85, 0.9, 1.0) * pow(max(dot(R, uMoon), 0.0), 400.0) * 0.8 * uMoonI;
         c = mix(c, uHaze, (1.0 - exp(-pow(dist * uFogD, 2.0))) * 0.85);
@@ -512,7 +515,7 @@ export async function start(canvas, { reduced = false } = {}) {
   }
   /* the six rectorates */
   const campus = buildCampuses(H); campus.group.position.z = SHIFT; campus.group.updateMatrixWorld(true); scene.add(campus.group);
-  campus.group.traverse(o => { if (o.isMesh) { o.castShadow = true; } });
+  /* nothing on the shore casts: the shadow map only covers the water round the ship, and their long dawn shadows were cut off in a straight line across the pier */
   /* the harbour: a stone pier with lamp posts and people waiting, a breakwater with the lighthouse, flags */
   const PIER = { x: -34, z0: -156, z1: -36, w: 7, y: 2.2 };
   const harbour = new THREE.Group(); scene.add(harbour);
@@ -526,7 +529,7 @@ export async function start(canvas, { reduced = false } = {}) {
       const lp = V(PIER.x + PIER.w / 2 - 0.4, PIER.y, z + 4.5); cyl(lp, lp.clone().setY(PIER.y + 4), 0.08, 0.06, iron, harbour);
       add(new THREE.BoxGeometry(0.3, 0.4, 0.3), glassMat, lp.x, PIER.y + 4.2, lp.z, harbour, false); bulb(V(lp.x, PIER.y + 4.2, lp.z), 0.13, harbour);
     }
-    for (let i = 0; i < 3; i++) add(new THREE.BoxGeometry(1.1, 1.1, 1.1), KIT('planks', '#c8a888', '#8a6440', {}, 1.1), PIER.x - 2 + i * 1.2, PIER.y + 0.55, PIER.z1 + 12 + (i % 2) * 1.2, harbour);
+    for (let i = 0; i < 3; i++) add(new THREE.BoxGeometry(1.1, 1.1, 1.1), KIT('planks', '#c8a888', '#8a6440', {}, 1.1), PIER.x - 2 + i * 1.2, PIER.y + 0.55, PIER.z1 - 12 - (i % 2) * 1.2, harbour);
     /* breakwater and lighthouse */
     const bw = new THREE.CatmullRomCurve3([V(64, 0, -150), V(44, 0, -132), V(25, 0, -114), V(15, 0, -105)]);
     const rockG = new THREE.IcosahedronGeometry(1, 0), rocks = new THREE.InstancedMesh(rockG, M('#7d7a72', { flatShading: true }), 110), d = new THREE.Object3D();
@@ -548,47 +551,9 @@ export async function start(canvas, { reduced = false } = {}) {
   const lhGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: radial(), color: new THREE.Color(1.6, 1.25, 0.8), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); lhGlow.position.copy(harbour.userData.lh); lhGlow.scale.setScalar(16); scene.add(lhGlow);
   /* trees, palms along the shore, and the town */
   {
-    const N = 4200, tops = new THREE.InstancedMesh(lumpy(2), M('#ffffff', { roughness: 0.9 }), N);
-    const tc = ['#3d6e2a', '#4b7d30', '#5f9036', '#78a040', '#2f5f28'].map(C); const d = new THREE.Object3D(); let k = 0;
-    for (let tries = 0; tries < 30000 && k < N; tries++) {
-      const x = (rnd() * 2 - 1) * 700, z = -170 - rnd() * 700, h = H(x, z);
-      if (h < 4.5 || h > 125 || nearCampus(x, z, 6)) continue;
-      if (Math.abs(x - PIER.x) < 40 && z > -200) continue;
-      const s = 2.6 + rnd() * 3 + h * 0.015; d.position.set(x, h + s * 0.8, z); d.scale.set(s, s * (1.1 + rnd() * 0.5), s); d.rotation.set(0, rnd() * 3, 0); d.updateMatrix(); tops.setMatrixAt(k, d.matrix); tops.setColorAt(k, tc[Math.floor(rnd() * tc.length)]); k++;
-    }
-    tops.count = k; tops.castShadow = true; scene.add(tops);
-    /* low bushes between the trees and along the shore, and loose rocks on the slopes */
-    const B = 3200, bush = new THREE.InstancedMesh(lumpy(1), M('#ffffff', { roughness: 0.95 }), B);
-    const bc = ['#3a6626', '#4f7a2c', '#668c34', '#7d8f3a', '#5a7030'].map(C); let b = 0;
-    for (let tries = 0; tries < 30000 && b < B; tries++) {
-      const x = (rnd() * 2 - 1) * 520, z = -150 - Math.pow(rnd(), 1.4) * 520, h = H(x, z);
-      if (h < 2.4 || h > 115 || nearCampus(x, z, 3) || Math.abs(x - PIER.x) < 6) continue;
-      const s = 0.8 + rnd() * 1.6; d.position.set(x, h + s * 0.25, z); d.scale.set(s * 1.4, s * 0.7, s * 1.2); d.rotation.set(0, rnd() * 3, 0); d.updateMatrix(); bush.setMatrixAt(b, d.matrix); bush.setColorAt(b, bc[Math.floor(rnd() * bc.length)]); b++;
-    }
-    bush.count = b; bush.castShadow = true; bush.receiveShadow = true; scene.add(bush);
-    const RK = 700, rk = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), M('#ffffff', { roughness: 0.95, flatShading: true }), RK);
-    const rc2 = ['#8b8578', '#9a9384', '#7a756a', '#a7a092'].map(C); let q = 0;
-    for (let tries = 0; tries < 20000 && q < RK; tries++) {
-      const x = (rnd() * 2 - 1) * 600, z = -140 - rnd() * 600, h = H(x, z);
-      if (h < 1.2 || nearCampus(x, z, 2) || Math.abs(x - PIER.x) < 6) continue;
-      if (h > 8 && h < 40 && rnd() < 0.7) continue;
-      const s = 0.5 + Math.pow(rnd(), 2) * 3; d.position.set(x, h + s * 0.2, z); d.scale.set(s * (0.8 + rnd() * 0.6), s * (0.5 + rnd() * 0.4), s * (0.8 + rnd() * 0.6)); d.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); d.updateMatrix(); rk.setMatrixAt(q, d.matrix); rk.setColorAt(q, rc2[q % 4]); q++;
-    }
-    rk.count = q; rk.castShadow = true; rk.receiveShadow = true; scene.add(rk);
-    /* palms */
-    const P = 90, trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.22, 0.34, 1, 6).translate(0, 0.5, 0), M('#8a6a48'), P);
-    const frond = new THREE.InstancedMesh(new THREE.ConeGeometry(1, 1, 5, 1, true).translate(0, -0.5, 0), M('#4f8a2e', { side: THREE.DoubleSide, flatShading: true }), P * 6);
-    let n = 0, f = 0;
-    for (let tries = 0; tries < 4000 && n < P; tries++) {
-      const x = (rnd() * 2 - 1) * 260, z = shoreZ(x) - 6 - rnd() * 24, h = H(x, z);
-      if (h < 1.5 || h > 14 || nearCampus(x, z, 3) || (Math.abs(x - PIER.x) < 5)) continue;
-      const th = 7 + rnd() * 5, lean = (rnd() - 0.5) * 0.35;
-      d.position.set(x, h - 0.3, z); d.rotation.set(lean, rnd() * 3, lean * 0.5); d.scale.set(1, th, 1); d.updateMatrix(); trunk.setMatrixAt(n, d.matrix);
-      const top = V(0, th, 0).applyEuler(new THREE.Euler(lean, 0, lean * 0.5)).add(V(x, h - 0.3, z));
-      for (let i = 0; i < 6; i++) { d.position.copy(top); d.rotation.set(1.9 + rnd() * 0.3, i / 6 * 6.28 + rnd() * 0.4, 0, 'YXZ'); d.scale.set(0.55, 3.6 + rnd(), 0.18); d.updateMatrix(); frond.setMatrixAt(f++, d.matrix); }
-      n++;
-    }
-    trunk.count = n; frond.count = f; trunk.castShadow = frond.castShadow = true; scene.add(trunk, frond);
+    const d = new THREE.Object3D();
+    const taken = [];   /* where the houses stand, so nothing grows or is built through them */
+    const clear = (x, z, r) => !taken.some(o => (x - o.x) ** 2 + (z - o.z) ** 2 < (r + o.r) ** 2);
     /* houses: white walls, terracotta roofs, crowded round the pier and thinning up the slopes */
     /* a painted facade, drawn here (no file): plinth, two rows of shuttered windows, a door; some windows lit at dawn */
     const facade = canvasTex(256, 256, x => {
@@ -607,18 +572,61 @@ export async function start(canvas, { reduced = false } = {}) {
     for (let tries = 0; tries < 9000 && hN < HN; tries++) {
       const x = -220 + rnd() * 420, z = shoreZ(x) - 4 - Math.pow(rnd(), 1.6) * 150, h = H(x, z);
       if (h < 2 || h > 60 || nearCampus(x, z, 6) || Math.abs(x - PIER.x) < 6) continue;
-      const w = 4 + rnd() * 4, hh = 3.2 + rnd() * 3.6, ry = (rnd() - 0.5) * 0.5;
-      d.position.set(x, h - 0.4, z); d.rotation.set(0, ry, 0); d.scale.set(w, hh, w * (0.8 + rnd() * 0.4)); d.updateMatrix(); walls.setMatrixAt(hN, d.matrix); walls.setColorAt(hN, wc[hN % 4]);
-      d.position.set(x, h - 0.4 + hh, z); d.scale.set(w * 1.45, 1.6 + w * 0.22, w * (0.8 + rnd() * 0.4) * 1.45); d.updateMatrix(); roofs.setMatrixAt(hN, d.matrix); roofs.setColorAt(hN, rc[hN % 4]);
+      const w = 4 + rnd() * 4, hh = 3.2 + rnd() * 3.6, ry = (rnd() - 0.5) * 0.5, dep = w * (0.8 + rnd() * 0.4);
+      if (!clear(x, z, w * 0.78)) continue;
+      taken.push({ x, z, r: w * 0.78 });
+      d.position.set(x, h - 0.4, z); d.rotation.set(0, ry, 0); d.scale.set(w, hh, dep); d.updateMatrix(); walls.setMatrixAt(hN, d.matrix); walls.setColorAt(hN, wc[hN % 4]);
+      d.position.set(x, h - 0.4 + hh, z); d.scale.set(w * 1.22, 1.4 + w * 0.2, dep * 1.22); d.updateMatrix(); roofs.setMatrixAt(hN, d.matrix); roofs.setColorAt(hN, rc[hN % 4]);
       hN++;
     }
-    walls.count = roofs.count = hN; walls.castShadow = roofs.castShadow = true; walls.receiveShadow = true; scene.add(walls, roofs);
+    walls.count = roofs.count = hN; scene.add(walls, roofs);
+    const N = 4200, tops = new THREE.InstancedMesh(lumpy(2), leafy(M('#ffffff', { roughness: 0.9 }), 6), N);
+    const tc = ['#3d6e2a', '#4b7d30', '#5f9036', '#78a040', '#2f5f28'].map(C); let k = 0;
+    for (let tries = 0; tries < 30000 && k < N; tries++) {
+      const x = (rnd() * 2 - 1) * 700, z = -170 - rnd() * 700, h = H(x, z);
+      if (h < 4.5 || h > 125 || nearCampus(x, z, 6)) continue;
+      if (Math.abs(x - PIER.x) < 40 && z > -200) continue;
+      const s = 2.6 + rnd() * 3 + h * 0.015; if (!clear(x, z, s * 0.9)) continue; d.position.set(x, h + s * 0.8, z); d.scale.set(s, s * (1.1 + rnd() * 0.5), s); d.rotation.set(0, rnd() * 3, 0); d.updateMatrix(); tops.setMatrixAt(k, d.matrix); tops.setColorAt(k, tc[Math.floor(rnd() * tc.length)]); k++;
+    }
+    tops.count = k; scene.add(tops);
+    /* low bushes between the trees and along the shore, and loose rocks on the slopes */
+    const B = 3200, bush = new THREE.InstancedMesh(lumpy(1), leafy(M('#ffffff', { roughness: 0.95 }), 3), B);
+    const bc = ['#3a6626', '#4f7a2c', '#668c34', '#7d8f3a', '#5a7030'].map(C); let b = 0;
+    for (let tries = 0; tries < 30000 && b < B; tries++) {
+      const x = (rnd() * 2 - 1) * 520, z = -150 - Math.pow(rnd(), 1.4) * 520, h = H(x, z);
+      if (h < 2.4 || h > 115 || nearCampus(x, z, 3) || Math.abs(x - PIER.x) < 6) continue;
+      const s = 0.8 + rnd() * 1.6; if (!clear(x, z, s * 0.6)) continue; d.position.set(x, h + s * 0.25, z); d.scale.set(s * 1.4, s * 0.7, s * 1.2); d.rotation.set(0, rnd() * 3, 0); d.updateMatrix(); bush.setMatrixAt(b, d.matrix); bush.setColorAt(b, bc[Math.floor(rnd() * bc.length)]); b++;
+    }
+    bush.count = b; bush.receiveShadow = true; scene.add(bush);
+    const RK = 700, rk = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), M('#ffffff', { roughness: 0.95, flatShading: true }), RK);
+    const rc2 = ['#8b8578', '#9a9384', '#7a756a', '#a7a092'].map(C); let q = 0;
+    for (let tries = 0; tries < 20000 && q < RK; tries++) {
+      const x = (rnd() * 2 - 1) * 600, z = -140 - rnd() * 600, h = H(x, z);
+      if (h < 1.2 || nearCampus(x, z, 2) || Math.abs(x - PIER.x) < 6 || !clear(x, z, 0)) continue;
+      if (h > 8 && h < 40 && rnd() < 0.7) continue;
+      const s = 0.5 + Math.pow(rnd(), 2) * 3; d.position.set(x, h + s * 0.2, z); d.scale.set(s * (0.8 + rnd() * 0.6), s * (0.5 + rnd() * 0.4), s * (0.8 + rnd() * 0.6)); d.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); d.updateMatrix(); rk.setMatrixAt(q, d.matrix); rk.setColorAt(q, rc2[q % 4]); q++;
+    }
+    rk.count = q; rk.receiveShadow = true; scene.add(rk);
+    /* palms */
+    const P = 90, trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.22, 0.34, 1, 6).translate(0, 0.5, 0), M('#8a6a48'), P);
+    const frond = new THREE.InstancedMesh(new THREE.SphereGeometry(0.5, 6, 6).translate(0, -0.5, 0), M('#4f8a2e', { side: THREE.DoubleSide, flatShading: true }), P * 6);
+    let n = 0, f = 0;
+    for (let tries = 0; tries < 4000 && n < P; tries++) {
+      const x = (rnd() * 2 - 1) * 260, z = shoreZ(x) - 6 - rnd() * 24, h = H(x, z);
+      if (h < 1.5 || h > 14 || nearCampus(x, z, 3) || (Math.abs(x - PIER.x) < 5) || !clear(x, z, 1.5)) continue;
+      const th = 7 + rnd() * 5, lean = (rnd() - 0.5) * 0.35;
+      d.position.set(x, h - 0.3, z); d.rotation.set(lean, rnd() * 3, lean * 0.5); d.scale.set(1, th, 1); d.updateMatrix(); trunk.setMatrixAt(n, d.matrix);
+      const top = V(0, th, 0).applyEuler(new THREE.Euler(lean, 0, lean * 0.5)).add(V(x, h - 0.3, z));
+      for (let i = 0; i < 6; i++) { d.position.copy(top); d.rotation.set(1.9 + rnd() * 0.3, i / 6 * 6.28 + rnd() * 0.4, 0, 'YXZ'); d.scale.set(0.95, 3.8 + rnd(), 0.2); d.updateMatrix(); frond.setMatrixAt(f++, d.matrix); }
+      n++;
+    }
+    trunk.count = n; frond.count = f; scene.add(trunk, frond);
   }
   /* flags: Dermaga Harapan's own on the pier head, the red and white on the shore */
   const flags = [];
   const logoFlag = (() => {
     const c = document.createElement('canvas'); c.width = 512; c.height = 342; const x = c.getContext('2d');
-    x.fillStyle = '#f6f1e6'; x.fillRect(0, 0, 512, 342);
+    x.fillStyle = '#24408e'; x.fillRect(0, 0, 512, 342); x.fillStyle = '#f6f1e6'; x.fillRect(14, 14, 484, 314);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
     const img = new Image(); img.onload = () => { const w = 330, h = w * 408 / 628; x.drawImage(img, (512 - w) / 2, (342 - h) / 2, w, h); t.needsUpdate = true; };
     img.src = new URL('../brand/logo.svg', import.meta.url).href;
@@ -643,7 +651,7 @@ export async function start(canvas, { reduced = false } = {}) {
   {
     const clothes = ['#e0533a', '#2f6fb3', '#f2c230', '#f4f1ea', '#1f9a8a', '#e27ba0', '#f08a4b', '#6b4fa0'].map(C);
     for (let i = 0; i < 16; i++) {
-      const p = new THREE.Group(), x = PIER.x + (rnd() - 0.5) * (PIER.w - 1.6), z = PIER.z1 + 1.5 + rnd() * 22;
+      const p = new THREE.Group(), x = PIER.x + (rnd() - 0.5) * (PIER.w - 1.6), z = PIER.z1 - 7 - rnd() * 30;
       p.position.set(x, PIER.y, z); p.rotation.y = Math.atan2(-22 - x, -12 - z) + (rnd() - 0.5) * 0.6; p.scale.setScalar(0.95 + rnd() * 0.15);
       add(new THREE.CylinderGeometry(0.22, 0.3, 1.1, 8), M(clothes[i % clothes.length]), 0, 0.55, 0, p);
       add(new THREE.SphereGeometry(0.19, 10, 8), M('#b07a52'), 0, 1.33, 0, p);
@@ -687,7 +695,9 @@ export async function start(canvas, { reduced = false } = {}) {
   const moonL = new THREE.DirectionalLight('#6d84bb', 0.4); scene.add(moonL);
 
   /* ---------------- post ---------------- */
-  const composer = new EffectComposer(renderer);
+  /* the chain draws into its own buffer, which needs its own edge smoothing: without it thin window bands and railings crawl */
+  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: matchMedia('(pointer: coarse)').matches ? 2 : 4 }));
+  composer.setPixelRatio(renderer.getPixelRatio());
   composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.7, 0.45, 0.82); composer.addPass(bloom);
   composer.addPass(new OutputPass());
@@ -711,7 +721,7 @@ export async function start(canvas, { reduced = false } = {}) {
     ridgeMats.forEach(m => { m.uniforms.uCol.value.copy(mixC('hemiG', h, tmpC)).lerp(U.uHor.value, 0.25); m.uniforms.uHaze.value.copy(scene.fog.color); });
     lampK = mixN('lamps', h);
     const day = sm(1.5, 3, h);
-    campus.win.emissiveIntensity = 0.9 * (1 - day);
+    campus.glows.forEach(m => { m.emissiveIntensity = 0.9 * (1 - day); });
     if (houseMat) houseMat.emissiveIntensity = 0.9 * (1 - sm(1.5, 3.6, h));
     beamMat.opacity = 0.24 * (1 - sm(1.6, 2.6, h)); lhGlow.material.opacity = 0.9 * (1 - sm(1.8, 3.2, h)) + 0.1;
     clouds.forEach(c => { c.material.opacity = sm(1, 2.5, h) * 0.38; c.material.color.copy(U.uGlow.value).lerp(C('#ffffff'), sm(2, 4, h)); });
@@ -792,6 +802,9 @@ export async function start(canvas, { reduced = false } = {}) {
     const yaw = cur.yaw - ptr.x * 0.12 * (1 - lookUp) - 0.55 * lookUp, pitch = cur.pitch - ptr.y * 0.06 * (1 - lookUp) + (Math.PI / 2 * 0.92 - cur.pitch) * lookUp;
     camW.set(cur.p.x + sway, cur.p.y + bob + lookUp * 0.4, cur.p.z).applyMatrix4(ship.matrixWorld);
     dirL.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).applyQuaternion(ship.quaternion);
+    /* the near plane moves out once we are in the open: depth is then fine enough that windows on the far shore do not flicker */
+    const near = 0.06 + 0.44 * sm(2.5, -4, cur.p.z);
+    if (Math.abs(near - camera.near) > 0.002) { camera.near = near; camera.updateProjectionMatrix(); }
     camera.position.copy(camW); camera.lookAt(camW.x + dirL.x, camW.y + dirL.y, camW.z + dirL.z);
     /* the sun's shadow follows the ship */
     sunL.target.position.copy(shipPos); sunL.position.copy(shipPos).addScaledVector(SUN, 150); sunL.target.updateMatrixWorld();
@@ -836,6 +849,24 @@ export async function start(canvas, { reduced = false } = {}) {
   };
 
   /* ---------------- helpers ---------------- */
+  /* tree crowns: leaf clusters from the grass photo, laid on from three sides, and shade gathering underneath */
+  function leafy(mat, tile) {
+    const tex = TEX.ground_grass_diff; if (!tex) return mat;
+    mat.onBeforeCompile = sh => {
+      sh.uniforms.tLeaf = { value: tex };
+      sh.vertexShader = 'varying vec3 vLeafP, vLeafN;\nvarying float vLeafY;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+        { mat4 lm = modelMatrix * instanceMatrix; vLeafP = (lm * vec4(position, 1.0)).xyz; vLeafN = normalize(mat3(lm) * normal); vLeafY = position.y; }`);
+      sh.fragmentShader = 'uniform sampler2D tLeaf;\nvarying vec3 vLeafP, vLeafN;\nvarying float vLeafY;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+        {
+          vec3 w = pow(abs(normalize(vLeafN)), vec3(3.0)); w /= w.x + w.y + w.z; vec3 q = vLeafP / ${tile.toFixed(1)};
+          vec3 l = texture2D(tLeaf, q.zy).rgb * w.x + texture2D(tLeaf, q.xz).rgb * w.y + texture2D(tLeaf, q.xy).rgb * w.z;
+          float k = dot(l, vec3(0.3, 0.59, 0.11)) / max(0.02, dot(texture2D(tLeaf, q.xz, 12.0).rgb, vec3(0.3, 0.59, 0.11)));
+          diffuseColor.rgb *= clamp(mix(1.0, k, 1.3), 0.25, 1.9) * mix(0.5, 1.12, smoothstep(-0.7, 0.8, vLeafY));
+        }`);
+    };
+    mat.customProgramCacheKey = () => 'leafy' + tile;
+    return mat;
+  }
   function sailMesh(wTop, wBot, h, belly) {
     const nx = 10, ny = 8, pos = [], idx = [];
     const uv = [];
