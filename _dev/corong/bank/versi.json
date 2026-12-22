@@ -5,8 +5,8 @@
   "rumpun": "E",
   "bidang": "E3",
   "q": {
-   "id": "Kamu membantu bendahara OSIS mengurus uang kegiatan sekolah selama satu semester. Bagian mana yang paling ingin kamu kerjakan?",
-   "en": "You're helping the student council treasurer manage school activity money for a semester. Which part would you most like to do?"
+   "id": "Kamu membantu bendahara OSIS mengurus uang kegiatan sekolah selama satu semester. Kamu ingin mengurus yang mana?",
+   "en": "You're helping the student council treasurer manage school activity money for a semester. Which would you like to handle?"
   },
   "img": {
    "scene": "Ruang OSIS; dua-tiga siswa di meja dengan map, kalkulator, dan buku kas.",
@@ -16,8 +16,8 @@
    {
     "k": "A",
     "t": {
-     "id": "Saldo cocok sampai rupiah",
-     "en": "Balancing to the last rupiah"
+     "id": "Mencatat sampai saldo cocok",
+     "en": "Recording until it balances"
     },
     "full": {
      "id": "Mencatat setiap uang masuk dan keluar lalu memastikan saldonya cocok sampai rupiah terakhir",
@@ -53,8 +53,8 @@
    {
     "k": "B",
     "t": {
-     "id": "Laporan dana untuk satu sekolah",
-     "en": "A fund report for the whole school"
+     "id": "Menyusun laporan untuk sekolah",
+     "en": "Writing a report for the school"
     },
     "full": {
      "id": "Menyusun laporan pemakaian dana kegiatan yang bisa dibaca dan dicek seluruh warga sekolah",
@@ -92,8 +92,8 @@
    {
     "k": "C",
     "t": {
-     "id": "Di mana dana paling aman?",
-     "en": "Where is the money safest?"
+     "id": "Memilih tempat simpan paling aman",
+     "en": "Choosing the safest place to save"
     },
     "full": {
      "id": "Membandingkan menyimpan dana di bank, koperasi, atau brankas: mana paling aman dan untung",
@@ -170,8 +170,8 @@
    {
     "k": "E",
     "t": {
-     "id": "Dana cadangan untuk musibah",
-     "en": "A fund for emergencies"
+     "id": "Menyiapkan dana untuk musibah",
+     "en": "Setting aside emergency money"
     },
     "full": {
      "id": "Menyiapkan dana cadangan bersama untuk membantu siswa yang tiba-tiba terkena musibah",
@@ -209,8 +209,8 @@
    {
     "k": "F",
     "t": {
-     "id": "Bagian yang disetor ke sekolah",
-     "en": "The share paid to the school"
+     "id": "Mencari tahu soal setoran sekolah",
+     "en": "Learning what the school must get"
     },
     "full": {
      "id": "Mencari tahu berapa bagian hasil bazar yang wajib disetor ke sekolah, dipakai untuk apa, dan kenapa",
@@ -248,8 +248,8 @@
    {
     "k": "G",
     "t": {
-     "id": "Kegiatan mana yang didanai",
-     "en": "Deciding what gets funded"
+     "id": "Membagi dana untuk tiap ekskul",
+     "en": "Sharing money among the clubs"
     },
     "full": {
      "id": "Membagi uang kegiatan yang terbatas ke semua ekskul supaya adil dan ada alasannya",
@@ -331,8 +331,8 @@
   "rumpun": "E",
   "bidang": "E3",
   "q": {
-   "id": "Tetanggamu baru membuka usaha laundry kecil dan minta tolong kamu soal urusan uangnya. Bagian mana yang paling ingin kamu bantu?",
-   "en": "A neighbour has just opened a small laundry business and asks for your help with the money side. Which part would you most like to help with?"
+   "id": "Tetanggamu baru membuka usaha laundry kecil dan minta tolong kamu soal urusan uangnya. Kamu ingin membantunya soal apa?",
+   "en": "A neighbour has just opened a small laundry business and asks for your help with the money side. What would you like to help with?"
   },
   "img": {
    "scene": "Usaha laundry kecil di depan rumah; mesin cuci dan baju terlipat; remaja dan pemilik usaha di meja kecil.",
@@ -418,8 +418,8 @@
    {
     "k": "C",
     "t": {
-     "id": "Kenapa usaha kecil bayar pajak?",
-     "en": "Why do small businesses pay tax?"
+     "id": "Cari tahu guna pajak usaha kecil",
+     "en": "Learn what small firms' tax is for"
     },
     "full": {
      "id": "Mencari tahu kenapa usaha kecil juga membayar pajak dan uangnya dipakai negara untuk apa",
@@ -611,7 +611,7 @@
    {
     "k": "H",
     "t": {
-     "id": "Usul bantuan dari dana desa",
+     "id": "Mengusulkan bantuan dana desa",
      "en": "Proposing village fund support"
     },
     "full": {
@@ -657,8 +657,8 @@
   "rumpun": "E",
   "bidang": "E3",
   "q": {
-   "id": "Warga mengelola kolam renang kampung bersama-sama, dan kamu diajak membantu urusan uangnya. Bagian mana yang paling ingin kamu kerjakan?",
-   "en": "Local people run a village swimming pool together, and you are asked to help with its money. Which part would you most like to do?"
+   "id": "Warga mengelola kolam renang kampung bersama-sama, dan kamu diajak membantu urusan uangnya. Apa yang ingin kamu kerjakan?",
+   "en": "Local people run a village swimming pool together, and you are asked to help with its money. What would you like to do?"
   },
   "img": {
    "scene": "Loket kolam renang kampung; remaja menghitung uang dan mencatat di buku, anak-anak berenang di latar belakang.",
@@ -668,8 +668,8 @@
    {
     "k": "A",
     "t": {
-     "id": "Cerita di balik angka setahun",
-     "en": "The story in a year of numbers"
+     "id": "Jelaskan untung-rugi setahun",
+     "en": "Explain a year of gains and losses"
     },
     "full": {
      "id": "Menyusun catatan setahun dan menjelaskan kenapa kolam untung di Juli tetapi rugi di Desember",
@@ -705,8 +705,8 @@
    {
     "k": "B",
     "t": {
-     "id": "Nota harian yang tertib",
-     "en": "Orderly daily receipts"
+     "id": "Catat nota harian dengan tertib",
+     "en": "Enter daily receipts neatly"
     },
     "full": {
      "id": "Memasukkan setiap nota tiket dan belanja ke komputer sampai laporan harian selesai",
@@ -742,8 +742,8 @@
    {
     "k": "C",
     "t": {
-     "id": "Menabung atau memperbaiki?",
-     "en": "Save it or repair the pool?"
+     "id": "Pilih: menabung atau memperbaiki?",
+     "en": "Choose: save or repair?"
     },
     "full": {
      "id": "Menimbang apakah uang lebih baik disimpan, dipinjamkan, atau dipakai memperbaiki kolam",
@@ -779,8 +779,8 @@
    {
     "k": "D",
     "t": {
-     "id": "Melayani tabungan warga",
-     "en": "Serving people's savings"
+     "id": "Layani tabungan warga",
+     "en": "Serve people's savings"
     },
     "full": {
      "id": "Menerima setoran warga di loket, menjelaskan caranya, dan mencatatnya di buku tabungan",
@@ -816,8 +816,8 @@
    {
     "k": "E",
     "t": {
-     "id": "Kenapa tiket kena pungutan?",
-     "en": "Why is there a levy on tickets?"
+     "id": "Cari tahu soal pungutan tiket",
+     "en": "Learn about the ticket levy"
     },
     "full": {
      "id": "Mencari tahu kenapa daerah memungut bagian dari tiket dan dipakai untuk apa uang itu",
@@ -853,8 +853,8 @@
    {
     "k": "F",
     "t": {
-     "id": "Lapor tepat waktu",
-     "en": "Reporting on time"
+     "id": "Hitung setoran, lapor tepat waktu",
+     "en": "Work out dues, report on time"
     },
     "full": {
      "id": "Menghitung bagian yang harus disetor, mengisi formulirnya, dan melapor sebelum batas waktu",
@@ -890,8 +890,8 @@
    {
     "k": "G",
     "t": {
-     "id": "Perlindungan bagi perenang",
-     "en": "Cover for the swimmers"
+     "id": "Siapkan dana kalau ada yang luka",
+     "en": "Set aside money for injuries"
     },
     "full": {
      "id": "Menghitung iuran kecil dari tiap tiket supaya ada dana kalau pengunjung terluka",
@@ -927,8 +927,8 @@
    {
     "k": "H",
     "t": {
-     "id": "Rencana uang kampung setahun",
-     "en": "The village's yearly money plan"
+     "id": "Susun rencana uang setahun",
+     "en": "Plan the year's money"
     },
     "full": {
      "id": "Menyusun rencana uang kolam setahun dan menjelaskannya di rapat warga",
@@ -984,8 +984,8 @@
    {
     "k": "A",
     "t": {
-     "id": "Tata kotak agar muat terbanyak",
-     "en": "Fit the most boxes on the table"
+     "id": "Tata kotak supaya muat banyak",
+     "en": "Fit as many boxes as possible"
     },
     "full": {
      "id": "Mencari susunan kotak kue di meja yang pasti muat paling banyak, dan membuktikan tak ada yang lebih baik",
@@ -1246,8 +1246,8 @@
    {
     "k": "H",
     "t": {
-     "id": "Komputer menebak stok besok",
-     "en": "A computer guesses tomorrow's stock"
+     "id": "Ajari komputer menebak stok",
+     "en": "Teach a computer to guess stock"
     },
     "full": {
      "id": "Memasukkan ratusan catatan jualan ke komputer supaya ia belajar menebak stok besok",
@@ -1292,8 +1292,8 @@
   "rumpun": "S",
   "bidang": "S1",
   "q": {
-   "id": "Sekolahmu mengadakan lomba tujuh belasan antarkelas, dan kamu ikut jadi panitia. Tugas mana yang paling ingin kamu kerjakan?",
-   "en": "Your school is holding inter-class Independence Day games, and you are on the committee. Which job would you most like to do?"
+   "id": "Sekolahmu mengadakan lomba tujuh belasan antarkelas, dan kamu ikut jadi panitia. Kamu ingin membantu panitia dengan cara apa?",
+   "en": "Your school is holding inter-class Independence Day games, and you are on the committee. How would you like to help the committee?"
   },
   "img": {
    "scene": "Lapangan sekolah saat lomba tujuh belasan, bendera merah putih, panitia remaja di meja dengan papan skor.",
@@ -1340,8 +1340,8 @@
    {
     "k": "B",
     "t": {
-     "id": "Kenapa jumlah laga selalu pasti",
-     "en": "Why the match count is fixed"
+     "id": "Cari tahu rahasia jumlah laga",
+     "en": "Work out the secret of match counts"
     },
     "full": {
      "id": "Mencari tahu kenapa jumlah pertandingan sistem gugur selalu satu kurang dari jumlah peserta",
@@ -1452,8 +1452,8 @@
    {
     "k": "E",
     "t": {
-     "id": "Cek: latihan rajin pasti menang?",
-     "en": "Check: does practice mean winning?"
+     "id": "Cek: rajin latihan pasti menang?",
+     "en": "Check: does practice always win?"
     },
     "full": {
      "id": "Membandingkan kelas yang sering latihan dan yang jarang, lalu mengecek apakah latihan memang membuat menang",
@@ -1565,8 +1565,8 @@
    {
     "k": "H",
     "t": {
-     "id": "Olah ribuan catatan lomba",
-     "en": "Handling thousands of records"
+     "id": "Rapikan ribuan catatan lomba",
+     "en": "Tidy thousands of match records"
     },
     "full": {
      "id": "Mengumpulkan catatan lomba bertahun-tahun, merapikannya, lalu membuat komputer mencari polanya",
@@ -1611,8 +1611,8 @@
   "rumpun": "S",
   "bidang": "S1",
   "q": {
-   "id": "Musim hujan tiba dan kelasmu membuka penyewaan payung di gerbang sekolah. Bagian hitungan mana yang paling ingin kamu pegang?",
-   "en": "The rainy season is here and your class opens an umbrella rental at the school gate. Which number job would you most like to take?"
+   "id": "Musim hujan tiba dan kelasmu membuka penyewaan payung di gerbang sekolah. Urusan mana yang ingin kamu pegang?",
+   "en": "The rainy season is here and your class opens an umbrella rental at the school gate. Which job would you like to take?"
   },
   "img": {
    "scene": "Stan penyewaan payung warna-warni di gerbang sekolah saat hujan, siswa mencatat di buku.",
@@ -1622,8 +1622,8 @@
    {
     "k": "A",
     "t": {
-     "id": "Kode payung yang tak kembar",
-     "en": "Umbrella codes that never repeat"
+     "id": "Kode payung yang tidak kembar",
+     "en": "Umbrella codes with no doubles"
     },
     "full": {
      "id": "Menyusun aturan kode dari warna dan angka supaya tidak mungkin ada dua payung berkode sama",
@@ -1696,7 +1696,7 @@
    {
     "k": "C",
     "t": {
-     "id": "Menebak hari paling ramai",
+     "id": "Tebakan hari paling ramai",
      "en": "Guessing the busiest day"
     },
     "full": {
@@ -1733,8 +1733,8 @@
    {
     "k": "D",
     "t": {
-     "id": "Senin selalu hujan, benarkah?",
-     "en": "Does it always rain on Mondays?"
+     "id": "Cek: benarkah Senin selalu hujan?",
+     "en": "Check: does it always rain Monday?"
     },
     "full": {
      "id": "Memeriksa ucapan teman bahwa Senin selalu hujan dengan catatan hujan dua bulan terakhir",
@@ -1770,7 +1770,7 @@
    {
     "k": "E",
     "t": {
-     "id": "Jaminan payung hilang",
+     "id": "Uang jaminan payung hilang",
      "en": "A deposit for lost umbrellas"
     },
     "full": {
@@ -1807,8 +1807,8 @@
    {
     "k": "F",
     "t": {
-     "id": "Payung rusak dalam setahun",
-     "en": "Umbrellas broken in a year"
+     "id": "Perkiraan payung rusak setahun",
+     "en": "A year's broken umbrellas"
     },
     "full": {
      "id": "Memperkirakan berapa payung yang akan rusak setahun lagi dan berapa uang yang perlu disisihkan sejak kini",
@@ -1844,8 +1844,8 @@
    {
     "k": "G",
     "t": {
-     "id": "Langganan yang tetap aman",
-     "en": "A membership that stays safe"
+     "id": "Harga langganan yang aman",
+     "en": "A safe subscription price"
     },
     "full": {
      "id": "Menentukan harga langganan sebulan yang murah bagi siswa tetapi tetap cukup saat hujan turun tiap hari",
@@ -1883,7 +1883,7 @@
     "k": "H",
     "t": {
      "id": "Program penebak hari hujan",
-     "en": "A program that guesses rain"
+     "en": "A program that guesses rainy days"
     },
     "full": {
      "id": "Melatih program dengan data cuaca dan sewa supaya bisa memberi tahu kapan payung harus ditambah",
@@ -1928,8 +1928,8 @@
   "rumpun": "T",
   "bidang": "T1",
   "q": {
-   "id": "Warung makan tetanggamu ingin mulai menerima pesanan lewat HP. Pemiliknya meminta bantuanmu. Bagian mana yang paling seru untuk kamu kerjakan?",
-   "en": "Your neighbour's food stall wants to start taking orders by phone. The owner asks for your help. Which part would be the most fun for you to do?"
+   "id": "Warung makan tetanggamu ingin mulai menerima pesanan lewat HP. Pemiliknya meminta bantuanmu. Apa yang ingin kamu bantu?",
+   "en": "Your neighbour's food stall wants to start taking orders by phone. The owner asks for your help. What would you like to help with?"
   },
   "img": {
    "scene": "Warung makan sederhana di pinggir jalan; seorang remaja duduk dengan HP dan laptop pinjaman di samping pemilik warung.",
@@ -2247,8 +2247,8 @@
   "rumpun": "T",
   "bidang": "T1",
   "q": {
-   "id": "Kelasmu membuat proyek \"Kelas Pintar\" untuk pameran akhir tahun. Tiap anak memilih satu bagian. Bagian mana yang paling ingin kamu kerjakan?",
-   "en": "Your class is making a \"Smart Classroom\" project for the end-of-year exhibition. Everyone picks one part. Which part would you most like to work on?"
+   "id": "Kelasmu membuat proyek \"Kelas Pintar\" untuk pameran akhir tahun. Tiap anak memilih satu bagian. Kamu ingin mengerjakan yang mana?",
+   "en": "Your class is making a \"Smart Classroom\" project for the end-of-year exhibition. Everyone picks one part. Which one would you like to work on?"
   },
   "img": {
    "scene": "Ruang kelas yang sedang disulap jadi \"kelas pintar\": laptop, sensor kecil, kipas, dan layar proyektor.",
@@ -2332,8 +2332,8 @@
    {
     "k": "C",
     "t": {
-     "id": "HP yang memilah foto sendiri",
-     "en": "A phone that sorts photos itself"
+     "id": "HP yang bisa memilah foto",
+     "en": "A phone that sorts photos"
     },
     "full": {
      "id": "Mengajari HP memilah ratusan foto kelas sendiri: mana foto upacara, mana foto olahraga, mana foto piknik",
@@ -2520,8 +2520,8 @@
    {
     "k": "H",
     "t": {
-     "id": "Detektif pesan palsu",
-     "en": "Fake message detective"
+     "id": "Melacak asal pesan palsu",
+     "en": "Tracing where fake messages start"
     },
     "full": {
      "id": "Menyelidiki tautan palsu di grup kelas dan mencari tahu dari mana asalnya",
@@ -2566,8 +2566,8 @@
   "rumpun": "T",
   "bidang": "T1",
   "q": {
-   "id": "OSIS mengadakan turnamen olahraga antarkelas selama seminggu dan butuh tim digital kecil. Tugas mana yang paling ingin kamu pegang?",
-   "en": "The student council is holding a week-long sports tournament between classes and needs a small digital team. Which task would you most like to take?"
+   "id": "OSIS mengadakan turnamen olahraga antarkelas selama seminggu dan butuh tim digital kecil. Kamu ingin membuat atau mengurus apa?",
+   "en": "The student council is holding a week-long sports tournament between classes and needs a small digital team. What would you like to make or run?"
   },
   "img": {
    "scene": "Lapangan sekolah saat turnamen antarkelas: meja panitia dengan laptop, papan skor menyala, dan pelari di garis akhir.",
@@ -2577,7 +2577,7 @@
    {
     "k": "A",
     "t": {
-     "id": "Siaran langsung tidak putus",
+     "id": "Siaran langsung yang tidak putus",
      "en": "A live stream that never drops"
     },
     "full": {
@@ -2614,8 +2614,8 @@
    {
     "k": "B",
     "t": {
-     "id": "Alur daftar yang ringkas",
-     "en": "A shorter sign-up flow"
+     "id": "Alur pendaftaran yang ringkas",
+     "en": "A simple sign-up process"
     },
     "full": {
      "id": "Menata alur pendaftaran tim sampai jadwal keluar supaya panitia tidak perlu mencatat dua kali",
@@ -2727,8 +2727,8 @@
    {
     "k": "E",
     "t": {
-     "id": "Jadwal tanpa bentrok",
-     "en": "A schedule with no clashes"
+     "id": "Penyusun jadwal tanpa bentrok",
+     "en": "A scheduler with no clashes"
     },
     "full": {
      "id": "Mencari cara agar komputer bisa menyusun puluhan pertandingan tanpa ada tim yang jadwalnya bentrok",
@@ -2764,8 +2764,8 @@
    {
     "k": "F",
     "t": {
-     "id": "Menguji kunci data peserta",
-     "en": "Testing the players' data lock"
+     "id": "Penguji kunci data peserta",
+     "en": "A test of the players' data lock"
     },
     "full": {
      "id": "Dengan izin panitia, menguji apakah data peserta bisa dibobol, lalu memperkuat kuncinya",
@@ -2801,8 +2801,8 @@
    {
     "k": "G",
     "t": {
-     "id": "Laporan yang panitia butuhkan",
-     "en": "A report the committee needs"
+     "id": "Laporan harian untuk panitia",
+     "en": "A daily report for organisers"
     },
     "full": {
      "id": "Menanyai panitia tentang kebutuhan mereka, lalu merancang laporan harian yang langsung bisa dibaca",
@@ -2886,8 +2886,8 @@
   "rumpun": "T",
   "bidang": "T3",
   "q": {
-   "id": "Kelasmu ikut lomba \"Alat Bantu Sekolah\" tingkat kabupaten. Tiap anak boleh memilih bagian yang dipegang. Bagian mana yang paling seru buatmu?",
-   "en": "Your class enters a district \"School Helper Gadget\" contest. Everyone may choose which part to handle. Which part sounds the most fun to you?"
+   "id": "Kelasmu ikut lomba \"Alat Bantu Sekolah\" tingkat kabupaten. Tiap anak boleh memilih bagian yang dipegang. Kamu ingin menggarap yang mana?",
+   "en": "Your class enters a district \"School Helper Gadget\" contest. Everyone may choose which part to handle. Which one would you like to work on?"
   },
   "img": {
    "scene": "Ruang keterampilan sekolah penuh kardus, kabel, roda bekas, botol plastik, dan pesawat kertas; siswa bekerja berkelompok.",
@@ -3204,8 +3204,8 @@
   "rumpun": "T",
   "bidang": "T3",
   "q": {
-   "id": "Kamu menonton video \"Sehari di Balik Layar\" tentang tempat-tempat yang sibuk setiap hari. Bagian mana yang paling membuatmu ingin ikut bekerja di sana?",
-   "en": "You watch a \"A Day Behind the Scenes\" video about places that are busy every day. Which part most makes you want to work there?"
+   "id": "Kamu menonton video \"Sehari di Balik Layar\" tentang tempat-tempat yang sibuk setiap hari. Pekerjaan mana yang paling membuatmu ingin mencoba?",
+   "en": "You watch a \"A Day Behind the Scenes\" video about places that are busy every day. Which job most makes you want to try it?"
   },
   "img": {
    "scene": "Seorang remaja menonton video di HP; layar menampilkan gardu listrik, gudang paket, bandara, kapal, dan rumah sakit.",
@@ -3475,8 +3475,8 @@
    {
     "k": "H",
     "t": {
-     "id": "Mencari sakitnya mobil mogok",
-     "en": "Finding what ails a stalled car"
+     "id": "Mencari sebab mobil mogok",
+     "en": "Finding why a car broke down"
     },
     "full": {
      "id": "Memeriksa mobil yang mogok di bengkel sampai ketemu bagian yang rusak",
@@ -3720,8 +3720,8 @@
    {
     "k": "F",
     "t": {
-     "id": "Bantuan cepat dan merata",
-     "en": "Fast, fair supplies"
+     "id": "Pembagian bantuan yang merata",
+     "en": "Aid that reaches everyone"
     },
     "full": {
      "id": "Menyusun urutan mengepak, mengangkut, dan membagi bantuan supaya cepat dan tidak ada yang terlewat",
@@ -3758,8 +3758,8 @@
    {
     "k": "G",
     "t": {
-     "id": "Dapur umum bebas api",
-     "en": "A fire-safe shared kitchen"
+     "id": "Dapur umum yang aman dari api",
+     "en": "A shared kitchen safe from fire"
     },
     "full": {
      "id": "Mengatur letak kompor, tabung gas, dan jalan keluar di dapur umum supaya tidak terjadi kebakaran",
@@ -3796,8 +3796,8 @@
    {
     "k": "H",
     "t": {
-     "id": "Alat pengecek napas ringan",
-     "en": "A light breathing checker"
+     "id": "Alat ringan pengecek napas",
+     "en": "A light device to check breathing"
     },
     "full": {
      "id": "Membuat alat ringan untuk memantau napas dan detak jantung warga yang sakit di pengungsian",
@@ -3843,8 +3843,8 @@
   "rumpun": "E",
   "bidang": "E2",
   "q": {
-   "id": "Camilan buatanmu dan teman-teman laris di grup WhatsApp, dan kalian ingin usaha kecil ini tumbuh. Bagian mana yang paling ingin kamu pegang?",
-   "en": "The snacks you and your friends make are selling well in WhatsApp groups, and you want this small business to grow. Which part would you most like to take on?"
+   "id": "Camilan buatanmu dan teman-teman laris di grup WhatsApp, dan kalian ingin usaha kecil ini tumbuh. Kamu ingin mengembangkannya lewat apa?",
+   "en": "The snacks you and your friends make are selling well in WhatsApp groups, and you want this small business to grow. How would you like to help it grow?"
   },
   "img": {
    "scene": "Ruang tamu dengan toples camilan, HP, dan buku catatan; beberapa remaja berdiskusi.",
@@ -3930,8 +3930,8 @@
    {
     "k": "C",
     "t": {
-     "id": "Latihan unggah sampai mahir",
-     "en": "Posting practice till it clicks"
+     "id": "Berlatih promosi sampai mahir",
+     "en": "Practising promotion until skilled"
     },
     "full": {
      "id": "Setiap hari mencoba foto, tulisan, dan jam unggah sampai kamu mahir membuat pesanan naik",
@@ -4007,7 +4007,7 @@
    {
     "k": "E",
     "t": {
-     "id": "Dijual ke negara tetangga",
+     "id": "Menjual ke negara tetangga",
      "en": "Selling to a neighbouring country"
     },
     "full": {
@@ -4046,8 +4046,8 @@
    {
     "k": "F",
     "t": {
-     "id": "Pemasok, nota, dan izin",
-     "en": "Suppliers, receipts and permits"
+     "id": "Mengurus pemasok, nota, dan izin",
+     "en": "Handling suppliers and permits"
     },
     "full": {
      "id": "Mengurus pesanan bahan ke pemasok, menyimpan nota, dan mencari tahu izin usaha yang perlu",
@@ -4084,8 +4084,8 @@
    {
     "k": "G",
     "t": {
-     "id": "Jadwal rapat dan catatan",
-     "en": "Meetings and minutes"
+     "id": "Mengatur jadwal dan catatan rapat",
+     "en": "Keeping meetings and notes in order"
     },
     "full": {
      "id": "Mengatur jadwal rapat tim, mencatat keputusan, dan mengingatkan janji dengan pelanggan",
@@ -4121,8 +4121,8 @@
    {
     "k": "H",
     "t": {
-     "id": "Camilan sampai tanpa hancur",
-     "en": "Snacks that arrive unbroken"
+     "id": "Mengirim camilan tanpa hancur",
+     "en": "Sending snacks unbroken"
     },
     "full": {
      "id": "Mengatur cara kirim, rute, dan jadwal supaya camilan sampai cepat dan tetap utuh",
@@ -4167,8 +4167,8 @@
   "rumpun": "E",
   "bidang": "E2",
   "q": {
-   "id": "Koperasi sekolahmu ingin berkembang: lebih banyak barang, lebih banyak pembeli, dan pengurus baru. Kamu ikut jadi pengurus. Bagian mana yang paling ingin kamu kerjakan?",
-   "en": "Your school co-op shop wants to grow: more goods, more customers and new helpers. You've joined its committee. Which part would you most like to work on?"
+   "id": "Koperasi sekolahmu ingin berkembang: lebih banyak barang, lebih banyak pembeli, dan pengurus baru. Kamu ikut jadi pengurus. Sebagai pengurus, kamu ingin mengerjakan apa?",
+   "en": "Your school co-op shop wants to grow: more goods, more customers and new helpers. You've joined its committee. As a committee member, what would you like to do?"
   },
   "img": {
    "scene": "Koperasi sekolah kecil dengan rak alat tulis dan makanan ringan; siswa pengurus berdiskusi di balik meja.",
@@ -4294,8 +4294,8 @@
    {
     "k": "D",
     "t": {
-     "id": "Barang luar negeri kok murah?",
-     "en": "Why are foreign goods cheap?"
+     "id": "Selidiki barang impor yang murah",
+     "en": "Look into cheap imported goods"
     },
     "full": {
      "id": "Mencari tahu kenapa alat tulis buatan luar negeri bisa lebih murah dan bagaimana bersaing",
@@ -4372,8 +4372,8 @@
    {
     "k": "F",
     "t": {
-     "id": "Stok gudang tidak pernah kosong",
-     "en": "Never running out of stock"
+     "id": "Jaga stok gudang tidak kosong",
+     "en": "Keep the stockroom filled"
     },
     "full": {
      "id": "Mengatur stok di gudang koperasi dan memesan ulang barang sebelum habis",
@@ -4411,8 +4411,8 @@
    {
     "k": "G",
     "t": {
-     "id": "Surat, pesan, dan jadwal rapat",
-     "en": "Letters, messages and meetings"
+     "id": "Urus surat dan jadwal rapat",
+     "en": "Handle letters and meetings"
     },
     "full": {
      "id": "Membalas surat dan pesan dari guru dan pemasok, lalu mengatur jadwal rapat pengurus",
@@ -4497,8 +4497,8 @@
   "rumpun": "E",
   "bidang": "E2",
   "q": {
-   "id": "Bibimu punya toko alat tulis yang ramai dan ingin membuka cabang kedua. Kamu diminta membantu. Bagian mana yang paling ingin kamu pegang?",
-   "en": "Your aunt has a busy stationery shop and wants to open a second branch. She asks for your help. Which part would you most like to take?"
+   "id": "Bibimu punya toko alat tulis yang ramai dan ingin membuka cabang kedua. Kamu diminta membantu. Apa yang paling ingin kamu urus?",
+   "en": "Your aunt has a busy stationery shop and wants to open a second branch. She asks for your help. What would you most like to look after?"
   },
   "img": {
    "scene": "Toko alat tulis penuh warna; bibi dan remaja membahas rencana di meja kasir dengan tablet dan kotak barang.",
@@ -4508,8 +4508,8 @@
    {
     "k": "A",
     "t": {
-     "id": "Pesan lewat ponsel, ambil nanti",
-     "en": "Order by phone, pick up later"
+     "id": "Pesan lewat HP, ambil di toko",
+     "en": "Order by phone, collect in store"
     },
     "full": {
      "id": "Merancang cara pembeli memesan lewat ponsel dan membaca catatan pesanannya untuk menambah pilihan barang",
@@ -4582,7 +4582,7 @@
    {
     "k": "C",
     "t": {
-     "id": "Pilih tempat cabang kedua",
+     "id": "Memilih tempat cabang kedua",
      "en": "Choosing the second location"
     },
     "full": {
@@ -4619,8 +4619,8 @@
    {
     "k": "D",
     "t": {
-     "id": "Dua toko, satu kebiasaan",
-     "en": "Two shops, one way of working"
+     "id": "Pelayanan yang sama di dua toko",
+     "en": "The same service in both shops"
     },
     "full": {
      "id": "Menyusun cara kerja yang sama supaya pelayanan di kedua toko sama baiknya",
@@ -4656,8 +4656,8 @@
    {
     "k": "E",
     "t": {
-     "id": "Izin dan aturan toko baru",
-     "en": "Permits for the new shop"
+     "id": "Izin dan pembagian tugas",
+     "en": "Permits and division of duties"
     },
     "full": {
      "id": "Mencari tahu izin apa yang dibutuhkan dan menyusun pembagian tugas resmi untuk cabang baru",
@@ -4694,8 +4694,8 @@
    {
     "k": "F",
     "t": {
-     "id": "Barang masuk, barang keluar",
-     "en": "Goods in, goods out"
+     "id": "Catatan barang masuk dan keluar",
+     "en": "Records of goods in and out"
     },
     "full": {
      "id": "Mencatat barang masuk dan keluar setiap hari dan memesan lagi sebelum rak kosong",
@@ -4732,8 +4732,8 @@
    {
     "k": "G",
     "t": {
-     "id": "Kiriman pensil dari luar negeri",
-     "en": "Pencils arriving from abroad"
+     "id": "Pesanan pensil dari luar negeri",
+     "en": "Ordering pencils from abroad"
     },
     "full": {
      "id": "Mengurus pesanan pensil dari luar negeri: menghitung ongkosnya, mengisi suratnya, dan melacak kirimannya",
@@ -4770,8 +4770,8 @@
    {
     "k": "H",
     "t": {
-     "id": "Video toko yang banyak ditonton",
-     "en": "Shop videos people watch"
+     "id": "Video yang mendatangkan pembeli",
+     "en": "Videos that bring in buyers"
     },
     "full": {
      "id": "Mencoba beberapa video pendek dan jam unggah untuk melihat mana yang mendatangkan pembeli",
@@ -4903,8 +4903,8 @@
    {
     "k": "C",
     "t": {
-     "id": "Melihat tulang lewat foto",
-     "en": "Seeing bones in a picture"
+     "id": "Mengintip tulang lewat rontgen",
+     "en": "Seeing bones by X-ray"
     },
     "full": {
      "id": "Mencari tahu cara kerja foto rontgen untuk poster UKS tentang tulang yang retak",
@@ -5258,8 +5258,8 @@
    {
     "k": "D",
     "t": {
-     "id": "Memotret isi tubuh",
-     "en": "Picturing inside the body"
+     "id": "Pameran foto isi tubuh",
+     "en": "A show of pictures inside the body"
     },
     "full": {
      "id": "Membuat pameran kecil tentang rontgen dan USG: gambar apa yang dihasilkan masing-masing",
@@ -5407,8 +5407,8 @@
    {
     "k": "H",
     "t": {
-     "id": "Rahasia setetes darah",
-     "en": "Secrets of a drop of blood"
+     "id": "Rahasia di setetes darah",
+     "en": "Secrets in a drop of blood"
     },
     "full": {
      "id": "Mencari tahu cara golongan darah diperiksa dan apa saja yang bisa dibaca dari setetes darah",
@@ -5454,8 +5454,8 @@
   "rumpun": "K",
   "bidang": "K3",
   "q": {
-   "id": "Kelasmu akan berjalan kaki dua hari ke desa di balik bukit, dan kamu ikut menyiapkan bekal. Bagian mana yang paling ingin kamu pegang?",
-   "en": "Your class will walk for two days to a village beyond the hill, and you help prepare the supplies. Which part would you most like to take?"
+   "id": "Kelasmu akan berjalan kaki dua hari ke desa di balik bukit, dan kamu ikut menyiapkan bekal. Apa yang ingin kamu siapkan atau cari tahu?",
+   "en": "Your class will walk for two days to a village beyond the hill, and you help prepare the supplies. What would you like to prepare or find out?"
   },
   "img": {
    "scene": "Meja persiapan perjalanan di kelas: kotak obat kecil, botol minum, buah, dan bekal; siswa menimbang dan menata.",
@@ -5465,8 +5465,8 @@
    {
     "k": "A",
     "t": {
-     "id": "Kantong obat perjalanan",
-     "en": "A travel medicine pouch"
+     "id": "Menyiapkan kantong obat",
+     "en": "Packing the medicine pouch"
     },
     "full": {
      "id": "Memilih obat yang benar-benar perlu, memisahkannya, dan menulis takaran dengan jelas",
@@ -5502,8 +5502,8 @@
    {
     "k": "B",
     "t": {
-     "id": "Kapan obat mabuk diminum?",
-     "en": "When to take travel pills?"
+     "id": "Mencari tahu kapan obat diminum",
+     "en": "Finding out when to take a pill"
     },
     "full": {
      "id": "Mencari tahu kenapa obat mabuk harus diminum sebelum berangkat, bukan setelah mual",
@@ -5539,8 +5539,8 @@
    {
     "k": "C",
     "t": {
-     "id": "Balsam dari tanaman sekitar",
-     "en": "A balm from local plants"
+     "id": "Membuat balsam dari jahe",
+     "en": "Making a balm from ginger"
     },
     "full": {
      "id": "Mencoba membuat balsam hangat dari jahe dan minyak dengan takaran yang sama setiap kali",
@@ -5576,8 +5576,8 @@
    {
     "k": "D",
     "t": {
-     "id": "Foto kaki pemandu yang cedera",
-     "en": "A picture of the guide's injured foot"
+     "id": "Menemani pemandu difoto rontgen",
+     "en": "Joining the guide for an X-ray"
     },
     "full": {
      "id": "Menemani pemandu difoto rontgen dan mencari tahu cara gambarnya diambil dengan aman",
@@ -5613,8 +5613,8 @@
    {
     "k": "E",
     "t": {
-     "id": "Bekal penambah tenaga",
-     "en": "Food that gives energy"
+     "id": "Menghitung bekal penambah tenaga",
+     "en": "Working out food for energy"
     },
     "full": {
      "id": "Menghitung nasi, lauk, dan buah yang cukup untuk berjalan enam jam tanpa lemas",
@@ -5650,8 +5650,8 @@
    {
     "k": "F",
     "t": {
-     "id": "Teman yang alergi",
-     "en": "The friend with an allergy"
+     "id": "Menyusun menu teman yang alergi",
+     "en": "Planning food for allergic friends"
     },
     "full": {
      "id": "Menyusun menu yang tetap enak dan aman untuk teman yang tidak bisa makan telur atau kacang",
@@ -5687,8 +5687,8 @@
    {
     "k": "G",
     "t": {
-     "id": "Minum cukup sepanjang jalan",
-     "en": "Drinking enough on the way"
+     "id": "Mengatur jatah minum di jalan",
+     "en": "Planning water for the road"
     },
     "full": {
      "id": "Menentukan berapa banyak air yang perlu diminum tiap jam dan tanda tubuh mulai kekurangan",
@@ -5724,7 +5724,7 @@
    {
     "k": "H",
     "t": {
-     "id": "Tes air sebelum diminum",
+     "id": "Menguji air sebelum diminum",
      "en": "Testing water before drinking"
     },
     "full": {
@@ -6138,8 +6138,8 @@
    {
     "k": "B",
     "t": {
-     "id": "Versi baru lagu daerah",
-     "en": "A new take on a regional song"
+     "id": "Membuat versi baru lagu daerah",
+     "en": "Making a new version of a folk song"
     },
     "full": {
      "id": "Mengubah lagu daerah lama menjadi versi baru, misalnya dipadukan dengan gitar dan ketukan modern",
@@ -6407,8 +6407,8 @@
   "rumpun": "A",
   "bidang": "A2",
   "q": {
-   "id": "Taman kota membuka panggung terbuka setiap Sabtu sore dan siapa pun boleh tampil. Apa yang paling ingin kamu siapkan?",
-   "en": "The city park opens a stage every Saturday afternoon and anyone may perform. What would you most like to prepare?"
+   "id": "Taman kota membuka panggung terbuka setiap Sabtu sore dan siapa pun boleh tampil. Apa yang paling ingin kamu lakukan?",
+   "en": "The city park opens a stage every Saturday afternoon and anyone may perform. What would you most like to do?"
   },
   "img": {
    "scene": "Panggung terbuka di taman saat sore; remaja bermain gitar, menari, dan menulis lagu di rumput.",
@@ -6418,8 +6418,8 @@
    {
     "k": "A",
     "t": {
-     "id": "Tampil solo tiga lagu",
-     "en": "Three songs on your own"
+     "id": "Berlatih tampil solo tiga lagu",
+     "en": "Practising a three-song solo"
     },
     "full": {
      "id": "Berlatih tiga lagu setiap hari sampai kamu bisa memainkannya dengan mata tertutup",
@@ -6455,8 +6455,8 @@
    {
     "k": "B",
     "t": {
-     "id": "Bermain bersama tanpa aba-aba",
-     "en": "Playing together by ear"
+     "id": "Main musik bersama tanpa aba-aba",
+     "en": "Playing together without a cue"
     },
     "full": {
      "id": "Bermain bersama teman sambil saling mendengar supaya masuk di ketukan yang sama",
@@ -6492,8 +6492,8 @@
    {
     "k": "C",
     "t": {
-     "id": "Mengatasi gemetar di panggung",
-     "en": "Beating stage nerves"
+     "id": "Berlatih supaya tidak gemetar",
+     "en": "Practising until nerves settle"
     },
     "full": {
      "id": "Mencoba tampil di depan makin banyak orang sampai suaramu tidak lagi bergetar",
@@ -6529,8 +6529,8 @@
    {
     "k": "D",
     "t": {
-     "id": "Lagu dari suara pasar",
-     "en": "A song from market sounds"
+     "id": "Membuat lagu dari suara pasar",
+     "en": "Making a song from market sounds"
     },
     "full": {
      "id": "Merekam suara pasar dan kereta lalu menyusunnya menjadi musik baru",
@@ -6566,8 +6566,8 @@
    {
     "k": "E",
     "t": {
-     "id": "Menulis bagian tiap pemain",
-     "en": "Writing each player's part"
+     "id": "Mengatur kapan tiap alat masuk",
+     "en": "Deciding when each instrument joins"
     },
     "full": {
      "id": "Memutuskan kapan suling masuk, kapan gendang berhenti, supaya lagunya terasa bercerita",
@@ -6604,8 +6604,8 @@
    {
     "k": "F",
     "t": {
-     "id": "Tari tentang kota yang sibuk",
-     "en": "A dance about a busy city"
+     "id": "Membuat tari tentang kota sibuk",
+     "en": "Making a dance about a busy city"
     },
     "full": {
      "id": "Mengubah gerak orang menyeberang dan mengantre menjadi tarian kelompok",
@@ -6641,8 +6641,8 @@
    {
     "k": "G",
     "t": {
-     "id": "Gerak daerah yang halus",
-     "en": "A graceful regional dance"
+     "id": "Melatih gerak halus tari daerah",
+     "en": "Practising graceful local dance"
     },
     "full": {
      "id": "Melatih gerak jari dan mata dari tari daerah sampai terasa mengalir",
@@ -6678,8 +6678,8 @@
    {
     "k": "H",
     "t": {
-     "id": "Drama pendek tanpa mikrofon",
-     "en": "A short play with no microphone"
+     "id": "Memainkan drama tanpa mikrofon",
+     "en": "Acting without a microphone"
     },
     "full": {
      "id": "Memainkan drama sepuluh menit yang membuat orang lewat berhenti dan ikut tertawa",

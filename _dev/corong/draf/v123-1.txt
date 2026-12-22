@@ -1,0 +1,257 @@
+B04|C|Kamu mau bantu di mana?|Where would you lend a hand?
+B06|C|Ucapan terima kasih untuk apa yang paling membuatmu bangga?|Which thank-you would make you proudest?
+M-H-1|C|Apa yang pertama kali ingin kamu lakukan?|What would you want to do first?
+A|Cek aturan: siapa yang melanggar?|Check the rule: who broke it?
+M-H-2|C|Apa yang paling ingin kamu lakukan soal video itu?|What would you most like to do about that video?
+D|Cek: bolehkah video itu disebar?|Check: may the video be shared?
+M-H-3|C|Apa yang paling ingin kamu lakukan dengan isi kotak itu?|What would you most like to do with what is inside?
+B|Tebak umur dan asal benda kuno|Guess the age of the old objects
+F|Telusuri cara desa dulu diatur|Trace how the village was once run
+M-H-4|C|Dari mana kamu ingin mulai mengenal atau membantunya?|How would you like to start getting to know or help them?
+G|Tanya cara desa asalnya diatur|Ask how their home village is run
+M-H-5|C|Kamu ingin menanggapinya dengan cara apa?|How would you like to respond?
+F|Renungkan: kapan aturan itu adil?|Reflect: when is a rule fair?
+M-H-6|C|Cara mana yang paling ingin kamu coba supaya perpustakaan ramai lagi?|Which way would you most like to try to bring people back?
+M-H-7|CPT|Kalau ikut terlibat, kamu paling ingin melakukan apa?|If you got involved, what would you most like to do?
+A|Ikuti rapat: siapa memutuskan?|Follow the meeting: who decides?
+B|Kumpulkan suara semua warga|Collect everyone's views
+C|Cek aturan: boleh ganti nama?|Check the rules: may it change?
+D|Dengar kenangan warga di taman|Hear people's park memories
+E|Tulis berita dari dua pihak|Report both sides of the story
+F|Telusuri asal nama taman|Trace where the name came from
+G|Bandingkan arti kedua nama|Compare what both names mean
+H|Gambar ulang isi taman|Redraw the park
+J-H1-1|C|Kamu mau ambil tugas yang mana?|Which task would you take?
+J-H1-2|C|Apa yang ingin kamu lakukan supaya jalan itu beres?|What would you like to do to get the road fixed?
+J-H1-3|PT|Kamu ingin sibuk mengurus apa di sana?|What would you like to be busy with there?
+A|Berunding dengan kota sebelah|Negotiate with the next town
+B|Cari tahu cara menarik pemilih|Find out what wins voters
+C|Bagi tugas para pemimpin kota|Divide the leaders' duties
+D|Bawa keluhan warga ke wali kota|Take complaints to the mayor
+E|Percepat antrean layanan warga|Speed up the service queue
+F|Pilih program yang didanai dulu|Choose what gets funded first
+G|Buat kartu dan data warga|Make resident cards and records
+H|Siapkan surat dan catatan rapat|Prepare letters and minutes
+J-H2-1|C|Kamu ingin mulai membantu dari mana?|Where would you start helping?
+J-H2-2|C|Apa yang paling ingin kamu lakukan untuk keluargamu?|What would you most like to do for your family?
+D|Bandingkan aturan negara dan adat|Compare state and customary rules
+J-H2-3|PT|Kasus mana yang paling ingin kamu bantu?|Which case would you most like to help with?
+A|Upah tukang yang belum dibayar|A builder's unpaid wages
+B|Rebutan batas tanah dua tetangga|Two neighbours' border dispute
+C|Surat sewa yang merugikan|A rental contract that harms
+D|Surat nikah lansia yang hilang|An old couple's lost certificate
+E|Biaya anak setelah orang tua pisah|Child costs after a separation
+F|Tanah sumbangan kakek untuk umat|Land a grandfather gave away
+G|Dua keluarga yang terus bertengkar|Two families who keep fighting
+H|Warga yang harus bolak-balik|People sent back and forth
+J-H3-1|C|Kamu ingin memahami atau membantunya dengan cara apa?|How would you like to understand or help them?
+C|Cari tahu: banyak remaja begini?|Find out: are many teens like this?
+J-H3-2|C|Apa yang ingin kamu lakukan sebelum hari itu tiba?|What would you like to do before the day comes?
+C|Cari tahu kenapa warga jarang ikut|Find out why few people join
+J-H3-3*|PT|Taman baru di dekat rumahmu selalu ramai, dari anak kecil sampai lansia. Kamu punya waktu satu sore di sana. Apa yang paling ingin kamu lakukan?|A new park near your home is always busy, from small children to the elderly. You have one afternoon there. What would you most like to do?
+A|Amati orang yang berani tampil|Watch people who dare to perform
+B|Tanya suasana hati pengunjung|Ask how visitors are feeling
+C|Cari tahu kenapa orang berkelompok|Find out why people stay in groups
+D|Ikut main bersama para lansia|Join the elderly in their games
+E|Ngobrol dengan pedagang perantau|Chat with traders from afar
+F|Selidiki sudut yang rawan copet|Look into the pickpocket corner
+G|Cari tahu siapa perusak bangku|Find out who damages the benches
+H|Temani kakek yang selalu sendiri|Keep a lonely grandfather company
+J-H4-1|C|Kamu mau pegang tugas apa?|Which job would you take on?
+J-H4-2|C|Kamu ingin ikut menggarap yang mana?|Which would you like to work on?
+J-H4-3|PT|Kamu ingin bertugas mengerjakan apa?|What would you like your job to be?
+A|Uji pengumuman mana yang jelas|Test which notice is clearer
+B|Wawancara peserta, tulis berita|Interview people, write the news
+C|Jawab keluhan dengan tenang|Answer complaints calmly
+D|Samakan info tujuh tim panitia|Keep seven teams' news the same
+E|Sambut tamu dan wartawan|Welcome guests and reporters
+F|Susun bahan jawaban pertanyaan|Prepare answers to questions
+G|Pindai dan simpan berkas lomba|Scan and store contest files
+H|Buat papan jadwal otomatis|Make an automatic schedule board
+J-H5-1|C|Apa yang paling ingin kamu lakukan di sana?|What would you most like to do there?
+J-H5-2|C|Kamu ingin menyiapkan apa untuk pameran itu?|What would you like to prepare for it?
+E|Susun garis waktu dari cerita|Build a timeline from stories
+H|Kumpulkan cerita berbagai agama|Collect stories from many faiths
+J-H5-3|T||
+A|Dongeng dari negeri lain|A folk tale from another land
+B|Cerpen lama yang terlupakan|An old, forgotten short story
+C|Lagu dan pantun bahasa daerah|Songs and rhymes in local speech
+D|Bolehkah bohong demi kebaikan?|Is a kind lie ever right?
+E|Satu hari yang mengubah kotamu|One day that changed your town
+F|Pecahan kendi di tepi sungai|Broken jugs by the river
+G|Kisah ulama yang merantau|Scholars who sailed far
+H|Doa syukur dari berbagai agama|Prayers of thanks in many faiths
+M-A-1|C|Kamu mau ambil tugas apa?|Which job would you take?
+M-A-2|C|Kamu ingin membuat apa supaya kelasmu menang?|What would you like to do to help your class win?
+M-A-3|C|Ide mana yang paling ingin kamu coba?|Which idea would you most like to try?
+B|Mencari slogan yang gampang nempel|Finding a slogan that sticks
+M-A-4|C|Persiapan mana yang paling ingin kamu kerjakan?|Which preparation would you most like to work on?
+M-A-5|C|Kamu ingin kebagian tugas apa?|Which job would you hope to get?
+M-A-6|C|Kamu ingin ikut dengan cara apa?|How would you like to take part?
+M-A-7|CT|Kamu ingin menyiapkan apa untuk malam itu?|What would you like to prepare for that night?
+A|Melukis lampion raksasa|Painting a giant lantern
+B|Menyusun tari dengan lampu|Creating a dance with lights
+C|Merancang jalur cahaya|Designing the path of light
+D|Membuat film pendek semalam|Making a one-night short film
+E|Membuat iklan dan siaran acara|Making the ad and live stream
+F|Menjahit kostum bercahaya|Sewing glowing costumes
+G|Membuat jajanan warna-warni|Making colourful snacks
+H|Mengumpulkan kisah alun-alun|Collecting stories of the square
+J-A1-1|C|Apa yang paling ingin kamu kerjakan untuk ruang itu?|What would you most like to do for that room?
+B|Membuat patung dari barang bekas|Making a sculpture from scrap
+J-A1-2|C|Bantuan seperti apa yang ingin kamu berikan?|What kind of help would you like to give?
+J-A1-3|PT|Apa yang ingin kamu lakukan untuk galeri itu?|What would you like to do for the gallery?
+A|Melukis rasa saat hujan turun|Painting how the rain feels
+B|Menggambar arang di lantai|Drawing on the floor in charcoal
+C|Membuat bayangan dari kawat|Making shadows out of wire
+D|Menganyam rotan jadi lampu|Weaving rattan into a lamp
+E|Memahat mangkuk dari kayu bekas|Carving a bowl from old wood
+F|Memilih dan menata karya warga|Choosing and arranging the works
+G|Mengurus jadwal dan dana galeri|Running its schedule and funds
+H|Mengubah gudang jadi kafe|Turning the shed into a café
+J-A2-2|T||
+B|Membuat versi baru lagu daerah|Making a new version of a folk song
+J-A2-3|CT|Apa yang paling ingin kamu lakukan?|What would you most like to do?
+A|Berlatih tampil solo tiga lagu|Practising a three-song solo
+B|Main musik bersama tanpa aba-aba|Playing together without a cue
+C|Berlatih supaya tidak gemetar|Practising until nerves settle
+D|Membuat lagu dari suara pasar|Making a song from market sounds
+E|Mengatur kapan tiap alat masuk|Deciding when each instrument joins
+F|Membuat tari tentang kota sibuk|Making a dance about a busy city
+G|Melatih gerak halus tari daerah|Practising graceful local dance
+H|Mengurus lampu dan kamera|Handling lights and cameras
+J-A3-1|C|Kamu ingin mengerjakan yang mana?|Which one would you like to work on?
+F|Membuat unggahan yang seragam|Making posts in one style
+J-A3-2|C|Apa yang ingin kamu benahi lebih dulu?|What would you like to improve first?
+J-A3-3|T||
+B|Petunjuk bergambar tanpa tulisan|Picture signs without words
+C|Stiker besar untuk badan bus|Big stickers for the bus body
+E|Ruang baca yang lega|A roomy reading space
+G|Rak buku yang tahan guncangan|Shelves that survive the bumps
+J-A4-1|C|Kamu ingin mengerjakan apa untuk video itu?|What would you like to do for the video?
+J-A4-2|C|Saat siaran berlangsung, kamu ingin sibuk apa?|What would you like to be busy with during the stream?
+D|Mengajak penonton ramai di medsos|Getting viewers active online
+J-A4-3|PT|Kamu ingin membuat apa untuk tayangan itu?|What would you like to make for the show?
+A|Animasi botol yang bisa bicara|An animated talking bottle
+B|Gambar kota khayalan para botol|A drawn fantasy town of bottles
+C|Adegan lucu saat kehabisan minum|A funny scene about running dry
+D|Suntingan video yang mengalir|A smoothly edited video
+E|Siaran pagi sepuluh menit|A ten-minute morning show
+F|Tayangan yang bisa dimainkan|A display people can play with
+G|Kalimat ajakan yang mudah diingat|A catchy line people remember
+H|Tantangan seru di depan kantin|A fun challenge by the canteen
+J-A5-1|C|Kamu ingin kebagian kerja apa?|Which work would you hope to get?
+J-A5-2|C|Kamu ingin membantu menyiapkan apa?|What would you like to help prepare?
+F|Merancang baju tradisional modern|Designing modern traditional wear
+J-A5-3|CT|Kamu ingin menghidupkan dongeng itu lewat apa?|How would you like to bring the tale to life?
+B|Tujuh baju untuk para kurcaci|Seven outfits for the dwarfs
+E|Riasan kakek berusia 100 tahun|Make-up for a 100-year-old man
+F|Tatanan rambut dan mahkota putri|The princess's hair and crown
+G|Riasan yang pas untuk tiap pemain|The right make-up for each actor
+M-E-1|CP|Urusan mana yang ingin kamu kerjakan lebih dulu?|Which matter would you like to handle first?
+A|Menyusun rencana kas setahun|Planning the fund for the year
+B|Mencatat kas sampai cocok|Keeping books that add up
+C|Mencari sebab teman telat bayar|Finding out why friends pay late
+E|Menulis pengumuman kas yang jelas|Writing a clear fund notice
+F|Menyimpan kas dengan aman|Keeping the fund safe
+G|Mencari sebab fotokopi jadi mahal|Finding out why copies cost more
+H|Membuat teman semangat bayar|Getting friends keen to pay
+M-E-2|CP|Kamu ingin sibuk mengurus apa hari itu?|What would you like to be busy with that day?
+C|Amati kenapa stan sebelah ramai|See why the next stall is busy
+D|Sambut tamu dari sekolah lain|Welcome guests from other schools
+E|Buat promo biar orang mampir|Make offers so people stop by
+G|Rancang bazar biar enak dijelajah|Plan a fair that is fun to explore
+H|Buat formulir pesanan otomatis|Make an automatic order form
+M-E-3|CP|Sebagai panitia, kamu ingin mengurus apa?|As a committee member, what would you like to handle?
+C|Menghitung biaya per orang|Working out the cost per person
+E|Mencari sebab tiket jadi mahal|Finding out why tickets cost more
+F|Melihat dampaknya bagi warga|Seeing how it affects locals
+G|Mengolah hasil polling kelas|Working on the class poll
+H|Mencari cerita tempat tujuan|Finding stories of the place
+M-E-4|CP|Selama di sana, kamu paling ingin melakukan apa?|While you are there, what would you most like to do?
+A|Amati kenapa kampung ini maju|See why this village does well
+C|Buat tamu pulang dengan senang|Send guests home happy
+E|Beri tamu info jalan-jalan|Give guests travel tips
+F|Coba menu baru saat libur|Try a new holiday menu
+G|Bayangkan kalau ada toko besar|Imagine a big shop opening nearby
+M-E-5|C|Urusan mana yang ingin kamu pegang?|Which side of it would you take care of?
+E|Persaingan kalau banyak penjual|What happens when sellers multiply
+M-E-6|C|Kamu mau jadi relawan untuk urusan apa?|What would you volunteer for?
+M-E-7|CT|Kamu ingin mengurus apa di toko itu?|What would you like to look after in the shop?
+A|Cari tahu kenapa buku cepat habis|Find out why some books sell fast
+B|Cek siapa yang paling terbantu|Check who is helped most
+C|Susun jadwal dan tugas jaga|Plan the shifts and duties
+D|Buat obral akhir pekan|Hold a weekend sale
+E|Cocokkan uang laci tiap sore|Balance the till every afternoon
+F|Hitung bagi hasil barang titipan|Work out shares for sellers
+G|Sambut dan antar pengunjung|Welcome and guide visitors
+H|Ubah kaus lama jadi barang baru|Turn old T-shirts into new things
+J-E1-1|CP|Apa yang paling ingin kamu lakukan?|What would you most like to do?
+A|Telusuri kenapa harga naik|Trace why prices go up
+B|Tebak harga bulan depan|Guess next month's price
+C|Cari siapa yang paling terbebani|Find who is hit hardest
+D|Bandingkan harga antardaerah|Compare prices between regions
+E|Cek: adilkah menimbun barang?|Check: is hoarding fair?
+F|Rancang patungan beli beras|Plan a shared rice purchase
+G|Atur ulang belanja bulanan|Rework the monthly shopping
+H|Tanya petani soal harga panen|Ask a farmer about crop prices
+J-E1-2|C|Apa yang ingin kamu pikirkan lebih dulu?|What would you like to think through first?
+D|Apakah setahun lagi lebih maju?|Will things be better in a year?
+J-E1-3|CPT|Melihat perubahan itu, kamu ingin melakukan apa?|Seeing these changes, what would you like to do?
+A|Cari tahu kenapa sewa naik|Find out why rents went up
+B|Tebak efek jembatan gratis|Guess the effect of a free bridge
+C|Cari warga yang tertinggal|Find who is being left behind
+D|Bandingkan sebelum dan sesudah|Compare before and after
+E|Rancang kebun bagi hasil|Plan a profit-sharing farm
+F|Ubah sedekah jadi modal usaha|Turn donations into start-up funds
+G|Ajak pedagang sepakat jujur|Get traders to agree to be honest
+H|Buka usaha di ujung jembatan|Open a business by the bridge
+J-E2-1|CP|Kamu ingin mengembangkannya lewat apa?|How would you like to help it grow?
+C|Berlatih promosi sampai mahir|Practising promotion until skilled
+E|Menjual ke negara tetangga|Selling to a neighbouring country
+F|Mengurus pemasok, nota, dan izin|Handling suppliers and permits
+G|Mengatur jadwal dan catatan rapat|Keeping meetings and notes in order
+H|Mengecek untung tiap minggu|Checking the profit every week
+J-E2-2|CP|Sebagai pengurus, kamu ingin mengerjakan apa?|As a committee member, what would you like to do?
+D|Selidiki barang impor yang murah|Look into cheap imported goods
+F|Jaga stok gudang tidak kosong|Keep the stockroom filled
+G|Urus surat dan jadwal rapat|Handle letters and meetings
+J-E2-3|CT|Apa yang paling ingin kamu urus?|What would you most like to look after?
+A|Pesan lewat HP, ambil di toko|Order by phone, collect in store
+B|Saran barang di toko online|Product tips in the online shop
+C|Memilih tempat cabang kedua|Choosing the second location
+D|Pelayanan yang sama di dua toko|The same service in both shops
+E|Izin dan pembagian tugas|Permits and division of duties
+F|Catatan barang masuk dan keluar|Records of goods in and out
+G|Pesanan pensil dari luar negeri|Ordering pencils from abroad
+H|Video yang mendatangkan pembeli|Videos that bring in buyers
+J-E3-1|CP|Kamu ingin mengurus yang mana?|Which would you like to handle?
+A|Mencatat sampai saldo cocok|Recording until it balances
+B|Menyusun laporan untuk sekolah|Writing a report for the school
+C|Memilih tempat simpan paling aman|Choosing the safest place to save
+E|Menyiapkan dana untuk musibah|Setting aside emergency money
+F|Mencari tahu soal setoran sekolah|Learning what the school must get
+G|Memilih kegiatan yang didanai|Choosing what gets funded
+J-E3-2|C|Kamu ingin membantunya soal apa?|What would you like to help with?
+C|Cari tahu guna pajak usaha kecil|Learn what small firms' tax is for
+J-E3-3|CT|Apa yang ingin kamu kerjakan?|What would you like to do?
+A|Jelaskan untung-rugi setahun|Explain a year of gains and losses
+B|Catat nota harian dengan tertib|Enter daily receipts neatly
+C|Pilih: menabung atau memperbaiki?|Choose: save or repair?
+D|Layani tabungan warga|Serve people's savings
+E|Cari tahu soal pungutan tiket|Learn about the ticket levy
+F|Hitung setoran, lapor tepat waktu|Work out dues, report on time
+G|Siapkan dana kalau ada yang luka|Set aside money for injuries
+H|Buat kolam makin ramai|Bring more people to the pool
+J-E4-1|C|Kamu ingin membantu mereka lewat apa?|How would you like to help them?
+J-E4-2|C|Lewat apa kamu mau membantu?|How would you like to help?
+A|Cari tahu apa yang menarik tamu|Find out what draws visitors
+J-E4-3|CT|Kamu ingin mengurus apa selama di sana?|What would you like to look after there?
+A|Tanya kenapa pengunjung datang|Ask why visitors come
+B|Jaga danau tetap lestari|Keep the lake unspoilt
+C|Tata tenda senyaman kamar|Make tents as cosy as rooms
+D|Tenangkan tamu yang marah|Calm an angry guest
+E|Siapkan sarapan enam puluh tamu|Get breakfast ready for sixty
+F|Pandu jelajah malam|Lead the night walk
+G|Urus pemesanan dan jemputan|Handle bookings and pick-ups
+H|Masak menu api unggun|Cook the campfire menu

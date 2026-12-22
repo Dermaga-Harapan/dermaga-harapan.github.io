@@ -130,7 +130,7 @@
         <figure class="qhero__art"><img src="assets/app/harbour-pier.jpg" width="800" height="446" alt="" decoding="async"><span class="sticker sticker--sun">${L('Latihan', 'Practice')}</span></figure>
         <div class="qhero__text">
           <h3 class="qtext" data-t="q">${esc(t(DEMO_Q))}</h3>
-          <p class="qhint">${icon('circle-help')}<span>${L('Ketuk kartu untuk memilih. Bingung? Ketuk <b>Apa maksudnya?</b> dan kartunya berbalik.', 'Tap a card to choose it. Unsure? Tap <b>What does it mean?</b> and the card turns over.')}</span></p>
+          <p class="qhint">${icon('circle-help')}<span>${L('Ketuk kartu untuk memilih, atau ketuk <b>Apa maksudnya?</b> untuk membaca penjelasannya. Belum ada yang pas? Pilih yang paling membuatmu penasaran, meski belum pernah mencobanya.', 'Tap a card to choose it, or tap <b>What does it mean?</b> to read more. Nothing quite fits? Pick the one you are most curious about, even if you have never tried it.')}</span></p>
         </div>
       </header>
       <div class="opts tcards" role="radiogroup" aria-label="${L('Pilihan soal latihan', 'Practice question choices')}">${DEMO_OPTS.map((o, i) => card('demo', o, demo.picked === o.k, i)).join('')}</div>
@@ -319,7 +319,7 @@
           <div class="qhero__text">
             <p class="chips"><span class="chip chip--ink">${stage === 1 ? (DH.isles && DH.isles()[0] !== 10 ? L('Lingkaran Besar (1–13)', 'Wide circle (1–13)') : L('Tahap Dasar (1–10)', 'Core stage (1–10)')) : L('Soal Mengikuti Jawabanmu', 'Guided adaptive exploration')}</span>${isLast ? `<span class="chip chip--coral">${L('Ini adalah pertanyaan penutup!', 'This is the closing question!')}</span>` : ''}</p>
             <h1 class="qtext" id="qtext">${esc(t(q.q))}</h1>
-            <p class="qhint">${icon('circle-help')}<span>${L('Ketuk kartu untuk memilih. Bingung? Ketuk <b>Apa maksudnya?</b> dan kartunya berbalik.', 'Tap a card to choose it. Unsure? Tap <b>What does it mean?</b> and the card turns over.')}</span></p>
+            <p class="qhint">${icon('circle-help')}<span>${L('Ketuk kartu untuk memilih, atau ketuk <b>Apa maksudnya?</b> untuk membaca penjelasannya. Belum ada yang pas? Pilih yang paling membuatmu penasaran, meski belum pernah mencobanya.', 'Tap a card to choose it, or tap <b>What does it mean?</b> to read more. Nothing quite fits? Pick the one you are most curious about, even if you have never tried it.')}</span></p>
             <p class="qkeys" aria-hidden="true">${icon('keyboard')}<span>${L('Ketik', 'Type')} <kbd>A</kbd>–<kbd>${q.opts[q.opts.length - 1].k}</kbd> ${L('untuk memilih,', 'to choose,')} <kbd>Enter</kbd> ${L('untuk lanjut', 'to continue')}</span></p>
           </div>
         </header>
@@ -342,6 +342,9 @@
     wire(run, qid);
   }
 
+  /* a card's sentence always ends with a mark */
+  const stop = s => /[.!?…]["”']?$/.test(s) ? s : s + '.';
+
   /* one hanging card: the front (picture, title, two buttons) and the back (what the choice means) */
   function card(qid, o, on, i) {
     const id = `${qid}-${o.k}`; const [bg, ink] = PAL[i];
@@ -361,7 +364,7 @@
           <div class="tcard__tag"><b>${o.k}</b><i aria-hidden="true"></i><span>${L('Apa maksudnya?', 'What does it mean?')}</span></div>
           <h3 class="tcard__bt">${esc(t(o.t))}</h3>
           <div class="tcard__scroll" tabindex="0" aria-label="${L('Penjelasan pilihan', 'Explanation of the choice')} ${o.k}">
-            <p class="tcard__full">“${esc(t(o.full))}”</p>
+            <p class="tcard__full">“${esc(stop(t(o.full)))}”</p>
             <dl class="tcard__rows">
               <div><dt>${icon('lightbulb')}${L('Maksudnya', 'What it means')}</dt><dd>${esc(t(o.d.mean))}</dd></div>
               <div><dt>${icon('sun')}${L('Contoh sehari-hari', 'Everyday example')}</dt><dd>${esc(t(o.d.ex))}</dd></div>

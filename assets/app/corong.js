@@ -4,7 +4,7 @@
 
    The path of one student (30 answers, the same for everyone):
    1. Lingkaran besar: 12 questions for everyone (q01-q05, q10 from v1, B01-B06 with one card per rumpun).
-   2. C00: "Rumpun mana yang paling ingin kamu jelajahi?" The 8 rumpun as cards, the strongest first.
+   2. C00: "Kegiatan seperti apa yang paling ingin kamu perbanyak?" The 8 rumpun as activity cards, without their names, the strongest first.
    3. Lingkaran tengah: 7 questions of the chosen rumpun, or 4 + 3 when a second rumpun is close.
    4. Lingkaran kecil: 3 questions for each of the top 3 bidang, taken in turns.
    5. P00, the tie-breaker: one card for each of the 8 leading majors.
@@ -57,21 +57,21 @@
     D: ['Membantu orang lain belajar dan tumbuh: anak-anak, teman sebaya, sampai warga dewasa.', 'Helping others learn and grow: children, classmates and grown-ups too.', 'Kamu sabar menjelaskan PR adikmu sampai ia paham sendiri.', 'You patiently explain your sibling\'s homework until they get it on their own.'],
     A: ['Mencipta sesuatu yang bisa dilihat, didengar, dirasakan, atau dikenakan orang.', 'Creating things people can see, hear, feel or wear.', 'Kamu yang selalu diminta mendesain poster atau menata panggung pensi.', 'You are always the one asked to design the poster or set up the school show stage.']
   };
+  const RACT = { S: ['Menyelidiki cara kerja alam', 'Finding out how nature works'], T: ['Merancang dan membuat alat', 'Designing and making things'], K: ['Merawat orang supaya sehat', 'Helping people stay healthy'],
+    P: ['Mengurus tanaman dan hewan', 'Looking after plants and animals'], E: ['Mengatur uang dan jualan', 'Handling money and sales'], H: ['Memahami orang dan masyarakat', 'Understanding people and society'],
+    D: ['Membantu orang lain belajar', 'Helping others learn'], A: ['Menciptakan karya', 'Creating works of art'] };
   const RICON = { S: 'microscope', T: 'cog', K: 'stethoscope', P: 'sprout', E: 'chart-line', H: 'scale', D: 'graduation-cap', A: 'palette' };
   function confirmOrder(answers) { return ranked(rumpunShares(answers)); }
   function confirmQ(answers) {
-    const ord = confirmOrder(answers), s = rumpunShares(answers);
-    const nm = r => F.rname[r];
-    const top = ord[0], sec = ord[1], close = s[sec] >= s[top] * 0.8;
+    const ord = confirmOrder(answers);
     window.DH_OPT_ICON.C00 = ord.map(r => RICON[r]);
     return { id: 'C00', n: 99, ch: 1, stage: 'confirm', art: 'q01',
-      q: close ? { id: `Dari jawabanmu, kamu condong ke ${nm(top).id} dan ${nm(sec).id}. Rumpun mana yang paling ingin kamu jelajahi lebih dalam?`, en: `Your answers lean towards ${nm(top).en} and ${nm(sec).en}. Which field would you most like to explore further?` }
-        : { id: `Dari jawabanmu, kamu paling condong ke ${nm(top).id}. Rumpun mana yang paling ingin kamu jelajahi lebih dalam?`, en: `Your answers lean most towards ${nm(top).en}. Which field would you most like to explore further?` },
+      q: { id: 'Bayangkan bulan depan kamu punya lebih banyak waktu luang. Kegiatan seperti apa yang paling ingin kamu perbanyak?', en: 'Imagine you have more free time next month. What kind of activity would you most like to do more of?' },
       opts: ord.map((r, i) => { const d = RDESC[r]; return { k: KEYS[i], rumpun: r,
-        t: { id: nm(r).id + (i === 0 ? ' (saran)' : ''), en: nm(r).en + (i === 0 ? ' (suggested)' : '') },
+        t: { id: RACT[r][0], en: RACT[r][1] },
         full: { id: d[0], en: d[1] },
-        d: { mean: { id: `Kamu ingin menjelajah rumpun ${nm(r).id} lebih dulu.`, en: `You want to explore ${nm(r).en} first.` }, ex: { id: d[2], en: d[3] },
-          note: { id: i === 0 ? 'Rumpun ini paling sering muncul dari 12 jawaban pertamamu.' : 'Boleh memilih rumpun yang bukan saran; soal berikutnya mengikuti pilihanmu.', en: i === 0 ? 'This field came up most in your first 12 answers.' : 'You may pick a field other than the suggestion; the next questions follow your choice.' },
+        d: { mean: { id: 'Kegiatan seperti ini yang ingin lebih sering kamu lakukan.', en: 'This is the kind of thing you would like to do more often.' }, ex: { id: d[2], en: d[3] },
+          note: { id: 'Tidak harus yang sudah kamu kuasai. Pilih yang paling membuatmu ingin mencoba.', en: 'It need not be something you are good at yet. Pick the one you most want to try.' },
           calm: { id: 'Pilihan ini hanya menentukan soal berikutnya, bukan jurusan akhirmu.', en: 'This choice only decides the next questions, not your final major.' } } }; }) };
   }
   function chosenRumpun(answers) {

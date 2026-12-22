@@ -5,8 +5,8 @@
   "rumpun": "T",
   "bidang": "T1",
   "q": {
-   "id": "OSIS mengadakan turnamen olahraga antarkelas selama seminggu dan butuh tim digital kecil. Tugas mana yang paling ingin kamu pegang?",
-   "en": "The student council is holding a week-long sports tournament between classes and needs a small digital team. Which task would you most like to take?"
+   "id": "OSIS mengadakan turnamen olahraga antarkelas selama seminggu dan butuh tim digital kecil. Kamu ingin membuat atau mengurus apa?",
+   "en": "The student council is holding a week-long sports tournament between classes and needs a small digital team. What would you like to make or run?"
   },
   "img": {
    "scene": "Lapangan sekolah saat turnamen antarkelas: meja panitia dengan laptop, papan skor menyala, dan pelari di garis akhir.",
@@ -16,7 +16,7 @@
    {
     "k": "A",
     "t": {
-     "id": "Siaran langsung tidak putus",
+     "id": "Siaran langsung yang tidak putus",
      "en": "A live stream that never drops"
     },
     "full": {
@@ -53,8 +53,8 @@
    {
     "k": "B",
     "t": {
-     "id": "Alur daftar yang ringkas",
-     "en": "A shorter sign-up flow"
+     "id": "Alur pendaftaran yang ringkas",
+     "en": "A simple sign-up process"
     },
     "full": {
      "id": "Menata alur pendaftaran tim sampai jadwal keluar supaya panitia tidak perlu mencatat dua kali",
@@ -166,8 +166,8 @@
    {
     "k": "E",
     "t": {
-     "id": "Jadwal tanpa bentrok",
-     "en": "A schedule with no clashes"
+     "id": "Penyusun jadwal tanpa bentrok",
+     "en": "A scheduler with no clashes"
     },
     "full": {
      "id": "Mencari cara agar komputer bisa menyusun puluhan pertandingan tanpa ada tim yang jadwalnya bentrok",
@@ -203,8 +203,8 @@
    {
     "k": "F",
     "t": {
-     "id": "Data peserta aman",
-     "en": "Safe player data"
+     "id": "Penyimpanan data yang aman",
+     "en": "Safe storage for players' data"
     },
     "full": {
      "id": "Mengatur siapa yang boleh membuka data peserta dan menyimpan salinannya supaya tidak hilang",
@@ -240,8 +240,8 @@
    {
     "k": "G",
     "t": {
-     "id": "Laporan yang panitia butuhkan",
-     "en": "A report the committee needs"
+     "id": "Laporan harian untuk panitia",
+     "en": "A daily report for organisers"
     },
     "full": {
      "id": "Menanyai panitia tentang kebutuhan mereka, lalu merancang laporan harian yang langsung bisa dibaca",
@@ -321,8 +321,8 @@
   "rumpun": "T",
   "bidang": "T2",
   "q": {
-   "id": "Sebuah pulau kecil akan dibuka untuk wisata, dan warganya meminta ide dari anak muda. Bagian mana yang paling ingin kamu bantu?",
-   "en": "A small island is about to open for visitors, and its people ask young people for ideas. Which part would you most like to help with?"
+   "id": "Sebuah pulau kecil akan dibuka untuk wisata, dan warganya meminta ide dari anak muda. Kamu ingin menyumbang ide soal apa?",
+   "en": "A small island is about to open for visitors, and its people ask young people for ideas. What would you like to offer ideas on?"
   },
   "img": {
    "scene": "Pulau kecil berpantai: dermaga kayu, rumah warga, penginapan bambu, dan remaja yang melihat peta bersama warga.",
@@ -369,8 +369,8 @@
    {
     "k": "B",
     "t": {
-     "id": "Dermaga tahan ombak",
-     "en": "A jetty that stands the waves"
+     "id": "Dermaga yang tahan ombak",
+     "en": "A pier that withstands the waves"
     },
     "full": {
      "id": "Memastikan dermaga baru tetap kokoh dihantam ombak dan aman diinjak banyak orang",
@@ -407,7 +407,7 @@
    {
     "k": "C",
     "t": {
-     "id": "Air bersih sampai kemarau",
+     "id": "Air bersih sampai akhir kemarau",
      "en": "Clean water through the dry season"
     },
     "full": {
@@ -482,8 +482,8 @@
    {
     "k": "E",
     "t": {
-     "id": "Peta pulau yang tepat",
-     "en": "An accurate island map"
+     "id": "Peta pulau yang akurat",
+     "en": "An accurate map of the island"
     },
     "full": {
      "id": "Mengukur garis pantai dan tinggi tanah di banyak titik untuk membuat peta pulau yang tepat",
@@ -519,8 +519,8 @@
    {
     "k": "F",
     "t": {
-     "id": "Kamar kecil yang lega",
-     "en": "A small room that feels big"
+     "id": "Kamar kecil yang terasa lega",
+     "en": "A small room that feels roomy"
     },
     "full": {
      "id": "Menata bagian dalam kamar yang sempit agar terasa lega: letak tempat tidur, lampu, dan warnanya",
@@ -556,8 +556,8 @@
    {
     "k": "G",
     "t": {
-     "id": "Laut tetap bersih",
-     "en": "Keeping the sea clean"
+     "id": "Laut yang tetap bersih",
+     "en": "A sea that stays clean"
     },
     "full": {
      "id": "Mencari cara agar sampah dan air kotor dari pengunjung tidak pernah sampai ke laut",
@@ -594,8 +594,8 @@
    {
     "k": "H",
     "t": {
-     "id": "Mengawal pembangunan",
-     "en": "Guiding the build"
+     "id": "Urutan membangun yang rapi",
+     "en": "A well-ordered building plan"
     },
     "full": {
      "id": "Mengatur urutan membangun penginapan, dari fondasi sampai atap, supaya rapi dan tepat waktu",
@@ -836,8 +836,8 @@
    {
     "k": "F",
     "t": {
-     "id": "Bantuan cepat dan merata",
-     "en": "Fast, fair supplies"
+     "id": "Pembagian bantuan yang merata",
+     "en": "Aid that reaches everyone"
     },
     "full": {
      "id": "Menyusun urutan mengepak, mengangkut, dan membagi bantuan supaya cepat dan tidak ada yang terlewat",
@@ -874,8 +874,8 @@
    {
     "k": "G",
     "t": {
-     "id": "Dapur umum bebas api",
-     "en": "A fire-safe shared kitchen"
+     "id": "Dapur umum yang aman dari api",
+     "en": "A shared kitchen safe from fire"
     },
     "full": {
      "id": "Mengatur letak kompor, tabung gas, dan jalan keluar di dapur umum supaya tidak terjadi kebakaran",
@@ -912,8 +912,8 @@
    {
     "k": "H",
     "t": {
-     "id": "Alat pengecek napas ringan",
-     "en": "A light breathing checker"
+     "id": "Alat ringan pengecek napas",
+     "en": "A light device to check breathing"
     },
     "full": {
      "id": "Membuat alat ringan untuk memantau napas dan detak jantung warga yang sakit di pengungsian",
@@ -966,8 +966,8 @@
    {
     "k": "A",
     "t": {
-     "id": "Ruang uji sampai patah",
-     "en": "The break-it testing room"
+     "id": "Ruang uji helm sampai patah",
+     "en": "The room where helmets are broken"
     },
     "full": {
      "id": "Menekan helm dan rangka sepeda sampai patah untuk mencari bahan yang paling kuat",
@@ -1003,8 +1003,8 @@
    {
     "k": "B",
     "t": {
-     "id": "Ruang simpan batu tua",
-     "en": "The old rock store"
+     "id": "Gudang batu dari dalam bumi",
+     "en": "A store of rocks from deep down"
     },
     "full": {
      "id": "Memegang batu dari dalam bumi lalu menebak umur dan bagaimana batu itu terbentuk",
@@ -1078,8 +1078,8 @@
    {
     "k": "D",
     "t": {
-     "id": "Tangki kuman baik",
-     "en": "The good-germ tanks"
+     "id": "Tangki pembuat yoghurt",
+     "en": "The yoghurt-making tanks"
     },
     "full": {
      "id": "Merawat kuman baik di tangki besar yang mengubah susu dan gula menjadi yoghurt dan bahan obat",
@@ -1115,8 +1115,8 @@
    {
     "k": "E",
     "t": {
-     "id": "Anjungan di tengah laut",
-     "en": "The platform out at sea"
+     "id": "Anjungan minyak di tengah laut",
+     "en": "The oil platform out at sea"
     },
     "full": {
      "id": "Ikut tim di tengah laut yang menaikkan minyak dan gas dari lapisan batu yang sangat dalam",
@@ -1153,8 +1153,8 @@
    {
     "k": "F",
     "t": {
-     "id": "Ruang kendali tenaga inti",
-     "en": "The core-power control room"
+     "id": "Ruang kendali pembangkit listrik",
+     "en": "The power plant control room"
     },
     "full": {
      "id": "Belajar mengatur panas dari inti benda yang sangat kecil dengan banyak lapis pengaman",
@@ -1190,8 +1190,8 @@
    {
     "k": "G",
     "t": {
-     "id": "Dapur camilan tahan lama",
-     "en": "The long-lasting snack kitchen"
+     "id": "Dapur keripik buah tahan lama",
+     "en": "The long-lasting fruit crisp kitchen"
     },
     "full": {
      "id": "Mencoba cara membuat keripik buah tetap renyah berbulan-bulan tanpa banyak bahan tambahan",
@@ -1227,8 +1227,8 @@
    {
     "k": "H",
     "t": {
-     "id": "Pusat kendali tambang",
-     "en": "The mine control centre"
+     "id": "Ruang kendali tambang",
+     "en": "The mine control room"
     },
     "full": {
      "id": "Mengatur jalur alat besar di tambang supaya batu terangkut dengan aman dan lahannya bisa dipulihkan",

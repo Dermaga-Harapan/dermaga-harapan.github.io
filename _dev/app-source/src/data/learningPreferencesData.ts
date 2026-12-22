@@ -203,7 +203,7 @@ export const LEARNING_STYLES: Record<number, LearningStyleDetail> = {
   7: {
     id: 'problem_based_solving',
     optionIndex: 7,
-    label: 'Menyelesaikan tantangan masalah nyata atau teka-teki logika yang belum terpecahkan',
+    label: 'Belajar sambil memecahkan masalah nyata atau teka-teki',
     label_en: 'Tackling unsolved real-world challenges, logical puzzles, and practical dilemmas',
     title: 'Problem-Solving & Tantangan Nyata',
     title_en: 'Problem-Solving & Pragmatic Challenges',

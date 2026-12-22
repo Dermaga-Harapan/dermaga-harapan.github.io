@@ -946,8 +946,8 @@
     "rumpun": null,
     "bidang": null,
     "q": {
-      "id": "Kampungmu mengadakan lomba 17 Agustus dan makan bersama. Panitia butuh bantuan. Bagian mana yang paling ingin kamu urus?",
-      "en": "Your neighbourhood is holding Independence Day games and a shared meal. The organisers need help. Which part would you most like to handle?"
+      "id": "Kampungmu mengadakan lomba 17 Agustus dan makan bersama. Panitia butuh bantuan. Kamu mau bantu di mana?",
+      "en": "Your neighbourhood is holding Independence Day games and a shared meal. The organisers need help. Where would you lend a hand?"
     },
     "img": {
       "scene": "Suasana lomba 17 Agustus di kampung: gapura dihias bendera, anak-anak lomba balap karung, remaja membantu panitia di sekitar panggung kecil.",
@@ -1574,8 +1574,8 @@
     "rumpun": null,
     "bidang": null,
     "q": {
-      "id": "Bayangkan seseorang datang dan berterima kasih padamu dengan tulus. Bantuan mana yang paling membuatmu bangga kalau itu alasannya?",
-      "en": "Imagine someone comes to thank you sincerely. Which kind of help would make you proudest if it were the reason?"
+      "id": "Bayangkan seseorang datang dan berterima kasih padamu dengan tulus. Ucapan terima kasih untuk apa yang paling membuatmu bangga?",
+      "en": "Imagine someone comes to thank you sincerely. Which thank-you would make you proudest?"
     },
     "img": {
       "scene": "Seorang remaja tersenyum malu saat seorang tetangga menjabat tangannya dan berterima kasih di depan rumah.",

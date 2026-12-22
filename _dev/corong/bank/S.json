@@ -5,8 +5,8 @@
     "rumpun": "S",
     "bidang": null,
     "q": {
-      "id": "Kelasmu kemah tiga hari di bumi perkemahan dekat kaki gunung. Kamu boleh memilih satu tugas untuk dipegang. Bagian mana yang paling seru buatmu?",
-      "en": "Your class is camping for three days at a campsite near the foot of a mountain. You may pick one job to look after. Which part sounds most fun to you?"
+      "id": "Kelasmu kemah tiga hari di bumi perkemahan dekat kaki gunung. Kamu boleh memilih satu tugas untuk dipegang. Apa yang ingin kamu urus atau selidiki di sana?",
+      "en": "Your class is camping for three days at a campsite near the foot of a mountain. You may pick one job to look after. What would you like to handle or look into there?"
     },
     "img": {
       "scene": "Remaja berkemah di bumi perkemahan dekat kaki gunung, tenda, api unggun, langit sore berawan.",
@@ -319,8 +319,8 @@
     "rumpun": "S",
     "bidang": null,
     "q": {
-      "id": "Kelasmu mendapat proyek sebulan tentang sungai di dekat sekolah. Kelompokmu boleh memilih satu bagian. Bagian mana yang paling ingin kamu kerjakan?",
-      "en": "Your class has a month-long project about the river near school. Your group can pick one part. Which part would you most like to do?"
+      "id": "Kelasmu mendapat proyek sebulan tentang sungai di dekat sekolah. Kelompokmu boleh memilih satu bagian. Kamu ingin mengusulkan kegiatan yang mana?",
+      "en": "Your class has a month-long project about the river near school. Your group can pick one part. Which activity would you suggest?"
     },
     "img": {
       "scene": "Remaja di tepi sungai kecil dekat sekolah, membawa buku catatan, ember, dan botol air.",
@@ -1581,8 +1581,8 @@
     "rumpun": "S",
     "bidang": null,
     "q": {
-      "id": "Malam ini ada gerhana bulan dan grup WhatsApp kelas ramai. Kalian sepakat menonton bersama di lapangan. Bagian mana yang paling ingin kamu urus?",
-      "en": "There is a lunar eclipse tonight and the class WhatsApp group is buzzing. You agree to watch it together on the field. Which part would you most like to handle?"
+      "id": "Malam ini ada gerhana bulan dan grup WhatsApp kelas ramai. Kalian sepakat menonton bersama di lapangan. Menjelang gerhana, apa yang paling ingin kamu lakukan?",
+      "en": "There is a lunar eclipse tonight and the class WhatsApp group is buzzing. You agree to watch it together on the field. As the eclipse nears, what would you most like to do?"
     },
     "img": {
       "scene": "Remaja berkumpul di lapangan pada malam hari menatap bulan yang memerah, beberapa memegang HP dan senter.",
@@ -1592,8 +1592,8 @@
       {
         "k": "A",
         "t": {
-          "id": "Rapikan jam tiap tahap",
-          "en": "Sort the times of each stage"
+          "id": "Susun jam tiap tahap gerhana",
+          "en": "Time each stage of the eclipse"
         },
         "full": {
           "id": "Mengumpulkan foto dan jam dari teman-teman, lalu menyusunnya jadi tabel urutan tahap gerhana",
@@ -1629,8 +1629,8 @@
       {
         "k": "B",
         "t": {
-          "id": "Kenapa bulan jadi merah",
-          "en": "Why the moon turns red"
+          "id": "Cari tahu kenapa bulan merah",
+          "en": "Find out why the moon turns red"
         },
         "full": {
           "id": "Mencari tahu kenapa bulan tidak hilang saat gerhana, tetapi malah berwarna merah",
@@ -1666,8 +1666,8 @@
       {
         "k": "C",
         "t": {
-          "id": "Tebak gerhana berikutnya",
-          "en": "Predict the next eclipse"
+          "id": "Cari tahu jadwal gerhana nanti",
+          "en": "Find out when the next one is"
         },
         "full": {
           "id": "Mencari tahu bagaimana orang bisa tahu jadwal gerhana bertahun-tahun sebelumnya",
@@ -1778,8 +1778,8 @@
       {
         "k": "F",
         "t": {
-          "id": "Bulan dan air laut pasang",
-          "en": "The moon and high tide"
+          "id": "Cari kaitan bulan dan air pasang",
+          "en": "Link the moon and the high tide"
         },
         "full": {
           "id": "Mencari tahu kenapa air laut naik lebih tinggi saat bulan purnama atau gerhana",
@@ -1907,8 +1907,8 @@
       {
         "k": "A",
         "t": {
-          "id": "Tata kotak agar muat terbanyak",
-          "en": "Fit the most boxes on the table"
+          "id": "Tata kotak supaya muat banyak",
+          "en": "Fit as many boxes as possible"
         },
         "full": {
           "id": "Mencari susunan kotak kue di meja yang pasti muat paling banyak, dan membuktikan tak ada yang lebih baik",
@@ -2212,8 +2212,8 @@
     "rumpun": "S",
     "bidang": "S1",
     "q": {
-      "id": "Sekolahmu mengadakan lomba tujuh belasan antarkelas, dan kamu ikut jadi panitia. Tugas mana yang paling ingin kamu kerjakan?",
-      "en": "Your school is holding inter-class Independence Day games, and you are on the committee. Which job would you most like to do?"
+      "id": "Sekolahmu mengadakan lomba tujuh belasan antarkelas, dan kamu ikut jadi panitia. Kamu ingin membantu panitia dengan cara apa?",
+      "en": "Your school is holding inter-class Independence Day games, and you are on the committee. How would you like to help the committee?"
     },
     "img": {
       "scene": "Lapangan sekolah saat lomba tujuh belasan, bendera merah putih, panitia remaja di meja dengan papan skor.",
@@ -2260,8 +2260,8 @@
       {
         "k": "B",
         "t": {
-          "id": "Kenapa jumlah laga selalu pasti",
-          "en": "Why the match count is fixed"
+          "id": "Cari tahu rahasia jumlah laga",
+          "en": "Work out the secret of match counts"
         },
         "full": {
           "id": "Mencari tahu kenapa jumlah pertandingan sistem gugur selalu satu kurang dari jumlah peserta",
@@ -2372,8 +2372,8 @@
       {
         "k": "E",
         "t": {
-          "id": "Cek: latihan rajin pasti menang?",
-          "en": "Check: does practice mean winning?"
+          "id": "Cek: rajin latihan pasti menang?",
+          "en": "Check: does practice always win?"
         },
         "full": {
           "id": "Membandingkan kelas yang sering latihan dan yang jarang, lalu mengecek apakah latihan memang membuat menang",
@@ -3475,8 +3475,8 @@
     "rumpun": "S",
     "bidang": "S3",
     "q": {
-      "id": "Keluargamu membuat tempe dan tapai untuk acara kampung. Kamu ikut membantu dari awal sampai jadi. Bagian mana yang paling seru buatmu?",
-      "en": "Your family is making tempeh and fermented cassava for a neighbourhood event. You help from start to finish. Which part is most fun for you?"
+      "id": "Keluargamu membuat tempe dan tapai untuk acara kampung. Kamu ikut membantu dari awal sampai jadi. Apa yang paling ingin kamu perhatikan atau coba?",
+      "en": "Your family is making tempeh and fermented cassava for a neighbourhood event. You help from start to finish. What would you most like to watch or try?"
     },
     "img": {
       "scene": "Dapur rumah dengan kedelai rebus, daun pembungkus, singkong, dan wadah tapai; remaja membantu keluarga.",
@@ -3795,8 +3795,8 @@
     "rumpun": "S",
     "bidang": "S4",
     "q": {
-      "id": "Karyawisata kelasmu melewati gunung berapi dengan pemandian air panas, lalu berakhir di pantai. Bagian perjalanan mana yang paling ingin kamu selidiki?",
-      "en": "Your class trip passes a volcano with hot springs and ends at the beach. Which part of the trip would you most like to look into?"
+      "id": "Karyawisata kelasmu melewati gunung berapi dengan pemandian air panas, lalu berakhir di pantai. Apa yang paling ingin kamu selidiki di perjalanan itu?",
+      "en": "Your class trip passes a volcano with hot springs and ends at the beach. What would you most like to look into on the trip?"
     },
     "img": {
       "scene": "Rombongan remaja di jalur pegunungan dekat pemandian air panas, dengan pemandangan laut di kejauhan.",
@@ -4349,8 +4349,8 @@
       {
         "k": "G",
         "t": {
-          "id": "Gempa terasa di sini saja",
-          "en": "Felt here, not there"
+          "id": "Gempa yang terasa di satu kota",
+          "en": "A quake felt in just one town"
         },
         "full": {
           "id": "Mencari tahu kenapa getaran gempa terasa kuat di satu kota tetapi hampir tidak terasa di kota sebelahnya",

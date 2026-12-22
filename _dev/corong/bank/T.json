@@ -5,8 +5,8 @@
     "rumpun": "T",
     "bidang": null,
     "q": {
-      "id": "Sekolahmu ikut lomba \"Sekolah Hemat dan Nyaman\". Kelasmu boleh memilih satu tugas untuk dikerjakan bersama. Bagian mana yang paling ingin kamu pegang?",
-      "en": "Your school joins a \"Thrifty and Comfortable School\" contest. Your class may pick one task to work on together. Which part would you most like to take on?"
+      "id": "Sekolahmu ikut lomba \"Sekolah Hemat dan Nyaman\". Kelasmu boleh memilih satu tugas untuk dikerjakan bersama. Ide mana yang paling ingin kamu kerjakan?",
+      "en": "Your school joins a \"Thrifty and Comfortable School\" contest. Your class may pick one task to work on together. Which idea would you most like to work on?"
     },
     "img": {
       "scene": "Siswa-siswi SMP berseragam putih-biru berkumpul di depan kelas, membagi tugas lomba sekolah hemat dan nyaman.",
@@ -317,8 +317,8 @@
     "rumpun": "T",
     "bidang": null,
     "q": {
-      "id": "OSIS menyiapkan pentas seni di lapangan sekolah. Kamu bergabung dengan tim belakang layar. Bagian mana yang paling seru untuk kamu kerjakan?",
-      "en": "The student council is preparing an arts show on the school field. You join the backstage team. Which part would be the most fun for you to work on?"
+      "id": "OSIS menyiapkan pentas seni di lapangan sekolah. Kamu bergabung dengan tim belakang layar. Di balik panggung, kamu ingin mengurus apa?",
+      "en": "The student council is preparing an arts show on the school field. You join the backstage team. Backstage, what would you like to handle?"
     },
     "img": {
       "scene": "Lapangan sekolah sore hari: siswa SMA memasang panggung kayu, lampu, dan dekorasi untuk pentas seni.",
@@ -439,8 +439,8 @@
       {
         "k": "D",
         "t": {
-          "id": "Kabel lampu & pengeras suara",
-          "en": "Light and speaker cables"
+          "id": "Memasang lampu dan pengeras suara",
+          "en": "Setting up lights and speakers"
         },
         "full": {
           "id": "Merangkai kabel lampu panggung dan pengeras suara agar menyala bersamaan dan aman",
@@ -629,8 +629,8 @@
     "rumpun": "T",
     "bidang": null,
     "q": {
-      "id": "Kampungmu mengadakan kerja bakti besar hari Minggu. Ketua RT meminta bantuan anak-anak muda. Tugas mana yang paling ingin kamu pegang?",
-      "en": "Your neighbourhood is holding a big community clean-up on Sunday. The neighbourhood head asks young people to help. Which task would you most like to take?"
+      "id": "Kampungmu mengadakan kerja bakti besar hari Minggu. Ketua RT meminta bantuan anak-anak muda. Kamu mau bantu apa?",
+      "en": "Your neighbourhood is holding a big community clean-up on Sunday. The neighbourhood head asks young people to help. What would you help with?"
     },
     "img": {
       "scene": "Pagi hari di gang kampung: warga dan remaja bergotong royong membersihkan selokan, memperbaiki lampu, dan menanam pohon.",
@@ -1253,8 +1253,8 @@
     "rumpun": "T",
     "bidang": null,
     "q": {
-      "id": "Kantin sekolahmu akan ditata ulang agar lebih nyaman. Kepala sekolah meminta ide dari siswa. Bagian mana yang paling ingin kamu garap?",
-      "en": "Your school canteen is being redone to make it more pleasant. The principal asks students for ideas. Which part would you most like to work on?"
+      "id": "Kantin sekolahmu akan ditata ulang agar lebih nyaman. Kepala sekolah meminta ide dari siswa. Ide mana yang ingin kamu ajukan?",
+      "en": "Your school canteen is being redone to make it more pleasant. The principal asks students for ideas. Which idea would you put forward?"
     },
     "img": {
       "scene": "Kantin sekolah yang ramai saat istirahat; siswa mencatat ide di buku sambil mengamati antrean dan meja.",
@@ -1412,8 +1412,8 @@
       {
         "k": "E",
         "t": {
-          "id": "Mengatur alur antre",
-          "en": "Organise the queue"
+          "id": "Mempercepat antrean pembeli",
+          "en": "Making the queue move faster"
         },
         "full": {
           "id": "Mengatur alur antre dan pembagian tugas penjual supaya pembeli dilayani lebih cepat",
@@ -1523,8 +1523,8 @@
       {
         "k": "H",
         "t": {
-          "id": "Kenapa makanan cepat basi",
-          "en": "Why food spoils quickly"
+          "id": "Mencari tahu makanan cepat basi",
+          "en": "Finding out why food spoils"
         },
         "full": {
           "id": "Menguji makanan mana yang paling cepat basi di kantin lalu mencari tahu penyebabnya",
@@ -1835,8 +1835,8 @@
       {
         "k": "H",
         "t": {
-          "id": "Menjelaskan stan ke adik kelas",
-          "en": "Explain stands to younger pupils"
+          "id": "Stan yang butuh pemandu",
+          "en": "A stand that needs a guide"
         },
         "full": {
           "id": "Menjadi pemandu yang menjelaskan isi stan kepada adik-adik kelas dengan cara yang seru",
@@ -1877,8 +1877,8 @@
     "rumpun": "T",
     "bidang": "T1",
     "q": {
-      "id": "Warung makan tetanggamu ingin mulai menerima pesanan lewat HP. Pemiliknya meminta bantuanmu. Bagian mana yang paling seru untuk kamu kerjakan?",
-      "en": "Your neighbour's food stall wants to start taking orders by phone. The owner asks for your help. Which part would be the most fun for you to do?"
+      "id": "Warung makan tetanggamu ingin mulai menerima pesanan lewat HP. Pemiliknya meminta bantuanmu. Apa yang ingin kamu bantu?",
+      "en": "Your neighbour's food stall wants to start taking orders by phone. The owner asks for your help. What would you like to help with?"
     },
     "img": {
       "scene": "Warung makan sederhana di pinggir jalan; seorang remaja duduk dengan HP dan laptop pinjaman di samping pemilik warung.",
@@ -2192,8 +2192,8 @@
     "rumpun": "T",
     "bidang": "T1",
     "q": {
-      "id": "Kelasmu membuat proyek \"Kelas Pintar\" untuk pameran akhir tahun. Tiap anak memilih satu bagian. Bagian mana yang paling ingin kamu kerjakan?",
-      "en": "Your class is making a \"Smart Classroom\" project for the end-of-year exhibition. Everyone picks one part. Which part would you most like to work on?"
+      "id": "Kelasmu membuat proyek \"Kelas Pintar\" untuk pameran akhir tahun. Tiap anak memilih satu bagian. Kamu ingin mengerjakan yang mana?",
+      "en": "Your class is making a \"Smart Classroom\" project for the end-of-year exhibition. Everyone picks one part. Which one would you like to work on?"
     },
     "img": {
       "scene": "Ruang kelas yang sedang disulap jadi \"kelas pintar\": laptop, sensor kecil, kipas, dan layar proyektor.",
@@ -2277,8 +2277,8 @@
       {
         "k": "C",
         "t": {
-          "id": "HP yang memilah foto sendiri",
-          "en": "A phone that sorts photos itself"
+          "id": "HP yang bisa memilah foto",
+          "en": "A phone that sorts photos"
         },
         "full": {
           "id": "Mengajari HP memilah ratusan foto kelas sendiri: mana foto upacara, mana foto olahraga, mana foto piknik",
@@ -2507,8 +2507,8 @@
     "rumpun": "T",
     "bidang": "T2",
     "q": {
-      "id": "Sekolahmu akan membangun gedung kelas baru di lahan kosong dekat sungai. Siswa diajak ikut rapat. Bagian mana yang paling ingin kamu pikirkan?",
-      "en": "Your school is going to build a new classroom block on empty land near a river. Students are invited to the meeting. Which part would you most like to think about?"
+      "id": "Sekolahmu akan membangun gedung kelas baru di lahan kosong dekat sungai. Siswa diajak ikut rapat. Di rapat itu, kamu paling ingin membahas apa?",
+      "en": "Your school is going to build a new classroom block on empty land near a river. Students are invited to the meeting. At the meeting, what would you most like to discuss?"
     },
     "img": {
       "scene": "Lahan kosong di samping sekolah dekat sungai kecil; siswa dan guru melihat patok batas dan gambar rencana gedung.",
@@ -2821,8 +2821,8 @@
     "rumpun": "T",
     "bidang": "T2",
     "q": {
-      "id": "Kelurahan atau desamu membuka lomba ide \"Kampung Nyaman 10 Tahun Lagi\". Kamu ikut bersama teman. Bagian mana yang paling ingin kamu garap?",
-      "en": "Your village or ward runs an ideas contest called \"A Comfortable Neighbourhood in 10 Years\". You join with friends. Which part would you most like to work on?"
+      "id": "Kelurahan atau desamu membuka lomba ide \"Kampung Nyaman 10 Tahun Lagi\". Kamu ikut bersama teman. Ide mana yang ingin kamu ajukan?",
+      "en": "Your village or ward runs an ideas contest called \"A Comfortable Neighbourhood in 10 Years\". You join with friends. Which idea would you put forward?"
     },
     "img": {
       "scene": "Balai desa dengan papan ide; remaja menempelkan gambar jembatan, sawah, taman, dan peta kampung.",
@@ -2907,8 +2907,8 @@
       {
         "k": "C",
         "t": {
-          "id": "Air irigasi yang adil",
-          "en": "Fair irrigation water"
+          "id": "Air irigasi yang terbagi adil",
+          "en": "Irrigation water shared fairly"
         },
         "full": {
           "id": "Mengatur saluran irigasi supaya semua sawah mendapat air secara adil, juga di musim kemarau",
@@ -3135,8 +3135,8 @@
     "rumpun": "T",
     "bidang": "T3",
     "q": {
-      "id": "Kelasmu ikut lomba \"Alat Bantu Sekolah\" tingkat kabupaten. Tiap anak boleh memilih bagian yang dipegang. Bagian mana yang paling seru buatmu?",
-      "en": "Your class enters a district \"School Helper Gadget\" contest. Everyone may choose which part to handle. Which part sounds the most fun to you?"
+      "id": "Kelasmu ikut lomba \"Alat Bantu Sekolah\" tingkat kabupaten. Tiap anak boleh memilih bagian yang dipegang. Kamu ingin menggarap yang mana?",
+      "en": "Your class enters a district \"School Helper Gadget\" contest. Everyone may choose which part to handle. Which one would you like to work on?"
     },
     "img": {
       "scene": "Ruang keterampilan sekolah penuh kardus, kabel, roda bekas, botol plastik, dan pesawat kertas; siswa bekerja berkelompok.",
@@ -3448,8 +3448,8 @@
     "rumpun": "T",
     "bidang": "T3",
     "q": {
-      "id": "Kamu menonton video \"Sehari di Balik Layar\" tentang tempat-tempat yang sibuk setiap hari. Bagian mana yang paling membuatmu ingin ikut bekerja di sana?",
-      "en": "You watch a \"A Day Behind the Scenes\" video about places that are busy every day. Which part most makes you want to work there?"
+      "id": "Kamu menonton video \"Sehari di Balik Layar\" tentang tempat-tempat yang sibuk setiap hari. Pekerjaan mana yang paling membuatmu ingin mencoba?",
+      "en": "You watch a \"A Day Behind the Scenes\" video about places that are busy every day. Which job most makes you want to try it?"
     },
     "img": {
       "scene": "Seorang remaja menonton video di HP; layar menampilkan gardu listrik, gudang paket, bandara, kapal, dan rumah sakit.",
@@ -3772,8 +3772,8 @@
       {
         "k": "A",
         "t": {
-          "id": "Ribuan botol sampo yang sama",
-          "en": "Thousands of identical shampoo bottles"
+          "id": "Ribuan botol sampo yang sama isi",
+          "en": "Thousands of identical shampoos"
         },
         "full": {
           "id": "Menelusuri bagaimana pabrik membuat ribuan botol sampo yang isinya sama persis setiap hari",
@@ -3883,8 +3883,8 @@
       {
         "k": "D",
         "t": {
-          "id": "Batu bara dari dalam tanah",
-          "en": "Coal from underground"
+          "id": "Batu bara: dari tanah ke pabrik",
+          "en": "Coal: from the ground to factories"
         },
         "full": {
           "id": "Menelusuri bagaimana batu bara atau timah diambil dari dalam tanah dengan aman, lalu lahannya dipulihkan",
@@ -3920,8 +3920,8 @@
       {
         "k": "E",
         "t": {
-          "id": "Minyak dari bawah laut",
-          "en": "Oil from under the sea"
+          "id": "Bensin: dari dasar laut ke pom",
+          "en": "Petrol: from seabed to pump"
         },
         "full": {
           "id": "Menelusuri bagaimana minyak dari bawah laut diambil lalu sampai menjadi bensin di pom bensin",
@@ -3957,8 +3957,8 @@
       {
         "k": "F",
         "t": {
-          "id": "Lapisan batu di tebing",
-          "en": "Rock layers in a cliff"
+          "id": "Batu warna-warni di tebing",
+          "en": "Coloured rock in a cliff"
         },
         "full": {
           "id": "Menelusuri kenapa ada lapisan batu berwarna-warni di tebing pinggir jalan dan apa artinya",
@@ -3994,8 +3994,8 @@
       {
         "k": "G",
         "t": {
-          "id": "Listrik dari inti benda kecil",
-          "en": "Power from tiny cores"
+          "id": "Listrik dari benda sangat kecil",
+          "en": "Power from something very tiny"
         },
         "full": {
           "id": "Menelusuri bagaimana inti benda yang sangat kecil bisa menghasilkan listrik untuk satu kota dengan aman",
@@ -4031,8 +4031,8 @@
       {
         "k": "H",
         "t": {
-          "id": "Kenapa minyak tak mau bercampur",
-          "en": "Why oil won't mix"
+          "id": "Kenapa minyak dan air berpisah?",
+          "en": "Why do oil and water separate?"
         },
         "full": {
           "id": "Mencari tahu kenapa garam larut di air tapi minyak tidak mau bercampur, lewat percobaan kecil",
@@ -4073,8 +4073,8 @@
     "rumpun": "T",
     "bidang": "T4",
     "q": {
-      "id": "Kamu ikut kemah sains tiga hari di kaki bukit. Setiap hari ada kegiatan lapangan berbeda. Kegiatan mana yang paling kamu tunggu?",
-      "en": "You join a three-day science camp at the foot of a hill. Each day has a different field activity. Which activity are you looking forward to most?"
+      "id": "Kamu ikut kemah sains tiga hari di kaki bukit bersama para peneliti yang membawa alat lengkap. Setiap hari ada kegiatan lapangan berbeda. Kegiatan mana yang paling kamu tunggu?",
+      "en": "You join a three-day science camp at the foot of a hill with researchers who bring all their equipment. Each day has a different field activity. Which activity are you looking forward to most?"
     },
     "img": {
       "scene": "Perkemahan sains di kaki bukit: tenda, tungku tanah liat, kelapa, kandang ternak di kejauhan, lereng tanah, dan bekas galian yang mulai hijau.",
@@ -4084,8 +4084,8 @@
       {
         "k": "A",
         "t": {
-          "id": "Minyak kelapa sebanyak mungkin",
-          "en": "As much coconut oil as possible"
+          "id": "Membuat minyak dari kelapa",
+          "en": "Making oil from coconuts"
         },
         "full": {
           "id": "Mengolah kelapa menjadi minyak sebanyak dan sebersih mungkin dengan panas dan alat sederhana",
@@ -4121,8 +4121,8 @@
       {
         "k": "B",
         "t": {
-          "id": "Gas dari kotoran ternak",
-          "en": "Gas from animal manure"
+          "id": "Membuat gas dari kotoran ternak",
+          "en": "Making gas from animal manure"
         },
         "full": {
           "id": "Membuat pupuk cair dan gas kompor dari kotoran ternak dengan bantuan kuman baik",
@@ -4158,8 +4158,8 @@
       {
         "k": "C",
         "t": {
-          "id": "Bahan tungku tahan panas",
-          "en": "Heat-proof stove material"
+          "id": "Mencari bahan tungku tahan panas",
+          "en": "Finding heat-proof stove material"
         },
         "full": {
           "id": "Menguji campuran tanah liat, pasir, dan abu mana yang paling tahan panas untuk tungku masak",
@@ -4195,8 +4195,8 @@
       {
         "k": "D",
         "t": {
-          "id": "Menghijaukan bekas galian",
-          "en": "Re-greening an old dig site"
+          "id": "Menghijaukan bekas galian batu",
+          "en": "Re-greening an old quarry"
         },
         "full": {
           "id": "Mendatangi bekas galian batu, merencanakan cara mengambil sisa batunya dengan aman, lalu menghijaukannya",
@@ -4233,8 +4233,8 @@
       {
         "k": "E",
         "t": {
-          "id": "Sumur bor yang dalam",
-          "en": "A deep drilled well"
+          "id": "Melihat sumur dibor sangat dalam",
+          "en": "Watching a very deep well drilled"
         },
         "full": {
           "id": "Melihat cara sumur dibor sangat dalam lalu menghitung berapa banyak gas atau air yang bisa mengalir naik",
@@ -4270,8 +4270,8 @@
       {
         "k": "F",
         "t": {
-          "id": "Tanda lereng rawan longsor",
-          "en": "Signs of a landslide-prone slope"
+          "id": "Mencari tanda lereng akan longsor",
+          "en": "Spotting signs of a landslide"
         },
         "full": {
           "id": "Membaca tanda-tanda lereng yang rawan longsor di sekitar perkemahan dari retakan dan jenis tanahnya",
@@ -4307,8 +4307,8 @@
       {
         "k": "G",
         "t": {
-          "id": "Mengukur sinar tak terlihat",
-          "en": "Measure invisible rays"
+          "id": "Mengukur sinar yang tak terlihat",
+          "en": "Measuring invisible rays"
         },
         "full": {
           "id": "Mengukur sinar tak terlihat dari batu tertentu dengan alat penghitung lalu membandingkan hasilnya",
@@ -4345,7 +4345,7 @@
         "k": "H",
         "t": {
           "id": "Mencatat cuaca setiap pagi",
-          "en": "Record the weather each morning"
+          "en": "Recording the weather each morning"
         },
         "full": {
           "id": "Mengamati awan, angin, dan suhu setiap pagi lalu menebak cuaca siang harinya",

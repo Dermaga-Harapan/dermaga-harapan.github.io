@@ -144,8 +144,8 @@
  },
  "eng_teknik_informatika": {
   "t": {
-   "id": "Membangun aplikasi",
-   "en": "Building apps"
+   "id": "Mengubah ide jadi aplikasi",
+   "en": "Turning ideas into apps"
   },
   "full": {
    "id": "Membuat aplikasi yang dipakai banyak orang, dari ide sampai berjalan lancar",
@@ -199,8 +199,8 @@
  },
  "eng_teknik_sipil": {
   "t": {
-   "id": "Membangun jembatan dan jalan",
-   "en": "Building bridges and roads"
+   "id": "Membuat jalan tahan puluhan tahun",
+   "en": "Making roads last for decades"
   },
   "full": {
    "id": "Menghitung kekuatan jembatan, jalan, dan dermaga supaya aman dipakai puluhan tahun",
@@ -254,8 +254,8 @@
  },
  "arch_arsitektur": {
   "t": {
-   "id": "Merancang bangunan indah",
-   "en": "Designing lovely buildings"
+   "id": "Menggambar rumah impian orang",
+   "en": "Drawing people's dream homes"
   },
   "full": {
    "id": "Menggambar rumah dan gedung yang nyaman, indah, dan cocok dengan sekitarnya",
@@ -309,8 +309,8 @@
  },
  "eng_teknik_mesin": {
   "t": {
-   "id": "Menciptakan mesin",
-   "en": "Creating machines"
+   "id": "Membuat benda bergerak kuat",
+   "en": "Making things move with force"
   },
   "full": {
    "id": "Merancang mesin dan kendaraan yang bergerak kuat, hemat, dan awet",
@@ -342,8 +342,8 @@
  },
  "eng_teknik_perkapalan": {
   "t": {
-   "id": "Merancang kapal",
-   "en": "Designing ships"
+   "id": "Menaklukkan ombak dengan hitungan",
+   "en": "Beating the waves with maths"
   },
   "full": {
    "id": "Merancang kapal yang seimbang, kuat, dan sanggup mengarungi ombak",
@@ -441,8 +441,8 @@
  },
  "eng_teknik_nuklir": {
   "t": {
-   "id": "Memanfaatkan tenaga inti",
-   "en": "Using the power of atoms"
+   "id": "Tenaga besar dari benda kecil",
+   "en": "Great power from tiny things"
   },
   "full": {
    "id": "Mengendalikan tenaga dari benda sangat kecil untuk listrik dan pengobatan",
@@ -474,8 +474,8 @@
  },
  "med_kedokteran_hewan": {
   "t": {
-   "id": "Mengobati hewan",
-   "en": "Healing animals"
+   "id": "Menolong yang tak bisa bercerita",
+   "en": "Helping those who can't tell you"
   },
   "full": {
    "id": "Memeriksa dan mengobati hewan yang tidak bisa bercerita soal sakitnya",
@@ -540,8 +540,8 @@
  },
  "med_farmasi": {
   "t": {
-   "id": "Meracik dan menjelaskan obat",
-   "en": "Preparing and explaining medicine"
+   "id": "Memastikan obat aman diminum",
+   "en": "Making sure medicine is safe"
   },
   "full": {
    "id": "Memastikan obat dibuat, disimpan, dan diminum dengan benar",
@@ -628,8 +628,8 @@
  },
  "agr_kehutanan": {
   "t": {
-   "id": "Menjaga dan memulihkan hutan",
-   "en": "Guarding and restoring forests"
+   "id": "Memulihkan pohon dan satwanya",
+   "en": "Bringing back trees and wildlife"
   },
   "full": {
    "id": "Menanam, mendata, dan menjaga hutan beserta makhluk di dalamnya",
@@ -639,8 +639,8 @@
  },
  "agr_peternakan": {
   "t": {
-   "id": "Membesarkan ternak",
-   "en": "Raising livestock"
+   "id": "Merawat hewan dari kecil",
+   "en": "Raising animals from young"
   },
   "full": {
    "id": "Mengurus pakan, kandang, dan keturunan sapi, kambing, atau ayam",
@@ -760,8 +760,8 @@
  },
  "econ_ekonomi_islam": {
   "t": {
-   "id": "Usaha adil menurut agama",
-   "en": "Fair business by faith"
+   "id": "Berdagang tanpa merugikan orang",
+   "en": "Trading without harming anyone"
   },
   "full": {
    "id": "Merancang simpan pinjam dan dagang yang adil sesuai ajaran Islam",
@@ -782,8 +782,8 @@
  },
  "econ_manajemen_bisnis": {
   "t": {
-   "id": "Membesarkan perusahaan",
-   "en": "Growing a company"
+   "id": "Memutuskan arah sebuah usaha",
+   "en": "Deciding where a business goes"
   },
   "full": {
    "id": "Mengambil keputusan tentang cabang, biaya, dan arah sebuah usaha",
@@ -903,8 +903,8 @@
  },
  "soshum_administrasi_fiskal": {
   "t": {
-   "id": "Merancang aturan pajak",
-   "en": "Shaping tax rules"
+   "id": "Menimbang pungutan yang adil",
+   "en": "Weighing up fair levies"
   },
   "full": {
    "id": "Memikirkan pungutan yang adil dan pemakaiannya untuk banyak orang",
@@ -925,8 +925,8 @@
  },
  "vokasi_administrasi_perpajakan": {
   "t": {
-   "id": "Membantu orang lapor pajak",
-   "en": "Helping people file taxes"
+   "id": "Membantu orang lapor tepat waktu",
+   "en": "Helping people file on time"
   },
   "full": {
    "id": "Menghitung dan mengisi laporan pajak dengan tepat sebelum batas waktu",
@@ -1057,8 +1057,8 @@
  },
  "soshum_peradilan_agama": {
   "t": {
-   "id": "Menyelesaikan urusan keluarga",
-   "en": "Settling family matters"
+   "id": "Mendamaikan urusan keluarga",
+   "en": "Settling family matters fairly"
   },
   "full": {
    "id": "Membantu urusan nikah, waris, dan amanah dengan aturan agama Islam",
@@ -1277,8 +1277,8 @@
  },
  "hum_sejarah_islam": {
   "t": {
-   "id": "Menelusuri jejak peradaban Islam",
-   "en": "Tracing Islamic civilisation"
+   "id": "Menelusuri naskah dan tokoh lama",
+   "en": "Tracing old texts and figures"
   },
   "full": {
    "id": "Mempelajari tokoh, naskah, dan peninggalan dalam sejarah Islam",
@@ -1332,8 +1332,8 @@
  },
  "edu_pend_fisika": {
   "t": {
-   "id": "Mengajarkan gerak dan gaya",
-   "en": "Teaching motion and force"
+   "id": "Memperagakan gerak dan cahaya",
+   "en": "Showing how motion and light work"
   },
   "full": {
    "id": "Memperagakan gerak, cahaya, dan listrik supaya murid memahaminya",
@@ -1376,8 +1376,8 @@
  },
  "edu_pend_ilmu_komputer": {
   "t": {
-   "id": "Mengajarkan dunia komputer",
-   "en": "Teaching computing"
+   "id": "Menemani murid membuat program",
+   "en": "Helping pupils write programs"
   },
   "full": {
    "id": "Membimbing murid membuat program dan memakai teknologi dengan bijak",
@@ -1398,8 +1398,8 @@
  },
  "edu_pend_bhs_asing": {
   "t": {
-   "id": "Mengajarkan bahasa asing",
-   "en": "Teaching a foreign language"
+   "id": "Melatih murid berani bicara",
+   "en": "Helping pupils dare to speak"
   },
   "full": {
    "id": "Melatih murid berani berbicara dalam bahasa negara lain",
@@ -1420,8 +1420,8 @@
  },
  "edu_pend_sejarah": {
   "t": {
-   "id": "Mengajarkan kisah masa lalu",
-   "en": "Teaching stories of the past"
+   "id": "Menghidupkan masa lalu di kelas",
+   "en": "Bringing the past to class"
   },
   "full": {
    "id": "Membuat murid merasa hadir di peristiwa masa lalu",
@@ -1431,8 +1431,8 @@
  },
  "edu_pend_geografi": {
   "t": {
-   "id": "Mengajarkan bumi dan tempat",
-   "en": "Teaching earth and places"
+   "id": "Mengajak murid membaca peta",
+   "en": "Getting pupils to read maps"
   },
   "full": {
    "id": "Memandu murid membaca peta, alam, dan kehidupan di berbagai tempat",
@@ -1453,8 +1453,8 @@
  },
  "edu_pend_agama_islam": {
   "t": {
-   "id": "Mengajarkan ajaran Islam",
-   "en": "Teaching Islam"
+   "id": "Menemani murid belajar akhlak",
+   "en": "Guiding pupils in good character"
   },
   "full": {
    "id": "Membimbing murid memahami dan menjalankan ajaran Islam sehari-hari",
@@ -1486,8 +1486,8 @@
  },
  "edu_pjok": {
   "t": {
-   "id": "Mengajar olahraga",
-   "en": "Teaching sport"
+   "id": "Membuat semua murid suka bergerak",
+   "en": "Getting every pupil moving"
   },
   "full": {
    "id": "Membuat semua murid senang bergerak dan mengenal tubuhnya",
@@ -1607,8 +1607,8 @@
  },
  "art_seni_musik": {
   "t": {
-   "id": "Menciptakan lagu",
-   "en": "Composing music"
+   "id": "Mengubah bunyi jadi lagu",
+   "en": "Turning sounds into songs"
   },
   "full": {
    "id": "Menyusun nada dan bunyi menjadi lagu yang belum pernah ada",
@@ -1728,8 +1728,8 @@
  },
  "art_tata_busana": {
   "t": {
-   "id": "Merancang dan menjahit pakaian",
-   "en": "Designing and sewing clothes"
+   "id": "Mengubah sketsa jadi pakaian",
+   "en": "Turning sketches into clothes"
   },
   "full": {
    "id": "Membuat pakaian dari sketsa, pola, sampai siap dikenakan",
@@ -1805,8 +1805,8 @@
  },
  "eng_teknik_otomotif": {
   "t": {
-   "id": "Merawat dan merakit kendaraan",
-   "en": "Building and fixing vehicles"
+   "id": "Membongkar mesin sampai hidup lagi",
+   "en": "Fixing an engine back to life"
   },
   "full": {
    "id": "Membongkar mesin, rem, dan baterai kendaraan sampai kembali jalan dengan aman",

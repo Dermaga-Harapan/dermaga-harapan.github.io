@@ -1,0 +1,276 @@
+M-D-2|C|Kamu ingin mengajar atau membantu apa?|What would you like to teach or help with?
+M-D-3|C|Kamu mau memegang apa di hari itu?|What would you take on that day?
+M-D-4|P||
+H|Pengunjung yang mencari buku|Visitors looking for a book|Menata, memberi label, dan mencatat buku supaya pengunjung cepat menemukan yang mereka cari|Arrange, label and list the books so visitors quickly find what they want
+M-D-5|C|Sebagai kakak pembina, kamu ingin melakukan apa?|As their senior, what would you like to do?
+E|Membantu adik berkursi roda ikut|Helping a wheelchair user join in
+M-D-6|C|Kamu ingin membuat atau mengurus apa?|What would you like to make or run?
+F|Mengajari cara merawat sepeda|Teaching bicycle care
+J-D1-1|C|Apa yang paling ingin kamu lakukan bersama mereka?|What would you most like to do with them?
+C|Bercerita dengan boneka tangan|Telling stories with puppets
+D|Menempel label untuk belajar baca|Labelling things to learn reading
+E|Membuat mainan kardus untuk balita|Making cardboard toys for toddlers
+F|Membuat percobaan untuk anak SD|Doing experiments for schoolkids
+J-D1-2|C|Apa yang paling ingin kamu lakukan seharian di sana?|What would you most like to do that day?
+B|Menyiapkan pojok pasir dan air|Setting up sand and water play
+E|Membuat kuis tentang pahlawan|Making a quiz about heroes
+G|Membuat lembar belajar yang mudah|Making easier worksheets
+H|Menemani anak yang suka hitungan|Joining a child who loves maths
+J-D1-3|PT|Kamu ingin menemani mereka dengan cara apa?|How would you like to accompany them?
+A|Meniru gerak hewan bersama|Copying animal moves together
+B|Menggandeng anak yang takut|Holding a frightened child's hand
+C|Bermain cari warna dan bentuk|Playing spot the colour and shape
+D|Membuat lembar misi penjelajah|Making an explorer's mission sheet
+E|Berdiskusi di bawah pohon|Talking it over under a tree
+F|Membaca papan keterangan bersama|Reading the signs together
+G|Mencarikan jalur yang tenang|Finding a quieter route
+H|Mencari tahu soal leher jerapah|Looking into the giraffe's neck
+J-D2-1|P|Apa yang paling ingin kamu jelaskan atau siapkan?|What would you most like to explain or prepare?
+J-D2-2|P||
+H|Stan percobaan yang gagal|The failed-experiment stall
+J-D2-3|T||
+B|Kenapa sulit mengerem di pasir?|Why is braking hard on sand?
+C|Kenapa sabun mengusir minyak?|Why does soap chase away oil?
+D|Ke mana makanan setelah ditelan?|Where does swallowed food go?
+E|Kenapa tanaman mencari cahaya?|Why do plants look for light?
+F|Tiga pelajaran dari satu es batu|Three lessons from one ice cube
+G|Cara jadi penyelidik di rumah|How to investigate at home
+H|Cara memberi perintah ke robot|How to give a robot orders
+J-D4-3|PT|Kelompok mana yang ingin kamu dampingi?|Which group would you like to support?
+A|Yang takut gambarnya jelek|Those afraid of drawing badly
+B|Yang ingin mencetak dari daun|Those keen on leaf printing
+C|Yang belum menemukan irama|Those who have not found the beat
+D|Yang tidak pernah dipilih main|Those never picked to play
+E|Yang cepat kehabisan napas|Those quickly out of breath
+F|Yang belum kenal alat bengkel|Those new to workshop tools
+G|Yang motornya tidak mau menyala|Those whose motorbike won't start
+H|Yang malu menawarkan dagangan|Those too shy to sell
+J-D5-1|CP|Lewat apa kamu mau membantu?|How would you like to help?
+A|Menemani teman bingung memilih|Joining a friend who can't decide
+B|Mendengarkan teman yang kesulitan|Listening to a friend in trouble
+C|Membuat permainan yang bisa diraba|Making a game you can feel
+D|Membantu adik yang tertukar huruf|Helping a child who mixes letters
+E|Menyusun kumpulan bahan belajar|Putting study materials together
+F|Merapikan data dan jadwal kelas|Tidying class data and schedules
+G|Membuka kelas sore orang tua|Opening evening classes for parents
+J-D5-2|C|Kamu ingin mengadakan atau mengurus apa di sana?|What would you like to offer or run there?
+C|Belajar bahasa isyarat bersama|Learning sign language together
+J-D5-3|CT|Kamu ingin membantu dengan cara apa?|How would you like to help?
+A|Menelepon teman yang menghilang|Calling friends who dropped away
+B|Menemani yang bingung masa depan|Guiding those unsure of the future
+C|Memimpin kelompok saling dukung|Leading a support group
+D|Membuat bahan untuk teman tuli|Making materials for deaf friends
+E|Membuat pelajaran enak diikuti|Making lessons easy to follow
+F|Mengajari orang tua mendampingi|Showing parents how to help
+G|Mengatur jadwal guru keliling|Scheduling visiting teachers
+H|Mengecek hasil belajar di rumah|Checking how home study went
+M-S-1|C|Apa yang ingin kamu urus atau selidiki di sana?|What would you like to handle or look into there?
+M-S-2|C|Kamu ingin mengusulkan kegiatan yang mana?|Which activity would you suggest?
+M-S-6|CP|Menjelang gerhana, apa yang paling ingin kamu lakukan?|As the eclipse nears, what would you most like to do?
+A|Susun jam tiap tahap gerhana|Time each stage of the eclipse
+B|Cari tahu kenapa bulan merah|Find out why the moon turns red
+C|Cari tahu jadwal gerhana nanti|Find out when the next one is
+F|Cari kaitan bulan dan air pasang|Link the moon and the high tide
+J-S1-1|T||
+A|Tata kotak supaya muat banyak|Fit as many boxes as possible
+J-S1-2|C|Kamu ingin membantu panitia dengan cara apa?|How would you like to help the committee?
+B|Cari tahu rahasia jumlah laga|Work out the secret of match counts
+E|Cek: rajin latihan pasti menang?|Check: does practice always win?
+J-S1-3|PT|Urusan mana yang ingin kamu pegang?|Which job would you like to take?
+A|Kode payung yang tidak kembar|Umbrella codes with no doubles
+C|Tebakan hari paling ramai|Guessing the busiest day
+D|Cek: benarkah Senin selalu hujan?|Check: does it always rain Monday?
+E|Uang jaminan payung hilang|A deposit for lost umbrellas
+F|Perkiraan payung rusak setahun|A year's broken umbrellas
+G|Harga langganan yang aman|A safe subscription price
+H|Ajakan supaya siswa menyewa|Getting students to rent
+J-S2-3|T||
+A|Ayunan putar yang terangkat|Swings that lift as they spin
+B|Musik yang terdengar berbeda|Music that sounds different
+G|Bintang yang kalah terang|Stars outshone by lights
+J-S3-2|C|Apa yang paling ingin kamu perhatikan atau coba?|What would you most like to watch or try?
+J-S3-3|CT|Apa yang ingin kamu lakukan dengan akuarium itu?|What would you like to do with the aquarium?
+A|Mencatat kebiasaan ikan|Noting the fish's habits
+B|Mencari siput pemakan lumut|Finding algae-eating snails
+C|Menggambar siapa makan siapa|Drawing who eats whom
+D|Menambah kuman baik penjernih|Adding good germs to clear water
+E|Mengubah lumut jadi berguna|Turning algae into something useful
+F|Membiakkan tanaman air terkuat|Growing the toughest water plants
+G|Mencari penanda alami air kotor|Finding a natural dirty-water sign
+J-S4-1|C|Apa yang paling ingin kamu selidiki di perjalanan itu?|What would you most like to look into on the trip?
+J-S4-2|T||
+G|Gempa yang terasa di satu kota|A quake felt in just one town
+J-S4-3|T||
+A|Tanda-tanda sebelum hujan|Signs before the rain
+C|Tanah yang bergetar pelan|Ground that gently shakes
+D|Menebak isi bumi tanpa menggali|Guessing what lies underground
+E|Asal-usul batu di sungai|How river stones were formed
+M-T-1|C|Ide mana yang paling ingin kamu kerjakan?|Which idea would you most like to work on?
+M-T-2|C|Di balik panggung, kamu ingin mengurus apa?|Backstage, what would you like to handle?
+D|Memasang lampu dan pengeras suara|Setting up lights and speakers
+M-T-3|C|Kamu mau bantu apa?|What would you help with?
+M-T-5|C|Ide mana yang ingin kamu ajukan?|Which idea would you put forward?
+E|Mempercepat antrean pembeli|Making the queue move faster
+H|Mencari tahu makanan cepat basi|Finding out why food spoils
+M-T-6|P||
+H|Stan yang butuh pemandu|A stand that needs a guide
+M-T-7|T||
+A|Permainan cari harta di HP|A treasure hunt on the phone
+C|Saluran air supaya tidak becek|Drains to keep the ground dry
+D|Kincir angin untuk lampu malam|A windmill for night lights
+E|Kursi lipat yang cepat dibuat|Folding chairs that are quick to make
+F|Bata dari tanah setempat|Bricks from the local soil
+G|Kompor dari gas sisa makanan|A stove run on food-waste gas
+H|Lahan liar untuk mengamati hewan|A wild patch for watching animals
+J-T1-1|C|Apa yang ingin kamu bantu?|What would you like to help with?
+J-T1-2|C|Kamu ingin mengerjakan yang mana?|Which one would you like to work on?
+C|HP yang bisa memilah foto|A phone that sorts photos
+J-T1-3|PT|Kamu ingin membuat atau mengurus apa?|What would you like to make or run?
+A|Siaran langsung yang tidak putus|A live stream that never drops
+B|Alur pendaftaran yang ringkas|A simple sign-up process
+E|Penyusun jadwal tanpa bentrok|A scheduler with no clashes
+F|Penyimpanan data yang aman|Safe storage for players' data
+G|Laporan harian untuk panitia|A daily report for organisers
+J-T2-1|C|Di rapat itu, kamu paling ingin membahas apa?|At the meeting, what would you most like to discuss?
+J-T2-2|C|Ide mana yang ingin kamu ajukan?|Which idea would you put forward?
+C|Air irigasi yang terbagi adil|Irrigation water shared fairly
+J-T2-3|CT|Kamu ingin menyumbang ide soal apa?|What would you like to offer ideas on?
+B|Dermaga yang tahan ombak|A pier that withstands the waves
+C|Air bersih sampai akhir kemarau|Clean water through the dry season
+E|Peta pulau yang akurat|An accurate map of the island
+F|Kamar kecil yang terasa lega|A small room that feels roomy
+G|Laut yang tetap bersih|A sea that stays clean
+H|Urutan membangun yang rapi|A well-ordered building plan
+J-T3-1|C|Kamu ingin menggarap yang mana?|Which one would you like to work on?
+J-T3-2|C|Pekerjaan mana yang paling membuatmu ingin mencoba?|Which job most makes you want to try it?
+J-T3-3|T||
+F|Pembagian bantuan yang merata|Aid that reaches everyone
+G|Dapur umum yang aman dari api|A shared kitchen safe from fire
+H|Alat ringan pengecek napas|A light device to check breathing
+M-K-1|C|Kamu ingin membantu dengan melakukan apa?|What would you like to do to help?
+F|Memeriksa sarang nyamuk di rumah|Checking the house for mosquitoes
+H|Mencari tahu cara tubuh melawan|Finding out how the body fights
+M-K-2|C|Apa yang ingin kamu lakukan lebih dulu?|What would you like to do first?
+M-K-3|C|Kamu ingin kebagian tugas apa?|Which task would you hope to get?
+M-K-4|C|Apa yang paling ingin kamu lakukan untuknya?|What would you most like to do for her?
+M-K-5|C|Kamu mau ikut turun tangan lewat apa?|How would you pitch in?
+F|Mencari tahu isi tes darah|Finding out what a blood test shows
+M-K-7|CT|Selama kemah, kamu ingin menangani apa?|During the camp, what would you like to handle?
+D|Memimpin peregangan mendaki|Leading stretches before the climb
+E|Menyiapkan kotak obat|Preparing the medicine box
+F|Menyusun menu penambah tenaga|Planning an energy-giving menu
+G|Menjaga dapur dan toilet bersih|Keeping kitchen and toilets clean
+J-K1-1|C|Kamu ingin membantu apa di sana?|What would you like to help with there?
+J-K2-1|C|Kamu ingin membantu yang mana?|Which would you like to help with?
+J-K2-3|CT|Apa yang ingin kamu lakukan untuk mereka?|What would you like to do for them?
+D|Menemani bibi yang hamil tua|Keeping a pregnant aunt company
+E|Menemani kakek naik tangga|Helping Grandpa climb the stairs
+F|Membuat sendok mudah digenggam|Making a spoon easier to grip
+G|Membuat permainan untuk jari kaku|Making games for stiff fingers
+H|Menyusun latihan untuk sepupu|Planning your cousin's training
+J-K3-3|CT|Apa yang ingin kamu siapkan atau cari tahu?|What would you like to prepare or find out?
+A|Menyiapkan kantong obat|Packing the medicine pouch
+B|Mencari tahu kapan obat diminum|Finding out when to take a pill
+C|Membuat balsam dari jahe|Making a balm from ginger
+D|Memeriksa obat asli atau palsu|Checking if medicine is genuine
+E|Menghitung bekal penambah tenaga|Working out food for energy
+F|Menyusun menu teman yang alergi|Planning food for allergic friends
+G|Mengatur jatah minum di jalan|Planning water for the road
+H|Memeriksa air desa tujuan|Checking the village's water
+J-K4-1|C|Apa yang ingin kamu lakukan?|What would you like to do?
+J-K4-2|C|Kalau masuk tim itu, kamu ingin mengerjakan apa?|If you joined the team, what would you like to do?
+B|Menyusun jalur evakuasi|Planning an evacuation route
+C|Mengecek air minum dan toilet|Checking drinking water and toilets
+E|Menyurvei kebiasaan siswa|Surveying students' habits
+F|Mengajak teman menjauhi rokok|Getting friends to avoid smoking
+J-K4-3|CT|Apa yang ingin kamu kerjakan lebih dulu?|What would you like to do first?
+C|Menyiapkan air bersih dan toilet|Providing clean water and toilets
+E|Memeriksa kabel dan lantai licin|Checking cables and slippery floors
+F|Mengajari relawan cara mengangkat|Teaching volunteers to lift safely
+G|Mengatur antrean periksa|Running the check-up queue
+H|Merapikan catatan berobat|Keeping health records tidy
+M-P-1|C|Kamu ingin mengerjakan apa di lahan itu?|What would you like to do on that plot?
+M-P-2|C|Kamu ingin mengurus apa di sana?|What would you like to look after there?
+M-P-3|C|Apa yang ingin kamu kerjakan?|What would you like to do?
+M-P-5|C|Kamu ingin mengurus apa di kebun itu?|What would you like to look after in the garden?
+B|Memelihara lele dalam ember|Keeping catfish in a bucket
+M-P-6|C|Apa yang ingin kalian coba lebih dulu?|What would you like to try first?
+M-P-7|CT|Apa yang paling ingin kamu telusuri?|What would you most like to trace?
+A|Sayur: dari bibit sampai piring|Vegetables: from seed to plate
+B|Gula aren dari pohon di hutan|Palm sugar from forest trees
+D|Ikan: dari kolam sampai pasar|Fish: from pond to market
+F|Mesin pengupas gabah jadi beras|The machine that husks the rice
+G|Harga: dari sawah sampai warung|Prices: from field to stall
+H|Kandungan gizi di piring itu|The nutrition on that plate
+J-P1-2|C|Apa yang ingin kamu lakukan untuk desa itu?|What would you like to do for the village?
+G|Memasang rumah burung hantu|Putting up owl houses
+J-P1-3|CT|Kamu ingin menghijaukan jalur itu dengan cara apa?|How would you like to make the trail green?
+A|Menanam buah di pinggir jalur|Planting fruit along the trail
+B|Mengatur giliran tanam|Planning what to plant in turn
+C|Memasangkan tanaman pengusir hama|Pairing plants that repel pests
+D|Menyuburkan tanah yang keras|Bringing hard soil back to life
+E|Menghentikan penyakit daun|Stopping a leaf disease
+F|Menjaga pohon tua di bukit|Protecting the hill's old trees
+G|Menjaga rumah burung dan musang|Protecting homes of birds and civets
+H|Mendata makhluk hidup di jalur|Listing living things on the trail
+J-P2-1|C|Kamu ingin mengurus apa selama di sana?|What would you like to look after while there?
+J-P2-3|T||
+C|Kincir gelembung untuk kolam|A bubble wheel for the pond
+D|Wadah penetasan telur ikan|A hatching tank for fish eggs
+E|Tambak udang dan rumput laut|A pond for shrimp and seaweed
+F|Lampu untuk mengumpulkan ikan|A lamp that gathers fish
+H|Alat ukur untuk ikan kecil|A measure for undersized fish
+J-P3-1|C|Kamu ingin membantu keluargamu soal apa?|What would you like to help your family with?
+J-P3-2|C|Lewat apa kamu mau membantu?|How would you like to help?
+J-P3-3|CT|Jalan keluar mana yang ingin kamu coba?|Which solution would you like to try?
+A|Selai mangga yang tahan sebulan|Mango jam that lasts a month
+C|Urutan kerja supaya tak menumpuk|A work order with no pile-ups
+D|Produk dari biji dan kulit mangga|Products from seeds and peel
+E|Aturan memilah mutu mangga|Rules for grading mangoes
+F|Catatan hasil dan sisa|Records of output and waste
+G|Alat petik untuk pohon tinggi|A picking tool for tall trees
+J-P4-1|C|Kamu ingin membantu budemu soal apa?|What would you like to help your aunt with?
+J-P4-2|C|Kamu akan menawarkan diri untuk mengerjakan apa?|What would you offer to do?
+J-P4-3|C|Urusan kios mana yang ingin kamu pegang?|Which side of the stall would you take on?
+C|Label cerita petani beras|Labels telling the rice farmer's story
+D|Jadwal ikan segar tiap Selasa|Fresh fish every Tuesday
+G|Pesanan dari warung makan|Orders from food stalls
+J-T4-1|T||
+A|Ribuan botol sampo yang sama isi|Thousands of identical shampoos
+D|Batu bara: dari tanah ke pabrik|Coal: from the ground to factories
+E|Bensin: dari dasar laut ke pom|Petrol: from seabed to pump
+F|Batu warna-warni di tebing|Coloured rock in a cliff
+G|Listrik dari benda sangat kecil|Power from something very tiny
+H|Kenapa minyak dan air berpisah?|Why do oil and water separate?
+J-T4-2*|PT|Kamu ikut kemah sains tiga hari di kaki bukit bersama para peneliti yang membawa alat lengkap. Setiap hari ada kegiatan lapangan berbeda. Kegiatan mana yang paling kamu tunggu?|You join a three-day science camp at the foot of a hill with researchers who bring all their equipment. Each day has a different field activity. Which activity are you looking forward to most?
+A|Membuat minyak dari kelapa|Making oil from coconuts
+B|Membuat gas dari kotoran ternak|Making gas from animal manure
+C|Mencari bahan tungku tahan panas|Finding heat-proof stove material
+D|Menghijaukan bekas galian batu|Re-greening an old quarry
+E|Melihat sumur dibor sangat dalam|Watching a very deep well drilled
+F|Mencari tanda lereng akan longsor|Spotting signs of a landslide
+G|Mengukur sinar yang tak terlihat|Measuring invisible rays
+H|Mencatat cuaca setiap pagi|Recording the weather each morning
+J-T4-3|T||
+A|Ruang uji helm sampai patah|The room where helmets are broken
+B|Gudang batu dari dalam bumi|A store of rocks from deep down
+C|Pabrik sabun raksasa|The giant soap factory
+D|Tangki pembuat yoghurt|The yoghurt-making tanks
+E|Anjungan minyak di tengah laut|The oil platform out at sea
+F|Ruang kendali pembangkit listrik|The power plant control room
+G|Dapur keripik buah tahan lama|The long-lasting fruit crisp kitchen
+H|Ruang kendali tambang|The mine control room
+J-D3-1|G||
+C|Barang hilang: apa yang adil?|A lost item: what is fair?
+E|Kenapa pantai beda dari gunung?|Why do coasts differ from hills?
+F|Kenapa warga mau gotong royong?|Why do neighbours help out?
+G|Kisah tokoh yang jujur dan sabar|Stories of honest, patient people
+J-D3-2|G||
+A|Membaca satu buku bersama|Reading one book together
+B|Menonton kartun bahasa asing|Watching foreign cartoons
+C|Menggambar peta kampung|Drawing a village map
+D|Mewawancarai kakek-nenek|Interviewing grandparents
+E|Bermain pemilihan ketua kelas|Holding a mock class election
+F|Belajar akhlak di rumah ibadah|Learning good character at worship
+G|Mengamati harga di pasar|Watching prices at the market
+H|Menemani anak yang baru pindah|Keeping a newly moved child company

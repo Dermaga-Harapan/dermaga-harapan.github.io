@@ -5,8 +5,8 @@
     "rumpun": "K",
     "bidang": null,
     "q": {
-      "id": "Liburan sekolah, adik sepupumu yang menginap di rumahmu tiba-tiba demam tinggi. Keluargamu sibuk mengurusnya. Bagian mana yang paling ingin kamu pegang?",
-      "en": "During the school holiday, your younger cousin who is staying at your house suddenly gets a high fever. Your family is busy looking after them. Which part would you most like to handle?"
+      "id": "Liburan sekolah, adik sepupumu yang menginap di rumahmu tiba-tiba demam tinggi. Keluargamu sibuk mengurusnya. Kamu ingin membantu dengan melakukan apa?",
+      "en": "During the school holiday, your younger cousin who is staying at your house suddenly gets a high fever. Your family is busy looking after them. What would you like to do to help?"
     },
     "img": {
       "scene": "Rumah sederhana di malam hari, keluarga mengurus adik sepupu yang demam di kasur.",
@@ -202,8 +202,8 @@
       {
         "k": "F",
         "t": {
-          "id": "Memeriksa rumah dan sekitarnya",
-          "en": "Checking the house and surroundings"
+          "id": "Memeriksa sarang nyamuk di rumah",
+          "en": "Checking the house for mosquitoes"
         },
         "full": {
           "id": "Memeriksa bak mandi, got, dan barang bekas: adakah tempat nyamuk bersarang?",
@@ -276,8 +276,8 @@
       {
         "k": "H",
         "t": {
-          "id": "Penasaran cara tubuh melawan",
-          "en": "Curious how the body fights back"
+          "id": "Mencari tahu cara tubuh melawan",
+          "en": "Finding out how the body fights"
         },
         "full": {
           "id": "Mencari tahu kenapa tubuh bisa jadi panas saat sedang melawan kuman",
@@ -318,8 +318,8 @@
     "rumpun": "K",
     "bidang": null,
     "q": {
-      "id": "Saat class meeting, seorang temanmu terkilir waktu lomba lari estafet. Panitia butuh bantuan. Bagian mana yang paling ingin kamu kerjakan?",
-      "en": "During the class sports day, a friend twists an ankle in the relay race. The organisers need help. Which part would you most like to do?"
+      "id": "Saat class meeting, seorang temanmu terkilir waktu lomba lari estafet. Panitia butuh bantuan. Apa yang ingin kamu lakukan lebih dulu?",
+      "en": "During the class sports day, a friend twists an ankle in the relay race. The organisers need help. What would you like to do first?"
     },
     "img": {
       "scene": "Lapangan sekolah saat class meeting, seorang siswa duduk memegang pergelangan kaki, teman-teman membantu.",
@@ -630,8 +630,8 @@
     "rumpun": "K",
     "bidang": null,
     "q": {
-      "id": "Hari Minggu kamu ikut membantu posyandu di lingkungan rumahmu. Banyak ibu, bayi, dan balita datang. Tugas mana yang paling ingin kamu pegang?",
-      "en": "On Sunday you help at the neighbourhood baby and mother health post. Many mothers, babies, and toddlers come. Which task would you most like to take on?"
+      "id": "Hari Minggu kamu ikut membantu posyandu di lingkungan rumahmu. Banyak ibu, bayi, dan balita datang. Kamu ingin kebagian tugas apa?",
+      "en": "On Sunday you help at the neighbourhood baby and mother health post. Many mothers, babies, and toddlers come. Which task would you hope to get?"
     },
     "img": {
       "scene": "Posyandu di teras balai warga, ada timbangan bayi, ibu-ibu antre, remaja membantu.",
@@ -942,8 +942,8 @@
     "rumpun": "K",
     "bidang": null,
     "q": {
-      "id": "Nenekmu tinggal bersamamu dan baru pulih dari sakit. Sekarang ia sulit melakukan banyak hal sendiri. Bagian mana yang paling ingin kamu bantu?",
-      "en": "Your grandmother lives with you and is recovering from an illness. Now she finds many things hard to do on her own. Which part would you most like to help with?"
+      "id": "Nenekmu tinggal bersamamu dan baru pulih dari sakit. Sekarang ia sulit melakukan banyak hal sendiri. Apa yang paling ingin kamu lakukan untuknya?",
+      "en": "Your grandmother lives with you and is recovering from an illness. Now she finds many things hard to do on her own. What would you most like to do for her?"
     },
     "img": {
       "scene": "Ruang keluarga, nenek duduk di kursi, cucu remaja membantu dengan berbagai cara.",
@@ -1254,8 +1254,8 @@
     "rumpun": "K",
     "bidang": null,
     "q": {
-      "id": "Musim hujan, beberapa tetangga di kampungmu terkena demam berdarah. Pak RT mengajak anak muda membantu. Bagian mana yang paling ingin kamu kerjakan?",
-      "en": "In the rainy season, several neighbours in your area catch dengue fever. The neighbourhood head asks young people to help. Which part would you most like to do?"
+      "id": "Musim hujan, beberapa tetangga di kampungmu terkena demam berdarah. Pak RT mengajak anak muda membantu. Kamu mau ikut turun tangan lewat apa?",
+      "en": "In the rainy season, several neighbours in your area catch dengue fever. The neighbourhood head asks young people to help. How would you pitch in?"
     },
     "img": {
       "scene": "Gang kampung saat musim hujan, remaja membawa senter dan buku catatan, ada poster di dinding.",
@@ -1450,8 +1450,8 @@
       {
         "k": "F",
         "t": {
-          "id": "Penasaran pada tes darah",
-          "en": "Curious about blood tests"
+          "id": "Mencari tahu isi tes darah",
+          "en": "Finding out what a blood test shows"
         },
         "full": {
           "id": "Penasaran apa yang diperiksa petugas pada setetes darah di ruang laboratorium",
@@ -1879,8 +1879,8 @@
     "rumpun": "K",
     "bidang": "K1",
     "q": {
-      "id": "Ada pemeriksaan kesehatan gratis di balai warga. Di sebelahnya ada pojok pemeriksaan hewan peliharaan dan ternak. Bagian mana yang paling seru untuk kamu bantu?",
-      "en": "There is a free health check at the community hall, with a corner next door for checking pets and livestock. Which part would be most fun for you to help with?"
+      "id": "Ada pemeriksaan kesehatan gratis di balai warga. Di sebelahnya ada pojok pemeriksaan hewan peliharaan dan ternak. Kamu ingin membantu apa di sana?",
+      "en": "There is a free health check at the community hall, with a corner next door for checking pets and livestock. What would you like to help with there?"
     },
     "img": {
       "scene": "Balai warga dengan meja pemeriksaan warga, kursi periksa gigi sederhana, dan pojok hewan di luar.",
@@ -2512,8 +2512,8 @@
     "rumpun": "K",
     "bidang": "K2",
     "q": {
-      "id": "Seminggu ini kamu membantu di balai warga yang dipakai untuk kelas ibu hamil, posyandu, terapi anak, dan senam lansia. Bagian mana yang paling seru buatmu?",
-      "en": "This week you help at the community hall used for pregnancy classes, a baby clinic, children's therapy, and seniors' exercise. Which part is most fun for you?"
+      "id": "Seminggu ini kamu membantu di balai warga yang dipakai untuk kelas ibu hamil, posyandu, terapi anak, dan senam lansia. Kamu ingin membantu yang mana?",
+      "en": "This week you help at the community hall used for pregnancy classes, a baby clinic, children's therapy, and seniors' exercise. Which would you like to help with?"
     },
     "img": {
       "scene": "Balai warga yang ramai dengan beberapa sudut kegiatan kesehatan sekaligus.",
@@ -3770,8 +3770,8 @@
     "rumpun": "K",
     "bidang": "K4",
     "q": {
-      "id": "Saat musim hujan, banyak warga di lingkunganmu terkena diare. Pengurus RT mengajak remaja membantu. Bagian mana yang paling ingin kamu pegang?",
-      "en": "In the rainy season, many residents in your neighbourhood get diarrhoea. The neighbourhood committee asks teenagers to help. Which part would you most like to take on?"
+      "id": "Saat musim hujan, banyak warga di lingkunganmu terkena diare. Pengurus RT mengajak remaja membantu. Apa yang ingin kamu lakukan?",
+      "en": "In the rainy season, many residents in your neighbourhood get diarrhoea. The neighbourhood committee asks teenagers to help. What would you like to do?"
     },
     "img": {
       "scene": "Lingkungan rumah warga dengan sumur, saluran air, bengkel kecil, dan posko kesehatan.",
@@ -4084,8 +4084,8 @@
     "rumpun": "K",
     "bidang": "K4",
     "q": {
-      "id": "Sekolahmu ingin menjadi \"sekolah sehat dan aman\". Kepala sekolah membentuk tim siswa. Tugas mana yang paling ingin kamu pegang?",
-      "en": "Your school wants to become a \"healthy and safe school\". The principal forms a student team. Which task would you most like to take on?"
+      "id": "Sekolahmu ingin menjadi \"sekolah sehat dan aman\". Kepala sekolah membentuk tim siswa. Kalau masuk tim itu, kamu ingin mengerjakan apa?",
+      "en": "Your school wants to become a \"healthy and safe school\". The principal forms a student team. If you joined the team, what would you like to do?"
     },
     "img": {
       "scene": "Lingkungan sekolah: tangga, toilet, ruang kelas, UKS, dan papan pengumuman.",
@@ -4132,8 +4132,8 @@
       {
         "k": "B",
         "t": {
-          "id": "Jalur evakuasi dan latihan",
-          "en": "Evacuation routes and drills"
+          "id": "Menyusun jalur evakuasi",
+          "en": "Planning an evacuation route"
         },
         "full": {
           "id": "Menyusun jalur evakuasi dan memimpin latihan saat gempa atau kebakaran",
@@ -4169,8 +4169,8 @@
       {
         "k": "C",
         "t": {
-          "id": "Cek kebersihan air dan toilet",
-          "en": "Testing water and toilet hygiene"
+          "id": "Mengecek air minum dan toilet",
+          "en": "Checking drinking water and toilets"
         },
         "full": {
           "id": "Memeriksa kebersihan air minum dan toilet sekolah, lalu mencari sumber masalahnya",
@@ -4244,8 +4244,8 @@
       {
         "k": "E",
         "t": {
-          "id": "Survei kebiasaan siswa",
-          "en": "Student habits survey"
+          "id": "Menyurvei kebiasaan siswa",
+          "en": "Surveying students' habits"
         },
         "full": {
           "id": "Membuat survei jam tidur dan jajan siswa, lalu mengolahnya jadi grafik dan saran",
@@ -4281,8 +4281,8 @@
       {
         "k": "F",
         "t": {
-          "id": "Kampanye berhenti merokok",
-          "en": "Quit-smoking campaign"
+          "id": "Mengajak teman menjauhi rokok",
+          "en": "Getting friends to avoid smoking"
         },
         "full": {
           "id": "Membuat kampanye kreatif agar pelajar menjauhi rokok dan rokok elektrik",
