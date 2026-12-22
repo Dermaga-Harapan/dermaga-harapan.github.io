@@ -2801,3 +2801,13 @@ html.finale-open, html.finale-open body { overflow: hidden; }
 .story__badge { display: inline-flex; align-items: center; gap: 10px; margin: 18px 0 0; padding: 8px 16px 8px 10px; border-radius: 999px; background: rgb(255 255 255 / .7); border: 2px solid var(--p-ink); font-weight: 600; }
 .story__badge { width: fit-content; }
 .story__badge > span[aria-hidden] { font-size: 22px; line-height: 1; }
+
+/* v119: the cinematic's sound switch, top left; it pulses until the first tap wakes the score */
+.finale__sound { position: absolute; top: max(14px, env(safe-area-inset-top)); left: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 10px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .3); background: rgb(5 9 15 / .35); color: #fbf4e8; font: 600 13px/1 var(--font-text); cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: .85; transition: opacity .3s, background .3s; }
+.finale__sound svg { width: 18px; height: 18px; }
+.finale__sound:hover { opacity: 1; background: rgb(5 9 15 / .6); }
+.finale__sound:focus-visible { outline: 2px solid #ffc49b; outline-offset: 3px; }
+.finale__sound .fs-off { display: none; }
+.finale__sound.is-off .fs-off { display: inline; } .finale__sound.is-off .fs-on { display: none; }
+.finale__sound.is-wait { animation: fn-hint 2.4s ease-in-out infinite; border-color: rgb(255 196 155 / .7); }
+.finale.is-rise .finale__sound { opacity: 0; pointer-events: none; }

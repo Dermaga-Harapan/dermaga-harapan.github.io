@@ -54,6 +54,7 @@
       <div class="finale__lines" aria-live="polite">${lines.map(([h, p], i) => `<div class="finale__line${i ? '' : ' finale__line--open'}" data-line="${i}">${i ? `<h2>${h}</h2>` : `<p class="finale__open">${h}</p>`}${p ? `<p>${p}</p>` : ''}</div>`).join('')}</div>
       <p class="finale__hint" aria-hidden="true"><span>${L('Ketuk layar untuk melanjutkan', 'Tap anywhere to continue')}</span></p>
       <button type="button" class="finale__skip">${L('Lewati', 'Skip')}</button>
+      <button type="button" class="finale__sound" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="fs-on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="fs-off" d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span></span></button>
       <div class="finale__land" aria-hidden="true"></div>`;
     /* the colour the sky turns into: the page underneath, the first story slide when it is there */
     const under = document.querySelector('.story') || document.body;
@@ -64,6 +65,26 @@
     document.documentElement.classList.add('finale-open');
     const hint = el.querySelector('.finale__hint span');
     let scene = null, ready = false, stage = 0, moving = true, ended = false;
+    /* the score (assets/app/finale-audio.js): it starts on the first tap, since browsers allow sound only after one */
+    let audio = null, muted = false, justWoke = false;
+    try { muted = localStorage.getItem('dh_cine_mute') === '1'; } catch (e) { /* private mode */ }
+    const sbtn = el.querySelector('.finale__sound'), slabel = sbtn.querySelector('span');
+    const paintSound = () => { const on = audio && audio.started && !muted; sbtn.setAttribute('aria-pressed', String(!muted)); sbtn.classList.toggle('is-off', muted); sbtn.classList.toggle('is-wait', !muted && !(audio && audio.started)); slabel.textContent = muted ? L('Suara mati', 'Sound off') : on ? L('Suara', 'Sound') : L('Nyalakan suara', 'Turn on sound'); };
+    const wake = () => { if (audio && !muted && !ended && !audio.started) { audio.unlock(); audio.started = true; justWoke = true; setTimeout(() => { justWoke = false; }, 600); paintSound(); } };
+    import(new URL('assets/app/finale-audio.js', document.baseURI).href).then(m => {
+      if (ended) return; audio = m.createScore(); if (!audio) return;
+      audio.setMuted(muted); sbtn.hidden = false;
+      if ((navigator.userActivation && navigator.userActivation.isActive) || audio.allowed) wake();
+      paintSound();
+    }).catch(e => console.warn('finale audio:', e));
+    sbtn.addEventListener('click', e => {
+      e.stopPropagation(); if (!audio) return;
+      if (justWoke) { justWoke = false; return; }
+      if (!audio.started && !muted) { wake(); return; }
+      muted = !muted; try { localStorage.setItem('dh_cine_mute', muted ? '1' : '0'); } catch (er) { /* private mode */ }
+      audio.setMuted(muted); if (!muted) wake(); paintSound();
+    });
+    el.addEventListener('pointerdown', wake);
     const show = i => { el.querySelectorAll('[data-line]').forEach(n => n.classList.toggle('is-on', +n.dataset.line === i)); };
     requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add('is-in'); show(0); }));
     el.focus({ preventScroll: true });
@@ -86,6 +107,7 @@
     const finish = (quick = false) => {
       if (ended) return; ended = true; busy = false;
       document.removeEventListener('keydown', onKey);
+      if (audio) audio.stop(quick);
       el.classList.add('is-land');
       setTimeout(() => {
         if (scene) scene.stop();
@@ -99,6 +121,7 @@
       if (!ready || moving || ended) return;
       if (stage < 4) {
         const to = ++stage; moving = true; el.classList.remove('is-hint'); show(-1); el.dataset.s = String(to + 1);
+        if (audio) { audio.tap(); audio.stage(to); if (scene && !reduced) audio.walk(WALK[to], to === 2); }
         const walk = scene ? scene.go(to + 0) : new Promise(r => setTimeout(r, reduced ? 0 : 1600));
         const T = scene && !reduced ? WALK[to] * 1000 : (reduced ? 0 : 1400);
         setTimeout(() => { if (!ended) show(to + 1); }, T * 0.62);
@@ -108,14 +131,16 @@
         }, reduced ? 0 : 500));
       } else {
         moving = true; el.classList.remove('is-hint'); show(-1); el.classList.add('is-rise');
+        if (audio) audio.rise();
         (scene && !reduced ? scene.rise() : new Promise(r => setTimeout(r, reduced ? 0 : 900))).then(() => finish());
       }
     };
     el.addEventListener('click', e => { if (e.target.closest('.finale__skip')) return finish(true); next(); });
     const onKey = e => {
-      if (e.key === 'Escape') { e.preventDefault(); finish(true); }
-      else if ((e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') && !(e.target instanceof Element && e.target.closest('.finale__skip'))) { e.preventDefault(); next(); }
-      else if (e.key === 'Tab') { e.preventDefault(); el.querySelector('.finale__skip').focus(); }
+      if (e.key === 'Escape') { e.preventDefault(); finish(true); return; }
+      const onButton = e.target instanceof Element && e.target.closest('.finale__skip, .finale__sound');
+      if ((e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') && !onButton) { e.preventDefault(); wake(); next(); }
+      else if (e.key === 'Tab') { e.preventDefault(); const bs = [el.querySelector('.finale__skip'), sbtn].filter(b => !b.hidden); const i = bs.indexOf(document.activeElement); bs[(i + 1) % bs.length].focus(); }
     };
     document.addEventListener('keydown', onKey);
   };
