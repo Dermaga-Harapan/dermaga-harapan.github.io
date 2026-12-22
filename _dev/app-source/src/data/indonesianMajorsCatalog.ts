@@ -24,6 +24,8 @@ export interface MajorCatalogItem {
   thingsToExplore_en: string;
   whyUnique: string;
   whyUnique_en: string;
+  /** joined the catalogue in v122: recommended only when the run asked the questions that mention it (scoringEngine.ts) */
+  addedLater?: boolean;
 }
 
 export interface DisciplineClusterMeta {
@@ -9615,5 +9617,467 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "whyUnique_en": "Turns digital clicks into real-world transactions, driving exponential sales growth for modern businesses.",
     "disciplineCluster": "Ekonomi, Bisnis, dan Manajemen",
     "disciplineCluster_en": "Economics, Business & Management"
+  },
+  {
+    "id": "soshum_administrasi_keuangan_publik",
+    "name": "Administrasi Keuangan Publik",
+    "name_en": "Public Financial Administration",
+    "category": "Vokasi",
+    "category_en": "Applied Vocational",
+    "subCluster": "Bisnis & Administrasi Terapan",
+    "subCluster_en": "Applied Business & Administration",
+    "whatIsStudied": "Mempelajari cara uang negara, daerah, dan desa direncanakan, dibagi, dipakai, dan dipertanggungjawabkan: penyusunan anggaran, perbendaharaan, dan pengawasan keuangan publik.",
+    "whatIsStudied_en": "Studies how state, regional and village money is planned, shared, spent and accounted for: budgeting, treasury work and public financial oversight.",
+    "topInstitutions": [
+      "Universitas Padjadjaran (Unpad)"
+    ],
+    "primaryCompetencies": [
+      "structured",
+      "analytical",
+      "quantitative"
+    ],
+    "secondaryCompetencies": [
+      "social",
+      "systems"
+    ],
+    "probingTags": [
+      "public_budgeting",
+      "village_fund",
+      "public_treasury"
+    ],
+    "careerOpportunities": [
+      "Perencana Anggaran di Pemerintah Daerah / Kementerian",
+      "Bendahara Instansi Pemerintah",
+      "Analis Laporan Keuangan",
+      "Auditor Internal"
+    ],
+    "careerOpportunities_en": [
+      "Budget Planner in Local or National Government",
+      "Government Treasury Officer",
+      "Financial Report Analyst",
+      "Internal Auditor"
+    ],
+    "keyCompetenciesDeveloped": [
+      "Penyusunan rencana anggaran untuk program pemerintah",
+      "Pengelolaan penerimaan dan pengeluaran uang publik sesuai aturan",
+      "Penilaian apakah uang publik sudah dipakai tepat sasaran"
+    ],
+    "keyCompetenciesDeveloped_en": [
+      "Drafting budgets for government programmes",
+      "Managing public income and spending within the rules",
+      "Judging whether public money reached its target"
+    ],
+    "thingsToExplore": "Lihat papan informasi anggaran di kantor desa atau kelurahanmu: program apa yang mendapat uang paling banyak, dan kenapa?",
+    "thingsToExplore_en": "Look at the budget board at your village office: which programme gets the most money, and why?",
+    "whyUnique": "Kamu ikut menentukan ke mana uang bersama pergi, sebelum uang itu dibelanjakan.",
+    "whyUnique_en": "You help decide where shared money goes before it is spent.",
+    "disciplineCluster": "Ekonomi, Bisnis, dan Manajemen",
+    "disciplineCluster_en": "Economics, Business & Management",
+    "addedLater": true
+  },
+  {
+    "id": "mipa_sains_data",
+    "name": "Sains Data",
+    "name_en": "Data Science",
+    "category": "Saintek",
+    "category_en": "STEM",
+    "subCluster": "MIPA (Matematika & Sains Alam)",
+    "subCluster_en": "Natural Sciences & Mathematics",
+    "whatIsStudied": "Menggabungkan statistika, matematika, dan pemrograman untuk mengolah data yang sangat banyak, menemukan pola, dan melatih komputer membuat perkiraan (machine learning).",
+    "whatIsStudied_en": "Combines statistics, mathematics and programming to handle very large data, find patterns and train computers to make predictions (machine learning).",
+    "topInstitutions": [
+      "Institut Teknologi Sepuluh Nopember (ITS)",
+      "UPN \"Veteran\" Jawa Timur",
+      "Telkom University"
+    ],
+    "primaryCompetencies": [
+      "quantitative",
+      "systems",
+      "analytical"
+    ],
+    "secondaryCompetencies": [
+      "curiosity",
+      "problem_solving"
+    ],
+    "probingTags": [
+      "machine_learning",
+      "big_data",
+      "data_modelling"
+    ],
+    "careerOpportunities": [
+      "Ilmuwan Data (Data Scientist)",
+      "Analis Data & Business Intelligence",
+      "Machine Learning Engineer",
+      "Data Engineer"
+    ],
+    "careerOpportunities_en": [
+      "Data Scientist",
+      "Data & Business Intelligence Analyst",
+      "Machine Learning Engineer",
+      "Data Engineer"
+    ],
+    "keyCompetenciesDeveloped": [
+      "Pembersihan dan pengolahan data besar dengan program",
+      "Pembuatan model yang bisa memperkirakan kejadian berikutnya",
+      "Penyajian temuan data dengan grafik yang mudah dipahami"
+    ],
+    "keyCompetenciesDeveloped_en": [
+      "Cleaning and processing large data with code",
+      "Building models that predict what happens next",
+      "Presenting findings in charts people understand"
+    ],
+    "thingsToExplore": "Catat waktu tidur dan rasa mengantukmu selama dua minggu di tabel. Pola apa yang muncul?",
+    "thingsToExplore_en": "Log your sleep and how drowsy you feel for two weeks in a table. What pattern appears?",
+    "whyUnique": "Kamu tidak hanya membaca data, tetapi juga mengajari komputer belajar darinya.",
+    "whyUnique_en": "You do not just read data; you teach a computer to learn from it.",
+    "disciplineCluster": "Komputer dan Teknologi Informasi",
+    "disciplineCluster_en": "Computer Science & Information Technology",
+    "addedLater": true
+  },
+  {
+    "id": "comp_keamanan_siber",
+    "name": "Keamanan Siber",
+    "name_en": "Cyber Security",
+    "category": "Saintek",
+    "category_en": "STEM",
+    "subCluster": "Komputer & Teknologi",
+    "subCluster_en": "Computer & Information Technology",
+    "whatIsStudied": "Mempelajari cara melindungi jaringan, aplikasi, dan data dari serangan: mencari celah keamanan, menguji sistem dengan izin, penyandian, dan penyelidikan jejak digital.",
+    "whatIsStudied_en": "Studies how to protect networks, apps and data from attack: finding weaknesses, authorised testing, encryption and digital forensics.",
+    "topInstitutions": [
+      "Politeknik Siber dan Sandi Negara (Poltek SSN)",
+      "Politeknik Negeri Batam (Polibatam)"
+    ],
+    "primaryCompetencies": [
+      "analytical",
+      "systems",
+      "problem_solving"
+    ],
+    "secondaryCompetencies": [
+      "curiosity",
+      "persistence"
+    ],
+    "probingTags": [
+      "network_security",
+      "ethical_hacking",
+      "digital_forensics"
+    ],
+    "careerOpportunities": [
+      "Analis Keamanan Siber (SOC)",
+      "Penguji Keamanan Sistem (Penetration Tester)",
+      "Penyelidik Forensik Digital",
+      "Konsultan Keamanan Informasi"
+    ],
+    "careerOpportunities_en": [
+      "Cyber Security (SOC) Analyst",
+      "Penetration Tester",
+      "Digital Forensics Investigator",
+      "Information Security Consultant"
+    ],
+    "keyCompetenciesDeveloped": [
+      "Pencarian dan penutupan celah pada jaringan dan aplikasi",
+      "Pemantauan dan penanganan serangan siber",
+      "Penelusuran jejak digital setelah kejadian"
+    ],
+    "keyCompetenciesDeveloped_en": [
+      "Finding and closing gaps in networks and apps",
+      "Monitoring and responding to cyber attacks",
+      "Tracing digital evidence after an incident"
+    ],
+    "thingsToExplore": "Periksa akunmu sendiri: mana yang sandinya sama, dan mana yang belum memakai verifikasi dua langkah?",
+    "thingsToExplore_en": "Check your own accounts: which share a password, and which have no two-step verification yet?",
+    "whyUnique": "Kamu belajar berpikir seperti penyerang supaya bisa melindungi orang banyak.",
+    "whyUnique_en": "You learn to think like an attacker so you can protect others.",
+    "disciplineCluster": "Komputer dan Teknologi Informasi",
+    "disciplineCluster_en": "Computer Science & Information Technology",
+    "addedLater": true
+  },
+  {
+    "id": "eng_teknik_otomotif",
+    "name": "Teknik Otomotif",
+    "name_en": "Automotive Engineering",
+    "category": "Saintek",
+    "category_en": "STEM",
+    "subCluster": "Teknik Rekayasa",
+    "subCluster_en": "Engineering & Applied Technology",
+    "whatIsStudied": "Mempelajari perancangan, pengujian, dan perawatan kendaraan bermotor: mesin, rem, kemudi, rangka, sistem elektronik, sampai kendaraan listrik.",
+    "whatIsStudied_en": "Studies the design, testing and maintenance of motor vehicles: engines, brakes, steering, chassis, electronics and electric vehicles.",
+    "topInstitutions": [
+      "Universitas Negeri Malang (UM)",
+      "Politeknik Negeri Malang (Polinema)"
+    ],
+    "primaryCompetencies": [
+      "problem_solving",
+      "systems",
+      "analytical"
+    ],
+    "secondaryCompetencies": [
+      "persistence",
+      "spatial"
+    ],
+    "probingTags": [
+      "vehicle_engineering",
+      "electric_vehicle",
+      "engine_diagnostics"
+    ],
+    "careerOpportunities": [
+      "Insinyur / Teknolog Otomotif di Pabrik Kendaraan",
+      "Teknisi Ahli Kendaraan Listrik",
+      "Penguji Kendaraan",
+      "Kepala Bengkel"
+    ],
+    "careerOpportunities_en": [
+      "Automotive Engineer or Technologist",
+      "Electric Vehicle Specialist",
+      "Vehicle Test Engineer",
+      "Workshop Manager"
+    ],
+    "keyCompetenciesDeveloped": [
+      "Pencarian penyebab kerusakan kendaraan secara runtut",
+      "Perawatan mesin, rem, dan sistem elektronik kendaraan",
+      "Pengujian keamanan dan kinerja kendaraan"
+    ],
+    "keyCompetenciesDeveloped_en": [
+      "Tracing vehicle faults step by step",
+      "Maintaining engines, brakes and vehicle electronics",
+      "Testing vehicle safety and performance"
+    ],
+    "thingsToExplore": "Mampirlah ke bengkel dan tanyakan apa beda merawat motor bensin dan motor listrik.",
+    "thingsToExplore_en": "Visit a garage and ask how servicing a petrol motorbike differs from an electric one.",
+    "whyUnique": "Hasil kerjamu langsung terasa: kendaraan yang tadinya mogok kembali jalan dengan aman.",
+    "whyUnique_en": "You feel the result at once: a stalled vehicle runs safely again.",
+    "disciplineCluster": "Teknik dan Rekayasa",
+    "disciplineCluster_en": "Engineering & Applied Technology",
+    "addedLater": true
+  },
+  {
+    "id": "econ_logistik",
+    "name": "Logistik & Rantai Pasok",
+    "name_en": "Logistics & Supply Chain",
+    "category": "Soshum",
+    "category_en": "Social & Humanities",
+    "subCluster": "Ekonomi & Bisnis",
+    "subCluster_en": "Economics & Business",
+    "whatIsStudied": "Mempelajari cara barang bergerak dari pembuat sampai ke pembeli: pengadaan, gudang, persediaan, transportasi, dan rute, supaya tepat waktu dan hemat biaya. Di beberapa kampus namanya Teknik Logistik.",
+    "whatIsStudied_en": "Studies how goods move from maker to buyer: purchasing, warehousing, stock, transport and routes, on time and at low cost. Some campuses call it Logistics Engineering.",
+    "topInstitutions": [
+      "Universitas Pertamina",
+      "Telkom University",
+      "Universitas Pendidikan Indonesia (UPI)"
+    ],
+    "primaryCompetencies": [
+      "systems",
+      "structured",
+      "quantitative"
+    ],
+    "secondaryCompetencies": [
+      "problem_solving",
+      "collaboration"
+    ],
+    "probingTags": [
+      "supply_chain",
+      "warehouse_management",
+      "route_planning"
+    ],
+    "careerOpportunities": [
+      "Perencana Rantai Pasok",
+      "Manajer Gudang & Distribusi",
+      "Analis Transportasi & Rute",
+      "Staf Pengadaan Barang"
+    ],
+    "careerOpportunities_en": [
+      "Supply Chain Planner",
+      "Warehouse & Distribution Manager",
+      "Transport & Route Analyst",
+      "Procurement Officer"
+    ],
+    "keyCompetenciesDeveloped": [
+      "Perencanaan stok supaya tidak kurang dan tidak menumpuk",
+      "Pengaturan rute dan jadwal kirim yang hemat",
+      "Pengelolaan gudang dan pelacakan barang"
+    ],
+    "keyCompetenciesDeveloped_en": [
+      "Planning stock so it neither runs out nor piles up",
+      "Planning low-cost routes and schedules",
+      "Running warehouses and tracking goods"
+    ],
+    "thingsToExplore": "Lacak satu paket belanja daring dari toko sampai rumahmu: berapa kali paket itu singgah, dan kenapa di sana?",
+    "thingsToExplore_en": "Track one online parcel from shop to home: how many stops did it make, and why there?",
+    "whyUnique": "Indonesia terdiri dari ribuan pulau, jadi orang yang bisa membuat barang sampai ke mana-mana sangat berguna.",
+    "whyUnique_en": "Indonesia has thousands of islands, so people who can get goods everywhere are very useful.",
+    "disciplineCluster": "Ekonomi, Bisnis, dan Manajemen",
+    "disciplineCluster_en": "Economics, Business & Management",
+    "addedLater": true
+  },
+  {
+    "id": "voc_radiologi",
+    "name": "Teknologi Radiologi Pencitraan",
+    "name_en": "Radiologic Imaging Technology",
+    "category": "Vokasi",
+    "category_en": "Applied Vocational",
+    "subCluster": "Kesehatan Terapan (Vokasi)",
+    "subCluster_en": "Applied Healthcare Sciences",
+    "whatIsStudied": "Mempelajari cara mengambil gambar bagian dalam tubuh dengan rontgen, CT scan, MRI, dan alat lain secara aman, supaya dokter bisa menemukan penyakit.",
+    "whatIsStudied_en": "Studies how to take pictures inside the body safely with X-ray, CT, MRI and other machines so doctors can find disease.",
+    "topInstitutions": [
+      "Universitas Airlangga (Unair)",
+      "Poltekkes Kemenkes Semarang"
+    ],
+    "primaryCompetencies": [
+      "scientific",
+      "spatial",
+      "structured"
+    ],
+    "secondaryCompetencies": [
+      "social",
+      "systems"
+    ],
+    "probingTags": [
+      "medical_imaging",
+      "radiation_safety",
+      "anatomy_imaging"
+    ],
+    "careerOpportunities": [
+      "Radiografer di Rumah Sakit / Klinik",
+      "Petugas Proteksi Radiasi",
+      "Spesialis Aplikasi Alat Pencitraan"
+    ],
+    "careerOpportunities_en": [
+      "Hospital or Clinic Radiographer",
+      "Radiation Protection Officer",
+      "Imaging Equipment Application Specialist"
+    ],
+    "keyCompetenciesDeveloped": [
+      "Pengoperasian alat pencitraan tubuh dengan benar",
+      "Penjagaan keselamatan pasien dan petugas dari radiasi",
+      "Pengaturan posisi pasien supaya gambar jelas"
+    ],
+    "keyCompetenciesDeveloped_en": [
+      "Operating body-imaging machines correctly",
+      "Keeping patients and staff safe from radiation",
+      "Positioning patients for a clear picture"
+    ],
+    "thingsToExplore": "Cari tahu beda gambar rontgen, USG, dan MRI: kapan masing-masing dipakai?",
+    "thingsToExplore_en": "Find out how X-ray, ultrasound and MRI pictures differ: when is each one used?",
+    "whyUnique": "Lewat gambar yang kamu ambil, dokter bisa melihat hal yang tidak tampak dari luar.",
+    "whyUnique_en": "Your pictures let doctors see what cannot be seen from outside.",
+    "disciplineCluster": "Kesehatan dan Ilmu Kedokteran",
+    "disciplineCluster_en": "Health & Medical Sciences",
+    "addedLater": true
+  },
+  {
+    "id": "voc_teknologi_lab_medis",
+    "name": "Teknologi Laboratorium Medis (Analis Kesehatan)",
+    "name_en": "Medical Laboratory Technology",
+    "category": "Vokasi",
+    "category_en": "Applied Vocational",
+    "subCluster": "Kesehatan Terapan (Vokasi)",
+    "subCluster_en": "Applied Healthcare Sciences",
+    "whatIsStudied": "Mempelajari pemeriksaan darah, urine, dan contoh tubuh lain di laboratorium untuk menemukan kuman, zat, atau sel yang tidak normal dan membantu dokter memastikan penyakit.",
+    "whatIsStudied_en": "Studies testing blood, urine and other samples in the lab to find germs, substances or abnormal cells and help doctors confirm an illness.",
+    "topInstitutions": [
+      "Universitas Airlangga (Unair)",
+      "Universitas Muhammadiyah Surabaya",
+      "Universitas Pelita Harapan (UPH)"
+    ],
+    "primaryCompetencies": [
+      "scientific",
+      "structured",
+      "persistence"
+    ],
+    "secondaryCompetencies": [
+      "analytical",
+      "curiosity"
+    ],
+    "probingTags": [
+      "clinical_laboratory",
+      "microbiology_lab",
+      "blood_testing"
+    ],
+    "careerOpportunities": [
+      "Ahli Teknologi Laboratorium Medis di Rumah Sakit / Klinik",
+      "Petugas Laboratorium Unit Donor Darah",
+      "Asisten Peneliti Laboratorium Kesehatan"
+    ],
+    "careerOpportunities_en": [
+      "Medical Laboratory Technologist",
+      "Blood Centre Laboratory Officer",
+      "Health Laboratory Research Assistant"
+    ],
+    "keyCompetenciesDeveloped": [
+      "Pemeriksaan contoh darah dan jaringan dengan langkah baku",
+      "Pengenalan kuman dan sel lewat mikroskop",
+      "Penjagaan mutu dan ketelitian hasil lab"
+    ],
+    "keyCompetenciesDeveloped_en": [
+      "Testing blood and tissue samples by standard steps",
+      "Recognising germs and cells under a microscope",
+      "Keeping lab results accurate"
+    ],
+    "thingsToExplore": "Kalau punya kertas hasil lab keluarga, tanyakan arti dua angka di sana kepada tenaga kesehatan.",
+    "thingsToExplore_en": "If your family has a lab result sheet, ask a health worker what two of the numbers mean.",
+    "whyUnique": "Pasien jarang bertemu kamu, tetapi hasil kerjamu sering menentukan pengobatannya.",
+    "whyUnique_en": "Patients seldom meet you, yet your results often decide their treatment.",
+    "disciplineCluster": "Kesehatan dan Ilmu Kedokteran",
+    "disciplineCluster_en": "Health & Medical Sciences",
+    "addedLater": true
+  },
+  {
+    "id": "art_seni_teater",
+    "name": "Seni Teater",
+    "name_en": "Theatre Arts",
+    "category": "Kependidikan & Seni",
+    "category_en": "Education & Arts",
+    "subCluster": "Seni & Desain",
+    "subCluster_en": "Art & Design",
+    "whatIsStudied": "Mempelajari akting, penyutradaraan, penulisan naskah, dan tata panggung, dari teater tradisi Nusantara sampai pertunjukan modern.",
+    "whatIsStudied_en": "Studies acting, directing, playwriting and stage design, from traditional Indonesian theatre to modern performance.",
+    "topInstitutions": [
+      "Institut Seni Indonesia (ISI) Yogyakarta",
+      "Institut Seni Indonesia (ISI) Surakarta"
+    ],
+    "primaryCompetencies": [
+      "creative",
+      "communication",
+      "reflective"
+    ],
+    "secondaryCompetencies": [
+      "collaboration",
+      "leadership"
+    ],
+    "probingTags": [
+      "acting",
+      "stage_directing",
+      "playwriting"
+    ],
+    "careerOpportunities": [
+      "Aktor Teater, Film, atau Pengisi Suara",
+      "Sutradara Pertunjukan",
+      "Penulis Naskah",
+      "Pelatih Teater & Pengelola Sanggar"
+    ],
+    "careerOpportunities_en": [
+      "Stage, Film or Voice Actor",
+      "Stage Director",
+      "Scriptwriter",
+      "Drama Coach & Studio Manager"
+    ],
+    "keyCompetenciesDeveloped": [
+      "Pengolahan suara, tubuh, dan perasaan untuk memerankan tokoh",
+      "Penyutradaraan adegan dan kerja sama kelompok pertunjukan",
+      "Penulisan dan pengolahan naskah"
+    ],
+    "keyCompetenciesDeveloped_en": [
+      "Using voice, body and emotion to play a character",
+      "Directing scenes and working as a company",
+      "Writing and adapting scripts"
+    ],
+    "thingsToExplore": "Tonton satu pertunjukan teater sekolah atau daerah, lalu perhatikan apa yang membuatmu percaya pada tokohnya.",
+    "thingsToExplore_en": "Watch one school or regional play and notice what makes you believe a character.",
+    "whyUnique": "Kamu belajar memahami banyak orang dengan cara menjadi mereka di atas panggung.",
+    "whyUnique_en": "You learn to understand many people by becoming them on stage.",
+    "disciplineCluster": "Seni, Desain, dan Industri Kreatif",
+    "disciplineCluster_en": "Arts, Design & Creative Industries",
+    "addedLater": true
   }
 ];

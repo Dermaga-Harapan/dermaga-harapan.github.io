@@ -22,7 +22,8 @@
     "eng_teknik_informatika",
     "eng_teknik_industri",
     "econ_ilmu_ekonomi",
-    "mipa_fisika"
+    "mipa_fisika",
+    "mipa_sains_data"
    ],
    "door": "open",
    "outlook": {
@@ -51,7 +52,8 @@
     "comp_ilmu_komputer",
     "mipa_fisika",
     "eng_teknik_elektro",
-    "eng_teknik_nuklir"
+    "eng_teknik_nuklir",
+    "mipa_sains_data"
    ],
    "door": "open",
    "outlook": {
@@ -135,7 +137,8 @@
     "econ_keuangan_perbankan",
     "econ_manajemen",
     "vokasi_keuangan_perbankan",
-    "mipa_matematika"
+    "mipa_matematika",
+    "mipa_sains_data"
    ],
    "door": "open",
    "outlook": {
@@ -537,7 +540,8 @@
     "med_pendidikan_dokter",
     "mipa_biologi",
     "med_kesehatan_masyarakat",
-    "med_keperawatan"
+    "med_keperawatan",
+    "voc_teknologi_lab_medis"
    ],
    "door": "open",
    "outlook": {
@@ -853,7 +857,8 @@
     "comp_ilmu_komputer",
     "eng_teknik_elektro",
     "mipa_matematika",
-    "mipa_statistika"
+    "mipa_statistika",
+    "mipa_sains_data"
    ],
    "door": "open",
    "outlook": {
@@ -881,7 +886,8 @@
     "comp_teknik_komputer",
     "comp_sistem_informasi",
     "comp_teknologi_informasi",
-    "eng_teknik_elektro"
+    "eng_teknik_elektro",
+    "comp_keamanan_siber"
    ],
    "door": "open",
    "outlook": {
@@ -909,7 +915,8 @@
     "eng_teknik_informatika",
     "comp_sistem_informasi",
     "comp_teknologi_informasi",
-    "eng_teknik_elektro"
+    "eng_teknik_elektro",
+    "mipa_sains_data"
    ],
    "door": "open",
    "outlook": {
@@ -994,7 +1001,8 @@
     "eng_teknik_informatika",
     "soshum_hukum",
     "econ_akuntansi",
-    "comm_kearsipan_digital"
+    "comm_kearsipan_digital",
+    "comp_keamanan_siber"
    ],
    "door": "open",
    "outlook": {
@@ -1219,7 +1227,8 @@
     "eng_teknik_mesin",
     "econ_manajemen",
     "eng_teknologi_agroindustri",
-    "agr_industri_pertanian"
+    "agr_industri_pertanian",
+    "econ_logistik"
    ],
    "door": "open",
    "outlook": {
@@ -1247,7 +1256,8 @@
     "eng_teknik_mesin",
     "comp_teknik_komputer",
     "eng_teknik_listrik",
-    "mipa_fisika"
+    "mipa_fisika",
+    "eng_teknik_otomotif"
    ],
    "door": "open",
    "outlook": {
@@ -1385,7 +1395,8 @@
     "edu_pend_teknik_otomotif",
     "eng_teknik_mesin",
     "eng_teknik_elektro",
-    "eng_teknik_listrik"
+    "eng_teknik_listrik",
+    "eng_teknik_otomotif"
    ],
    "door": "open",
    "outlook": {
@@ -1642,7 +1653,8 @@
     "med_pendidikan_dokter",
     "mipa_biologi",
     "med_kesehatan_masyarakat",
-    "med_keperawatan"
+    "med_keperawatan",
+    "voc_teknologi_lab_medis"
    ],
    "door": "open",
    "outlook": {
@@ -2016,7 +2028,8 @@
     "med_pendidikan_dokter",
     "mipa_biologi",
     "med_kesehatan_masyarakat",
-    "med_keperawatan"
+    "med_keperawatan",
+    "voc_teknologi_lab_medis"
    ],
    "door": "open",
    "outlook": {
@@ -2195,6 +2208,56 @@
     "en": ""
    },
    "source": "inferred"
+  },
+  {
+   "id": "radiografer",
+   "title": {
+    "id": "Radiografer",
+    "en": "Radiographer"
+   },
+   "what": {
+    "id": "Mengambil gambar bagian dalam tubuh dengan alat rontgen dan sejenisnya secara aman.",
+    "en": "Takes pictures inside the body safely with X-ray and similar machines."
+   },
+   "where": {
+    "id": "Rumah sakit, klinik",
+    "en": "Hospitals, clinics"
+   },
+   "majors": [
+    "voc_radiologi"
+   ],
+   "door": "licensed",
+   "outlook": {
+    "id": "",
+    "en": ""
+   },
+   "source": "inferred",
+   "addedLater": true
+  },
+  {
+   "id": "ahli-lab-medis",
+   "title": {
+    "id": "Ahli teknologi laboratorium medis",
+    "en": "Medical laboratory technologist"
+   },
+   "what": {
+    "id": "Memeriksa darah dan contoh tubuh lain untuk membantu dokter memastikan penyakit.",
+    "en": "Tests blood and other samples to help doctors confirm an illness."
+   },
+   "where": {
+    "id": "Rumah sakit, klinik, laboratorium, unit donor darah",
+    "en": "Hospitals, clinics, laboratories, blood centres"
+   },
+   "majors": [
+    "voc_teknologi_lab_medis"
+   ],
+   "door": "licensed",
+   "outlook": {
+    "id": "",
+    "en": ""
+   },
+   "source": "inferred",
+   "addedLater": true
   }
  ],
  "K4": [
@@ -3192,7 +3255,8 @@
     "eng_teknik_informatika",
     "eng_teknik_industri",
     "econ_ilmu_ekonomi",
-    "mipa_fisika"
+    "mipa_fisika",
+    "mipa_sains_data"
    ],
    "door": "open",
    "outlook": {
@@ -3451,7 +3515,8 @@
     "soshum_administrasi_bisnis",
     "vokasi_administrasi_bisnis",
     "soshum_hukum",
-    "econ_akuntansi"
+    "econ_akuntansi",
+    "econ_logistik"
    ],
    "door": "open",
    "outlook": {
@@ -3480,7 +3545,8 @@
     "soshum_hi",
     "soshum_administrasi_bisnis",
     "vokasi_administrasi_bisnis",
-    "eng_teknik_industri"
+    "eng_teknik_industri",
+    "econ_logistik"
    ],
    "door": "open",
    "outlook": {
@@ -3572,6 +3638,34 @@
     "en": "Customer Success Manager is a rising role in Indonesia (LinkedIn 2024)."
    },
    "source": "cited"
+  },
+  {
+   "id": "perencana-rantai-pasok",
+   "title": {
+    "id": "Perencana logistik & rantai pasok",
+    "en": "Logistics & supply chain planner"
+   },
+   "what": {
+    "id": "Mengatur gudang, kiriman, dan stok supaya barang sampai tepat waktu dengan biaya hemat.",
+    "en": "Plans warehouses, deliveries and stock so goods arrive on time at low cost."
+   },
+   "where": {
+    "id": "Perusahaan ekspedisi, pabrik, toko daring, pelabuhan",
+    "en": "Couriers, factories, online shops, ports"
+   },
+   "majors": [
+    "econ_logistik",
+    "eng_teknik_industri",
+    "econ_manajemen",
+    "vokasi_administrasi_bisnis"
+   ],
+   "door": "open",
+   "outlook": {
+    "id": "",
+    "en": ""
+   },
+   "source": "inferred",
+   "addedLater": true
   }
  ],
  "E3": [
@@ -3595,7 +3689,8 @@
     "econ_keuangan_perbankan",
     "econ_manajemen",
     "vokasi_keuangan_perbankan",
-    "mipa_matematika"
+    "mipa_matematika",
+    "mipa_sains_data"
    ],
    "door": "open",
    "outlook": {
@@ -3708,7 +3803,8 @@
     "vokasi_akuntansi",
     "econ_manajemen",
     "econ_ekonomi_pembangunan",
-    "soshum_hukum"
+    "soshum_hukum",
+    "soshum_administrasi_keuangan_publik"
    ],
    "door": "open",
    "outlook": {
@@ -3772,6 +3868,35 @@
     "en": ""
    },
    "source": "inferred"
+  },
+  {
+   "id": "perencana-anggaran-publik",
+   "title": {
+    "id": "Perencana anggaran publik",
+    "en": "Public budget planner"
+   },
+   "what": {
+    "id": "Menyusun rencana uang desa, kota, atau kementerian supaya sampai ke hal yang paling dibutuhkan warga.",
+    "en": "Plans village, city or ministry money so it goes where people need it most."
+   },
+   "where": {
+    "id": "Pemerintah daerah, kementerian, kantor desa",
+    "en": "Local government, ministries, village offices"
+   },
+   "majors": [
+    "soshum_administrasi_keuangan_publik",
+    "vokasi_akuntansi",
+    "soshum_administrasi_publik",
+    "soshum_administrasi_fiskal",
+    "econ_ekonomi_pembangunan"
+   ],
+   "door": "open",
+   "outlook": {
+    "id": "",
+    "en": ""
+   },
+   "source": "inferred",
+   "addedLater": true
   }
  ],
  "E4": [
@@ -3823,7 +3948,8 @@
     "art_tata_kelola_seni",
     "soshum_perhotelan",
     "econ_manajemen",
-    "edu_manajemen_pemasaran_pariwisata"
+    "edu_manajemen_pemasaran_pariwisata",
+    "art_seni_teater"
    ],
    "door": "open",
    "outlook": {
@@ -4193,7 +4319,8 @@
     "eng_teknik_informatika",
     "soshum_hukum",
     "econ_akuntansi",
-    "comm_kearsipan_digital"
+    "comm_kearsipan_digital",
+    "comp_keamanan_siber"
    ],
    "door": "open",
    "outlook": {
@@ -5674,7 +5801,8 @@
     "art_musik",
     "art_seni_musik",
     "edu_pend_seni_musik_tari",
-    "art_tata_kelola_seni"
+    "art_tata_kelola_seni",
+    "art_seni_teater"
    ],
    "door": "open",
    "outlook": {
@@ -5701,7 +5829,8 @@
     "edu_pend_teknik_otomotif",
     "eng_teknik_mesin",
     "eng_teknik_elektro",
-    "eng_teknik_listrik"
+    "eng_teknik_listrik",
+    "eng_teknik_otomotif"
    ],
    "door": "open",
    "outlook": {
@@ -5928,7 +6057,8 @@
     "art_tata_kelola_seni",
     "soshum_perhotelan",
     "econ_manajemen",
-    "edu_manajemen_pemasaran_pariwisata"
+    "edu_manajemen_pemasaran_pariwisata",
+    "art_seni_teater"
    ],
    "door": "open",
    "outlook": {
@@ -6127,7 +6257,8 @@
     "art_tata_kelola_seni",
     "soshum_perhotelan",
     "econ_manajemen",
-    "edu_manajemen_pemasaran_pariwisata"
+    "edu_manajemen_pemasaran_pariwisata",
+    "art_seni_teater"
    ],
    "door": "open",
    "outlook": {
@@ -6184,7 +6315,8 @@
     "art_musik",
     "art_seni_musik",
     "edu_pend_seni_musik_tari",
-    "art_tata_kelola_seni"
+    "art_tata_kelola_seni",
+    "art_seni_teater"
    ],
    "door": "open",
    "outlook": {
@@ -6295,7 +6427,8 @@
     "vokasi_penyiaran_multimedia",
     "art_seni_tari",
     "art_musik",
-    "hum_sastra_indonesia"
+    "hum_sastra_indonesia",
+    "art_seni_teater"
    ],
    "door": "open",
    "outlook": {
@@ -6303,6 +6436,34 @@
     "en": ""
    },
    "source": "inferred"
+  },
+  {
+   "id": "aktor-sutradara",
+   "title": {
+    "id": "Aktor & sutradara pertunjukan",
+    "en": "Actor & stage director"
+   },
+   "what": {
+    "id": "Menghidupkan cerita di panggung atau layar, sebagai pemain maupun pengarah adegan.",
+    "en": "Brings stories to life on stage or screen, as a performer or director."
+   },
+   "where": {
+    "id": "Kelompok teater, rumah produksi, sanggar",
+    "en": "Theatre companies, production houses, studios"
+   },
+   "majors": [
+    "art_seni_teater",
+    "art_film_animasi",
+    "comm_tv_film",
+    "art_seni_tari"
+   ],
+   "door": "open",
+   "outlook": {
+    "id": "",
+    "en": ""
+   },
+   "source": "inferred",
+   "addedLater": true
   }
  ],
  "A3": [
@@ -6578,7 +6739,8 @@
     "vokasi_penyiaran_multimedia",
     "art_seni_tari",
     "art_musik",
-    "hum_sastra_indonesia"
+    "hum_sastra_indonesia",
+    "art_seni_teater"
    ],
    "door": "open",
    "outlook": {

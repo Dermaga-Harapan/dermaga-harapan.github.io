@@ -21,6 +21,19 @@ for (const r of ['S', 'T', 'K', 'P', 'E', 'H', 'D', 'A']) {
   if (r === 'T') out.push(...JSON.parse(fs.readFileSync(D('tulis/T-jurusan.json'), 'utf8')));
 }
 fs.writeFileSync(D('bank/tambahan.json'), JSON.stringify(out, null, 1));
+/* second versions of a bidang's three questions (tulis/versi.txt): "# NEW < OLD", then only the cards that change:
+   "H|..." a new card, "B>major:3,major:1" the same card with another target. The old questions stay for old results. */
+const base = Object.fromEntries(['S', 'T', 'K', 'P', 'E', 'H', 'D', 'A'].flatMap(r => JSON.parse(fs.readFileSync(D(`bank/${r}.json`), 'utf8'))).concat(out).map(q => [q.id, q]));
+const versi = [];
+for (const b of fs.readFileSync(D('tulis/versi.txt'), 'utf8').split(/^# /m).slice(1)) {
+  const l = b.trim().split('\n'), [id, dari] = l[0].split(' < ').map(s => s.trim()), q = JSON.parse(JSON.stringify(base[dari])); q.id = id; q.dari = dari; q.ganti = [];
+  for (const x of l.slice(1)) { const i = 'ABCDEFGH'.indexOf(x[0]); q.ganti.push(x[0]);
+    if (x[1] === '>') { q.opts[i].to = TO(x.slice(2)); continue; }
+    const a = x.slice(2).split('|'); if (a.length !== 15) throw new Error(`${id}/${x[0]}: ${a.length} kolom`);
+    q.opts[i] = { k: x[0], t: L(a, 0), full: L(a, 2), mean: L(a, 4), ex: L(a, 6), note: L(a, 8), calm: L(a, 10), icon: a[12].trim(), w: W(a[13]), to: TO(a[14]) }; }
+  versi.push(q);
+}
+fs.writeFileSync(D('bank/versi.json'), JSON.stringify(versi, null, 1));
 const pen = {};
 for (const l of fs.readFileSync(D('tulis/penentu.txt'), 'utf8').trim().split('\n')) { const a = l.split('|'); if (a.length !== 6) throw new Error('penentu ' + l); pen[a[0]] = { t: L(a, 1), full: L(a, 3), icon: a[5].trim() }; }
 fs.writeFileSync(D('penentu.json'), JSON.stringify(pen, null, 1));

@@ -103,3 +103,8 @@ Setiap penulis menghasilkan satu berkas JSON: sebuah array soal.
 - `bank: 'v1' | 'v2'` di `assets/app/config.js`. Bawaan `v1`.
 - `tes.html?bank=v2` untuk mencoba v2 tanpa mengubah bawaan.
 - Tag git `v107-sebelum-corong` menandai keadaan sebelum pekerjaan ini.
+
+## v122: delapan jurusan tambahan
+- Tujuh bidang (S1, T1, T3, E2, E3, K3, A2) punya versi kedua soal jurusan, nomor 4-6, ditulis di `tulis/versi.txt` sebagai selisih dari soal 1-3. Soal lama tetap disimpan untuk hasil lama.
+- Jurusan baru ditandai `addedLater` di katalog. Jurusan itu hanya ikut direkomendasikan kalau bidangnya ditanyakan dengan versi kedua; selain itu hanya tampil di katalog (`laterMajorMatches`).
+- `pohon.json` sekarang sumber utama pembagian bidang (tidak lagi dibangun dari catatan riset).

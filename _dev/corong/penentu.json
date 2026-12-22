@@ -1769,5 +1769,93 @@
    "en": "Cook and present dishes that are delicious and beautiful"
   },
   "icon": "chef-hat"
+ },
+ "soshum_administrasi_keuangan_publik": {
+  "t": {
+   "id": "Membagi uang rakyat dengan adil",
+   "en": "Sharing public money fairly"
+  },
+  "full": {
+   "id": "Merencanakan uang desa atau kota supaya jalan, sekolah, dan bantuan mendapat bagiannya",
+   "en": "Plan a village or city's money so roads, schools and aid each get their share"
+  },
+  "icon": "hand-coins"
+ },
+ "mipa_sains_data": {
+  "t": {
+   "id": "Melatih komputer membaca data",
+   "en": "Training computers to read data"
+  },
+  "full": {
+   "id": "Mengolah jutaan catatan dengan program sampai komputer bisa menebak hal berikutnya",
+   "en": "Process millions of records with code until a computer can guess what comes next"
+  },
+  "icon": "database"
+ },
+ "comp_keamanan_siber": {
+  "t": {
+   "id": "Menjaga data dari peretas",
+   "en": "Guarding data from hackers"
+  },
+  "full": {
+   "id": "Mencari celah pada sistem komputer dan menutupnya sebelum dipakai orang jahat",
+   "en": "Find gaps in computer systems and close them before criminals use them"
+  },
+  "icon": "shield-check"
+ },
+ "eng_teknik_otomotif": {
+  "t": {
+   "id": "Merawat dan merakit kendaraan",
+   "en": "Building and fixing vehicles"
+  },
+  "full": {
+   "id": "Membongkar mesin, rem, dan baterai kendaraan sampai kembali jalan dengan aman",
+   "en": "Take apart engines, brakes and vehicle batteries until they run safely again"
+  },
+  "icon": "car"
+ },
+ "econ_logistik": {
+  "t": {
+   "id": "Mengatur perjalanan barang",
+   "en": "Planning how goods travel"
+  },
+  "full": {
+   "id": "Mengatur gudang, truk, dan rute supaya barang sampai tepat waktu dan hemat",
+   "en": "Run warehouses, trucks and routes so goods arrive on time and at low cost"
+  },
+  "icon": "truck"
+ },
+ "voc_radiologi": {
+  "t": {
+   "id": "Memotret bagian dalam tubuh",
+   "en": "Picturing the body's inside"
+  },
+  "full": {
+   "id": "Memakai alat rontgen dan sejenisnya dengan aman supaya dokter bisa melihat isi tubuh",
+   "en": "Use X-ray and similar machines safely so doctors can see inside the body"
+  },
+  "icon": "scan-line"
+ },
+ "voc_teknologi_lab_medis": {
+  "t": {
+   "id": "Memeriksa contoh darah di lab",
+   "en": "Testing blood samples in a lab"
+  },
+  "full": {
+   "id": "Menguji darah dan contoh lain dengan teliti untuk membantu dokter menemukan penyakit",
+   "en": "Test blood and other samples with care to help doctors find an illness"
+  },
+  "icon": "microscope"
+ },
+ "art_seni_teater": {
+  "t": {
+   "id": "Menghidupkan cerita di panggung",
+   "en": "Bringing stories to the stage"
+  },
+  "full": {
+   "id": "Berlatih peran, menyusun adegan, dan mementaskannya di depan penonton",
+   "en": "Rehearse roles, build scenes and perform them before an audience"
+  },
+  "icon": "drama"
  }
 }

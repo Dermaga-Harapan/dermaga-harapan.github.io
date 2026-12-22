@@ -100,7 +100,9 @@
     const { b } = bidangScores(order.filter(id => id[0] === 'M'), answers);
     const all = Object.keys(F.bname), pick = all.filter(x => b[x] && (x[0] === ch.p || x[0] === ch.s)).sort((x, y) => b[y] - b[x]).slice(0, 3);
     for (const x of all) if (pick.length < 3 && x[0] === ch.p && !pick.includes(x)) pick.push(x);
-    return [1, 2, 3].flatMap(i => pick.map(x => `J-${x}-${i}`));
+    /* seven bidang have a second set of questions (4-6) with the majors added in v122; a run that began with the first set keeps it */
+    const from = x => F.later && Object.values(F.later).includes(x) && !order.some(id => /^J-/.test(id) && id.slice(2, 4) === x && +id.slice(5) <= 3) ? 3 : 0;
+    return [1, 2, 3].flatMap(i => pick.map(x => `J-${x}-${i + from(x)}`));
   }
 
   /* ---------- P00: the tie-breaker, one card for each of the 8 majors that lead so far ---------- */
@@ -145,10 +147,12 @@
     if (answers.P00 && order.includes('P00')) { const m = finalMajors(order, answers)[optIdx(answers.P00)]; if (m) M[m] = (M[m] || 0) + 3; }
     const mx = o => Math.max(1e-9, ...Object.values(o), 0);
     const rM = mx(R), bM = mx(b), mM = mx(M);
-    const majors = {};
-    Object.entries(F.majorBidang).forEach(([m, x]) => { majors[m] = 100 * (0.25 * (R[x[0]] || 0) / rM + 0.35 * (b[x] || 0) / bM + 0.40 * (M[m] || 0) / mM); });
+    /* a major added in v122 competes only when its bidang was asked with the second set, so earlier results never move */
+    const asked = x => order.some(id => id[0] === 'J' && id.slice(2, 4) === x && +id.slice(5) > 3 && answers[id]);
+    const majors = {}, later = {};
+    Object.entries(F.majorBidang).forEach(([m, x]) => { (F.later && F.later[m] && !asked(x) ? later : majors)[m] = 100 * (0.25 * (R[x[0]] || 0) / rM + 0.35 * (b[x] || 0) / bM + 0.40 * (M[m] || 0) / mM); });
     const rank = ranked(R);
-    return { majors, bidang: F.majorBidang, rumpun2: ch ? (ch.s || rank.find(r => r !== ch.p)) : rank[1], chosen: ch, shares: sh, bidangScores: b };
+    return { majors, later, bidang: F.majorBidang, rumpun2: ch ? (ch.s || rank.find(r => r !== ch.p)) : rank[1], chosen: ch, shares: sh, bidangScores: b };
   };
 
   /* ---------- careers (v2): a job where several of the student's best majors meet ---------- */
@@ -160,8 +164,9 @@
     const recs = [cp.primaryFit, cp.alternativePathway, cp.exploratoryPathway].map(x => x && x.majorId).filter(Boolean);
     const homeB = {}; Object.entries(K.byB).forEach(([b, ids]) => ids.forEach(id => { (homeB[id] = homeB[id] || []).push(b); }));
     const S = id => fi.majors[id] || 0;
-    const scored = Object.values(K.c).map(c => {
-      const ms = c.majors.filter(m => cat[m]).sort((a, b) => S(b) - S(a));
+    const has = m => cat[m] && m in fi.majors;
+    const scored = Object.values(K.c).filter(c => !c.addedLater || c.majors.some(m => F.later[m] && has(m))).map(c => {
+      const ms = c.majors.filter(has).sort((a, b) => S(b) - S(a));
       const top = ms.slice(0, 3).map(S); const base = top.reduce((a, v) => a + v, 0) / Math.max(1, top.length);
       const lift = recs.reduce((a, m, i) => a + (ms.includes(m) ? [12, 7, 5][i] : 0), 0);
       return { c, ms, s: base + lift };

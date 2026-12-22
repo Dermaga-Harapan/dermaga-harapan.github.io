@@ -32,7 +32,7 @@ import {
    A funnel result also passes a score per major (0-100) and the bidang/rumpun of every major. */
 let FUNNEL_CHAPTER: any = null;
 export function setFunnelBank(chapter: any) { FUNNEL_CHAPTER = chapter; }
-export interface FunnelInput { majors: Record<string, number>; bidang: Record<string, string>; rumpun2?: string | null; }
+export interface FunnelInput { majors: Record<string, number>; later?: Record<string, number>; bidang: Record<string, string>; rumpun2?: string | null; }
 
 export function calculateAssessmentResult(
   profile: UserProfile,
@@ -469,7 +469,7 @@ export function calculateAssessmentResult(
     });
   });
 
-  const rankedIndonesianMajors: CuratedPathwayItem[] = INDONESIAN_MAJORS_CATALOG.map((m) => {
+  const allRankedMajors: CuratedPathwayItem[] = INDONESIAN_MAJORS_CATALOG.map((m) => {
     // 1) Primary Competency Alignment (focusing on student's leading strength in this major)
     const primaryScores = m.primaryCompetencies.map((cid) => scores[cid]?.normalizedScore || 0);
     const sortedPrim = [...primaryScores].sort((a, b) => b - a);
@@ -581,7 +581,7 @@ export function calculateAssessmentResult(
     const baseWeightedFit = (primaryFitScore * 0.60) + (secondaryFitScore * 0.25) + (domainDimensionScore * 0.15);
     const profileMatch = baseWeightedFit + probingSynergy + tagSynergy + literatureSynergy + clusterSignalSynergy;
     /* v2: 60% from the funnel (what the student picked in the rumpun → bidang → jurusan tree), 40% from the profile */
-    const rawMatch = funnel ? (funnel.majors[m.id] || 0) * 0.6 + Math.min(98, Math.max(35, profileMatch)) * 0.4 : profileMatch;
+    const rawMatch = funnel ? (funnel.majors[m.id] ?? funnel.later?.[m.id] ?? 0) * 0.6 + Math.min(98, Math.max(35, profileMatch)) * 0.4 : profileMatch;
     const calculatedMatchScore = Math.min(98, Math.max(35, Math.round(rawMatch)));
 
     // Generate contextual reason tied to user answers
@@ -657,6 +657,11 @@ export function calculateAssessmentResult(
       reflectiveDisclaimer_en
     };
   }).sort((a, b) => (b.matchScoreExact - a.matchScoreExact) || (b.matchScore - a.matchScore));
+  /* majors added in v122 are recommended only when the run asked the questions that mention them, so earlier results stay as they were;
+     otherwise they are only listed in the catalogue (laterMajorMatches) */
+  const heldBack = new Set(INDONESIAN_MAJORS_CATALOG.filter((m) => m.addedLater && !(funnel && m.id in funnel.majors)).map((m) => m.id));
+  const rankedIndonesianMajors = allRankedMajors.filter((m) => !heldBack.has(m.majorId || ''));
+  const laterMajorMatches = allRankedMajors.filter((m) => heldBack.has(m.majorId || ''));
 
   // 1) Primary Fit: Highest score overall
   const primaryMajorRaw = rankedIndonesianMajors[0];
@@ -1050,6 +1055,7 @@ export function calculateAssessmentResult(
     careerPathways: sortedCareers,
     curatedPathways,
     allIndonesianMajorMatches: rankedIndonesianMajors,
+    laterMajorMatches,
     recommendedSaintek,
     recommendedSoshum,
     recommendedInterdisciplinary,

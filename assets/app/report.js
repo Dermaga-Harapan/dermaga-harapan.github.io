@@ -393,6 +393,8 @@
   const affinity = a => a === 'high' ? [L('Selaras Kuat', 'Strong Alignment'), 'leaf'] : a === 'moderate' ? [L('Bisa Dijembatani', 'Good Bridge Available'), 'sun'] : [L('Butuh Penyesuaian Bertahap', 'New Exploration Stretch'), 'coral'];
   let TARGETS = null; const targets = () => TARGETS || (TARGETS = E.getAllTargetChoiceOptions());
   const SHORT = { alam_matematika: ['MIPA & Sains', 'Math & Science'], komputer_ti: ['Komputer & TI', 'Computer & IT'], teknik_rekayasa: ['Teknik', 'Engineering'], kesehatan_kedokteran: ['Kesehatan', 'Health & Med'], pertanian_hayati: ['Pertanian', 'Agri & Bio'], lingkungan_kebumian: ['Lingkungan', 'Earth & Env'], sosial_politik: ['Sosial & Politik', 'Social & Policy'], psikologi_perilaku: ['Psikologi', 'Psychology'], ekonomi_bisnis: ['Bisnis & Eko', 'Business & Econ'], hukum_tatakelola: ['Hukum & Tata', 'Law & Gov'], pendidikan_keguruan: ['Pendidikan', 'Education'], bahasa_sastra: ['Bahasa & Sastra', 'Language & Lit'], seni_kreatif: ['Seni & Desain', 'Arts & Creative'] };
+  /* every major, with the ones this run did not ask about (added in v122) */
+  const catAll = () => [...(P.allIndonesianMajorMatches || []), ...(P.laterMajorMatches || [])];
   /* the cluster score, as the app's DisciplineClusterRadarChart computes it */
   const clusters = () => E.DISCIPLINE_CLUSTERS.filter(c => c.id !== 'all').map(c => {
     const top3 = (P.allIndonesianMajorMatches || []).filter(m => m.disciplineCluster === c.name || m.disciplineCluster_en === c.name_en).sort((a, b) => ((b.matchScoreExact || b.matchScore) - (a.matchScoreExact || a.matchScore))).slice(0, 3);
@@ -493,7 +495,7 @@
       ${pickHtml()}
       ${sub(L('Kelompok Jurusan', 'Groups of majors'), 'layout-grid', 'coral')}
       <div class="grid3">${[['Saintek', P.recommendedSaintek, 'sky'], ['Soshum', P.recommendedSoshum, 'coral'], [L('Interdisipliner', 'Interdisciplinary'), P.recommendedInterdisciplinary, 'leaf']].map(([h, arr, col]) => `<div class="pcard pcard--${col}"><h4>${esc(h)}</h4><ol class="mlist">${(arr || []).map(m => `<li><span>${esc(X(m, 'name'))}</span><b class="mono">${m.matchScore}%</b></li>`).join('')}</ol></div>`).join('')}</div>
-      <div class="dlcard"><span class="dlcard__ic">${icon('search')}</span><div><h4>${L('Katalog Eksplorasi', 'Exploration catalogue')}</h4><p class="muted">${L(`Semua ${(P.allIndonesianMajorMatches || []).length} jurusan dengan persentase kecocokanmu, 6 rumpun terkuatmu, dan filter 13 rumpun keilmuan.`, `All ${(P.allIndonesianMajorMatches || []).length} majors with your match percentage, your 6 strongest fields and a filter for all 13.`)}</p></div><button class="btn btn--primary" type="button" data-catalog>${L('Buka katalog', 'Open the catalogue')}</button></div>`;
+      <div class="dlcard"><span class="dlcard__ic">${icon('search')}</span><div><h4>${L('Katalog Eksplorasi', 'Exploration catalogue')}</h4><p class="muted">${L(`Semua ${catAll().length} jurusan dengan persentase kecocokanmu, 6 rumpun terkuatmu, dan filter 13 rumpun keilmuan.`, `All ${catAll().length} majors with your match percentage, your 6 strongest fields and a filter for all 13.`)}</p></div><button class="btn btn--primary" type="button" data-catalog>${L('Buka katalog', 'Open the catalogue')}</button></div>`;
   }
 
   /* card 5: SWOT, what we notice, growth, the three experiments, the talk card */
@@ -620,7 +622,7 @@
   function catalog() {
     let dlg = document.getElementById('catalog-dlg');
     if (!dlg) { dlg = document.createElement('dialog'); dlg.id = 'catalog-dlg'; dlg.className = 'dlg dlg--wide dlg--catalog'; dlg.setAttribute('aria-labelledby', 'cat-h'); document.body.appendChild(dlg); }
-    const all = P.allIndonesianMajorMatches || []; const cls = clusters(); const top6 = [...cls].sort((a, b) => b.exact - a.exact).slice(0, 6);
+    const all = catAll(); const cls = clusters(); const top6 = [...cls].sort((a, b) => b.exact - a.exact).slice(0, 6);
     /* a field opened from the radar that is not in the top 6 still gets its own chip, so the filter stays visible */
     const extra = catFilter !== 'all' && !top6.some(c => c.id === catFilter) ? cls.find(c => c.id === catFilter) : null;
     const chips = extra ? [...top6, extra] : top6;

@@ -10,7 +10,7 @@
   "T4": "Proses, Material, Energi & Tambang",
   "K1": "Kedokteran (manusia, gigi, hewan)",
   "K2": "Perawatan, Terapi & Gerak Tubuh",
-  "K3": "Obat & Gizi",
+  "K3": "Obat, Gizi & Pemeriksaan Medis",
   "K4": "Kesehatan Masyarakat & Manajemen Kesehatan",
   "P1": "Tanaman & Hutan",
   "P2": "Ternak & Perikanan",
@@ -197,6 +197,14 @@
   "art_tata_busana": "A5",
   "vokasi_batik_fashion": "A5",
   "art_tata_rias": "A5",
-  "art_tata_boga": "A5"
+  "art_tata_boga": "A5",
+  "soshum_administrasi_keuangan_publik": "E3",
+  "mipa_sains_data": "S1",
+  "comp_keamanan_siber": "T1",
+  "eng_teknik_otomotif": "T3",
+  "econ_logistik": "E2",
+  "voc_radiologi": "K3",
+  "voc_teknologi_lab_medis": "K3",
+  "art_seni_teater": "A2"
  }
 }

@@ -505,6 +505,7 @@ export interface AssessmentResult {
   careerPathways?: CareerRecommendation[];
   curatedPathways?: CuratedPathwayRecommendations;
   allIndonesianMajorMatches?: CuratedPathwayItem[];
+  laterMajorMatches?: CuratedPathwayItem[];
   recommendedSaintek: SpecificMajorResult[];
   recommendedSoshum: SpecificMajorResult[];
   recommendedInterdisciplinary: SpecificMajorResult[];
