@@ -278,7 +278,7 @@
     }).join('');
     return `<section class="voyage" aria-label="${L('Perjalanan', 'Voyage')}">
       <div class="voyage__top">
-        <p class="voyage__count"><span class="voyage__tag">${L('Rute pelayaran', 'Voyage route')}</span><b>${L(`Soal ${pos}`, `Question ${pos}`)}</b> · ${left > 0 ? L(`paling banyak ${left} lagi`, `at most ${left} to go`) : L('soal terakhir', 'last question')}</p>
+        <p class="voyage__count"><span class="voyage__tag">${L('Rute pelayaran', 'Voyage route')}</span><b>${L(`Soal ${pos}`, `Question ${pos}`)}</b> · ${left > 0 ? (run.bank === 'v2' ? L(`${left} lagi`, `${left} to go`) : L(`paling banyak ${left} lagi`, `at most ${left} to go`)) : L('soal terakhir', 'last question')}</p>
         <p class="voyage__lamps"><span class="voyage__bulb" aria-hidden="true"></span>${L(`${answered} dari ${DH.MAX} lampu menyala`, `${answered} of ${DH.MAX} lamps lit`)}</p>
       </div>
       ${useMap ? '<div class="voyage__sea voyage__sea--map" data-map></div>' : `<div class="voyage__sea"><ol class="lamps" aria-hidden="true">${lamps}</ol><span class="voyage__ship" style="--p:${(pos - 0.5) / DH.MAX}" aria-hidden="true">${SHIP}</span></div>`}
@@ -424,6 +424,8 @@
     const r = DH.run(); if (!r || !r.order) return; const qid = r.order[r.idx];
     if (r.answers[qid] && r.answers[qid] !== k && r.idx < r.order.length - 1) {
       r.order = r.order.slice(0, r.idx + 1);
+      /* the cards of these two are built from the earlier answers, so an old letter would now mean another card */
+      ['C00', 'P00'].forEach(id => { if (!r.order.includes(id)) delete r.answers[id]; });
       info = L('Pertanyaan adaptif lanjutan akan disesuaikan berdasarkan pilihan terbarumu.', 'The adaptive questions ahead will follow your latest choice.');
     }
     const fresh = !r.answers[qid];

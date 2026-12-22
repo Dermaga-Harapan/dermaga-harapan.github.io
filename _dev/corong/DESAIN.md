@@ -4,16 +4,18 @@ Pegangan untuk menulis dan memasang bank soal v2 Dermaga Harapan. Bank v1 (30 so
 
 Riset dasarnya: `reports/Bank soal corong rumpun jurusan.md` dan catatan di `research_notes/Bank soal corong rumpun jurusan/`.
 
-## 1. Alur seorang siswa (22–30 soal)
+## 1. Alur seorang siswa (selalu 30 soal, sejak v121)
 
 | Tahap | Lingkaran | Soal | Isi kartu |
 |---|---|---|---|
-| 1 | Besar | 12 soal, sama untuk semua: q01–q05 dan q10 dari v1, ditambah 6 soal pengarah baru B01–B06 | Setiap kartu B01–B06 mewakili satu dari 8 rumpun |
-| — | Konfirmasi | 1 layar, bukan soal | "Sepertinya kamu condong ke X dan Y. Benar?" Siswa bisa mengiyakan atau memilih rumpun lain (1–2) |
-| 2 | Tengah | 6 soal rumpun utama; jika dua rumpun bersaing, 4 soal rumpun utama dan 3 soal rumpun kedua | Kartu mewakili bidang di dalam rumpun itu; 1–2 kartu adalah "jendela samping" ke rumpun lain |
-| 3 | Kecil | 2 soal untuk tiap bidang teratas (2–3 bidang), jadi 4–6 soal | Kartu mewakili jurusan di dalam bidang itu |
+| 1 | Besar | 12 soal, sama untuk semua: q01–q05 dan q10 dari v1, ditambah B01–B06; lalu C00, siswa memilih rumpun | Setiap kartu mewakili satu dari 8 rumpun |
+| 2 | Tengah | 7 soal rumpun utama; jika dua rumpun bersaing, 4 + 3 | Kartu mewakili bidang; 1–2 kartu adalah "jendela samping" ke rumpun lain |
+| 3 | Kecil | 3 soal untuk tiap 3 bidang teratas = 9 soal, bergiliran | Kartu mewakili jurusan di dalam bidang itu |
+| — | Penentu | P00, 1 soal | Satu kartu kegiatan untuk masing-masing dari 8 jurusan terkuat, urutan acak, tanpa nama jurusan |
 
-Berhenti paling cepat di soal 22, paling lambat di soal 30. Kalau jendela samping menang 3 kali dari 6 soal tahap 2, mesin menawarkan pindah rumpun.
+Hasil yang disimpan sebelum v121 berisi 22–26 soal dan tetap dibaca dengan nilai yang sama.
+
+Tautan hasil menyimpan nomor soal menurut urutannya di bank (C00 = 099, P00 = 098). Karena itu soal baru hanya boleh ditambahkan di AKHIR bank (`bank/tambahan.json`), tidak pernah disisipkan.
 
 ## 2. Pohon (8 rumpun, 35 bidang, 161 jurusan katalog)
 
@@ -30,13 +32,15 @@ Diambil dari `research_notes/Bank soal corong rumpun jurusan/taksonomi_rumpun.md
 
 Daftar id jurusan per bidang ada di catatan taksonomi. Semua id jurusan harus persis sama dengan id di `_dev/app-source/src/data/indonesianMajorsCatalog.ts`.
 
-## 3. Jumlah soal baru (124)
+## 3. Jumlah soal bank v2 (167)
 
 | Jenis | Kode | Jumlah |
 |---|---|---|
 | Pengarah (tahap 1) | B01–B06 | 6 |
-| Tengah (tahap 2) | M-S-1 … M-A-6 (6 per rumpun) | 48 |
-| Kecil (tahap 3) | J-S1-1, J-S1-2 … (2 per bidang) | 70 |
+| Tengah (tahap 2) | M-S-1 … M-A-7 (7 per rumpun) | 56 |
+| Kecil (tahap 3) | J-S1-1 … J-A5-3 (3 per bidang) | 105 |
+
+43 soal terakhir (M-x-7 dan J-xx-3) dan 161 kartu penentu ditulis di `tulis/*.txt`; `node _dev/corong/tulis.cjs` mengubahnya menjadi `bank/tambahan.json` dan `penentu.json`, lalu `build-bank.cjs` memasangnya.
 
 ## 4. Ciri khas soal Dermaga Harapan (wajib)
 

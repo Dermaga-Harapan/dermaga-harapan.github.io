@@ -10,6 +10,8 @@ const B = f => JSON.parse(fs.readFileSync(path.join(__dirname, 'bank', f + '.jso
 const RUMPUN = ['S', 'T', 'K', 'P', 'E', 'H', 'D', 'A'];
 const router = B('router'), v1map = B('router_v1map');
 const byR = Object.fromEntries(RUMPUN.map(r => [r, B(r)]));
+/* the 43 questions that bring every run to 30 (tulis.cjs). Kept at the end: a result link stores a question's number, so the first 124 must not move */
+const extra = B('tambahan'), PEN = JSON.parse(fs.readFileSync(path.join(__dirname, 'penentu.json'), 'utf8'));
 
 /* the tree: which bidang every catalog major lives in (taksonomi note, section "Tree") */
 /* _dev/corong/pohon.json holds it; it is rebuilt from the research note when that note is present */
@@ -39,7 +41,7 @@ const chapters = [
   { n: 8, title: { id: 'JURUSAN MANA YANG PALING PAS?', en: 'WHICH MAJOR FITS BEST?' }, sub: { id: 'Mengerucut ke Jurusan', en: 'Narrowing to a major' }, desc: { id: 'Soal terakhir membandingkan jurusan-jurusan di bidang teratasmu.', en: 'The last questions compare the majors in your top areas.' } }
 ];
 
-const all = [...router, ...RUMPUN.flatMap(r => byR[r])];
+const all = [...router, ...RUMPUN.flatMap(r => byR[r]), ...extra];
 const ids = new Set(); all.forEach(q => { if (ids.has(q.id)) { console.error('duplicate id', q.id); process.exit(1); } ids.add(q.id); });
 const artDir = path.join(ROOT, 'assets/art/q');
 const FALLBACK_ART = { router: 'q01', S: 'q28', T: 'q24', K: 'q08', P: 'q21', E: 'q05', H: 'q27', D: 'q17', A: 'q23' };
@@ -55,11 +57,19 @@ all.forEach((q, i) => {
     options: q.opts.map((o, j) => ({ id: `${q.id}_opt${j}`, label: o.full.id, label_en: o.full.en, weights: o.w, tags: [] })) });
 });
 ['microscope', 'cog', 'stethoscope', 'sprout', 'chart-line', 'scale', 'graduation-cap', 'palette'].forEach(n => icons.add(n)); /* the C00 cards (corong.js) */
+/* the tie-breaker (P00, corong.js): one card per major; its meaning and example come from that major's own cards, the third question first */
+const pen = {}, small = all.filter(q => q.stage === 'small').sort((a, b) => b.id.slice(-1) - a.id.slice(-1));
+for (const m of Object.keys(majorBidang)) {
+  if (!PEN[m]) { console.error('no tie-breaker card for', m); process.exit(1); }
+  const own = small.flatMap(q => q.opts).filter(o => (o.to.majors || {})[m]).sort((a, b) => b.to.majors[m] - a.to.majors[m])[0];
+  if (!own) { console.error('no question card for', m); process.exit(1); }
+  pen[m] = { t: PEN[m].t, full: PEN[m].full, icon: PEN[m].icon, mean: own.mean, ex: own.ex }; icons.add(PEN[m].icon);
+}
 const svg = {};
 for (const n of icons) { const f = path.join(ICONS, n + '.svg'); if (!fs.existsSync(f)) { console.error('missing icon', n); process.exit(1); }
   svg[n] = fs.readFileSync(f, 'utf8').replace(/<!--[\s\S]*?-->/g, '').replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/\s*\n\s*/g, '').trim(); }
 
-const funnel = { v1map, to, majorBidang, rumpun: RUMPUN,
+const funnel = { pen, v1map, to, majorBidang, rumpun: RUMPUN,
   rname: Object.fromEntries(RUMPUN.map(r => { const [id, en] = RNAME[r].split('|'); return [r, { id, en }]; })),
   bname: Object.fromEntries(Object.keys(bidangName).map(b => [b, { id: bidangName[b], en: BNAME_EN[b] || bidangName[b] }])) };
 /* careers: many majors meet in one job (_dev/corong/karier.json); majors named from the catalog */

@@ -384,11 +384,11 @@ body = f'''<main id="top" class="about">
     <div class="wrap aclose__wrap">
       {slate('11', 'Kapal Siap Berangkat', 'The ship is ready')}
       {h('h2', 'Siap Mengenali Kompas Potensi Dirimu?', 'Ready to Uncover Your Compass?', ' id="b10-h" data-rise')}
-      {p(cta.group(1).replace('30 pertanyaan', 'sekitar 25 pertanyaan').replace('30-question interactive simulator', 'interactive simulator of about 25 questions'), cta.group(2).replace('30 pertanyaan', 'sekitar 25 pertanyaan').replace('30-question interactive simulator', 'interactive simulator of about 25 questions'), 'aclose__p')}
+      {p(cta.group(1), cta.group(2), 'aclose__p')}
       <a class="btn btn--primary aclose__btn" href="index.html#mulai" data-rise><span data-en="Start Exploring Now">Mulai Eksplorasi Sekarang</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
   </section>
 </main>'''
 page('tentang.html', 'Tentang Dermaga Harapan: misi, riset PISA, dan perlindungan data', 'About Dermaga Harapan: mission, PISA research and data protection',
      'Misi Dermaga Harapan, data PISA 2025, akar keresahan pendiri, positioning platform, komitmen GEDSI, dan prinsip perlindungan data.',
-     body, '<script src="assets/app/cinema.js?v=120"></script>', current='tentang.html')
+     body, '<script src="assets/app/cinema.js?v=121"></script>', current='tentang.html')

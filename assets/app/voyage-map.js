@@ -207,14 +207,13 @@
   function stateOf(order, answers, curPos) {
     let total = TOTAL0, isles = ISLES0;
     const c = order.indexOf('C00');
-    if (c >= 0) {
-      /* v2: the islands sit where the stages change. A live run asks the funnel (its plan may still grow);
-         a finished one reads them off its own order: after the rumpun choice, after the last middle question, at the end. */
-      const r = window.DH && DH.run && DH.run();
-      if (r && DH.isles && r.order && r.order.length === order.length && r.order[0] === order[0]) { isles = DH.isles(); total = DH.MAX; }
-      else { let m = c; order.forEach((id, i) => { if (/^M-/.test(id)) m = i; }); total = order.length; isles = [c + 1, m + 1, total]; }
-      if (total < order.length) total = order.length;
-    }
+    /* v2: the islands sit where the stages change. A live run asks the funnel from its first question on (its plan may still grow);
+       a finished one reads them off its own order: after the rumpun choice, after the last middle question, at the end. */
+    const r = window.DH && DH.run && DH.run();
+    const live = r && r.bank === 'v2' && DH.isles && r.order && r.order.length === order.length && r.order[0] === order[0];
+    if (live) { isles = DH.isles(); total = DH.MAX; }
+    else if (c >= 0) { let m = c; order.forEach((id, i) => { if (/^M-/.test(id)) m = i; }); total = order.length; isles = [c + 1, m + 1, total]; }
+    if ((live || c >= 0) && total < order.length) total = order.length;
     const chs = order.slice(0, total).map(id => answers[id] && window.DH ? DH.q(id).ch : null);
     const lit = order.filter(id => answers[id]).length;
     return { chs, lit, cur: curPos || 0, target: Math.min(total, lit), total, isles };

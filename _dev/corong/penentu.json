@@ -1,0 +1,1773 @@
+{
+ "mipa_matematika": {
+  "t": {
+   "id": "Membuktikan pola angka",
+   "en": "Proving number patterns"
+  },
+  "full": {
+   "id": "Memecahkan teka-teki angka dan bentuk sampai yakin jawabannya selalu benar",
+   "en": "Solve puzzles of numbers and shapes until you are sure the answer always holds"
+  },
+  "icon": "sigma"
+ },
+ "mipa_statistika": {
+  "t": {
+   "id": "Membaca cerita di balik data",
+   "en": "Reading the story in data"
+  },
+  "full": {
+   "id": "Mengumpulkan catatan dari banyak orang lalu menemukan pola yang tidak terlihat sekilas",
+   "en": "Gather records from many people and find patterns you cannot see at a glance"
+  },
+  "icon": "chart-column"
+ },
+ "mipa_aktuaria": {
+  "t": {
+   "id": "Menghitung hal tak terduga",
+   "en": "Pricing the unexpected"
+  },
+  "full": {
+   "id": "Menghitung seberapa mungkin musibah terjadi dan berapa dana yang perlu disiapkan",
+   "en": "Work out how likely bad luck is and how much money to keep ready"
+  },
+  "icon": "umbrella"
+ },
+ "mipa_fisika": {
+  "t": {
+   "id": "Mengungkap aturan gerak",
+   "en": "Uncovering rules of motion"
+  },
+  "full": {
+   "id": "Menguji gerak, cahaya, dan bunyi untuk menemukan aturan alam di baliknya",
+   "en": "Test motion, light and sound to find the rules of nature behind them"
+  },
+  "icon": "atom"
+ },
+ "mipa_kimia": {
+  "t": {
+   "id": "Mencampur dan mengubah zat",
+   "en": "Mixing and changing matter"
+  },
+  "full": {
+   "id": "Mencampur bahan dan mencari tahu kenapa warna, bau, atau bentuknya berubah",
+   "en": "Mix materials and find out why their colour, smell or form changes"
+  },
+  "icon": "flask-conical"
+ },
+ "mipa_astronomi": {
+  "t": {
+   "id": "Menjelajahi langit malam",
+   "en": "Exploring the night sky"
+  },
+  "full": {
+   "id": "Mengamati bintang dan planet lalu menghitung jarak serta geraknya",
+   "en": "Watch stars and planets, then work out how far they are and how they move"
+  },
+  "icon": "telescope"
+ },
+ "mipa_biologi": {
+  "t": {
+   "id": "Mengamati makhluk hidup",
+   "en": "Observing living things"
+  },
+  "full": {
+   "id": "Mempelajari bagaimana hewan, tumbuhan, dan makhluk kecil hidup dan saling bergantung",
+   "en": "Study how animals, plants and tiny creatures live and depend on each other"
+  },
+  "icon": "microscope"
+ },
+ "agr_bioteknologi": {
+  "t": {
+   "id": "Mengajak kuman baik bekerja",
+   "en": "Putting good germs to work"
+  },
+  "full": {
+   "id": "Memakai makhluk hidup sangat kecil untuk membuat obat, pangan, atau bahan baru",
+   "en": "Use very tiny living things to make medicine, food or new materials"
+  },
+  "icon": "test-tube"
+ },
+ "mipa_meteorologi": {
+  "t": {
+   "id": "Menebak cuaca esok hari",
+   "en": "Forecasting tomorrow"
+  },
+  "full": {
+   "id": "Membaca awan, angin, dan hujan untuk memberi tahu orang cuaca yang akan datang",
+   "en": "Read clouds, wind and rain to tell people what weather is coming"
+  },
+  "icon": "cloud-sun"
+ },
+ "mipa_geofisika": {
+  "t": {
+   "id": "Mengintip isi bumi",
+   "en": "Peering inside the earth"
+  },
+  "full": {
+   "id": "Memakai getaran dan alat ukur untuk mengetahui apa yang ada jauh di bawah tanah",
+   "en": "Use tremors and instruments to learn what lies deep underground"
+  },
+  "icon": "activity"
+ },
+ "mipa_geologi": {
+  "t": {
+   "id": "Membaca cerita batu",
+   "en": "Reading the rocks' story"
+  },
+  "full": {
+   "id": "Mengumpulkan batu dan meneliti lapisan tanah untuk mengetahui sejarah bumi",
+   "en": "Collect rocks and study layers of soil to learn the earth's history"
+  },
+  "icon": "gem"
+ },
+ "agr_ilmu_kelautan": {
+  "t": {
+   "id": "Menyelidiki laut",
+   "en": "Investigating the sea"
+  },
+  "full": {
+   "id": "Meneliti ombak, karang, dan kehidupan laut supaya laut tetap terjaga",
+   "en": "Study waves, coral and sea life so the ocean stays protected"
+  },
+  "icon": "waves"
+ },
+ "soshum_geografi": {
+  "t": {
+   "id": "Menghubungkan tempat dan orang",
+   "en": "Linking places and people"
+  },
+  "full": {
+   "id": "Memetakan kenapa orang tinggal, bekerja, dan berpindah di suatu tempat",
+   "en": "Map why people live, work and move in a certain place"
+  },
+  "icon": "map"
+ },
+ "eng_teknik_informatika": {
+  "t": {
+   "id": "Membangun aplikasi",
+   "en": "Building apps"
+  },
+  "full": {
+   "id": "Membuat aplikasi yang dipakai banyak orang, dari ide sampai berjalan lancar",
+   "en": "Make apps many people use, from idea to running smoothly"
+  },
+  "icon": "smartphone"
+ },
+ "comp_ilmu_komputer": {
+  "t": {
+   "id": "Mencari cara pikir komputer",
+   "en": "Teaching computers to think"
+  },
+  "full": {
+   "id": "Menemukan langkah paling cerdik supaya komputer bisa memecahkan masalah sulit",
+   "en": "Find the cleverest steps so a computer can solve hard problems"
+  },
+  "icon": "brain-circuit"
+ },
+ "comp_teknologi_informasi": {
+  "t": {
+   "id": "Menjaga sambungan tetap hidup",
+   "en": "Keeping connections alive"
+  },
+  "full": {
+   "id": "Mengurus jaringan, perangkat, dan keamanan data supaya semua orang bisa bekerja",
+   "en": "Look after networks, devices and data safety so everyone can work"
+  },
+  "icon": "wifi"
+ },
+ "comp_sistem_informasi": {
+  "t": {
+   "id": "Merapikan kerja lewat sistem",
+   "en": "Tidying work with systems"
+  },
+  "full": {
+   "id": "Memahami cara kerja sebuah kantor lalu merancang sistem yang memudahkannya",
+   "en": "Understand how an office works, then design a system that makes it easier"
+  },
+  "icon": "workflow"
+ },
+ "comp_teknik_komputer": {
+  "t": {
+   "id": "Merakit alat pintar",
+   "en": "Building smart devices"
+  },
+  "full": {
+   "id": "Merakit alat elektronik lalu memberinya perintah supaya bisa bekerja sendiri",
+   "en": "Assemble electronic devices, then program them to work by themselves"
+  },
+  "icon": "drone"
+ },
+ "eng_teknik_sipil": {
+  "t": {
+   "id": "Membangun jembatan dan jalan",
+   "en": "Building bridges and roads"
+  },
+  "full": {
+   "id": "Menghitung kekuatan jembatan, jalan, dan dermaga supaya aman dipakai puluhan tahun",
+   "en": "Work out the strength of bridges, roads and piers so they stay safe for decades"
+  },
+  "icon": "construction"
+ },
+ "eng_teknik_bangunan": {
+  "t": {
+   "id": "Mengawal gedung sampai berdiri",
+   "en": "Seeing a building through"
+  },
+  "full": {
+   "id": "Mengatur bahan, tukang, dan jadwal di lapangan sampai gedung selesai dengan benar",
+   "en": "Organise materials, workers and schedules on site until a building is done right"
+  },
+  "icon": "hammer"
+ },
+ "arch_teknik_pengairan": {
+  "t": {
+   "id": "Mengatur jalan air",
+   "en": "Guiding the water"
+  },
+  "full": {
+   "id": "Merancang bendungan dan saluran supaya sawah terairi dan kampung tidak banjir",
+   "en": "Design dams and channels so fields are watered and villages stay dry"
+  },
+  "icon": "droplets"
+ },
+ "eng_teknik_geodesi": {
+  "t": {
+   "id": "Mengukur dan memetakan bumi",
+   "en": "Measuring and mapping land"
+  },
+  "full": {
+   "id": "Memakai alat ukur, drone, dan satelit untuk membuat peta yang sangat tepat",
+   "en": "Use instruments, drones and satellites to make very precise maps"
+  },
+  "icon": "map-pinned"
+ },
+ "eng_teknik_lingkungan": {
+  "t": {
+   "id": "Membersihkan air dan udara",
+   "en": "Cleaning water and air"
+  },
+  "full": {
+   "id": "Merancang alat dan cara supaya limbah tidak lagi mengotori tempat tinggal orang",
+   "en": "Design tools and ways so waste no longer pollutes where people live"
+  },
+  "icon": "recycle"
+ },
+ "arch_arsitektur": {
+  "t": {
+   "id": "Merancang bangunan indah",
+   "en": "Designing lovely buildings"
+  },
+  "full": {
+   "id": "Menggambar rumah dan gedung yang nyaman, indah, dan cocok dengan sekitarnya",
+   "en": "Draw homes and buildings that are comfortable, beautiful and fit their place"
+  },
+  "icon": "house"
+ },
+ "arch_pwk": {
+  "t": {
+   "id": "Menata kota masa depan",
+   "en": "Planning future cities"
+  },
+  "full": {
+   "id": "Menentukan letak rumah, taman, dan jalan supaya sebuah kota enak ditinggali",
+   "en": "Decide where homes, parks and roads go so a city is good to live in"
+  },
+  "icon": "building-2"
+ },
+ "arch_arsitektur_interior": {
+  "t": {
+   "id": "Menyempurnakan isi bangunan",
+   "en": "Perfecting a building's inside"
+  },
+  "full": {
+   "id": "Merancang ruang dalam yang menyatu dengan dinding, cahaya, dan bentuk bangunannya",
+   "en": "Design inner spaces that belong with the walls, light and shape of the building"
+  },
+  "icon": "lamp-ceiling"
+ },
+ "eng_teknik_elektro": {
+  "t": {
+   "id": "Merancang rangkaian pintar",
+   "en": "Designing clever circuits"
+  },
+  "full": {
+   "id": "Membuat rangkaian yang mengirim sinyal, mengolah suara, atau menggerakkan alat",
+   "en": "Make circuits that send signals, process sound or drive machines"
+  },
+  "icon": "cpu"
+ },
+ "eng_teknik_listrik": {
+  "t": {
+   "id": "Mengalirkan listrik ke rumah",
+   "en": "Bringing power to homes"
+  },
+  "full": {
+   "id": "Mengatur pembangkit dan jaringan supaya listrik sampai ke setiap rumah",
+   "en": "Run power stations and lines so electricity reaches every home"
+  },
+  "icon": "zap"
+ },
+ "eng_teknik_mesin": {
+  "t": {
+   "id": "Menciptakan mesin",
+   "en": "Creating machines"
+  },
+  "full": {
+   "id": "Merancang mesin dan kendaraan yang bergerak kuat, hemat, dan awet",
+   "en": "Design machines and vehicles that run strong, lean and long"
+  },
+  "icon": "cog"
+ },
+ "eng_teknik_industri": {
+  "t": {
+   "id": "Memperlancar kerja pabrik",
+   "en": "Smoothing out a factory"
+  },
+  "full": {
+   "id": "Mengatur orang, mesin, dan bahan supaya barang jadi lebih cepat tanpa terbuang",
+   "en": "Arrange people, machines and materials so goods are made faster with no waste"
+  },
+  "icon": "factory"
+ },
+ "eng_teknik_dirgantara": {
+  "t": {
+   "id": "Membuat benda terbang",
+   "en": "Making things fly"
+  },
+  "full": {
+   "id": "Merancang pesawat, drone, atau roket yang terbang stabil dan aman",
+   "en": "Design planes, drones or rockets that fly steadily and safely"
+  },
+  "icon": "plane"
+ },
+ "eng_teknik_perkapalan": {
+  "t": {
+   "id": "Merancang kapal",
+   "en": "Designing ships"
+  },
+  "full": {
+   "id": "Merancang kapal yang seimbang, kuat, dan sanggup mengarungi ombak",
+   "en": "Design ships that are balanced, strong and able to ride the waves"
+  },
+  "icon": "ship"
+ },
+ "eng_teknik_biomedis": {
+  "t": {
+   "id": "Membuat alat penolong pasien",
+   "en": "Tools that help patients"
+  },
+  "full": {
+   "id": "Merancang alat yang membantu orang bernapas, berjalan, atau diperiksa",
+   "en": "Design devices that help people breathe, walk or be examined"
+  },
+  "icon": "heart-pulse"
+ },
+ "eng_keselamatan_kebakaran": {
+  "t": {
+   "id": "Mencegah kebakaran",
+   "en": "Preventing fires"
+  },
+  "full": {
+   "id": "Merancang gedung dan jalur keluar yang melindungi orang saat ada api",
+   "en": "Design buildings and exits that protect people when there is a fire"
+  },
+  "icon": "flame"
+ },
+ "eng_teknik_kimia": {
+  "t": {
+   "id": "Mengolah bahan skala besar",
+   "en": "Processing on a big scale"
+  },
+  "full": {
+   "id": "Merancang pabrik yang mengubah bahan mentah menjadi sabun, pupuk, atau bahan bakar",
+   "en": "Design plants that turn raw materials into soap, fertiliser or fuel"
+  },
+  "icon": "flask-round"
+ },
+ "eng_teknologi_bioproses": {
+  "t": {
+   "id": "Pabrik dengan makhluk kecil",
+   "en": "Factories run by tiny life"
+  },
+  "full": {
+   "id": "Mengatur tangki berisi makhluk kecil yang menghasilkan bahan bakar atau obat",
+   "en": "Run tanks of tiny organisms that produce fuel or medicine"
+  },
+  "icon": "test-tubes"
+ },
+ "eng_teknik_material": {
+  "t": {
+   "id": "Menciptakan bahan baru",
+   "en": "Inventing new materials"
+  },
+  "full": {
+   "id": "Menguji logam, plastik, dan keramik untuk menemukan bahan yang lebih kuat dan ringan",
+   "en": "Test metals, plastics and ceramics to find stronger, lighter materials"
+  },
+  "icon": "anvil"
+ },
+ "eng_teknik_pertambangan": {
+  "t": {
+   "id": "Mengatur tambang yang aman",
+   "en": "Running a safe mine"
+  },
+  "full": {
+   "id": "Merencanakan pengambilan batuan berharga dan memulihkan lahannya kembali",
+   "en": "Plan how valuable rock is taken out and how the land is restored"
+  },
+  "icon": "pickaxe"
+ },
+ "eng_teknik_perminyakan": {
+  "t": {
+   "id": "Mengangkat minyak dan gas",
+   "en": "Bringing up oil and gas"
+  },
+  "full": {
+   "id": "Mencari cara aman mengalirkan minyak dan gas dari jauh di dalam bumi",
+   "en": "Find safe ways to bring oil and gas up from deep in the earth"
+  },
+  "icon": "fuel"
+ },
+ "eng_teknik_geologi": {
+  "t": {
+   "id": "Memeriksa tanah sebelum dibangun",
+   "en": "Checking ground before building"
+  },
+  "full": {
+   "id": "Meneliti batuan untuk mencari sumber alam dan daerah yang rawan longsor",
+   "en": "Study rock to find natural resources and places prone to landslides"
+  },
+  "icon": "mountain"
+ },
+ "eng_teknik_nuklir": {
+  "t": {
+   "id": "Memanfaatkan tenaga inti",
+   "en": "Using the power of atoms"
+  },
+  "full": {
+   "id": "Mengendalikan tenaga dari benda sangat kecil untuk listrik dan pengobatan",
+   "en": "Control energy from very tiny particles for electricity and medicine"
+  },
+  "icon": "radiation"
+ },
+ "med_pendidikan_dokter": {
+  "t": {
+   "id": "Mencari sebab sakit orang",
+   "en": "Finding why people are ill"
+  },
+  "full": {
+   "id": "Memeriksa orang sakit, menemukan penyebabnya, dan memutuskan pengobatannya",
+   "en": "Examine people who are ill, find the cause and decide the treatment"
+  },
+  "icon": "stethoscope"
+ },
+ "med_kedokteran_gigi": {
+  "t": {
+   "id": "Memulihkan senyum orang",
+   "en": "Restoring smiles"
+  },
+  "full": {
+   "id": "Merawat gigi dan mulut dengan tangan yang teliti sampai nyaman lagi",
+   "en": "Care for teeth and mouths with careful hands until they feel right again"
+  },
+  "icon": "smile"
+ },
+ "med_kedokteran_hewan": {
+  "t": {
+   "id": "Mengobati hewan",
+   "en": "Healing animals"
+  },
+  "full": {
+   "id": "Memeriksa dan mengobati hewan yang tidak bisa bercerita soal sakitnya",
+   "en": "Examine and treat animals that cannot tell you where it hurts"
+  },
+  "icon": "paw-print"
+ },
+ "med_keperawatan": {
+  "t": {
+   "id": "Merawat pasien setiap hari",
+   "en": "Caring for patients daily"
+  },
+  "full": {
+   "id": "Mendampingi orang sakit dari jam ke jam sampai mereka pulih",
+   "en": "Stay with people who are ill hour by hour until they recover"
+  },
+  "icon": "heart-handshake"
+ },
+ "med_kebidanan": {
+  "t": {
+   "id": "Mendampingi ibu dan bayi",
+   "en": "Supporting mothers and babies"
+  },
+  "full": {
+   "id": "Menemani ibu dari masa hamil, melahirkan, sampai bayinya tumbuh sehat",
+   "en": "Accompany mothers through pregnancy and birth until the baby grows healthy"
+  },
+  "icon": "baby"
+ },
+ "vokasi_fisioterapi": {
+  "t": {
+   "id": "Melatih tubuh pulih bergerak",
+   "en": "Helping bodies move again"
+  },
+  "full": {
+   "id": "Melatih otot dan sendi orang yang cedera supaya bisa bergerak lagi",
+   "en": "Train the muscles and joints of injured people so they can move again"
+  },
+  "icon": "accessibility"
+ },
+ "vokasi_okupasi_terapi": {
+  "t": {
+   "id": "Mengembalikan kemandirian",
+   "en": "Giving independence back"
+  },
+  "full": {
+   "id": "Membantu orang bisa makan, menulis, dan beraktivitas sendiri lagi",
+   "en": "Help people eat, write and do daily activities by themselves again"
+  },
+  "icon": "hand"
+ },
+ "saintek_olahraga": {
+  "t": {
+   "id": "Meningkatkan kemampuan atlet",
+   "en": "Raising athletes' performance"
+  },
+  "full": {
+   "id": "Mengukur dan menyusun latihan supaya tubuh lebih kuat dan cepat",
+   "en": "Measure and plan training so bodies get stronger and faster"
+  },
+  "icon": "dumbbell"
+ },
+ "med_farmasi": {
+  "t": {
+   "id": "Meracik dan menjelaskan obat",
+   "en": "Preparing and explaining medicine"
+  },
+  "full": {
+   "id": "Memastikan obat dibuat, disimpan, dan diminum dengan benar",
+   "en": "Make sure medicine is made, stored and taken correctly"
+  },
+  "icon": "pill"
+ },
+ "med_ilmu_gizi": {
+  "t": {
+   "id": "Mengatur makan supaya sehat",
+   "en": "Planning food for health"
+  },
+  "full": {
+   "id": "Menyusun makanan yang pas untuk kebutuhan tubuh setiap orang",
+   "en": "Plan food that suits the needs of each person's body"
+  },
+  "icon": "salad"
+ },
+ "med_kesehatan_masyarakat": {
+  "t": {
+   "id": "Mencegah wabah di masyarakat",
+   "en": "Preventing outbreaks"
+  },
+  "full": {
+   "id": "Mencari pola penyakit di suatu daerah dan mengajak warga mencegahnya",
+   "en": "Find patterns of illness in an area and get people to prevent it"
+  },
+  "icon": "users"
+ },
+ "med_kesehatan_lingkungan": {
+  "t": {
+   "id": "Menjaga tempat tinggal sehat",
+   "en": "Keeping places healthy"
+  },
+  "full": {
+   "id": "Memeriksa air, udara, dan sampah supaya lingkungan tidak membuat orang sakit",
+   "en": "Check water, air and waste so surroundings do not make people ill"
+  },
+  "icon": "droplet"
+ },
+ "med_k3": {
+  "t": {
+   "id": "Melindungi orang saat bekerja",
+   "en": "Protecting people at work"
+  },
+  "full": {
+   "id": "Mencari bahaya di tempat kerja dan membuat aturan supaya semua pulang selamat",
+   "en": "Find dangers at work and set rules so everyone gets home safe"
+  },
+  "icon": "hard-hat"
+ },
+ "vokasi_administrasi_rs": {
+  "t": {
+   "id": "Melancarkan layanan berobat",
+   "en": "Smoothing hospital service"
+  },
+  "full": {
+   "id": "Mengurus pendaftaran, catatan, dan antrean supaya orang sakit cepat dilayani",
+   "en": "Handle registration, records and queues so the sick are served quickly"
+  },
+  "icon": "clipboard-list"
+ },
+ "agr_agronomi": {
+  "t": {
+   "id": "Membuat panen melimpah",
+   "en": "Growing bigger harvests"
+  },
+  "full": {
+   "id": "Memilih bibit, pupuk, dan waktu tanam supaya hasil panen terbaik",
+   "en": "Choose seeds, fertiliser and planting times for the best harvest"
+  },
+  "icon": "wheat"
+ },
+ "agr_agriekoteknologi": {
+  "t": {
+   "id": "Menjaga tanaman tetap sehat",
+   "en": "Keeping crops healthy"
+  },
+  "full": {
+   "id": "Melawan hama dan memulihkan tanah dengan cara yang ramah alam",
+   "en": "Fight pests and restore soil in ways that are kind to nature"
+  },
+  "icon": "bug"
+ },
+ "agr_kehutanan": {
+  "t": {
+   "id": "Menjaga dan memulihkan hutan",
+   "en": "Guarding and restoring forests"
+  },
+  "full": {
+   "id": "Menanam, mendata, dan menjaga hutan beserta makhluk di dalamnya",
+   "en": "Plant, record and protect forests and everything living in them"
+  },
+  "icon": "trees"
+ },
+ "agr_peternakan": {
+  "t": {
+   "id": "Membesarkan ternak",
+   "en": "Raising livestock"
+  },
+  "full": {
+   "id": "Mengurus pakan, kandang, dan keturunan sapi, kambing, atau ayam",
+   "en": "Manage the feed, housing and breeding of cattle, goats or chickens"
+  },
+  "icon": "beef"
+ },
+ "agr_perikanan": {
+  "t": {
+   "id": "Menangkap ikan dengan bijak",
+   "en": "Fishing wisely"
+  },
+  "full": {
+   "id": "Mencari cara menangkap dan menjaga ikan supaya laut tidak kehabisan",
+   "en": "Find ways to catch and keep fish so the sea never runs out"
+  },
+  "icon": "fish"
+ },
+ "agr_akuakultur": {
+  "t": {
+   "id": "Membudidayakan ikan dan udang",
+   "en": "Farming fish and shrimp"
+  },
+  "full": {
+   "id": "Mengatur kolam dan tambak dari telur sampai panen",
+   "en": "Run ponds from egg to harvest"
+  },
+  "icon": "shrimp"
+ },
+ "agr_teknologi_pangan": {
+  "t": {
+   "id": "Menciptakan makanan baru",
+   "en": "Inventing new foods"
+  },
+  "full": {
+   "id": "Menguji resep, rasa, dan ketahanan makanan supaya aman dan enak",
+   "en": "Test recipes, taste and shelf life so food is safe and good"
+  },
+  "icon": "cookie"
+ },
+ "agr_industri_pertanian": {
+  "t": {
+   "id": "Merancang pabrik hasil tani",
+   "en": "Designing farm-goods plants"
+  },
+  "full": {
+   "id": "Merancang jalannya produksi yang mengubah hasil tani menjadi barang jadi",
+   "en": "Design production that turns farm goods into finished products"
+  },
+  "icon": "factory"
+ },
+ "eng_teknologi_agroindustri": {
+  "t": {
+   "id": "Menjaga mutu olahan panen",
+   "en": "Guarding harvest quality"
+  },
+  "full": {
+   "id": "Mengawasi mutu, jumlah, dan pasokan saat hasil panen diolah",
+   "en": "Watch quality, amounts and supply while harvests are processed"
+  },
+  "icon": "package"
+ },
+ "agr_teknik_pertanian": {
+  "t": {
+   "id": "Membuat alat untuk petani",
+   "en": "Making tools for farmers"
+  },
+  "full": {
+   "id": "Merancang mesin, penyiram, dan pengering yang meringankan kerja di sawah",
+   "en": "Design machines, sprinklers and dryers that ease work in the fields"
+  },
+  "icon": "tractor"
+ },
+ "agr_agribisnis": {
+  "t": {
+   "id": "Memajukan usaha petani",
+   "en": "Growing farmers' businesses"
+  },
+  "full": {
+   "id": "Mencarikan pasar dan harga yang baik untuk hasil kebun petani",
+   "en": "Find good markets and prices for farmers' produce"
+  },
+  "icon": "shopping-basket"
+ },
+ "agr_agrobisnis_perikanan": {
+  "t": {
+   "id": "Memajukan usaha nelayan",
+   "en": "Growing fishers' businesses"
+  },
+  "full": {
+   "id": "Mencarikan pasar dan mengatur usaha hasil laut milik nelayan",
+   "en": "Find markets and organise the seafood trade for fishers"
+  },
+  "icon": "anchor"
+ },
+ "econ_ilmu_ekonomi": {
+  "t": {
+   "id": "Mencari sebab harga berubah",
+   "en": "Finding why prices change"
+  },
+  "full": {
+   "id": "Mempelajari kenapa harga, kerja, dan kebiasaan belanja orang berubah",
+   "en": "Study why prices, jobs and people's shopping habits change"
+  },
+  "icon": "trending-up"
+ },
+ "econ_ekonomi_pembangunan": {
+  "t": {
+   "id": "Memajukan daerah tertinggal",
+   "en": "Lifting areas left behind"
+  },
+  "full": {
+   "id": "Mencari cara supaya kemajuan dirasakan warga di semua daerah",
+   "en": "Find ways for people in every area to share in progress"
+  },
+  "icon": "chart-line"
+ },
+ "econ_ekonomi_islam": {
+  "t": {
+   "id": "Usaha adil menurut agama",
+   "en": "Fair business by faith"
+  },
+  "full": {
+   "id": "Merancang simpan pinjam dan dagang yang adil sesuai ajaran Islam",
+   "en": "Design saving, lending and trade that are fair by Islamic teaching"
+  },
+  "icon": "hand-coins"
+ },
+ "econ_manajemen": {
+  "t": {
+   "id": "Menggerakkan sebuah tim",
+   "en": "Moving a team forward"
+  },
+  "full": {
+   "id": "Membagi peran, melatih orang, dan memastikan tujuan bersama tercapai",
+   "en": "Share out roles, train people and make sure the common goal is reached"
+  },
+  "icon": "users-round"
+ },
+ "econ_manajemen_bisnis": {
+  "t": {
+   "id": "Membesarkan perusahaan",
+   "en": "Growing a company"
+  },
+  "full": {
+   "id": "Mengambil keputusan tentang cabang, biaya, dan arah sebuah usaha",
+   "en": "Decide on branches, costs and direction for a business"
+  },
+  "icon": "briefcase"
+ },
+ "econ_bisnis_digital": {
+  "t": {
+   "id": "Usaha di dalam ponsel",
+   "en": "A business inside a phone"
+  },
+  "full": {
+   "id": "Merancang usaha yang seluruhnya berjalan lewat aplikasi dan catatan digital",
+   "en": "Design a business that runs entirely on apps and digital records"
+  },
+  "icon": "monitor-smartphone"
+ },
+ "econ_bisnis_internasional": {
+  "t": {
+   "id": "Berusaha lintas negara",
+   "en": "Business across borders"
+  },
+  "full": {
+   "id": "Mencari peluang dan rekan usaha di negara lain",
+   "en": "Look for chances and business partners in other countries"
+  },
+  "icon": "globe"
+ },
+ "econ_kewirausahaan": {
+  "t": {
+   "id": "Memulai usaha sendiri",
+   "en": "Starting your own business"
+  },
+  "full": {
+   "id": "Mencoba ide baru, gagal, memperbaiki, sampai usahanya hidup",
+   "en": "Try new ideas, fail, improve, until the business comes alive"
+  },
+  "icon": "rocket"
+ },
+ "soshum_administrasi_bisnis": {
+  "t": {
+   "id": "Menata aturan sebuah usaha",
+   "en": "Setting a business in order"
+  },
+  "full": {
+   "id": "Merancang susunan kerja, izin, dan kebijakan supaya usaha berjalan tertib",
+   "en": "Design structure, permits and policy so a business runs in order"
+  },
+  "icon": "file-check"
+ },
+ "vokasi_administrasi_bisnis": {
+  "t": {
+   "id": "Membereskan kerja kantor usaha",
+   "en": "Handling business office work"
+  },
+  "full": {
+   "id": "Mengurus stok, nota, dan pesanan harian sampai semuanya beres",
+   "en": "Handle stock, receipts and daily orders until all is done"
+  },
+  "icon": "package-open"
+ },
+ "vokasi_bisnis_internasional": {
+  "t": {
+   "id": "Mengirim barang ke luar negeri",
+   "en": "Shipping goods abroad"
+  },
+  "full": {
+   "id": "Mengurus surat, ongkos, dan pengiriman barang antarnegara",
+   "en": "Handle papers, costs and shipping between countries"
+  },
+  "icon": "ship"
+ },
+ "vokasi_pemasaran_digital": {
+  "t": {
+   "id": "Mempromosikan lewat layar",
+   "en": "Promoting on screens"
+  },
+  "full": {
+   "id": "Membuat dan menguji iklan di internet sampai pembeli berdatangan",
+   "en": "Make and test online adverts until buyers come"
+  },
+  "icon": "megaphone"
+ },
+ "vokasi_sekretaris_administrasi": {
+  "t": {
+   "id": "Mengatur jadwal dan surat",
+   "en": "Running schedules and letters"
+  },
+  "full": {
+   "id": "Menyiapkan rapat, surat, dan jadwal supaya pimpinan bisa bekerja tenang",
+   "en": "Prepare meetings, letters and schedules so a leader can work calmly"
+  },
+  "icon": "calendar-check"
+ },
+ "econ_akuntansi": {
+  "t": {
+   "id": "Menjelaskan arti laporan uang",
+   "en": "Explaining money reports"
+  },
+  "full": {
+   "id": "Menyusun dan memeriksa catatan uang untuk menilai kesehatan sebuah usaha",
+   "en": "Prepare and check money records to judge how healthy a business is"
+  },
+  "icon": "book-open-check"
+ },
+ "econ_keuangan_perbankan": {
+  "t": {
+   "id": "Membuat uang bekerja",
+   "en": "Making money work"
+  },
+  "full": {
+   "id": "Menimbang ke mana uang sebaiknya disimpan, dipinjamkan, atau ditanam",
+   "en": "Weigh where money is best saved, lent or invested"
+  },
+  "icon": "piggy-bank"
+ },
+ "soshum_administrasi_fiskal": {
+  "t": {
+   "id": "Merancang aturan pajak",
+   "en": "Shaping tax rules"
+  },
+  "full": {
+   "id": "Memikirkan pungutan yang adil dan pemakaiannya untuk banyak orang",
+   "en": "Think about fair levies and how they serve many people"
+  },
+  "icon": "landmark"
+ },
+ "vokasi_akuntansi": {
+  "t": {
+   "id": "Mencatat uang untuk publik",
+   "en": "Keeping public accounts"
+  },
+  "full": {
+   "id": "Menyusun laporan uang kantor atau lembaga umum sampai jelas dan terbuka",
+   "en": "Prepare clear, open money reports for public offices"
+  },
+  "icon": "receipt"
+ },
+ "vokasi_administrasi_perpajakan": {
+  "t": {
+   "id": "Membantu orang lapor pajak",
+   "en": "Helping people file taxes"
+  },
+  "full": {
+   "id": "Menghitung dan mengisi laporan pajak dengan tepat sebelum batas waktu",
+   "en": "Work out and fill in tax reports correctly before the deadline"
+  },
+  "icon": "file-text"
+ },
+ "vokasi_keuangan_perbankan": {
+  "t": {
+   "id": "Melayani urusan bank",
+   "en": "Serving bank customers"
+  },
+  "full": {
+   "id": "Melayani tabungan, pinjaman, dan pembayaran orang dengan teliti",
+   "en": "Serve people's savings, loans and payments with care"
+  },
+  "icon": "wallet"
+ },
+ "vokasi_asuransi_aktuaria": {
+  "t": {
+   "id": "Mengurus dana perlindungan",
+   "en": "Handling protection funds"
+  },
+  "full": {
+   "id": "Membantu orang memilih perlindungan dan mengurus dananya saat musibah",
+   "en": "Help people choose cover and handle the funds when trouble comes"
+  },
+  "icon": "life-buoy"
+ },
+ "soshum_pariwisata": {
+  "t": {
+   "id": "Mengembangkan tempat wisata",
+   "en": "Developing places to visit"
+  },
+  "full": {
+   "id": "Merencanakan tempat jalan-jalan yang menarik dan tetap terjaga",
+   "en": "Plan places to visit that are appealing and stay protected"
+  },
+  "icon": "tree-palm"
+ },
+ "soshum_perhotelan": {
+  "t": {
+   "id": "Mengelola penginapan",
+   "en": "Running a place to stay"
+  },
+  "full": {
+   "id": "Memastikan kamar, makanan, dan pelayanan membuat tamu ingin kembali",
+   "en": "Make sure rooms, food and service make guests want to return"
+  },
+  "icon": "bed-double"
+ },
+ "vokasi_pariwisata": {
+  "t": {
+   "id": "Memandu dan melayani tamu",
+   "en": "Guiding and serving guests"
+  },
+  "full": {
+   "id": "Memandu perjalanan dan mengurus kebutuhan tamu langsung di lapangan",
+   "en": "Lead trips and handle guests' needs in person"
+  },
+  "icon": "tent"
+ },
+ "soshum_hi": {
+  "t": {
+   "id": "Menjembatani antarnegara",
+   "en": "Bridging nations"
+  },
+  "full": {
+   "id": "Mempelajari dan merundingkan hubungan antara negara-negara",
+   "en": "Study and negotiate relations between countries"
+  },
+  "icon": "earth"
+ },
+ "soshum_ilmu_politik": {
+  "t": {
+   "id": "Membaca kekuasaan dan suara",
+   "en": "Reading power and votes"
+  },
+  "full": {
+   "id": "Mempelajari bagaimana dukungan didapat dan keputusan besar terjadi",
+   "en": "Study how support is won and big decisions happen"
+  },
+  "icon": "vote"
+ },
+ "soshum_ilmu_pemerintahan": {
+  "t": {
+   "id": "Menata cara memimpin daerah",
+   "en": "Shaping how areas are led"
+  },
+  "full": {
+   "id": "Mempelajari pembagian wewenang dan kerja para pemimpin daerah",
+   "en": "Study how powers are shared and how local leaders work"
+  },
+  "icon": "network"
+ },
+ "soshum_administrasi_publik": {
+  "t": {
+   "id": "Memperbaiki layanan umum",
+   "en": "Improving public services"
+  },
+  "full": {
+   "id": "Merancang program dan layanan supaya warga lebih mudah terbantu",
+   "en": "Design programmes and services so people are helped more easily"
+  },
+  "icon": "list-checks"
+ },
+ "soshum_administrasi_pemerintahan": {
+  "t": {
+   "id": "Membereskan urusan warga",
+   "en": "Handling residents' matters"
+  },
+  "full": {
+   "id": "Mengurus surat, data, dan layanan warga di kantor daerah",
+   "en": "Handle letters, data and services for residents at a local office"
+  },
+  "icon": "badge-check"
+ },
+ "soshum_hukum": {
+  "t": {
+   "id": "Membela hak dengan aturan",
+   "en": "Defending rights with rules"
+  },
+  "full": {
+   "id": "Membaca aturan dan bukti untuk membela orang secara adil",
+   "en": "Read rules and evidence to defend people fairly"
+  },
+  "icon": "scale"
+ },
+ "soshum_peradilan_agama": {
+  "t": {
+   "id": "Menyelesaikan urusan keluarga",
+   "en": "Settling family matters"
+  },
+  "full": {
+   "id": "Membantu urusan nikah, waris, dan amanah dengan aturan agama Islam",
+   "en": "Help with marriage, inheritance and trusts under Islamic rules"
+  },
+  "icon": "scroll-text"
+ },
+ "soshum_psikologi": {
+  "t": {
+   "id": "Memahami pikiran seseorang",
+   "en": "Understanding a mind"
+  },
+  "full": {
+   "id": "Mempelajari kenapa seseorang merasa, berpikir, dan bertindak seperti itu",
+   "en": "Study why a person feels, thinks and acts the way they do"
+  },
+  "icon": "brain"
+ },
+ "soshum_sosiologi": {
+  "t": {
+   "id": "Membaca pola masyarakat",
+   "en": "Reading patterns in society"
+  },
+  "full": {
+   "id": "Mencari tahu kenapa kelompok orang hidup dan berhubungan dengan cara tertentu",
+   "en": "Find out why groups of people live and relate in certain ways"
+  },
+  "icon": "users"
+ },
+ "soshum_antropologi": {
+  "t": {
+   "id": "Hidup bersama budaya lain",
+   "en": "Living with other cultures"
+  },
+  "full": {
+   "id": "Tinggal dan mengobrol dengan warga untuk memahami adat dan cara hidupnya",
+   "en": "Live and talk with people to understand their customs and way of life"
+  },
+  "icon": "flower-2"
+ },
+ "soshum_kriminologi": {
+  "t": {
+   "id": "Mengurai sebab kejahatan",
+   "en": "Untangling causes of crime"
+  },
+  "full": {
+   "id": "Mencari tahu kenapa pelanggaran terjadi dan cara mencegahnya",
+   "en": "Find out why wrongdoing happens and how to prevent it"
+  },
+  "icon": "shield-alert"
+ },
+ "soshum_kesejahteraan_sosial": {
+  "t": {
+   "id": "Mendampingi orang yang kesulitan",
+   "en": "Standing by those in need"
+  },
+  "full": {
+   "id": "Menghubungkan orang yang kesulitan dengan bantuan sampai hidupnya membaik",
+   "en": "Link people in difficulty with help until life gets better"
+  },
+  "icon": "hand-heart"
+ },
+ "comm_ilmu_komunikasi": {
+  "t": {
+   "id": "Mencari cara pesan dipahami",
+   "en": "Finding how messages land"
+  },
+  "full": {
+   "id": "Mempelajari kenapa sebuah pesan bisa menyentuh banyak orang",
+   "en": "Study why a message can reach and move many people"
+  },
+  "icon": "message-square"
+ },
+ "comm_jurnalistik": {
+  "t": {
+   "id": "Memburu dan menulis berita",
+   "en": "Chasing and writing news"
+  },
+  "full": {
+   "id": "Mewawancarai orang, memeriksa fakta, dan menulis kabar yang benar",
+   "en": "Interview people, check facts and write the true story"
+  },
+  "icon": "newspaper"
+ },
+ "comm_humas": {
+  "t": {
+   "id": "Menjaga kepercayaan orang",
+   "en": "Protecting people's trust"
+  },
+  "full": {
+   "id": "Merancang cara sebuah lembaga berbicara jujur dan dipercaya",
+   "en": "Plan how an organisation speaks honestly and is trusted"
+  },
+  "icon": "shield-check"
+ },
+ "comm_manajemen_komunikasi": {
+  "t": {
+   "id": "Merencanakan arus kabar",
+   "en": "Planning the flow of news"
+  },
+  "full": {
+   "id": "Menentukan siapa menyampaikan apa dan kapan supaya semua sejalan",
+   "en": "Decide who says what and when so everyone is aligned"
+  },
+  "icon": "calendar-range"
+ },
+ "vokasi_humas": {
+  "t": {
+   "id": "Menyambut dan mewakili",
+   "en": "Welcoming and representing"
+  },
+  "full": {
+   "id": "Bertemu tamu, membawakan acara, dan menjadi wajah sebuah lembaga",
+   "en": "Meet guests, host events and be the face of an organisation"
+  },
+  "icon": "mic"
+ },
+ "comm_ilmu_perpustakaan": {
+  "t": {
+   "id": "Membantu orang menemukan ilmu",
+   "en": "Helping people find knowledge"
+  },
+  "full": {
+   "id": "Menata buku dan sumber supaya orang cepat menemukan yang dicari",
+   "en": "Arrange books and sources so people quickly find what they need"
+  },
+  "icon": "library"
+ },
+ "comm_kearsipan_digital": {
+  "t": {
+   "id": "Menyelamatkan dokumen penting",
+   "en": "Saving important records"
+  },
+  "full": {
+   "id": "Menata dan menyimpan dokumen supaya masih terbuka puluhan tahun lagi",
+   "en": "Organise and store records so they still open decades from now"
+  },
+  "icon": "archive"
+ },
+ "vokasi_manajemen_informasi": {
+  "t": {
+   "id": "Mengolah data jadi rapi",
+   "en": "Turning data into order"
+  },
+  "full": {
+   "id": "Mengubah formulir dan catatan menjadi data digital yang siap dipakai",
+   "en": "Turn forms and notes into digital data that is ready to use"
+  },
+  "icon": "database"
+ },
+ "hum_sastra": {
+  "t": {
+   "id": "Menyelami bahasa dan sastra asing",
+   "en": "Exploring foreign literature"
+  },
+  "full": {
+   "id": "Membaca, menerjemahkan, dan memahami cerita dari negeri lain",
+   "en": "Read, translate and understand stories from other lands"
+  },
+  "icon": "languages"
+ },
+ "hum_sastra_indonesia": {
+  "t": {
+   "id": "Mengolah kata Indonesia",
+   "en": "Crafting Indonesian words"
+  },
+  "full": {
+   "id": "Membaca dan menulis cerita serta puisi dalam bahasa Indonesia",
+   "en": "Read and write stories and poems in Indonesian"
+  },
+  "icon": "pen-line"
+ },
+ "hum_sastra_daerah": {
+  "t": {
+   "id": "Menghidupkan bahasa daerah",
+   "en": "Reviving local languages"
+  },
+  "full": {
+   "id": "Mempelajari aksara, tembang, dan cerita dalam bahasa daerah",
+   "en": "Study the script, songs and stories of local languages"
+  },
+  "icon": "book-heart"
+ },
+ "hum_filsafat": {
+  "t": {
+   "id": "Memikirkan pertanyaan besar",
+   "en": "Pondering big questions"
+  },
+  "full": {
+   "id": "Menguji alasan tentang benar, salah, dan arti hidup",
+   "en": "Test reasons about right, wrong and the meaning of life"
+  },
+  "icon": "circle-help"
+ },
+ "soshum_ilmu_sejarah": {
+  "t": {
+   "id": "Menyusun kembali masa lalu",
+   "en": "Piecing the past together"
+  },
+  "full": {
+   "id": "Mencari surat, catatan, dan saksi untuk menceritakan masa lalu dengan jujur",
+   "en": "Find letters, records and witnesses to tell the past honestly"
+  },
+  "icon": "hourglass"
+ },
+ "soshum_arkeologi": {
+  "t": {
+   "id": "Menggali benda kuno",
+   "en": "Digging up ancient things"
+  },
+  "full": {
+   "id": "Menggali dan meneliti benda lama untuk mengetahui hidup orang dulu",
+   "en": "Dig up and study old objects to learn how people once lived"
+  },
+  "icon": "shovel"
+ },
+ "hum_sejarah_islam": {
+  "t": {
+   "id": "Menelusuri jejak peradaban Islam",
+   "en": "Tracing Islamic civilisation"
+  },
+  "full": {
+   "id": "Mempelajari tokoh, naskah, dan peninggalan dalam sejarah Islam",
+   "en": "Study the people, manuscripts and heritage of Islamic history"
+  },
+  "icon": "moon-star"
+ },
+ "soshum_studi_agama": {
+  "t": {
+   "id": "Memahami berbagai keyakinan",
+   "en": "Understanding many beliefs"
+  },
+  "full": {
+   "id": "Mempelajari ajaran dan kebiasaan berbagai agama dengan hormat",
+   "en": "Study the teachings and practices of many religions with respect"
+  },
+  "icon": "heart"
+ },
+ "edu_paud": {
+  "t": {
+   "id": "Bermain bersama anak kecil",
+   "en": "Playing with small children"
+  },
+  "full": {
+   "id": "Membantu anak usia dini tumbuh lewat lagu, cerita, dan permainan",
+   "en": "Help very young children grow through songs, stories and play"
+  },
+  "icon": "blocks"
+ },
+ "edu_pgsd": {
+  "t": {
+   "id": "Mendampingi anak SD",
+   "en": "Guiding primary pupils"
+  },
+  "full": {
+   "id": "Mengajar banyak pelajaran dasar dan menemani satu kelas bertumbuh",
+   "en": "Teach many basic subjects and watch one class grow"
+  },
+  "icon": "gift"
+ },
+ "edu_pend_matematika": {
+  "t": {
+   "id": "Membuat angka mudah dipahami",
+   "en": "Making numbers clear"
+  },
+  "full": {
+   "id": "Mengajarkan hitungan dengan cara yang membuat orang berkata \"oh, begitu\"",
+   "en": "Teach maths in ways that make people say \"oh, I see\""
+  },
+  "icon": "calculator"
+ },
+ "edu_pend_fisika": {
+  "t": {
+   "id": "Mengajarkan gerak dan gaya",
+   "en": "Teaching motion and force"
+  },
+  "full": {
+   "id": "Memperagakan gerak, cahaya, dan listrik supaya murid memahaminya",
+   "en": "Demonstrate motion, light and electricity so pupils understand"
+  },
+  "icon": "magnet"
+ },
+ "edu_pend_kimia": {
+  "t": {
+   "id": "Mengajar lewat percobaan zat",
+   "en": "Teaching with chemistry tests"
+  },
+  "full": {
+   "id": "Menunjukkan perubahan zat dengan percobaan yang aman dan menarik",
+   "en": "Show how substances change with safe, engaging experiments"
+  },
+  "icon": "beaker"
+ },
+ "edu_pend_biologi": {
+  "t": {
+   "id": "Mengajarkan kehidupan",
+   "en": "Teaching about life"
+  },
+  "full": {
+   "id": "Mengajak murid mengenal tubuh, tumbuhan, dan hewan dari dekat",
+   "en": "Bring pupils close to bodies, plants and animals"
+  },
+  "icon": "leaf"
+ },
+ "edu_pend_ipa": {
+  "t": {
+   "id": "Mengajarkan cara menyelidiki",
+   "en": "Teaching how to investigate"
+  },
+  "full": {
+   "id": "Membimbing murid bertanya dan mencoba di semua pelajaran alam",
+   "en": "Guide pupils to ask and test across all the natural sciences"
+  },
+  "icon": "search"
+ },
+ "edu_pend_ilmu_komputer": {
+  "t": {
+   "id": "Mengajarkan dunia komputer",
+   "en": "Teaching computing"
+  },
+  "full": {
+   "id": "Membimbing murid membuat program dan memakai teknologi dengan bijak",
+   "en": "Guide pupils to write programs and use technology wisely"
+  },
+  "icon": "laptop"
+ },
+ "edu_pend_bhs_indonesia": {
+  "t": {
+   "id": "Mengajarkan menulis dan membaca",
+   "en": "Teaching reading and writing"
+  },
+  "full": {
+   "id": "Membimbing murid menulis, membaca, dan berbicara dalam bahasa Indonesia",
+   "en": "Guide pupils to write, read and speak in Indonesian"
+  },
+  "icon": "pen-line"
+ },
+ "edu_pend_bhs_asing": {
+  "t": {
+   "id": "Mengajarkan bahasa asing",
+   "en": "Teaching a foreign language"
+  },
+  "full": {
+   "id": "Melatih murid berani berbicara dalam bahasa negara lain",
+   "en": "Train pupils to dare to speak another country's language"
+  },
+  "icon": "message-circle"
+ },
+ "edu_ppkn": {
+  "t": {
+   "id": "Mengajarkan hidup berbangsa",
+   "en": "Teaching citizenship"
+  },
+  "full": {
+   "id": "Mengajak murid berdiskusi tentang hak, kewajiban, dan hidup bersama",
+   "en": "Get pupils to discuss rights, duties and living together"
+  },
+  "icon": "flag"
+ },
+ "edu_pend_sejarah": {
+  "t": {
+   "id": "Mengajarkan kisah masa lalu",
+   "en": "Teaching stories of the past"
+  },
+  "full": {
+   "id": "Membuat murid merasa hadir di peristiwa masa lalu",
+   "en": "Make pupils feel they were there when the past happened"
+  },
+  "icon": "scroll"
+ },
+ "edu_pend_geografi": {
+  "t": {
+   "id": "Mengajarkan bumi dan tempat",
+   "en": "Teaching earth and places"
+  },
+  "full": {
+   "id": "Memandu murid membaca peta, alam, dan kehidupan di berbagai tempat",
+   "en": "Guide pupils to read maps, nature and life in many places"
+  },
+  "icon": "compass"
+ },
+ "edu_pend_sosiologi_ips": {
+  "t": {
+   "id": "Mengajarkan hidup bermasyarakat",
+   "en": "Teaching about society"
+  },
+  "full": {
+   "id": "Mengajak murid mengamati dan memahami masyarakat di sekitarnya",
+   "en": "Get pupils to observe and understand the society around them"
+  },
+  "icon": "house"
+ },
+ "edu_pend_agama_islam": {
+  "t": {
+   "id": "Mengajarkan ajaran Islam",
+   "en": "Teaching Islam"
+  },
+  "full": {
+   "id": "Membimbing murid memahami dan menjalankan ajaran Islam sehari-hari",
+   "en": "Guide pupils to understand and live Islamic teaching daily"
+  },
+  "icon": "book-open"
+ },
+ "edu_pend_seni_rupa": {
+  "t": {
+   "id": "Mengajar menggambar dan berkarya",
+   "en": "Teaching drawing and craft"
+  },
+  "full": {
+   "id": "Membimbing murid berani menggambar, melukis, dan membuat kerajinan",
+   "en": "Guide pupils to dare to draw, paint and craft"
+  },
+  "icon": "palette"
+ },
+ "edu_pend_seni_musik_tari": {
+  "t": {
+   "id": "Mengajar musik dan tari",
+   "en": "Teaching music and dance"
+  },
+  "full": {
+   "id": "Melatih murid bernyanyi, bermain musik, dan menari bersama",
+   "en": "Train pupils to sing, play music and dance together"
+  },
+  "icon": "music"
+ },
+ "edu_pjok": {
+  "t": {
+   "id": "Mengajar olahraga",
+   "en": "Teaching sport"
+  },
+  "full": {
+   "id": "Membuat semua murid senang bergerak dan mengenal tubuhnya",
+   "en": "Make every pupil enjoy moving and know their body"
+  },
+  "icon": "volleyball"
+ },
+ "edu_pend_teknik_otomotif": {
+  "t": {
+   "id": "Mengajar keterampilan bengkel",
+   "en": "Teaching workshop skills"
+  },
+  "full": {
+   "id": "Membimbing murid membongkar dan memperbaiki mesin dengan aman",
+   "en": "Guide pupils to take engines apart and repair them safely"
+  },
+  "icon": "wrench"
+ },
+ "edu_manajemen_pemasaran_pariwisata": {
+  "t": {
+   "id": "Mengajar jualan dan wisata",
+   "en": "Teaching sales and tourism"
+  },
+  "full": {
+   "id": "Melatih murid berjualan dan melayani wisatawan",
+   "en": "Train pupils to sell and to serve tourists"
+  },
+  "icon": "store"
+ },
+ "edu_bk": {
+  "t": {
+   "id": "Menjadi teman bicara siswa",
+   "en": "Being there for students"
+  },
+  "full": {
+   "id": "Mendengarkan siswa dan membantunya mengenal diri serta memilih jalan",
+   "en": "Listen to students and help them know themselves and choose a path"
+  },
+  "icon": "message-square-heart"
+ },
+ "edu_pendidikan_khusus": {
+  "t": {
+   "id": "Mendampingi anak istimewa",
+   "en": "Supporting special learners"
+  },
+  "full": {
+   "id": "Mencari cara belajar yang pas untuk anak berkebutuhan khusus",
+   "en": "Find the right way to learn for children with special needs"
+  },
+  "icon": "ear"
+ },
+ "edu_pendidikan_masyarakat": {
+  "t": {
+   "id": "Mengajak warga belajar",
+   "en": "Getting communities learning"
+  },
+  "full": {
+   "id": "Mengadakan kelas dan pelatihan bagi warga di luar sekolah",
+   "en": "Run classes and training for people outside school"
+  },
+  "icon": "speech"
+ },
+ "edu_teknologi_pendidikan": {
+  "t": {
+   "id": "Merancang alat belajar",
+   "en": "Designing learning tools"
+  },
+  "full": {
+   "id": "Membuat video, permainan, dan aplikasi yang memudahkan orang belajar",
+   "en": "Make videos, games and apps that make learning easier"
+  },
+  "icon": "monitor-play"
+ },
+ "edu_administrasi_pendidikan": {
+  "t": {
+   "id": "Mengelola sebuah sekolah",
+   "en": "Running a school"
+  },
+  "full": {
+   "id": "Mengatur jadwal, dana, dan program supaya sekolah berjalan baik",
+   "en": "Manage schedules, funds and programmes so a school runs well"
+  },
+  "icon": "school"
+ },
+ "art_seni_rupa_murni": {
+  "t": {
+   "id": "Berkarya dari isi hati",
+   "en": "Making art from the heart"
+  },
+  "full": {
+   "id": "Melukis atau membuat patung untuk menyampaikan gagasan dan perasaanmu",
+   "en": "Paint or sculpt to share your ideas and feelings"
+  },
+  "icon": "brush"
+ },
+ "art_seni_kriya": {
+  "t": {
+   "id": "Membuat kerajinan tangan",
+   "en": "Making things by hand"
+  },
+  "full": {
+   "id": "Menguasai kayu, tanah liat, atau kain sampai menjadi benda yang indah",
+   "en": "Master wood, clay or cloth until it becomes a beautiful object"
+  },
+  "icon": "scissors"
+ },
+ "art_tata_kelola_seni": {
+  "t": {
+   "id": "Menghidupkan pameran seni",
+   "en": "Bringing art shows to life"
+  },
+  "full": {
+   "id": "Memilih karya, menyusun pameran, dan mempertemukannya dengan penonton",
+   "en": "Choose works, build exhibitions and bring them to an audience"
+  },
+  "icon": "frame"
+ },
+ "art_seni_musik": {
+  "t": {
+   "id": "Menciptakan lagu",
+   "en": "Composing music"
+  },
+  "full": {
+   "id": "Menyusun nada dan bunyi menjadi lagu yang belum pernah ada",
+   "en": "Arrange notes and sounds into music that never existed"
+  },
+  "icon": "audio-lines"
+ },
+ "art_musik": {
+  "t": {
+   "id": "Tampil memainkan musik",
+   "en": "Performing music"
+  },
+  "full": {
+   "id": "Berlatih alat musik atau suara sampai memukau penonton",
+   "en": "Practise an instrument or voice until you captivate an audience"
+  },
+  "icon": "guitar"
+ },
+ "art_seni_tari": {
+  "t": {
+   "id": "Menciptakan dan menarikan tari",
+   "en": "Creating and dancing"
+  },
+  "full": {
+   "id": "Menguasai gerak dan menyusun tarian yang bercerita",
+   "en": "Master movement and compose dances that tell a story"
+  },
+  "icon": "person-standing"
+ },
+ "art_dkv": {
+  "t": {
+   "id": "Menyampaikan pesan lewat gambar",
+   "en": "Speaking through images"
+  },
+  "full": {
+   "id": "Merancang logo, tokoh, dan gambar yang membawa gagasan",
+   "en": "Design logos, characters and images that carry an idea"
+  },
+  "icon": "pen-tool"
+ },
+ "vokasi_desain_grafis": {
+  "t": {
+   "id": "Mengolah desain siap pakai",
+   "en": "Producing finished designs"
+  },
+  "full": {
+   "id": "Mengerjakan poster, kemasan, dan unggahan di komputer sampai siap cetak",
+   "en": "Make posters, packages and posts on a computer until print-ready"
+  },
+  "icon": "image"
+ },
+ "art_desain_interior": {
+  "t": {
+   "id": "Menata suasana ruangan",
+   "en": "Setting a room's mood"
+  },
+  "full": {
+   "id": "Memilih warna, perabot, dan cahaya supaya ruangan nyaman dan berkarakter",
+   "en": "Choose colours, furniture and light so a room is cosy and has character"
+  },
+  "icon": "sofa"
+ },
+ "art_desain_produk": {
+  "t": {
+   "id": "Merancang barang sehari-hari",
+   "en": "Designing everyday objects"
+  },
+  "full": {
+   "id": "Menciptakan barang yang bentuknya menarik dan enak dipakai",
+   "en": "Create things that look good and are pleasant to use"
+  },
+  "icon": "package"
+ },
+ "art_film_animasi": {
+  "t": {
+   "id": "Menghidupkan gambar dan khayalan",
+   "en": "Animating imagination"
+  },
+  "full": {
+   "id": "Membuat tokoh dan dunia khayalan bergerak di layar",
+   "en": "Make imagined characters and worlds move on screen"
+  },
+  "icon": "clapperboard"
+ },
+ "comm_tv_film": {
+  "t": {
+   "id": "Mengarahkan dan merekam cerita",
+   "en": "Directing and filming"
+  },
+  "full": {
+   "id": "Memimpin rekaman dan menyunting adegan menjadi sebuah tayangan",
+   "en": "Lead filming and edit scenes into a show"
+  },
+  "icon": "video"
+ },
+ "vokasi_penyiaran_multimedia": {
+  "t": {
+   "id": "Menjalankan siaran",
+   "en": "Running a broadcast"
+  },
+  "full": {
+   "id": "Mengoperasikan kamera, suara, dan siaran sampai lancar di layar",
+   "en": "Operate cameras, sound and broadcasts until it runs smoothly"
+  },
+  "icon": "satellite"
+ },
+ "vokasi_periklanan_kreatif": {
+  "t": {
+   "id": "Menciptakan iklan yang diingat",
+   "en": "Creating memorable adverts"
+  },
+  "full": {
+   "id": "Mencari ide dan kalimat yang membuat orang berhenti dan ingat",
+   "en": "Find ideas and lines that make people stop and remember"
+  },
+  "icon": "lightbulb"
+ },
+ "art_tata_busana": {
+  "t": {
+   "id": "Merancang dan menjahit pakaian",
+   "en": "Designing and sewing clothes"
+  },
+  "full": {
+   "id": "Membuat pakaian dari sketsa, pola, sampai siap dikenakan",
+   "en": "Make clothes from sketch and pattern to ready to wear"
+  },
+  "icon": "shirt"
+ },
+ "vokasi_batik_fashion": {
+  "t": {
+   "id": "Mencipta kain dan batik",
+   "en": "Creating cloth and batik"
+  },
+  "full": {
+   "id": "Merancang motif, membatik, dan menjadikannya busana masa kini",
+   "en": "Design patterns, make batik and turn it into modern wear"
+  },
+  "icon": "swatch-book"
+ },
+ "art_tata_rias": {
+  "t": {
+   "id": "Mengubah wajah dan rambut",
+   "en": "Transforming face and hair"
+  },
+  "full": {
+   "id": "Merias wajah dan menata rambut untuk pentas atau hari istimewa",
+   "en": "Do make-up and hair for the stage or a special day"
+  },
+  "icon": "sparkles"
+ },
+ "art_tata_boga": {
+  "t": {
+   "id": "Menciptakan hidangan",
+   "en": "Creating dishes"
+  },
+  "full": {
+   "id": "Memasak dan menata hidangan yang lezat dan indah",
+   "en": "Cook and present dishes that are delicious and beautiful"
+  },
+  "icon": "chef-hat"
+ }
+}

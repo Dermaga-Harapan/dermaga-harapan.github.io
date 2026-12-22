@@ -83,7 +83,7 @@
   function heroShip() {
     const hero = document.querySelector('.harbour'); if (!hero) return;
     const run = DH.run(), res = DH.LS.get('dh_result', null);
-    /* bank v2 runs have their own length (21 to 26 questions), so they never say "of 30" */
+    /* bank v2 runs have their own length (30 now, 22 to 26 in results saved before v121), so they never say "of 30" */
     const v2 = res ? res.bank === 'v2' : !!(run && run.bank === 'v2'), of = v2 ? '' : '/30';
     const n = res ? (v2 && res.order ? res.order.length : 30) : run && run.answers ? Object.keys(run.answers).length : 0;
     if (!n) return;

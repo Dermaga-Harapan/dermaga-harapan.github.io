@@ -2,11 +2,13 @@
    engine on the test and results pages, only when assets/data/questions-v2.js is on the page.
    A run or a result carries bank: 'v2'; everything without it keeps the v1 path untouched.
 
-   The path of one student (22-26 answers):
+   The path of one student (30 answers, the same for everyone):
    1. Lingkaran besar: 12 questions for everyone (q01-q05, q10 from v1, B01-B06 with one card per rumpun).
    2. C00: "Rumpun mana yang paling ingin kamu jelajahi?" The 8 rumpun as cards, the strongest first.
-   3. Lingkaran tengah: 6 questions of the chosen rumpun, or 4 + 3 when a second rumpun is close.
-   4. Lingkaran kecil: 2 questions for each of the top 2-3 bidang.
+   3. Lingkaran tengah: 7 questions of the chosen rumpun, or 4 + 3 when a second rumpun is close.
+   4. Lingkaran kecil: 3 questions for each of the top 3 bidang, taken in turns.
+   5. P00, the tie-breaker: one card for each of the 8 leading majors.
+   Results saved before v121 have 22-26 answers and are still read as they were.
    Score per major (0-100): 25% rumpun, 35% bidang, 40% the major's own picks; the engine blends it
    60/40 with the competency profile (scoringEngine.ts, FunnelInput). */
 (() => {
@@ -81,7 +83,7 @@
   }
 
   /* ---------- stages 2 and 3 ---------- */
-  const midList = ch => ch.s ? [1, 2, 3, 4].map(i => `M-${ch.p}-${i}`).concat([1, 2, 3].map(i => `M-${ch.s}-${i}`)) : [1, 2, 3, 4, 5, 6].map(i => `M-${ch.p}-${i}`);
+  const midList = ch => ch.s ? [1, 2, 3, 4].map(i => `M-${ch.p}-${i}`).concat([1, 2, 3].map(i => `M-${ch.s}-${i}`)) : [1, 2, 3, 4, 5, 6, 7].map(i => `M-${ch.p}-${i}`);
   function bidangScores(order, answers) {
     const b = {}, side = {};
     order.forEach(id => {
@@ -94,13 +96,32 @@
     return { b, side };
   }
   function smallList(order, answers, ch) {
-    const { b } = bidangScores(order, answers);
-    const own = Object.keys(b).filter(x => x[0] === ch.p || x[0] === ch.s).sort((x, y) => b[y] - b[x]);
-    if (!own.length) own.push(ch.p + '1');
-    const pick = own.slice(0, 2);
-    if (own[2] && b[own[2]] >= b[own[1]] * 0.8) pick.push(own[2]);
-    return [1, 2].flatMap(i => pick.map(x => `J-${x}-${i}`)).filter(id => byId[id]);
+    /* the top 3 bidang, from the middle questions only, so the list cannot change while the small circle is being answered */
+    const { b } = bidangScores(order.filter(id => id[0] === 'M'), answers);
+    const all = Object.keys(F.bname), pick = all.filter(x => b[x] && (x[0] === ch.p || x[0] === ch.s)).sort((x, y) => b[y] - b[x]).slice(0, 3);
+    for (const x of all) if (pick.length < 3 && x[0] === ch.p && !pick.includes(x)) pick.push(x);
+    return [1, 2, 3].flatMap(i => pick.map(x => `J-${x}-${i}`));
   }
+
+  /* ---------- P00: the tie-breaker, one card for each of the 8 majors that lead so far ---------- */
+  function finalMajors(order, answers) {
+    const m = DH.funnelInput(order.filter(id => id !== 'P00'), answers).majors;
+    const top = Object.keys(m).sort((x, y) => m[y] - m[x] || (x < y ? -1 : 1)).slice(0, 8);
+    /* shown in an order that says nothing about the score, but is always the same for the same answers */
+    const seed = order.filter(id => id !== 'P00').map(id => answers[id] || '').join('');
+    const h = x => { let v = 2166136261; for (const c of seed + x) v = Math.imul(v ^ c.charCodeAt(0), 16777619); return v >>> 0; };
+    return top.sort((x, y) => h(x) - h(y));
+  }
+  function finalQ(R) {
+    const ms = finalMajors(R.order || [], R.answers || {});
+    window.DH_OPT_ICON.P00 = ms.map(m => F.pen[m].icon);
+    return { id: 'P00', n: 98, ch: 8, stage: 'final', art: 'P00',
+      q: { id: 'Bayangkan kamu boleh menekuni satu kegiatan selama setahun penuh. Dari semuanya, mana yang paling ingin kamu pilih?', en: 'Imagine you may spend a whole year on one activity. Of all these, which would you most like to choose?' },
+      opts: ms.map((m, i) => { const c = F.pen[m]; return { k: KEYS[i], major: m, t: c.t, full: c.full, d: { mean: c.mean, ex: c.ex,
+        note: { id: 'Delapan kartu ini disusun dari jawabanmu sendiri, dengan urutan acak.', en: 'These eight cards come from your own answers, in no particular order.' },
+        calm: { id: 'Pilihan ini membantu saat beberapa jurusan sama kuat; jawabanmu yang lain tetap dihitung.', en: 'This choice helps when several majors are equally strong; your other answers still count.' } } }; }) };
+  }
+
   /* the planned list of question ids for an answer set (what is known so far) */
   function plan(order, answers) {
     const list = [...STAGE1];
@@ -108,7 +129,8 @@
     list.push('C00'); const ch = chosenRumpun(answers); if (!ch) return list;
     const mid = midList(ch); list.push(...mid);
     if (!mid.every(id => answers[id])) return list;
-    list.push(...smallList(order, answers, ch));
+    const small = smallList(order, answers, ch); list.push(...small);
+    if (small.every(id => answers[id])) list.push('P00');
     return list;
   }
 
@@ -120,6 +142,7 @@
     const M = {};
     order.forEach(id => { const q = byId[id], k = answers[id]; if (!q || q.stage !== 'small' || !k) return;
       const t = F.to[id][optIdx(k)] || {}; Object.entries(t.majors || {}).forEach(([m, w]) => { M[m] = (M[m] || 0) + w; }); });
+    if (answers.P00 && order.includes('P00')) { const m = finalMajors(order, answers)[optIdx(answers.P00)]; if (m) M[m] = (M[m] || 0) + 3; }
     const mx = o => Math.max(1e-9, ...Object.values(o), 0);
     const rM = mx(R), bM = mx(b), mM = mx(M);
     const majors = {};
@@ -175,7 +198,7 @@
   }
 
   /* ---------- core.js overrides (each falls back to v1) ---------- */
-  const q1 = DH.q; DH.q = id => id === 'C00' ? confirmQ(((DH.run() || DH._r2 || DH.result() || {}).answers) || {}) : byId[id] || q1(id);
+  const q1 = DH.q; DH.q = id => id === 'P00' ? finalQ(DH.run() || DH._r2 || DH.result() || {}) : id === 'C00' ? confirmQ(((DH.run() || DH._r2 || DH.result() || {}).answers) || {}) : byId[id] || q1(id);
   DH.art = id => { const q = DH.q(id); return `assets/art/q/${(q && q.art) || id}.jpg`; };
   const next1 = DH.nextQuestion; DH.nextQuestion = (order, answers) => {
     if (!liveV2()) return next1(order, answers);
@@ -183,9 +206,8 @@
   };
   const enough1 = DH.enough; DH.enough = (order, answers) => liveV2() ? false : enough1(order, answers);
   let max1 = DH.MAX; Object.defineProperty(DH, 'MAX', { configurable: true, set: v => { max1 = v; },
-    get: () => { const r = DH.run(); if (!isV2(r)) return max1; const ch = chosenRumpun(r.answers); if (!ch) return 26; /* at most: 13 + 7 middle + 6 small */
-      const p = plan(r.order, r.answers); return p.some(id => id[0] === 'J') ? p.length : 13 + midList(ch).length + 6; } });
-  DH.isles = () => { const r = DH.run(); if (!isV2(r)) return [10, 23, 30]; const ch = chosenRumpun(r.answers); const m = ch ? midList(ch).length : 6; return [13, 13 + m, DH.MAX]; };
+    get: () => isV2(DH.run()) ? 30 : max1 }); /* 13 + 7 middle + 9 small + the tie-breaker */
+  DH.isles = () => isV2(DH.run()) ? [13, 20, 30] : [10, 23, 30];
   const stage1 = DH.stageOf; DH.stageOf = pos => { if (!liveV2()) return stage1(pos); const [a, b] = DH.isles(); return pos <= a ? 1 : pos <= b ? 2 : 3; };
   const compute1 = DH.compute; DH.compute = R => {
     if (!isV2(R) && !(R.order || []).some(id => byId[id])) return compute1(R);
@@ -194,7 +216,8 @@
     const res = window.DHE.calculateAssessmentResult(prof, DH.responses(R.order, R.answers), DH.funnelInput(R.order, R.answers));
     res.badge = (window.DHE.getEarnedNavigationBadges(res) || [])[0] || null; const fi = res.funnel = DH.funnelInput(R.order, R.answers);
     /* each recommendation opens with the trail the student left in the funnel */
-    const picks = m => R.order.filter(id => byId[id] && byId[id].stage === 'small' && R.answers[id] && ((F.to[id][optIdx(R.answers[id])] || {}).majors || {})[m]).length;
+    const last = R.answers.P00 && R.order.includes('P00') ? finalMajors(R.order, R.answers)[optIdx(R.answers.P00)] : null;
+    const picks = m => R.order.filter(id => byId[id] && byId[id].stage === 'small' && R.answers[id] && ((F.to[id][optIdx(R.answers[id])] || {}).majors || {})[m]).length + (last === m ? 1 : 0);
     const cp = res.curatedPathways;
     [cp.primaryFit, cp.alternativePathway, cp.exploratoryPathway].forEach(x => {
       const b = F.majorBidang[x.majorId]; if (!b) return; const r = b[0], n = picks(x.majorId), bn = F.bname[b], rn = F.rname[r];
@@ -210,10 +233,10 @@
     return res;
   };
 
-  /* ---------- the result link: version 2, three digits per question ("103C"), C00 = 099 ---------- */
+  /* ---------- the result link: version 2, three digits per question ("103C"), C00 = 099, P00 = 098 ---------- */
   const pack1 = DH.packResult, unpack1 = DH.unpackResult;
-  const num = id => id === 'C00' ? 99 : byId[id] ? byId[id].n : +id.replace(/^q/, '');
-  const idOf = n => n === 99 ? 'C00' : n >= 100 ? (QS2.find(q => q.n === n) || {}).id : 'q' + String(n).padStart(2, '0');
+  const num = id => id === 'C00' ? 99 : id === 'P00' ? 98 : byId[id] ? byId[id].n : +id.replace(/^q/, '');
+  const idOf = n => n === 99 ? 'C00' : n === 98 ? 'P00' : n >= 100 ? (QS2.find(q => q.n === n) || {}).id : 'q' + String(n).padStart(2, '0');
   DH.packResult = r => {
     if (!isV2(r)) return pack1(r);
     const v1 = pack1(Object.assign({}, r, { order: [], answers: {} }));

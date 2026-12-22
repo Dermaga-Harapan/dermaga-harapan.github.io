@@ -464,7 +464,7 @@ export function buildHarbour({ reduced = false, allLit = false } = {}) {
     if (allLit) return;            /* the closing scene: every lamp already burns, and the home page's count is left alone */
     const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
     const res = get('dh_result'), run = get('dh_run');
-    const total = ((res || run || {}).bank === 'v2') ? 26 : 30;   /* bank v2 runs are at most 26 questions */
+    const total = 30;
     const lit = res ? total : run && run.answers ? Object.keys(run.answers).length : 0;
     const seen = Math.min(lit, Number(get('dh_lit_seen')) || 0);
     const per = strung.length / total;

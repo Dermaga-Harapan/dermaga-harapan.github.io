@@ -1,6 +1,6 @@
 /* Dermaga Harapan landing: the departure as one sequence.
    The letterbox opens on the dusk harbour, blocks rise once as their scene arrives, the route draws itself
-   while its scene scrolls past (26 lamps light, one per question at most, the islands are reached), and the ticket's button plays a
+   while its scene scrolls past (30 lamps light, one per question, the islands are reached), and the ticket's button plays a
    short departure before the test. Only transform, opacity and SVG dash offsets move; reduced motion and
    the motion switch show everything at rest and the departure as a quick fade. */
 (function () {
@@ -33,7 +33,7 @@
       const path = svg.querySelector('[data-path]'), len = path.getTotalLength();
       const lamps = svg.querySelector('[data-lamps]'), ship = svg.querySelector('[data-ship]');
       const ns = 'http://www.w3.org/2000/svg', dots = [];
-      for (let i = 1; i <= 26; i++) { const p = path.getPointAtLength(len * (i / 27)); const c = document.createElementNS(ns, 'circle'); c.setAttribute('cx', p.x.toFixed(1)); c.setAttribute('cy', p.y.toFixed(1)); c.setAttribute('r', '4'); lamps.appendChild(c); dots.push(c); }
+      for (let i = 1; i <= 30; i++) { const p = path.getPointAtLength(len * (i / 31)); const c = document.createElementNS(ns, 'circle'); c.setAttribute('cx', p.x.toFixed(1)); c.setAttribute('cy', p.y.toFixed(1)); c.setAttribute('r', '4'); lamps.appendChild(c); dots.push(c); }
       path.style.strokeDasharray = `${len}`;
       return { svg, path, len, ship, dots, isles: [...svg.querySelectorAll('.isle')] };
     });
