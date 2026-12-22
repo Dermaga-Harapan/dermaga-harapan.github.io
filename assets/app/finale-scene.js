@@ -372,6 +372,73 @@ export async function start(canvas, { reduced = false } = {}) {
     for (const [x, z] of [[2.4, -7.6], [-1.6, 1.8], [2.8, FCZ - 2]]) for (let k = 0; k < 3; k++) add(new THREE.TorusGeometry(0.32 - k * 0.07, 0.045, 6, 18).rotateX(Math.PI / 2), M('#a58a5c'), x, deckH(z) + 0.05 + k * 0.06, z);
   }
 
+  let houseMat = null;
+  /* ---------------- what a working deck carries: capstan, fife and pin rails, deadeyes, the bell, anchors, a boat, cargo ---------------- */
+  {
+    const rope = M('#9c8058', { roughness: 1 });
+    const crate0 = () => KIT('planks', '#c9a886', '#8a6440', {}, 1.0);
+    /* a coil of rope hung on a pin: several thin loops, slightly offset, drooping */
+    const coil = (x, y, z, ry = 0, r = 0.13) => { const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry; ship.add(g); for (let k = 0; k < 5; k++) { const t = add(new THREE.TorusGeometry(r * (1 - k * 0.04), 0.012, 4, 18), rope, (k - 2) * 0.012, -k * 0.012, (k % 2) * 0.01, g); t.scale.set(1, 1.7, 1); } return g; };
+    const lathe = (pts, mat, x, y, z, parent = ship) => add(new THREE.LatheGeometry(pts.map(([r, h]) => new THREE.Vector2(r, h)), 16), mat, x, y, z, parent);
+    /* the capstan before the foremast: a waisted drum on a step, a cap, ribs round it */
+    lathe([[0.62, 0], [0.62, 0.14], [0.36, 0.16], [0.3, 0.5], [0.36, 0.82], [0.5, 0.84], [0.5, 0.98], [0, 1.0]], midWood, 0, 0, -7.2);
+    for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; const r = add(new THREE.BoxGeometry(0.07, 0.62, 0.12), darkWood, Math.cos(a) * 0.34, 0.5, -7.2 + Math.sin(a) * 0.34); r.rotation.y = -a; }
+    for (let i = 0; i < 4; i++) { const a = i / 4 * Math.PI * 2 + 0.4; add(new THREE.CylinderGeometry(0.045, 0.045, 0.1, 6), brass, Math.cos(a) * 0.42, 0.93, -7.2 + Math.sin(a) * 0.42); }
+    /* collars where the masts go through the deck, and cleats on them */
+    MASTS.forEach(m => { const y = deckH(m.z); add(new THREE.TorusGeometry(0.42, 0.09, 8, 18).rotateX(Math.PI / 2), darkWood, 0, y + 0.06, m.z); for (const s of [-1, 1]) add(new THREE.BoxGeometry(0.08, 0.06, 0.32), midWood, s * 0.33, y + 1.3, m.z); });
+    /* the fife rail round the mainmast, its pins and hanging coils */
+    const pins = (x0, x1, y, z, axis) => { for (let t = 0.1; t < 0.95; t += 0.16) { const px = axis === 'x' ? x0 + (x1 - x0) * t : x0, pz = axis === 'x' ? z : z + (x1 - z) * 0; add(new THREE.CylinderGeometry(0.022, 0.03, 0.34, 6), midWood, px, y + 0.1, pz); } };
+    for (const [x, z] of [[-0.8, -1.7], [0.8, -1.7], [-0.8, -0.3], [0.8, -0.3]]) box(0.12, 0.9, 0.12, darkWood, x, 0.45, z);
+    box(1.8, 0.09, 0.16, midWood, 0, 0.88, -1.7); box(1.8, 0.09, 0.16, midWood, 0, 0.88, -0.3);
+    pins(-0.75, 0.75, 0.88, -1.7, 'x'); pins(-0.75, 0.75, 0.88, -0.3, 'x');
+    for (const [x, z] of [[-0.45, -1.8], [0.25, -1.8], [0.55, -0.2]]) coil(x, 0.66, z);
+    /* pin rails along the bulwarks by the shrouds, with coils hung on them */
+    for (const s of [-1, 1]) for (const [z0, z1] of [[-2.8, 0.8], [-10.6, -8.0], [9.6, 12.8]]) {
+      const zc = (z0 + z1) / 2, x = s * (hb(zc) - 0.16), y = deckH(zc) + 0.72;
+      box(0.1, 0.08, z1 - z0, midWood, x, y, zc);
+      for (let z = z0 + 0.2; z < z1; z += 0.3) add(new THREE.CylinderGeometry(0.02, 0.028, 0.3, 6), midWood, x, y + 0.08, z);
+      for (let z = z0 + 0.5; z < z1; z += 1.1) coil(x - s * 0.05, y - 0.16, z, Math.PI / 2);
+    }
+    /* deadeyes and chain plates outside the rail where the shrouds come down */
+    MASTS.forEach(m => { for (const s of [-1, 1]) for (let k = -2; k <= 2; k++) { const z = m.z + k * 0.55, x = s * hb(z) * 1.04, y = deckH(z) + 0.95; add(new THREE.CylinderGeometry(0.1, 0.1, 0.07, 10).rotateZ(Math.PI / 2), darkWood, x, y, z); box(0.03, 0.9, 0.06, iron, x + s * 0.02, y - 0.5, z); } });
+    /* the ship's bell on its belfry at the forecastle */
+    const bel = new THREE.Group(); bel.position.set(-0.15, FCH, FCZ - 0.75); ship.add(bel);
+    for (const s of [-1, 1]) add(new THREE.BoxGeometry(0.1, 1.15, 0.1), midWood, s * 0.3, 0.58, 0, bel);
+    add(new THREE.BoxGeometry(0.75, 0.1, 0.14), midWood, 0, 1.18, 0, bel); add(new THREE.ConeGeometry(0.42, 0.22, 4).rotateY(Math.PI / 4), darkWood, 0, 1.34, 0, bel);
+    lathe([[0, 0], [0.04, 0], [0.06, -0.04], [0.11, -0.2], [0.17, -0.32], [0.18, -0.36], [0, -0.36]], brass, 0, 1.12, 0, bel);
+    for (let k = 0; k < 3; k++) add(new THREE.TorusGeometry(0.34 - k * 0.08, 0.05, 6, 18).rotateX(Math.PI / 2), rope, -1.55, FCH + 0.05 + k * 0.06, -13.6);
+    { const b = box(0.7, 0.55, 0.6, crate0(), 1.75, FCH + 0.28, -13.2); b.rotation.y = 0.3; }
+    /* catheads and anchors hung at the bow */
+    for (const s of [-1, 1]) {
+      const z = -15.4, w = hb(z), top = FCH + 1.0;
+      cyl(V(s * (w - 0.6), top, z + 0.2), V(s * (w + 0.9), top + 0.15, z - 0.3), 0.13, 0.12, darkWood);
+      const a = new THREE.Group(); a.position.set(s * (w + 0.75), top - 0.2, z - 0.25); a.rotation.z = s * 0.12; ship.add(a);
+      add(new THREE.CylinderGeometry(0.06, 0.07, 2.4, 8), iron, 0, -1.2, 0, a);
+      add(new THREE.TorusGeometry(0.9, 0.07, 6, 16, Math.PI), iron, 0, -1.6, 0, a).rotation.set(0, Math.PI / 2, Math.PI);
+      for (const t of [-1, 1]) add(new THREE.ConeGeometry(0.16, 0.34, 4), iron, 0, -1.7 + 0.2, t * 0.9, a).rotation.x = t * 0.9;
+      add(new THREE.BoxGeometry(0.12, 0.12, 1.6), darkWood, 0, -0.12, 0, a);
+      add(new THREE.TorusGeometry(0.14, 0.03, 6, 12), iron, 0, 0.08, 0, a);
+    }
+    /* a ship's boat upside down on chocks, lashed to the deck */
+    {
+      const bt = new THREE.Group(); bt.position.set(-2.35, 0, -0.15); ship.add(bt);
+      const hull = add(new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), hullMat, 0, 0.42, 0, bt); hull.scale.set(0.75, 0.45, 2.0);
+      add(new THREE.TorusGeometry(1, 0.035, 6, 24).rotateX(Math.PI / 2), midWood, 0, 0.42, 0, bt).scale.set(0.75, 1, 2.0);
+      add(new THREE.BoxGeometry(0.06, 0.06, 4.2), darkWood, 0, 0.88, 0, bt);
+      for (const z of [-1.2, 1.2]) { box(1.3, 0.42, 0.22, darkWood, 0, 0.21, z, bt); cyl(V(-0.8, 0.02, z), V(0.8, 0.02, z), 0.02, 0.02, rope, bt); }
+      for (const z of [-0.6, 0.6]) { const pts = []; for (let k = 0; k <= 12; k++) { const t = k / 12 * Math.PI; pts.push(V(-Math.cos(t) * 0.8, 0.42 + Math.sin(t) * 0.48, z)); } bt.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), ropeMat)); }
+    }
+    /* cargo: lashed crates, sacks, buckets */
+    const crate = KIT('planks', '#c9a886', '#8a6440', {}, 1.0);
+    for (const [x, y, z, sz, r] of [[-2.55, 0, -10.2, 0.9, 0.1], [-2.35, 0.9, -10.25, 0.7, 0.35], [-2.0, 0, -9.3, 0.75, -0.2], [2.5, 0, 7.4, 0.8, 0.2], [2.4, 0.8, 7.5, 0.6, -0.1]]) {
+      const b = box(sz, sz, sz, crate, x, y + sz / 2, z); b.rotation.y = r;
+      for (const t of [-0.3, 0.3]) { const band = box(sz + 0.02, 0.05, sz + 0.02, iron, x, y + sz / 2 + t * sz, z); band.rotation.y = r; }
+    }
+    const sackM = M('#b8a07a', { roughness: 1 });
+    for (const [x, z] of [[-1.55, -10.0], [-1.35, -9.5], [2.9, 8.5], [-3.1, 3.6]]) { const sk = add(lumpy(1), sackM, x, 0.22, z); sk.scale.set(0.32, 0.26, 0.42); sk.rotation.y = x * 3; }
+    for (const [x, z] of [[3.25, -1.4], [-3.25, 4.4], [3.3, 8.4]]) { add(new THREE.CylinderGeometry(0.17, 0.13, 0.32, 12, 1, true), KIT('table', '#a88262', '#6b4a2e', { side: THREE.DoubleSide }, 0), x, 0.16, z); add(new THREE.TorusGeometry(0.17, 0.015, 4, 14).rotateX(Math.PI / 2), iron, x, 0.28, z); }
+  }
+
   /* ---------------- the coast: a bay, the town, the rectorates on the slopes, hills behind ---------------- */
   const SHIFT = 60;   /* the campus sites (finale-campus.js) are moved 60 m towards the sea */
   const shoreZ = x => -150 + 14 * Math.sin(x * 0.013 + 0.5) + 7 * Math.sin(x * 0.037);
@@ -523,7 +590,18 @@ export async function start(canvas, { reduced = false } = {}) {
     }
     trunk.count = n; frond.count = f; trunk.castShadow = frond.castShadow = true; scene.add(trunk, frond);
     /* houses: white walls, terracotta roofs, crowded round the pier and thinning up the slopes */
-    const HN = 260, walls = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), M('#ffffff'), HN);
+    /* a painted facade, drawn here (no file): plinth, two rows of shuttered windows, a door; some windows lit at dawn */
+    const facade = canvasTex(256, 256, x => {
+      x.fillStyle = '#ffffff'; x.fillRect(0, 0, 256, 256);
+      x.fillStyle = '#d8d0c4'; x.fillRect(0, 226, 256, 30); x.fillStyle = '#e9e3d8'; x.fillRect(0, 0, 256, 10);
+      const win = (wx, wy, w, h) => { x.fillStyle = '#5a3a26'; x.fillRect(wx - 9, wy - 2, 7, h + 4); x.fillRect(wx + w + 2, wy - 2, 7, h + 4); x.fillStyle = '#f2ece2'; x.fillRect(wx - 3, wy - 3, w + 6, h + 6); x.fillStyle = '#2c3440'; x.fillRect(wx, wy, w, h); x.fillStyle = '#f2ece2'; x.fillRect(wx + w / 2 - 1.5, wy, 3, h); x.fillRect(wx, wy + h / 2 - 1.5, w, 3); x.fillStyle = '#cfc6b8'; x.fillRect(wx - 5, wy + h + 3, w + 10, 5); };
+      [40, 112, 184].forEach(wx => win(wx, 40, 34, 46));
+      [40, 184].forEach(wx => win(wx, 134, 34, 50));
+      x.fillStyle = '#6b4128'; x.fillRect(110, 128, 38, 98); x.fillStyle = '#4e2e1c'; x.fillRect(114, 132, 14, 90); x.fillRect(130, 132, 14, 90); x.fillStyle = '#c9a24a'; x.fillRect(132, 178, 4, 4);
+    });
+    const facadeGlow = canvasTex(256, 256, x => { x.fillStyle = '#000'; x.fillRect(0, 0, 256, 256); x.fillStyle = '#ffb060'; x.fillRect(112, 40, 34, 46); x.fillRect(40, 134, 34, 50); });
+    houseMat = M('#ffffff', { map: facade, emissive: new THREE.Color('#ffb060'), emissiveMap: facadeGlow, emissiveIntensity: 0.8 });
+    const HN = 260, walls = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), houseMat, HN);
     const roofs = new THREE.InstancedMesh(new THREE.ConeGeometry(0.75, 1, 4).rotateY(Math.PI / 4).translate(0, 0.5, 0), M('#ffffff', { flatShading: true }), HN);
     const wc = ['#f4efe4', '#efe4cf', '#f7ead8', '#e8e0d2'].map(C), rc = ['#b4533a', '#a5462f', '#c0643f', '#8c3b2a'].map(C); let hN = 0;
     for (let tries = 0; tries < 9000 && hN < HN; tries++) {
@@ -634,6 +712,7 @@ export async function start(canvas, { reduced = false } = {}) {
     lampK = mixN('lamps', h);
     const day = sm(1.5, 3, h);
     campus.win.emissiveIntensity = 0.9 * (1 - day);
+    if (houseMat) houseMat.emissiveIntensity = 0.9 * (1 - sm(1.5, 3.6, h));
     beamMat.opacity = 0.24 * (1 - sm(1.6, 2.6, h)); lhGlow.material.opacity = 0.9 * (1 - sm(1.8, 3.2, h)) + 0.1;
     clouds.forEach(c => { c.material.opacity = sm(1, 2.5, h) * 0.38; c.material.color.copy(U.uGlow.value).lerp(C('#ffffff'), sm(2, 4, h)); });
   }
