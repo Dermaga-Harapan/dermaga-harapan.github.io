@@ -441,12 +441,17 @@
   const DH = window.DH = window.DH || {};
   DH.sceneTier = () => {
     const ask = new URL(location.href).searchParams.get('3d');
-    if (ask === 'lite') return 'lite'; if (ask === 'none') return 'none'; if (ask === '1') return 'full';
+    if (ask === 'lite') return 'lite'; if (ask === 'none') return 'none'; if (ask === '1' || ask === 'max') return 'full';
     try { const g = document.createElement('canvas').getContext('webgl2'); if (!g) return 'none'; const x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { return 'none'; }
     const c = navigator.connection || {};
     if (c.saveData || /2g/.test(c.effectiveType || '') || (c.effectiveType === '3g' && matchMedia('(max-width: 639px)').matches)) return 'lite';
     if ((navigator.deviceMemory || 8) < 4 || (navigator.hardwareConcurrency || 8) < 4) return 'lite';
     return 'full';
+  };
+  /* the richer look (finale-fx.js) is tried only on a strong device; finale-scene.js then measures it and keeps it only if the card is quick enough */
+  DH.sceneRich = () => {
+    const ask = new URL(location.href).searchParams.get('3d'); if (ask === 'max') return true; if (ask) return false;
+    return DH.sceneTier() === 'full' && (navigator.hardwareConcurrency || 0) >= 6 && (navigator.deviceMemory || 8) >= 8;
   };
   let warmed = false;
   DH.sceneWarm = () => {

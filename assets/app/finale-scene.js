@@ -18,8 +18,11 @@ import { furnishCabin, mooredShips } from './finale-props.js';
 
 /* lite: the same scene for a weak device or a slow network. Small textures (tex-low, about 0.1 MB instead of 2 MB), no surface
    relief, no shadows, fewer trees, and drawn straight to the screen with painted lamp glows instead of the bloom pass.
-   A device that starts with the full scene and proves too slow is moved to the same direct drawing (goDirect). */
-export async function start(canvas, { reduced = false, lite = false } = {}) {
+   A device that starts with the full scene and proves too slow is moved to the same direct drawing (goDirect).
+   rich: on top of the full scene, the extra look of finale-fx.js for strong devices; fxOff() takes it away again when it costs too much.
+   force: keep it whatever it costs (?3d=max, for looking at it). */
+export async function start(canvas, { reduced = false, lite = false, rich = false, force = false } = {}) {
+  const fx = rich && !lite ? await import('./finale-fx.js').catch(() => null) : null;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, lite ? 1.25 : 1.75));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -132,7 +135,9 @@ export async function start(canvas, { reduced = false, lite = false } = {}) {
     const d = TEX[set + '_diff'];
     const { noWood, ...rest } = o;
     const m = M(d ? tinted : plain, Object.assign(d ? { map: d, normalMap: TEX[set + '_nor'] || null, roughnessMap: TEX[set + '_arm'] || null, aoMap: TEX[set + '_arm'] || null, aoMapIntensity: 0.8 } : { map: noWood ? null : woodTex }, rest));
-    m.userData.tile = tile; return m;
+    m.userData.tile = tile;
+    if (fx && d) { fx.relief(m, { noise: 0.5, rim: 0.12, through: set === 'linen' ? 1.3 : 0 }); if (m.normalMap && set !== 'linen') m.normalScale.setScalar(1.25); }
+    return m;
   };
   const deckMat = KIT('deck', '#f1e2cf', '#bf9468', {}, 2.2);
   const plankMat = KIT('planks', '#d9c6b2', '#7a5638', { side: THREE.DoubleSide }, 2.4);
@@ -182,10 +187,10 @@ export async function start(canvas, { reduced = false, lite = false } = {}) {
     }
     /* bulwarks, inside face, the rail on top, and the hull's outer shell down into the sea */
     for (const s of [-1, 1]) {
-      const lo = [], hi = [], out = [], keel = [];
-      zs.forEach(z => { const w = hb(z) * s, y = deckH(z); lo.push(V(w, y, z)); hi.push(V(w, y + 1.0, z)); out.push(V(w * 1.03, y + 1.0, z)); keel.push(V(w * 0.78, -FREE - 0.8, z)); });
+      const lo = [], hi = [], out = [], waist = [], keel = [], o = 0.07 * s;   /* the shell stays clear of the inner wall: where the two crossed, a saw-toothed seam showed */
+      zs.forEach(z => { const w = hb(z) * s, y = deckH(z); lo.push(V(w, y, z)); hi.push(V(w, y + 1.0, z)); out.push(V(w * 1.02 + o, y + 1.0, z)); waist.push(V(w * 1.02 + o, y - 0.3, z)); keel.push(V(w * 0.78, -FREE - 0.8, z)); });
       strip(lo, hi, plankMat, (a, b, i) => [a.z / 2.4, 0, b.z / 2.4, 1.0 / 2.4]);
-      strip(keel, out, hullMat, (a, b) => [a.z / 2.4, 0, b.z / 2.4, 5 / 2.4]);
+      strip(keel, waist, hullMat, (a, b) => [a.z / 2.4, 0, b.z / 2.4, 3.7 / 2.4]); strip(waist, out, hullMat, (a, b) => [a.z / 2.4, 3.7 / 2.4, b.z / 2.4, 5 / 2.4]);
       const rail = new THREE.CatmullRomCurve3(zs.filter((z, i) => i % 3 === 0 || z === STERN).map(z => V(hb(z) * s * 1.01, deckH(z) + 1.05, z)), false, 'catmullrom', 0);
       add(new THREE.TubeGeometry(rail, 260, 0.09, 6), midWood);
       for (let z = BOW + 3; z < STERN; z += 1.6) if (Math.abs(z - FCZ) > 0.3) box(0.16, 1.0, 0.16, darkWood, hb(z) * s * 0.985, deckH(z) + 0.5, z);
@@ -312,6 +317,9 @@ export async function start(canvas, { reduced = false, lite = false } = {}) {
     add(new THREE.CylinderGeometry(0.06, 0.06, 0.15, 10), glassMat, 0, 0, 0, stairLamp, false); add(new THREE.ConeGeometry(0.08, 0.07, 10), brass, 0, 0.11, 0, stairLamp);
   }
   const stairL = new THREE.PointLight('#ffae5a', 4, 7, 1.4); stairL.position.set(0.5, -0.4, 6.4); ship.add(stairL);
+  /* strong devices: the stair lamp dimmed, and its light spread from the middle of the stairwell, so the walls have no hard bright spot */
+  const stairFill = new THREE.PointLight('#ffb878', 0, 8, 1.0); stairFill.position.set(0, -0.2, 7.2); if (fx) ship.add(stairFill);
+  let stairSoft = 0;
   const doorL = new THREE.PointLight('#ffae5a', 3, 9, 1.6); doorL.position.set(0, 1.9, 3.0); ship.add(doorL);
 
   /* ---------------- masts, yards, sails, rigging ---------------- */
@@ -500,8 +508,8 @@ export async function start(canvas, { reduced = false, lite = false } = {}) {
             vec3 sd = texture2D(tS, vGround / 22.0).rgb;
             vec3 r = texture2D(tR, vGround / 30.0).rgb * 0.6 + texture2D(tR, vGround / 7.0).rgb * 0.4;
             float lg = dot(g, vec3(0.3, 0.59, 0.11)) / max(0.02, dot(texture2D(tG, vGround / 38.0, 12.0).rgb, vec3(0.3, 0.59, 0.11)));
-            vec3 grass = diffuseColor.rgb * mix(1.0, lg, 0.85);
-            diffuseColor.rgb = grass * vMix.y + mix(diffuseColor.rgb, sd, 0.8) * vMix.x + mix(diffuseColor.rgb, r, 0.85) * vMix.z;
+            vec3 grass = diffuseColor.rgb * mix(1.0, lg, mix(0.6, 0.22, smoothstep(40.0, 220.0, length(vViewPosition))));
+            diffuseColor.rgb = grass * vMix.y + mix(diffuseColor.rgb, sd, 0.8) * vMix.x + mix(diffuseColor.rgb, r, 0.6) * vMix.z;
           }`);
       };
     }
@@ -541,7 +549,7 @@ export async function start(canvas, { reduced = false, lite = false } = {}) {
     for (let i = 0; i < 3; i++) add(new THREE.BoxGeometry(1.1, 1.1, 1.1), KIT('planks', '#c8a888', '#8a6440', {}, 1.1), PIER.x - 2 + i * 1.2, PIER.y + 0.55, PIER.z1 - 12 - (i % 2) * 1.2, harbour);
     /* breakwater and lighthouse */
     const bw = new THREE.CatmullRomCurve3([V(64, 0, -150), V(44, 0, -132), V(25, 0, -114), V(15, 0, -105)]);
-    const rockG = new THREE.IcosahedronGeometry(1, 0), rocks = new THREE.InstancedMesh(rockG, M('#7d7a72', { flatShading: true }), 110), d = new THREE.Object3D();
+    const rockG = new THREE.IcosahedronGeometry(1, 0), rocks = new THREE.InstancedMesh(rockG, rocky(M('#7d7a72', { flatShading: true })), 110), d = new THREE.Object3D();
     for (let i = 0; i < 110; i++) { const p = bw.getPointAt(i / 110); d.position.set(p.x + (rnd() - 0.5) * 7, 0.2 + rnd() * 1.4, p.z + (rnd() - 0.5) * 7); d.scale.set(1.6 + rnd() * 1.6, 1.1 + rnd() * 1.2, 1.6 + rnd() * 1.6); d.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); d.updateMatrix(); rocks.setMatrixAt(i, d.matrix); }
     rocks.castShadow = rocks.receiveShadow = true; harbour.add(rocks);
     const LH = V(14, 1.2, -103);
@@ -607,7 +615,7 @@ export async function start(canvas, { reduced = false, lite = false } = {}) {
       const s = 0.8 + rnd() * 1.6; if (!clear(x, z, s * 0.6)) continue; d.position.set(x, h + s * 0.25, z); d.scale.set(s * 1.4, s * 0.7, s * 1.2); d.rotation.set(0, rnd() * 3, 0); d.updateMatrix(); bush.setMatrixAt(b, d.matrix); bush.setColorAt(b, bc[Math.floor(rnd() * bc.length)]); b++;
     }
     bush.count = b; bush.receiveShadow = true; shore.add(bush);
-    const RK = lite ? 220 : 700, rk = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), M('#ffffff', { roughness: 0.95, flatShading: true }), RK);
+    const RK = lite ? 220 : 700, rk = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), rocky(M('#ffffff', { roughness: 0.95, flatShading: true })), RK);
     const rc2 = ['#8b8578', '#9a9384', '#7a756a', '#a7a092'].map(C); let q = 0;
     for (let tries = 0; tries < 20000 && q < RK; tries++) {
       const x = (rnd() * 2 - 1) * 600, z = -140 - rnd() * 600, h = H(x, z);
@@ -712,24 +720,30 @@ export async function start(canvas, { reduced = false, lite = false } = {}) {
   /* ---------------- light ---------------- */
   const hemi = new THREE.HemisphereLight('#2a3a62', '#0b0d12', 0.3); scene.add(hemi);
   const sunL = new THREE.DirectionalLight('#fff', 0); scene.add(sunL, sunL.target);
-  sunL.castShadow = !reduced && !lite; sunL.shadow.mapSize.set(2048, 2048); sunL.shadow.bias = -0.0004; sunL.shadow.normalBias = 0.03;
+  sunL.castShadow = (!reduced || !!fx) && !lite; sunL.shadow.mapSize.set(2048, 2048); sunL.shadow.bias = -0.0004; sunL.shadow.normalBias = 0.03;
   Object.assign(sunL.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 400 });
+  if (fx) { fx.softShadows(76, 399); sunL.shadow.radius = 4; sunL.shadow.mapSize.set(3072, 3072); Object.assign(sunL.shadow.camera, { left: -38, right: 38, top: 38, bottom: -38 }); }
   const moonL = new THREE.DirectionalLight('#6d84bb', 0.4); scene.add(moonL);
 
   /* ---------------- post ---------------- */
   /* the chain draws into its own buffer, which needs its own edge smoothing: without it thin window bands and railings crawl */
-  let composer = null, bloom = null;
+  let composer = null, bloom = null, ao = null, dof = null, fxLive = !!fx, fxK = fx ? 1 : 0;
   if (!lite) {
   const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all(['EffectComposer', 'RenderPass', 'UnrealBloomPass', 'OutputPass'].map(n => import(`three/addons/postprocessing/${n}.js`)));
-  composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: matchMedia('(pointer: coarse)').matches ? 2 : 4 }));
+  composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: matchMedia('(pointer: coarse)').matches ? 2 : 4, ...(fx ? { depthTexture: new THREE.DepthTexture(4, 4) } : {}) }));
   composer.setPixelRatio(renderer.getPixelRatio());
   composer.addPass(new RenderPass(scene, camera));
+  if (fx) { ao = fx.createAO(camera); composer.addPass(ao); dof = fx.createDof(camera); composer.addPass(dof); }
   bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.7, 0.45, 0.82); composer.addPass(bloom);
   composer.addPass(new OutputPass());
   }
+  /* the extra look off: no new shaders to build, so it can also be done while the scene plays; then it fades out over a second (fxK), with no jump in the light */
+  const fxSet = k => { fxK = k; fx.FX.uFxOn.value = k; if (ao) { ao.strength.value = k; ao.enabled = dof.enabled = k > 0; } if (k <= 0) sunL.shadow.radius = 1; };
+  const fxOff = (slowly = false) => { if (!fxLive) return; fxLive = false; if (!slowly) fxSet(0); };
+  if (fx) fx.FX.uFxOn.value = 1;
   /* one picture: through the bloom chain, or straight to the screen */
   const draw = () => { if (composer) composer.render(); else renderer.render(scene, camera); };
-  const goDirect = () => { if (!composer) return; composer.dispose(); composer = null; sunL.castShadow = false; renderer.shadowMap.enabled = false; glows.forEach(g => { g.visible = true; }); };
+  const goDirect = () => { if (!composer) return; fxOff(); if (ao) { ao.dispose(); dof.dispose(); } ao = null; composer.dispose(); composer = null; sunL.castShadow = false; renderer.shadowMap.enabled = false; glows.forEach(g => { g.visible = true; }); };
 
   const H5 = HOURS.length - 1;
   const tmpC = C('#000');
@@ -748,6 +762,7 @@ export async function start(canvas, { reduced = false, lite = false } = {}) {
     moonL.intensity = 0.4 * mixN('moon', h); moonL.position.copy(MOON).multiplyScalar(100);
     renderer.toneMappingExposure = mixN('exp', h); if (bloom) bloom.strength = mixN('bloom', h);
     glowMat.opacity = 0.5 * lampK;
+    if (fx) fx.FX.uFxRim.value.copy(U.uHor.value).lerp(U.uGlow.value, U.uGlowI.value * 0.6);
     ridgeMats.forEach(m => { m.uniforms.uCol.value.copy(mixC('hemiG', h, tmpC)).lerp(U.uHor.value, 0.25); m.uniforms.uHaze.value.copy(scene.fog.color); });
     lampK = mixN('lamps', h);
     const day = sm(1.5, 3, h);
@@ -765,12 +780,13 @@ export async function start(canvas, { reduced = false, lite = false } = {}) {
   const ENV_I = [0.35, 0.45, 0.6, 0.7, 0.75, 0.8];
 
   /* ---------------- the five frames and the walk between them (ship frame; yaw 0 looks to the stern) ---------------- */
+  /* f: what is in focus, in metres; a: how blurred the far distance gets, as a part of the picture's height (strong devices only) */
   const KEYS = [
-    { p: V(0, -0.98, 11.5), yaw: 0, pitch: -0.12, hour: 0, z: 700 },
-    { p: V(0, -0.7, 8.3), yaw: Math.PI, pitch: 0.4, hour: 1, z: 640 },
-    { p: V(0.5, 1.66, 3.6), yaw: Math.PI - 0.17, pitch: 0.05, hour: 2, z: 560 },
-    { p: V(2.0, 1.7, -4.4), yaw: Math.PI - 0.03, pitch: 0.1, hour: 3, z: 380 },
-    { p: V(0.3, 2.35, -14.0), yaw: Math.PI - 0.05, pitch: 0.02, hour: 4, z: -8 }
+    { p: V(0, -0.98, 11.5), yaw: 0, pitch: -0.12, hour: 0, z: 700, f: 3.0, a: 0.009 },
+    { p: V(0, -0.7, 8.3), yaw: Math.PI, pitch: 0.4, hour: 1, z: 640, f: 3.6, a: 0.008 },
+    { p: V(0.5, 1.66, 3.6), yaw: Math.PI - 0.17, pitch: 0.05, hour: 2, z: 560, f: 5.5, a: 0.0085 },
+    { p: V(2.0, 1.7, -4.4), yaw: Math.PI - 0.03, pitch: 0.1, hour: 3, z: 380, f: 8.5, a: 0.0075 },
+    { p: V(0.3, 2.35, -14.0), yaw: Math.PI - 0.05, pitch: 0.02, hour: 4, z: -8, f: 42, a: 0.005 }
   ];
   /* waypoints the camera walks through on the way to each frame, and how long each walk takes */
   const PATHS = [
@@ -780,6 +796,9 @@ export async function start(canvas, { reduced = false, lite = false } = {}) {
     { via: [V(0.6, 1.68, 2.4), V(1.4, 1.68, 0.6), V(1.9, 1.7, -1.8)], T: 5.6, walk: 1 },
     { via: [V(1.9, 1.7, -7.6), V(1.6, 1.7, -10.6), V(1.2, 2.05, -11.8), V(0.7, 2.3, -13.0)], T: 7.5, walk: 1 }
   ];
+  /* with the extra look the light comes in a little higher and from the side of the visible sun, so rails, masts and people throw long shadows across the deck and the pier */
+  /* at the pier the shadow map moves ahead of the bow, over the people waiting there */
+  const KEYSUN = V(0, 1, 0), TOPIER = V(-4, 0, -30);
   let narrow = false, warming = false;
   function frame() {
     const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1;
@@ -800,7 +819,7 @@ export async function start(canvas, { reduced = false, lite = false } = {}) {
   let pr = renderer.getPixelRatio(), shadowTick = 0;
   renderer.shadowMap.autoUpdate = false;
   let stage = 0, move = null, rise = null, t = 0, last = performance.now(), alive = true, holdT = 0, bobPh = 0;
-  const cur = { p: KEYS[0].p.clone(), yaw: KEYS[0].yaw, pitch: KEYS[0].pitch, hour: 0, z: KEYS[0].z };
+  const cur = { p: KEYS[0].p.clone(), yaw: KEYS[0].yaw, pitch: KEYS[0].pitch, hour: 0, z: KEYS[0].z, f: KEYS[0].f, a: KEYS[0].a };
   const shipPos = new THREE.Vector3(), q = new THREE.Quaternion(), e3 = new THREE.Euler(), camW = new THREE.Vector3(), dirL = new THREE.Vector3();
   function step(dt) {
     t += dt; U.uT.value = t;
@@ -812,6 +831,7 @@ export async function start(canvas, { reduced = false, lite = false } = {}) {
       move.curve.getPointAt(easeIO(k), cur.p);
       cur.yaw = a.yaw + (b.yaw - a.yaw) * e; cur.pitch = a.pitch + (b.pitch - a.pitch) * e;
       if (move.to === 1) { const turn = sm(0, 0.75, k); cur.yaw = a.yaw + (b.yaw - a.yaw) * easeIO(turn); cur.pitch = a.pitch + (b.pitch - a.pitch) * sm(0.35, 1, k); }
+      cur.f = a.f * Math.pow(b.f / a.f, e); cur.a = a.a + (b.a - a.a) * e;
       cur.hour = a.hour + (b.hour - a.hour) * sm(0.05, 0.95, k);
       cur.z = a.z + (b.z - a.z) * (move.to === 4 ? 1 - Math.pow(1 - k, 2.2) : e);
       bobPh += dt * 7.5 * move.walk * Math.sin(Math.PI * Math.min(1, k * 1.08));
@@ -824,10 +844,11 @@ export async function start(canvas, { reduced = false, lite = false } = {}) {
     let lookUp = 0;
     if (rise) { const k = Math.min(1, rise.el / rise.T); lookUp = ease(k); hour = 4 + sm(0, 1, k); if (k >= 1 && !rise.done) { rise.done = true; rise.res(); } }
     applyHour(hour);
+    if (fxK > 0 && !fxLive) fxSet(Math.max(0, fxK - dt / 1.2));
     /* below deck the shore cannot be seen, so it is not drawn; the sun's shadows are drawn only once there is sun, every other frame */
     shore.visible = warming || cur.p.y > -0.65;
-    if (warming || (sunL.intensity > 0.04 && shadowTick++ % 2 === 0)) renderer.shadowMap.needsUpdate = true;
-    { const i = Math.min(H5, Math.round(hour)); scene.environment = envs[i]; scene.environmentIntensity = ENV_I[i]; hemi.intensity *= 0.7; }
+    if (warming || (sunL.intensity > 0.04 && (fxK > 0 || shadowTick++ % 2 === 0))) renderer.shadowMap.needsUpdate = true;
+    { const i = Math.min(H5, Math.round(hour)); scene.environment = envs[i]; scene.environmentIntensity = ENV_I[i] * (1 - 0.36 * fxK); hemi.intensity *= 0.7 - 0.24 * fxK; sunL.intensity *= 1 + (2.2 - 0.8 * sm(2, 3.2, hour)) * fxK; }
     shipPos.set(-22, FREE + Math.sin(t * 0.7) * 0.12 * (1 - docked * 0.6), cur.z - creep);
     ship.position.copy(shipPos);
     e3.set(Math.sin(t * 0.55) * 0.012 * (1 - docked * 0.6), 0, Math.sin(t * 0.45 + 1) * 0.016 * (1 - docked * 0.6)); ship.quaternion.setFromEuler(e3);
@@ -844,13 +865,17 @@ export async function start(canvas, { reduced = false, lite = false } = {}) {
     const near = 0.06 + 0.44 * sm(2.5, -4, cur.p.z);
     if (Math.abs(near - camera.near) > 0.002) { camera.near = near; camera.updateProjectionMatrix(); }
     camera.position.copy(camW); camera.lookAt(camW.x + dirL.x, camW.y + dirL.y, camW.z + dirL.z);
+    /* below deck the lamplight is soft: less shade in the corners, and no sun coming through the walls */
+    if (ao) { const below = 1 - sm(-0.5, 0.9, cur.p.y); ao.strength.value = fxK * (1 - 0.6 * below); if (fxK > 0) sunL.intensity *= 1 - below; stairSoft = fxK * below; }
+    if (dof) { dof.focus.value = cur.f; dof.aperture.value = cur.a * fxK * (1 - lookUp); }
     /* the sun's shadow follows the ship */
-    sunL.target.position.copy(shipPos); sunL.position.copy(shipPos).addScaledVector(SUN, 150); sunL.target.updateMatrixWorld();
+    sunL.target.position.copy(shipPos); if (fxK > 0) sunL.target.position.addScaledVector(TOPIER, docked * fxK);
+    sunL.position.copy(sunL.target.position).addScaledVector(fxK > 0 ? KEYSUN.set(0.74, 0.48 + SUN.y, -0.5).normalize().lerp(SUN, 1 - fxK).normalize() : SUN, 150); sunL.target.updateMatrixWorld();
     /* life: lamps, flicker, sea, flags, people, boats, gulls, clouds, the lighthouse beam */
     const fl = 1 + Math.sin(t * 9) * 0.05 + Math.sin(t * 23 + 1) * 0.03;
     bulbMat.color.setRGB(2.6 * lampK * fl, 1.6 * lampK * fl, 0.6 * lampK);
     glassMat.color.setRGB(1.8 * fl * (0.5 + 0.5 * lampK), 1.25 * fl * (0.5 + 0.5 * lampK), 0.55 * (0.5 + 0.5 * lampK));
-    deskLamp.intensity = 7 * fl; cabinFill.intensity = 4.6 * fl; stairL.intensity = 4 * fl; doorL.intensity = 3 * lampK * fl; foreL.forEach(l => { l.intensity = 2.6 * lampK * fl; });
+    deskLamp.intensity = 7 * fl; cabinFill.intensity = 4.6 * fl; stairL.intensity = (4 - 2.2 * stairSoft) * fl; stairFill.intensity = 1.5 * stairSoft * fl; doorL.intensity = 3 * lampK * fl; foreL.forEach(l => { l.intensity = 2.6 * lampK * fl; });
     flags.forEach(({ f, base }, i) => { const a = f.geometry.attributes.position; for (let k = 0; k < a.count; k++) { const x = base[k * 3]; a.array[k * 3 + 2] = Math.sin(x * 2 - t * 4 - i) * 0.18 * (x / 3); } a.needsUpdate = true; });
     const greet = sm(0.3, 1, docked);
     people.forEach(o => { o.arm.rotation.z = o.wave ? -2.6 + Math.sin(t * 6 + o.ph) * 0.45 * greet : -0.2; });
@@ -861,11 +886,14 @@ export async function start(canvas, { reduced = false, lite = false } = {}) {
     beam.rotation.y = t * 0.6;
   }
   /* while it plays: a device that cannot keep up gets a smaller picture, step by step, never a frozen one */
-  let slowMs = 0, slowN = 0;
+  let slowMs = 0, slowN = 0, heavy = 0;
   function pace(ms) {
     if (ms > 400) return;
     slowMs += ms; if (++slowN < 40) return;
     const avg = slowMs / slowN; slowMs = slowN = 0;
+    /* the extra look goes only when it stays slow (under 40 pictures a second, twice in a row), not for one hitch on the stairs */
+    heavy = avg > 25 ? heavy + 1 : 0;
+    if (heavy > 1 && fxLive && !force) { fxOff(true); canvas.dataset.look += ' off'; return; }
     if (avg > 40 && pr > 0.55) { size(Math.max(0.55, pr * 0.8)); step(0); draw(); }
   }
   const size = v => { pr = v; renderer.setPixelRatio(v); if (composer) composer.setPixelRatio(v); frame(); };
@@ -881,7 +909,7 @@ export async function start(canvas, { reduced = false, lite = false } = {}) {
     warming = true;
     const rest = () => new Promise(r => setTimeout(r, 0)), px = new Uint8Array(4), gl = renderer.getContext();
     const shot = () => { step(0); draw(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); };
-    const stand = k => { Object.assign(cur, { p: k.p.clone(), yaw: k.yaw, pitch: k.pitch, hour: k.hour, z: k.z }); };
+    const stand = k => { Object.assign(cur, { p: k.p.clone(), yaw: k.yaw, pitch: k.pitch, hour: k.hour, z: k.z, f: k.f, a: k.a }); };
     for (const k of Object.keys(TEX)) { renderer.initTexture(TEX[k]); await rest(); }
     step(0);
     try { await renderer.compileAsync(scene, camera); } catch (e) { /* compiled on first use instead */ }
@@ -889,15 +917,20 @@ export async function start(canvas, { reduced = false, lite = false } = {}) {
     /* the turn itself, a few steps of it */
     for (const f of [0.25, 0.5, 0.75]) { stand(Object.assign({}, KEYS[1], { p: KEYS[0].p.clone().lerp(KEYS[1].p, f), yaw: Math.PI * f, hour: f })); shot(); await rest(); }
     /* only a device that is slow here, and that a smaller picture really helps, gets one */
-    const cost = async () => { let ms = 0; for (const k of [KEYS[2], KEYS[4]]) { stand(k); shot(); const a = performance.now(); shot(); shot(); shot(); ms = Math.max(ms, (performance.now() - a) / 3); await rest(); } return ms; };
-    let ms = reduced ? 0 : await cost();
+    /* the middle one of five, so one hitch elsewhere on the device does not decide */
+    const cost = async () => { let ms = 0; for (const k of [KEYS[2], KEYS[4]]) { stand(k); shot(); shot(); const T = []; for (let i = 0; i < 5; i++) { const a = performance.now(); shot(); T.push(performance.now() - a); } ms = Math.max(ms, T.sort((x, y) => x - y)[2]); await rest(); } return ms; };
+    let ms = reduced && !fxLive ? 0 : await cost();
+    const msRich = ms;
     for (let tries = 0; tries < 3 && ms > 15 && pr > 1; tries++) {
       const was = pr; size(Math.max(1, pr * Math.max(0.65, Math.sqrt(13 / ms))));
       const now = await cost(); if (now > ms * 0.9) { size(was); break; }
       ms = now;
     }
+    /* the extra look (about a fifth more work) stays only where a picture is still ready in time; measured here one picture at a time with every shadow redrawn, so slower than it plays. pace() keeps watching afterwards */
+    if (fxLive && !force && ms > 24) { fxOff(); ms = await cost(); }
     if (composer && ms > 34) { goDirect(); step(0); try { await renderer.compileAsync(scene, camera); } catch (e) { /* on first use */ } for (const k of KEYS) { stand(k); shot(); await rest(); } ms = await cost(); }
     if (!composer && ms > 26) size(Math.max(0.6, Math.min(pr, pr * Math.sqrt(22 / ms))));
+    canvas.dataset.look = `${composer ? (fxLive ? 'rich' : 'full') : 'direct'} ${fx ? msRich.toFixed(1) + '/' : ''}${ms.toFixed(1)}ms pr${pr.toFixed(2)}`;
     stand(KEYS[0]); t = 0; warming = false; renderer.shadowMap.needsUpdate = true;
   })();
   last = performance.now();
@@ -911,7 +944,7 @@ export async function start(canvas, { reduced = false, lite = false } = {}) {
       return new Promise(res => {
         if (i <= stage || move) return res();
         const from = stage, b = KEYS[i];
-        if (instant) { Object.assign(cur, { p: b.p.clone(), yaw: b.yaw, pitch: b.pitch, hour: b.hour, z: b.z }); stage = i; holdT = 0; step(0); draw(); return res(); }
+        if (instant) { Object.assign(cur, { p: b.p.clone(), yaw: b.yaw, pitch: b.pitch, hour: b.hour, z: b.z, f: b.f, a: b.a }); stage = i; holdT = 0; step(0); draw(); return res(); }
         const pts = [cur.p.clone(), ...PATHS[i].via, b.p.clone()];
         const startZ = cur.z; KEYS[from] = Object.assign({}, KEYS[from], { z: startZ - Math.min(holdT, 25) * 1.2 });
         move = { from, to: i, el: 0, T: PATHS[i].T, walk: PATHS[i].walk, curve: new THREE.CatmullRomCurve3(pts, false, 'centripetal'), res };
@@ -919,7 +952,7 @@ export async function start(canvas, { reduced = false, lite = false } = {}) {
     },
     /* look up into the morning sky; resolves once only sky is in view */
     rise() { return new Promise(res => { if (reduced) return res(); rise = { el: 0, T: 2.8, res, done: false }; }); },
-    stop() { alive = false; ro.disconnect(); removeEventListener('pointermove', onMove); envs.forEach(e => e.dispose()); if (composer) composer.dispose(); renderer.dispose(); }
+    stop() { alive = false; ro.disconnect(); removeEventListener('pointermove', onMove); envs.forEach(e => e.dispose()); if (ao) { ao.dispose(); dof.dispose(); } if (composer) composer.dispose(); renderer.dispose(); }
   };
 
   /* ---------------- helpers ---------------- */
@@ -941,6 +974,8 @@ export async function start(canvas, { reduced = false, lite = false } = {}) {
       list.forEach(o => o.removeFromParent()); group.add(m); geos.forEach(x => x.dispose());
     });
   }
+  /* bare stone: grain and relief from the rock photo, on strong devices */
+  function rocky(mat) { return fx && TEX.ground_rock_diff ? fx.relief(mat, { photo: TEX.ground_rock_diff, tile: 6, depth: 0.25, far: 90, rim: 0.12, paint: true }) : mat; }
   /* tree crowns: leaf clusters from the grass photo, laid on from three sides, and shade gathering underneath */
   function leafy(mat, tile) {
     const tex = TEX.ground_grass_diff; if (!tex) return mat;
@@ -953,10 +988,11 @@ export async function start(canvas, { reduced = false, lite = false } = {}) {
           vec3 w = pow(abs(normalize(vLeafN)), vec3(3.0)); w /= w.x + w.y + w.z; vec3 q = vLeafP / ${tile.toFixed(1)};
           vec3 l = texture2D(tLeaf, q.zy).rgb * w.x + texture2D(tLeaf, q.xz).rgb * w.y + texture2D(tLeaf, q.xy).rgb * w.z;
           float k = dot(l, vec3(0.3, 0.59, 0.11)) / max(0.02, dot(texture2D(tLeaf, q.xz, 12.0).rgb, vec3(0.3, 0.59, 0.11)));
-          diffuseColor.rgb *= clamp(mix(1.0, k, 1.3), 0.25, 1.9) * mix(0.5, 1.12, smoothstep(-0.7, 0.8, vLeafY));
+          diffuseColor.rgb *= clamp(mix(1.0, k, mix(0.8, 0.25, smoothstep(40.0, 220.0, length(vViewPosition)))), 0.4, 1.6) * mix(0.5, 1.12, smoothstep(-0.7, 0.8, vLeafY));
         }`);
     };
     mat.customProgramCacheKey = () => 'leafy' + tile;
+    if (fx) fx.relief(mat, { through: 0.45 });
     return mat;
   }
   function sailMesh(wTop, wBot, h, belly) {

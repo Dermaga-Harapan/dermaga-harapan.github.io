@@ -78,7 +78,7 @@
     async function boot(lite) {
       const old = el.querySelector('canvas'), cv = old.cloneNode(false); old.replaceWith(cv);
       const m = await import(new URL('assets/app/finale-scene.js', document.baseURI).href);
-      const api = await m.start(cv, { reduced, lite });
+      const api = await m.start(cv, { reduced, lite, rich: !lite && !!(DH.sceneRich && DH.sceneRich()), force: new URL(location.href).searchParams.get('3d') === 'max' });
       if (ended) { api.stop(); return; }
       scene = api; el.classList.add('is-3d');
       cv.addEventListener('webglcontextlost', () => {

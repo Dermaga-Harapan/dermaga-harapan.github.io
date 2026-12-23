@@ -1725,6 +1725,23 @@ html.js-rise .people[data-grow].is-in svg.on { fill: #d9692c; }
 .bkcard__art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
 .bkcard__body { padding: var(--sp-5); display: grid; gap: var(--sp-2); }
 .bkcard__body p { line-height: 1.65; }
+/* the shortage of guidance counsellors */
+html[data-theme="dark"] .bkgap .waffle .off { fill: rgb(255 255 255 / .14); }
+html[data-theme="dark"] .bkgap__bar i[style*="#1d5c8f"], html[data-theme="dark"] .bkgap__bar i[style*="#2a5a8c"] { background: #8cc4f2 !important; }
+.bkgap { margin-top: var(--sp-4); gap: var(--sp-3); }
+.bkgap__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); }
+.bkgap__fig { margin: 0; display: grid; gap: var(--sp-2); align-content: start; }
+.bkgap__fig > *, .bkgap__pair p { margin: 0; }
+.bkgap__pair { display: grid; grid-template-columns: minmax(0, 210px) auto; gap: var(--sp-3); align-items: center; justify-content: start; }
+.bkgap__n { font: 800 clamp(24px, 1.2vw + 16px, 36px)/1.15 var(--font-display); letter-spacing: -0.02em; }
+.bkgap__pair .bkgap__who + .bkgap__n { margin-top: var(--sp-2); }
+.bkgap__who { color: var(--p-muted); font-weight: 600; }
+.bkgap__row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px var(--sp-2); }
+.bkgap__row p { margin: 0; }
+.bkgap__v { font: 800 clamp(24px, 1.2vw + 16px, 36px)/1.15 var(--font-display); }
+.bkgap__bar { grid-column: 1 / -1; height: 22px; } .bkgap__bar i { display: block; height: 100%; border-radius: 4px; }
+.bkgap .src { line-height: 1.6; } .bkgap .src a { color: inherit; text-decoration: underline; }
+@media (max-width: 767px) { .bkgap__grid { grid-template-columns: 1fr; } .bkgap__pair { grid-template-columns: minmax(0, 150px) auto; } }
 .bkcard__seal { padding: var(--sp-3); border-radius: 14px; background: var(--c-primary-l); font-weight: 700; border-left: 5px solid var(--c-primary); }
 /* 04: warm brown dusk */
 .scene--dusk2 { background: linear-gradient(172deg, #172235 0%, #2c2230 28%, #4a2a1d 58%, #7a3d17 84%, #a4521d 100%); }

@@ -125,6 +125,32 @@ def people():
     return '<div class="people" data-grow role="img" aria-label="Hampir 3 dari 10 mahasiswa" data-en-aria-label="Nearly 3 in 10 students">' + ''.join(
         f'<svg viewBox="0 0 24 24" class="{"on" if i < 3 else ""}" style="--i:{i}" aria-hidden="true">{PERSON}</svg>' for i in range(10)) + '</div>'
 
+# ---------- chart E: the shortage of guidance counsellors (PB ABKIN to Komisi X DPR RI, 8 Nov 2023) ----------
+def bk_gap():
+    bar = lambda v, c, i, e, w: f'''<div class="bkgap__row"><p class="bkgap__who" data-en="{e}">{i}</p><p class="bkgap__v">1 : {v}</p><span class="bkgap__bar" aria-hidden="true"><i style="width:{w:.1f}%;background:{c}"></i></span></div>'''
+    link = lambda u, t: f'<a href="{u}" target="_blank" rel="noopener">{t}</a>'
+    tempo = link('https://www.tempo.co/politik/indonesia-kekurangan-242-ribu-guru-bk-rasio-saat-ini-1-570-123096', 'Tempo')
+    antara = link('https://www.antaranews.com/berita/3813627/di-dpr-pb-abkin-paparkan-ri-kekurangan-242-ribu-guru-bk', 'ANTARA')
+    src_i = f'Sumber: PB ABKIN (Asosiasi Bimbingan dan Konseling Indonesia) dalam rapat dengan Komisi X DPR RI, 8 November 2023, diberitakan {tempo} dan {antara}. Kebutuhan 300 ribu dihitung dari 45 juta siswa SD sampai SMA/SMK. Rasio 1 : 570 memakai hitungan lain, yaitu 33 ribu guru BK untuk 18,8 juta siswa, jadi kedua angka tidak bisa digabung.'
+    src_e = f'Source: PB ABKIN (the Indonesian Guidance and Counselling Association) in a hearing with Commission X of the House of Representatives, 8 November 2023, reported by {tempo} and {antara}. The need for 300 thousand is worked out from 45 million students from primary to senior secondary. The 1 : 570 ratio uses another count, 33 thousand counsellors for 18.8 million students, so the two figures cannot be combined.'
+    return f'''<article class="bigfact bkgap" id="guru-bk" data-rise>
+        {h('h2', 'Indonesia kekurangan 242 ribu guru BK', 'Indonesia is short of 242 thousand school counsellors')}
+        <div class="bkgap__grid">
+          <figure class="bkgap__fig" data-grow>
+            <figcaption class="t-label" data-en="Counsellors needed: 300 thousand">Guru BK yang dibutuhkan: 300 ribu</figcaption>
+            <div class="bkgap__pair">{waffle(19, C25, 'Dari 300 ribu guru BK yang dibutuhkan, baru ada 58 ribu')}
+              <div><p class="bkgap__n" data-en="58 thousand">58 ribu</p><p class="bkgap__who" data-en="already there">sudah ada</p><p class="bkgap__n" data-en="242 thousand">242 ribu</p><p class="bkgap__who" data-en="still missing">masih kurang</p></div></div>
+            <p class="statfig__key" data-en="1 square = 3 thousand counsellors (rounded)">1 kotak = 3 ribu guru BK (dibulatkan)</p>
+          </figure>
+          <figure class="bkgap__fig">
+            <figcaption class="t-label" data-en="Students looked after by one counsellor">Siswa yang didampingi satu guru BK</figcaption>
+            {bar(150, C22, 'Seharusnya', 'As it should be', 150 / 5.7)}{bar(570, C25, 'Kenyataannya', 'In reality', 100)}
+            {p('Satu guru BK mendampingi hampir empat kali lebih banyak siswa daripada seharusnya. Wajar kalau tidak semua siswa sempat mengobrol lama soal jurusan.', 'One counsellor looks after almost four times as many students as they should. No wonder not every student gets a long talk about majors.')}
+          </figure>
+        </div>
+        <p class="src" data-en="{en_attr(src_e)}">{src_i}</p>
+      </article>'''
+
 worry_ic = ['trend', 'users', 'home', 'clock', 'clip', 'pin', 'eye', 'spark']
 factor_ic = ['trend', 'users', 'eye', 'compass']
 msg_ic = {'Siswa': 'cap', 'Orang Tua': 'heart', 'Guru BK': 'compass'}
@@ -146,7 +172,7 @@ def person(t):
           </div>
         </article>'''
 
-CH = [('#landasan', '01', 'Data PISA 2025', 'PISA 2025 data'), ('#jurusan', '02', 'Salah jurusan & Guru BK', 'Wrong majors & BK teachers'), ('#akar', '03', 'Delapan keresahan', 'Eight worries'),
+CH = [('#landasan', '01', 'Data PISA 2025', 'PISA 2025 data'), ('#jurusan', '02', 'Salah jurusan & kekurangan Guru BK', 'Wrong majors & the BK teacher shortage'), ('#akar', '03', 'Delapan keresahan', 'Eight worries'),
       ('#visi', '04', 'Visi & batasan', 'Vision & limits'), ('#pesan', '05', 'Surat untuk siswa, orang tua, Guru BK', 'Letters to students, parents, BK teachers'), ('#inklusi', '06', 'Komitmen inklusi', 'Inclusion'), ('#data', '07', 'Perlindungan data', 'Data protection')]
 
 
@@ -254,7 +280,7 @@ body = f'''<main id="top" class="about about--short">
 </main>'''
 page('tentang.html', 'Tentang Dermaga Harapan: siapa kami dan kenapa ini dibuat', 'About Dermaga Harapan: who we are and why we made this',
      'Apa itu Dermaga Harapan, kenapa dibuat, siapa pembuatnya, dan bagaimana datamu dijaga.',
-     body, '<script src="assets/app/cinema.js?v=129"></script>', current='tentang.html')
+     body, '<script src="assets/app/cinema.js?v=130"></script>', current='tentang.html')
 
 # ================= riset.html =================
 body = f'''<main id="top" class="about about--riset">
@@ -345,6 +371,7 @@ body = f'''<main id="top" class="about about--riset">
           </div>
         </article>
       </div>
+      {bk_gap()}
     </div>
   </section>
 
@@ -411,4 +438,4 @@ body = f'''<main id="top" class="about about--riset">
 </main>'''
 page('riset.html', 'Riset dan Komitmen Dermaga Harapan: PISA 2025, Guru BK, inklusi, dan data', 'Dermaga Harapan research and commitments: PISA 2025, BK teachers, inclusion and data',
      'Data PISA 2025, penelitian salah jurusan, peran Guru BK, akar keresahan pendiri, komitmen GEDSI, dan prinsip perlindungan data.',
-     body, '<script src="assets/app/cinema.js?v=129"></script>')
+     body, '<script src="assets/app/cinema.js?v=130"></script>')
