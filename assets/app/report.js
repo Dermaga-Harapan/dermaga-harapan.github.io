@@ -365,6 +365,8 @@
       : `<p class="t-small muted">${L(`Bidang kerja dihitung dari kebiasaanmu, terpisah dari peringkat jurusan. Jurusan teratasmu, ${esc(X(pf, 'majorName'))}, bisa mengantar ke bidang kerja lain juga, karena satu pekerjaan bisa dicapai dari banyak jurusan.`, `Fields of work are scored from your habits, separately from the major ranking. Your top major, ${esc(X(pf, 'majorName'))}, can lead to other fields too, since one job can be reached from many majors.`)}</p>`;
   }
 
+  /* one field of work, five ways in (moved here from the About page) */
+  const SDM = [['Psikologi', 'Psychology', 'memahami perilaku orang dan kesehatan mental', 'understanding behaviour and mental health'], ['Sosiologi', 'Sociology', 'memahami budaya organisasi dan dinamika kelompok', 'understanding organisational culture and group dynamics'], ['Manajemen', 'Management', 'menyusun strategi dan membuat kerja lebih efisien', 'planning strategy and making work more efficient'], ['Hukum', 'Law', 'menguasai aturan ketenagakerjaan', 'knowing labour law'], ['Bimbingan dan Konseling', 'Guidance and Counselling', 'mendampingi orang dan menengahi masalah', 'mentoring people and mediating']];
   function c3() {
     const c = careers[careerTab] || careers[0]; if (!c) return '';
     return `${sub(L('Bidang Pekerjaan yang Relevan', 'Relevant fields of work'), 'briefcase', 'coral')}
@@ -384,6 +386,7 @@
         ${X(c, 'alternativePathways') ? `<p class="t-small muted">${esc(X(c, 'alternativePathways'))}</p>` : ''}
       </div>
       <p class="callout callout--sun">${icon('route')}<span>${L('Ingat: satu pekerjaan bisa dicapai dari banyak jurusan. Pilih jalur yang paling kamu minati.', 'Remember: one job can be reached from many majors. Pick the path that interests you most.')}</span></p>
+      ${fold('contohsdm', L('Contoh: lima jurusan, satu bidang kerja SDM', 'Example: five majors, one field of work, HR'), 'users', 'sky', `<dl class="sdm">${SDM.map(([a, b, d, e]) => `<div><dt>${L(a, b)}</dt><dd>${L(d, e)}</dd></div>`).join('')}</dl><p class="t-small">${L('Tidak ada satu jurusan yang mutlak lebih unggul; masing-masing membawa kekuatan yang berbeda.', 'No single major is better than the rest; each brings a different strength.')}</p>`)}
       ${fold('caraide', L('Cara menentukan ide karier buatmu', 'How your career ideas are chosen'), 'info', 'sky', `<ol class="flow">${P.funnel ? `<li><span class="num">1</span>${L(`Pilihanmu di ${R.order.length} situasi`, `Your choices in ${R.order.length} situations`)}</li><li><span class="num">2</span>${L('Jurusan yang paling cocok dari corongmu', 'The majors your funnel ranked highest')}</li><li><span class="num">3</span>${L('Pekerjaan tempat beberapa jurusan itu bertemu', 'Jobs where several of those majors meet')}</li>` : `<li><span class="num">1</span>${L('Pilihanmu di 30 situasi', 'Your choices in 30 situations')}</li><li><span class="num">2</span>${L('Kebiasaan & kemampuan yang paling sering muncul', 'The habits and competencies that show up most')}</li><li><span class="num">3</span>${L('Bidang kerja yang memakai kombinasi itu', 'Fields of work that use that mix')}</li>`}<li><span class="num">4</span>${L('Beberapa jurusan yang bisa mengantarmu ke sana', 'Several majors that can lead you there')}</li></ol>`)}`;
   }
 

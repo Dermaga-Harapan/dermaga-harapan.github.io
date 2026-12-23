@@ -1,6 +1,7 @@
-# Tentang Kami: the About page as a sequence of scenes, like the landing page.
+# Two pages. tentang.html (short, for students): what this is, why it exists, what it is not, who made it, your data.
+# riset.html (full, for teachers, parents and schools): the PISA data, wrong majors, the eight worries, the letters, GEDSI and data principles.
 # Runs inside build.py (exec), so it uses its parsed Appendix B text (quote, para, pisa_p, ...) and its helpers p(), h(), A(), en_attr().
-# Every sentence of Appendix B is kept word for word; the slates, chart titles and figure labels are the only added words.
+# riset.html keeps the sentences of Appendix B word for word, except data principle 1, which follows the privacy note of the form; tentang.html is a short retelling.
 
 ICON = {
     'trend': '<path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/>',
@@ -129,61 +130,142 @@ factor_ic = ['trend', 'users', 'eye', 'compass']
 msg_ic = {'Siswa': 'cap', 'Orang Tua': 'heart', 'Guru BK': 'compass'}
 data_ic = ['lock', 'eyeoff', 'school', 'compass']
 
-# the hub: one field of work, five majors that lead to it. HTML pills, so any label fits in both languages.
-HUB_IC = ['brain', 'users', 'chart', 'scale', 'heart']
-def hub():
-    import math
-    lines = ''
-    nodes = ''
-    for k, (n, e, i2, e2) in enumerate(majors):
-        a = math.radians(-90 + k * 72)
-        x, y = 50 + 36 * math.cos(a), 50 + 40 * math.sin(a)
-        lines += f'<line class="hub2__line" data-k="{k}" x1="50" y1="50" x2="{x:.1f}" y2="{y:.1f}" style="--i:{k}"/>'
-        nodes += f'<li class="hub2__node" data-k="{k}" style="--x:{x:.1f}%;--y:{y:.1f}%;--i:{k}"><span class="hub2__ic">{ic(HUB_IC[k])}</span><span data-en="{A(e)}">{A(n)}</span></li>'
-    return f'''<div class="hub2" role="img" aria-label="Bidang SDM dapat dimasuki dari Psikologi, Sosiologi, Manajemen, Hukum, dan Bimbingan dan Konseling" data-en-aria-label="Human resources can be entered from Psychology, Sociology, Management, Law, and Guidance and Counseling">
-        <svg class="hub2__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{lines}</svg>
-        <span class="hub2__orbit" aria-hidden="true"></span>
-        <div class="hub2__core" aria-hidden="true"><b data-en="People &amp; HR">Bidang SDM</b><small data-en="one field of work">satu bidang kerja</small></div>
-        <ul class="hub2__nodes" aria-hidden="true">{nodes}</ul>
-      </div>'''
-
-# the two people behind the project, with what they asked to be shown
+# the two people behind the project; one shared contact for both (the team's email)
 TEAM = [
-    ('jodi', 'Muhammad Jodi Avansyah', 'Pendiri', 'Founder', '25 Februari 2004', '25 February 2004', 'Sosiologi, Universitas Padjadjaran', 'Sociology, Universitas Padjadjaran', '082112998776', 'Berdiri dengan tangan bersedekap di halaman sekolah', 'Standing with arms crossed in a school yard'),
-    ('haykal', 'Muhammad Haykal Ardiaz', 'Salah Satu Pendiri', 'Co-Founder', '1 November 2003', '1 November 2003', 'Psikologi, Universitas Negeri Jakarta', 'Psychology, Universitas Negeri Jakarta', '087752861753', 'Bersandar di dinding atap dengan satu tangan di saku', 'Leaning on a rooftop wall with one hand in a pocket'),
+    ('jodi', 'Muhammad Jodi Avansyah', 'Pendiri', 'Founder', 'Sosiologi, Universitas Padjadjaran', 'Sociology, Universitas Padjadjaran', 'Berdiri dengan tangan bersedekap di halaman sekolah', 'Standing with arms crossed in a school yard'),
+    ('haykal', 'Muhammad Haykal Ardiaz', 'Salah Satu Pendiri', 'Co-Founder', 'Psikologi, Universitas Negeri Jakarta', 'Psychology, Universitas Negeri Jakarta', 'Bersandar di dinding atap dengan satu tangan di saku', 'Leaning on a rooftop wall with one hand in a pocket'),
 ]
 def person(t):
-    k, n, r, re_, b, be, ed, ede, ph, alt, alte = t
-    tel = '+62' + ph[1:]
-    return f'''<article class="crew" data-rise>
+    k, n, r, re_, ed, ede, alt, alte = t
+    return f'''<article class="crew crew--s" data-rise>
           <div class="crew__ph"><img src="assets/art/team/{k}.webp" alt="{A(n)}, {A(alt)}" data-en-alt="{en_attr(n + ', ' + alte)}" width="840" height="1050" loading="lazy"></div>
           <div class="crew__body">
             <p class="crew__role" data-en="{en_attr(re_)}">{A(r)}</p>
             <h3 class="crew__name">{A(n)}</h3>
-            <dl class="crew__facts">
-              <div><dt>{ic('clock')}<span data-en="Date of birth">Tanggal lahir</span></dt><dd data-en="{en_attr(be)}">{A(b)}</dd></div>
-              <div><dt>{ic('cap')}<span data-en="Education">Pendidikan</span></dt><dd data-en="{en_attr(ede)}">{A(ed)}</dd></div>
-              <div><dt>{ic('pin')}<span data-en="Phone">Nomor telepon</span></dt><dd><a href="tel:{tel}">{ph}</a></dd></div>
-            </dl>
+            <p class="crew__ed" data-en="{en_attr(ede)}">{A(ed)}</p>
           </div>
         </article>'''
 
-CH = [('#nama', '02', 'Makna nama', 'Our name'), ('#visi', '03', 'Visi & posisi', 'Vision & stance'), ('#landasan', '04', 'Mengapa ini penting', 'Why it matters'),
-      ('#jurusan', '05', 'Salah jurusan & BK', 'Wrong majors & BK'), ('#akar', '06', 'Akar keresahan', 'Founding roots'), ('#multijalur', '07', 'Multijalur', 'Many pathways'),
-      ('#pesan', '08', 'Pesan', 'Messages'), ('#data', '09', 'Inklusi & data', 'Inclusion & data'), ('#tim', '10', 'Tim', 'The team')]
+CH = [('#landasan', '01', 'Data PISA 2025', 'PISA 2025 data'), ('#jurusan', '02', 'Salah jurusan & Guru BK', 'Wrong majors & BK teachers'), ('#akar', '03', 'Delapan keresahan', 'Eight worries'),
+      ('#visi', '04', 'Visi & batasan', 'Vision & limits'), ('#pesan', '05', 'Surat untuk siswa, orang tua, Guru BK', 'Letters to students, parents, BK teachers'), ('#inklusi', '06', 'Komitmen inklusi', 'Inclusion'), ('#data', '07', 'Perlindungan data', 'Data protection')]
 
-LENTERA = '<svg class="dh-lentera" viewBox="0 0 100 170" aria-hidden="true" focusable="false"><rect x="18" y="20" width="9" height="146" rx="3" fill="#8a5a33"/><path d="M22 30 H66" stroke="#8a5a33" stroke-width="6" stroke-linecap="round"/><g class="dh-hang"><line x1="62" y1="33" x2="62" y2="46" stroke="#1d2b3a" stroke-width="2.5"/><circle class="dh-glow" cx="62" cy="70" r="30" fill="#f2b84b"/><path d="M50 48 H74 L70 54 H54 Z" fill="#1f3b5c"/><rect x="51" y="54" width="22" height="30" rx="4" fill="#1f3b5c"/><rect x="55" y="58" width="14" height="22" rx="3" fill="#ffe2a0"/><path d="M62 62 q-4 7 0 13 q4 -6 0 -13z" fill="#e07a3f"/><rect x="53" y="84" width="18" height="4" rx="2" fill="#15293f"/></g><rect x="6" y="160" width="40" height="8" rx="3" fill="#6f4627"/></svg>'
 
-body = f'''<main id="top" class="about">
-  <!-- 01: the harbour of hope, the students at the edge of the dock -->
+# data principle 1 as the form's privacy note says it
+data4[0] = ('1', 'Kami mencatat nama, sekolah, kelas, cita-cita, jawaban, dan tautan hasilmu.', 'We record your name, school, grade, dream, answers and the link to your results.')
+ARROW = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>'
+def more(href, i, e):
+    return f'<a class="ab-more" href="{href}"><span data-en="{en_attr(e)}">{A(i)}</span>{ARROW}</a>'
+
+short = [worries[0], worries[5], worries[6]]
+safe = [('clip', 'Yang kami catat: nama, sekolah, kelas, cita-cita, jawaban, dan tautan hasilmu.', 'What we record: your name, school, grade, dream, answers and the link to your results.'),
+        ('eyeoff', 'Nama dan hasilmu tidak pernah ditampilkan ke publik.', 'Your name and results are never shown to the public.'),
+        ('compass', 'Hasilnya bahan refleksi, bukan diagnosis atau vonis masa depan.', 'The result is for reflection, not a diagnosis or a verdict on your future.')]
+
+# ================= tentang.html =================
+body = f'''<main id="top" class="about about--short">
+  <script>/* sections that moved to riset.html: old links still arrive */if(/^#(landasan|jurusan|akar|visi|pesan|inklusi)$/.test(location.hash))location.replace('riset.html'+location.hash)</script>
   <section class="hero ahero" data-enter data-tone="dark" aria-labelledby="ab-h">
     <img class="ahero__img" src="assets/art/canva/tentang-dermaga-senja.jpg" width="1344" height="758" alt="" aria-hidden="true">
     <div class="ahero__shade" aria-hidden="true"></div>
     <div class="dhero__bars" aria-hidden="true"><i></i><i></i></div>
     <div class="wrap ahero__wrap">
-      <a class="ahero__back" href="index.html">{ic('back')}<span data-en="Back to Exploration Portal">Kembali ke Halaman Utama</span></a>
       {slate('01', 'Tentang Dermaga Harapan', 'About Dermaga Harapan')}
       {h('h1', 'Sebelum Menentukan Arahmu.', 'Before Choosing Your Direction.', ' id="ab-h" class="ahero__h"')}
+      {p('Dermaga Harapan adalah tes gratis berisi 30 soal untuk mengenali minat dan kemampuanmu sebelum memilih jurusan.', 'Dermaga Harapan is a free 30-question test that helps you see your interests and abilities before you choose a major.', 'chero__lead')}
+    </div>
+  </section>
+
+  <!-- the name: two full-bleed pictures that meet at one lit lantern -->
+  <section class="scene nm no-day" id="nama" aria-labelledby="nm-h">
+    <div class="nm__half nm__half--pier" aria-hidden="true"><img src="assets/app/harbour-pier.jpg" width="1200" height="900" alt="" loading="lazy"></div>
+    <div class="nm__half nm__half--hope" aria-hidden="true"><img src="assets/app/harbour-poster.jpg" width="1600" height="900" alt="" loading="lazy"></div>
+    <svg class="nm__seam nm__seam--v" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="54" y1="0" x2="46" y2="100"/></svg>
+    <svg class="nm__seam nm__seam--h" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="54" x2="100" y2="48"/></svg>
+    <div class="nm__lamp" aria-hidden="true"><i class="nm__halo"></i><svg viewBox="0 0 60 200"><path d="M30 0V112" stroke="#d9a066" stroke-width="1.6"/><circle cx="30" cy="117" r="5" fill="none" stroke="#e8b27a" stroke-width="2.4"/><path d="M14 134 30 121l16 13z" fill="#24405f"/><rect x="15" y="134" width="30" height="42" rx="4" fill="#1f3b5c"/><rect x="19" y="138" width="22" height="34" rx="3" fill="#ffe7ae"/><path d="M30 144q-7 11 0 21 7-10 0-21z" fill="#f08a3c"/><path d="M30 138v34" stroke="#1f3b5c" stroke-width="1.4" opacity=".5"/><rect x="12" y="176" width="36" height="6" rx="3" fill="#15293f"/></svg></div>
+    <div class="nm__head">
+      {slate('02', 'Makna Nama', 'Our name')}
+      {h('h2', 'Dua kata, satu perjalanan', 'Two words, one voyage', ' id="nm-h" data-rise')}
+    </div>
+    <dl class="nm__dl">
+      <div class="nm__t nm__t--pier" data-rise><dt>Dermaga</dt><dd data-en="The pier: a place to pause and pack before you sail, not the end of the trip.">Tempat berhenti sejenak dan menyiapkan bekal sebelum berlayar, bukan tujuan akhir.</dd></div>
+      <div class="nm__t nm__t--hope" data-rise><dt>Harapan</dt><dd data-en="Hope: the belief that every student can grow, including those who never had the chance to find out how.">Keyakinan bahwa setiap siswa bisa berkembang, termasuk yang belum sempat mengenali potensinya.</dd></div>
+    </dl>
+  </section>
+
+  <section class="scene scene--dusk2 ab-why" id="kenapa" aria-labelledby="why-h">
+    <div class="wrap">
+      <div class="ab-why__grid">
+        <div class="ahead">
+          {slate('03', 'Kenapa Dibuat', 'Why we made it')}
+          <p class="ab-why__n" data-rise><span data-en="nearly">hampir</span> <b>30%</b></p>
+          {h('h2', 'mahasiswa dalam sebuah penelitian merasa salah jurusan', 'of students in one study felt they had chosen the wrong major', ' id="why-h" data-rise')}
+          {p('Penelitian terhadap 1.283 mahasiswa di Indonesia.', 'A study of 1,283 university students in Indonesia.', 'ahead__sub')}
+        </div>
+        <ul class="ab-why__list">{''.join(f'<li data-rise><span class="worries__ic">{ic(worry_ic[int(n) - 1])}</span><span class="worries__t" data-en="{en_attr(e)}">{A(i)}</span></li>' for n, i, e in short)}</ul>
+      </div>
+      {more('riset.html', 'Baca riset dan data lengkapnya', 'Read the full research and data')}
+    </div>
+  </section>
+
+  <section class="scene scene--paper" id="batas" aria-labelledby="b5-h">
+    <div class="wrap">
+      <div class="ahead">
+        {slate('04', 'Bukan dan Adalah', 'What it is and is not')}
+        {h('h2', 'Yang bisa dan tidak bisa kami lakukan', 'What we can and cannot do', ' id="b5-h" data-rise')}
+      </div>
+      <div class="swap" role="table" aria-label="Dermaga Harapan bukan dan adalah" data-en-aria-label="What Dermaga Harapan is not and is">
+        <div class="swap__head" role="row"><span role="columnheader" class="swap__no">{ic('x')}<span data-en="What Dermaga Harapan IS NOT">Dermaga Harapan BUKAN</span></span><span aria-hidden="true"></span><span role="columnheader" class="swap__yes">{ic('check')}<span data-en="What Dermaga Harapan IS">Dermaga Harapan ADALAH</span></span></div>
+        {''.join(f'<div class="swap__row" role="row" data-rise><p role="cell" class="swap__no" data-en="{en_attr(r[1])}">{A(r[0])}</p><span class="swap__arrow" aria-hidden="true">→</span><p role="cell" class="swap__yes" data-en="{en_attr(r[3])}">{A(r[2])}</p></div>' for r in pos[:3])}
+      </div>
+    </div>
+  </section>
+
+  <section class="scene scene--sand" id="tim" aria-labelledby="b9-h">
+    <div class="wrap">
+      <div class="ahead">
+        {slate('05', 'Tim', 'The team')}
+        {h('h2', 'Orang di Balik Dermaga Harapan', 'The People Behind Dermaga Harapan', ' id="b9-h" data-rise')}
+      </div>
+      <div class="people2">{''.join(person(t) for t in TEAM)}</div>
+      <p class="ab-mail" data-rise>{ic('mail')}<span><span data-en="Questions or a school partnership? Write to">Ada pertanyaan atau ingin bekerja sama untuk sekolahmu? Tulis ke</span> <a href="mailto:dermagaharapan2026@gmail.com">dermagaharapan2026<wbr>@gmail.com</a></span></p>
+    </div>
+  </section>
+
+  <section class="scene scene--paper" id="data" aria-labelledby="b8-h">
+    <div class="wrap">
+      <div class="ahead">
+        {slate('06', 'Datamu', 'Your data')}
+        {h('h2', 'Apa yang terjadi dengan datamu', 'What happens to your data', ' id="b8-h" data-rise')}
+      </div>
+      <ul class="ab-safe">{''.join(f'<li data-rise><span class="privacy__ic">{ic(k)}</span><span data-en="{en_attr(e)}">{A(i)}</span></li>' for k, i, e in safe)}</ul>
+      {more('riset.html#data', 'Baca prinsip perlindungan data', 'Read our data principles')}
+    </div>
+  </section>
+
+  <section class="scene aclose" aria-labelledby="b10-h">
+    <img class="aclose__img" src="assets/art/canva/dermaga-3d.jpg" width="1600" height="900" alt="" aria-hidden="true" loading="lazy">
+    <div class="aclose__shade" aria-hidden="true"></div>
+    <div class="wrap aclose__wrap">
+      {h('h2', 'Beri dirimu kesempatan untuk mengenal siapa dirimu.', 'Give yourself the chance to know who you are.', ' id="b10-h" data-rise')}
+      <a class="btn btn--primary aclose__btn" href="index.html#mulai" data-rise><span data-en="Set sail">Mulai Berlayar</span>{ARROW}</a>
+      {more('riset.html', 'Untuk guru, orang tua, dan sekolah: Riset & Komitmen', 'For teachers, parents and schools: Research & Commitments')}
+    </div>
+  </section>
+</main>'''
+page('tentang.html', 'Tentang Dermaga Harapan: siapa kami dan kenapa ini dibuat', 'About Dermaga Harapan: who we are and why we made this',
+     'Apa itu Dermaga Harapan, kenapa dibuat, siapa pembuatnya, dan bagaimana datamu dijaga.',
+     body, '<script src="assets/app/cinema.js?v=129"></script>', current='tentang.html')
+
+# ================= riset.html =================
+body = f'''<main id="top" class="about about--riset">
+  <section class="hero chero" data-enter data-tone="dark" aria-labelledby="rs-h">
+    <img class="ahero__img chero__img" src="assets/art/canva/tentang-peta-pesan.jpg" width="1344" height="756" alt="" aria-hidden="true">
+    <div class="ahero__shade" aria-hidden="true"></div>
+    <div class="dhero__bars" aria-hidden="true"><i></i><i></i></div>
+    <div class="wrap ahero__wrap">
+      <a class="ahero__back" href="tentang.html">{ic('back')}<span data-en="Back to About Us">Kembali ke Tentang Kami</span></a>
+      <p class="chero__kicker" data-en="For teachers, parents and schools">Untuk guru, orang tua, dan sekolah</p>
+      {h('h1', 'Riset & Komitmen', 'Research & Commitments', ' id="rs-h" class="ahero__h"')}
       <blockquote class="ahero__q" data-en="{en_attr(chr(8220) + quote.group(2) + chr(8221))}">“{A(quote.group(1))}”</blockquote>
     </div>
   </section>
@@ -200,51 +282,11 @@ body = f'''<main id="top" class="about">
     </div>
   </section>
 
-  <!-- 02: the meaning of the name, given its own screen right after the summary -->
-  <section class="scene mname" id="nama" aria-labelledby="nm-h">
-    <div class="wrap">
-      <div class="ahead mname__head">
-        {slate('02', 'Makna Nama', 'Our name')}
-        {h('h2', 'Makna Nama "Dermaga Harapan"', 'The Meaning Behind "Dermaga Harapan"', ' id="nm-h" data-rise')}
-      </div>
-      <div class="mname__eq">
-        <article class="mname__part" data-rise>
-          <figure class="mname__fig"><img src="assets/app/harbour-pier.jpg" alt="" aria-hidden="true" loading="lazy"><figcaption class="mname__w">Dermaga</figcaption></figure>
-          <p class="mname__tag" data-en="The harbour · a place of transition">Ruang transisi</p>
-          <p class="mname__p" data-en="{en_attr(dermaga.group(2))}">{A(dermaga.group(1))}</p>
-        </article>
-        <div class="mname__knot" aria-hidden="true">{LENTERA}</div>
-        <article class="mname__part mname__part--hope" data-rise>
-          <figure class="mname__fig"><img src="assets/app/harbour-poster-sm.jpg" alt="" aria-hidden="true" loading="lazy"><figcaption class="mname__w">Harapan</figcaption></figure>
-          <p class="mname__tag" data-en="Hope · a belief">Keyakinan</p>
-          <p class="mname__p" data-en="{en_attr(harapan.group(2))}">{A(harapan.group(1))}</p>
-        </article>
-      </div>
-      <p class="mname__sum" data-rise data-en="You are the passenger; the study path that fits you is your port.">Kamu penumpangnya, jurusan yang cocok adalah pelabuhan tujuannya.</p>
-    </div>
-  </section>
-
-  <!-- 03: where we are going, and what we are and are not -->
-  <section class="scene scene--paper" id="visi" aria-labelledby="b5-h">
-    <div class="wrap">
-      <div class="ahead">
-        {slate('03', 'Visi & Posisi', 'Vision & stance')}
-        {h('h2', 'Visi & Posisi Kami', 'Our Vision & Stance', ' id="b5-h" data-rise')}
-      </div>
-      <p class="vision" data-rise data-en="{en_attr(visi.group(2))}">{A(visi.group(1))}</p>
-      {h('h3', 'Batas-batas etika dan komitmen kami', 'Clear boundaries and principled commitments', ' class="t-label visi__sub" data-rise')}
-      <div class="swap" role="table" aria-label="Dermaga Harapan bukan dan adalah" data-en-aria-label="What Dermaga Harapan is not and is">
-        <div class="swap__head" role="row"><span role="columnheader" class="swap__no">{ic('x')}<span data-en="What Dermaga Harapan IS NOT">Dermaga Harapan BUKAN</span></span><span aria-hidden="true"></span><span role="columnheader" class="swap__yes">{ic('check')}<span data-en="What Dermaga Harapan IS">Dermaga Harapan ADALAH</span></span></div>
-        {''.join(f'<div class="swap__row" role="row" data-rise><p role="cell" class="swap__no" data-en="{en_attr(r[1])}">{A(r[0])}</p><span class="swap__arrow" aria-hidden="true">→</span><p role="cell" class="swap__yes" data-en="{en_attr(r[3])}">{A(r[2])}</p></div>' for r in pos)}
-      </div>
-    </div>
-  </section>
-
-  <!-- 04: why it matters: the data, on a night sea -->
+  <!-- why it matters: the data, on a night sea -->
   <section class="scene scene--night" id="landasan" aria-labelledby="b3-h">
     <div class="wrap">
       <div class="ahead">
-        {slate('04', 'Mengapa Ini Penting', 'Why it matters')}
+        {slate('01', 'Mengapa Ini Penting', 'Why it matters')}
         {h('h2', 'Landasan Masalah & Data Pendukung', 'The Problem Context & Supporting Data', ' id="b3-h" data-rise')}
         {p('Berpijak pada riset pendidikan, realitas sosial, dan temuan empiris', 'Grounded in educational research, social realities, and empirical findings', 'ahead__sub')}
       </div>
@@ -278,10 +320,10 @@ body = f'''<main id="top" class="about">
     </div>
   </section>
 
-  <!-- 05: wrong majors, and the guidance teachers -->
+  <!-- wrong majors, and the guidance teachers -->
   <section class="scene scene--sand" id="jurusan" aria-labelledby="b32-h">
     <div class="wrap">
-      <div class="ahead">{slate('05', 'Di Balik Pilihan Jurusan', 'Behind the choice of a major')}</div>
+      <div class="ahead">{slate('02', 'Di Balik Pilihan Jurusan', 'Behind the choice of a major')}</div>
       <div class="split2">
         <article class="bigfact" data-rise>
           {h('h2', 'Fenomena Merasa Salah Jurusan', 'Mismatched Majors Research', ' id="b32-h"')}
@@ -306,11 +348,11 @@ body = f'''<main id="top" class="about">
     </div>
   </section>
 
-  <!-- 06: the eight worries -->
+  <!-- the eight worries -->
   <section class="scene scene--dusk2" id="akar" aria-labelledby="b4-h">
     <div class="wrap">
       <div class="ahead">
-        {slate('06', 'Akar Keresahan', 'Founding roots')}
+        {slate('03', 'Akar Keresahan', 'Founding roots')}
         {h('h2', 'Akar Keresahan Pendiri', 'Founding Roots', ' id="b4-h" data-rise')}
         {p('Lahir dari pengalaman pribadi, studi Sosiologi, dan riset lapangan yang mempertemukan dengan ketimpangan', 'Born from personal journeys, sociological studies, and field social research', 'ahead__sub')}
         {p(intro4.group(1), intro4.group(2), 'ahead__lead')}
@@ -319,38 +361,38 @@ body = f'''<main id="top" class="about">
     </div>
   </section>
 
-  <!-- 06: one field of work, many majors -->
-  <section class="scene scene--sea2" id="multijalur" aria-labelledby="b6-h">
+  <!-- where we are going, and what we are and are not -->
+  <section class="scene scene--paper" id="visi" aria-labelledby="b5-h">
     <div class="wrap">
       <div class="ahead">
-        {slate('07', 'Multijalur', 'Many pathways')}
-        {h('h2', 'Hubungan Antara Pekerjaan dan Jurusan', 'Multi-Major Pathways to Professions', ' id="b6-h" data-rise')}
-        {p('Satu bidang pekerjaan dapat ditempuh melalui berbagai latar belakang pendidikan', 'One career field can be accessed through multiple academic backgrounds', 'ahead__sub')}
-        {p(intro6.group(1), intro6.group(2), 'ahead__lead')}
+        {slate('04', 'Visi & Posisi', 'Vision & stance')}
+        {h('h2', 'Visi & Posisi Kami', 'Our Vision & Stance', ' id="b5-h" data-rise')}
       </div>
-      <div class="hubwrap" data-rise>{hub()}</div>
-      <ul class="majors5">{''.join(f'<li data-rise data-k="{k}"><b data-en="{A(e)}">{A(n)}</b><span data-en="{en_attr(e2)}">{A(i2)}</span></li>' for k, (n, e, i2, e2) in enumerate(majors))}</ul>
-      {p(foot6.group(1).rstrip('*').strip(), foot6.group(2), 'src src--inv')}
+      <p class="vision" data-rise data-en="{en_attr(visi.group(2))}">{A(visi.group(1))}</p>
+      {h('h3', 'Batas-batas etika dan komitmen kami', 'Clear boundaries and principled commitments', ' class="t-label visi__sub" data-rise')}
+      <div class="swap" role="table" aria-label="Dermaga Harapan bukan dan adalah" data-en-aria-label="What Dermaga Harapan is not and is">
+        <div class="swap__head" role="row"><span role="columnheader" class="swap__no">{ic('x')}<span data-en="What Dermaga Harapan IS NOT">Dermaga Harapan BUKAN</span></span><span aria-hidden="true"></span><span role="columnheader" class="swap__yes">{ic('check')}<span data-en="What Dermaga Harapan IS">Dermaga Harapan ADALAH</span></span></div>
+        {''.join(f'<div class="swap__row" role="row" data-rise><p role="cell" class="swap__no" data-en="{en_attr(r[1])}">{A(r[0])}</p><span class="swap__arrow" aria-hidden="true">→</span><p role="cell" class="swap__yes" data-en="{en_attr(r[3])}">{A(r[2])}</p></div>' for r in pos)}
+      </div>
     </div>
   </section>
 
-  <!-- 07: three letters -->
+  <!-- three letters -->
   <section class="scene scene--sand" id="pesan" aria-labelledby="b7-h">
     <div class="wrap">
       <div class="ahead">
-        {slate('08', 'Surat dari Dermaga', 'Letters from the harbour')}
+        {slate('05', 'Surat dari Dermaga', 'Letters from the harbour')}
         {h('h2', 'Pesan', 'Messages', ' id="b7-h" data-rise')}
       </div>
-      <figure class="mapart" data-rise><img src="assets/art/canva/tentang-peta-pesan.jpg" width="1344" height="756" alt="" aria-hidden="true" loading="lazy"></figure>
       <div class="letters">{''.join(f'<figure class="letter" data-rise><span class="letter__stamp">{ic(msg_ic.get(who, "mail"))}</span><figcaption data-en="For {A(who_en)}">Untuk {A(who)}</figcaption><blockquote data-en="{en_attr(chr(8220) + me + chr(8221))}">“{A(mi)}”</blockquote><span class="letter__sign">Dermaga Harapan</span></figure>' for who, who_en, mi, me in msgs)}</div>
     </div>
   </section>
 
-  <!-- 08: the long view, GEDSI, and the data promise -->
-  <section class="scene scene--paper" id="data" aria-labelledby="b8-h">
+  <!-- the long view, GEDSI, and the data promise -->
+  <section class="scene scene--paper" id="inklusi" aria-labelledby="b8-h">
     <div class="wrap">
       <div class="ahead">
-        {slate('09', 'Inklusi & Data', 'Inclusion & data')}
+        {slate('06', 'Inklusi & Data', 'Inclusion & data')}
         {h('h2', 'Komitmen GEDSI & Etika Perlindungan Data', 'Our GEDSI Commitment & Data Ethics', ' id="b8-h" data-rise')}
       </div>
       <div class="split2 split2--top">
@@ -358,7 +400,7 @@ body = f'''<main id="top" class="about">
           <ul class="gedsi__ics" aria-hidden="true"><li>{ic('users')}<span data-en="Gender">Gender</span></li><li>{ic('access')}<span data-en="Disability">Disabilitas</span></li><li>{ic('globe')}<span>3T</span></li></ul>
           {h('h3', 'Komitmen GEDSI sebagai Arah Pengembangan Jangka Panjang', 'Our Long-Term GEDSI Commitment')}{p(g1.group(1), g1.group(2))}{p(g2.group(1), g2.group(2))}
         </article>
-        <article class="privacy" data-rise>
+        <article class="privacy" id="data" data-rise>
           {h('h3', 'Prinsip Perlindungan Data Pribadi', 'Data Protection Principles')}
           <ol>{''.join(f'<li><span class="privacy__ic">{ic(data_ic[k])}</span><span data-en="{en_attr(e)}">{A(i)}</span></li>' for k, (n, i, e) in enumerate(data4))}</ol>
         </article>
@@ -366,29 +408,7 @@ body = f'''<main id="top" class="about">
     </div>
   </section>
 
-  <!-- 09: the people behind it -->
-  <section class="scene scene--dusk2" id="tim" aria-labelledby="b9-h">
-    <div class="wrap">
-      <div class="ahead">
-        {slate('10', 'Tim', 'The team')}
-        {h('h2', 'Orang di Balik Dermaga Harapan', 'The People Behind Dermaga Harapan', ' id="b9-h" data-rise')}
-      </div>
-      <div class="people2">{''.join(person(t) for t in TEAM)}</div>
-    </div>
-  </section>
-
-  <!-- 10: the close, back at the harbour at dusk -->
-  <section class="scene aclose" aria-labelledby="b10-h">
-    <img class="aclose__img" src="assets/art/canva/dermaga-3d.jpg" width="1600" height="900" alt="" aria-hidden="true" loading="lazy">
-    <div class="aclose__shade" aria-hidden="true"></div>
-    <div class="wrap aclose__wrap">
-      {slate('11', 'Kapal Siap Berangkat', 'The ship is ready')}
-      {h('h2', 'Siap Mengenali Kompas Potensi Dirimu?', 'Ready to Uncover Your Compass?', ' id="b10-h" data-rise')}
-      {p(cta.group(1), cta.group(2), 'aclose__p')}
-      <a class="btn btn--primary aclose__btn" href="index.html#mulai" data-rise><span data-en="Start Exploring Now">Mulai Eksplorasi Sekarang</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
-  </section>
 </main>'''
-page('tentang.html', 'Tentang Dermaga Harapan: misi, riset PISA, dan perlindungan data', 'About Dermaga Harapan: mission, PISA research and data protection',
-     'Misi Dermaga Harapan, data PISA 2025, akar keresahan pendiri, positioning platform, komitmen GEDSI, dan prinsip perlindungan data.',
-     body, '<script src="assets/app/cinema.js?v=128"></script>', current='tentang.html')
+page('riset.html', 'Riset dan Komitmen Dermaga Harapan: PISA 2025, Guru BK, inklusi, dan data', 'Dermaga Harapan research and commitments: PISA 2025, BK teachers, inclusion and data',
+     'Data PISA 2025, penelitian salah jurusan, peran Guru BK, akar keresahan pendiri, komitmen GEDSI, dan prinsip perlindungan data.',
+     body, '<script src="assets/app/cinema.js?v=129"></script>')
