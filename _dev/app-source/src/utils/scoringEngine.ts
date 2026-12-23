@@ -594,8 +594,16 @@ export function calculateAssessmentResult(
       .map((c) => COMPETENCIES[c]?.name_en || COMPETENCIES[c]?.name || c)
       .join(' and ');
 
-    let matchReason = `Pola jawabanmu memperlihatkan kekuatan dominan pada ${topCompNamesId}. Jurusan ${m.name} memberi tempat belajar yang pas untuk cara berpikir ini dan mengarahkannya ke karier di masa depan.`;
-    let matchReason_en = `Your responses demonstrate prominent strengths in ${topCompNamesEn}. The ${m.name_en} curriculum within ${m.subCluster_en} provides an optimal learning environment to apply these cognitive instincts toward meaningful real-world challenges.`;
+    /* only call a habit a strength when it really is among this student's five highest */
+    const own = m.primaryCompetencies.filter((c) => sortedCompetencies.slice(0, 5).includes(c)).slice(0, 2);
+    const ownId = own.map((c) => (COMPETENCIES[c]?.name || c).toLowerCase()).join(' dan ');
+    const ownEn = own.map((c) => (COMPETENCIES[c]?.name_en || COMPETENCIES[c]?.name || c).toLowerCase()).join(' and ');
+    let matchReason = own.length
+      ? `Jurusan ${m.name} banyak memakai kebiasaan ${ownId}, yang termasuk kekuatan teratasmu.`
+      : `Jurusan ${m.name} banyak memakai kebiasaan ${topCompNamesId.toLowerCase()}. Kebiasaan itu belum menonjol di jawabanmu, jadi coba dulu kegiatannya sebelum memutuskan.`;
+    let matchReason_en = own.length
+      ? `${m.name_en} relies a lot on ${ownEn}, which is among your top strengths.`
+      : `${m.name_en} relies a lot on ${topCompNamesEn.toLowerCase()}. That does not stand out in your answers yet, so try the activities first before deciding.`;
 
     if (m.id === 'hum_sastra') {
       matchReason = `Jawabanmu menunjukkan kamu sangat menghargai sastra, cerita, makna di balik tulisan, dan budaya dari banyak negara, tanpa terpaku pada satu bahasa asing. Jurusan Sastra memberi ruang luas untuk menjelajahi keindahan bahasa dan budaya dunia.`;
@@ -693,15 +701,25 @@ export function calculateAssessmentResult(
     .map((c) => COMPETENCIES[c]?.name_en || COMPETENCIES[c]?.name || c)
     .join(' and ');
 
+  /* say how recommendation 2 really relates to recommendation 1 */
+  const bn1 = bidOf(primaryFit), bn2 = bidOf(alternativeCandidate);
+  const sameField = funnel ? !!bn1 && !!bn2 && bn1[0] === bn2[0] : primaryFit.disciplineCluster === alternativeCandidate.disciplineCluster;
+  const altRelation = sameField
+    ? `Jurusan ini masih serumpun dengan ${primaryFit.majorName}, tetapi yang dipelajari berbeda.`
+    : `Jurusan ini datang dari rumpun yang berbeda dengan ${primaryFit.majorName}.`;
+  const altRelation_en = sameField
+    ? `It is in the same family of studies as ${primaryFit.majorName_en || primaryFit.majorName}, but you study different things.`
+    : `It comes from a different family of studies than ${primaryFit.majorName_en || primaryFit.majorName}.`;
+
   const alternativePathway: CuratedPathwayItem = {
     ...alternativeCandidate,
     tier: 'alternative',
     tierLabel: 'Rekomendasi 2 — Jalur Alternatif',
     tierLabel_en: 'Recommendation 2 — Alternative Pathway',
-    tierDescription: 'Jurusan dari rumpun ilmu lain yang tetap cocok dengan kekuatanmu.',
-    tierDescription_en: 'A major from a distinctly different discipline that nonetheless shares deep synergy with your secondary strengths.',
-    matchReason: `Jurusan ${alternativeCandidate.majorName} berasal dari rumpun yang berbeda (${alternativeCandidate.disciplineCluster}), tetapi tetap memakai kekuatan pendukungmu: ${altTopCompNamesId}. Jalur ini memberimu kesempatan memadukan kekuatanmu dengan sudut pandang bidang lain, dan perpaduan seperti itu dicari di dunia kerja.`,
-    matchReason_en: `From a different field (${alternativeCandidate.disciplineCluster_en || alternativeCandidate.disciplineCluster}), ${alternativeCandidate.majorName_en} still uses your secondary strengths in ${altTopCompNamesEn}. Choosing this path lets you combine your cognitive foundation with multi-sector agility highly prized by top employers.`
+    tierDescription: 'Pilihan kedua yang juga dekat dengan pola jawabanmu.',
+    tierDescription_en: 'A second choice that is also close to your answer pattern.',
+    matchReason: `${altRelation} Kemampuan yang banyak dipakai di jurusan ini: ${altTopCompNamesId.toLowerCase()}.`,
+    matchReason_en: `${altRelation_en} The skills this major uses most: ${altTopCompNamesEn.toLowerCase()}.`
   };
 
   // 3) Exploratory Pathway: Emerging, interdisciplinary, or applied vocational pathway
@@ -866,14 +884,15 @@ export function calculateAssessmentResult(
   const swotStrengths = topN.slice(0, 3).map((cid) => {
     const comp = COMPETENCIES[cid];
     const evPoints = evidenceMap[cid] || [];
+    const evCount = new Set(evPoints.map((e) => e.questionId)).size;
     const evQids = [...new Set(evPoints.map((e) => e.questionId))].slice(0, 3);
     const chosenLabels = evPoints.slice(0, 2).map((e) => `"${e.chosenLabel}"`).join(', ');
 
     return {
       title: `${comp.name}`,
       title_en: `${comp.name_en || comp.name}`,
-      explanation: `Jawabanmu sering menunjukkan kebiasaan ini: ${lc1(comp.shortDesc)}. Pola ini muncul konsisten saat kamu menghadapi situasi baru atau memecahkan masalah.`,
-      explanation_en: `Your answers often show this habit: ${lc1(comp.shortDesc_en || comp.shortDesc)}. This pattern appeared consistently when evaluating new scenarios or problem-solving approaches.`,
+      explanation: `${lc1(comp.shortDesc).replace(/^./, (c) => c.toUpperCase())}. Kebiasaan ini terlihat jelas di ${evCount} dari ${responses.length} jawabanmu${evCount < 3 ? ', jadi anggap dugaan awal' : ''}.`,
+      explanation_en: `${(comp.shortDesc_en || comp.shortDesc).replace(/\.$/, '')}. This habit was clearly seen in ${evCount} of your ${responses.length} answers${evCount < 3 ? ', so treat it as a first guess' : ''}.`,
       evidence: evQids.length > 0 ? evQids : ['q01', 'q07'],
       development_action: `Dasar analisis: Terpilih pada ${chosenLabels || 'sejumlah pertanyaan'}. Saran pengembangan: Manfaatkan kekuatan ini sebagai jangkar utama dalam proyek mandiri maupun peran tim.`,
       development_action_en: `Analytical basis: Observed across multiple scenario choices. Growth advice: Leverage this competency as your primary anchor in projects and team responsibilities.`
@@ -1011,11 +1030,23 @@ export function calculateAssessmentResult(
     };
   });
 
+  /* name the two highest habits together with the number of answers behind each */
+  const support = (cid?: string) => new Set((evidenceMap[cid as CompetencyId] || []).map((e) => e.questionId)).size;
+  const nameOf = (cid: string | undefined, en: boolean) => { const t = EVERYDAY_COMPETENCY_TRANSLATIONS[(cid || 'curiosity') as CompetencyId]; return en ? t.everydayName_en : t.everydayName; };
+  const lead = topN.slice(0, 2);
+  const thin = lead.some((c) => support(c) < 3);
+  const plainSummary = lead.length
+    ? `Dari ${responses.length} situasi yang kamu jawab, dua kebiasaan dengan nilai tertinggi adalah ${lead.map((c) => `"${nameOf(c, false)}" (terlihat jelas di ${support(c)} jawaban)`).join(' dan ')}.${thin ? ' Buktinya masih sedikit, jadi anggap ini dugaan awal.' : ''}`
+    : `Dari ${responses.length} situasi yang kamu jawab, belum ada kebiasaan yang menonjol.`;
+  const plainSummary_en = lead.length
+    ? `Across the ${responses.length} situations you answered, your two highest-scoring habits are ${lead.map((c) => `"${nameOf(c, true)}" (clearly seen in ${support(c)} answer${support(c) === 1 ? '' : 's'})`).join(' and ')}.${thin ? ' The evidence is still thin, so treat this as a first guess.' : ''}`
+    : `Across the ${responses.length} situations you answered, no habit stands out yet.`;
+
   const evidenceTrail = {
     topChosenBehaviors,
     avoidedOrLessChosen,
-    plainSummary: `Dari ${responses.length} situasi yang kamu jawab, pilihanmu paling konsisten mengarah ke "${EVERYDAY_COMPETENCY_TRANSLATIONS[topN[0] || 'curiosity'].everydayName}" dan "${EVERYDAY_COMPETENCY_TRANSLATIONS[topN[1] || 'analytical'].everydayName}".`,
-    plainSummary_en: `Across ${responses.length} scenarios you answered, your choices most consistently pointed toward "${EVERYDAY_COMPETENCY_TRANSLATIONS[topN[0] || 'curiosity'].everydayName_en}" and "${EVERYDAY_COMPETENCY_TRANSLATIONS[topN[1] || 'analytical'].everydayName_en}".`,
+plainSummary,
+    plainSummary_en,
   };
 
   const stageGuidance = buildStageGuidance(
@@ -1024,13 +1055,15 @@ export function calculateAssessmentResult(
     sortedCompetencies,
     primaryFit.majorName,
     primaryFit.majorName_en,
-    learningPreference.primaryMode
+    learningPreference.primaryMode,
+    [primaryFit, alternativePathway, exploratoryPathway].map((m) => ({ id: m.majorId, name: m.majorName, name_en: m.majorName_en }))
   );
 
   const parentSummary = buildParentSummary(
     profile,
     sortedCompetencies,
     learningPreference.title,
+    learningPreference.title_en || learningPreference.title,
     stageGuidance,
     primaryFit.majorName,
     primaryFit.majorName_en

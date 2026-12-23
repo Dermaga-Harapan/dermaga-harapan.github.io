@@ -9,6 +9,7 @@ import { SHORT_OPTION_LABELS } from './data/explanations/shortLabels';
 import { DEMO_ARCHETYPES } from './data/demoProfiles';
 import { DISCIPLINE_CLUSTERS, INDONESIAN_MAJORS_CATALOG } from './data/indonesianMajorsCatalog';
 import { EVERYDAY_COMPETENCY_TRANSLATIONS, SMK_MAJORS_CATALOG, resolveEducationStage, getAllTargetChoiceOptions, evaluateTargetChoiceBridge } from './data/indonesianEducationGuidance';
+import { MAJOR_SUBJECTS } from './data/majorSubjects';
 import { LEARNING_STYLES } from './data/learningPreferencesData';
 import { POTENTIAL_CATEGORIES, getCompetencyVisualGuide, getLearningStyleVisualGuide } from './utils/potentialVisualGuide';
 
@@ -17,5 +18,5 @@ import { POTENTIAL_CATEGORIES, getCompetencyVisualGuide, getLearningStyleVisualG
   ALL_CANONICAL_QUESTIONS, selectNextAdaptiveQuestion, evaluateAdaptiveSufficiency, CORE_QUESTIONS_COUNT, MIN_ADAPTIVE_QUESTIONS, MAX_ADAPTIVE_QUESTIONS,
   ALL_NAVIGATION_BADGES, getEarnedNavigationBadges, getOptionExplanation, SHORT_OPTION_LABELS, DEMO_ARCHETYPES,
   DISCIPLINE_CLUSTERS, INDONESIAN_MAJORS_CATALOG, EVERYDAY_COMPETENCY_TRANSLATIONS, SMK_MAJORS_CATALOG, resolveEducationStage,
-  getAllTargetChoiceOptions, evaluateTargetChoiceBridge, LEARNING_STYLES, POTENTIAL_CATEGORIES, getCompetencyVisualGuide, getLearningStyleVisualGuide
+  getAllTargetChoiceOptions, evaluateTargetChoiceBridge, MAJOR_SUBJECTS, LEARNING_STYLES, POTENTIAL_CATEGORIES, getCompetencyVisualGuide, getLearningStyleVisualGuide
 };

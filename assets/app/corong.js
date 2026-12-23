@@ -226,9 +226,11 @@
     const cp = res.curatedPathways;
     [cp.primaryFit, cp.alternativePathway, cp.exploratoryPathway].forEach(x => {
       const b = F.majorBidang[x.majorId]; if (!b) return; const r = b[0], n = picks(x.majorId), bn = F.bname[b], rn = F.rname[r];
+      const rk = Object.entries(fi.bidangScores || {}).sort((a, z) => z[1] - a[1]).findIndex(e => e[0] === b);
+      x.trail = { cards: n, field: bn.id, field_en: bn.en, often: rk >= 0 && rk < 3 };
       const chosen = fi.chosen && (fi.chosen.p === r || fi.chosen.s === r);
-      const id = `${chosen ? `Kamu memilih menjelajah rumpun ${rn.id}` : `Rumpun ${rn.id} juga muncul di jawabanmu`}, dan bidang ${bn.id} termasuk yang paling sering kamu pilih${n ? `; di soal jurusan, ${n} kartumu mengarah ke ${x.majorName}` : ''}. `;
-      const en = `${chosen ? `You chose to explore ${rn.en}` : `${rn.en} also showed up in your answers`}, and ${bn.en} was among the areas you picked most${n ? `; in the major questions, ${n} of your cards pointed to ${x.majorName_en || x.majorName}` : ''}. `;
+      const id = `${chosen ? `Kamu memilih menjelajah rumpun ${rn.id}` : `Rumpun ${rn.id} juga muncul di jawabanmu`}, dan bidang ${bn.id} ${x.trail.often ? 'termasuk tiga yang paling kuat di pilihanmu' : 'ikut muncul di pilihanmu'}${n ? `; di soal jurusan, ${n} kartumu mengarah ke ${x.majorName}` : ''}. `;
+      const en = `${chosen ? `You chose to explore ${rn.en}` : `${rn.en} also showed up in your answers`}, and ${bn.en} ${x.trail.often ? 'was among the three strongest areas in your choices' : 'also came up in your choices'}${n ? `; in the major questions, ${n} of your cards pointed to ${x.majorName_en || x.majorName}` : ''}. `;
       x.matchReason = id + (x.matchReason || ''); x.matchReason_en = en + (x.matchReason_en || '');
     });
     const kc = careersV2(fi, cp); if (kc.length) res.careerPathways = kc;

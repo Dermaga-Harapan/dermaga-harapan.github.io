@@ -818,7 +818,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     meaning_en: 'Your brain absorbs brand-new concepts fastest through sight—diagrams, color-coded charts, or live visual demonstrations.',
     dailyExample: 'Saat belajar materi biologi atau cara memakai aplikasi baru, kamu langsung mencari infografis atau video peragaan ketimbang membaca halaman penuh tulisan.',
     dailyExample_en: 'When tackling new biology topics or software tools, you reach for diagrams or video walkthroughs before dense text.',
-    clarification: 'Gaya belajar visual tidak berarti kamu tidak suka membaca; gambarlah yang membantumu membangun peta awal di kepala.',
+    clarification: 'Suka belajar lewat gambar tidak berarti kamu tidak suka membaca; gambarlah yang membantumu membangun peta awal di kepala.',
     clarification_en: 'Preferring visuals does not mean disliking books; images give your mind the clearest initial map.',
     reassurance: 'Mengetahui kekuatan jalur visual membantu kamu belajar lebih cepat lewat mind-map dan ilustrasi.',
     reassurance_en: 'Knowing you learn best visually helps you study faster with mind maps and visual guides.'

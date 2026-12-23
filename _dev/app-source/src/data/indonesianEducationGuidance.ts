@@ -1,3 +1,4 @@
+import { subjectsForMajors, SUBJECT_SOURCE, SUBJECT_SOURCE_EN, type MajorRef } from './majorSubjects';
 import {
   AssessmentResult,
   CompetencyId,
@@ -604,7 +605,8 @@ export function buildStageGuidance(
   sortedCompetencies: CompetencyId[],
   topMajorName: string,
   topMajorNameEn: string,
-  learningMode: string
+  learningMode: string,
+  recommendedMajors: MajorRef[] = []
 ): StageGuidance {
   const phase = resolveEducationStage(profile);
   const top1 = sortedCompetencies[0] || 'analytical';
@@ -692,104 +694,10 @@ export function buildStageGuidance(
       'You enjoy understanding underlying concepts and keeping multiple subjects open before narrowing into one specialty. SMA gives you space to explore before college.';
   }
 
-  const smaFocusNote =
-    top1 === 'analytical' || top1 === 'quantitative' || top1 === 'scientific' || top1 === 'systems'
-      ? 'Kalau masuk SMA, nanti kamu bakal nyaman memilih kelompok mapel penguat IPA/Teknologi (seperti Matematika Lanjut, Fisika, Kimia, Biologi, atau Informatika).'
-      : top1 === 'social' || top1 === 'communication' || top1 === 'leadership'
-        ? 'Kalau masuk SMA, nanti kamu bakal nyaman memilih kelompok mapel penguat Sosial/Bahasa (seperti Ekonomi, Sosiologi, Geografi, atau Bahasa Lanjut).'
-        : 'Kalau masuk SMA, kamu punya ruang bagus memadukan mapel pilihan lintas minat (misal gabungan Seni/Informatika dengan Ekonomi atau Sosial).';
-
-  const smaFocusNote_en =
-    top1 === 'analytical' || top1 === 'quantitative' || top1 === 'scientific' || top1 === 'systems'
-      ? 'In SMA, you will likely enjoy STEM electives such as Advanced Math, Physics, Biology, Chemistry, or Informatics.'
-      : 'In SMA, you can explore Social/Language or mixed electives such as Economics, Sociology, Communication, or Design & Computing.';
-
-  // SMA 10-11 Kurikulum Merdeka recommended elective subjects
-  const subjectPool: Array<{
-    cond: boolean;
-    subject: string;
-    subject_en: string;
-    reason: string;
-    reason_en: string;
-  }> = [
-    {
-      cond: (scores.systems?.normalizedScore || 0) >= 60 || (scores.analytical?.normalizedScore || 0) >= 65,
-      subject: 'Informatika & Koding Dasar',
-      subject_en: 'Informatics & Computing',
-      reason: 'Mengasah cara berpikir alur logika dan pemecahan masalah terstruktur yang paling sering muncul di hasilmu.',
-      reason_en: 'Builds on your structured logic and problem-solving strengths.',
-    },
-    {
-      cond: (scores.quantitative?.normalizedScore || 0) >= 60,
-      subject: 'Matematika Tingkat Lanjut',
-      subject_en: 'Advanced Mathematics',
-      reason: 'Membuka jalan lebar untuk jurusan teknik, ekonomi kuantitatif, statistika, maupun ilmu data.',
-      reason_en: 'Keeps engineering, finance, statistics, and data science doors open.',
-    },
-    {
-      cond: (scores.scientific?.normalizedScore || 0) >= 60,
-      subject: 'Biologi atau Kimia',
-      subject_en: 'Biology or Chemistry',
-      reason: 'Nyambung dengan ketertarikanmu mengamati gejala alam, kehidupan, pangan, atau dunia kesehatan.',
-      reason_en: 'Supports your curiosity in nature, life sciences, food, or health fields.',
-    },
-    {
-      cond: (scores.spatial?.normalizedScore || 0) >= 62,
-      subject: 'Fisika',
-      subject_en: 'Physics',
-      reason: 'Menyalurkan kepekaan ruang, bentuk, dan cara kerja benda nyata.',
-      reason_en: 'Channels your sense of space, shape and how real objects work.',
-    },
-    {
-      cond: (scores.social?.normalizedScore || 0) >= 60 || (scores.reflective?.normalizedScore || 0) >= 60,
-      subject: 'Sosiologi atau Antropologi',
-      subject_en: 'Sociology or Anthropology',
-      reason: 'Mendukung kepekaanmu membaca perilaku manusia, dinamika kelompok, dan masalah masyarakat.',
-      reason_en: 'Matches your empathy and curiosity about human behavior and society.',
-    },
-    {
-      cond: (scores.leadership?.normalizedScore || 0) >= 58 || (scores.quantitative?.normalizedScore || 0) >= 55,
-      subject: 'Ekonomi',
-      subject_en: 'Economics',
-      reason: 'Pas untuk melatih cara pandang strategi usaha, keuangan, dan pengambilan keputusan nyata.',
-      reason_en: 'Great for practical business, finance, and decision-making.',
-    },
-    {
-      cond: (scores.communication?.normalizedScore || 0) >= 60 || (scores.creative?.normalizedScore || 0) >= 60,
-      subject: 'Bahasa Asing / Sastra / Seni & Prakarya',
-      subject_en: 'Languages / Literature / Creative Arts',
-      reason: 'Menajamkan kemampuan bercerita, menyampaikan ide, dan merancang karya kreatif.',
-      reason_en: 'Sharpens your storytelling, presentation, and creative expression.',
-    },
-  ];
-
-  const pickedSubjects = subjectPool
-    .filter((x) => x.cond)
-    .slice(0, 4)
-    .map(({ subject, subject_en, reason, reason_en }) => ({
-      subject,
-      subject_en,
-      reason,
-      reason_en,
-    }));
-
-  if (pickedSubjects.length < 3) {
-    const haveSubjects = pickedSubjects.map((x) => x.subject.toLowerCase()).join(' | ');
-    pickedSubjects.push(...[
-      {
-        subject: 'Informatika',
-        subject_en: 'Informatics',
-        reason: 'Keterampilan digital hampir selalu berguna di jurusan apa pun nanti.',
-        reason_en: 'Digital skills help across almost every modern study track.',
-      },
-      {
-        subject: 'Ekonomi atau Sosiologi',
-        subject_en: 'Economics or Sociology',
-        reason: 'Memberi wawasan praktis tentang cara masyarakat dan dunia kerja bergerak.',
-        reason_en: 'Gives practical perspective on how society and workplaces operate.',
-      },
-    ].filter((x) => !haveSubjects.includes(x.subject.split(' ')[0].toLowerCase())));
-  }
+  /* supporting subjects come from the recommended majors, not from the habit scores */
+  const recommendedSubjects = subjectsForMajors(recommendedMajors);
+  const smaFocusNote = 'Mapel ini mengikuti jurusan kuliah yang paling cocok denganmu sekarang. Kalau minatmu berubah, mapelnya boleh ikut berubah.';
+  const smaFocusNote_en = 'These subjects follow the university majors that fit you best right now. If your interests change, the subjects can change too.';
 
   const extracurricularIdeas =
     top1 === 'social' || top1 === 'communication' || top1 === 'leadership'
@@ -862,6 +770,9 @@ export function buildStageGuidance(
     phase,
     phaseLabel,
     phaseLabel_en,
+    recommendedSubjects,
+    subjectSource: SUBJECT_SOURCE,
+    subjectSource_en: SUBJECT_SOURCE_EN,
     smpTrack:
       phase === 'smp'
         ? {
@@ -881,12 +792,7 @@ export function buildStageGuidance(
         ? {
             headline: `Bekal Utama Selama Kelas 10–11 Menuju Bidang ${topMajorName}`,
             headline_en: `Key Focus in Grades 10–11 Toward ${topMajorNameEn}`,
-            recommendedSubjects: pickedSubjects.slice(0, 4).map(({ subject, subject_en, reason, reason_en }) => ({
-              subject,
-              subject_en,
-              reason,
-              reason_en,
-            })),
+            recommendedSubjects,
             extracurricularIdeas,
             extracurricularIdeas_en,
             earlyCollegeBridge: `Kamu tidak perlu mengunci mati 1 jurusan kuliah sekarang. Cukup jaga nilai di mapel kunci di atas dan uji ketertarikanmu lewat 1–2 kegiatan nyata tiap semester.`,
@@ -1188,6 +1094,7 @@ export function buildParentSummary(
   profile: UserProfile,
   sortedCompetencies: CompetencyId[],
   learningMode: string,
+  learningModeEn: string,
   stageGuidance: StageGuidance,
   topMajorName: string,
   topMajorNameEn: string
@@ -1197,8 +1104,8 @@ export function buildParentSummary(
   const c2 = EVERYDAY_COMPETENCY_TRANSLATIONS[sortedCompetencies[1] || 'analytical'];
   const c3 = EVERYDAY_COMPETENCY_TRANSLATIONS[sortedCompetencies[2] || 'communication'];
 
-  const whoChildIs = `Singkatnya, dari 30 pilihan situasi yang dijawab ${childName}, terlihat bahwa ${c1.parentPhrase}. Selain itu, ${c2.parentPhrase}. Cara belajar yang paling cepat masuk untuk ${childName} adalah "${learningMode}".`;
-  const whoChildIs_en = `In short, from ${childName}'s 30 responses, ${c1.parentPhrase_en}, supported by how ${c2.parentPhrase_en}. Their most natural study mode is "${learningMode}".`;
+  const whoChildIs = `Singkatnya, dari 30 pilihan situasi yang dijawab ${childName}, terlihat bahwa ${c1.parentPhrase}. Selain itu, ${c2.parentPhrase}. Cara belajar yang ${childName} suka: ${lc1(learningMode)} (dari satu soal, jadi anggap petunjuk awal).`;
+  const whoChildIs_en = `In short, from ${childName}'s 30 responses, ${c1.parentPhrase_en}, supported by how ${c2.parentPhrase_en}. The way of learning they like: ${lc1(learningModeEn)} (from one question, so treat it as a first hint).`;
 
   let fittingDirection = `Untuk fase saat ini, bidang yang paling selaras dengan energi dan kebiasaan ${childName} mengarah ke ${topMajorName}.`;
   let fittingDirection_en = `At this stage, ${childName}'s strengths align naturally with ${topMajorNameEn}.`;
@@ -1215,10 +1122,10 @@ export function buildParentSummary(
   } else if (stageGuidance.phase === 'sma_early' && stageGuidance.smaEarly) {
     const subjs = stageGuidance.smaEarly.recommendedSubjects.slice(0, 3).map((s) => s.subject).join(', ');
     const gradeNum = (profile.gradeLevel || '').match(/\d+/)?.[0];
-    fittingDirection = `Di ${gradeNum ? `kelas ${gradeNum}` : 'kelas 10–11'} ini, ${childName} belum harus memilih satu jurusan kuliah mati-matian. Fokus saja mendukung mapel penguat seperti ${subjs} serta kegiatan sekolah yang melatih kekuatannya.`;
+    fittingDirection = `Di ${gradeNum ? `kelas ${gradeNum}` : 'kelas 10–11'} ini, ${childName} belum harus memilih satu jurusan kuliah mati-matian. Fokus saja mendukung mapel yang sejalan dengan rekomendasi jurusannya, yaitu ${subjs}, serta kegiatan sekolah yang melatih kekuatannya.`;
     fittingDirection_en = `In grades 10–11, ${childName} does not need to lock in one final major yet—focus on supporting core electives and active school exploration toward ${topMajorNameEn}.`;
   } else if (stageGuidance.phase === 'sma_final') {
-    fittingDirection = `Menjelang kelulusan, ${childName} paling nyambung diarahkan ke rumpun ${topMajorName}—baik melalui jalur sarjana (S1) maupun jalur terapan/vokasi (D4/Politeknik) sesuai kenyamanan belajarnya.`;
+    fittingDirection = `Menjelang kelulusan, ${childName} paling cocok diarahkan ke jurusan ${topMajorName}, baik melalui jalur sarjana (S1) maupun jalur terapan/vokasi (D4/Politeknik) sesuai kenyamanan belajarnya.`;
     fittingDirection_en = `For post-high school transition, ${childName} fits naturally toward ${topMajorNameEn} across either S1 academic or applied D4/vocational pathways.`;
   }
 

@@ -478,6 +478,9 @@ export interface StageGuidance {
   phaseLabel_en: string;
   smpTrack?: SmpTrackRecommendation;
   smaEarly?: SmaEarlyGuidance;
+  recommendedSubjects?: SmaEarlySubjectItem[];
+  subjectSource?: string;
+  subjectSource_en?: string;
   smaFinalNote?: {
     headline: string;
     headline_en: string;

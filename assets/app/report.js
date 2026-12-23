@@ -65,9 +65,8 @@
   const alt = g => { try { const r = { ...R, bio: { ...R.bio, grade: g, level: g === '9' ? 'SMP' : 'SMA' } }; if (!r.sampleId) delete r.sampleId; return DH.compute(r).stageGuidance || {}; } catch (e) { return {}; } };
   const stage = isSmp && !(P.stageGuidance && P.stageGuidance.smpTrack) ? alt('9') : (P.stageGuidance || {});
   /* SMP: what the same answers say about the fields inside SMA (Kurikulum Merdeka electives) */
-  const smaSide = isSmp ? (alt('10').smaEarly || null) : null;
-  const uniq = arr => arr.filter((v, i) => v && arr.findIndex(w => w.toLowerCase() === v.toLowerCase() || w.toLowerCase().includes(v.toLowerCase()) || v.toLowerCase().includes(w.toLowerCase())) === i);
-  const smaFields = () => smaSide ? uniq(smaSide.recommendedSubjects.map(m => X(m, 'subject'))) : [];
+  const subjects = stage.recommendedSubjects || [];
+  const smaFields = () => subjects.map(m => X(m, 'subject'));
   const smpTrack = () => { const t = stage.smpTrack && stage.smpTrack.recommendedTrack; return t === 'SMA' || t === 'SMK' ? t : 'both'; };
   const stageLabel = () => phase === 'smp' ? L('Sekolah Lanjutan', 'Next school') : L('Jurusan Kuliah', 'University major');
   const stageValue = () => {
@@ -96,7 +95,7 @@
       <div class="story__grid">${dna.slice(1, 4).map((a, i) => `<div class="scard"><span class="n">${L('Pendukung', 'Supporting')} ${n2(i + 1)}</span><h3>${esc(X(a, 'name'))}</h3><p>${esc(X(a, 'description'))}</p></div>`).join('')}</div>`;
     if (s === 1) body = `<p class="eyebrow">${L('Kilas 2', 'Snapshot 2')}</p><h2>${L('3 kebiasaan terkuatmu', 'Your 3 strongest habits')}</h2>
       <div class="story__grid">${top.slice(0, 3).map((a, i) => `<div class="scard"><span class="n">${n2(i + 1)}</span><h3>${esc(X(a.ev, 'everydayName'))}</h3><p>${esc(X(a.ev, 'dailyHabit'))}</p></div>`).join('')}</div>`;
-    if (s === 2) body = `<p class="eyebrow">${L('Kilas 3', 'Snapshot 3')}</p><h2>${L('Cara paling nyambung buatmu belajar', 'The way of learning that clicks for you')}</h2>
+    if (s === 2) body = `<p class="eyebrow">${L('Kilas 3', 'Snapshot 3')}</p><h2>${L('Cara belajar yang kamu suka', 'How you like to learn')}</h2>
       <p class="big">${mk(esc(X(learn, 'title')))}</p><p class="story__lead">${esc(X(learn, 'shortDescription'))}</p>
       <div class="story__grid story__grid--2">${(DH.lang === 'en' ? learn.studyTips_en || learn.studyTips : learn.studyTips || []).slice(0, 2).map((tp, i) => `<div class="scard"><span class="n">${L('Coba minggu ini', 'Try this week')} ${n2(i + 1)}</span><h3>${esc(tp)}</h3></div>`).join('')}</div>`;
     if (s === 3) {
@@ -105,7 +104,7 @@
         <div class="story__grid story__grid--2">${smpCols().map(c => `<div class="scard"><span class="n">${esc(c.tag)}</span><h3>${esc(c.title)}</h3><p>${esc(c.items.slice(0, 3).join(' · '))}</p></div>`).join('')}</div>`; }
       else { inner = `<p class="big">${mk(esc(stageValue()))}</p>${primary ? `<p class="story__lead">${esc(X(primary, 'matchReason'))}</p>` : ''}<div class="story__grid story__grid--2">
         ${tiers.slice(1, 3).map((m, i) => `<div class="scard"><span class="n">${L('Jurusan', 'Major')} #${i + 2} · ${m.matchScore}%</span><h3>${esc(X(m, 'majorName'))}</h3><p>${esc(X(m, 'category'))}</p></div>`).join('')}</div>
-        ${enginePhase === 'sma_early' && stage.smaEarly && stage.smaEarly.recommendedSubjects[0] ? `<p class="story__foot">${L('Bekal di kelas 10–11', 'To prepare in grades 10–11')}: <b>${esc(uniq(stage.smaEarly.recommendedSubjects.map(m => X(m, 'subject'))).slice(0, 2).join(' & '))}</b></p>` : careers[0] ? `<p class="story__foot">${L('Gambaran awal karier', 'An early career picture')}: <b>${esc(X(careers[0], 'title'))}</b></p>` : ''}`; }
+        ${enginePhase === 'sma_early' && subjects[0] ? `<p class="story__foot">${L('Bekal di kelas 10–11', 'To prepare in grades 10–11')}: <b>${esc(smaFields().slice(0, 2).join(' & '))}</b></p>` : careers[0] ? `<p class="story__foot">${L('Gambaran awal karier', 'An early career picture')}: <b>${esc(X(careers[0], 'title'))}</b></p>` : ''}`; }
       body = `<p class="eyebrow">${L('Kilas 4', 'Snapshot 4')} · ${esc(X(stage, 'phaseLabel') || DH.gradeLabel(R.bio.grade))}</p><h2>${L('Arah sesuai jenjangmu', 'A direction for your stage')}</h2>${inner}`;
     }
     if (s === 4) body = `<p class="eyebrow">${L('Kilas 5', 'Snapshot 5')}</p>
@@ -113,7 +112,7 @@
         <div class="kartu__top"><span class="t-label">Dermaga Harapan</span>${badge ? `<span class="kartu__badge" aria-hidden="true">${esc(badge.icon)}</span>` : ''}</div>
         <h2>${L(`Kartu Kilas Potensi ${esc(name)}`, `${esc(name)}'s potential snapshot`)}</h2>
         ${badge ? `<p class="kartu__role">${esc(X(badge, 'title'))}</p>` : ''}
-        <dl><div><dt>${L('Kebiasaan Utama', 'Main habit')}</dt><dd>${esc(X(dna[0], 'name'))}</dd></div><div><dt>${L('Kekuatan #1', 'Strength #1')}</dt><dd>${esc(X(top[0].meta, 'name'))}</dd></div><div><dt>${L('Cara Belajar Pas', 'Best way to learn')}</dt><dd>${esc(X(learn, 'title'))}</dd></div><div><dt>${esc(stageLabel())}</dt><dd>${esc(stageValue())}</dd></div></dl></div>
+        <dl><div><dt>${L('Kebiasaan Utama', 'Main habit')}</dt><dd>${esc(X(dna[0], 'name'))}</dd></div><div><dt>${L('Kekuatan #1', 'Strength #1')}</dt><dd>${esc(X(top[0].meta, 'name'))}</dd></div><div><dt>${L('Suka Belajar', 'Likes to learn')}</dt><dd>${esc(X(learn, 'title'))}</dd></div><div><dt>${esc(stageLabel())}</dt><dd>${esc(stageValue())}</dd></div></dl></div>
         <div class="stack-5">${rateHtml('s')}
           <button class="btn btn--primary" type="button" data-to-report>${L('Buka Hasil Lengkap', 'Open the full results')}${arrow}</button>
           <div class="btn-row"><button class="btn btn--secondary" type="button" data-dl="info">${L('Unduh Infografis', 'Download infographic')}</button>${R.cert ? `<button class="btn btn--secondary" type="button" data-dl="cert">${L('Unduh Sertifikat', 'Download certificate')}</button>` : ''}<a class="btn btn--secondary" href="tes.html" data-retake>${L('Ulangi Tes', 'Retake the test')}</a></div></div></div>`;
@@ -216,8 +215,8 @@
 
   /* each chapter is an island: its own name, colour, promise and drawing */
   const ISLES = () => [
-    [L('Dermaga Awal', 'The First Pier'), L('siapa kamu dalam satu menit: kebiasaan utama, gaya belajar, arah karier, dan lencanamu.', 'who you are in one minute: your main habit, learning style, career direction and badge.'), 'anchor'],
-    [L('Pulau Kebiasaan', 'Habit Island'), L('kekuatanmu, bukti dari jawabanmu sendiri, dan cara belajar yang paling nyaman.', 'your strengths, the evidence from your own answers, and the way you learn best.'), 'brain'],
+    [L('Dermaga Awal', 'The First Pier'), L('siapa kamu dalam satu menit: kebiasaan utama, cara belajar yang kamu suka, arah karier, dan lencanamu.', 'who you are in one minute: your main habit, how you like to learn, career direction and badge.'), 'anchor'],
+    [L('Pulau Kebiasaan', 'Habit Island'), L('kekuatanmu, bukti dari jawabanmu sendiri, dan cara belajar yang kamu suka.', 'your strengths, the evidence from your own answers, and how you like to learn.'), 'brain'],
     [L('Pulau Karier', 'Career Island'), L('bidang kerja yang memakai kekuatanmu, dan jurusan-jurusan yang bisa mengantarmu ke sana.', 'the fields of work that use your strengths, and the majors that can take you there.'), 'briefcase'],
     [L('Pulau Jurusan', 'Study Island'), phase === 'smp' ? L('SMA atau SMK yang lebih pas, bidang yang cocok di dalamnya, dan cara mengecek pilihan incaranmu.', 'whether SMA or SMK fits better, the field that suits you inside it, and how to check a choice you have in mind.') : L('jurusan yang paling cocok, 13 rumpun keilmuan, dan cara mengecek pilihan incaranmu.', 'the majors that fit best, the 13 fields of study, and how to check a choice you have in mind.'), 'graduation-cap'],
     [L('Pelabuhan Aksi', 'Action Harbour'), L('tiga eksperimen kecil untuk minggu ini, kekuatan dan tantanganmu, dan kartu untuk mulai mengobrol.', 'three small experiments for this week, your strengths and challenges, and a card to start a conversation.'), 'flag']
@@ -234,7 +233,7 @@
       <svg class="chap__art" viewBox="0 0 140 120" aria-hidden="true"><ellipse cx="66" cy="100" rx="60" ry="14" fill="var(--ch)"/>${ISLE_ART[i]}<path class="chap__sea" d="M0 108q10-6 20 0t20 0 20 0 20 0 20 0 20 0 20 0v12H0z" fill="var(--ch-d)" opacity=".35"/></svg></header>`;
 
   function report() {
-    const head = banner() + `<div class="toolbar"><div class="btn-row" style="margin:0"><button class="btn btn--secondary btn--sm" type="button" data-replay>↺ ${L('Putar Ulang Kilas Cerita', 'Replay the story')}</button></div>
+    const head = first() + `<div class="toolbar"><div class="btn-row" style="margin:0"><button class="btn btn--secondary btn--sm" type="button" data-replay>↺ ${L('Putar Ulang Kilas Cerita', 'Replay the story')}</button></div>
         <div class="seg" role="group" aria-label="${L('Tampilan', 'View')}"><button type="button" data-mode="tab" aria-pressed="${mode === 'tab'}">${L('Per Tab (Fokus)', 'One tab (focus)')}</button><button type="button" data-mode="all" aria-pressed="${mode === 'all'}">${L('Semua Bab (Scroll)', 'All chapters (scroll)')}</button></div>
         ${langSwitch()}</div>`;
     const nav = mode === 'tab' ? `<div class="cardnav"><div class="cardnav__top"><div><p class="t-label muted" style="margin:0">${L(`Kartu ${card + 1} dari 5`, `Card ${card + 1} of 5`)}</p></div>
@@ -249,11 +248,17 @@
       : cards.map((f, i) => `<section class="rcard" data-ch="${i + 1}" id="card-${i}" aria-labelledby="rh-${i}">${isle(i)}${f()}${i === 4 ? finaleCta : ''}</section>`).join('');
     const bar = `<nav class="chapbar" data-ch="${card + 1}" aria-label="${L('Penanda bab', 'Chapter marker')}"><div class="wrap chapbar__in"><p class="chapbar__now"><span class="chapbar__n mono" data-chapbar-n>${card + 1}/5</span><b data-chapbar-t>${esc(ISLES()[card][0])}</b><span class="chapbar__sub" data-chapbar-s>${esc(CARDS()[card][1])}</span></p>
         <ol class="chapbar__dots">${ISLES().map((s, i) => `<li><button type="button" data-ch="${i + 1}" data-chjump="${i}" aria-label="${L('Ke', 'Go to')} ${esc(s[0])}"><span aria-hidden="true">${i + 1}</span></button></li>`).join('')}</ol></div><span class="chapbar__prog" aria-hidden="true"><i></i></span></nav>`;
-    root.innerHTML = `<div class="app">${bar}<div class="wrap">${head}${nav}${body}<div class="ratebox"><div><h2 class="cardnav__title" style="margin:0 0 6px">${L('Seberapa akurat hasil yang diberikan?', 'How accurate are these results?')}</h2><p class="muted" style="margin:0">${L('Penilaianmu membantu kami memperbaiki asesmen ini.', 'Your rating helps us improve this assessment.')}</p></div>${rateHtml('r')}</div></div></div>`;
+    root.innerHTML = `<div class="app">${bar}<div class="wrap">${head}${nav}${body}${saveBlock()}<div class="ratebox"><div><h2 class="cardnav__title" style="margin:0 0 6px">${L('Seberapa akurat hasil yang diberikan?', 'How accurate are these results?')}</h2><p class="muted" style="margin:0">${L('Penilaianmu membantu kami memperbaiki asesmen ini.', 'Your rating helps us improve this assessment.')}</p></div>${rateHtml('r')}</div></div></div>`;
     wireReport(); wireCommon();
   }
   const sub = (h, ic, col = '') => `<h3 class="rsub">${ic ? `<span class="rsub__ic${col ? ' rsub__ic--' + col : ''}">${icon(ic)}</span>` : ''}${h}</h3>`;
   const list = arr => `<ul class="dots">${(arr || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  /* a section kept closed until the student asks for it; it stays open when the report is drawn again */
+  const openFolds = new Set();
+  const fold = (id, h, ic, col, body) => `<details class="fold fold--sec" data-fold="${id}"${openFolds.has(id) ? ' open' : ''}><summary>${ic ? `<span class="rsub__ic${col ? ' rsub__ic--' + col : ''}">${icon(ic)}</span>` : ''}<span>${h}</span></summary><div class="fold__body">${body}</div></details>`;
+  root.addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.fold && d.isConnected) openFolds[d.open ? 'add' : 'delete'](d.dataset.fold); }, true);
+  const unfold = el => { for (let d = el && el.closest('details'); d; d = d.parentElement.closest('details')) d.open = true; return el; };
+  addEventListener('beforeprint', () => root.querySelectorAll('details').forEach(d => { d.open = true; }));
   const arrX = (o, k) => (DH.lang === 'en' ? o[k + '_en'] || o[k] : o[k]) || [];
   const meter = v => `<span class="meter" aria-hidden="true"><i style="--v:${Math.max(4, Math.min(100, v))}%"></i></span>`;
 
@@ -263,7 +268,7 @@
     const B = E.ALL_NAVIGATION_BADGES; const picked = B.find(b => b.id === badgePick);
     const hl = [
       [L('Kebiasaan Berpikir Utama', 'Main thinking habit'), X(dna[0], 'name'), 'brain', 'sky'],
-      [L('Gaya Belajar', 'Learning style'), X(learn, 'title'), 'book-open', 'leaf'],
+      [L('Cara Belajar yang Kamu Suka', 'How you like to learn'), X(learn, 'title'), 'book-open', 'leaf'],
       [L('Arah Karier', 'Career direction'), careers[0] ? X(careers[0], 'title') : '–', 'briefcase', 'coral'],
       [stageLabel(), stageValue(), 'compass', 'sun', stageSub()]
     ];
@@ -272,7 +277,7 @@
         ${badge ? `<div class="badge-mini badge-mini--${esc(badge.id)}"><span class="badge-mini__ic" aria-hidden="true">${esc(badge.icon)}</span><div><span class="t-label">${L('Lencana kamu', 'Your badge')}</span><b>${esc(X(badge, 'title'))}</b></div></div>` : ''}
       </div>
       <div class="hls">${hl.map(([k, v, ic, col, sb]) => `<div class="hlc hlc--${col}"><span class="hlc__ic">${icon(ic)}</span><span class="t-label">${esc(k)}</span><b>${esc(v)}</b>${sb ? `<small class="hlc__sub">${esc(sb)}</small>` : ''}</div>`).join('')}</div></div>
-      <details class="fold fold--parent" open><summary><span class="sticker sticker--coral">${L('1 menit', '1 minute')}</span>${L('Ringkasan 1 Menit Khusus Orang Tua', 'A one-minute summary for parents')}</summary>
+      <details class="fold fold--parent" data-fold="ortu"${openFolds.has('ortu') ? ' open' : ''}><summary><span class="sticker sticker--coral">${L('1 menit', '1 minute')}</span>${L('Ringkasan 1 Menit Khusus Orang Tua', 'A one-minute summary for parents')}</summary>
         <div class="fold__body">
           <div class="pgrid">
             <div><h4>${icon('heart')}${L('Kebiasaan alami yang paling menonjol', 'The natural habits that stand out')}</h4><p>${esc(X(ps, 'whoChildIs'))}</p></div>
@@ -282,16 +287,12 @@
           ${X(ps, 'parentReassurance') ? `<p class="callout callout--leaf">${icon('heart')}<span>${esc(X(ps, 'parentReassurance'))}</span></p>` : ''}
           <p><button class="link" type="button" data-goto="3" data-anchor="cek-target">${L('Punya harapan jurusan tertentu? Buka Cek Target', 'Have a particular major in mind? Open the target check')}</button></p>
         </div></details>
-      ${badge ? `${sub(L('Lencana pencapaianmu', 'Your achievement badge'), 'award', 'sun')}
+      ${fold('lencana', L('Lencanamu dan 9 jenis lencana', 'Your badge and all 9 badges'), 'award', 'sun', `${badge ? `
       <div class="badge-big badge-big--${esc(badge.id)}"><span class="badge-big__ic" aria-hidden="true">${esc(badge.icon)}</span>
         <div><h4>${esc(X(badge, 'title'))}</h4><p>${esc(X(badge, 'description'))}</p><p class="t-small muted"><b>${L('Kriteria', 'Criteria')}:</b> ${esc(X(badge, 'criteria'))}</p></div></div>` : ''}
-      <details class="fold"><summary>${L('Lihat 9 Jenis Lencana', 'See all 9 badge archetypes')}</summary><div class="fold__body">
         <div class="achs">${B.map(b => `<button type="button" class="achb${badge && b.id === badge.id ? ' is-mine' : ''}" data-badge="${b.id}" aria-pressed="${b.id === badgePick}"><span aria-hidden="true">${esc(b.icon)}</span><b>${esc(X(b, 'title'))}</b></button>`).join('')}</div>
         ${picked ? `<div class="ach-read" role="status"><h4>${esc(picked.icon)} ${esc(X(picked, 'title'))}</h4><p>${esc(X(picked, 'description'))}</p><p class="t-small muted"><b>${L('Kriteria', 'Criteria')}:</b> ${esc(X(picked, 'criteria'))}</p></div>` : `<p class="t-small muted">${L('Ketuk satu lencana untuk membaca maknanya.', 'Tap a badge to read what it means.')}</p>`}
-      </div></details>
-      ${sub(L('Rute Penjelajahan Hasilmu', 'Your route through the results'), 'route', 'teal')}
-      <ol class="route">${[1, 2, 3, 4].map(i => `<li><button type="button" data-goto="${i}"><span class="num">${n2(i + 1)}</span><b>${esc(CARDS()[i][1])}</b>${arrow}</button></li>`).join('')}</ol>
-      <div class="dlcard"><span class="dlcard__ic">${icon('download')}</span><div><h4>${L('Unduh Ringkasan Asesmen (Laporan PDF)', 'Download the assessment summary (PDF report)')}</h4><p class="muted">${L('Format A4, enak dicetak dan dibawa ke sesi BK.', 'A4 pages, easy to print and bring to a counselling session.')}</p></div><div class="btn-row" style="margin:0"><button class="btn btn--primary" type="button" data-dl="parent">${L('Laporan 2 Halaman untuk Orang Tua & Guru BK', '2-page report for parents & counsellor')}</button><button class="btn btn--secondary" type="button" data-dl="pdf">${L('Laporan Lengkap (PDF)', 'Full report (PDF)')}</button></div></div>`;
+      `)}`;
   }
 
   /* the question number a student saw: its place in the run on bank v2 (ids like B01, M-S-1), the id's own number on v1 */
@@ -301,28 +302,31 @@
   function c2() {
     const hy = P.hybridInsight || {}; const tr = P.evidenceTrail || {};
     const COLS = ['sun', 'sky', 'coral', 'leaf'];
-    return `<div class="sonar"><div class="sonar__lead"><p class="chap__k">${icon('radar')}${L('Peta utama pulau ini', "This island's main map")}</p><h3 class="sonar__h">${L('Jaring Potensi: 17 aspek dalam satu gambar', 'Potential web: 17 aspects in one picture')}</h3><p>${L('Makin jauh titiknya dari tengah, makin sering kebiasaan itu muncul di pilihanmu. Empat teratas dibahas satu per satu di bawah. Angka 1 sampai 5 berarti jarang muncul, bukan tidak mampu.', 'The further a point sits from the centre, the more often that habit showed up in your choices. The top four are explained below. A score of 1 to 5 means rarely chosen, not unable.')}</p></div>
-      <div class="radarbox">${DH.radar(top.map(a => a.v), top.map(a => X(a.meta, 'name')), { size: 560, pad: 128, label: L(`Jaring 17 aspek ${name}`, `${name}'s 17-aspect web`) })}
-        <ol class="radarlist">${top.map(a => `<li><span>${esc(X(a.meta, 'name'))}</span>${meter(a.v)}<b class="mono">${a.v}</b></li>`).join('')}</ol></div></div>
-      ${sub(L('4 Kekuatan Utamamu', 'Your 4 main strengths'), 'sparkles', 'sun')}
-      <div class="grid4">${top.slice(0, 4).map((a, i) => `<div class="pcard pcard--${COLS[i]}"><span class="pcard__n">${n2(i + 1)}</span><h4>${esc(X(a.ev, 'everydayName'))}</h4><p>${esc(X(a.ev, 'dailyHabit'))}</p><div class="pcard__score">${meter(a.v)}<span class="mono">${a.v}</span></div></div>`).join('')}</div>
-      ${sub(L('Kenapa Hasilmu Begini? Ini Bukti Pilihanmu', 'Why these results? Here is the evidence from your choices'), 'search', 'sky')}
+    return `${sub(L('4 Kekuatan Utamamu', 'Your 4 main strengths'), 'sparkles', 'sun')}
       ${X(tr, 'plainSummary') ? `<p class="callout callout--sky">${icon('info')}<span>${esc(X(tr, 'plainSummary'))}</span></p>` : ''}
+      <div class="grid4">${top.slice(0, 4).map((a, i) => `<div class="pcard pcard--${COLS[i]}"><span class="pcard__n">${n2(i + 1)}</span><h4>${esc(X(a.ev, 'everydayName'))}</h4><p>${esc(X(a.ev, 'dailyHabit'))}</p><div class="pcard__score">${meter(a.v)}<span class="mono">${a.v}</span></div></div>`).join('')}</div>
+      ${fold('bukti', L('Kenapa hasilmu begini? Ini bukti pilihanmu', 'Why these results? The evidence from your choices'), 'search', 'sky', `
       <div class="grid2 quotes">${top.slice(0, 4).map(a => { const pts = (a.s.evidencePoints || []).filter(p => p.signalWeight > 0).slice(0, 3); return `<div class="ev"><h4>${esc(X(a.ev, 'everydayName'))}</h4><ul>${pts.map(p => `<li><span class="chip">${L('Soal', 'Q')} ${esc(qNo(p.questionId))}</span>“${esc(String(p.chosenLabel || '').replace(/^["“”\s]+|["“”\s]+$/g, ''))}”</li>`).join('') || `<li class="muted">${L('Belum ada bukti kuat dari pilihanmu.', 'No strong evidence from your choices yet.')}</li>`}</ul></div>`; }).join('')}</div>
-      ${sub(L('3 Jenis Aktivitas yang Bikin Kamu Paling Hidup', '3 kinds of activity that make you come alive'), 'zap', 'coral')}
+      `)}
+      ${fold('jaring', L('Jaring Potensi: 17 aspek dalam satu gambar', 'Potential web: 17 aspects in one picture'), 'radar', 'teal', `<div class="sonar"><div class="sonar__lead"><p class="chap__k">${icon('radar')}${L('Peta utama pulau ini', "This island's main map")}</p><h3 class="sonar__h">${L('Jaring Potensi: 17 aspek dalam satu gambar', 'Potential web: 17 aspects in one picture')}</h3><p>${L('Makin jauh titiknya dari tengah, makin sering kebiasaan itu muncul di pilihanmu. Empat teratas dibahas satu per satu di bawah. Angka 1 sampai 5 berarti jarang muncul, bukan tidak mampu.', 'The further a point sits from the centre, the more often that habit showed up in your choices. The top four are explained below. A score of 1 to 5 means rarely chosen, not unable.')}</p></div>
+      <div class="radarbox">${DH.radar(top.map(a => a.v), top.map(a => X(a.meta, 'name')), { size: 560, pad: 128, label: L(`Jaring 17 aspek ${name}`, `${name}'s 17-aspect web`) })}
+        <ol class="radarlist">${top.map(a => `<li><span>${esc(X(a.meta, 'name'))}</span>${meter(a.v)}<b class="mono">${a.v}</b></li>`).join('')}</ol></div></div>`)}
+      ${fold('aktivitas', L('3 jenis aktivitas yang bikin kamu paling hidup', '3 kinds of activity that make you come alive'), 'zap', 'coral', `
       <div class="grid3">${(hy.riasecTop || []).map((r, i) => `<div class="pcard pcard--${['coral', 'sun', 'teal'][i]}"><span class="pcard__n">${esc(r.code)}</span><h4>${esc(X(r, 'label'))}</h4><p>${esc(X(r, 'everydayMeaning'))}</p><div class="pcard__score">${meter(r.score)}<span class="mono">${r.score}</span></div></div>`).join('')}</div>
       ${hy.workValue ? `<div class="callout callout--sun">${icon('heart')}<span><b>${L('Yang paling bikin kamu betah', 'What keeps you going')}: ${esc(X(hy.workValue, 'title'))}.</b> ${esc(X(hy.workValue, 'description'))}</span></div>` : ''}
-      ${sub(L('Cara Membaca Skor yang Sehat', 'How to read the scores in a healthy way'), 'info', 'leaf')}
+      `)}
+      ${fold('skor', L('Cara membaca skor yang sehat', 'How to read the scores in a healthy way'), 'info', 'leaf', `
       <div class="note note--tape"><span><b>${esc(X(hy, 'scoreBalanceHeadline'))}</b> ${esc(X(hy, 'scoreBalanceNote'))} ${esc(X(hy, 'lowScoreGuidance'))}</span></div>
       ${(tr.avoidedOrLessChosen || []).length ? `<h4 class="minor">${L('Yang jarang kamu pilih (bukan berarti tidak mampu)', 'What you chose less often (not a lack of ability)')}</h4><div class="grid2">${tr.avoidedOrLessChosen.map(a => `<div class="soft"><b>${esc(X(a, 'competencyName'))}</b><p>${esc(X(a, 'everydayNote'))}</p></div>`).join('')}</div>` : ''}
-      ${sub(L('Gaya Belajar & Trik Belajar Nyaman', 'Learning style and comfortable study tricks'), 'book-open', 'leaf')}
-      <div class="learn"><div class="pcard pcard--leaf"><span class="t-label">${L('Dari jawabanmu di soal 10', 'From your answer to question 10')}</span><h4>${esc(X(learn, 'title'))}</h4><p>${esc(X(learn, 'shortDescription'))}</p></div>
+      `)}
+      ${fold('belajar', L('Cara belajar yang kamu suka', 'How you like to learn'), 'book-open', 'leaf', `
+      <div class="learn"><div class="pcard pcard--leaf"><span class="t-label">${L(`Dari satu jawabanmu, di soal ${qNo('q10')}`, `From one answer, question ${qNo('q10')}`)}</span><h4>${esc(X(learn, 'title'))}</h4><p>${esc(X(learn, 'shortDescription'))}</p></div>
         <div><h4 class="minor">${L('Trik belajar', 'Study tricks')}</h4>${list(arrX(learn, 'studyTips'))}
         ${learnBridge()}
-        <p class="callout callout--leaf">${icon('lightbulb')}<span>${esc(X(learn, 'reflectiveNote'))}</span></p></div></div>`;
+        <p class="callout callout--leaf">${icon('lightbulb')}<span>${esc(X(learn, 'reflectiveNote'))}</span></p></div></div>`)}`;
   }
 
-  /* the learning style comes from one question (q10); when it does not match the top strength, one line joins the two */
+  /* the liked way of learning comes from one question (q10); when it does not match the top strength, one line joins the two */
   function learnBridge() {
     const FIT = [['spatial', 'creative', 'systems'], ['communication', 'social', 'collaboration'], ['spatial', 'problem_solving', 'persistence', 'scientific'], ['reflective', 'analytical', 'structured', 'communication'], ['social', 'collaboration', 'leadership', 'communication'], ['analytical', 'quantitative', 'scientific', 'systems'], ['reflective', 'curiosity'], ['problem_solving', 'initiative', 'adaptability', 'persistence']];
     const WAY = {
@@ -363,9 +367,7 @@
 
   function c3() {
     const c = careers[careerTab] || careers[0]; if (!c) return '';
-    return `${sub(L('Cara Menentukan Ide Karier Buatmu', 'How your career ideas are chosen'), 'route', 'coral')}
-      <ol class="flow">${P.funnel ? `<li><span class="num">1</span>${L(`Pilihanmu di ${R.order.length} situasi`, `Your choices in ${R.order.length} situations`)}</li><li><span class="num">2</span>${L('Jurusan yang paling cocok dari corongmu', 'The majors your funnel ranked highest')}</li><li><span class="num">3</span>${L('Pekerjaan tempat beberapa jurusan itu bertemu', 'Jobs where several of those majors meet')}</li>` : `<li><span class="num">1</span>${L('Pilihanmu di 30 situasi', 'Your choices in 30 situations')}</li><li><span class="num">2</span>${L('Kebiasaan & kemampuan yang paling sering muncul', 'The habits and competencies that show up most')}</li><li><span class="num">3</span>${L('Bidang kerja yang memakai kombinasi itu', 'Fields of work that use that mix')}</li>`}<li><span class="num">4</span>${L('Beberapa jurusan yang bisa mengantarmu ke sana', 'Several majors that can lead you there')}</li></ol>
-      ${sub(L('Bidang Pekerjaan yang Relevan', 'Relevant fields of work'), 'briefcase', 'coral')}
+    return `${sub(L('Bidang Pekerjaan yang Relevan', 'Relevant fields of work'), 'briefcase', 'coral')}
       <div class="tabs ctabs ctabs--cards" role="tablist" aria-label="${L('Bidang karier', 'Career fields')}">${careers.map((x, i) => `<button role="tab" type="button" class="ctab ctab--${['coral', 'sun', 'sky'][i % 3]}" aria-selected="${i === careerTab}" tabindex="${i === careerTab ? 0 : -1}" data-career="${i}"><span aria-hidden="true">${esc(x.icon || '')}</span>${esc(X(x, 'title'))}<small>${x.matchScore}%</small></button>`).join('')}</div>
       ${hub(c)}
       <div class="career">
@@ -373,16 +375,16 @@
         <p class="callout callout--coral">${icon('sparkles')}<span>${esc(X(c, 'exploratoryReason'))}</span></p>
         ${careerMajorNote(c)}
         <div class="grid2"><div><h4 class="minor">${L('Lingkungan & gaya kerja', 'Environment and work style')}</h4><p>${esc(X(c, 'workStyleAndEnvironment'))}</p></div><div><h4 class="minor">${L('Kemampuan utama', 'Key competencies')}</h4><ul class="chips">${arrX(c, 'coreCompetencies').map(k => `<li class="chip">${esc(k)}</li>`).join('')}</ul></div></div>
-        <h4 class="minor">${L('Beberapa jurusan menuju pekerjaan ini', 'Several majors that lead to this work')}</h4>
-        <div class="paths">${(c.supportingMajors || []).map((m, k) => `<details class="path" id="path-${k}"><summary><b>${esc(X(m, 'majorName'))}</b><span class="chip">${esc(tierName(m.relevanceTier))}</span></summary><div class="path__body">
+        ${fold('jalur', L('Beberapa jurusan menuju pekerjaan ini', 'Several majors that lead to this work'), 'route', 'coral', `<div class="paths">${(c.supportingMajors || []).map((m, k) => `<details class="path" id="path-${k}"><summary><b>${esc(X(m, 'majorName'))}</b><span class="chip">${esc(tierName(m.relevanceTier))}</span></summary><div class="path__body">
           <p><b>${L('Konteks keselarasan', 'Why it fits')}:</b> ${esc(X(m, 'relevanceReason'))}</p>
           <p><b>${L('Fokus unik', 'Its own focus')}:</b> ${esc(X(m, 'uniqueFocus'))}</p>
           <div class="grid2"><div><h5>${L('Sudut pandang khas', 'Distinctive strengths')}</h5>${list(arrX(m, 'keyStrengths'))}</div><div><h5>${L('Aktivitas kerja yang dekat', 'Typical activities')}</h5>${list(arrX(m, 'typicalActivities'))}</div></div>
           <p class="t-small"><b>${L('Kemampuan tambahan yang perlu dilatih', 'Extra competencies worth building')}:</b> ${esc(arrX(m, 'additionalCompetenciesNeeded').join(', '))}</p>
-          <a class="link t-small" href="${kampusLink(X(m, 'majorName'))}">${L('Cari info kampus untuk jurusan ini', 'Find campus info for this major')}</a></div></details>`).join('')}</div>
+          <a class="link t-small" href="${kampusLink(X(m, 'majorName'))}">${L('Cari info kampus untuk jurusan ini', 'Find campus info for this major')}</a></div></details>`).join('')}</div>`)}
         ${X(c, 'alternativePathways') ? `<p class="t-small muted">${esc(X(c, 'alternativePathways'))}</p>` : ''}
       </div>
-      <p class="callout callout--sun">${icon('route')}<span>${L('Ingat: satu pekerjaan bisa dicapai dari banyak jurusan. Pilih jalur yang paling cocok dengan cara belajarmu.', 'Remember: one job can be reached from many majors. Pick the path that suits how you learn.')}</span></p>`;
+      <p class="callout callout--sun">${icon('route')}<span>${L('Ingat: satu pekerjaan bisa dicapai dari banyak jurusan. Pilih jalur yang paling kamu minati.', 'Remember: one job can be reached from many majors. Pick the path that interests you most.')}</span></p>
+      ${fold('caraide', L('Cara menentukan ide karier buatmu', 'How your career ideas are chosen'), 'info', 'sky', `<ol class="flow">${P.funnel ? `<li><span class="num">1</span>${L(`Pilihanmu di ${R.order.length} situasi`, `Your choices in ${R.order.length} situations`)}</li><li><span class="num">2</span>${L('Jurusan yang paling cocok dari corongmu', 'The majors your funnel ranked highest')}</li><li><span class="num">3</span>${L('Pekerjaan tempat beberapa jurusan itu bertemu', 'Jobs where several of those majors meet')}</li>` : `<li><span class="num">1</span>${L('Pilihanmu di 30 situasi', 'Your choices in 30 situations')}</li><li><span class="num">2</span>${L('Kebiasaan & kemampuan yang paling sering muncul', 'The habits and competencies that show up most')}</li><li><span class="num">3</span>${L('Bidang kerja yang memakai kombinasi itu', 'Fields of work that use that mix')}</li>`}<li><span class="num">4</span>${L('Beberapa jurusan yang bisa mengantarmu ke sana', 'Several majors that can lead you there')}</li></ol>`)}`;
   }
 
   /* the career at the centre, the majors that lead to it around it */
@@ -412,10 +414,13 @@
   /* SMP: the two doors side by side, the recommended one first, each with the field inside it */
   function smpCols() {
     const st = stage.smpTrack || { smkMajors: [] }; const t = smpTrack();
-    const sma = { key: 'SMA', tag: t === 'SMA' ? L('Disarankan', 'Recommended') : t === 'both' ? L('Pilihan 1', 'Option 1') : L('Alternatif', 'Alternative'), title: L('Kalau ke SMA: ambil bidang ini', 'If SMA: take this field'), items: smaFields(), detail: smaSide ? smaSide.recommendedSubjects : [], note: X(st, 'smaFocusNote') };
+    const sma = { key: 'SMA', tag: t === 'SMA' ? L('Disarankan', 'Recommended') : t === 'both' ? L('Pilihan 1', 'Option 1') : L('Alternatif', 'Alternative'), title: L('Kalau ke SMA: siapkan mapel ini', 'If SMA: prepare these subjects'), items: smaFields(), detail: subjects, note: X(st, 'smaFocusNote') };
     const smk = { key: 'SMK', tag: t === 'SMK' ? L('Disarankan', 'Recommended') : t === 'both' ? L('Pilihan 2', 'Option 2') : L('Alternatif', 'Alternative'), title: L('Kalau ke SMK: jurusan ini', 'If SMK: this programme'), items: st.smkMajors.map(m => X(m, 'name')), detail: st.smkMajors };
     return t === 'SMK' ? [smk, sma] : [sma, smk];
   }
+  /* the school subjects behind the three recommended majors, with where the list comes from */
+  const subjectList = () => subjects.length ? `<div class="subjects"><h4 class="minor">${L('Mapel yang mendukung jurusan rekomendasimu', 'Subjects that support your recommended majors')}</h4>
+      <div class="grid2">${subjects.map(m => `<div class="soft"><b>${esc(X(m, 'subject'))}</b><p>${esc(X(m, 'reason'))}</p></div>`).join('')}</div><p class="muted subjects__src">${esc(X(stage, 'subjectSource'))}</p></div>` : '';
   function stageGuide() {
     if (phase === 'smp' && stage.smpTrack) { const st = stage.smpTrack; const cols = smpCols(); return `<div class="stagecard smpplan"><span class="sticker sticker--sky">${esc(X(stage, 'phaseLabel'))}</span>
       <ol class="smpplan__steps"><li><span>1</span>${L('Pilih sekolahnya', 'Pick the school')}</li><li><span>2</span>${L('Pilih bidang di dalamnya', 'Pick the field inside it')}</li><li><span>3</span>${L('Kuliah atau kerja nanti', 'University or work later')}</li></ol>
@@ -426,11 +431,10 @@
           : `<ol class="mlist">${c.detail.slice(0, 3).map(m => `<li><span><b>${esc(X(m, 'name'))}</b><small>${esc(X(m, 'whyFit'))}</small></span><b class="mono">${m.matchScore}%</b></li>`).join('')}</ol>`}</div>`).join('')}</div>
       <p class="callout callout--sky">${icon('graduation-cap')}<span>${L('Langkah 3 belum perlu diputuskan sekarang. Jurusan kuliah yang cocok tetap ada di bawah sebagai gambaran jauh ke depan.', 'Step 3 does not need deciding now. The university majors that fit you are further down, as a long view.')}</span></p></div>`; }
     const parts = [];
-    const sf = stage.smaFinalNote; if (sf) parts.push(`<div class="stagecard"><span class="sticker sticker--sky">${esc(X(stage, 'phaseLabel'))}</span><h4>${esc(X(sf, 'headline'))}</h4>
+    const sf = stage.smaFinalNote; if (sf) parts.push(`<div class="stagecard"><span class="sticker sticker--sky">${esc(X(stage, 'phaseLabel'))}</span>${subjectList()}<h4>${esc(X(sf, 'headline'))}</h4>
       <div class="grid3">${sf.pathOptions.map((o, i) => `<div class="pcard pcard--${['sky', 'sun', 'leaf'][i % 3]}"><h4>${esc(X(o, 'title'))}</h4><p>${esc(X(o, 'desc'))}</p></div>`).join('')}</div></div>`);
     if (enginePhase === 'sma_early' && stage.smaEarly) { const se = stage.smaEarly; parts.push(`<div class="stagecard"><span class="sticker sticker--sky">${L('Bekal di kelas 10–11', 'To prepare in grades 10–11')}</span><h4>${esc(X(se, 'headline'))}</h4>
-      <h4 class="minor">${L('Mapel pilihan Kurikulum Merdeka yang mendukung jurusan di atas', 'Kurikulum Merdeka electives that support the majors above')}</h4>
-      <div class="grid2">${se.recommendedSubjects.map(m => `<div class="soft"><b>${esc(X(m, 'subject'))}</b><p>${esc(X(m, 'reason'))}</p></div>`).join('')}</div>
+      ${subjectList()}
       <h4 class="minor">${L('Ide ekstrakurikuler', 'Extracurricular ideas')}</h4>${list(arrX(se, 'extracurricularIdeas'))}</div>`); }
     return parts.join('');
   }
@@ -486,22 +490,23 @@
   function c4() {
         const tabs = [L('Kurikulum & Studi', 'Curriculum & study'), L('Kekuatan & Kemampuan', 'Dimensions & competencies'), L('Peluang & Kampus', 'Prospects & campuses')];
     const COLS = ['sun', 'sky', 'leaf'];
-    return `${phase === 'smp' ? `${sub(L('Arah setelah SMP', 'Your next step after SMP'), 'compass', 'sky')}${stageGuide()}${standings()}` : `${standings()}${stageGuide() ? sub(L('Panduan sesuai jenjangmu', 'Guidance for your stage'), 'compass', 'sky') + stageGuide() : ''}`}
-      ${targetBox()}
-      ${clusterSection()}
-      ${sub(L('3 Jalur Jurusan untukmu', 'Three study paths for you'), 'graduation-cap', 'sun')}
-      <div class="majors">${tiers.map((m, i) => `<article class="majorcard majorcard--${COLS[i]}"><span class="sticker sticker--${COLS[i]}">${esc(X(m, 'tierLabel'))}</span>
+    const paths = `${sub(L('3 Jalur Jurusan untukmu', 'Three study paths for you'), 'graduation-cap', 'sun')}
+      <div class="majors" id="jalur3">${tiers.map((m, i) => `<article class="majorcard majorcard--${COLS[i]}"><span class="sticker sticker--${COLS[i]}">${esc(X(m, 'tierLabel'))}</span>
         <h4>${esc(X(m, 'majorName'))}</h4><p class="t-small muted">${esc(X(m, 'category'))} · ${esc(X(m, 'disciplineCluster'))} · ${m.matchScore}%</p>
         <p>${esc(X(m, 'matchReason'))}</p>
         <a class="btn btn--secondary btn--sm" href="${kampusLink(X(m, 'majorName'))}">${L('Cari info jadwal seleksi, UKT & skor UTBK', 'Find admissions dates, fees and UTBK scores')}</a>
-        <div class="subtabs" role="tablist" aria-label="${esc(X(m, 'majorName'))}">${tabs.map((tl, k) => `<button role="tab" type="button" aria-selected="${subTab[i] === k}" data-sub="${i}:${k}">${esc(tl)}</button>`).join('')}</div>
+        ${fold('maj' + i, `${L('Lihat detail', 'See the details')}<span class="sr-only">: ${esc(X(m, 'majorName'))}</span>`, '', '', `<div class="subtabs" role="tablist" aria-label="${esc(X(m, 'majorName'))}">${tabs.map((tl, k) => `<button role="tab" type="button" aria-selected="${subTab[i] === k}" data-sub="${i}:${k}">${esc(tl)}</button>`).join('')}</div>
         <div class="subpanel">${subTab[i] === 0 ? `<p>${esc(X(m, 'whatIsStudied'))}</p><p class="t-small"><b>${L('Hal untuk dijelajahi', 'Things to explore')}:</b> ${esc(X(m, 'thingsToExplore'))}</p>`
           : subTab[i] === 1 ? `<h5>${L('Kekuatanmu yang mendukung', 'Profile dimensions behind it')}</h5>${list(arrX(m, 'supportingProfileDimensions'))}<h5>${L('Kemampuan yang akan terasah', 'Competencies you would build')}</h5>${list(arrX(m, 'developedCompetencies'))}`
           : `<h5>${L('Peluang kerja', 'Job prospects')}</h5>${list(arrX(m, 'careerOpportunities'))}<h5>${L('Kampus (klik untuk riset)', 'Campuses (tap to research)')}</h5><ul class="chips">${(m.topInstitutions || []).map(u => `<li><a class="chip chip--btn" href="${kampusLink(u)}">${esc(u)}</a></li>`).join('')}</ul>`}</div>
-        ${X(m, 'reflectiveDisclaimer') ? `<p class="t-small muted">${esc(X(m, 'reflectiveDisclaimer'))}</p>` : ''}</article>`).join('')}</div>
+        ${X(m, 'reflectiveDisclaimer') ? `<p class="t-small muted">${esc(X(m, 'reflectiveDisclaimer'))}</p>` : ''}`)}</article>`).join('')}</div>`;
+    const guide = stageGuide();
+    return `${phase === 'smp' ? `${sub(L('Arah setelah SMP', 'Your next step after SMP'), 'compass', 'sky')}${guide}${fold('jurusan', L('Jurusan kuliah yang cocok, untuk nanti', 'University majors that fit, for later'), 'graduation-cap', 'sun', paths)}` : `${paths}${guide ? fold('jenjang', L('Panduan sesuai jenjangmu, termasuk mapel', 'Guidance for your stage, subjects included'), 'compass', 'sky', guide) : ''}`}
+      ${fold('target', L('Cek pilihan incaranmu', 'Check a choice you have in mind'), 'target', 'coral', targetBox())}
+      ${fold('klasemen', phase === 'smp' ? L('Papan klasemen jurusan SMK', 'SMK programme standings') : L('Papan klasemen jurusan', 'Major standings'), 'trophy', 'sun', standings())}
+      ${fold('rumpun', L('Kecocokanmu di tiap rumpun ilmu', 'Your tendency across the fields of study'), 'layout-grid', 'leaf', clusterSection())}
       ${pickHtml()}
-      ${sub(L('Kelompok Jurusan', 'Groups of majors'), 'layout-grid', 'coral')}
-      <div class="grid3">${[['Saintek', P.recommendedSaintek, 'sky'], ['Soshum', P.recommendedSoshum, 'coral'], [L('Interdisipliner', 'Interdisciplinary'), P.recommendedInterdisciplinary, 'leaf']].map(([h, arr, col]) => `<div class="pcard pcard--${col}"><h4>${esc(h)}</h4><ol class="mlist">${(arr || []).map(m => `<li><span>${esc(X(m, 'name'))}</span><b class="mono">${m.matchScore}%</b></li>`).join('')}</ol></div>`).join('')}</div>
+      ${fold('kelompok', L('Kelompok jurusan', 'Groups of majors'), 'layout-grid', 'coral', `<div class="grid3">${[['Saintek', P.recommendedSaintek, 'sky'], ['Soshum', P.recommendedSoshum, 'coral'], [L('Interdisipliner', 'Interdisciplinary'), P.recommendedInterdisciplinary, 'leaf']].map(([h, arr, col]) => `<div class="pcard pcard--${col}"><h4>${esc(h)}</h4><ol class="mlist">${(arr || []).map(m => `<li><span>${esc(X(m, 'name'))}</span><b class="mono">${m.matchScore}%</b></li>`).join('')}</ol></div>`).join('')}</div>`)}
       <div class="dlcard"><span class="dlcard__ic">${icon('search')}</span><div><h4>${L('Katalog Eksplorasi', 'Exploration catalogue')}</h4><p class="muted">${L(`Semua ${catAll().length} jurusan dengan persentase kecocokanmu, 6 rumpun terkuatmu, dan filter 13 rumpun keilmuan.`, `All ${catAll().length} majors with your match percentage, your 6 strongest fields and a filter for all 13.`)}</p></div><button class="btn btn--primary" type="button" data-catalog>${L('Buka katalog', 'Open the catalogue')}</button></div>`;
   }
 
@@ -517,33 +522,35 @@
   /* the app's own share text (OptionalDiscussionCard) */
   function summaryText() {
     const tl = TALK[talkTo]; const grade = R.bio.grade ? DH.gradeLabel(R.bio.grade) : '-';
-    const h1 = dna[0] ? X(dna[0], 'name') : '-', h2 = dna[1] ? X(dna[1], 'name') : '-'; const mode = X(learn, 'primaryMode') || '-';
+    const h1 = dna[0] ? X(dna[0], 'name') : '-', h2 = dna[1] ? X(dna[1], 'name') : '-'; const mode = X(learn, 'title') || '-';
     const qs = tl[2].map(q => `- ${t(q)}`).join('\n');
     return DH.lang === 'en'
-      ? `${t(tl[1])}\n\nHere is my brief self-discovery summary from Dermaga Harapan (${name} · ${grade}):\n• Top 2 Habits: ${h1} & ${h2}\n• Best Study Mode: ${mode}\n• Current Stage Direction: ${targetDirection()}\n\nQuestions I would love to discuss:\n${qs}`
-      : `${t(tl[1])}\n\nIni ringkasan singkat hasil refleksi diriku dari Dermaga Harapan (${name} · ${grade}):\n• 2 Kebiasaan Terkuat: ${h1} & ${h2}\n• Cara Belajar Paling Masuk: ${mode}\n• Arah Tahap Saat Ini: ${targetDirection()}\n\nHal yang ingin aku obrolkan:\n${qs}\n\n(Catatan: Ini peta awal berbasis pola pilihanku, bukan keputusan kaku.)`;
+      ? `${t(tl[1])}\n\nHere is my brief self-discovery summary from Dermaga Harapan (${name} · ${grade}):\n• Top 2 Habits: ${h1} & ${h2}\n• How I like to learn: ${mode}\n• Current Stage Direction: ${targetDirection()}\n\nQuestions I would love to discuss:\n${qs}`
+      : `${t(tl[1])}\n\nIni ringkasan singkat hasil refleksi diriku dari Dermaga Harapan (${name} · ${grade}):\n• 2 Kebiasaan Terkuat: ${h1} & ${h2}\n• Cara Belajar yang Kusuka: ${mode}\n• Arah Tahap Saat Ini: ${targetDirection()}\n\nHal yang ingin aku obrolkan:\n${qs}\n\n(Catatan: Ini peta awal berbasis pola pilihanku, bukan keputusan kaku.)`;
   }
   function c5() {
     const sw = P.swotAnalysis || {};
     const box = (cls, h, ic, items, extra) => `<div class="swot__box swot__box--${cls}"><h4>${icon(ic)}${h}</h4>${(items || []).map(it => `<div class="swot__it"><b>${esc(X(it, 'title'))}</b><p>${esc(X(it, 'explanation'))}</p>${extra ? extra(it) : ''}</div>`).join('')}</div>`;
     const tl = TALK[talkTo];
     const xs = stage.weeklyExperiments || []; const done = LS.get('dh_exp', []); const nDone = xs.filter(x => done.includes(x.title)).length;
-    return `<div class="logbook"><div class="logbook__head"><div><p class="chap__k">${icon('list-checks')}${L('Buku log kapal', "Ship's logbook")}</p><h3 class="sonar__h">${L('3 eksperimen kecil minggu ini', '3 small experiments this week')}</h3></div><span class="logbook__count" role="status"><b>${nDone}</b>/${xs.length} ${L('selesai', 'done')}</span></div>
+    return `<div class="logbook" id="logbook"><div class="logbook__head"><div><p class="chap__k">${icon('list-checks')}${L('Buku log kapal', "Ship's logbook")}</p><h3 class="sonar__h">${L('3 eksperimen kecil minggu ini', '3 small experiments this week')}</h3></div><span class="logbook__count" role="status"><b>${nDone}</b>/${xs.length} ${L('selesai', 'done')}</span></div>
       <ol class="logbook__list">${xs.map((x, i) => `<li class="logbook__it${done.includes(x.title) ? ' is-done' : ''}"><label class="logbook__check"><input type="checkbox" data-exp="${esc(x.title)}"${done.includes(x.title) ? ' checked' : ''}><span class="logbook__box" aria-hidden="true">${icon('check')}</span><span class="sr-only">${L('Tandai selesai', 'Mark as done')}: ${esc(X(x, 'title'))}</span></label>
-        <div><p class="logbook__meta"><span class="mono">${n2(i + 1)}</span>${esc(X(x, 'duration'))}</p><h4>${esc(X(x, 'title'))}</h4><p>${esc(X(x, 'howToDoIt'))}</p><p class="ask">${icon('circle-help')}<span><b>${L('Cek rasamu sendiri', 'Check in with yourself')}:</b> ${esc(X(x, 'selfCheckQuestion'))}</span></p></div></li>`).join('')}</ol>
+        <div><p class="logbook__meta"><span class="mono">${n2(i + 1)}</span>${esc(X(x, 'duration'))}</p><h4>${esc(X(x, 'title'))}</h4>${(h => i ? fold('exp' + i, `${L('Caranya', 'How')}<span class="sr-only">: ${esc(X(x, 'title'))}</span>`, '', '', h) : h)(`<p>${esc(X(x, 'howToDoIt'))}</p><p class="ask">${icon('circle-help')}<span><b>${L('Cek rasamu sendiri', 'Check in with yourself')}:</b> ${esc(X(x, 'selfCheckQuestion'))}</span></p>`)}</div></li>`).join('')}</ol>
       <p class="t-small muted" style="margin:12px 0 0">${L('Centangmu hanya tersimpan di perangkat ini.', 'Your ticks are only saved on this device.')}</p></div>
-      ${sub(L('Kekuatan, Tantangan & Peluangmu', 'Your strengths, challenges and chances'), 'layout-grid', 'teal')}
+      ${fold('swot', L('Kekuatan, tantangan, dan peluangmu', 'Your strengths, challenges and chances'), 'layout-grid', 'teal', `
       <div class="swot">${box('leaf', L('Kekuatan', 'Strengths'), 'sparkles', sw.strengths)}
         ${box('sun', L('Yang Bisa Kamu Latih', 'What you can practise'), 'sunrise', sw.weaknesses, it => `<p class="t-small"><b>${L('Langkah', 'Next step')}:</b> ${esc(X(it, 'development_action'))}</p>`)}
         ${box('sky', L('Tempat untuk Mencoba', 'Places to try things'), 'telescope', sw.opportunities, it => `<p class="t-small"><b>${L('Coba', 'Try')}:</b> ${esc(arrX(it, 'suggested_experiments').join(' · '))}</p>`)}
-        ${box('coral', L('Tantangan & Cara Mengatasinya', 'Challenges and how to handle them'), 'life-buoy', sw.threats, it => `<p class="t-small">${esc(X(it, 'mitigation'))}</p>`)}</div>
+        ${box('coral', L('Tantangan & Cara Mengatasinya', 'Challenges and how to handle them'), 'life-buoy', sw.threats, it => `<p class="t-small">${esc(X(it, 'mitigation'))}</p>`)}</div>`)}
+      ${fold('amati', L('Yang kami amati dan ruang bertumbuhmu', 'What we notice and your room to grow'), 'search', 'sky', `
       ${X(P, 'insight') ? `<div class="grid2"><div>${sub(L('Yang Kami Amati', 'What we notice'), 'search', 'sky')}${list(arrX(P, 'whatWeNotice'))}</div><div>${sub(L('Pola Unik Berpikirmu', 'Your distinctive thinking pattern'), 'lightbulb', 'sun')}<p>${esc(X(P, 'insight'))}</p></div></div>` : `<div>${sub(L('Yang Kami Amati', 'What we notice'), 'search', 'sky')}${list(arrX(P, 'whatWeNotice'))}</div>`}
       <div class="grid2"><div>${sub(L('Ruang Bertumbuhmu', 'Your room to grow'), 'sprout', 'leaf')}<p>${esc(X(P, 'growthEdge'))}</p></div><div>${sub(L('Topik untuk Dijelajahi Berikutnya', 'Topics to explore next'), 'map', 'coral')}<ul class="chips">${arrX(P, 'areasToExplore').map(a => `<li class="chip">${esc(a)}</li>`).join('')}</ul></div></div>
-      ${sub(L('Kartu Ringkas untuk Bahan Diskusi', 'A short card to start a conversation'), 'message-square-heart', 'teal')}
+      `)}
+      ${fold('obrolan', L('Kartu ringkas untuk bahan diskusi', 'A short card to start a conversation'), 'message-square-heart', 'teal', `
       <p class="muted">${L('Opsional, hanya jika kamu ingin.', 'Optional, only if you want to.')}</p>
       <div class="seg seg--wrap" role="group" aria-label="${L('Lawan bicara', 'Who you talk to')}">${Object.entries(TALK).map(([k, v]) => `<button type="button" data-talk="${k}" aria-pressed="${k === talkTo}">${esc(t(v[0]))}</button>`).join('')}</div>
       <div class="talk"><span class="talk__stamp" aria-hidden="true">${icon('mail-check')}<b>DH</b></span><ol>${tl[2].map(q => `<li>${esc(t(q))}</li>`).join('')}</ol><pre class="talk__txt">${esc(summaryText())}</pre>
-        <div class="btn-row"><button class="btn btn--primary" type="button" data-copy>${icon('copy')}${L('Salin Ringkasan untuk Chat / WhatsApp', 'Copy the summary for chat / WhatsApp')}</button><span class="t-small" data-copied role="status"></span></div></div>`;
+        <div class="btn-row"><button class="btn btn--primary" type="button" data-copy>${icon('copy')}${L('Salin Ringkasan untuk Chat / WhatsApp', 'Copy the summary for chat / WhatsApp')}</button><span class="t-small" data-copied role="status"></span></div></div>`)}`;
   }
 
   /* the chapter marker: a slim bar under the header once a chapter opener has scrolled away */
@@ -589,8 +596,8 @@
     const tl = root.querySelector('[role="tablist"].tabs:not(.ctabs--cards)');
     if (tl && mode === 'tab') tl.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); card = (card + d + 5) % 5; report(); document.getElementById(`tab-${card}`).focus(); });
     root.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => { const n = +b.dataset.goto; const anchor = b.dataset.anchor;
-      if (mode === 'tab') { card = n; report(); } const el = document.getElementById(anchor || (mode === 'tab' ? '' : `card-${n}`)) || root.querySelector('.cardnav'); el && window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 90 }); });
-    root.querySelectorAll('[data-path]').forEach(b => b.onclick = () => { const d = document.getElementById(`path-${b.dataset.path}`); if (!d) return; d.open = true; d.scrollIntoView({ block: 'center' }); d.querySelector('summary')?.focus({ preventScroll: true }); });
+      if (mode === 'tab') { card = n; report(); } const el = unfold(document.getElementById(anchor || (mode === 'tab' ? '' : `card-${n}`))) || root.querySelector('.cardnav'); el && window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 90 }); });
+    root.querySelectorAll('[data-path]').forEach(b => b.onclick = () => { const d = document.getElementById(`path-${b.dataset.path}`); if (!d) return; unfold(d); d.open = true; d.scrollIntoView({ block: 'center' }); d.querySelector('summary')?.focus({ preventScroll: true }); });
     root.querySelectorAll('[data-exp]').forEach(b => b.onchange = () => { const k = b.dataset.exp; let d = LS.get('dh_exp', []).filter(x => x !== k); if (b.checked) d.push(k); LS.set('dh_exp', d); b.closest('.logbook__it').classList.toggle('is-done', b.checked); const c = root.querySelector('.logbook__count b'); if (c) c.textContent = root.querySelectorAll('[data-exp]:checked').length; });
     root.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { mode = b.dataset.mode; LS.set('dh_mode', mode); report(); });
     root.querySelector('[data-replay]').onclick = () => { view = 'story'; slide = 0; render(); window.scrollTo(0, 0); };
@@ -702,7 +709,7 @@
     const bars = [K.coral, K.sky, K.leaf];
     top.slice(0, 3).forEach((a, i) => { const yy = y + i * 58; x.fillStyle = '#fff'; x.font = F(700, 25, 'd'); wrap(x, `${i + 1}. ${X(a.ev, 'everydayName')}`, 64, yy + 34, 560, 30, 1); rrect(x, 660, yy + 18, 356, 14, 7); x.fillStyle = 'rgba(255,255,255,.18)'; x.fill(); rrect(x, 660, yy + 18, 356 * a.v / 100, 14, 7); x.fillStyle = bars[i]; x.fill(); });
     y += 3 * 58 + 34;
-    [[L('CARA BELAJAR', 'LEARNING STYLE'), X(learn, 'title')], [L('IDE KARIER', 'CAREER IDEA'), careers[0] ? X(careers[0], 'title') : '–'], [stageLabel().toUpperCase(), stageValue()]].forEach(([k, v], i) => { x.fillStyle = K.sun; x.font = F(700, 17, 't'); x.fillText(k, 64 + i * 330, y); x.fillStyle = '#fff'; x.font = F(700, 23, 'd'); wrap(x, v, 64 + i * 330, y + 34, 300, 29, 3); });
+    [[L('SUKA BELAJAR', 'LIKES TO LEARN'), X(learn, 'title')], [L('IDE KARIER', 'CAREER IDEA'), careers[0] ? X(careers[0], 'title') : '–'], [stageLabel().toUpperCase(), stageValue()]].forEach(([k, v], i) => { x.fillStyle = K.sun; x.font = F(700, 17, 't'); x.fillText(k, 64 + i * 330, y); x.fillStyle = '#fff'; x.font = F(700, 23, 'd'); wrap(x, v, 64 + i * 330, y + 34, 300, 29, 3); });
     x.fillStyle = '#9ea3c2'; x.font = F(500, 18, 't'); x.fillText(L('Bahan refleksi, bukan vonis jurusan.', 'Material for reflection, not a verdict on a major.') + (R.cert ? '  ·  ' + R.cert : ''), 64, H - 56);
     /* the boarding-ticket frame: a port stamp, a torn-off stub line with two notches, a sand mat */
     x.save(); x.translate(W - 176, 196); x.rotate(-0.21); x.strokeStyle = K.sun; x.fillStyle = K.sun; x.globalAlpha = 0.92;
@@ -744,11 +751,12 @@
     x.fillStyle = K.ink; x.font = F(800, 50, 'd'); y = wrap(x, badge ? `${badge.icon} ${X(badge, 'title')}` : X(dna[0], 'name'), 96, y + 20, W - 192, 58); y += 4;
     body(`${L('Gaya pikir utama', 'Main thinking style')}: ${X(dna[0], 'name')}. ${X(dna[0], 'description')}`); y += 14;
     sec(L('Kekuatan utama', 'Main strengths')); top.slice(0, 4).forEach(a => body(`• ${X(a.ev, 'everydayName')} (${a.v}): ${X(a.ev, 'dailyHabit')}`)); y += 14;
-    sec(L('Cara belajar', 'Learning style')); body(`${X(learn, 'title')}. ${X(learn, 'shortDescription')}`); arrX(learn, 'studyTips').forEach(tp => body('– ' + tp)); y += 14;
+    sec(L('Cara belajar yang disukai', 'How they like to learn')); body(`${X(learn, 'title')}. ${X(learn, 'shortDescription')}`); arrX(learn, 'studyTips').forEach(tp => body('– ' + tp)); y += 14;
     sec(L('Aktivitas yang bikin hidup (RIASEC)', 'Activities that energise you (RIASEC)')); body(((P.hybridInsight || {}).riasecTop || []).map(r => `${r.code} ${X(r, 'label')}`).join(' · ')); y += 14;
     sec(L('Ide bidang kerja', 'Fields of work')); careers.forEach(c => body(`• ${X(c, 'title')} (${c.matchScore}%): ${X(c, 'headline')}`)); y += 14;
     sec(L('Jurusan untuk dijelajahi', 'Majors to explore')); tiers.forEach(m => body(`• ${X(m, 'tierLabel')}: ${X(m, 'majorName')} (${m.matchScore}%)`)); y += 14;
     sec(L('Arah sesuai jenjang', 'Next step for your stage')); body(`${X(stage, 'phaseLabel')}: ${targetDirection()}`); y += 14;
+    if (subjects.length) { sec(L('Mapel pendukung', 'Supporting subjects')); subjects.forEach(m => body(`• ${X(m, 'subject')}: ${X(m, 'reason')}`)); body(X(stage, 'subjectSource'), 18); y += 14; }
     const sw = P.swotAnalysis || {}; sec('SWOT');
     [[L('Kekuatan', 'Strengths'), sw.strengths], [L('Area pengembangan', 'To develop'), sw.weaknesses], [L('Peluang', 'Opportunities'), sw.opportunities], [L('Tantangan', 'Challenges'), sw.threats]].forEach(([k, arr]) => body(`${k}: ${(arr || []).map(it => X(it, 'title')).join(', ')}`)); y += 14;
     sec(L('3 eksperimen minggu ini', '3 experiments this week')); (stage.weeklyExperiments || []).forEach((e, i) => body(`${i + 1}. ${X(e, 'title')}: ${X(e, 'howToDoIt')}`)); y += 14;
@@ -785,7 +793,7 @@
     top.slice(0, 3).forEach((a, i) => { x.fillStyle = K.ink; x.font = F(700, 23, 'd'); x.fillText(`${i + 1}. ${X(a.ev, 'everydayName')}`, M0, y);
       rrect(x, W - M0 - 300, y - 14, 300, 14, 7); x.fillStyle = '#efe7da'; x.fill(); rrect(x, W - M0 - 300, y - 14, 300 * a.v / 100, 14, 7); x.fillStyle = bars[i]; x.fill();
       y += 34; body(X(a.ev, 'dailyHabit'), 20, 2, CW - 40, M0 + 32, K.muted); y += 22; });
-    y += 6; sec(L('Cara belajar yang paling pas', 'How they learn best')); body(`${X(learn, 'title')}. ${X(learn, 'shortDescription')}`, 22, 3); y += 30;
+    y += 6; sec(L('Cara belajar yang disukai', 'How they like to learn')); body(`${X(learn, 'title')}. ${X(learn, 'shortDescription')}`, 22, 3); y += 30;
     const qr = 250, qx = W - M0 - qr; sec(L('Arah yang layak dijelajahi', 'Directions worth exploring'));
     const yDir = y; const colW = CW - qr - 48;
     body(`${stageLabel()}: ${stageValue()}`, 22, 2, colW); if (targetDirection() !== stageValue()) body(targetDirection(), 22, 2, colW); y += 8;
@@ -797,6 +805,7 @@
     pg(2); const ps = P.parentSummary || {};
     sec(L('Untuk orang tua', 'For parents')); body(X(ps, 'whoChildIs'), 21, 4); y += 4; body(X(ps, 'fittingDirection'), 21, 4); y += 8;
     arrX(ps, 'howToSupportAtHome').slice(0, 3).forEach(s2 => body('• ' + s2, 20, 2)); y += 16;
+    if (subjects.length) { sec(L('Mapel yang mendukung jurusan rekomendasi', 'Subjects that support the recommended majors')); body(smaFields().join(', '), 21, 2); body(X(stage, 'subjectSource'), 17, 2, CW, M0, K.muted); y += 16; }
     sec(L('Bahan obrolan bersama', 'Things to talk about together'));
     [...TALK.parent[2], ...TALK.bk[2]].slice(0, 4).forEach((q, i) => body(`${i + 1}. ${t(q)}`, 20, 2)); y += 16;
     sec(L('3 eksperimen kecil minggu ini', '3 small experiments this week'));
@@ -848,22 +857,50 @@
   }
   DH.reportDocs = { infographic, certificate, a4pages, parentPages };
 
-  /* ---------------- shared: the banner ---------------- */
-  function banner() {
+  /* ---------------- the first screen, and the save block at the end ---------------- */
+  /* one line on why a major is here: the cards the student chose, and a habit it shares with their five highest */
+  function whyLine(m, used) {
+    const T = m.trail; const cat = (E.INDONESIAN_MAJORS_CATALOG || []).find(x => x.id === m.majorId) || {};
+    const habs = top.slice(0, 5).filter(a => (cat.primaryCompetencies || []).includes(a.id)); const hab = habs.find(a => !used.has(a.id)) || habs[0]; if (hab) used.add(hab.id); const h = hab ? X(hab.meta, 'name').toLowerCase() : '';
+    const a = !T ? '' : T.cards ? L(`${T.cards} kartu pilihanmu mengarah ke jurusan ini.`, `${T.cards} card${T.cards === 1 ? '' : 's'} you chose point${T.cards === 1 ? 's' : ''} to this major.`)
+      : T.often ? L(`Bidang ${T.field} termasuk yang paling kuat di pilihanmu.`, `${T.field_en} is among the strongest areas in your choices.`) : L(`Bidang ${T.field} ikut muncul di pilihanmu.`, `${T.field_en} came up in your choices.`);
+    const b = h ? L(`Kekuatanmu yang terpakai: ${h}.`, `It uses your strength in ${h}.`) : '';
+    return [a, b].filter(Boolean).join(' ') || L('Dekat dengan pola jawabanmu secara keseluruhan.', 'Close to your answer pattern as a whole.');
+  }
+  /* the first screen: three answers with one reason each, one step for this week */
+  function first() {
+    const sharedNote = R.shared ? `<p class="shared-note">${icon('link')}<span>${L('Kamu membuka hasil ini dari tautan. Hasil belum tersimpan di perangkat ini.', 'You opened these results from a link. They are not saved on this device yet.')}</span><button class="btn btn--sm btn--secondary" type="button" data-save-shared>${L('Simpan di perangkat ini', 'Save on this device')}</button></p>` : '';
+    const smp = phase === 'smp' && stage.smpTrack, tk = smp ? smpTrack() : '', used = new Set();
+    const rows = tk === 'SMK' ? stage.smpTrack.smkMajors.slice(0, 3).map(m => [X(m, 'name'), X(m, 'whyFit')]) : tiers.slice(0, 3).map(m => [X(m, 'majorName'), whyLine(m, used)]);
+    const h = !smp ? L(`${esc(name)}, ini 3 jurusan yang paling dekat denganmu`, `${esc(name)}, these 3 majors are closest to you`)
+      : tk === 'both' ? L(`${esc(name)}, SMA dan SMK sama-sama cocok untukmu`, `${esc(name)}, SMA and SMK both suit you`) : L(`${esc(name)}, ${tk} lebih cocok untukmu`, `${esc(name)}, ${tk} suits you better`);
+    const sb = !smp ? '' : tk === 'SMK' ? L('Tiga jurusan SMK yang paling dekat dengan kebiasaanmu:', 'The three SMK programmes closest to your habits:') : L('Jurusan kuliah yang bisa kamu tuju nanti:', 'University majors you could aim for later:');
+    const x = (stage.weeklyExperiments || [])[0];
+    const sch = /^(Profil contoh|Sample profile)$/.test(R.bio.school) ? L('Profil contoh', 'Sample profile') : R.bio.school;
+    return `<section class="first" aria-labelledby="first-h">
+      <p class="first__who">${esc(sch)} · ${esc(DH.gradeLabel(R.bio.grade))}</p>
+      <h1 id="first-h">${h}</h1>${sb ? `<p class="first__sub">${sb}</p>` : ''}
+      <ol class="first__list">${rows.map(([n, w], i) => `<li><span class="first__n" aria-hidden="true">${i + 1}</span><b>${esc(n)}</b><p>${esc(w)}</p></li>`).join('')}</ol>
+      ${x ? `<div class="first__step">${icon('flag')}<p><span>${L('Satu langkah kecil', 'One small step')} · ${esc(X(x, 'duration'))}</span><b>${esc(X(x, 'title'))}</b></p><button class="link" type="button" data-goto="4" data-anchor="logbook">${L('Caranya', 'How')}</button></div>` : ''}
+      <div class="first__go"><button class="btn btn--primary" type="button" data-goto="3"${smp ? '' : ' data-anchor="jalur3"'}>${L('Lihat detail', 'See the details')}${arrow}</button><button class="link" type="button" data-tosave>${L('Simpan atau bagikan hasil', 'Save or share the results')}</button></div>
+    </section>` + sharedNote;
+  }
+  /* certificate, downloads and the link: at the end of the report */
+  function saveBlock() {
     const certLine = R.cert ? `<p class="cert"><span>${L('No. sertifikat', 'Certificate no.')} ${esc(R.cert)}</span><button type="button" data-verify-cert>${L('Verifikasi Keaslian', 'Verify authenticity')}</button></p>`
       : `<p class="cert">${L('Profil contoh: tidak ada sertifikat.', 'Sample profile: no certificate.')}</p>`;
-    const sharedNote = R.shared ? `<p class="shared-note">${icon('link')}<span>${L('Kamu membuka hasil ini dari tautan. Hasil belum tersimpan di perangkat ini.', 'You opened these results from a link. They are not saved on this device yet.')}</span><button class="btn btn--sm btn--secondary" type="button" data-save-shared>${L('Simpan di perangkat ini', 'Save on this device')}</button></p>` : '';
-    return sharedNote + `<div class="banner"><span class="banner__orn" aria-hidden="true"><i class="orn-compass"></i><i class="banner__waves"></i></span>
-        <div><span class="dh-res-camar">${DH.camar('dh-cheer')}</span><p class="slate slate--port"><span class="slate__n">⚓</span><span>${L(`Pelabuhan Tujuan · tiba setelah ${R.order.length} pos`, `Destination port · arrived after ${R.order.length} stops`)}</span></p><p class="eyebrow">${esc(name)} · ${esc(/^(Profil contoh|Sample profile)$/.test(R.bio.school) ? L('Profil contoh', 'Sample profile') : R.bio.school)} · ${esc(DH.gradeLabel(R.bio.grade))}</p><h1>${L('Perjalanan Eksplorasimu Dimulai!', 'Your exploration journey begins!')}</h1>
-        <p>${badge ? L(`Lencanamu: ${esc(badge.icon)} <b>${esc(badge.title_id)}</b>. Dibaca dari ${R.order.length} jawaban.`, `Your badge: ${esc(badge.icon)} <b>${esc(badge.title_en)}</b>. Read from ${R.order.length} answers.`) : ''}</p>${certLine}</div>
-        <div class="dlbtns"><button class="btn btn--primary" type="button" data-dl="info">${L('Unduh Infografis Eksplorasi Dirimu', 'Download your exploration infographic')}</button>
-          ${R.cert ? `<button class="btn btn--secondary" type="button" data-dl="cert">${L('Unduh Sertifikat', 'Download certificate')}</button>` : ''}
-          <button class="btn btn--secondary" type="button" data-dl="parent">${L('Laporan untuk Orang Tua & Guru BK', 'Report for parents & counsellor')}</button>
+    return `<section class="simpan" id="simpan" aria-labelledby="simpan-h"><div class="banner"><span class="banner__orn" aria-hidden="true"><i class="orn-compass"></i><i class="banner__waves"></i></span>
+        <div><h2 id="simpan-h" tabindex="-1">${L('Simpan atau bagikan hasilmu', 'Save or share your results')}</h2><p>${L('Laporan 2 halaman paling pas untuk dibawa ke orang tua atau Guru BK.', 'The 2-page report is the best one to bring to parents or a counsellor.')}</p>${certLine}</div>
+        <div class="dlbtns"><button class="btn btn--primary" type="button" data-dl="parent">${L('Laporan untuk Orang Tua & Guru BK', 'Report for parents & counsellor')}</button>
           <button class="btn btn--secondary" type="button" data-link>${L('Tautan & QR Hasil', 'Result link & QR')}</button>
-          <button class="btn btn--secondary" type="button" data-dl="all">${L('Unduh Semua sebagai PDF', 'Download everything as PDF')}</button></div></div>`;
+          <button class="btn btn--secondary" type="button" data-dl="info">${L('Unduh Infografis', 'Download infographic')}</button>
+          ${R.cert ? `<button class="btn btn--secondary" type="button" data-dl="cert">${L('Unduh Sertifikat', 'Download certificate')}</button>` : ''}
+          <button class="btn btn--secondary" type="button" data-dl="pdf">${L('Laporan Lengkap (PDF)', 'Full report (PDF)')}</button>
+          <button class="btn btn--secondary" type="button" data-dl="all">${L('Unduh Semua sebagai PDF', 'Download everything as PDF')}</button></div></div></section>`;
   }
 
   function wireCommon() {
+    root.querySelectorAll('[data-tosave]').forEach(b => b.onclick = () => { const h = document.getElementById('simpan'); window.scrollTo({ top: h.getBoundingClientRect().top + scrollY - 90 }); document.getElementById('simpan-h').focus({ preventScroll: true }); });
     root.querySelectorAll('[data-dl]').forEach(b => b.onclick = () => doDownload(b.dataset.dl, b));
     root.querySelectorAll('[data-link]').forEach(b => b.onclick = linkDialog);
     const sv = root.querySelector('[data-save-shared]'); if (sv) sv.onclick = () => {

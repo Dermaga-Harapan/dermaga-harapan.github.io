@@ -1,8 +1,8 @@
 /* Dermaga Harapan: the guide (step 2 of 2) and the assessment as a voyage. Every answer lights a
    lamp and moves the ship one step; three islands mark the three stages; there is no score for being
    right, no timer and no ranking, so the answers stay honest.
-   Each answer is a hanging card: a light picture, a short title, "Apa maksudnya?" turns the card
-   over to explain the choice (the app's own explanation), "Pilih" chooses it. The order of the
+   Each answer is a hanging card: a light picture, a short title, tapping the card chooses it,
+   "Apa maksudnya?" turns it over to explain the choice (the app's own explanation). The order of the
    questions from 11 on, the early finish and the scoring are the app's own engine (window.DHE). */
 (function () {
   const { t, L, esc, LS } = DH;
@@ -38,8 +38,8 @@
     ['pause', 'Jeda|Pause', 'Berhenti dulu. Jawabanmu tersimpan, lanjutkan nanti dari beranda.|Stop for now. Your answers are kept; carry on later from the home page.'],
     ['q', 'Soal|The question', 'Jawab apa adanya. Tidak ada jawaban benar atau salah.|Answer as you are. There are no right or wrong answers.'],
     ['key', 'Huruf pilihan|Choice letter', 'Di laptop, tekan huruf A, B, C, dan seterusnya untuk memilih lebih cepat.|On a laptop, press A, B, C and so on to choose faster.'],
+    ['pick', 'Kartu jawaban|Answer card', 'Ketuk di mana saja pada kartu untuk memilihnya. Soal berikutnya muncul sendiri.|Tap anywhere on a card to choose it. The next question appears by itself.'],
     ['flip', 'Apa maksudnya?|What does it mean?', 'Membalik kartu. Di baliknya ada penjelasan dan contoh sehari-hari.|Turns the card over to an explanation and an everyday example.'],
-    ['pick', 'Pilih|Choose', 'Memilih jawaban ini. Soal berikutnya muncul sendiri.|Chooses this answer. The next question appears by itself.'],
     ['track', 'Jalur kapal|Ship track', 'Setiap jawaban memajukan kapalmu. Ada 3 pulau di sepanjang jalan.|Every answer moves your ship on. There are 3 islands along the way.'],
     ['back', 'Kembali|Back', 'Balik ke soal sebelumnya untuk mengganti jawaban.|Goes to the previous question so you can change your answer.'],
     ['next', 'Lanjutkan|Continue', 'Pindah ke soal berikutnya. Biasanya tidak perlu diketuk.|Moves to the next question. Usually you do not need it.']
@@ -47,7 +47,7 @@
   const TASKS = [
     ['flip', 'Ketuk <b>Apa maksudnya?</b> di salah satu kartu.|Tap <b>What does it mean?</b> on any card.'],
     ['unflip', 'Ketuk <b>← Depan</b> untuk menutup penjelasannya.|Tap <b>← Front</b> to close the explanation.'],
-    ['pick', 'Pilih satu jawaban: ketuk <b>Pilih</b>, ketuk kartunya, atau tekan hurufnya.|Choose one answer: tap <b>Choose</b>, tap the card, or press its letter.']
+    ['pick', 'Pilih satu jawaban: ketuk kartunya, atau tekan hurufnya.|Choose one answer: tap its card, or press its letter.']
   ].map(([id, x]) => [id, DH.b(x)]);
   const demo = { picked: null, done: new Set(), p: 0.5 / 30, sailed: false };
 
@@ -62,7 +62,7 @@
       <div class="guide-hero">
         <div class="guide-hero__text">
           <p class="eyebrow"><span class="dot" aria-hidden="true"></span>${L('Panduan Singkat · Langkah 2 dari 2', 'Quick guide · Step 2 of 2')}</p>
-          <h1>${L('Kenali tombolnya, lalu <mark class="mk">berlayar</mark>', 'Learn the buttons, then <mark class="mk">set sail</mark>')}</h1>
+          <h1>${L('Kenali kartunya, lalu <mark class="mk">berlayar</mark>', 'Learn the cards, then <mark class="mk">set sail</mark>')}</h1>
           <p class="lead guide-lead">${L('Tes ini membaca kebiasaan, logika, dan minatmu, biasanya 8–12 menit. Di bawah ada satu soal latihan untuk mencoba semua tombolnya. Soal latihan tidak dihitung.', 'The test reads your habits, logic and interests, usually in 8 to 12 minutes. Below is one practice question to try every button. It is not counted.')}</p>
           <div class="gpass" aria-label="${L('Ringkasan profil', 'Profile summary')}">
             <span class="gpass__ic" aria-hidden="true">${icon('sailboat')}</span>
@@ -122,20 +122,15 @@
   function demoCard() {
     (window.DH_OPT_ICON = window.DH_OPT_ICON || {}).demo = ['book-open', 'wrench', 'users', 'list-checks'];
     return `<article class="qcard game demo__card" aria-label="${L('Kartu soal latihan', 'Practice question card')}">
-      <div class="qcard__top">
-        <div class="qcard__ch"><b>${L('LATIHAN', 'PRACTICE')} · ${L('TIDAK DIHITUNG', 'NOT COUNTED')}</b><span>${L('Contoh soal', 'Sample question')}</span></div>
-        <div class="qcard__tools"><button class="btn btn--secondary btn--sm" type="button" data-t="pause" data-demo="pause">${L('Jeda', 'Pause')}</button></div>
-      </div>
+      <div class="qbar"><p class="qbar__n"><b>${L('Latihan', 'Practice')}</b> <span>${L('tidak dihitung', 'not counted')}</span></p>
+        <div class="qtrack" aria-hidden="true" style="--p:${demo.p}"><i class="qtrack__done"></i>${[10, 23, 30].map(n => `<b class="qtrack__isle" style="--p:${n / 30}"></b>`).join('')}<span class="qtrack__ship" data-t="track">${SHIP}</span></div>
+        <button class="qbar__pause" type="button" data-t="pause" data-demo="pause">${L('Jeda', 'Pause')}</button></div>
       <header class="qhero">
-        <figure class="qhero__art"><img src="assets/app/harbour-pier.jpg" width="800" height="446" alt="" decoding="async"><span class="sticker sticker--sun">${L('Latihan', 'Practice')}</span></figure>
-        <div class="qhero__text">
-          <h3 class="qtext" data-t="q">${esc(t(DEMO_Q))}</h3>
-          <p class="qhint">${icon('circle-help')}<span>${L('Ketuk kartu untuk memilih, atau ketuk <b>Apa maksudnya?</b> untuk membaca penjelasannya. Belum ada yang pas? Pilih yang paling membuatmu penasaran, meski belum pernah mencobanya.', 'Tap a card to choose it, or tap <b>What does it mean?</b> to read more. Nothing quite fits? Pick the one you are most curious about, even if you have never tried it.')}</span></p>
-        </div>
+        <figure class="qhero__art"><img src="assets/app/harbour-pier.jpg" width="800" height="446" alt="" decoding="async"></figure>
+        <div class="qhero__text"><h3 class="qtext" data-t="q">${esc(t(DEMO_Q))}</h3></div>
       </header>
       <div class="opts tcards" role="radiogroup" aria-label="${L('Pilihan soal latihan', 'Practice question choices')}">${DEMO_OPTS.map((o, i) => card('demo', o, demo.picked === o.k, i)).join('')}</div>
       <div class="qnav demo__nav">
-        <div class="qtrack" aria-hidden="true" style="--p:${demo.p}"><i class="qtrack__done"></i>${[10, 23, 30].map(n => `<b class="qtrack__isle" style="--p:${n / 30}"></b>`).join('')}<span class="qtrack__ship" data-t="track">${SHIP}</span></div>
         <p class="qnav__hint">${L('Tidak ada jawaban salah.', 'There are no wrong answers.')}</p>
         <div class="btn-row">
           <button class="btn btn--secondary" type="button" data-t="back" data-demo="back">← ${L('Kembali', 'Back')}</button>
@@ -163,7 +158,7 @@
   function demoPick(k) {
     const first = !demo.picked; demo.picked = k; DH.sfx('pick');
     const y = window.scrollY; refreshDemo(); window.scrollTo(0, y);
-    const btn = root.querySelector(`.demo .tbtn[role="radio"][data-pick="${k}"]`); if (btn) btn.focus({ preventScroll: true });
+    const btn = root.querySelector(`.demo .tcard__pick[data-pick="${k}"]`); if (btn) btn.focus({ preventScroll: true });
     demo.done.add('flip'); demo.done.add('unflip'); demoTask('pick');
     if (first && !demo.sailed) setTimeout(() => {
       demo.sailed = true; demo.p = 1.5 / 30;
@@ -174,9 +169,9 @@
   function wireDemo() {
     const st = root.querySelector('.demo__stage'); if (!st) return;
     const A = st.querySelector('.tcard[data-k="A"]'), B = st.querySelector('.tcard[data-k="B"]');
-    A.querySelector('.tcard__tag b').dataset.t = 'key';
+    A.querySelector('.tcard__key').dataset.t = 'key';
     A.querySelector('[data-flip]').dataset.t = 'flip';
-    B.querySelector('.tcard__front [data-pick]').dataset.t = 'pick';
+    B.querySelector('.tcard__front').dataset.t = 'pick';
     st.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => demoPick(b.dataset.pick));
     st.querySelectorAll('[data-flip]').forEach(b => b.onclick = () => { flip(b.dataset.flip, true); demoTask('flip'); setTimeout(layoutDemo, 650); });
     st.querySelectorAll('[data-unflip]').forEach(b => b.onclick = () => { flip(b.dataset.unflip, false); if (demo.done.has('flip')) demoTask('unflip'); setTimeout(layoutDemo, 650); });
@@ -303,31 +298,29 @@
     const pos = run.idx + 1; const chosen = run.answers[qid];
     const isLast = pos >= DH.MAX || (!!chosen && run.idx === run.order.length - 1 && !DH.nextQuestion(run.order, run.answers));
     const enough = pos >= 24 && DH.enough(run.order, run.answers);
-    const stage = DH.stageOf(pos);
+    /* the bar at the bottom stays in view only when it is needed: an answer already given, waiting to go on */
+    const stick = !!chosen && justPicked !== pos;
     root.innerHTML = `
-      ${voyage(run, pos)}
       ${enough ? `<div class="enough"><span class="enough__ic">${icon('sparkles')}</span><p>${L('Kecukupan informasi telah tercapai: polamu sudah cukup jelas. Kamu boleh lanjut sampai 30 soal, atau langsung lihat hasilmu.', 'There is enough information: your pattern is clear. Carry on to 30 questions, or see your results now.')}</p><button class="btn btn--secondary" type="button" data-finish>${L('Lihat Hasil Sekarang (Informasi Cukup)', 'See results now (enough information)')}</button></div>` : ''}
       <article class="qcard game${sailIn ? ' is-sail' : ''}" aria-labelledby="qtext">
-        <div class="qcard__top">
-          <div class="qcard__ch"><b>${L('BAB', 'CHAPTER')} 0${q.ch} · ${esc(t(DH.CH_SHORT[q.ch]))}</b><span>${esc(sentence(t(ch.title)))}</span></div>
-          <div class="qcard__tools">
-            <button class="btn btn--secondary btn--sm" type="button" data-pause>${L('Jeda', 'Pause')}</button>
-          </div>
+        <div class="qbar">
+          <p class="qbar__n"><b>${L('Soal', 'Question')} ${pos}</b> ${L('dari', 'of')} ${DH.MAX}<span class="qbar__ch"> · ${esc(t(DH.CH_SHORT[q.ch]))}</span></p>
+          <div class="qtrack" aria-hidden="true"><i class="qtrack__done"></i>${(DH.isles ? DH.isles() : [10, 23, 30]).map(n => `<b class="qtrack__isle${pos > n || (n === pos && chosen) ? ' is-lit' : ''}" style="--p:${n / DH.MAX}"></b>`).join('')}<span class="qtrack__ship">${SHIP}</span></div>
+          <button class="qbar__pause" type="button" data-pause>${L('Jeda', 'Pause')}</button>
         </div>
         <header class="qhero">
-          <figure class="qhero__art"><img src="${DH.art ? DH.art(qid) : `assets/art/q/${qid}.jpg`}" width="800" height="446" alt="" decoding="async"><span class="sticker sticker--${['', 'sun', 'sky', 'coral'][stage]}">${L('Soal', 'Q')} ${pos}</span></figure>
+          <figure class="qhero__art"><img src="${DH.art ? DH.art(qid) : `assets/art/q/${qid}.jpg`}" width="800" height="446" alt="" decoding="async"></figure>
           <div class="qhero__text">
-            <p class="chips"><span class="chip chip--ink">${stage === 1 ? (DH.isles && DH.isles()[0] !== 10 ? L('Lingkaran Besar (1–13)', 'Wide circle (1–13)') : L('Tahap Dasar (1–10)', 'Core stage (1–10)')) : L('Soal Mengikuti Jawabanmu', 'Guided adaptive exploration')}</span>${isLast ? `<span class="chip chip--coral">${L('Ini adalah pertanyaan penutup!', 'This is the closing question!')}</span>` : ''}</p>
+            ${isLast ? `<p class="chips"><span class="chip chip--coral">${L('Ini adalah pertanyaan penutup!', 'This is the closing question!')}</span></p>` : ''}
             <h1 class="qtext" id="qtext">${esc(t(q.q))}</h1>
-            <p class="qhint">${icon('circle-help')}<span>${L('Ketuk kartu untuk memilih, atau ketuk <b>Apa maksudnya?</b> untuk membaca penjelasannya. Belum ada yang pas? Pilih yang paling membuatmu penasaran, meski belum pernah mencobanya.', 'Tap a card to choose it, or tap <b>What does it mean?</b> to read more. Nothing quite fits? Pick the one you are most curious about, even if you have never tried it.')}</span></p>
-            <p class="qkeys" aria-hidden="true">${icon('keyboard')}<span>${L('Ketik', 'Type')} <kbd>A</kbd>–<kbd>${q.opts[q.opts.length - 1].k}</kbd> ${L('untuk memilih,', 'to choose,')} <kbd>Enter</kbd> ${L('untuk lanjut', 'to continue')}</span></p>
+            <p class="qkeys" aria-hidden="true">${icon('keyboard')}<span>${L('Ketuk kartunya, atau ketik', 'Tap a card, or type')} <kbd>A</kbd>–<kbd>${q.opts[q.opts.length - 1].k}</kbd></span></p>
           </div>
         </header>
         <div class="opts tcards" role="radiogroup" aria-labelledby="qtext">${q.opts.map((o, i) => card(qid, o, chosen === o.k, i)).join('')}</div>
         ${warn ? `<div class="alert alert--err" role="alert">${esc(warn)}</div>` : ''}
         ${info ? `<div class="alert alert--info" role="status">${esc(info)}</div>` : ''}
-        <div class="qnav qnav--stick">
-          <div class="qtrack" aria-hidden="true"><i class="qtrack__done"></i>${(DH.isles ? DH.isles() : [10, 23, 30]).map(n => `<b class="qtrack__isle${pos > n || (n === pos && chosen) ? ' is-lit' : ''}" style="--p:${n / DH.MAX}"></b>`).join('')}<span class="qtrack__ship">${SHIP}</span></div>
+        <p class="qhint">${icon('circle-help')}<span>${L('Belum ada yang pas? Pilih yang paling membuatmu penasaran, meski belum pernah mencobanya.', 'Nothing quite fits? Pick the one you are most curious about, even if you have never tried it.')}</span></p>
+        <div class="qnav${stick ? ' qnav--stick' : ''}">
           <p class="qnav__hint">${L('Tidak ada jawaban salah.', 'There are no wrong answers.')}</p>
           <div class="btn-row">
             ${run.idx > 0 ? `<button class="btn btn--secondary" type="button" data-back>← ${L('Kembali', 'Back')}</button>` : ''}
@@ -338,7 +331,6 @@
       <p class="quiz__foot"><button class="link" type="button" data-start-over>${L('Mulai dari awal', 'Start over')}</button></p>`;
     justPicked = null; sailIn = false;
     sailTrack((pos - 0.5) / DH.MAX);
-    mountMap(run, pos);
     wire(run, qid);
   }
 
@@ -352,13 +344,9 @@
     return `<div class="tcard${on ? ' is-on' : ''}" data-k="${o.k}" style="--tc:${bg};--ti:${ink}">
       <div class="tcard__in">
         <div class="tcard__face tcard__front">
-          <div class="tcard__tag"><b>${o.k}</b><i aria-hidden="true"></i><span>${L('Pilihan', 'Choice')} ${o.k}</span></div>
-          <div class="tcard__art" aria-hidden="true"><span class="tcard__dots"></span>${icon(ic, 'tcard__ic')}${on ? `<span class="tcard__badge">${icon('check')}</span>` : ''}</div>
-          <h3 class="tcard__t" id="tt-${id}">${esc(t(o.t))}</h3>
-          <div class="tcard__btns">
-            <button type="button" class="tbtn tbtn--line" data-flip="${o.k}" aria-expanded="false" aria-controls="tb-${id}">${L('Apa maksudnya?', 'What does it mean?')}</button>
-            <button type="button" class="tbtn tbtn--ink" role="radio" aria-checked="${on}" data-pick="${o.k}" aria-label="${esc(L(`Pilih ${o.k}: ${t(o.t)}`, `Choose ${o.k}: ${t(o.t)}`))}">${on ? icon('check') + L('Terpilih', 'Chosen') : L('Pilih', 'Choose')}</button>
-          </div>
+          <div class="tcard__art" aria-hidden="true"><span class="tcard__dots"></span>${icon(ic, 'tcard__ic')}<b class="tcard__key">${o.k}</b>${on ? `<span class="tcard__badge">${icon('check')}${L('Terpilih', 'Chosen')}</span>` : ''}</div>
+          <button type="button" class="tcard__pick" role="radio" aria-checked="${on}" data-pick="${o.k}" id="tt-${id}"><span class="sr-only">${o.k}. </span>${esc(t(o.t))}</button>
+          <button type="button" class="tbtn tbtn--line" data-flip="${o.k}" aria-expanded="false" aria-controls="tb-${id}" aria-label="${esc(L(`Apa maksudnya? Pilihan ${o.k}`, `What does it mean? Choice ${o.k}`))}">${L('Apa maksudnya?', 'What does it mean?')}</button>
         </div>
         <div class="tcard__face tcard__back" id="tb-${id}" inert aria-hidden="true">
           <div class="tcard__tag"><b>${o.k}</b><i aria-hidden="true"></i><span>${L('Apa maksudnya?', 'What does it mean?')}</span></div>
@@ -418,7 +406,7 @@
     if (view !== 'quiz' || e.ctrlKey || e.metaKey || e.altKey || (tg && tg.closest('input, textarea, select')) || document.querySelector('dialog[open]') || !root.querySelector('.opts')) return;
     const k = e.key.toUpperCase();
     if (k.length === 1 && 'ABCDEFGH'.includes(k) && root.querySelector(`.tcard[data-k="${k}"]`)) { e.preventDefault(); pick(k); return; }
-    if (e.key === 'Enter' && !(tg && tg.closest('a, button:not([role="radio"]), .tcard__scroll'))) { const n = root.querySelector('[data-next]'); if (n) { e.preventDefault(); n.click(); } }
+    if (e.key === 'Enter' && !(tg && tg.closest('a, button:not([role="radio"]), [role="radio"][aria-checked="false"], .tcard__scroll'))) { const n = root.querySelector('[data-next]'); if (n) { e.preventDefault(); n.click(); } }
   });
   function focusTop() { const h = root.querySelector('#qtext'); window.scrollTo({ top: 0 }); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
 
@@ -436,7 +424,7 @@
     if (fresh) justPicked = r.idx + 1;
     DH.sfx('pick');
     const y = window.scrollY; quiz(); window.scrollTo(0, y);
-    const b = root.querySelector(`.tbtn[role="radio"][data-pick="${k}"]`); if (b) b.focus({ preventScroll: true });
+    const b = root.querySelector(`.tcard__pick[data-pick="${k}"]`); if (b) b.focus({ preventScroll: true });
     if (auto() && !info) advTimer = setTimeout(next, reduced ? 350 : 800);
   }
 

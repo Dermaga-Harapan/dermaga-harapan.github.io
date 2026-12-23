@@ -2811,3 +2811,108 @@ html.finale-open, html.finale-open body { overflow: hidden; }
 .finale__sound.is-off .fs-off { display: inline; } .finale__sound.is-off .fs-on { display: none; }
 .finale__sound.is-wait { animation: fn-hint 2.4s ease-in-out infinite; border-color: rgb(255 196 155 / .7); }
 .finale.is-rise .finale__sound { opacity: 0; pointer-events: none; }
+
+/* ============================================================
+   v126 A. THE QUESTION SCREEN: question first, the answers in view
+   One slim line (question number, ship, pause), the question with a small picture, then the cards.
+   The whole card chooses; "Apa maksudnya?" turns it over.
+   ============================================================ */
+.qcard.game { padding: 16px 24px 20px; }
+.qbar { display: flex; align-items: center; gap: 14px; min-height: 44px; }
+.qbar__n { flex: none; margin: 0; font-size: 15px; line-height: 1.2; white-space: nowrap; }
+.qbar__n b { font: 800 17px/1.2 var(--font-display); }
+.qbar .qtrack { flex: 1 1 60px; min-width: 0; order: 0; margin: 0 13px; }
+.qbar__pause { flex: none; appearance: none; min-height: 44px; padding: 0 6px; margin-right: -6px; border: 0; background: none; color: inherit; font: 700 14px/1 var(--font-text); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.qcard .qhero { grid-template-columns: 232px minmax(0, 1fr); gap: 24px; align-items: center; margin: 8px 0 14px; }
+.qhero__art img { border-radius: 16px; }
+.qhero__text .qtext { max-width: 52ch; margin: 0; font-size: clamp(22px, .7vw + 15px, 28px); line-height: 1.22; }
+.qhero__text .chips { margin: 0 0 8px; }
+.qkeys { margin-top: 8px !important; }
+.qcard > .qhint { margin: 22px 0 0; }
+.qnav__hint { margin-right: auto; }
+html[data-app-page] .tcards { gap: 34px 18px; }
+.tcard__front { position: relative; }
+.tcard__art { aspect-ratio: 2 / 1; }
+.tcard__ic { width: auto; height: 62%; }
+.tcard__key { position: absolute; left: 8px; bottom: 8px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ti); color: #fff; border: 2px solid var(--p-ink); font: 800 14px/1 var(--font-display); }
+.tcard__badge { top: auto; bottom: 8px; display: inline-flex; align-items: center; gap: 4px; width: auto; height: 28px; padding: 0 10px 0 7px; border-radius: 999px; font: 800 12px/1 var(--font-text); }
+.tcard__badge .ic { width: 14px; height: 14px; }
+/* the title is the radio button; its hit area covers the whole front */
+.tcard__pick { appearance: none; border: 0; padding: 0; margin: 0; background: none; color: inherit; text-align: left; cursor: pointer; font: 800 clamp(16px, .35vw + 13.5px, 19px)/1.2 var(--font-display); letter-spacing: -.01em; }
+.tcard__pick::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.tcard__pick:focus-visible { outline: none; }
+.tcard__front:has(.tcard__pick:focus-visible) { outline: 4px solid var(--c-sky); outline-offset: 3px; }
+.tcard__front > .tbtn { position: relative; z-index: 2; align-self: start; margin-top: auto; min-height: 38px; }
+.tcard, .tcard__front, .tcard__pick, .tcard__front > .tbtn { scroll-margin-block: 90px; }
+.qnav--stick { background: var(--paper); }
+@media (min-width: 640px) { .tcard__art { aspect-ratio: 5 / 2; } html[data-app-page] .app:has(.qcard.game):not(:has(.demo)) { padding-top: calc(var(--nav, 72px) + 16px); } }
+.demo__card .tcard__art, .demo__card .tcard.is-flipped .tcard__front .tcard__art { aspect-ratio: 2 / 1; }
+.demo__card .qhero { grid-template-columns: 168px minmax(0, 1fr); gap: 18px; margin: 8px 0 14px; }
+.demo__card .qtext { padding-left: 0; }
+@media (max-width: 860px) { .qcard .qhero { grid-template-columns: 168px minmax(0, 1fr); gap: 18px; } }
+@media (max-width: 639px) {
+  html[data-app-page] .app:has(.qcard.game):not(:has(.demo)) { padding-top: calc(var(--nav, 64px) + 8px); }
+  .qcard.game { padding: 6px 14px 16px; }
+  .qbar { gap: 8px; }
+  .qbar__n { font-size: 14px; } .qbar__n b { font-size: 15px; } .qbar__ch { display: none; }
+  .qcard .qhero, .demo__card .qhero { display: flow-root; margin: 2px 0 8px; }
+  .qhero__art { float: right; width: 84px; margin: 3px 0 4px 12px; }
+  .qhero__art img { aspect-ratio: 1; border-radius: 12px; box-shadow: none; }
+  .qhero__text .qtext, .demo__card .qhero__text .qtext { font-size: 18.5px; line-height: 1.26; }
+  .tcards { gap: 26px 12px !important; padding-top: 16px; }
+  .tcard::before { top: -14px; height: 5px; left: -8px; right: -8px; } .tcard::after { top: -13px; height: 15px; }
+  .tcard__face { padding: 7px 8px 6px; gap: 6px; }
+  .tcard__art, .demo__card .tcard__art { aspect-ratio: auto; height: 66px; border-radius: 40px 40px 12px 12px; }
+  .tcard__ic { height: 44px; }
+  .tcard__key { left: 5px; bottom: 5px; width: 24px; height: 24px; font-size: 12.5px; }
+  .tcard__badge { bottom: 5px; right: 5px; height: 24px; font-size: 11px; padding: 0 8px 0 5px; }
+  .tcard__pick { font-size: 15px; line-height: 1.18; }
+  .tcard__front > .tbtn { min-height: 36px; padding: 0; border: 0; background: none; font-size: 12.5px; text-decoration: underline; text-underline-offset: 3px; }
+  .tcard__front > .tbtn:hover { box-shadow: none; transform: none; }
+  .qnav__hint { display: none; }
+}
+
+/* ============================================================
+   v126 B. RESULTS: three answers and one step first, the rest under "lihat detail"
+   ============================================================ */
+.first { padding: 26px 30px 28px; border: var(--bw) solid var(--p-ink); border-radius: var(--r-card); background: var(--paper); box-shadow: var(--pop); }
+.first__who { margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+.first h1 { margin: 0; font: 800 clamp(25px, 1.6vw + 15px, 40px)/1.12 var(--font-display) !important; letter-spacing: -.02em; }
+.first__sub { margin: 8px 0 0; max-width: 62ch; }
+.first__list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; }
+.first__list li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; align-content: start; padding: 14px 0; border-top: 2px solid var(--p-ink); }
+.first__n { font: 800 22px/1.15 var(--font-display); color: var(--c-coral-d, #a1301c); }
+.first__list b { font: 800 18px/1.2 var(--font-display); }
+.first__list p { grid-column: 2; margin: 0; font-size: 15px; line-height: 1.42; }
+.first__step { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; margin-top: 10px; padding: 14px 18px; border-radius: 16px; background: var(--c-sun-l, #fff1c9); border: 2px solid var(--p-ink); }
+.first__step .ic { width: 26px; height: 26px; }
+.first__step p { margin: 0; line-height: 1.35; } .first__step span { display: block; font-size: 13.5px; }
+.first__step b { font: 800 16.5px/1.25 var(--font-display); }
+.first__go { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-top: 18px; }
+.simpan { margin-top: 28px; }
+.simpan .banner h2 { font: 800 clamp(22px, 1vw + 16px, 30px)/1.15 var(--font-display); margin: 0 0 8px; }
+.fold--sec > summary .rsub__ic { flex: none; }
+.fold--sec > .fold__body > :first-child { margin-top: 0; }
+.fold--sec > summary { scroll-margin-top: 90px; }
+.subjects { margin-top: 0; }
+.subjects__src { margin: 10px 0 0; font-size: 13.5px; }
+@media (max-width: 860px) { .first__list { grid-template-columns: 1fr; } .first__list li { padding: 9px 0; } }
+@media (max-width: 639px) {
+  html[data-app-page] .app:has(.first) { padding-top: calc(var(--nav, 64px) + 8px); }
+  .first { padding: 14px 16px 16px; }
+  .first__who { font-size: 13px; margin-bottom: 2px; }
+  .first__sub { font-size: 14.5px; margin-top: 4px; }
+  .first__list { margin-top: 10px; } .first__list li { gap: 1px 10px; } .first__list b { font-size: 16.5px; } .first__list p { font-size: 14px; line-height: 1.36; } .first__n { font-size: 18px; }
+  .first__step { grid-template-columns: minmax(0, 1fr) auto; margin-top: 6px; padding: 9px 12px; } .first__step > .ic { display: none; } .first__step b { font-size: 15px; }
+  .first__go { margin-top: 12px; } .first__go .btn { flex: 1 1 100%; justify-content: center; }
+}
+.first button.link { appearance: none; background: none; border: 0; padding: 10px 4px; cursor: pointer; font: 700 15px/1.2 var(--font-text); text-decoration: underline; text-underline-offset: 3px; }
+.first__step button.link { color: var(--p-ink) !important; }
+.first + .shared-note { margin-top: 18px; }
+@media (max-width: 639px) {
+  .first h1 { font-size: 22px !important; }
+  .first__step p { font-size: 13px; } .first__step span { font-size: 12.5px; }
+  .first__go { gap: 2px 18px; } .first__go .link { flex: 1 1 100%; }
+}
+button.link { appearance: none; background: none; border: 0; cursor: pointer; font-family: var(--font-text); font-size: inherit; }
+.demo__card .qhero__text .qtext { padding-left: 18px; }
