@@ -51,6 +51,12 @@
   ].map(([id, x]) => [id, DH.b(x)]);
   const demo = { picked: null, done: new Set(), p: 0.5 / 30, sailed: false };
 
+  const RULES = [
+    ['Pilih yang paling mirip kamu.|Choose what is most like you.', 'Ketuk kartunya, soal berikutnya muncul sendiri.|Tap the card and the next question appears by itself.'],
+    ['Bingung?|Unsure?', 'Ketuk "Apa maksudnya?" untuk melihat penjelasan dan contoh.|Tap "What does it mean?" for an explanation and an example.'],
+    ['Perlu berhenti dulu?|Need a break?', 'Ketuk "Jeda". Jawabanmu tersimpan dan bisa dilanjutkan.|Tap "Pause". Your answers are kept and you can carry on later.']
+  ].map(([a, c]) => [DH.b(a), DH.b(c)]);
+
   const DEMA = () => [
     L('Halo! Aku Dema, aku temani kamu sampai pelabuhan.', 'Hi! I am Dema, and I will keep you company all the way to the port.'),
     L('Hore! Jawab apa adanya, ya. Tidak ada yang salah.', 'Hooray! Just answer as you are. Nothing is wrong.'),
@@ -63,16 +69,22 @@
         <div class="guide-hero__text">
           <p class="eyebrow"><span class="dot" aria-hidden="true"></span>${L('Panduan Singkat · Langkah 2 dari 2', 'Quick guide · Step 2 of 2')}</p>
           <h1>${L('Kenali kartunya, lalu <mark class="mk">berlayar</mark>', 'Learn the cards, then <mark class="mk">set sail</mark>')}</h1>
-          <p class="lead guide-lead">${L('Tes ini membaca kebiasaan, logika, dan minatmu, biasanya 8–12 menit. Di bawah ada satu soal latihan untuk mencoba semua tombolnya. Soal latihan tidak dihitung.', 'The test reads your habits, logic and interests, usually in 8 to 12 minutes. Below is one practice question to try every button. It is not counted.')}</p>
+          <p class="lead guide-lead">${L('30 soal, biasanya 8–12 menit. Tidak ada jawaban yang salah.', '30 questions, usually 8 to 12 minutes. There are no wrong answers.')}</p>
+          <ol class="grules">${RULES.map(([a, c], i) => `<li><b class="grules__n" aria-hidden="true">${i + 1}</b><span><strong>${esc(t(a))}</strong> ${esc(t(c))}</span></li>`).join('')}</ol>
           <div class="gpass" aria-label="${L('Ringkasan profil', 'Profile summary')}">
             <span class="gpass__ic" aria-hidden="true">${icon('sailboat')}</span>
             <p class="gpass__who"><b>${esc(bio.name)}</b><span>${[bio.school, bio.level === 'Lainnya' ? L('Lainnya', 'Other') : bio.level, DH.gradeLabel(bio.grade)].filter(Boolean).map(esc).join(' · ')}</span></p>
             <span class="gpass__ok">${icon('check')}${L('Siap', 'Ready')}</span>
             <a class="gpass__edit" href="index.html#mulai">${L('Ubah', 'Edit')}</a>
           </div>
+          <div class="guide-go">
+            <button class="btn btn--primary" type="button" data-start>${L('Mulai soal pertama', 'Start question 1')}${arrow}</button>
+            <button class="link" type="button" data-practice aria-expanded="false" aria-controls="latihan">${L('Coba satu soal latihan dulu', 'Try one practice question first')}</button>
+          </div>
         </div>
         <figure class="guide-hero__art dh-guide"><p class="dh-bubble" data-dema-say aria-live="polite">${esc(DEMA()[0])}</p><button class="dema" type="button" data-dema aria-label="${L('Ketuk Dema', 'Tap Dema')}">${DH.camar()}<i class="dema__spark"></i><i class="dema__spark"></i><i class="dema__spark"></i></button><span class="sticker sticker--sun">${L('8–12 menit', '8–12 min')}</span></figure>
       </div>
+      <div id="latihan" hidden>
       <section class="demo" aria-labelledby="demo-h">
         <div class="demo__head">
           <p class="eyebrow"><span class="dot" aria-hidden="true"></span>${L('Soal latihan · tidak dihitung', 'Practice question · not counted')}</p>
@@ -88,10 +100,9 @@
           <div class="demo__pins" aria-hidden="true"></div>
         </div>
       </section>
-      <div class="note note--tape" style="margin-top:40px"><span>${L('Sesi baru dicatat saat kamu klik Mulai Berlayar. Tombol Kembali tidak menghapus biodatamu.', 'A new session is recorded when you press Set sail. The Back button keeps your profile.')}</span></div>
       <div class="qnav" style="border:0">
-        <a class="btn btn--secondary" href="index.html#mulai">← ${L('Kembali ke biodata', 'Back to profile')}</a>
-        <button class="btn btn--primary" type="button" data-start>${L('Saya Mengerti, Mulai Berlayar', 'Got it, set sail')}${arrow}</button>
+        <button class="btn btn--primary" type="button" data-start>${L('Mulai soal pertama', 'Start question 1')}${arrow}</button>
+      </div>
       </div>`;
     /* Dema: each tap is a hop and the next line */
     const dema = root.querySelector('[data-dema]'), say = root.querySelector('[data-dema-say]');
@@ -107,15 +118,21 @@
     };
     wireDemo();
     root.querySelector('[data-demo-reset]').onclick = () => { demo.picked = null; demo.done.clear(); demo.p = 0.5 / 30; demo.sailed = false; refreshDemo(); };
-    const b = root.querySelector('[data-start]');
-    b.onclick = () => {
+    /* the practice question stays closed until it is asked for, so the guide fits one screen */
+    const pr = root.querySelector('[data-practice]'), box = root.querySelector('#latihan');
+    pr.onclick = () => {
+      box.hidden = !box.hidden; pr.setAttribute('aria-expanded', String(!box.hidden));
+      pr.textContent = box.hidden ? L('Coba satu soal latihan dulu', 'Try one practice question first') : L('Tutup soal latihan', 'Close the practice question');
+      if (!box.hidden) { layoutDemo(); box.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' }); }
+    };
+    root.querySelectorAll('[data-start]').forEach(b => b.onclick = () => {
       b.disabled = true; b.innerHTML = `<span class="spin" aria-hidden="true"></span>${L('Menyiapkan Asesmen...', 'Preparing the assessment...')}`;
       setTimeout(() => {
         const old = DH.run();
         LS.set('dh_run', old && old.order && old.order.length && !DH.result() ? old : Object.assign({ order: ['q01'], answers: {}, idx: 0, started: Date.now() }, DH.bankWanted && DH.bankWanted() === 'v2' ? { bank: 'v2' } : {}));
         view = 'quiz'; history.replaceState(null, '', 'tes.html?lanjut=1'); DH.sfx('step'); render(); window.scrollTo(0, 0);
       }, 650);
-    };
+    });
   }
 
   /* the practice card: built from the same card() as the test */
@@ -380,7 +397,7 @@
     c.querySelector('[data-flip]').setAttribute('aria-expanded', String(open));
     if (open) { clearTimeout(advTimer); DH.sfx('step'); }
     (open ? back.querySelector('.tcard__scroll') : front.querySelector('[data-flip]')).focus({ preventScroll: true });
-    if (open && matchMedia('(max-width: 639px)').matches) setTimeout(() => c.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' }), 60);
+    if (open && matchMedia('(max-width: 860px)').matches) setTimeout(() => c.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' }), 60);
   }
 
   function wire(run, qid) {

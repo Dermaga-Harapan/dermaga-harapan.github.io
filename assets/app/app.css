@@ -2916,3 +2916,43 @@ html[data-app-page] .tcards { gap: 34px 18px; }
 }
 button.link { appearance: none; background: none; border: 0; cursor: pointer; font-family: var(--font-text); font-size: inherit; }
 .demo__card .qhero__text .qtext { padding-left: 18px; }
+
+/* ============================================================
+   v127. PHONE: menu button on the right, the form near the top, a one-screen guide, larger card explanations
+   ============================================================ */
+@media (max-width: 639px) { .nav__toggle { margin-left: auto !important; } }
+@media (max-width: 1023px) {
+  .boarding > .frame, .boarding > p:last-child { display: none; }
+  .boarding { row-gap: 12px; }
+}
+@media (max-width: 639px) { #mulai .grid { row-gap: 20px; } }
+/* the guide */
+.grules { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; width: 100%; max-width: 34em; }
+.grules li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start; font-size: 16px; line-height: 1.45; }
+.grules__n { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--p-ink); background: var(--c-sun-l); font: 800 14px/1 var(--font-display); }
+.guide-go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
+.guide-go .link { min-height: 44px; font: 700 15px/1.3 var(--font-text); text-decoration: underline; text-underline-offset: 3px; }
+#latihan { scroll-margin-top: 80px; } #latihan[hidden] { display: none; }
+#latihan .demo { margin-top: 24px; }
+@media (max-width: 639px) {
+  html[data-app-page] .app:has(.guide-hero) { padding-top: calc(var(--nav, 64px) + 20px); }
+  .guide-hero { margin-bottom: 20px; gap: 24px; } .guide-hero__text { gap: 14px; }
+  .guide-hero__text h1 { font-size: 30px !important; }
+  .guide-go .btn { flex: 1 1 100%; justify-content: center; } .guide-go .link { flex: 1 1 100%; text-align: center; }
+}
+/* the explanation behind a card */
+.tcard__scroll { font-size: 15px; }
+.tcard__rows dt { font-size: 13px; }
+.tcard__tag { font-size: 12.5px; }
+@media (max-width: 860px) {   /* a turned card takes the full row and grows with its text, up to one screen, so its two buttons are always in view */
+  .tcard.is-flipped .tcard__in { display: grid; }
+  .tcard.is-flipped .tcard__face { grid-area: 1 / 1; min-width: 0; min-height: 0 !important; max-height: calc(100svh - var(--nav, 64px) - 28px); }
+  .tcard.is-flipped .tcard__back { position: relative; inset: auto; }
+  .tcard.is-flipped .tcard__scroll { font-size: 15.5px; }
+}
+@media (max-width: 639px) { .tcard__front > .tbtn { font-size: 14px; } .tcard__back .tbtn { min-height: 44px; font-size: 14px; } .tcard__back .tcard__btns { grid-template-columns: 1fr 1fr; } .tcard__tag { font-size: 12.5px; } }
+@media (max-width: 860px) { .tcard.is-flipped { scroll-margin-block: calc(var(--nav, 64px) + 16px) 12px; } }
+@media (min-width: 861px) {   /* beside its neighbours a turned card reaches down over the row below, so the explanation has room */
+  .tcard.is-flipped { z-index: 6; }
+  .tcard.is-flipped .tcard__back { bottom: auto; height: max(100%, 400px); }
+}
