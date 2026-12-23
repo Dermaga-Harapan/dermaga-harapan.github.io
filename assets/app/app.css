@@ -2759,22 +2759,16 @@ html.finale-open, html.finale-open body { overflow: hidden; }
 .finale__gl, .finale__still { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.6s ease; }
 .finale.is-3d.is-ready .finale__gl, .finale.is-still.is-ready .finale__still { opacity: 1; }
 .finale.is-3d .finale__still { display: none; }
-.finale__still { background: linear-gradient(180deg, var(--fs-top, #050a18), var(--fs-hor, #12203a) 62%); transition: opacity 1.6s ease, --fs-top 2s, --fs-hor 2s; }
-.finale__still svg { width: 100%; height: 100%; display: block; }
-.finale__still .fs-sea { fill: var(--fs-sea, #0a1828); transition: fill 2s ease; }
-.finale[data-s="2"] .fs-sea { fill: #16244a; } .finale[data-s="3"] .fs-sea { fill: #2b4866; } .finale[data-s="4"] .fs-sea { fill: #2e6e8e; } .finale[data-s="5"] .fs-sea { fill: #22809f; }
-.finale__still .fs-sun, .finale__still .fs-coast { transition: opacity 2s ease, transform 3s ease; }
-.finale__still .fs-sun { opacity: 0; transform: translateY(14px); }
-.finale__still .fs-coast { opacity: .35; }
-.finale[data-s="2"] .finale__still { --fs-top: #0b1636; --fs-hor: #4a3f66; }
-.finale[data-s="3"] .finale__still { --fs-top: #365a92; --fs-hor: #f2b48c; }
-.finale[data-s="4"] .finale__still { --fs-top: #4c86c4; --fs-hor: #f6d8b4; }
-.finale[data-s="5"] .finale__still { --fs-top: #3d84cf; --fs-hor: #f1e7d6; }
+.finale__still { background: #050a18; }
+.finale__still img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.6s ease; }
+.finale[data-s="1"] .finale__still picture:nth-child(1) img,
+.finale[data-s="2"] .finale__still picture:nth-child(2) img,
+.finale[data-s="3"] .finale__still picture:nth-child(3) img,
+.finale[data-s="4"] .finale__still picture:nth-child(4) img,
+.finale[data-s="5"] .finale__still picture:nth-child(5) img { opacity: 1; }
 .finale[data-s="3"] .fs-sun, .finale[data-s="4"] .fs-sun, .finale[data-s="5"] .fs-sun { opacity: 1; transform: none; }
 .finale[data-s="4"] .fs-coast, .finale[data-s="5"] .fs-coast { opacity: 1; }
 .finale[data-s="5"] .fs-coast { transform: scale(1.25); transform-origin: 50% 62%; }
-@property --fs-top { syntax: '<color>'; inherits: true; initial-value: #050a18; }
-@property --fs-hor { syntax: '<color>'; inherits: true; initial-value: #12203a; }
 /* a soft pool of shade behind the words, so they read on night and on bright morning alike */
 .finale__shade { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(70% 46% at 50% 50%, rgb(5 9 15 / .42), rgb(5 9 15 / 0) 72%); opacity: 0; transition: opacity 1s ease; }
 .finale.is-ready .finale__shade { opacity: 1; }
@@ -2955,4 +2949,30 @@ button.link { appearance: none; background: none; border: 0; cursor: pointer; fo
 @media (min-width: 861px) {   /* beside its neighbours a turned card reaches down over the row below, so the explanation has room */
   .tcard.is-flipped { z-index: 6; }
   .tcard.is-flipped .tcard__back { bottom: auto; height: max(100%, 400px); }
+}
+
+/* ============================================================
+   v128. Larger question pictures; the choice and "Apa maksudnya?" centred on the card
+   ============================================================ */
+.tcard__pick { text-align: center; text-wrap: balance; }
+.tcard__front > .tbtn { align-self: center; }
+@media (min-width: 640px) {
+  .qcard:not(.demo__card) .qhero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px; }
+}
+@media (max-width: 639px) {
+  .qcard:not(.demo__card) .qhero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 2px 0 10px; }
+  .qcard:not(.demo__card) .qhero__art { float: none; width: auto; margin: 0; }
+  .qcard:not(.demo__card) .qhero__art img { width: 100%; height: auto; aspect-ratio: 800 / 446; border-radius: 16px; }
+}
+
+/* ============================================================
+   v128. Light mode ornament: far gulls and short map waves, the morning twin of the night stars.
+   One still tile, drawn on the page ground and on the light bands (the same .dh-stars layer, core.js);
+   bands with a dark ground or a photo stay clean (.no-day).
+   ============================================================ */
+html:not([data-theme="dark"]) { --day: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560'%3E%3Cg fill='none' stroke='%232b5a8e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M-12 -3Q-6 -9 0 0Q6 -9 12 -3' stroke-opacity='0.3' transform='translate(92 70) rotate(-6) scale(1)'/%3E%3Cpath d='M-12 -3Q-6 -9 0 0Q6 -9 12 -3' stroke-opacity='0.24' transform='translate(124 92) rotate(4) scale(0.6)'/%3E%3Cpath d='M-12 -3Q-6 -9 0 0Q6 -9 12 -3' stroke-opacity='0.26' transform='translate(398 48) rotate(6) scale(0.75)'/%3E%3Cpath d='M-12 -3Q-6 -9 0 0Q6 -9 12 -3' stroke-opacity='0.28' transform='translate(486 214) rotate(-4) scale(1.05)'/%3E%3Cpath d='M-12 -3Q-6 -9 0 0Q6 -9 12 -3' stroke-opacity='0.22' transform='translate(258 226) rotate(8) scale(0.65)'/%3E%3Cpath d='M-12 -3Q-6 -9 0 0Q6 -9 12 -3' stroke-opacity='0.26' transform='translate(60 330) rotate(3) scale(0.8)'/%3E%3Cpath d='M-12 -3Q-6 -9 0 0Q6 -9 12 -3' stroke-opacity='0.28' transform='translate(350 392) rotate(-8) scale(1)'/%3E%3Cpath d='M-12 -3Q-6 -9 0 0Q6 -9 12 -3' stroke-opacity='0.22' transform='translate(380 414) rotate(2) scale(0.55)'/%3E%3Cpath d='M-12 -3Q-6 -9 0 0Q6 -9 12 -3' stroke-opacity='0.24' transform='translate(196 500) rotate(5) scale(0.75)'/%3E%3Cpath d='M-14 0q7 -6 14 0t14 0' stroke-opacity='0.2' transform='translate(238 118) scale(1)'/%3E%3Cpath d='M-14 0q7 -6 14 0t14 0' stroke-opacity='0.18' transform='translate(116 206) scale(0.8)'/%3E%3Cpath d='M-14 0q7 -6 14 0t14 0' stroke-opacity='0.2' transform='translate(382 284) scale(1)'/%3E%3Cpath d='M-14 0q7 -6 14 0t14 0' stroke-opacity='0.18' transform='translate(500 350) scale(0.8)'/%3E%3Cpath d='M-14 0q7 -6 14 0t14 0' stroke-opacity='0.18' transform='translate(470 506) scale(0.9)'/%3E%3C/g%3E%3C/svg%3E"); }
+@media screen {
+  html:not([data-theme="dark"]) body { background-image: var(--day), var(--paper-tex) !important; background-size: 560px 560px, 240px 240px !important; }
+  html:not([data-theme="dark"]) .has-stars:not(.no-day) { isolation: isolate; }
+  html:not([data-theme="dark"]) .has-stars:not(.no-day) > .dh-stars { display: block; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--day) 0 0 / 560px 560px; }
 }

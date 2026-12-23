@@ -51,10 +51,13 @@
     try { localStorage.setItem('dh_theme', t); } catch {}
     paintTheme(); document.dispatchEvent(new CustomEvent('dh:theme'));
   };
-  /* night stars on wide bands that paint their own ground (they would hide the page ground's stars):
+  /* night stars, or by day gulls and waves, on wide bands that paint their own ground (they would hide the page ground's own):
      a .dh-stars layer under the band's content; checked again after the page renders or the theme changes */
+  /* by day a band with light text (so a dark ground) or a photo gets no ornament */
+  const dayOff = (el, cs) => { const c = (cs.color.match(/[\d.]+/g) || []).map(Number); return (/^rgb/.test(cs.color) && c[0] + c[1] + c[2] > 420) || /url\("?https?:/.test(cs.backgroundImage); };
   const starBands = () => {
-    if (DH.theme() !== 'dark') return;
+    const day = DH.theme() !== 'dark';
+    if (day) document.querySelectorAll('.has-stars').forEach(el => el.classList.toggle('no-day', dayOff(el, getComputedStyle(el))));
     const vw = document.documentElement.clientWidth;
     document.querySelectorAll('main > *, main > * > *, main > * > * > *, .sitefoot').forEach(el => {
       if (el.classList.contains('has-stars') || el.classList.contains('dh-stars')) return;
@@ -62,6 +65,7 @@
       const cs = getComputedStyle(el);
       const opaque = cs.backgroundImage !== 'none' || !/rgba\(.*, 0\)$|transparent/.test(cs.backgroundColor);
       if (!opaque || /^(CANVAS|IMG|VIDEO|svg)$/i.test(el.tagName) || /absolute|fixed|sticky/.test(cs.position)) return;
+      if (day && dayOff(el, cs)) return;
       if (cs.position === 'static') el.style.position = 'relative';
       el.classList.add('has-stars'); el.insertAdjacentHTML('afterbegin', '<i class="dh-stars" aria-hidden="true"></i>');
     });
@@ -429,4 +433,29 @@
     w.innerHTML = `<i style="left:${e.clientX - r.left}px;top:${e.clientY - r.top}px"></i><i style="left:${e.clientX - r.left}px;top:${e.clientY - r.top}px"></i>`;
     el.appendChild(w); setTimeout(() => w.remove(), 1200);
   });
+})();
+
+/* which version of the closing 3D scene this device gets: 'full', 'lite' (weak device, slow or metered network) or 'none'
+   (no WebGL at all). ?3d=1 forces the full one, ?3d=lite the light one. DH.sceneWarm fetches its large files during the last questions. */
+(function () {
+  const DH = window.DH = window.DH || {};
+  DH.sceneTier = () => {
+    const ask = new URL(location.href).searchParams.get('3d');
+    if (ask === 'lite') return 'lite'; if (ask === 'none') return 'none'; if (ask === '1') return 'full';
+    try { const g = document.createElement('canvas').getContext('webgl2'); if (!g) return 'none'; const x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { return 'none'; }
+    const c = navigator.connection || {};
+    if (c.saveData || /2g/.test(c.effectiveType || '') || (c.effectiveType === '3g' && matchMedia('(max-width: 639px)').matches)) return 'lite';
+    if ((navigator.deviceMemory || 8) < 4 || (navigator.hardwareConcurrency || 8) < 4) return 'lite';
+    return 'full';
+  };
+  let warmed = false;
+  DH.sceneWarm = () => {
+    if (warmed) return; warmed = true;
+    const kind = DH.sceneTier(); if (kind === 'none') return;
+    const cdn = 'https://cdn.jsdelivr.net/npm/three@0.170.0/', d = ['deck', 'planks', 'table', 'linen', 'stone', 'ground_grass', 'ground_sand', 'ground_rock'].map(n => n + '_diff').concat('water_nor');
+    const tex = kind === 'lite' ? d.map(n => `assets/app/tex-low/${n}.jpg`) : d.concat(['deck_nor', 'deck_arm', 'planks_nor', 'planks_arm', 'table_nor', 'table_arm', 'linen_nor', 'stone_nor']).map(n => `assets/app/tex/${n}.jpg`);
+    const list = [cdn + 'build/three.module.min.js', cdn + 'examples/jsm/utils/BufferGeometryUtils.js', ...tex];
+    /* one at a time, so the questions themselves never wait for it */
+    (async () => { for (const u of list) { try { await fetch(u, { priority: 'low' }); } catch (e) { /* loaded at the end instead */ } } })();
+  };
 })();

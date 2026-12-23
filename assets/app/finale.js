@@ -1,31 +1,15 @@
 /* Dermaga Harapan: the arrival cinematic. It plays over the results page as soon as the test is finished,
    before the first story slide (Kilas 1), and can be replayed from the end of the full results.
-   A short black opening line, then five scenes aboard the ship, one tap each (assets/app/finale-scene.js,
-   or a drawn still where 3D cannot run): the cabin at night, the foot of the stairs, sunrise on deck,
+   A short black opening line, then five scenes aboard the ship, one tap each (assets/app/finale-scene.js): the cabin at night, the foot of the stairs, sunrise on deck,
    the walk to the bow, and the harbour of Dermaga Harapan. The last tap looks up into the morning sky,
    which turns into the colour of the page underneath, and the cinematic lifts away. */
 (() => {
   const L = (i, e) => (window.DH && DH.lang === 'en' ? e : i);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const capable = () => {
-    if (new URL(location.href).searchParams.get('3d') === '1') return true;
-    const c = navigator.connection || {};
-    const phone = matchMedia('(max-width: 639px)').matches;
-    if (c.saveData || /2g/.test(c.effectiveType || '') || (phone && c.effectiveType === '3g')) return false;
-    if ((navigator.deviceMemory || 8) < 4) return false;
-    if ((navigator.hardwareConcurrency || 8) < 4) return false;
-    try { const t = document.createElement('canvas'); if (!(t.getContext('webgl2') || t.getContext('webgl'))) return false; } catch { return false; }
-    return true;
-  };
-  /* the drawn still, used without WebGL: one horizon whose sky changes with each scene */
-  const STILL = `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" focusable="false">
-    <circle class="fs-sun" cx="236" cy="104" r="9" fill="#ffe7b0"/>
-    <path class="fs-coast" d="M60 112 L96 96 120 102 150 84 182 98 214 92 260 112Z" fill="#4c6a5a"/>
-    <rect class="fs-sea" y="110" width="320" height="70"/>
-    <path d="M0 180 V150 Q160 132 320 150 V180Z" fill="#3a2618"/><path d="M0 150 Q160 132 320 150" stroke="#6b4a2e" stroke-width="4" fill="none"/>
-    <path d="M-10 14 Q80 52 160 30 T330 18" stroke="#2a1b12" stroke-width="1" fill="none" opacity=".7"/>
-    <g fill="#ffd27a"><circle cx="20" cy="24" r="1.8"/><circle cx="60" cy="36" r="1.8"/><circle cx="100" cy="40" r="1.8"/><circle cx="140" cy="34" r="1.8"/><circle cx="180" cy="28" r="1.8"/><circle cx="220" cy="25" r="1.8"/><circle cx="260" cy="22" r="1.8"/><circle cx="300" cy="20" r="1.8"/>
-    <circle cx="40" cy="146" r="1.6"/><circle cx="80" cy="141" r="1.6"/><circle cx="120" cy="139" r="1.6"/><circle cx="200" cy="139" r="1.6"/><circle cx="240" cy="141" r="1.6"/><circle cx="280" cy="146" r="1.6"/></g></svg>`;
+  /* Every device gets the 3D scene. A weak one, or a slow or metered network, starts with the light version (DH.sceneTier in
+     core.js: small textures, no shadows, no bloom). Only a browser with no WebGL at all is shown pictures, taken from the 3D scene itself. */
+  const tier = () => (DH.sceneTier ? DH.sceneTier() : 'lite');
+  const SHOTS = [1, 2, 3, 4, 5].map(n => `<picture><source media="(orientation: portrait)" srcset="assets/app/finale-shots/${n}-tall.jpg"><img src="assets/app/finale-shots/${n}-wide.jpg" alt=""></picture>`).join('');
   /* how long each walk takes in the 3D scene (finale-scene.js PATHS), so the words come in as it arrives */
   const WALK = [0, 4.6, 5.6, 5.6, 7.5];
 
@@ -49,7 +33,7 @@
     el.className = 'finale'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', L('Tiba di Dermaga Harapan', 'Arriving at Dermaga Harapan')); el.tabIndex = -1;
     el.dataset.s = '0';
     el.innerHTML = `<canvas class="finale__gl" aria-hidden="true"></canvas>
-      <div class="finale__still" aria-hidden="true">${STILL}</div>
+      <div class="finale__still" aria-hidden="true"></div>
       <div class="finale__shade" aria-hidden="true"></div>
       <div class="finale__lines" aria-live="polite">${lines.map(([h, p], i) => `<div class="finale__line${i ? '' : ' finale__line--open'}" data-line="${i}">${i ? `<h2>${h}</h2>` : `<p class="finale__open">${h}</p>`}${p ? `<p>${p}</p>` : ''}</div>`).join('')}</div>
       <p class="finale__hint" aria-hidden="true"><span>${L('Ketuk layar untuk melanjutkan', 'Tap anywhere to continue')}</span></p>
@@ -89,18 +73,34 @@
     requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add('is-in'); show(0); }));
     el.focus({ preventScroll: true });
 
+    /* starts the scene on a fresh canvas. If the graphics card drops it halfway (low memory), the light scene takes over at the same place */
+    let lost = null, again = false;
+    async function boot(lite) {
+      const old = el.querySelector('canvas'), cv = old.cloneNode(false); old.replaceWith(cv);
+      const m = await import(new URL('assets/app/finale-scene.js', document.baseURI).href);
+      const api = await m.start(cv, { reduced, lite });
+      if (ended) { api.stop(); return; }
+      scene = api; el.classList.add('is-3d');
+      cv.addEventListener('webglcontextlost', () => {
+        if (ended || scene !== api) return;
+        const at = stage, go = lost; scene = null; try { api.stop(); } catch (e) { /* already gone */ }
+        const back = again ? Promise.reject(new Error('lost twice')) : boot(true); again = true;
+        back.then(() => scene && at ? scene.go(at, true) : 0).catch(e => { console.warn('finale:', e); pictures(); }).then(() => { if (go) go(); });
+      });
+    }
+    function pictures() { el.classList.remove('is-3d'); el.querySelector('.finale__still').innerHTML = SHOTS; el.classList.add('is-still'); }
     /* the opening line holds on black until the scene is ready and at least a moment has passed */
     const opened = new Promise(r => setTimeout(r, reduced ? 600 : 2600));
     const loaded = new Promise(r => {
-      if (!capable()) { el.classList.add('is-still'); return r(); }
-      import(new URL('assets/app/finale-scene.js', document.baseURI).href)
-        .then(m => m.start(el.querySelector('canvas'), { reduced }))
-        .then(api => { if (!busy) { api.stop(); return r(); } scene = api; el.classList.add('is-3d'); r(); })
-        .catch(e => { console.warn('finale:', e); el.classList.add('is-still'); r(); });
+      const kind = tier();
+      if (kind === 'none') { pictures(); return r(); }
+      boot(kind === 'lite').catch(e => { console.warn('finale, trying the light scene:', e); return boot(true); })
+        .catch(e => { console.warn('finale:', e); pictures(); }).then(r);
     });
+    const slow = setTimeout(() => { if (ready || ended) return; hint.textContent = L('Menyiapkan pemandangan…', 'Preparing the view…'); el.classList.add('is-hint'); }, 5000);
     Promise.all([opened, loaded]).then(() => {
       if (ended) return;
-      ready = true; el.classList.add('is-ready'); el.dataset.s = '1'; show(-1);
+      ready = true; clearTimeout(slow); el.classList.remove('is-hint'); hint.textContent = L('Ketuk layar untuk melanjutkan', 'Tap anywhere to continue'); el.classList.add('is-ready'); el.dataset.s = '1'; show(-1);
       setTimeout(() => { show(1); moving = false; el.classList.add('is-hint'); }, reduced ? 0 : 1400);
     });
 
@@ -122,7 +122,7 @@
       if (stage < 4) {
         const to = ++stage; moving = true; el.classList.remove('is-hint'); show(-1); el.dataset.s = String(to + 1);
         if (audio) { audio.tap(); audio.stage(to); if (scene && !reduced) audio.walk(WALK[to], to === 2); }
-        const walk = scene ? scene.go(to + 0) : new Promise(r => setTimeout(r, reduced ? 0 : 1600));
+        const walk = scene ? Promise.race([scene.go(to), new Promise(r => { lost = r; })]) : new Promise(r => setTimeout(r, reduced ? 0 : 1600));
         const T = scene && !reduced ? WALK[to] * 1000 : (reduced ? 0 : 1400);
         setTimeout(() => { if (!ended) show(to + 1); }, T * 0.62);
         walk.then(() => setTimeout(() => {
@@ -132,7 +132,7 @@
       } else {
         moving = true; el.classList.remove('is-hint'); show(-1); el.classList.add('is-rise');
         if (audio) audio.rise();
-        (scene && !reduced ? scene.rise() : new Promise(r => setTimeout(r, reduced ? 0 : 900))).then(() => finish());
+        (scene && !reduced ? Promise.race([scene.rise(), new Promise(r => { lost = r; })]) : new Promise(r => setTimeout(r, reduced ? 0 : 900))).then(() => finish());
       }
     };
     el.addEventListener('click', e => { if (e.target.closest('.finale__skip')) return finish(true); next(); });

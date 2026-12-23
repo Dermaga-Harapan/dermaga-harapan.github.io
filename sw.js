@@ -3,7 +3,7 @@
    timeline work without signal. Pages: network first, then the saved copy, then offline.html.
    Site files: the saved copy at once when its version matches, refreshed in the background. Fonts and three.js from their CDNs:
    saved on first use. Posts (AI Labs, search, rating) always go to the network. */
-const VERSION = 'bfbe34edad';
+const VERSION = '766e10dd07';
 const SITE = 'dh-site-' + VERSION, CDN = 'dh-cdn-1';
 const FILES = [
   './',
@@ -295,36 +295,36 @@ const FILES = [
   'assets/ui/base.css',
   'assets/ui/cards.css',
   'assets/ui/ui.js',
-  'favicon.ico?v=127',
-  'favicon.svg?v=127',
-  'assets/pwa/favicon-32.png?v=127',
-  'assets/pwa/apple-touch-icon.png?v=127',
-  'assets/app/app.css?v=127',
-  'assets/css/animasi.css?v=127',
-  'assets/app/config.js?v=127',
-  'assets/app/core.js?v=127',
-  'assets/app/cinema.js?v=127',
-  'assets/app/ailabs.js?v=127',
-  'assets/data/engine.js?v=127',
-  'assets/data/option-art.js?v=127',
-  'assets/app/bank-loader.js?v=127',
-  'assets/app/voyage-map.js?v=127',
-  'assets/app/sparks.js?v=127',
-  'assets/app/qr.js?v=127',
-  'assets/app/finale.js?v=127',
-  'assets/app/report.js?v=127',
-  'assets/data/samples.js?v=127',
-  'assets/app/home.js?v=127',
-  'assets/app/voyage-landing.js?v=127',
-  'assets/app/harbour.js?v=127',
-  'assets/data/campus.js?v=127',
-  'assets/data/kampus.js?v=127',
-  'assets/data/college.js?v=127',
-  'assets/app/campus.js?v=127',
+  'favicon.ico?v=128',
+  'favicon.svg?v=128',
+  'assets/pwa/favicon-32.png?v=128',
+  'assets/pwa/apple-touch-icon.png?v=128',
+  'assets/app/app.css?v=128',
+  'assets/css/animasi.css?v=128',
+  'assets/app/config.js?v=128',
+  'assets/app/core.js?v=128',
+  'assets/app/cinema.js?v=128',
+  'assets/app/ailabs.js?v=128',
+  'assets/data/engine.js?v=128',
+  'assets/data/option-art.js?v=128',
+  'assets/app/bank-loader.js?v=128',
+  'assets/app/voyage-map.js?v=128',
+  'assets/app/sparks.js?v=128',
+  'assets/app/qr.js?v=128',
+  'assets/app/finale.js?v=128',
+  'assets/app/report.js?v=128',
+  'assets/data/samples.js?v=128',
+  'assets/app/home.js?v=128',
+  'assets/app/voyage-landing.js?v=128',
+  'assets/app/harbour.js?v=128',
+  'assets/data/campus.js?v=128',
+  'assets/data/kampus.js?v=128',
+  'assets/data/college.js?v=128',
+  'assets/app/campus.js?v=128',
   'favicon.ico?v=87',
   'favicon.svg?v=87',
   'assets/pwa/favicon-32.png?v=87',
-  'assets/app/quiz.js?v=127'
+  'assets/app/quiz.js?v=128'
 ];
 
 self.addEventListener('install', e => {

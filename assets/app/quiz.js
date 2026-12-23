@@ -313,6 +313,7 @@
     const run = DH.run(); if (!run) { view = 'guide'; return render(); }
     const qid = run.order[run.idx]; const q = DH.q(qid); const ch = DH.chapter(q.ch);
     const pos = run.idx + 1; const chosen = run.answers[qid];
+    if (pos >= 15 && DH.sceneWarm) setTimeout(DH.sceneWarm, 1500);
     const isLast = pos >= DH.MAX || (!!chosen && run.idx === run.order.length - 1 && !DH.nextQuestion(run.order, run.answers));
     const enough = pos >= 24 && DH.enough(run.order, run.answers);
     /* the bar at the bottom stays in view only when it is needed: an answer already given, waiting to go on */

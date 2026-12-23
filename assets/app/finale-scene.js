@@ -12,23 +12,22 @@
    (assets/app/tex, from Poly Haven; the ripple map from three.js, MIT), lit by the sky itself for reflections.
    If the textures cannot load in time, the same materials fall back to drawn wood and flat colour. */
 import * as THREE from 'three';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildCampuses, levelGround, nearSite } from './finale-campus.js';
 import { furnishCabin, mooredShips } from './finale-props.js';
 
-export async function start(canvas, { reduced = false } = {}) {
+/* lite: the same scene for a weak device or a slow network. Small textures (tex-low, about 0.1 MB instead of 2 MB), no surface
+   relief, no shadows, fewer trees, and drawn straight to the screen with painted lamp glows instead of the bloom pass.
+   A device that starts with the full scene and proves too slow is moved to the same direct drawing (goDirect). */
+export async function start(canvas, { reduced = false, lite = false } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, lite ? 1.25 : 1.75));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = !lite;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-  const TEX = await loadTextures(renderer);
+  const TEX = await loadTextures(renderer, lite);
   const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(new THREE.Color('#08101e'), 0.0016);
   const camera = new THREE.PerspectiveCamera(48, 16 / 9, 0.05, 5000);
@@ -70,13 +69,13 @@ export async function start(canvas, { reduced = false } = {}) {
   const sky = new THREE.Mesh(new THREE.SphereGeometry(4200, 48, 24), new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false, uniforms: U,
     vertexShader: `varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
-    fragmentShader: SKY_GLSL + `varying vec3 vD; void main(){ gl_FragColor = vec4(skyCol(normalize(vD)), 1.0); }`
+    fragmentShader: SKY_GLSL + `varying vec3 vD; void main(){ gl_FragColor = vec4(skyCol(normalize(vD)), 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}`
   }));
   sky.renderOrder = -10; scene.add(sky);
   const starMat = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, fog: false, uniforms: { uT: U.uT, uA: { value: 1 } },
     vertexShader: `attribute float aP; uniform float uT; varying float vA; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vA = (0.5 + 0.5 * sin(uT * 1.3 + aP * 7.0)) * smoothstep(60.0, 700.0, position.y); gl_PointSize = 1.4 + 1.6 * fract(aP * 3.1); gl_Position = projectionMatrix * mv; }`,
-    fragmentShader: `uniform float uA; varying float vA; void main(){ float d = length(gl_PointCoord - 0.5); gl_FragColor = vec4(vec3(1.0, 0.95, 0.88), vA * uA * smoothstep(0.5, 0.1, d)); }`
+    fragmentShader: `uniform float uA; varying float vA; void main(){ float d = length(gl_PointCoord - 0.5); gl_FragColor = vec4(vec3(1.0, 0.95, 0.88), vA * uA * smoothstep(0.5, 0.1, d));\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}`
   });
   {
     const pos = [], ph = [];
@@ -119,6 +118,8 @@ export async function start(canvas, { reduced = false } = {}) {
         c += vec3(0.85, 0.9, 1.0) * pow(max(dot(R, uMoon), 0.0), 400.0) * 0.8 * uMoonI;
         c = mix(c, uHaze, (1.0 - exp(-pow(dist * uFogD, 2.0))) * 0.85);
         gl_FragColor = vec4(c, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
       }`
   }));
   sea.rotation.x = -Math.PI / 2; scene.add(sea);
@@ -365,7 +366,7 @@ export async function start(canvas, { reduced = false } = {}) {
     const p = V(s * hb(FCZ - 0.6) * 0.9, FCH, FCZ - 0.6);
     cyl(p, p.clone().setY(FCH + 1.25), 0.05, 0.04, darkWood);
     add(new THREE.BoxGeometry(0.2, 0.26, 0.2), glassMat, p.x, FCH + 1.42, p.z, ship, false); add(new THREE.ConeGeometry(0.17, 0.12, 4).rotateY(Math.PI / 4), iron, p.x, FCH + 1.61, p.z);
-    const l = new THREE.PointLight('#ffae5a', 2.6, 9, 1.6); l.position.set(p.x, FCH + 1.4, p.z); ship.add(l); foreL.push(l);
+    const l = new THREE.PointLight('#ffae5a', 2.6, 9, 1.6); l.position.set(p.x, FCH + 1.4, p.z); if (!lite) { ship.add(l); foreL.push(l); }
   }
   {
     const grate = canvasTex(128, 128, x => { x.fillStyle = '#3a2618'; x.fillRect(0, 0, 128, 128); x.fillStyle = '#8a6440'; for (let i = 0; i < 128; i += 16) { x.fillRect(i, 0, 10, 128); x.fillRect(0, i, 128, 10); } });
@@ -518,7 +519,7 @@ export async function start(canvas, { reduced = false } = {}) {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aH', new THREE.Float32BufferAttribute(hv, 1)); g.setIndex(idx);
     const m = new THREE.ShaderMaterial({ fog: false, uniforms: { uCol: { value: C('#000') }, uHaze: { value: C('#000') }, uFar: { value: r.far } },
       vertexShader: `attribute float aH; varying float vH; void main(){ vH = aH; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
-      fragmentShader: `uniform vec3 uCol, uHaze; uniform float uFar; varying float vH; void main(){ vec3 c = uCol * (0.78 + 0.3 * vH); c = mix(c, uHaze, uFar + (1.0 - vH) * 0.3); gl_FragColor = vec4(c, 1.0); }` });
+      fragmentShader: `uniform vec3 uCol, uHaze; uniform float uFar; varying float vH; void main(){ vec3 c = uCol * (0.78 + 0.3 * vH); c = mix(c, uHaze, uFar + (1.0 - vH) * 0.3); gl_FragColor = vec4(c, 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}` });
     ridgeMats.push(m); scene.add(new THREE.Mesh(g, m));
   }
   /* the six rectorates */
@@ -588,7 +589,7 @@ export async function start(canvas, { reduced = false } = {}) {
       hN++;
     }
     walls.count = roofs.count = hN; shore.add(walls, roofs);
-    const N = 4200, tops = new THREE.InstancedMesh(lumpy(1), leafy(M('#ffffff', { roughness: 0.9 }), 6), N);
+    const N = lite ? 1500 : 4200, tops = new THREE.InstancedMesh(lumpy(1), leafy(M('#ffffff', { roughness: 0.9 }), 6), N);
     const tc = ['#3d6e2a', '#4b7d30', '#5f9036', '#78a040', '#2f5f28'].map(C); let k = 0;
     for (let tries = 0; tries < 30000 && k < N; tries++) {
       const x = (rnd() * 2 - 1) * 700, z = -170 - rnd() * 700, h = H(x, z);
@@ -598,7 +599,7 @@ export async function start(canvas, { reduced = false } = {}) {
     }
     tops.count = k; shore.add(tops);
     /* low bushes between the trees and along the shore, and loose rocks on the slopes */
-    const B = 3200, bush = new THREE.InstancedMesh(lumpy(0), leafy(M('#ffffff', { roughness: 0.95 }), 3), B);
+    const B = lite ? 900 : 3200, bush = new THREE.InstancedMesh(lumpy(0), leafy(M('#ffffff', { roughness: 0.95 }), 3), B);
     const bc = ['#3a6626', '#4f7a2c', '#668c34', '#7d8f3a', '#5a7030'].map(C); let b = 0;
     for (let tries = 0; tries < 30000 && b < B; tries++) {
       const x = (rnd() * 2 - 1) * 520, z = -150 - Math.pow(rnd(), 1.4) * 520, h = H(x, z);
@@ -606,7 +607,7 @@ export async function start(canvas, { reduced = false } = {}) {
       const s = 0.8 + rnd() * 1.6; if (!clear(x, z, s * 0.6)) continue; d.position.set(x, h + s * 0.25, z); d.scale.set(s * 1.4, s * 0.7, s * 1.2); d.rotation.set(0, rnd() * 3, 0); d.updateMatrix(); bush.setMatrixAt(b, d.matrix); bush.setColorAt(b, bc[Math.floor(rnd() * bc.length)]); b++;
     }
     bush.count = b; bush.receiveShadow = true; shore.add(bush);
-    const RK = 700, rk = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), M('#ffffff', { roughness: 0.95, flatShading: true }), RK);
+    const RK = lite ? 220 : 700, rk = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), M('#ffffff', { roughness: 0.95, flatShading: true }), RK);
     const rc2 = ['#8b8578', '#9a9384', '#7a756a', '#a7a092'].map(C); let q = 0;
     for (let tries = 0; tries < 20000 && q < RK; tries++) {
       const x = (rnd() * 2 - 1) * 600, z = -140 - rnd() * 600, h = H(x, z);
@@ -699,22 +700,36 @@ export async function start(canvas, { reduced = false } = {}) {
 
   /* the ship and the rectorates are hundreds of small parts that never move against each other: joined into one mesh per material,
      the graphics card gets a few dozen drawing orders per picture in place of more than a thousand */
+  /* a soft painted glow round every lamp, shown only when there is no bloom pass */
+  const glowMat = new THREE.PointsMaterial({ map: radial(), color: '#ffc27a', size: 1.5, transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+  const glows = [ship, harbour].map(par => {
+    const at = bulbs.filter(b => b.parent === par).flatMap(b => b.position.toArray());
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(at, 3));
+    const p = new THREE.Points(g, glowMat); p.visible = lite; par.add(p); return p;
+  });
   bake(ship); bake(campus.group); moored.forEach(o => bake(o.g));
 
   /* ---------------- light ---------------- */
   const hemi = new THREE.HemisphereLight('#2a3a62', '#0b0d12', 0.3); scene.add(hemi);
   const sunL = new THREE.DirectionalLight('#fff', 0); scene.add(sunL, sunL.target);
-  sunL.castShadow = !reduced; sunL.shadow.mapSize.set(2048, 2048); sunL.shadow.bias = -0.0004; sunL.shadow.normalBias = 0.03;
+  sunL.castShadow = !reduced && !lite; sunL.shadow.mapSize.set(2048, 2048); sunL.shadow.bias = -0.0004; sunL.shadow.normalBias = 0.03;
   Object.assign(sunL.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 400 });
   const moonL = new THREE.DirectionalLight('#6d84bb', 0.4); scene.add(moonL);
 
   /* ---------------- post ---------------- */
   /* the chain draws into its own buffer, which needs its own edge smoothing: without it thin window bands and railings crawl */
-  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: matchMedia('(pointer: coarse)').matches ? 2 : 4 }));
+  let composer = null, bloom = null;
+  if (!lite) {
+  const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all(['EffectComposer', 'RenderPass', 'UnrealBloomPass', 'OutputPass'].map(n => import(`three/addons/postprocessing/${n}.js`)));
+  composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: matchMedia('(pointer: coarse)').matches ? 2 : 4 }));
   composer.setPixelRatio(renderer.getPixelRatio());
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.7, 0.45, 0.82); composer.addPass(bloom);
+  bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.7, 0.45, 0.82); composer.addPass(bloom);
   composer.addPass(new OutputPass());
+  }
+  /* one picture: through the bloom chain, or straight to the screen */
+  const draw = () => { if (composer) composer.render(); else renderer.render(scene, camera); };
+  const goDirect = () => { if (!composer) return; composer.dispose(); composer = null; sunL.castShadow = false; renderer.shadowMap.enabled = false; glows.forEach(g => { g.visible = true; }); };
 
   const H5 = HOURS.length - 1;
   const tmpC = C('#000');
@@ -731,7 +746,8 @@ export async function start(canvas, { reduced = false } = {}) {
     mixC('hemiS', h, hemi.color); mixC('hemiG', h, hemi.groundColor); hemi.intensity = mixN('hemiI', h);
     mixC('sunC', h, sunL.color); sunL.intensity = mixN('sunL', h) * sm(-0.06, 0.05, SUN.y);
     moonL.intensity = 0.4 * mixN('moon', h); moonL.position.copy(MOON).multiplyScalar(100);
-    renderer.toneMappingExposure = mixN('exp', h); bloom.strength = mixN('bloom', h);
+    renderer.toneMappingExposure = mixN('exp', h); if (bloom) bloom.strength = mixN('bloom', h);
+    glowMat.opacity = 0.5 * lampK;
     ridgeMats.forEach(m => { m.uniforms.uCol.value.copy(mixC('hemiG', h, tmpC)).lerp(U.uHor.value, 0.25); m.uniforms.uHaze.value.copy(scene.fog.color); });
     lampK = mixN('lamps', h);
     const day = sm(1.5, 3, h);
@@ -767,7 +783,7 @@ export async function start(canvas, { reduced = false } = {}) {
   let narrow = false, warming = false;
   function frame() {
     const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1;
-    renderer.setSize(w, h, false); composer.setSize(w, h);
+    renderer.setSize(w, h, false); if (composer) composer.setSize(w, h);
     camera.aspect = w / h; narrow = camera.aspect < 1;
     /* keep about 74 degrees across on a phone held upright, 50 degrees tall on a wide screen */
     camera.fov = narrow ? Math.min(80, 2 * Math.atan(Math.tan(37 * Math.PI / 180) / camera.aspect) * 180 / Math.PI) : 50;
@@ -844,10 +860,19 @@ export async function start(canvas, { reduced = false } = {}) {
     clouds.forEach(c => { c.position.x = c.userData.x + t * c.userData.v; });
     beam.rotation.y = t * 0.6;
   }
+  /* while it plays: a device that cannot keep up gets a smaller picture, step by step, never a frozen one */
+  let slowMs = 0, slowN = 0;
+  function pace(ms) {
+    if (ms > 400) return;
+    slowMs += ms; if (++slowN < 40) return;
+    const avg = slowMs / slowN; slowMs = slowN = 0;
+    if (avg > 40 && pr > 0.55) { size(Math.max(0.55, pr * 0.8)); step(0); draw(); }
+  }
+  const size = v => { pr = v; renderer.setPixelRatio(v); if (composer) composer.setPixelRatio(v); frame(); };
   function loop(now) {
     if (!alive) return;
-    const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    if (!document.hidden) { step(dt); composer.render(); }
+    const raw = now - last, dt = Math.min(composer ? 0.05 : 0.1, raw / 1000); last = now;
+    if (!document.hidden) { step(dt); draw(); pace(raw); }
     requestAnimationFrame(loop);
   }
   /* everything the camera will meet is prepared now, behind the black opening line: textures sent to the graphics card, materials
@@ -855,7 +880,7 @@ export async function start(canvas, { reduced = false } = {}) {
   await (async () => {
     warming = true;
     const rest = () => new Promise(r => setTimeout(r, 0)), px = new Uint8Array(4), gl = renderer.getContext();
-    const shot = () => { step(0); composer.render(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); };
+    const shot = () => { step(0); draw(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); };
     const stand = k => { Object.assign(cur, { p: k.p.clone(), yaw: k.yaw, pitch: k.pitch, hour: k.hour, z: k.z }); };
     for (const k of Object.keys(TEX)) { renderer.initTexture(TEX[k]); await rest(); }
     step(0);
@@ -865,18 +890,19 @@ export async function start(canvas, { reduced = false } = {}) {
     for (const f of [0.25, 0.5, 0.75]) { stand(Object.assign({}, KEYS[1], { p: KEYS[0].p.clone().lerp(KEYS[1].p, f), yaw: Math.PI * f, hour: f })); shot(); await rest(); }
     /* only a device that is slow here, and that a smaller picture really helps, gets one */
     const cost = async () => { let ms = 0; for (const k of [KEYS[2], KEYS[4]]) { stand(k); shot(); const a = performance.now(); shot(); shot(); shot(); ms = Math.max(ms, (performance.now() - a) / 3); await rest(); } return ms; };
-    const size = v => { pr = v; renderer.setPixelRatio(v); composer.setPixelRatio(v); frame(); };
     let ms = reduced ? 0 : await cost();
     for (let tries = 0; tries < 3 && ms > 15 && pr > 1; tries++) {
       const was = pr; size(Math.max(1, pr * Math.max(0.65, Math.sqrt(13 / ms))));
       const now = await cost(); if (now > ms * 0.9) { size(was); break; }
       ms = now;
     }
+    if (composer && ms > 34) { goDirect(); step(0); try { await renderer.compileAsync(scene, camera); } catch (e) { /* on first use */ } for (const k of KEYS) { stand(k); shot(); await rest(); } ms = await cost(); }
+    if (!composer && ms > 26) size(Math.max(0.6, Math.min(pr, pr * Math.sqrt(22 / ms))));
     stand(KEYS[0]); t = 0; warming = false; renderer.shadowMap.needsUpdate = true;
   })();
   last = performance.now();
-  step(0); composer.render();
-  if (reduced) new ResizeObserver(() => { step(0); composer.render(); }).observe(canvas);
+  step(0); draw();
+  if (reduced) new ResizeObserver(() => { step(0); draw(); }).observe(canvas);
   else requestAnimationFrame(loop);
 
   return {
@@ -885,7 +911,7 @@ export async function start(canvas, { reduced = false } = {}) {
       return new Promise(res => {
         if (i <= stage || move) return res();
         const from = stage, b = KEYS[i];
-        if (instant) { Object.assign(cur, { p: b.p.clone(), yaw: b.yaw, pitch: b.pitch, hour: b.hour, z: b.z }); stage = i; holdT = 0; step(0); composer.render(); return res(); }
+        if (instant) { Object.assign(cur, { p: b.p.clone(), yaw: b.yaw, pitch: b.pitch, hour: b.hour, z: b.z }); stage = i; holdT = 0; step(0); draw(); return res(); }
         const pts = [cur.p.clone(), ...PATHS[i].via, b.p.clone()];
         const startZ = cur.z; KEYS[from] = Object.assign({}, KEYS[from], { z: startZ - Math.min(holdT, 25) * 1.2 });
         move = { from, to: i, el: 0, T: PATHS[i].T, walk: PATHS[i].walk, curve: new THREE.CatmullRomCurve3(pts, false, 'centripetal'), res };
@@ -893,7 +919,7 @@ export async function start(canvas, { reduced = false } = {}) {
     },
     /* look up into the morning sky; resolves once only sky is in view */
     rise() { return new Promise(res => { if (reduced) return res(); rise = { el: 0, T: 2.8, res, done: false }; }); },
-    stop() { alive = false; ro.disconnect(); removeEventListener('pointermove', onMove); envs.forEach(e => e.dispose()); composer.dispose(); renderer.dispose(); }
+    stop() { alive = false; ro.disconnect(); removeEventListener('pointermove', onMove); envs.forEach(e => e.dispose()); if (composer) composer.dispose(); renderer.dispose(); }
   };
 
   /* ---------------- helpers ---------------- */
@@ -975,10 +1001,10 @@ function worldUV(geo, tile) {
   uv.needsUpdate = true;
 }
 /* the CC0 texture set; whatever has not arrived within a few seconds is left out */
-async function loadTextures(renderer) {
-  const names = ['deck_diff', 'deck_nor', 'deck_arm', 'planks_diff', 'planks_nor', 'planks_arm', 'table_diff', 'table_nor', 'table_arm', 'linen_diff', 'linen_nor', 'stone_diff', 'stone_nor', 'water_nor', 'ground_grass_diff', 'ground_sand_diff', 'ground_rock_diff'];
-  const out = {}, loader = new THREE.TextureLoader(), an = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  const all = Promise.all(names.map(n => loader.loadAsync(new URL(`tex/${n}.jpg`, import.meta.url).href).then(t => {
+async function loadTextures(renderer, lite) {
+  const names = ['deck_diff', 'deck_nor', 'deck_arm', 'planks_diff', 'planks_nor', 'planks_arm', 'table_diff', 'table_nor', 'table_arm', 'linen_diff', 'linen_nor', 'stone_diff', 'stone_nor', 'water_nor', 'ground_grass_diff', 'ground_sand_diff', 'ground_rock_diff'].filter(n => !lite || n.endsWith('_diff') || n === 'water_nor');
+  const out = {}, loader = new THREE.TextureLoader(), an = Math.min(lite ? 2 : 8, renderer.capabilities.getMaxAnisotropy());
+  const all = Promise.all(names.map(n => loader.loadAsync(new URL(`${lite ? 'tex-low' : 'tex'}/${n}.jpg`, import.meta.url).href).then(t => {
     t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = an; if (n.endsWith('_diff')) t.colorSpace = THREE.SRGBColorSpace; out[n] = t;
   }).catch(() => {})));
   await Promise.race([all, new Promise(r => setTimeout(r, 9000))]);
