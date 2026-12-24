@@ -222,6 +222,20 @@
     const n = E().selectNextAdaptiveQuestion(DH.responses(order, answers), path);
     return n && !order.includes(n.question.id) ? n.question.id : null;
   };
+  /* answers given without reading. 'fast': half or more of the questions were answered within 2.5 seconds, too short to read a
+     question and eight cards. 'pattern': the letters follow a pattern (AAAA, ABAB, ABCD). The limits sit above anything 3,060
+     simulated honest students did: the longest same-letter run was 9, the longest repeat 8, the longest ladder 6, one letter at most half. */
+  DH.FAST = 2500;
+  DH.careless = (order, answers, times) => {
+    const ids = order.filter(id => answers[id]), L = ids.map(id => KEYS.indexOf(answers[id])), n = L.length; if (n < 12) return null;
+    const tm = ids.map(id => (times || {})[id]).filter(v => v > 0);
+    if (tm.length >= 12 && tm.filter(v => v < DH.FAST).length >= tm.length / 2) return 'fast';
+    const repeat = p => { let best = 0, c = 0; for (let i = p; i < n; i++) { c = L[i] === L[i - p] ? c + 1 : 0; best = Math.max(best, c); } return best; };
+    let ladder = 0, c = 0, was = 0;
+    for (let i = 1; i < n; i++) { const d = (L[i] - L[i - 1] + 8) % 8; c = d && d === was ? c + 1 : 1; was = d; if (d) ladder = Math.max(ladder, c); }
+    const most = Math.max(...L.map(k => L.filter(x => x === k).length));
+    return repeat(1) >= 12 || [2, 3, 4].some(p => repeat(p) >= 12) || ladder >= 10 || most >= n * 0.7 ? 'pattern' : null;
+  };
   /* the early finish: from question 24, when the engine says the picture is clear enough */
   DH.enough = (order, answers) => order.filter(id => answers[id]).length >= E().MIN_ADAPTIVE_QUESTIONS && E().evaluateAdaptiveSufficiency(DH.responses(order, answers)).isSufficient;
 
@@ -282,10 +296,10 @@
         row.link = DH.resultLink(res); row.answers.push([res.cert, row.link]);
         const ql = DH.qrLink(res), n = DH.qr(ql).length + 8; row.qr = DH.qrCanvas(ql, n * 4).toDataURL('image/png');
       } catch (e) { console.warn(e); }
-      /* the school level, in the column after the link (Jenjang): the summary tab counts SMP, SMA, SMK and gap year from it */
+      /* the school level and the dream, in the two columns after the link (Jenjang, Cita-cita): the summary tab counts SMP, SMA, SMK and gap year from the first */
       const g = String(res.bio.grade);
       while (row.answers.length < 31) row.answers.push(['', '']);
-      row.answers.push([g === 'gap' ? 'Gap Year' : ['7', '8', '9'].includes(g) ? 'SMP' : res.bio.level || '', '']);
+      row.answers.push([g === 'gap' ? 'Gap Year' : ['7', '8', '9'].includes(g) ? 'SMP' : res.bio.level || '', res.bio.dream || '']);
       fetch(ep, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(row) }).catch(() => {});
     } catch (e) { console.warn(e); }
   };

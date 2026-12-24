@@ -493,8 +493,10 @@
   function c4() {
         const tabs = [L('Kurikulum & Studi', 'Curriculum & study'), L('Kekuatan & Kemampuan', 'Dimensions & competencies'), L('Peluang & Kampus', 'Prospects & campuses')];
     const COLS = ['sun', 'sky', 'leaf'];
-    const paths = `${sub(L('3 Jalur Jurusan untukmu', 'Three study paths for you'), 'graduation-cap', 'sun')}
-      <div class="majors" id="jalur3">${tiers.map((m, i) => `<article class="majorcard majorcard--${COLS[i]}"><span class="sticker sticker--${COLS[i]}">${esc(X(m, 'tierLabel'))}</span>
+    const HOOK = [L('Paling cocok untukmu', 'Your best match'), L('Alternatif yang juga kuat', 'A strong alternative'), L('Layak kamu jelajahi', 'Worth exploring')];
+    const paths = `${sub(L('Jurusan yang cocok untukmu', 'The majors that fit you'), 'graduation-cap', 'sun')}
+      <div class="majors" id="jalur3">${tiers.map((m, i) => `<article class="majorcard majorcard--${COLS[i]} majorcard--r${i + 1}">
+        <div class="mrank"><span class="mrank__n" aria-hidden="true">${i + 1}</span><span class="mrank__t"><small>${L('Rekomendasi', 'Recommendation')} ${i + 1}</small><b>${HOOK[i]}</b></span></div>
         <h4>${esc(X(m, 'majorName'))}</h4><p class="t-small muted">${esc(X(m, 'category'))} · ${esc(X(m, 'disciplineCluster'))} · ${m.matchScore}%</p>
         <p>${esc(X(m, 'matchReason'))}</p>
         <a class="btn btn--secondary btn--sm" href="${kampusLink(X(m, 'majorName'))}">${L('Cari info jadwal seleksi, UKT & skor UTBK', 'Find admissions dates, fees and UTBK scores')}</a>

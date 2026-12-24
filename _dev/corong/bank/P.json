@@ -318,8 +318,8 @@
     "rumpun": "P",
     "bidang": null,
     "q": {
-      "id": "Desa nenekmu mengadakan hari pasar hasil desa di lapangan. Kamu ikut panitia remaja. Kamu ingin mengurus apa di sana?",
-      "en": "Your grandmother's village holds a village produce market day on the field. You join the youth committee. What would you like to look after there?"
+      "id": "Desa nenekmu mau mengadakan bazar hasil panen di lapangan, dan kamu diajak jadi panitia. Bagian mana yang paling ingin kamu urus?",
+      "en": "Your grandmother's village is putting on a harvest fair on the field, and you are asked to join the team. Which part would you most like to run?"
     },
     "img": {
       "scene": "Lapangan desa penuh lapak sayur, ikan, dan jajanan; remaja panitia memakai kaus seragam dan tanda pengenal.",
@@ -333,8 +333,8 @@
           "en": "Handing out vegetable seedlings"
         },
         "full": {
-          "id": "Menyiapkan bibit sayur untuk dibagikan dan menunjukkan cara menanamnya ke pengunjung",
-          "en": "Prepare vegetable seedlings to hand out and show visitors how to plant them"
+          "id": "Membagikan bibit sayur gratis ke pengunjung sambil mengajari cara menanamnya di rumah",
+          "en": "Hand out free vegetable seedlings and show visitors how to plant them at home"
         },
         "mean": {
           "id": "Kamu senang menumbuhkan tanaman dan berbagi cara merawatnya.",
@@ -366,24 +366,24 @@
       {
         "k": "B",
         "t": {
-          "id": "Mengurus pameran ternak warga",
-          "en": "Running the livestock display"
+          "id": "Merawat kambing dan ayam",
+          "en": "Caring for goats and chickens"
         },
         "full": {
-          "id": "Mengurus pajangan kambing dan ayam warga, memastikan pakan, minum, dan kandangnya nyaman",
-          "en": "Run the display of villagers' goats and chickens, making sure feed, water and pens are comfortable"
+          "id": "Merawat kambing dan ayam yang dibawa warga ke bazar: memberi makan, minum, dan membersihkan kandangnya",
+          "en": "Care for the goats and chickens villagers bring to the fair: feed them, give them water and clean their pens"
         },
         "mean": {
-          "id": "Kamu senang menjaga hewan tetap nyaman dan terurus selama acara.",
-          "en": "You enjoy keeping animals comfortable and well looked after during an event."
+          "id": "Kamu senang memastikan hewan terurus dan tidak stres di tempat ramai.",
+          "en": "You like making sure animals are cared for and not stressed in a busy place."
         },
         "ex": {
           "id": "Kamu ingat memberi minum kucing atau ayam di rumah meski sedang sibuk.",
           "en": "You remember to give water to the cat or chickens at home even when busy."
         },
         "note": {
-          "id": "Pilihan ini menjaga kenyamanan hewan ternak selama acara: pakan, minum, dan kandangnya.",
-          "en": "This choice keeps the livestock comfortable during the event: food, water, and pens."
+          "id": "Kartu ini tentang merawat hewannya setiap saat, bukan menjualnya.",
+          "en": "This card is about looking after the animals through the day, not selling them."
         },
         "calm": {
           "id": "Peduli pada kenyamanan hewan menandakan kepekaan pada makhluk yang tidak bisa bicara.",
@@ -403,12 +403,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Menjaga kolam pajangan ikan",
-          "en": "Tending the fish display pond"
+          "id": "Mengurus lapak ikan nila",
+          "en": "Running the tilapia stall"
         },
         "full": {
-          "id": "Menyiapkan kolam pajangan ikan nila warga dan menjelaskan cara membesarkannya",
-          "en": "Set up a display pond of the villagers' tilapia and explain how they raise them"
+          "id": "Menjaga ikan nila di lapak tetap hidup dan segar, sambil bercerita ke pembeli cara membesarkannya",
+          "en": "Keep the tilapia at the stall alive and fresh, and tell buyers how they are raised"
         },
         "mean": {
           "id": "Kamu tertarik pada cara ikan dibesarkan dan senang menceritakannya.",
@@ -419,8 +419,8 @@
           "en": "You like stopping at ornamental fish sellers to ask how to care for them."
         },
         "note": {
-          "id": "Berbeda dengan pameran ternak, kartu ini mengurus ikan sekaligus menjelaskan cara membesarkannya.",
-          "en": "Unlike the livestock show, this card looks after fish and explains how they are raised."
+          "id": "Bedanya dengan merawat kambing dan ayam, di sini kamu mengurus ikan sekaligus mengobrol dengan pembeli.",
+          "en": "Unlike caring for goats and chickens, here you look after fish and talk with buyers too."
         },
         "calm": {
           "id": "Ingin menjelaskan cara membesarkan ikan berarti kamu senang membawa pengetahuan ke banyak orang.",
@@ -440,12 +440,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Mengolah singkong jadi keripik",
-          "en": "Turning cassava into chips"
+          "id": "Membuat keripik singkong",
+          "en": "Making cassava chips"
         },
         "full": {
-          "id": "Mengolah singkong warga jadi keripik yang renyah dan tetap enak meski disimpan lama",
-          "en": "Turn villagers' cassava into crunchy chips that stay tasty even after long storage"
+          "id": "Mengolah singkong dari kebun warga jadi keripik yang renyah dan tahan lama",
+          "en": "Turn cassava from the villagers' gardens into crunchy chips that keep well"
         },
         "mean": {
           "id": "Kamu senang mengubah hasil kebun menjadi produk yang bisa dijual dan tahan lama.",
@@ -478,12 +478,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Merakit pengering surya",
-          "en": "Building a solar dryer"
+          "id": "Merakit alat pengering panen",
+          "en": "Building a crop dryer"
         },
         "full": {
-          "id": "Merakit pengering tenaga matahari untuk jagung dan kopi warga dari plastik dan kayu",
-          "en": "Build a solar dryer from plastic sheets and wood for the villagers' corn and coffee"
+          "id": "Merakit alat pengering bertenaga matahari supaya jagung dan kopi warga lebih cepat kering",
+          "en": "Build a sun-powered dryer so the villagers' corn and coffee dry faster"
         },
         "mean": {
           "id": "Kamu senang membuat alat yang membantu mengurus hasil panen.",
@@ -515,12 +515,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Menentukan harga yang adil",
-          "en": "Setting fair prices"
+          "id": "Menentukan harga yang pas",
+          "en": "Setting the right prices"
         },
         "full": {
-          "id": "Membantu petani menentukan harga jual yang adil bagi mereka dan bagi pembeli",
-          "en": "Help farmers set selling prices that are fair to them and to buyers"
+          "id": "Membantu petani menentukan harga yang menguntungkan mereka, tapi tetap terjangkau pembeli",
+          "en": "Help farmers set prices that earn them a profit but stay affordable for buyers"
         },
         "mean": {
           "id": "Kamu peduli supaya hasil kerja petani dihargai dengan pantas.",
@@ -531,8 +531,8 @@
           "en": "You often compare prices of the same item at different shops."
         },
         "note": {
-          "id": "Di sini tantangannya menimbang harga yang adil bagi penjual dan pembeli sekaligus.",
-          "en": "Here the challenge is weighing up a price that is fair to sellers and buyers alike."
+          "id": "Di sini tantangannya mencari harga yang sama-sama enak bagi penjual dan pembeli.",
+          "en": "Here the challenge is finding a price that suits both sellers and buyers."
         },
         "calm": {
           "id": "Memikirkan harga yang adil menunjukkan rasa keadilan dan penghargaan pada kerja orang lain.",
@@ -552,12 +552,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Mengajak petani jualan bersama",
-          "en": "Getting farmers to sell together"
+          "id": "Membuka pesanan lewat WhatsApp",
+          "en": "Taking orders on WhatsApp"
         },
         "full": {
-          "id": "Mengajak petani menjual bersama lewat grup WhatsApp dan layanan antar ke rumah",
-          "en": "Get farmers to sell together through a WhatsApp group and home delivery"
+          "id": "Mengajak petani membuka pesanan bersama lewat WhatsApp, lalu mengantarnya ke rumah pembeli",
+          "en": "Get farmers to take orders together on WhatsApp, then deliver to buyers' homes"
         },
         "mean": {
           "id": "Kamu senang mempertemukan penjual dengan pembeli lewat cara yang praktis.",
@@ -589,12 +589,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Mengatur uang kas panitia",
-          "en": "Managing the committee funds"
+          "id": "Memegang uang kas bazar",
+          "en": "Keeping the fair's cash"
         },
         "full": {
-          "id": "Mengatur uang kas panitia dan sewa lapak supaya acaranya tidak rugi",
-          "en": "Manage the committee's cash and stall fees so the event does not lose money"
+          "id": "Mencatat uang masuk, uang keluar, dan sewa lapak supaya bazarnya tidak rugi",
+          "en": "Record money in, money out and stall fees so the fair does not lose money"
         },
         "mean": {
           "id": "Kamu senang mengatur uang dan memastikan catatannya rapi dan cocok.",
@@ -605,8 +605,8 @@
           "en": "You are usually the one trusted with the class cash."
         },
         "note": {
-          "id": "Kartu ini mengurus keuangan acaranya sendiri, bukan hasil kebun atau ternak warga.",
-          "en": "This card handles the event's own money, not the villagers' crops or animals."
+          "id": "Kartu ini mengurus uang bazarnya, bukan hasil panen atau hewan warga.",
+          "en": "This card handles the fair's money, not the villagers' crops or animals."
         },
         "calm": {
           "id": "Tertarik mengatur kas menandakan kamu teliti dan bisa dipercaya.",

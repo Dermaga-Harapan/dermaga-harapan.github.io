@@ -11,6 +11,7 @@
   if (!bio) { location.replace('index.html#mulai'); return; }
   const params = new URL(location.href).searchParams;
   let view = (params.get('lanjut') && DH.run()) ? 'quiz' : 'guide';
+  let shownId = null, shownAt = 0, why = null;   /* when the question on screen appeared; why a run was turned down */
   let warn = '', info = '', advTimer = null, justPicked = null, sailIn = false, trackP = null;
   const auto = () => true;   /* a chosen card always moves on by itself; Kembali goes back */
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -313,6 +314,7 @@
     const run = DH.run(); if (!run) { view = 'guide'; return render(); }
     const qid = run.order[run.idx]; const q = DH.q(qid); const ch = DH.chapter(q.ch);
     const pos = run.idx + 1; const chosen = run.answers[qid];
+    if (shownId !== qid) { shownId = qid; shownAt = performance.now(); }
     if (pos >= 15 && DH.sceneWarm) setTimeout(DH.sceneWarm, 1500);
     const isLast = pos >= DH.MAX || (!!chosen && run.idx === run.order.length - 1 && !DH.nextQuestion(run.order, run.answers));
     const enough = pos >= 24 && DH.enough(run.order, run.answers);
@@ -438,12 +440,51 @@
       info = L('Pertanyaan adaptif lanjutan akan disesuaikan berdasarkan pilihan terbarumu.', 'The adaptive questions ahead will follow your latest choice.');
     }
     const fresh = !r.answers[qid];
-    r.answers[qid] = k; warn = ''; LS.set('dh_run', r);
+    r.answers[qid] = k; warn = '';
+    /* how long the question was read before its first answer; five quick ones in a row bring one reminder */
+    let hurry = false;
+    if (fresh) {
+      r.t = r.t || {}; r.t[qid] = Math.round(performance.now() - shownAt);
+      const last = r.order.slice(0, r.idx + 1).slice(-5);
+      if (!r.slow && last.length === 5 && last.every(id => r.t[id] < DH.FAST)) { r.slow = 1; hurry = true; }
+    }
+    LS.set('dh_run', r);
     if (fresh) justPicked = r.idx + 1;
     DH.sfx('pick');
     const y = window.scrollY; quiz(); window.scrollTo(0, y);
     const b = root.querySelector(`.tcard__pick[data-pick="${k}"]`); if (b) b.focus({ preventScroll: true });
+    if (hurry) return slowDown();
     if (auto() && !info) advTimer = setTimeout(next, reduced ? 350 : 800);
+  }
+
+  function slowDown() {
+    let d = document.getElementById('dh-slow');
+    if (!d) { d = document.createElement('dialog'); d.id = 'dh-slow'; d.className = 'dlg'; d.setAttribute('aria-labelledby', 'dh-slow-h'); document.body.appendChild(d); }
+    d.innerHTML = `<div class="dlg__body"><h2 id="dh-slow-h" class="dlg__title">${L('Pelan-pelan, baca dulu ya', 'Slow down and read first')}</h2>
+      <p>${L('Lima jawaban terakhirmu masuk sangat cepat. Kalau soalnya tidak dibaca, minat dan potensimu tidak akan terbaca, dan hasilnya tidak bisa kami tampilkan.', 'Your last five answers came in very fast. If the questions are not read, your interests and potential cannot be read either, and we will not be able to show a result.')}</p>
+      <div class="btn-row" style="margin-top:20px"><button class="btn btn--primary" type="button" data-ok>${L('Oke, aku baca dulu', 'OK, I will read first')}</button></div></div>`;
+    d.querySelector('[data-ok]').onclick = () => d.close();
+    d.onclose = () => { quiz(); focusTop(); };
+    d.showModal();
+  }
+
+  /* a run answered without reading gets no result, no certificate and no row in the team's sheet: only this page and a fresh start */
+  function unread() {
+    const TIPS = [['clock', L('Sediakan sekitar 12 menit', 'Set aside about 12 minutes'), L('Isi saat tidak sedang terburu-buru.', 'Take the test when you are not in a hurry.')],
+      ['book-open', L('Baca soal dan kartunya', 'Read the question and the cards'), L('Bingung? Ketuk "Apa maksudnya?" di kartu itu.', 'Unsure? Tap "What does it mean?" on that card.')],
+      ['heart', L('Pilih yang paling mirip kamu', 'Choose what is most like you'), L('Bukan yang paling atas, bukan yang terlihat keren.', 'Not the first one, not the one that looks cool.')]];
+    root.innerHTML = `<section class="unread" aria-labelledby="unread-h">
+      <div class="unread__pic">${DH.camar()}</div>
+      <div class="unread__body">
+        <p class="eyebrow">${L('Hasil belum bisa dibuka', 'No result yet')}</p>
+        <h1 id="unread-h" tabindex="-1">${L('Potensi dan minatmu belum bisa terbaca dengan baik', 'We could not read your potential and interests properly')}</h1>
+        <p class="unread__lead">${why === 'fast' ? L('Sebagian besar soal dijawab terlalu cepat untuk sempat dibaca.', 'Most questions were answered too fast to have been read.') : L('Jawabanmu mengikuti pola huruf yang sama terus, bukan isi soalnya.', 'Your answers follow a pattern of letters, not the questions.')} ${L('Kami tidak mau menebak-nebak jurusanmu. Tenangkan diri dulu, lalu isi lagi saat kamu bisa fokus.', 'We will not guess your major. Take a breath, then try again when you can focus.')}</p>
+        <ul class="unread__tips">${TIPS.map(([i, a, b]) => `<li>${icon(i)}<span><b>${a}</b>${b}</span></li>`).join('')}</ul>
+        <div class="btn-row"><button class="btn btn--primary" type="button" data-again>${L('Isi lagi dengan tenang', 'Take it again, calmly')}${arrow}</button><a class="btn btn--secondary" href="index.html">${L('Nanti saja', 'Maybe later')}</a></div>
+        <p class="t-small muted">${L('Jawaban tadi sudah dihapus dan tidak dikirim ke mana pun.', 'Those answers have been deleted and were not sent anywhere.')}</p>
+      </div></section>`;
+    root.querySelector('[data-again]').onclick = () => { view = 'guide'; finishing = false; shownId = trackP = null; render(); window.scrollTo(0, 0); };
+    window.scrollTo(0, 0); root.querySelector('#unread-h').focus({ preventScroll: true });
   }
 
   function next() {
@@ -496,6 +537,8 @@
     const r = DH.run(); if (!r || finishing) return; finishing = true; clearTimeout(advTimer);
     const order = r.order.filter(id => r.answers[id]);
     const answers = Object.fromEntries(order.map(id => [id, r.answers[id]]));
+    why = DH.careless(order, answers, r.t);
+    if (why) { LS.del('dh_run'); view = 'unread'; history.replaceState(null, '', 'tes.html'); return unread(); }
     const res = Object.assign({ bio, answers, order, at: Date.now(), cert: DH.newCertNo() }, r.bank ? { bank: r.bank } : {});
     try {
       const out = DH.compute(res); res.brief = DH.brief(out);
@@ -507,7 +550,7 @@
     setTimeout(() => location.href = 'hasil.html?kilas=1&tiba=1', 600);
   }
 
-  function render() { view === 'guide' ? guide() : quiz(); }
+  function render() { view === 'guide' ? guide() : view === 'unread' ? unread() : quiz(); }
   document.addEventListener('DOMContentLoaded', render);
   document.addEventListener('dh:lang', render);
 })();
