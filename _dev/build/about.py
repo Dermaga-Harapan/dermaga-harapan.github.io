@@ -280,7 +280,7 @@ body = f'''<main id="top" class="about about--short">
 </main>'''
 page('tentang.html', 'Tentang Dermaga Harapan: siapa kami dan kenapa ini dibuat', 'About Dermaga Harapan: who we are and why we made this',
      'Apa itu Dermaga Harapan, kenapa dibuat, siapa pembuatnya, dan bagaimana datamu dijaga.',
-     body, '<script src="assets/app/cinema.js?v=131"></script>', current='tentang.html')
+     body, '<script src="assets/app/cinema.js?v=132"></script>', current='tentang.html')
 
 # ================= riset.html =================
 body = f'''<main id="top" class="about about--riset">
@@ -438,4 +438,4 @@ body = f'''<main id="top" class="about about--riset">
 </main>'''
 page('riset.html', 'Riset dan Komitmen Dermaga Harapan: PISA 2025, Guru BK, inklusi, dan data', 'Dermaga Harapan research and commitments: PISA 2025, BK teachers, inclusion and data',
      'Data PISA 2025, penelitian salah jurusan, peran Guru BK, akar keresahan pendiri, komitmen GEDSI, dan prinsip perlindungan data.',
-     body, '<script src="assets/app/cinema.js?v=131"></script>')
+     body, '<script src="assets/app/cinema.js?v=132"></script>')

@@ -282,6 +282,10 @@
         row.link = DH.resultLink(res); row.answers.push([res.cert, row.link]);
         const ql = DH.qrLink(res), n = DH.qr(ql).length + 8; row.qr = DH.qrCanvas(ql, n * 4).toDataURL('image/png');
       } catch (e) { console.warn(e); }
+      /* the school level, in the column after the link (Jenjang): the summary tab counts SMP, SMA, SMK and gap year from it */
+      const g = String(res.bio.grade);
+      while (row.answers.length < 31) row.answers.push(['', '']);
+      row.answers.push([g === 'gap' ? 'Gap Year' : ['7', '8', '9'].includes(g) ? 'SMP' : res.bio.level || '', '']);
       fetch(ep, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(row) }).catch(() => {});
     } catch (e) { console.warn(e); }
   };

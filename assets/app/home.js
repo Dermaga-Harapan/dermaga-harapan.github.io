@@ -54,7 +54,8 @@
     const dirty = () => { clear.hidden = !($('f-name').value || $('f-school').value || dream.value); };
     grade.addEventListener('change', () => {
       const g = grade.value;
-      level.value = ['7', '8', '9'].includes(g) ? 'SMP' : g === 'gap' ? 'Lainnya' : (level.value === 'SMK' ? 'SMK' : 'SMA');
+      /* grades 10 to 12 can be SMA or SMK: the student says which, it is never filled in for them */
+      level.value = ['7', '8', '9'].includes(g) ? 'SMP' : g === 'gap' ? 'Lainnya' : (['SMA', 'SMK'].includes(level.value) ? level.value : '');
     });
     fields.forEach(id => $(id).addEventListener('input', () => { count(); dirty(); }));
     clear.addEventListener('click', () => { f.reset(); grade.value = ''; level.value = ''; count(); dirty(); clearErr(); $('f-name').focus(); });
