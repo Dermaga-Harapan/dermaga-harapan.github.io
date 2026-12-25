@@ -3393,12 +3393,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Kuman baik pelindung tanaman",
-          "en": "Find helpful germs for plants"
+          "id": "Bakteri baik pelindung tanaman",
+          "en": "Helpful bacteria for plants"
         },
         "full": {
-          "id": "Mencari tahu apakah air rendaman tertentu berisi kuman baik yang membuat tanaman lebih tahan hama",
-          "en": "Testing whether certain soaking water holds helpful germs that make plants resist pests"
+          "id": "Mencari tahu apakah air rendaman kompos berisi bakteri baik yang membuat tanaman lebih tahan penyakit",
+          "en": "Finding out whether water soaked with compost holds helpful bacteria that make plants resist disease"
         },
         "mean": {
           "id": "Kamu senang mencari cara memakai makhluk hidup kecil untuk menolong makhluk hidup lain.",
@@ -3409,8 +3409,8 @@
           "en": "You have heard there are good bacteria in yoghurt and fermented cassava."
         },
         "note": {
-          "id": "Lain dari pupuk cair, di sini kamu mencari kuman baik yang bisa melindungi tanaman dari hama.",
-          "en": "Unlike liquid fertiliser, here you look for helpful microbes that protect plants from pests."
+          "id": "Lain dari pupuk cair, di sini kamu mencari bakteri baik yang bisa melindungi tanaman dari penyakit.",
+          "en": "Unlike liquid fertiliser, here you look for helpful bacteria that protect plants from disease."
         },
         "calm": {
           "id": "Ide untuk menolong tanaman tanpa bahan keras itu sangat berharga.",
@@ -3561,24 +3561,24 @@
       {
         "k": "C",
         "t": {
-          "id": "Bayangkan jamur kecil jadi obat",
-          "en": "Imagine fungi as medicine"
+          "id": "Mencari manfaat lain dari jamur",
+          "en": "Finding other uses for fungi"
         },
         "full": {
-          "id": "Membayangkan jamur kecil seperti di tempe dipakai untuk membuat obat, pupuk, atau bahan bakar",
-          "en": "Imagining tiny fungi like those in tempeh being used to make medicine, fertiliser or fuel"
+          "id": "Mencari tahu apakah jamur seperti yang ada di tempe bisa dipakai untuk membuat obat atau pupuk",
+          "en": "Finding out whether fungi like those in tempeh can be used to make medicine or fertiliser"
         },
         "mean": {
-          "id": "Kamu senang membayangkan cara baru memanfaatkan makhluk hidup untuk menolong banyak orang.",
-          "en": "You enjoy imagining new ways to use living things to help many people."
+          "id": "Kamu senang mencari cara baru memanfaatkan makhluk hidup untuk menolong banyak orang.",
+          "en": "You enjoy finding new ways to use living things to help many people."
         },
         "ex": {
           "id": "Kamu penasaran kenapa ada obat yang katanya dibuat dari jamur.",
           "en": "You wonder why some medicines are said to come from mould."
         },
         "note": {
-          "id": "Pilihan ini lebih ke membayangkan kegunaan baru makhluk kecil daripada mengamati yang sudah ada.",
-          "en": "This is more about imagining new uses for tiny organisms than observing what already exists."
+          "id": "Pilihan ini mencari kegunaan baru dari jamur, sedangkan kartu lain mengamati jamur yang sedang bekerja.",
+          "en": "This looks for new uses of fungi, while other cards observe the fungi at work."
         },
         "calm": {
           "id": "Ide besar sering berawal dari dapur sederhana.",

@@ -2764,8 +2764,8 @@
    {
     "k": "F",
     "t": {
-     "id": "Penguji kunci data peserta",
-     "en": "A test of the players' data lock"
+     "id": "Menguji keamanan data peserta",
+     "en": "Testing how safe player data is"
     },
     "full": {
      "id": "Dengan izin panitia, menguji apakah data peserta bisa dibobol, lalu memperkuat kuncinya",

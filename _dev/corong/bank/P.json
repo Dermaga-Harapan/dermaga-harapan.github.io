@@ -5,7 +5,7 @@
     "rumpun": "P",
     "bidang": null,
     "q": {
-      "id": "Sekolahmu dapat lahan kosong di belakang kantin untuk proyek kelas selama satu semester. Kamu ingin mengerjakan apa di lahan itu?",
+      "id": "Sekolahmu dapat lahan kosong di belakang kantin untuk proyek kelas selama satu semester. Tugas mana yang ingin kamu pegang di proyek itu?",
       "en": "Your school gets an empty plot behind the canteen for a one-semester class project. What would you like to do on that plot?"
     },
     "img": {
@@ -128,12 +128,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Mengurus ayam petelur kelas",
-          "en": "Looking after the class hens"
+          "id": "Membeli dan mengurus ayam petelur",
+          "en": "Buying and keeping laying hens"
         },
         "full": {
-          "id": "Merawat ayam kelas, mengatur pakannya, dan mencatat berapa telur yang didapat",
-          "en": "Care for the class hens, plan their feed and record how many eggs they lay"
+          "id": "Membeli beberapa ayam petelur dengan uang kas kelas, mengatur pakannya, dan mencatat telur yang didapat",
+          "en": "Buy a few laying hens with class funds, plan their feed and record the eggs they lay"
         },
         "mean": {
           "id": "Kamu senang mengurus hewan secara rutin dan melihat hasilnya dari hari ke hari.",
@@ -239,12 +239,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Menjual hasil panen",
-          "en": "Selling the harvest"
+          "id": "Menjual panen ke guru dan ortu",
+          "en": "Selling the harvest to teachers"
         },
         "full": {
-          "id": "Menjual hasil panen ke guru dan orang tua murid, lalu menghitung untungnya",
-          "en": "Sell the harvest to teachers and parents, then work out the profit"
+          "id": "Membuka lapak kecil saat pulang sekolah untuk menjual hasil panen ke guru dan orang tua murid, lalu menghitung untungnya",
+          "en": "Open a small stall after school to sell the harvest to teachers and parents, then work out the profit"
         },
         "mean": {
           "id": "Kamu senang membawa hasil kerja ke pembeli dan melihat apakah usahanya menguntungkan.",
@@ -679,30 +679,30 @@
       {
         "k": "B",
         "t": {
-          "id": "Mencari hasil hutan warga",
-          "en": "Finding forest products"
+          "id": "Menanam sayur bersama petani",
+          "en": "Growing vegetables with farmers"
         },
         "full": {
-          "id": "Mencari madu dan buah dari warga sekitar hutan yang dipanen tanpa menebang pohon",
-          "en": "Find honey and fruit from people near the forest, harvested without cutting trees down"
+          "id": "Belajar menanam kangkung dan bayam bersama petani dekat sekolah supaya kantin punya pasokan sayur segar",
+          "en": "Learn to grow water spinach and spinach with farmers near school so the canteen has fresh vegetables"
         },
         "mean": {
-          "id": "Kamu tertarik pada hutan yang tetap terjaga sambil memberi hasil untuk warga.",
-          "en": "You are interested in forests that stay protected while still providing for people."
+          "id": "Kamu tertarik pada cara tanaman pangan ditanam dan dirawat sampai siap dimasak.",
+          "en": "You are interested in how food crops are grown and cared for until they are ready to cook."
         },
         "ex": {
-          "id": "Kamu suka cerita tentang kampung yang hidup berdampingan dengan hutan.",
-          "en": "You like stories of villages living side by side with the forest."
+          "id": "Kamu pernah menanam biji cabai atau kangkung di rumah dan menengoknya setiap pagi.",
+          "en": "You once planted chilli or spinach seeds at home and checked on them every morning."
         },
         "note": {
-          "id": "Berbeda dengan berkebun, pilihan ini mencari hasil alam yang didapat sambil menjaga hutan tetap utuh.",
-          "en": "Unlike gardening, this choice looks for natural produce gathered while keeping the forest whole."
+          "id": "Berbeda dengan mengatasi ulat, pilihan ini dimulai dari menanam sampai sayurnya siap dipanen.",
+          "en": "Unlike dealing with caterpillars, this choice goes from planting to harvest."
         },
         "calm": {
-          "id": "Peduli pada hutan dan warganya sekaligus berarti kamu melihat alam dan manusia sebagai satu kesatuan.",
-          "en": "Caring about both the forest and its people means you see nature and people as one whole."
+          "id": "Belum pernah bertani pun tidak apa-apa, karena petani di sekitarmu bisa mengajari.",
+          "en": "It is fine if you have never farmed, because the farmers nearby can teach you."
         },
-        "icon": "trees",
+        "icon": "sprout",
         "w": {
           "social": 2,
           "reflective": 2
@@ -716,12 +716,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Menengok peternak susu dan telur",
+          "id": "Mengunjungi peternak susu dan telur",
           "en": "Visiting milk and egg farmers"
         },
         "full": {
-          "id": "Mendatangi peternak telur dan susu terdekat dan melihat cara mereka memberi pakan",
-          "en": "Visit the nearest egg and milk farmers and see how they feed their animals"
+          "id": "Mengunjungi peternak susu dan telur terdekat untuk melihat cara mereka memberi pakan",
+          "en": "Visit the nearest milk and egg farmers to see how they feed their animals"
         },
         "mean": {
           "id": "Kamu penasaran bagaimana hewan dirawat supaya bisa menghasilkan makanan untuk banyak orang.",
@@ -2041,12 +2041,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Mengundang pemakan hama",
-          "en": "Inviting pest-eaters in"
+          "id": "Mendatangkan kepik pemakan hama",
+          "en": "Bringing in pest-eating ladybirds"
         },
         "full": {
-          "id": "Mengundang kepik, capung, dan burung pemakan hama supaya kebun terjaga secara alami",
-          "en": "Attract ladybirds, dragonflies and birds that eat pests so the garden protects itself"
+          "id": "Menanam bunga yang disukai kepik dan capung supaya hama di kebun berkurang secara alami",
+          "en": "Plant flowers that ladybirds and dragonflies like so garden pests go down naturally"
         },
         "mean": {
           "id": "Kamu tertarik pada cara alam saling menjaga keseimbangan.",
@@ -2057,14 +2057,14 @@
           "en": "You like spotting dragonflies and ladybirds in the yard."
         },
         "note": {
-          "id": "Berbeda dengan mengobati tanaman, kartu ini mengundang hewan pemakan hama supaya alam ikut menjaga kebun.",
-          "en": "Unlike treating plants, this card invites pest-eating animals so nature helps guard the garden."
+          "id": "Berbeda dengan mengobati tanaman, kartu ini mendatangkan serangga pemakan hama supaya kebun ikut terjaga.",
+          "en": "Unlike treating plants, this card brings in pest-eating insects to help guard the garden."
         },
         "calm": {
           "id": "Mengundang hewan pemakan hama menandakan kamu memahami bahwa alam bisa saling menjaga.",
           "en": "Inviting pest-eating animals shows you understand that nature can look after itself."
         },
-        "icon": "bird",
+        "icon": "bug",
         "w": {
           "systems": 2,
           "curiosity": 2
@@ -2428,30 +2428,30 @@
       {
         "k": "G",
         "t": {
-          "id": "Memasang rumah burung hantu",
-          "en": "Putting up owl houses"
+          "id": "Membuat kompos untuk kebun warga",
+          "en": "Making compost for the farms"
         },
         "full": {
-          "id": "Mengamati tikus yang merusak sawah dan membuat rumah burung hantu sebagai pemburunya",
-          "en": "Study the rats damaging rice fields and build owl boxes so owls can hunt them"
+          "id": "Mengolah daun kering dan kotoran kambing menjadi kompos supaya tanaman di kebun warga tumbuh subur lagi",
+          "en": "Turn dry leaves and goat manure into compost so crops on the villagers' farms grow well again"
         },
         "mean": {
-          "id": "Kamu tertarik pada cara memakai bantuan alam untuk mengatasi hama.",
-          "en": "You are interested in using nature's help to deal with pests."
+          "id": "Kamu tertarik pada cara menyuburkan tanaman dengan bahan yang tersedia di sekitar.",
+          "en": "You are interested in feeding plants with materials found nearby."
         },
         "ex": {
-          "id": "Kamu suka menonton video tentang hewan pemburu dan mangsanya.",
-          "en": "You enjoy watching videos about hunters and their prey in nature."
+          "id": "Kamu suka memisahkan sisa sayur di dapur karena tahu itu masih bisa jadi pupuk.",
+          "en": "You like setting aside vegetable scraps because you know they can become fertiliser."
         },
         "note": {
-          "id": "Kartu ini lebih ke meminta bantuan hewan pemangsa daripada cara lain untuk mengatasi hama.",
-          "en": "This card is more about letting predators do the work than other ways of dealing with pests."
+          "id": "Kartu ini mengurus makanan untuk tanaman, sedangkan memeriksa tanah baru sampai mencari tahu masalahnya.",
+          "en": "This card is about feeding the plants, while checking the soil only finds the problem."
         },
         "calm": {
-          "id": "Berpikir tentang pemangsa dan mangsa berarti kamu senang melihat rantai sebab-akibat di alam.",
-          "en": "Thinking about predators and prey means you like seeing chains of cause and effect in nature."
+          "id": "Kompos butuh beberapa minggu sampai jadi, jadi wajar kalau hasilnya tidak langsung terlihat.",
+          "en": "Compost takes several weeks, so it is normal not to see results right away."
         },
-        "icon": "rat",
+        "icon": "leaf",
         "w": {
           "systems": 2,
           "problem_solving": 2
@@ -2830,8 +2830,8 @@
       {
         "k": "A",
         "t": {
-          "id": "Memilih jaring yang ramah",
-          "en": "Choosing gentler nets"
+          "id": "Memilih jaring yang aman bagi penyu",
+          "en": "Choosing turtle-safe nets"
         },
         "full": {
           "id": "Ikut nelayan memilih jaring yang tidak ikut menangkap ikan kecil dan penyu",
@@ -3681,12 +3681,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Membuat versi yang lebih sehat",
-          "en": "Making a healthier version"
+          "id": "Membuat kopi susu rendah gula",
+          "en": "Making low-sugar milk coffee"
         },
         "full": {
-          "id": "Menghitung gula dalam kopi susu dan membuat versi yang lebih sehat untuk anak muda",
-          "en": "Work out the sugar in coffee with milk and create a healthier version for young people"
+          "id": "Menghitung gula dalam kopi susu lalu membuat resep yang lebih rendah gula untuk anak muda",
+          "en": "Work out the sugar in milk coffee and create a lower-sugar recipe for young people"
         },
         "mean": {
           "id": "Kamu lebih peduli pada pengaruh makanan dan minuman terhadap tubuh orang.",
@@ -3845,28 +3845,28 @@
       {
         "k": "C",
         "t": {
-          "id": "Mengajak petani jualan bersama",
-          "en": "Getting farmers to sell together"
+          "id": "Membuat lapak bersama petani",
+          "en": "Setting up a shared farmers' stall"
         },
         "full": {
-          "id": "Mengajak petani tetangga menjual bersama supaya lebih kuat saat menawar harga",
-          "en": "Bring neighbouring farmers together to sell as a group so they bargain better"
+          "id": "Membuat satu lapak bersama di pasar supaya beberapa petani bisa berjualan langsung dengan harga yang sama",
+          "en": "Set up one shared stall at the market so several farmers can sell directly at the same price"
         },
         "mean": {
           "id": "Kamu senang menyatukan orang supaya mereka lebih kuat bersama.",
           "en": "You enjoy bringing people together so they are stronger as a group."
         },
         "ex": {
-          "id": "Kamu sering mengajak teman patungan supaya belanja lebih hemat.",
-          "en": "You often get friends to chip in together to save money."
+          "id": "Kamu pernah mengajak beberapa teman berjualan di satu meja saat bazar sekolah.",
+          "en": "You once got a few friends to sell from one table at a school bazaar."
         },
         "note": {
-          "id": "Yang membedakan kartu ini adalah menyatukan banyak penjual supaya posisi tawar mereka lebih kuat.",
-          "en": "What sets this card apart is bringing many sellers together so they bargain from a stronger position."
+          "id": "Yang membedakan kartu ini adalah menyediakan tempat berjualan bersama supaya petani tidak saling menurunkan harga.",
+          "en": "What sets this card apart is giving farmers a shared place to sell so they do not undercut each other."
         },
         "calm": {
-          "id": "Mengajak tetangga bersatu menandakan kamu percaya pada kekuatan kerja sama.",
-          "en": "Bringing neighbours together shows you believe in the power of working as one."
+          "id": "Lapaknya boleh kecil dulu, asalkan petaninya mau berjualan bersama.",
+          "en": "The stall can start small, as long as the farmers are willing to sell together."
         },
         "icon": "users",
         "w": {
@@ -3919,8 +3919,8 @@
       {
         "k": "E",
         "t": {
-          "id": "Menyelidiki harga ikan jatuh",
-          "en": "Looking into falling fish prices"
+          "id": "Mencari tahu kenapa ikan murah",
+          "en": "Finding out why fish gets cheap"
         },
         "full": {
           "id": "Menanyakan ke nelayan kenapa harga ikan jatuh saat tangkapan melimpah dan mencari jalan keluarnya",
@@ -3993,12 +3993,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Membuka pesan antar ikan",
-          "en": "Starting fish delivery"
+          "id": "Membuka layanan pengantaran ikan",
+          "en": "Starting a fish delivery service"
         },
         "full": {
-          "id": "Membuka pesan antar ikan segar ke rumah-rumah lewat grup WhatsApp kompleks",
-          "en": "Start fresh fish delivery to homes through a neighbourhood WhatsApp group"
+          "id": "Membuka layanan pengantaran ikan segar ke rumah pelanggan, dengan pesanan lewat grup WhatsApp",
+          "en": "Start a service delivering fresh fish to customers' homes, with orders through a WhatsApp group"
         },
         "mean": {
           "id": "Kamu senang mencari cara baru menjual hasil laut supaya lebih mudah dibeli.",
@@ -4013,8 +4013,8 @@
           "en": "This choice is more about opening a new way to sell straight to buyers' homes than managing supply."
         },
         "calm": {
-          "id": "Membuka pesan antar menunjukkan kamu jeli melihat cara baru yang memudahkan orang.",
-          "en": "Starting a delivery service shows you can spot new ways to make life easier for people."
+          "id": "Layanan pengantaran menunjukkan kamu jeli melihat cara yang memudahkan orang.",
+          "en": "A delivery service shows you can spot ways to make life easier for people."
         },
         "icon": "smartphone",
         "w": {
@@ -4268,30 +4268,30 @@
       {
         "k": "F",
         "t": {
-          "id": "Mencari pembeli udang jauh",
-          "en": "Finding distant shrimp buyers"
+          "id": "Menjual udang ke rumah makan",
+          "en": "Selling shrimp to restaurants"
         },
         "full": {
-          "id": "Mencari pembeli udang dari kota lain dan pulau lain, lalu mengatur pengirimannya",
-          "en": "Find shrimp buyers in other towns and islands, then arrange the shipping"
+          "id": "Menawarkan udang tambak warga ke rumah makan dan pasar ikan terdekat, lalu mengatur jadwal kirimnya",
+          "en": "Offer the villagers' pond shrimp to nearby restaurants and fish markets, then plan the deliveries"
         },
         "mean": {
-          "id": "Kamu senang membawa hasil laut desa ke pasar yang lebih luas.",
-          "en": "You enjoy taking the village's seafood to wider markets."
+          "id": "Kamu senang mencari pembeli tetap supaya hasil tambak warga cepat terjual.",
+          "en": "You enjoy finding regular buyers so the villagers' shrimp sells quickly."
         },
         "ex": {
-          "id": "Kamu suka melacak paket kiriman sampai tiba di tujuan.",
-          "en": "You like tracking parcels until they arrive."
+          "id": "Kamu berani menawarkan dagangan ke orang yang belum kamu kenal.",
+          "en": "You are not afraid to offer goods to people you do not know yet."
         },
         "note": {
-          "id": "Di sini tantangannya menjangkau pembeli yang jauh dan memastikan kirimannya sampai dengan baik.",
-          "en": "Here the challenge is reaching faraway buyers and making sure shipments arrive in good shape."
+          "id": "Di sini tantangannya menjaga udang tetap segar dan sampai di rumah makan tepat waktu.",
+          "en": "Here the challenge is keeping the shrimp fresh and reaching the restaurants on time."
         },
         "calm": {
-          "id": "Ingin menjangkau pembeli jauh menandakan kamu berani berpikir luas.",
-          "en": "Wanting to reach faraway buyers shows you dare to think big."
+          "id": "Satu rumah makan yang mau membeli rutin sudah menjadi awal yang baik.",
+          "en": "One restaurant that buys regularly is already a good start."
         },
-        "icon": "ship",
+        "icon": "shrimp",
         "w": {
           "initiative": 2,
           "communication": 2

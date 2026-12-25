@@ -3772,8 +3772,8 @@
       {
         "k": "A",
         "t": {
-          "id": "Ribuan botol sampo yang sama isi",
-          "en": "Thousands of identical shampoos"
+          "id": "Sampo: dari pabrik sampai botol",
+          "en": "Shampoo: from factory to bottle"
         },
         "full": {
           "id": "Menelusuri bagaimana pabrik membuat ribuan botol sampo yang isinya sama persis setiap hari",
@@ -3994,12 +3994,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Listrik dari benda sangat kecil",
-          "en": "Power from something very tiny"
+          "id": "Listrik dari inti atom",
+          "en": "Electricity from the atom"
         },
         "full": {
-          "id": "Menelusuri bagaimana inti benda yang sangat kecil bisa menghasilkan listrik untuk satu kota dengan aman",
-          "en": "Trace how the core of something extremely tiny can make electricity for a whole city, safely"
+          "id": "Menelusuri bagaimana inti atom yang sangat kecil bisa menghasilkan listrik untuk satu kota dengan aman",
+          "en": "Trace how the tiny nucleus of an atom can make electricity for a whole city, safely"
         },
         "mean": {
           "id": "Kamu penasaran pada hal yang tak terlihat mata tapi menyimpan energi sangat besar.",
@@ -4010,8 +4010,8 @@
           "en": "You may enjoy videos about atoms, stars or future energy sources."
         },
         "note": {
-          "id": "Lain dari bahan bakar yang dibakar, energi di sini berasal dari bagian benda yang sangat kecil.",
-          "en": "Unlike fuel that is burned, the energy here comes from tiny parts of matter."
+          "id": "Lain dari bahan bakar yang dibakar, energi di sini berasal dari inti atom.",
+          "en": "Unlike fuel that is burned, the energy here comes from the nucleus of an atom."
         },
         "calm": {
           "id": "Pertanyaan besar tentang energi bisa dimulai dari rasa heran sederhana.",
@@ -4125,8 +4125,8 @@
           "en": "Making gas from animal manure"
         },
         "full": {
-          "id": "Membuat pupuk cair dan gas kompor dari kotoran ternak dengan bantuan kuman baik",
-          "en": "Make liquid fertiliser and cooking gas from animal manure with the help of good microbes"
+          "id": "Membuat pupuk cair dan gas kompor dari kotoran ternak dengan bantuan bakteri baik",
+          "en": "Make liquid fertiliser and cooking gas from animal manure with the help of good bacteria"
         },
         "mean": {
           "id": "Kamu tertarik memakai makhluk hidup sangat kecil untuk mengubah sisa menjadi barang berguna.",
@@ -4137,8 +4137,8 @@
           "en": "You may wonder why compost warms up and changes colour."
         },
         "note": {
-          "id": "Berbeda dengan memakai panas, di sini kuman baik yang mengubah sisa menjadi bahan berguna.",
-          "en": "Unlike using heat, here helpful microbes do the work of turning waste into something useful."
+          "id": "Berbeda dengan memakai panas, di sini bakteri baik yang mengubah sisa menjadi bahan berguna.",
+          "en": "Unlike using heat, here helpful bacteria do the work of turning waste into something useful."
         },
         "calm": {
           "id": "Mengubah sisa menjadi manfaat adalah ide yang selalu dibutuhkan.",

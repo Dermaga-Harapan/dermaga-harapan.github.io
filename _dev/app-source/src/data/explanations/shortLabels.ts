@@ -8,7 +8,7 @@ export const SHORT_OPTION_LABELS: Record<string, ShortOptionLabel> = {
   q01_opt0: { id: 'Campur bahan, lihat reaksinya', en: 'Test mixtures & reactions' },
   q01_opt1: { id: 'Bongkar pasang barang', en: 'Tinker & repair tools' },
   q01_opt2: { id: 'Menggambar dan membuat cerita', en: 'Sketch & tell stories' },
-  q01_opt3: { id: 'Ngobrol sampai sepakat', en: 'Discuss & align ideas' },
+  q01_opt3: { id: 'Berdiskusi sampai menemukan kesepakatan', en: 'Discuss & align ideas' },
   q01_opt4: { id: 'Otak-atik data dan komputer', en: 'Explore data & software' },
   q01_opt5: { id: 'Mengamati tumbuhan dan alam', en: 'Observe plants & nature' },
   q01_opt6: { id: 'Membaca kisah zaman dulu', en: 'Explore stories & history' },

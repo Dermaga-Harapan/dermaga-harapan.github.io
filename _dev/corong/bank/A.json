@@ -2435,8 +2435,8 @@
       {
         "k": "G",
         "t": {
-          "id": "Merancang ulang supaya praktis",
-          "en": "Redesigning objects to be handier"
+          "id": "Membuat kerajinan lebih praktis",
+          "en": "Making crafts handier"
         },
         "full": {
           "id": "Merancang ulang bentuk kerajinan supaya lebih praktis dipakai, misalnya tas yang mudah dilipat",
@@ -2451,8 +2451,8 @@
           "en": "You often think of ways to make everyday things easier to use."
         },
         "note": {
-          "id": "Fokusnya bukan membuat kerajinan baru, melainkan mengubah bentuknya supaya lebih praktis dipakai.",
-          "en": "The focus is not making new crafts but reshaping them so they are more practical to use."
+          "id": "Fokusnya mengubah bentuk kerajinan yang sudah ada supaya lebih praktis dipakai.",
+          "en": "The focus is reshaping existing crafts so they are more practical to use."
         },
         "calm": {
           "id": "Rancangan yang belum pas memberi petunjuk perbaikan.",
@@ -4174,8 +4174,8 @@
       {
         "k": "C",
         "t": {
-          "id": "Membuat iklan jeda untuk sponsor",
-          "en": "Making ads for the sponsor"
+          "id": "Membuat iklan sponsor saat jeda",
+          "en": "Making sponsor ads for the breaks"
         },
         "full": {
           "id": "Membuat iklan singkat untuk jajanan sponsor yang diputar di jeda pertandingan",

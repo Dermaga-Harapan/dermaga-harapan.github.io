@@ -1027,8 +1027,8 @@
    {
     "k": "C",
     "t": {
-     "id": "Menggambar siapa makan siapa",
-     "en": "Drawing who eats whom"
+     "id": "Menggambar rantai makanan akuarium",
+     "en": "Drawing the tank's food chain"
     },
     "full": {
      "id": "Menggambar hubungan ikan, siput, lumut, dan tanaman air untuk melihat apa yang terjadi kalau satu hilang",
@@ -1064,24 +1064,24 @@
    {
     "k": "D",
     "t": {
-     "id": "Menambah kuman baik penjernih",
-     "en": "Adding good germs to clear water"
+     "id": "Memakai bakteri penjernih air",
+     "en": "Using bacteria to clear the water"
     },
     "full": {
-     "id": "Menambahkan kuman baik ke saringan akuarium lalu melihat apakah airnya jadi lebih jernih",
-     "en": "Add good germs to the filter and see whether the water gets clearer"
+     "id": "Menambahkan bakteri baik ke saringan akuarium lalu melihat apakah airnya jadi lebih jernih",
+     "en": "Add helpful bacteria to the filter and see whether the water gets clearer"
     },
     "mean": {
-     "id": "Kamu senang mengajak makhluk sangat kecil untuk membantu manusia.",
-     "en": "You enjoy getting very tiny living things to help people."
+     "id": "Kamu senang memanfaatkan makhluk yang sangat kecil untuk membantu manusia.",
+     "en": "You enjoy putting very tiny living things to work for people."
     },
     "ex": {
      "id": "Kamu mungkin takjub bahwa yoghurt dibuat oleh makhluk yang tak terlihat.",
      "en": "You may be amazed that yoghurt is made by creatures you cannot see."
     },
     "note": {
-     "id": "Makhluk kecilnya bekerja untuk satu tujuan yang kamu tentukan.",
-     "en": "The tiny creatures work towards a goal you set."
+     "id": "Bakterinya bekerja untuk satu tujuan yang kamu tentukan.",
+     "en": "The bacteria work towards a goal you set."
     },
     "calm": {
      "id": "Hasilnya butuh beberapa hari; menunggu termasuk pekerjaannya.",
@@ -2956,8 +2956,8 @@
      "en": "The yoghurt-making tanks"
     },
     "full": {
-     "id": "Merawat kuman baik di tangki besar yang mengubah susu dan gula menjadi yoghurt dan bahan obat",
-     "en": "Look after good germs in big tanks that turn milk and sugar into yoghurt and medicine"
+     "id": "Merawat bakteri baik di tangki besar yang mengubah susu dan gula menjadi yoghurt dan bahan obat",
+     "en": "Look after good bacteria in big tanks that turn milk and sugar into yoghurt and medicine"
     },
     "mean": {
      "id": "Kamu kagum bahwa makhluk sangat kecil bisa bekerja membuat hal yang berguna.",
@@ -3726,8 +3726,8 @@
    {
     "k": "H",
     "t": {
-     "id": "Menjaga makanan dari hewan",
-     "en": "Keeping food from animals safe"
+     "id": "Memeriksa telur, susu, dan daging",
+     "en": "Checking eggs, milk and meat"
     },
     "full": {
      "id": "Memeriksa contoh telur, susu, dan daging untuk memastikan semuanya aman dimakan",
@@ -5413,12 +5413,12 @@
    {
     "k": "C",
     "t": {
-     "id": "Kincir gelembung untuk kolam",
-     "en": "A bubble wheel for the pond"
+     "id": "Kincir air untuk kolam ikan",
+     "en": "A water wheel for the fish pond"
     },
     "full": {
-     "id": "Membuat gelembung udara dari kincir kecil supaya ikan di kolam tidak lemas pada malam hari",
-     "en": "Make air bubbles with a small wheel so pond fish do not weaken at night"
+     "id": "Merancang kincir air kecil yang menambah udara di kolam supaya ikan tidak lemas pada malam hari",
+     "en": "Design a small water wheel that adds air to the pond so fish do not weaken at night"
     },
     "mean": {
      "id": "Kamu suka mengatur tempat hidup ikan sampai nyaman.",
@@ -11274,8 +11274,8 @@
    {
     "k": "A",
     "t": {
-     "id": "Menelepon teman yang menghilang",
-     "en": "Calling friends who dropped away"
+     "id": "Menelepon teman yang jarang ikut",
+     "en": "Calling friends who stopped joining"
     },
     "full": {
      "id": "Menelepon teman yang berhenti ikut belajar dan mendengarkan apa yang sedang ia hadapi",
@@ -11311,12 +11311,12 @@
    {
     "k": "B",
     "t": {
-     "id": "Menemani yang bingung masa depan",
-     "en": "Guiding those unsure of the future"
+     "id": "Menemani teman memikirkan kuliah",
+     "en": "Talking with friends about college"
     },
     "full": {
-     "id": "Membuka jam ngobrol bagi teman yang ragu soal sekolah lanjutan dan membantunya mengenali minatnya",
-     "en": "Open a chat hour for friends unsure about further study and help them see their interests"
+     "id": "Membuka jam ngobrol bagi teman yang masih ragu mau kuliah atau bekerja, dan membantunya mengenali minatnya",
+     "en": "Open a chat hour for friends unsure whether to study or work, and help them see their interests"
     },
     "mean": {
      "id": "Kamu suka membantu orang mengenal dirinya sendiri.",

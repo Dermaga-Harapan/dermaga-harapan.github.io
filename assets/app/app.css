@@ -3165,3 +3165,16 @@ html[data-theme="dark"] .first__list li:not(:first-child) .first__n { background
 .first__list b { font-size: clamp(21px, .7vw + 13px, 27px) !important; line-height: 1.12; letter-spacing: -.02em; align-self: center; }
 @media (max-width: 860px) { .first__list { gap: 8px; } .first__list li { padding: 11px 13px; } .first__n { width: 36px; height: 36px; font-size: 22px !important; } .first__list b { font-size: 20px !important; } }
 .unread .eyebrow { justify-self: start; }
+
+/* the card's front must not show through the turned back: Safari gives .tbtn (z-index) its own layer and ignores the parent's hidden backface */
+.tcard__front > * { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.tcard.is-flipped .tcard__front > * { visibility: hidden; transition: visibility 0s linear .16s; }
+/* phones: the picture on its own line, the question centred under it */
+@media (max-width: 639px) {
+  .qcard .qhero, .demo__card .qhero { display: block; text-align: center; margin: 2px 0 10px; }
+  .qhero__art { float: none; width: min(56%, 208px); margin: 0 auto 10px; }
+  .qhero__art img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+  .qhero__text .qtext, .demo__card .qhero__text .qtext { text-align: center; margin-inline: auto; padding-inline: 0; text-wrap: balance; }
+  .qhero__text .chips { justify-content: center; }
+}
+@media (max-width: 480px) { .resume { flex-direction: column; align-items: stretch; } }

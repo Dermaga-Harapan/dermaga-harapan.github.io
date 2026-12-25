@@ -440,12 +440,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Menebak cederanya seberapa parah",
-          "en": "Judging how bad the injury is"
+          "id": "Memeriksa seberapa parah cederanya",
+          "en": "Checking how bad the injury is"
         },
         "full": {
-          "id": "Memperhatikan bengkak dan cara ia berjalan, lalu menebak apakah perlu diperiksa lebih lanjut",
-          "en": "Watching the swelling and how they walk, then judging whether it needs a closer check"
+          "id": "Memperhatikan bengkak dan cara ia berjalan, lalu menilai apakah perlu dibawa ke puskesmas",
+          "en": "Watching the swelling and how they walk, then judging whether they need to go to the clinic"
         },
         "mean": {
           "id": "Kamu suka memutuskan apa yang sebenarnya terjadi di dalam tubuh dari tanda-tanda luar.",
@@ -1726,11 +1726,11 @@
       {
         "k": "E",
         "t": {
-          "id": "Stan tebak sakitnya",
+          "id": "Stan tebak penyakit",
           "en": "Guess-the-illness stall"
         },
         "full": {
-          "id": "Membuat kuis: pengunjung membaca kumpulan gejala lalu menebak sakitnya apa",
+          "id": "Membuat kuis: pengunjung membaca kumpulan gejala lalu menebak penyakitnya",
           "en": "Running a quiz where visitors read a set of symptoms and guess the illness"
         },
         "mean": {
@@ -1890,24 +1890,24 @@
       {
         "k": "A",
         "t": {
-          "id": "Menebak sakit dari keluhan",
-          "en": "Working out illness from complaints"
+          "id": "Mendampingi dokter memeriksa warga",
+          "en": "Assisting the doctor"
         },
         "full": {
-          "id": "Mendengarkan keluhan warga lalu menebak sakitnya dari tanda-tanda yang ada",
-          "en": "Listening to residents' complaints, then working out the illness from the signs"
+          "id": "Mendampingi dokter mendengarkan keluhan warga dan belajar mengenali penyakit dari tanda-tandanya",
+          "en": "Assisting the doctor as residents describe their complaints, and learning to recognise illness from its signs"
         },
         "mean": {
-          "id": "Kamu senang memecahkan teka-teki tubuh manusia dan memutuskan apa yang sebenarnya terjadi.",
-          "en": "You enjoy solving the puzzle of the human body and deciding what is really going on."
+          "id": "Kamu tertarik pada cara dokter menemukan penyebab sakit dari cerita dan tanda di tubuh.",
+          "en": "You are interested in how a doctor finds the cause of an illness from a story and signs in the body."
         },
         "ex": {
           "id": "Saat keluarga sakit, kamu suka menanyakan gejalanya satu per satu.",
           "en": "When family members are ill, you like asking about each symptom."
         },
         "note": {
-          "id": "Fokus kartu ini adalah mendengar cerita warga, lalu menyusunnya jadi dugaan tentang sakitnya.",
-          "en": "This card focuses on listening to residents' stories and turning them into a guess about the illness."
+          "id": "Fokus kartu ini adalah keluhan warga dan cara dokter menemukan sebab sakitnya.",
+          "en": "This card focuses on residents' complaints and how a doctor finds the cause."
         },
         "calm": {
           "id": "Rasa ingin tahu tentang tubuh adalah awal yang kuat.",
@@ -2244,11 +2244,11 @@
       {
         "k": "B",
         "t": {
-          "id": "Kuis tebak sakitnya",
+          "id": "Kuis tebak penyakit",
           "en": "Guess-the-illness quiz"
         },
         "full": {
-          "id": "Membuat kuis \"tebak sakitnya\" dari kumpulan gejala untuk dimainkan teman sekelas",
+          "id": "Membuat kuis \"tebak penyakit\" dari kumpulan gejala untuk dimainkan teman sekelas",
           "en": "Making a \"guess the illness\" quiz from sets of symptoms for classmates to play"
         },
         "mean": {
@@ -2837,8 +2837,8 @@
       {
         "k": "A",
         "t": {
-          "id": "Membantu keluarga berbayi",
-          "en": "Helping a family with a new baby"
+          "id": "Membantu tante merawat bayinya",
+          "en": "Helping an aunt with her baby"
         },
         "full": {
           "id": "Membantu tante yang baru melahirkan merawat bayinya dan memantau kesehatan mereka berdua",

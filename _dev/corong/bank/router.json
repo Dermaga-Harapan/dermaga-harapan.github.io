@@ -90,12 +90,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Menguji tebakan di dapur",
-          "en": "Testing a guess in the kitchen"
+          "id": "Mencoba percobaan sains di rumah",
+          "en": "Trying a science test at home"
         },
         "full": {
-          "id": "Mencari tahu kenapa es batu dalam air garam lebih cepat mencair, lalu mencatat waktunya",
-          "en": "Finding out why ice cubes melt faster in salty water, and timing it in your notebook"
+          "id": "Menaburkan garam ke es batu, mencatat berapa lama es itu mencair, lalu mencari tahu sebabnya",
+          "en": "Sprinkling salt on ice cubes, timing how long they take to melt, then finding out why"
         },
         "mean": {
           "id": "Kamu senang mencari tahu alasan di balik kejadian sehari-hari dan membuktikannya sendiri dengan mengamati dan mencatat.",
@@ -644,12 +644,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Sketsa yang jadi animasi",
-          "en": "A sketch becoming animation"
+          "id": "Proses pembuatan lagu atau film",
+          "en": "How a song or film is made"
         },
         "full": {
-          "id": "Menonton coretan sketsa berubah menjadi animasi pendek yang bergerak, lengkap dengan musiknya",
-          "en": "Watching a rough sketch turn into a short moving animation, complete with music"
+          "id": "Menonton proses pembuatan lagu atau film, dari coretan ide pertama sampai siap ditonton",
+          "en": "Watching how a song or film is made, from the first scribbled idea to the finished piece"
         },
         "mean": {
           "id": "Kamu menikmati proses kreatif: bagaimana ide sederhana diolah menjadi karya yang enak dilihat atau didengar.",
@@ -660,8 +660,8 @@
           "en": "You often watch behind-the-scenes videos of your favourite films or music clips."
         },
         "note": {
-          "id": "Daya tarik pilihan ini ada pada proses mencipta, saat gambar diam berubah menjadi sesuatu yang hidup.",
-          "en": "The draw here is the making itself, as a still drawing turns into something alive."
+          "id": "Yang menarik di sini adalah proses berkaryanya, saat ide yang masih berupa coretan diolah menjadi lagu atau film.",
+          "en": "The draw here is the making itself, as a scribbled idea is worked into a song or film."
         },
         "calm": {
           "id": "Banyak pembuat karya hebat memulai dari sekadar menonton dan meniru, sama sepertimu.",
@@ -755,8 +755,8 @@
       {
         "k": "D",
         "t": {
-          "id": "Isi tubuh saat kita tidur",
-          "en": "Inside the body while we sleep"
+          "id": "Cara kerja tubuh kita saat tidur",
+          "en": "How our body works while we sleep"
         },
         "full": {
           "id": "Menonton animasi tentang apa yang terjadi di dalam tubuh saat kita tidur, sakit, atau berolahraga",
@@ -946,8 +946,8 @@
     "rumpun": null,
     "bidang": null,
     "q": {
-      "id": "Kampungmu mengadakan lomba 17 Agustus dan makan bersama. Panitia butuh bantuan. Kamu mau bantu di mana?",
-      "en": "Your neighbourhood is holding Independence Day games and a shared meal. The organisers need help. Where would you lend a hand?"
+      "id": "Kampungmu mengadakan lomba 17 Agustus dan makan bersama. Kalau kamu mendaftar jadi panitia, pekerjaan mana yang akan kamu suka?",
+      "en": "Your neighbourhood is holding Independence Day games and a shared meal. If you signed up as an organiser, which job would you enjoy?"
     },
     "img": {
       "scene": "Suasana lomba 17 Agustus di kampung: gapura dihias bendera, anak-anak lomba balap karung, remaja membantu panitia di sekitar panggung kecil.",
@@ -1218,20 +1218,20 @@
       {
         "k": "H",
         "t": {
-          "id": "Menengahi panitia yang ribut",
-          "en": "Settling a dispute in the team"
+          "id": "Menjaga keamanan, jadi penengah",
+          "en": "Security and keeping the peace"
         },
         "full": {
-          "id": "Menengahi panitia yang beda pendapat soal pembagian tugas sampai semua merasa diperlakukan adil",
-          "en": "Helping organisers who disagree about who does what until everyone feels they were treated fairly"
+          "id": "Bertugas di bagian keamanan acara dan menjadi penengah saat ada warga atau peserta yang berselisih",
+          "en": "Joining the event security team and mediating when residents or contestants fall out"
         },
         "mean": {
           "id": "Kamu peduli pada keadilan dan senang membantu orang yang berbeda pendapat menemukan kesepakatan.",
           "en": "You care about fairness and like helping people who disagree reach an agreement."
         },
         "ex": {
-          "id": "Saat teman sekelompok bertengkar soal pembagian tugas, kamu yang mengajak semua duduk dan bicara.",
-          "en": "When group mates argue over tasks, you are the one who gets everyone to sit down and talk."
+          "id": "Saat dua temanmu bertengkar, kamu yang mengajak mereka duduk dan bicara baik-baik.",
+          "en": "When two friends argue, you are the one who gets them to sit down and talk it over."
         },
         "note": {
           "id": "Pilihan ini soal hubungan antarorang: menimbang pendapat yang berbeda sampai ada jalan tengah yang adil.",
@@ -1261,7 +1261,7 @@
     "rumpun": null,
     "bidang": null,
     "q": {
-      "id": "Dalam perjalanan ke sekolah, kamu melihat beberapa hal yang mengganjal. Masalah mana yang paling ingin kamu cari tahu dan bantu atasi?",
+      "id": "Dalam perjalanan ke sekolah, kamu menemui beberapa hal yang mengganjal. Masalah mana yang paling ingin kamu cari tahu dan bantu atasi?",
       "en": "On your way to school, you notice a few things that bother you. Which problem would you most like to look into and help fix?"
     },
     "img": {
@@ -1272,12 +1272,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Kabar bohong di grup keluarga",
-          "en": "Fake news in the family chat"
+          "id": "Kabar bohong yang ramai di angkot",
+          "en": "Fake news spreading on the bus"
         },
         "full": {
-          "id": "Mencari tahu kenapa kabar bohong cepat menyebar di grup keluarga dan cara meluruskannya dengan sopan",
-          "en": "Finding out why fake news spreads so fast in the family group chat and how to correct it politely"
+          "id": "Mendengar penumpang angkot ramai membahas kabar bohong, lalu mencari tahu kenapa banyak yang percaya dan cara meluruskannya dengan sopan",
+          "en": "Hearing passengers discuss a fake story, then finding out why so many believe it and how to correct it politely"
         },
         "mean": {
           "id": "Kamu tertarik pada cara orang berpikir, berbicara, dan saling memengaruhi, serta peduli agar informasi tetap jujur.",
@@ -1733,12 +1733,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Menemani kakek belajar jalan lagi",
-          "en": "Helping Grandpa walk again"
+          "id": "Membantu guru yang sudah lanjut usia",
+          "en": "Helping an elderly teacher"
         },
         "full": {
-          "id": "Menemani kakek atau nenek berlatih berjalan tiap sore sampai kuat ke teras sendiri lagi",
-          "en": "Walking with a grandparent every afternoon until they are strong enough to reach the terrace on their own again"
+          "id": "Menuntun guru yang sudah lanjut usia naik tangga dan mengingatkan jam minum obatnya sampai beliau sehat lagi",
+          "en": "Helping an elderly teacher up the stairs and reminding them to take their medicine until they are well again"
         },
         "mean": {
           "id": "Kamu bangga ketika perhatianmu membantu seseorang pulih, lebih kuat, atau lebih nyaman dengan tubuhnya.",
@@ -1749,14 +1749,14 @@
           "en": "You patiently keep a sick family member company, remind them to take medicine or rub their sore shoulders."
         },
         "note": {
-          "id": "Berbeda dengan membantu lewat benda atau uang, bantuan di sini langsung untuk tubuh seseorang yang sedang pulih.",
-          "en": "Unlike helping with objects or money, the help here goes straight to someone's body as they recover."
+          "id": "Berbeda dengan membantu lewat benda atau uang, di sini kamu menjaga kesehatan seseorang secara langsung.",
+          "en": "Unlike helping with objects or money, here you look after someone's health directly."
         },
         "calm": {
           "id": "Kemajuan kecil setiap hari sama berharganya dengan kesembuhan besar.",
           "en": "Small progress each day is just as valuable as a full recovery."
         },
-        "icon": "footprints",
+        "icon": "hand-heart",
         "w": {
           "social": 3,
           "persistence": 2
@@ -1845,12 +1845,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Menghitung tinggi pohon dari bawah",
-          "en": "Working out a tree's height"
+          "id": "Mengukur tinggi tiang bendera",
+          "en": "Measuring the flagpole"
         },
         "full": {
-          "id": "Menghitung tinggi pohon dari panjang bayangannya, jadi tali spanduk yang dibeli panitia pas",
-          "en": "Working out a tree's height from the length of its shadow so the banner rope the organisers bought fits exactly"
+          "id": "Menghitung tinggi tiang bendera dari panjang bayangannya supaya tali baru yang dibeli sekolah pas ukurannya",
+          "en": "Working out the flagpole's height from its shadow so the new rope the school buys is the right length"
         },
         "mean": {
           "id": "Kamu bangga ketika pengamatan dan hitunganmu yang teliti terbukti benar di dunia nyata.",
@@ -1861,12 +1861,12 @@
           "en": "You like guessing how many sweets are in a jar or how long a candle will last, then checking."
         },
         "note": {
-          "id": "Pilihan ini lebih ke kepuasan menebak dengan cermat lewat hitungan dan pengamatan, lalu terbukti tepat.",
-          "en": "This is more about the satisfaction of estimating carefully with numbers and observation, then being proven right."
+          "id": "Bantuanmu di sini berupa hitungan yang tepat, sehingga sekolah tidak salah membeli.",
+          "en": "Your help here is an accurate sum, so the school does not buy the wrong thing."
         },
         "calm": {
-          "id": "Kalau tebakanmu meleset, mencari tahu kenapa melesetnya justru bagian yang paling seru.",
-          "en": "If your guess is off, figuring out why is actually the most fun part."
+          "id": "Kalau hitunganmu meleset, kamu bisa mengukur lagi dan mencari tahu letak kelirunya.",
+          "en": "If your sum is off, you can measure again and find out where it went wrong."
         },
         "icon": "ruler",
         "w": {

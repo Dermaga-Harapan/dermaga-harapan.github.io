@@ -58,7 +58,7 @@
     A: ['Mencipta sesuatu yang bisa dilihat, didengar, dirasakan, atau dikenakan orang.', 'Creating things people can see, hear, feel or wear.', 'Kamu yang selalu diminta mendesain poster atau menata panggung pensi.', 'You are always the one asked to design the poster or set up the school show stage.']
   };
   const RACT = { S: ['Menyelidiki cara kerja alam', 'Finding out how nature works'], T: ['Merancang dan membuat alat', 'Designing and making things'], K: ['Merawat orang supaya sehat', 'Helping people stay healthy'],
-    P: ['Mengurus tanaman dan hewan', 'Looking after plants and animals'], E: ['Mengatur uang dan jualan', 'Handling money and sales'], H: ['Memahami orang dan masyarakat', 'Understanding people and society'],
+    P: ['Mengurus tanaman dan hewan', 'Looking after plants and animals'], E: ['Mengatur uang dan jualan', 'Handling money and sales'], H: ['Mengobservasi sekitar dan masyarakat', 'Observing people and society around you'],
     D: ['Membantu orang lain belajar', 'Helping others learn'], A: ['Menciptakan karya', 'Creating works of art'] };
   const RICON = { S: 'microscope', T: 'cog', K: 'stethoscope', P: 'sprout', E: 'chart-line', H: 'scale', D: 'graduation-cap', A: 'palette' };
   function confirmOrder(answers) { return ranked(rumpunShares(answers)); }
