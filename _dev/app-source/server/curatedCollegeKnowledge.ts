@@ -27,7 +27,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
   // SELEKSI NASIONAL SNPMB & KEMDIKBUD (DEEP LINKS)
   // ==========================================
   snpmb_portal: {
-    title: "Portal Resmi SNPMB BPPP Kemendikbudristek",
+    title: "Portal Resmi SNPMB",
     uri: "https://snpmb.id/",
     category: "Seleksi Nasional",
     description: "Pusat registrasi akun SNPMB siswa, verifikasi nilai rapor PDSS, dan pendaftaran UTBK.",
@@ -36,8 +36,8 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
     subpageType: "portal",
   },
   snpmb_jadwal: {
-    title: "Linimasa Resmi Jadwal SNBP & SNBT",
-    uri: "https://snpmb.id/",
+    title: "Jadwal Resmi SNBP & UTBK-SNBT",
+    uri: "https://snpmb.id/jadwal-penting",
     category: "Halaman Jadwal Resmi",
     description: "Kalender lengkap pendaftaran SNBP (Prestasi), registrasi UTBK, dan pengunduhan sertifikat skor.",
     domain: "snpmb.id",
@@ -54,7 +54,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
     subpageType: "dayatampung",
   },
   pddikti: {
-    title: "Pangkalan Data Pendidikan Tinggi (PDDikti Kemdikbud)",
+    title: "Pangkalan Data Pendidikan Tinggi (PDDikti Kemdiktisaintek)",
     uri: "https://pddikti.kemdiktisaintek.go.id/",
     category: "Basis Data Akreditasi",
     description: "Cek akreditasi resmi program studi, profil kampus, dan rasio dosen-mahasiswa se-Indonesia.",
@@ -70,7 +70,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
     title: "Portal Pendaftaran KIP Kuliah",
     uri: "https://kip-kuliah.kemdiktisaintek.go.id/",
     category: "Beasiswa Pemerintah",
-    description: "Pendaftaran pembebasan biaya kuliah 100% dan bantuan uang saku bulanan dari Kemendikbudristek.",
+    description: "Pendaftaran pembebasan biaya kuliah 100% dan bantuan uang saku bulanan dari Kemdiktisaintek.",
     domain: "kip-kuliah.kemdiktisaintek.go.id",
     isOfficial: true,
     subpageType: "beasiswa",
@@ -94,7 +94,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
     subpageType: "beasiswa",
   },
   beasiswa_unggulan: {
-    title: "Portal Resmi Beasiswa Unggulan Kemendikbud",
+    title: "Portal Resmi Beasiswa Unggulan Kemdiktisaintek",
     uri: "https://beasiswa.kemdiktisaintek.go.id/",
     category: "Beasiswa Pemerintah",
     description: "Beasiswa penuh biaya kuliah S1 untuk mahasiswa baru berprestasi nasional/internasional.",
@@ -768,7 +768,7 @@ Universitas Indonesia menerapkan sistem Biaya Operasional Pendidikan (BOP) berke
 
 Jadwal resmi seleksi penerimaan mahasiswa baru Universitas Indonesia diselenggarakan melalui 3 tahapan:
 
-1. Linimasa Seleksi Mandiri SIMAK UI:
+1. Perkiraan Jadwal Seleksi Mandiri SIMAK UI (cek tanggal pastinya di situs resmi UI):
 • Registrasi Akun SIMAK UI: Dibuka Mei hingga pertengahan Juni di portal enrollment.ui.ac.id.
 • Ujian Tertulis Daring: pertengahan Juni sampai awal Juli.
 • Pengumuman Hasil Kelulusan Resmi: Akhir Juli.
@@ -819,7 +819,7 @@ Institut Teknologi Bandung menetapkan skema UKT berkeadilan serta Iuran Pengemba
 
 Institut Teknologi Bandung menyelenggarakan Seleksi Mandiri ITB (SM-ITB) sebagai alternatif jalur SNBP dan SNBT:
 
-1. Jadwal Tahapan Seleksi Mandiri ITB:
+1. Perkiraan Jadwal Seleksi Mandiri ITB (cek tanggal pastinya di situs resmi ITB):
 • Pendaftaran Akun Peserta: Akhir Mei hingga pertengahan Juni di admission.itb.ac.id.
 • Ujian Daring Matematika ITB Terpusat: Akhir Juni (wajib diikuti seluruh pendaftar SM-ITB).
 • Ujian Gambar (khusus FSRD): Dilaksanakan daring setelah ujian matematika.
@@ -862,9 +862,9 @@ Universitas Gadjah Mada menerapkan kebijakan UKT Pendidikan Unggul:
 • Halaman Pendaftaran UM-UGM CBT: https://um.ugm.ac.id/`
       : `INFORMASI JADWAL PENDAFTARAN SELEKSI UNIVERSITAS GADJAH MADA (UM-UGM)
 
-Jadwal resmi Seleksi Mandiri Ujian Tulis Berbasis Komputer (UM-UGM CBT):
+Jadwal Seleksi Mandiri Ujian Tulis Berbasis Komputer (UM-UGM CBT):
 
-1. Linimasa Ujian Mandiri UGM CBT:
+1. Perkiraan Jadwal Ujian Mandiri UGM CBT (cek tanggal pastinya di situs resmi UGM):
 • Pendaftaran Akun Daring: Dibuka Mei hingga pertengahan Juni melalui portal um.ugm.ac.id.
 • Pelaksanaan Ujian CBT di Berbagai Kota: akhir Juni sampai awal Juli (Yogyakarta, Jakarta, Medan, Surabaya, Balikpapan, Kupang).
 • Pengumuman Hasil Seleksi Mandiri: Minggu kedua Juli.
@@ -890,12 +890,12 @@ Jadwal resmi Seleksi Mandiri Ujian Tulis Berbasis Komputer (UM-UGM CBT):
   const queryDisplay = specificStructuredQuery || query || "Seleksi Perguruan Tinggi Negeri";
   const raw = `PANDUAN INFORMASI PERKULIAHAN & SELEKSI MASUK PTN: ${queryDisplay.toUpperCase()}
 
-Informasi jadwal pendaftaran dan biaya kuliah diatur resmi oleh panitia seleksi mandiri perguruan tinggi dan BPPP Kemendikbudristek:
+Jadwal jalur nasional ditetapkan oleh panitia SNPMB. Jadwal jalur mandiri dan biaya kuliah diatur oleh masing-masing perguruan tinggi:
 
-1. Ketentuan Jadwal Seleksi Masuk PTN:
-• Jalur Nasional SNBP: Registrasi akun siswa (Januari – Februari), Pengumuman hasil kelulusan (Akhir Maret).
-• Jalur Nasional SNBT (UTBK): Pendaftaran (Maret – April), Pelaksanaan ujian UTBK dua gelombang (April – Mei), Pengumuman nilai skor resmi (Juni).
-• Jalur Seleksi Mandiri Kampus: Dibuka Mei hingga Juli melalui ujian komputer mandiri atau portofolio sertifikat skor UTBK.
+1. Jadwal Seleksi Masuk PTN 2027:
+• Jalur Nasional SNBP: Registrasi akun siswa (13 Januari – 16 Februari), Pendaftaran (2 – 16 Februari), Pengumuman hasil (30 Maret).
+• Jalur Nasional UTBK-SNBT: Registrasi akun siswa (13 Januari – 5 April), Pendaftaran (29 Maret – 5 April), Pelaksanaan UTBK (20 – 29 April), Pengumuman hasil (1 Juni), Unduh sertifikat nilai (1 Juni – 23 Juli).
+• Jalur Seleksi Mandiri Kampus: Perkiraan Mei hingga Juli, melalui ujian yang diadakan kampus atau nilai UTBK. Cek tanggal pastinya di situs kampus tujuan.
 
 2. Ketentuan Biaya Kuliah UKT:
 • Mahasiswa jalur nasional SNBP dan SNBT bebas dari Uang Pangkal (IPI Rp0).
@@ -903,7 +903,7 @@ Informasi jadwal pendaftaran dan biaya kuliah diatur resmi oleh panitia seleksi 
 • Pemegang KIP Kuliah terverifikasi bebas biaya kuliah 100% dan bebas biaya tes UTBK.
 
 3. Tautan Langsung ke Halaman Relevan:
-• Halaman Jadwal Resmi SNPMB Kemendikbud: https://snpmb.id/
+• Halaman Jadwal Resmi SNPMB: https://snpmb.id/jadwal-penting
 • Portal Pendaftaran KIP Kuliah: https://kip-kuliah.kemdiktisaintek.go.id/
 • Pangkalan Data Pendidikan Tinggi (PDDikti): https://pddikti.kemdiktisaintek.go.id/`;
 
