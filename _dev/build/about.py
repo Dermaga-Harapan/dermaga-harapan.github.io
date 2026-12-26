@@ -103,7 +103,7 @@ def stat_low():
         <div><p class="statfig__big" style="color:{C22}">19,7%</p><p class="statfig__who" data-en="OECD average">Rata-rata OECD</p>{waffle(20, C22, '19,7% rata-rata OECD')}</div>
       </div>
       <p class="statfig__key" data-en="1 square ≈ 1% of students (rounded)">1 kotak ≈ 1% siswa (dibulatkan)</p>
-      {p('Sebanyak 60,9 persen siswa Indonesia berada di bawah Level 2 dalam sains, membaca, dan matematika. Sebagian besar masih bergulat pada pemahaman fondasi dasar.', '60.9% of Indonesian students perform below Level 2 across science, reading, and mathematics, compared to the OECD benchmark average of 19.7%.')}
+      {p('Sebanyak 60,9 persen siswa Indonesia berada di bawah Level 2 dalam sains, membaca, dan matematika. Sebagian besar masih bergulat dengan kemampuan dasar.', '60.9% of Indonesian students perform below Level 2 across science, reading, and mathematics, compared to the OECD benchmark average of 19.7%.')}
     </figure>'''
 
 def stat_high():
@@ -113,11 +113,11 @@ def stat_high():
       <text class="rb__v rb__v--big" x="{120 + max(3, v / hi * w) + 10:.1f}" y="{y + 17}">{num(v)}%</text>'''
     return f'''<figure class="statfig" data-grow>
       <figcaption><span class="t-label" data-en="High Achievers (Top Tier)">Kelompok Berprestasi Tinggi</span></figcaption>
-      <div class="statfig__pair statfig__pair--one"><div><p class="statfig__big" style="color:#c25a1c">0,1%</p><p class="statfig__who" data-en="vs OECD average: 11.9%">vs Rata-rata OECD: 11,9%</p></div></div>
+      <div class="statfig__pair statfig__pair--one"><div><p class="statfig__big" style="color:#c25a1c">0,1%</p><p class="statfig__who" data-en="vs OECD average: 11.9%">Rata-rata OECD: 11,9%</p></div></div>
       <svg class="viz viz--hi" viewBox="0 0 560 96" role="img" aria-label="Indonesia 0,1 persen, rata-rata OECD 11,9 persen" data-en-aria-label="Indonesia 0.1 percent, OECD average 11.9 percent">
         <line class="ax__grid" x1="120" x2="120" y1="6" y2="86"/>
         {bar(0.1, C25, 'Indonesia', 'Indonesia', 14)}{bar(11.9, C22, 'Rata-rata OECD', 'OECD average', 54)}</svg>
-      {p('Sebaliknya, hanya 0,1 persen siswa Indonesia yang termasuk dalam kelompok berprestasi tinggi, berbanding jauh dengan rata-rata OECD sebesar 11,9 persen.', 'Only 0.1% of Indonesian students reach the high-performing threshold, highlighting a major opportunity gap compared to the OECD average of 11.9%.')}
+      {p('Sebaliknya, hanya 0,1 persen siswa Indonesia yang termasuk dalam kelompok berprestasi tinggi, jauh di bawah rata-rata OECD sebesar 11,9 persen.', 'Only 0.1% of Indonesian students reach the high-performing threshold, highlighting a major opportunity gap compared to the OECD average of 11.9%.')}
     </figure>'''
 
 # ---------- chart D: nearly 3 in 10 felt they chose the wrong major ----------
@@ -159,8 +159,8 @@ data_ic = ['lock', 'eyeoff', 'school', 'compass']
 
 # the two people behind the project; one shared contact for both (the team's email)
 TEAM = [
-    ('jodi', 'Muhammad Jodi Avansyah', 'Pendiri', 'Founder', 'Sosiologi, Universitas Padjadjaran', 'Sociology, Universitas Padjadjaran', 'Berdiri dengan tangan bersedekap di halaman sekolah', 'Standing with arms crossed in a school yard'),
-    ('haykal', 'Muhammad Haykal Ardiaz', 'Salah Satu Pendiri', 'Co-Founder', 'Psikologi, Universitas Negeri Jakarta', 'Psychology, Universitas Negeri Jakarta', 'Bersandar di dinding atap dengan satu tangan di saku', 'Leaning on a rooftop wall with one hand in a pocket'),
+    ('jodi', 'Muhammad Jodi Avansyah', 'Pendiri', 'Founder', 'Sosiologi, Universitas Padjadjaran', 'Sociology, Universitas Padjadjaran', 'berdiri dengan tangan bersedekap di halaman sekolah', 'Standing with arms crossed in a school yard'),
+    ('haykal', 'Muhammad Haykal Ardiaz', 'Salah Satu Pendiri', 'Co-Founder', 'Psikologi, Universitas Negeri Jakarta', 'Psychology, Universitas Negeri Jakarta', 'bersandar di dinding atap dengan satu tangan di saku', 'Leaning on a rooftop wall with one hand in a pocket'),
 ]
 def person(t):
     k, n, r, re_, ed, ede, alt, alte = t
@@ -197,7 +197,7 @@ body = f'''<main id="top" class="about about--short">
     <div class="dhero__bars" aria-hidden="true"><i></i><i></i></div>
     <div class="wrap ahero__wrap">
       {slate('01', 'Tentang Dermaga Harapan', 'About Dermaga Harapan')}
-      {h('h1', 'Sebelum Menentukan Arahmu.', 'Before Choosing Your Direction.', ' id="ab-h" class="ahero__h"')}
+      {h('h1', 'Sebelum Menentukan Arahmu', 'Before Choosing Your Direction.', ' id="ab-h" class="ahero__h"')}
       {p('Dermaga Harapan adalah tes gratis berisi 30 soal untuk mengenali minat dan kemampuanmu sebelum memilih jurusan.', 'Dermaga Harapan is a free 30-question test that helps you see your interests and abilities before you choose a major.', 'chero__lead')}
     </div>
   </section>
@@ -215,7 +215,7 @@ body = f'''<main id="top" class="about about--short">
     </div>
     <dl class="nm__dl">
       <div class="nm__t nm__t--pier" data-rise><dt>Dermaga</dt><dd data-en="The pier: a place to pause and pack before you sail, not the end of the trip.">Tempat berhenti sejenak dan menyiapkan bekal sebelum berlayar, bukan tujuan akhir.</dd></div>
-      <div class="nm__t nm__t--hope" data-rise><dt>Harapan</dt><dd data-en="Hope: the belief that every student can grow, including those who never had the chance to find out how.">Keyakinan bahwa setiap siswa bisa berkembang, termasuk yang belum sempat mengenali potensinya.</dd></div>
+      <div class="nm__t nm__t--hope" data-rise><dt>Harapan</dt><dd data-en="Hope: the belief that every student can grow, including those who never had the chance to find out how.">Keyakinan bahwa setiap siswa bisa berkembang, termasuk siswa yang belum sempat mengenali potensinya.</dd></div>
     </dl>
   </section>
 
@@ -237,10 +237,10 @@ body = f'''<main id="top" class="about about--short">
   <section class="scene scene--paper" id="batas" aria-labelledby="b5-h">
     <div class="wrap">
       <div class="ahead">
-        {slate('04', 'Bukan dan Adalah', 'What it is and is not')}
+        {slate('04', 'Batas dan Peran Kami', 'What it is and is not')}
         {h('h2', 'Yang bisa dan tidak bisa kami lakukan', 'What we can and cannot do', ' id="b5-h" data-rise')}
       </div>
-      <div class="swap" role="table" aria-label="Dermaga Harapan bukan dan adalah" data-en-aria-label="What Dermaga Harapan is not and is">
+      <div class="swap" role="table" aria-label="Perbandingan: Dermaga Harapan bukan apa dan adalah apa" data-en-aria-label="What Dermaga Harapan is not and is">
         <div class="swap__head" role="row"><span role="columnheader" class="swap__no">{ic('x')}<span data-en="What Dermaga Harapan IS NOT">Dermaga Harapan BUKAN</span></span><span aria-hidden="true"></span><span role="columnheader" class="swap__yes">{ic('check')}<span data-en="What Dermaga Harapan IS">Dermaga Harapan ADALAH</span></span></div>
         {''.join(f'<div class="swap__row" role="row" data-rise><p role="cell" class="swap__no" data-en="{en_attr(r[1])}">{A(r[0])}</p><span class="swap__arrow" aria-hidden="true">→</span><p role="cell" class="swap__yes" data-en="{en_attr(r[3])}">{A(r[2])}</p></div>' for r in pos[:3])}
       </div>
@@ -254,7 +254,7 @@ body = f'''<main id="top" class="about about--short">
         {h('h2', 'Orang di Balik Dermaga Harapan', 'The People Behind Dermaga Harapan', ' id="b9-h" data-rise')}
       </div>
       <div class="people2">{''.join(person(t) for t in TEAM)}</div>
-      <p class="ab-mail" data-rise>{ic('mail')}<span><span data-en="Questions or a school partnership? Write to">Ada pertanyaan atau ingin bekerja sama untuk sekolahmu? Tulis ke</span> <a href="mailto:dermagaharapan2026@gmail.com">dermagaharapan2026<wbr>@gmail.com</a></span></p>
+      <p class="ab-mail" data-rise>{ic('mail')}<span><span data-en="Questions or a school partnership? Write to">Punya pertanyaan atau ingin sekolahmu bekerja sama dengan kami? Tulis ke</span> <a href="mailto:dermagaharapan2026@gmail.com">dermagaharapan2026<wbr>@gmail.com</a></span></p>
     </div>
   </section>
 
@@ -273,7 +273,7 @@ body = f'''<main id="top" class="about about--short">
     <img class="aclose__img" src="assets/art/canva/dermaga-3d.jpg" width="1600" height="900" alt="" aria-hidden="true" loading="lazy">
     <div class="aclose__shade" aria-hidden="true"></div>
     <div class="wrap aclose__wrap">
-      {h('h2', 'Beri dirimu kesempatan untuk mengenal siapa dirimu.', 'Give yourself the chance to know who you are.', ' id="b10-h" data-rise')}
+      {h('h2', 'Beri dirimu kesempatan untuk mengenal diri sendiri.', 'Give yourself the chance to know who you are.', ' id="b10-h" data-rise')}
       <a class="btn btn--primary aclose__btn" href="index.html#mulai" data-rise><span data-en="Set sail">Mulai Berlayar</span>{ARROW}</a>
       {more('riset.html', 'Untuk guru, orang tua, dan sekolah: Riset & Komitmen', 'For teachers, parents and schools: Research & Commitments')}
     </div>
@@ -281,7 +281,7 @@ body = f'''<main id="top" class="about about--short">
 </main>'''
 page('tentang.html', 'Tentang Dermaga Harapan: siapa kami dan kenapa ini dibuat', 'About Dermaga Harapan: who we are and why we made this',
      'Apa itu Dermaga Harapan, kenapa dibuat, siapa pembuatnya, dan bagaimana datamu dijaga.',
-     body, '<script src="assets/app/cinema.js?v=135"></script>', current='tentang.html')
+     body, '<script src="assets/app/cinema.js?v=136"></script>', current='tentang.html')
 
 # ================= riset.html =================
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'peta.py')).read())
@@ -310,7 +310,7 @@ body = f'''<main id="top" class="about about--riset">
       <a class="ahero__back" href="tentang.html">{ic('back')}<span data-en="Back to About Us">Kembali ke Tentang Kami</span></a>
       <p class="chero__kicker" data-en="For teachers, parents and schools">Untuk guru, orang tua, dan sekolah</p>
       {h('h1', 'Riset & Komitmen', 'Research & Commitments', ' id="rs-h" class="ahero__h"')}
-      {p('Cerita tentang satu pilihan di bangku sekolah, dan ke mana ia bisa membawa Indonesia pada 2045.', 'The story of one choice made at school, and where it could take Indonesia by 2045.', 'chero__lead')}
+      {p('Cerita tentang satu pilihan di bangku sekolah dan ke mana pilihan itu bisa membawa Indonesia pada 2045.', 'The story of one choice made at school, and where it could take Indonesia by 2045.', 'chero__lead')}
     </div>
   </section>
 
@@ -337,17 +337,17 @@ body = f'''<main id="top" class="about about--riset">
     <div class="wrap">
       <div class="st__grid">
         {st_text('1', 'Akar masalah', 'The root', 'b3-h', 'Banyak siswa melangkah dengan bekal yang belum kuat', 'Many students set out with weak foundations', [
-          ('Sebelum memilih arah, seseorang perlu bisa membaca informasi, menimbangnya, lalu menarik kesimpulan. Kemampuan dasar inilah yang diukur PISA.', 'Before choosing a direction, a person needs to read information, weigh it and draw a conclusion. These are the basics that PISA measures.'),
-          ('Hasilnya: enam dari sepuluh siswa Indonesia masih di bawah tingkat dasar. Rata-rata negara OECD hanya dua dari sepuluh.', 'The result: six in ten Indonesian students are still below the basic level. The OECD average is only two in ten.'),
-          ('Ada kabar baik. Sejak 2022, nilai sains naik 6 poin dan membaca naik 7 poin. Tapi kita masih tertinggal dari Thailand dan Malaysia.', 'There is good news. Since 2022, science is up 6 points and reading is up 7. But we are still behind Thailand and Malaysia.')])}
+          ('Sebelum memilih arah, seseorang perlu bisa membaca informasi, menimbangnya, lalu menarik kesimpulan. Kemampuan dasar inilah yang diukur PISA, tes internasional untuk siswa berusia 15 tahun.', 'Before choosing a direction, a person needs to read information, weigh it and draw a conclusion. These are the basics that PISA measures.'),
+          ('Hasilnya: enam dari sepuluh siswa Indonesia masih di bawah tingkat dasar. Rata-rata di negara anggota OECD, organisasi penyelenggara PISA, hanya dua dari sepuluh siswa.', 'The result: six in ten Indonesian students are still below the basic level. The OECD average is only two in ten.'),
+          ('Ada kabar baik. Sejak 2022, skor sains naik 6 poin dan skor membaca naik 7 poin. Tapi kita masih tertinggal dari Thailand dan Malaysia.', 'There is good news. Since 2022, science is up 6 points and reading is up 7. But we are still behind Thailand and Malaysia.')])}
         {stat_low()}
       </div>
       <div class="st__more">{chart_region()}
         <details class="datatable"><summary data-en="See the full PISA data">Lihat data PISA selengkapnya</summary>
           <div class="charts2 charts2--in">{chart_scores()}{stat_high()}</div>
           <div class="cols2">
-            <div class="tblwrap"><table class="tbl"><caption data-en="Table 1. Indonesia Score Progression (2025 vs 2022)">Tabel 1. Perkembangan Skor Indonesia (2025 vs 2022)</caption>
-              <thead><tr><th data-en="Domain / Subject">Bidang Pembelajaran</th><th class="num">PISA 2025</th><th class="num">PISA 2022</th><th class="num" data-en="Change vs 2022">Perubahan vs 2022</th></tr></thead>
+            <div class="tblwrap"><table class="tbl"><caption data-en="Table 1. Indonesia Score Progression (2025 vs 2022)">Tabel 1. Perkembangan Skor Indonesia, 2022 ke 2025</caption>
+              <thead><tr><th data-en="Domain / Subject">Bidang Pembelajaran</th><th class="num">PISA 2025</th><th class="num">PISA 2022</th><th class="num" data-en="Change vs 2022">Perubahan sejak 2022</th></tr></thead>
               <tbody><tr><td data-en="Science">Sains</td><td class="num">389</td><td class="num">383</td><td class="num up" data-en="▲ +6 points">▲ +6 poin</td></tr>
               <tr><td data-en="Reading Literacy">Membaca</td><td class="num">365</td><td class="num">358</td><td class="num up" data-en="▲ +7 points">▲ +7 poin</td></tr>
               <tr><td data-en="Mathematics">Matematika</td><td class="num">364</td><td class="num">366</td><td class="num down" data-en="▼ −2 points">▼ −2 poin</td></tr></tbody></table></div>
@@ -369,8 +369,8 @@ body = f'''<main id="top" class="about about--riset">
     <div class="wrap">
       <div class="st__grid st__grid--pic">
         {st_text('2', 'Akar masalah', 'The root', 'bk-h', 'Nara ingin bertanya, tapi antreannya 570 orang', 'Nara wants to ask, but 570 students share one counsellor', [
-          ('Di sekolah, orang yang paling tepat untuk ditanya soal jurusan adalah Guru BK. Seharusnya satu Guru BK mendampingi 150 siswa. Kenyataannya 570.', 'At school, the best person to ask about majors is the guidance counsellor (Guru BK). One counsellor should look after 150 students. In reality it is 570.'),
-          ('Ini bukan salah Guru BK. Dengan jumlah sebanyak itu, mustahil mengenal minat setiap siswa satu per satu.', 'This is not the counsellors’ fault. With that many students, nobody could get to know the interests of each one.')])}
+          ('Di sekolah, orang yang paling tepat untuk ditanya soal jurusan adalah guru BK (bimbingan dan konseling). Seharusnya satu guru BK mendampingi 150 siswa. Kenyataannya 570.', 'At school, the best person to ask about majors is the guidance counsellor (Guru BK). One counsellor should look after 150 students. In reality it is 570.'),
+          ('Ini bukan salah guru BK. Dengan jumlah siswa sebanyak itu, mereka mustahil mengenal minat setiap siswa satu per satu.', 'This is not the counsellors’ fault. With that many students, nobody could get to know the interests of each one.')])}
         <figure class="st__pic" data-rise><img src="assets/art/canva/guru-bk-siswa.jpg" width="1600" height="900" alt="" aria-hidden="true" loading="lazy"></figure>
       </div>
       {bk_gap()}
@@ -385,7 +385,7 @@ body = f'''<main id="top" class="about about--riset">
         ('Teman-temannya memilih jurusan yang sedang ramai. Orang tuanya punya harapan sendiri. Waktunya tinggal sedikit. Suara Nara sendiri justru paling pelan.', 'Friends are picking whatever is popular. Parents have hopes of their own. Time is short. The quietest voice is Nara’s own.'),
         ('Inilah delapan keresahan yang kami temui, dari pengalaman pribadi, kuliah Sosiologi, sampai riset lapangan:', 'These are the eight worries we met, through our own lives, our studies in Sociology and our field research:')])}
       <ol class="worries">{''.join(f'<li data-rise><span class="worries__n">{n}</span><span class="worries__ic">{ic(worry_ic[int(n) - 1])}</span><span class="worries__t" data-en="{en_attr(e)}">{A(i)}</span></li>' for n, i, e in worries)}</ol>
-      {bridge('Tebakan itu mungkin terasa biasa saja malam ini. Rasanya baru datang setelah kuliah dimulai.', 'Tonight the guess may feel harmless. It starts to hurt once university begins.')}
+      {bridge('Tebakan itu mungkin terasa biasa saja malam ini. Akibatnya baru terasa setelah kuliah dimulai.', 'Tonight the guess may feel harmless. It starts to hurt once university begins.')}
     </div>
   </section>
 
@@ -413,9 +413,9 @@ body = f'''<main id="top" class="about about--riset">
       {st_text('5', 'Akibat', 'The effect', 'kj-h', 'Lalu dunia kerja bertanya: kamu bisa apa?', 'Then the job market asks: what can you do?', [
         ('Nara masuk ke pasar kerja yang sedang tidak ramah bagi anak muda. Mereka yang belum mengenal kekuatannya mulai dari posisi yang lebih sulit.', 'Nara enters a job market that is hard on young people. Those who do not yet know their strengths start from a weaker position.')])}
       <ol class="jobs">
-        {jobstat('17,37', 17.37, 'angkatan kerja usia 15-24 tahun masih menganggur (Mei 2026). Angka nasional 4,65%.', 'of people aged 15-24 in the labour force are unemployed (May 2026). The national figure is 4.65%.')}
-        {jobstat('19,44', 19.44, 'anak muda usia 15-24 tidak sekolah, tidak bekerja, dan tidak ikut pelatihan (2025).', 'of people aged 15-24 are not in school, work or training (2025).')}
-        {jobstat('35,36', 35.36, 'pemuda yang bekerja berada di pekerjaan yang tidak sesuai tingkat pendidikannya (2024).', 'of young workers have a job that does not match their level of education (2024).')}
+        {jobstat('17,37', 17.37, 'dari angkatan kerja berusia 15–24 tahun masih menganggur (Mei 2026). Angka nasionalnya 4,65%.', 'of people aged 15-24 in the labour force are unemployed (May 2026). The national figure is 4.65%.')}
+        {jobstat('19,44', 19.44, 'anak muda berusia 15–24 tahun tidak sekolah, tidak bekerja, dan tidak ikut pelatihan (2025).', 'of people aged 15-24 are not in school, work or training (2025).')}
+        {jobstat('35,36', 35.36, 'pemuda yang bekerja memiliki pekerjaan yang tidak sesuai dengan tingkat pendidikannya (2024).', 'of young workers have a job that does not match their level of education (2024).')}
       </ol>
       <p class="jobs__note" data-rise data-en="Unemployment has many causes, and choosing the wrong major is only one possible part. But knowing yourself early is something we can start fixing today, at school.">Pengangguran punya banyak sebab, dan salah jurusan hanya salah satu kemungkinan. Tapi mengenal diri sejak dini adalah bagian yang bisa kita benahi hari ini, dari sekolah.</p>
       {src(f'Sumber: BPS, Sakernas Mei 2026, lewat {CNBC}; BPS, Indikator Kesejahteraan Rakyat 2025, lewat {DBOKS}; BPS, data 2024, lewat {GOOD}.', f'Source: Statistics Indonesia (BPS), Sakernas May 2026, via {CNBC}; BPS, Welfare Indicators 2025, via {DBOKS}; BPS, 2024 data, via {GOOD}.')}
@@ -435,7 +435,7 @@ body = f'''<main id="top" class="about about--riset">
         <p><b>2045</b><span data-en="That student is 34, right when Indonesia turns 100.">Siswa itu berusia 34 tahun, tepat saat Indonesia berumur 100 tahun.</span></p>
       </div>
       <div class="paths">
-        <article class="paths__c paths__c--dim" data-rise>{h('h3', 'Kalau dibiarkan', 'If we leave it')}{p('Jutaan anak muda tiba di usia terbaiknya tanpa tahu apa kekuatannya. Jumlahnya besar, tapi tenaganya tidak terpakai. Bonus demografi berisiko lewat begitu saja, dan yang tersisa adalah beban yang harus ditanggung bersama.', 'Millions of young people reach their best years without knowing their strengths. There are many of them, but their energy goes unused. The demographic bonus could simply pass by, leaving a burden for everyone to carry.')}</article>
+        <article class="paths__c paths__c--dim" data-rise>{h('h3', 'Kalau dibiarkan', 'If we leave it')}{p('Jutaan anak muda memasuki usia produktif tanpa mengenal kekuatannya. Jumlahnya besar, tapi tenaganya tidak terpakai. Bonus demografi berisiko lewat begitu saja, dan yang tersisa adalah beban yang harus ditanggung bersama.', 'Millions of young people reach their best years without knowing their strengths. There are many of them, but their energy goes unused. The demographic bonus could simply pass by, leaving a burden for everyone to carry.')}</article>
         <article class="paths__c paths__c--lit" data-rise>{h('h3', 'Kalau disiapkan dari sekarang', 'If we prepare now')}{p('Setiap siswa sempat mengenal dirinya sebelum memilih. Mereka belajar di bidang yang cocok, bekerja dengan sungguh-sungguh, dan jumlah yang besar itu menjadi kekuatan Indonesia.', 'Every student gets to know themselves before they choose. They study what suits them, work with purpose, and those large numbers become the strength of Indonesia.')}</article>
       </div>
       <blockquote class="warn" data-rise><p data-en="“The demographic bonus is no longer a bonus but could become a demographic disaster.”">“Bonus demografi bukan lagi bonus tetapi bisa menjadi bencana demografi.”</p><footer data-en="Budi Setiyono, Secretary of the Ministry of Population and Family Development (BKKBN), January 14, 2026">Budi Setiyono, Sekretaris Kemendukbangga/BKKBN, 14 Januari 2026</footer></blockquote>
@@ -449,13 +449,13 @@ body = f'''<main id="top" class="about about--riset">
     <div class="wrap">
       <div class="st__grid st__grid--pic">
         {st_text('7', 'Jawaban kami', 'Our answer', 'b5-h', 'Karena itu Dermaga Harapan ada', 'That is why Dermaga Harapan exists', [
-          ('Kami tidak bisa menambah 242 ribu Guru BK atau membuka jutaan lapangan kerja. Yang bisa kami lakukan: memberi setiap siswa tempat untuk berhenti sejenak dan mengenal dirinya sebelum memilih.', 'We cannot add 242 thousand counsellors or create millions of jobs. What we can do is give every student a place to pause and get to know themselves before they choose.'),
-          ('Caranya sederhana: 30 soal berisi cerita sehari-hari, gratis, dan bisa dibuka dari HP. Hasilnya menjadi bahan obrolan pertama dengan Guru BK dan orang tua, jadi pertemuan yang singkat pun bisa langsung ke intinya.', 'It is simple: 30 questions built on everyday stories, free, and open on any phone. The result starts the first conversation with a counsellor and parents, so even a short meeting can get straight to the point.')])}
+          ('Kami tidak bisa menambah 242 ribu guru BK atau membuka jutaan lapangan kerja. Yang bisa kami lakukan adalah memberi setiap siswa tempat untuk berhenti sejenak dan mengenal dirinya sebelum memilih.', 'We cannot add 242 thousand counsellors or create millions of jobs. What we can do is give every student a place to pause and get to know themselves before they choose.'),
+          ('Caranya sederhana: 30 soal berisi cerita sehari-hari, gratis, dan bisa dibuka dari HP. Hasilnya menjadi bahan obrolan pertama dengan guru BK dan orang tua, jadi pertemuan yang singkat pun bisa langsung ke intinya.', 'It is simple: 30 questions built on everyday stories, free, and open on any phone. The result starts the first conversation with a counsellor and parents, so even a short meeting can get straight to the point.')])}
         <figure class="st__pic" data-rise><img src="assets/art/canva/tentang-dermaga-senja.jpg" width="1344" height="758" alt="" aria-hidden="true" loading="lazy"></figure>
       </div>
       <p class="vision" data-rise data-en="{en_attr(visi.group(2))}">{A(visi.group(1))}</p>
-      {h('h3', 'Supaya jujur sejak awal, ini batas kami', 'To be honest from the start, here are our limits', ' class="visi__sub" data-rise')}
-      <div class="swap" role="table" aria-label="Dermaga Harapan bukan dan adalah" data-en-aria-label="What Dermaga Harapan is not and is">
+      {h('h3', 'Kami ingin jujur sejak awal: inilah batas kami', 'To be honest from the start, here are our limits', ' class="visi__sub" data-rise')}
+      <div class="swap" role="table" aria-label="Perbandingan: Dermaga Harapan bukan apa dan adalah apa" data-en-aria-label="What Dermaga Harapan is not and is">
         <div class="swap__head" role="row"><span role="columnheader" class="swap__no">{ic('x')}<span data-en="What Dermaga Harapan IS NOT">Dermaga Harapan BUKAN</span></span><span aria-hidden="true"></span><span role="columnheader" class="swap__yes">{ic('check')}<span data-en="What Dermaga Harapan IS">Dermaga Harapan ADALAH</span></span></div>
         {''.join(f'<div class="swap__row" role="row" data-rise><p role="cell" class="swap__no" data-en="{en_attr(r[1])}">{A(r[0])}</p><span class="swap__arrow" aria-hidden="true">→</span><p role="cell" class="swap__yes" data-en="{en_attr(r[3])}">{A(r[2])}</p></div>' for r in pos)}
       </div>
@@ -484,7 +484,7 @@ body = f'''<main id="top" class="about about--riset">
       <div class="split2 split2--top">
         <article class="gedsi" data-rise>
           <ul class="gedsi__ics" aria-hidden="true"><li>{ic('users')}<span data-en="Gender">Gender</span></li><li>{ic('access')}<span data-en="Disability">Disabilitas</span></li><li>{ic('globe')}<span>3T</span></li></ul>
-          {h('h3', 'Komitmen GEDSI sebagai Arah Pengembangan Jangka Panjang', 'Our Long-Term GEDSI Commitment')}{p(g1.group(1), g1.group(2))}{p(g2.group(1), g2.group(2))}
+          {h('h3', 'Komitmen Jangka Panjang untuk Kesetaraan dan Inklusi (GEDSI)', 'Our Long-Term GEDSI Commitment')}{p(g1.group(1), g1.group(2))}{p(g2.group(1), g2.group(2))}
         </article>
         <article class="privacy" id="data" data-rise>
           {h('h3', 'Prinsip Perlindungan Data Pribadi', 'Data Protection Principles')}
@@ -504,6 +504,6 @@ body = f'''<main id="top" class="about about--riset">
   </section>
 
 </main>'''
-page('riset.html', 'Riset dan Komitmen Dermaga Harapan: PISA 2025, Guru BK, inklusi, dan data', 'Dermaga Harapan research and commitments: PISA 2025, BK teachers, inclusion and data',
+page('riset.html', 'Riset dan Komitmen Dermaga Harapan: PISA 2025, guru BK, inklusi, dan data', 'Dermaga Harapan research and commitments: PISA 2025, BK teachers, inclusion and data',
      'Dari bekal belajar yang belum kuat, salah jurusan, sampai bonus demografi 2045: kenapa Dermaga Harapan hadir dan apa yang kami janjikan.',
-     body, '<script src="assets/app/cinema.js?v=135"></script>')
+     body, '<script src="assets/app/cinema.js?v=136"></script>')

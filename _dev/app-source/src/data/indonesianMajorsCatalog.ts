@@ -61,7 +61,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "category_en": "STEM",
     "subCluster": "MIPA (Matematika & Sains Alam)",
     "subCluster_en": "Natural Sciences & Mathematics",
-    "whatIsStudied": "Mempelajari struktur abstrak, logika murni, aljabar, kalkulus lanjutan, analisis riil, pemodelan matematis, dan teori komputasi untuk memecahkan problem teoritis maupun aplikatif.",
+    "whatIsStudied": "Mempelajari struktur abstrak, logika murni, aljabar, kalkulus lanjutan, analisis riil, pemodelan matematis, dan teori komputasi untuk memecahkan masalah teoretis maupun aplikatif.",
     "whatIsStudied_en": "Studies abstract structures, pure logic, algebra, advanced calculus, real analysis, mathematical modeling, and computational theory to solve theoretical and applied problems.",
     "topInstitutions": [
       "ITB (Bandung)",
@@ -110,7 +110,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     ],
     "thingsToExplore": "Pelajari bagaimana kalkulus dan aljabar linear mendasari arsitektur deep learning dan machine learning modern.",
     "thingsToExplore_en": "Explore how calculus and linear algebra form the mathematical backbone of modern deep learning and machine learning models.",
-    "whyUnique": "Pondasi mutlak dari segala bentuk sains kuantitatif dan rekayasa kecerdasan artifisial modern.",
+    "whyUnique": "Fondasi utama dari segala bentuk sains kuantitatif dan rekayasa kecerdasan artifisial modern.",
     "whyUnique_en": "The absolute bedrock of quantitative science and modern artificial intelligence engineering.",
     "disciplineCluster": "Ilmu Alam, Matematika, dan Statistik",
     "disciplineCluster_en": "Natural Sciences, Mathematics & Statistics"
@@ -170,7 +170,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
       "Scientific experimental design",
       "Probabilistic data interpretation"
     ],
-    "thingsToExplore": "Coba analisis dataset terbuka (misal data publik BPS atau Kaggle) menggunakan software statistika (R atau Python).",
+    "thingsToExplore": "Coba analisis dataset terbuka (misalnya data publik BPS atau Kaggle) menggunakan software statistika (R atau Python).",
     "thingsToExplore_en": "Experiment analyzing open datasets (e.g. Kaggle or public census) using statistical languages like R or Python.",
     "whyUnique": "Mengubah kebisingan (noise) data mentah menjadi wawasan objektif berbasis bukti probabilitas.",
     "whyUnique_en": "Transforms raw chaotic data noise into objective probability-grounded insights.",
@@ -659,7 +659,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "category_en": "STEM",
     "subCluster": "Kedokteran & Kesehatan",
     "subCluster_en": "Medicine & Health Sciences",
-    "whatIsStudied": "Mempelajari anatomi manusia, fisiologi tubuh, patologi penyakit, farmakologi medis, diagnosis klinis, teknik bedah dasar, etika profesi kedokteran, dan pelayanan pasien melalui tahap pre-klinik dan rotasi klinik (koas).",
+    "whatIsStudied": "Mempelajari anatomi manusia, fisiologi tubuh, patologi penyakit, farmakologi medis, diagnosis klinis, teknik bedah dasar, etika profesi kedokteran, dan pelayanan pasien melalui tahap praklinik dan rotasi klinik (koas).",
     "whatIsStudied_en": "Studies human anatomy, physiology, pathology, clinical pharmacology, diagnostics, medical ethics, and comprehensive patient care through preclinical and clinical hospital clerkship.",
     "topInstitutions": [
       "UI (Jakarta/Depok)",
@@ -823,7 +823,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
       "One Health Epidemiologist"
     ],
     "keyCompetenciesDeveloped": [
-      "Diagnosis klinis non-verbal pada hewan",
+      "Diagnosis klinis nonverbal pada hewan",
       "Bedah veteriner komparatif",
       "Pengendalian epidemi penyakit zoonotik"
     ],
@@ -1088,7 +1088,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "category_en": "STEM",
     "subCluster": "Kedokteran & Kesehatan",
     "subCluster_en": "Medicine & Health Sciences",
-    "whatIsStudied": "Mempelajari hubungan antara faktor lingkungan (kualitas air minum, polusi udara, limbah B3, vektor nyamuk/vektor penyakit) dengan penyebaran penyakit menular maupun non-menular pada masyarakat.",
+    "whatIsStudied": "Mempelajari hubungan antara faktor lingkungan (kualitas air minum, polusi udara, limbah B3, vektor nyamuk/vektor penyakit) dengan penyebaran penyakit menular maupun nonmenular pada masyarakat.",
     "whatIsStudied_en": "Studies environmental vectors, drinking water safety, airborne toxics, hazardous waste, and epidemiological prevention of communicable and chronic diseases.",
     "topInstitutions": [
       "UI (Depok)",
@@ -1132,7 +1132,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
       "Infectious medical waste management",
       "Endemic vector-borne disease control"
     ],
-    "thingsToExplore": "Kaji baku mutu air minum kemasan vs air tanah di pemukiman padat perkotaan.",
+    "thingsToExplore": "Kaji baku mutu air minum kemasan dibandingkan dengan air tanah di permukiman padat perkotaan.",
     "thingsToExplore_en": "Compare microbiological water quality parameters between urban groundwater and bottled spring water.",
     "whyUnique": "Mencegah penyakit sebelum masuk ke tubuh manusia melalui intervensi kebersihan habitat lingkungan hidup.",
     "whyUnique_en": "Stops diseases before they enter the human body by engineering clean, pathogen-free environments.",
@@ -1354,7 +1354,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "careerOpportunities": [
       "Structural / Bridge Engineer",
       "Project Manager BUMN Konstruksi (Wika, PP, Adhi Karya)",
-      "Geotechnical Engineer Pondasi Dalam",
+      "Geotechnical Engineer Fondasi Dalam",
       "Highway & Transportation Planner"
     ],
     "careerOpportunities_en": [
@@ -1612,7 +1612,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     ],
     "thingsToExplore": "Buat peta interaktif menggunakan aplikasi open-source QGIS dan dataset batas wilayah dari Ina-Geoportal.",
     "thingsToExplore_en": "Create an interactive thematic web map utilizing open-source QGIS and open data from Ina-Geoportal.",
-    "whyUnique": "Mengukur dan memetakan setiap jengkal permukaan bumi dan dasar samudera dengan presisi milimeter.",
+    "whyUnique": "Mengukur dan memetakan setiap jengkal permukaan bumi dan dasar samudra dengan presisi milimeter.",
     "whyUnique_en": "Measures and maps the contours of the Earth and ocean abyss down to millimeter precision.",
     "disciplineCluster": "Lingkungan, Geografi, dan Ilmu Kebumian",
     "disciplineCluster_en": "Environment, Geography & Earth Sciences"
@@ -1625,7 +1625,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "category_en": "STEM",
     "subCluster": "Teknik Rekayasa",
     "subCluster_en": "Engineering & Applied Technology",
-    "whatIsStudied": "Mempelajari aplikasi ilmu geologi untuk rekayasa teknis: kestabilan lereng tambang, eksplorasi minyak bumi/gas/mineral/batu bara, geoteknik pondasi bendungan/terowongan, dan mitigasi gerakan tanah (longsor).",
+    "whatIsStudied": "Mempelajari aplikasi ilmu geologi untuk rekayasa teknis: kestabilan lereng tambang, eksplorasi minyak bumi/gas/mineral/batu bara, geoteknik fondasi bendungan/terowongan, dan mitigasi gerakan tanah (longsor).",
     "whatIsStudied_en": "Applies geological science to engineering challenges: mining pit slope stability, hydrocarbons & mineral exploration, tunnel & dam foundation geotechnics, and landslide hazard mitigation.",
     "topInstitutions": [
       "ITB (Bandung)",
@@ -1909,7 +1909,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
       "Parametric 3D CAD design",
       "Vibration predictive machine maintenance"
     ],
-    "thingsToExplore": "Pelajari prinsip konversi energi termal motor bakar internal (ICE) vs motor listrik (EV drivetrain).",
+    "thingsToExplore": "Pelajari prinsip konversi energi termal motor bakar internal (ICE) dibandingkan dengan motor listrik (EV drivetrain).",
     "thingsToExplore_en": "Compare thermal efficiency and energy transmission between internal combustion engines and EV drivetrains.",
     "whyUnique": "Induk dari segala mekanisasi pergerakan: dari baut terkecil hingga turbin pesawat jet dan mobil balap.",
     "whyUnique_en": "The mother of all mechanical motion: from micro-gears to jet engine turbines and high-speed vehicles.",
@@ -1962,7 +1962,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "keyCompetenciesDeveloped": [
       "Kalkulasi hidrostatik & stabilitas kapal bocor (Maxsurf)",
       "Desain kurva hambatan air lambung kapal",
-      "Supervisi fabrikasi plat baja galangan kapal"
+      "Supervisi fabrikasi pelat baja galangan kapal"
     ],
     "keyCompetenciesDeveloped_en": [
       "Hydrostatic & damage stability calculations",
@@ -2378,7 +2378,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
       "Production Decline Curve Analysis (DCA)",
       "Multiphase wellbore fluid hydraulics modeling"
     ],
-    "thingsToExplore": "Pelajari teknologi Carbon Capture and Storage (CCS) di mana sumur migas tua dimanfaatkan untuk menyimpan gas CO2.",
+    "thingsToExplore": "Pelajari teknologi Carbon Capture and Storage (CCS), yaitu pemanfaatan sumur migas tua untuk menyimpan gas CO2.",
     "thingsToExplore_en": "Examine Carbon Capture & Storage (CCS) initiatives repurposing depleted oil reservoirs for subterranean CO2 sequestration.",
     "whyUnique": "Mengalirkan hidrokarbon dari ribuan meter di bawah laut dan mengawal transisi teknologi penyimpanan karbon bumi.",
     "whyUnique_en": "Unlocks hydrocarbons miles beneath oceanic beds while pioneering subterranean carbon storage frontiers.",
@@ -2606,7 +2606,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "keyCompetenciesDeveloped": [
       "Otomatisasi infrastruktur berbasis kode (Terraform / Ansible)",
       "Manajemen cluster kontainer (Docker & Kubernetes)",
-      "Konfigurasi firewall & pertahanan siber multi-tier"
+      "Konfigurasi firewall & pertahanan siber berlapis"
     ],
     "keyCompetenciesDeveloped_en": [
       "Infrastructure as Code (Terraform/Ansible)",
@@ -2615,7 +2615,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     ],
     "thingsToExplore": "Jalankan server Linux sederhana di cloud dan amankan menggunakan public key authentication.",
     "thingsToExplore_en": "Deploy and harden a virtual Linux cloud instance using SSH keypair authentication.",
-    "whyUnique": "Pondasi operasional yang memastikan seluruh layanan internet, aplikasi, dan perbankan digital berjalan tanpa henti.",
+    "whyUnique": "Fondasi operasional yang memastikan seluruh layanan internet, aplikasi, dan perbankan digital berjalan tanpa henti.",
     "whyUnique_en": "The operational bedrock ensuring planetary internet services and banking APIs run with zero downtime.",
     "disciplineCluster": "Komputer dan Teknologi Informasi",
     "disciplineCluster_en": "Computer Science & Information Technology"
@@ -2748,7 +2748,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "category_en": "STEM",
     "subCluster": "Arsitektur & Perencanaan",
     "subCluster_en": "Architecture & Spatial Planning",
-    "whatIsStudied": "Mempelajari perancangan ruang fisik dan estetika bangunan: teori desain arsitektural, tektonika material, pencahayaan alami, sirkulasi ruang, sejarah arsitektur vernakular & modern, serta permodelan 3D dan Building Information Modeling (BIM).",
+    "whatIsStudied": "Mempelajari perancangan ruang fisik dan estetika bangunan: teori desain arsitektural, tektonika material, pencahayaan alami, sirkulasi ruang, sejarah arsitektur vernakular & modern, serta pemodelan 3D dan Building Information Modeling (BIM).",
     "whatIsStudied_en": "Studies physical spatial design and built aesthetics: architectural design theory, material tectonics, daylighting, spatial circulation, vernacular and contemporary history, and 3D Building Information Modeling (BIM).",
     "topInstitutions": [
       "ITB (Bandung)",
@@ -3463,7 +3463,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "category_en": "STEM",
     "subCluster": "Pertanian & Hayati",
     "subCluster_en": "Agriculture & Bio-Resources",
-    "whatIsStudied": "Mempelajari dinamika fisik samudera (arus, gelombang, pasang surut), kimia perairan laut, keanekaragaman hayati terumbu karang & padang lamun, sedimentasi pantai, pemodelan perubahan garis pantai, serta bioprospeksi senyawa bioaktif laut.",
+    "whatIsStudied": "Mempelajari dinamika fisik samudra (arus, gelombang, pasang surut), kimia perairan laut, keanekaragaman hayati terumbu karang & padang lamun, sedimentasi pantai, pemodelan perubahan garis pantai, serta bioprospeksi senyawa bioaktif laut.",
     "whatIsStudied_en": "Studies physical ocean dynamics (currents, waves, tides), chemical oceanography, coral reef & seagrass biodiversity, coastal sediment modeling, and marine bio-prospecting.",
     "topInstitutions": [
       "Undip (Semarang)",
@@ -3508,7 +3508,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
       "Reef Check underwater coral reef health transect survey",
       "CTD rosette physical-chemical oceanographic data analysis"
     ],
-    "thingsToExplore": "Pelajari fenomena Arlindo (Arus Lintas Indonesia) yang mengalirkan massa air laut raksasa dari Samudera Pasifik ke Samudera Hindia.",
+    "thingsToExplore": "Pelajari fenomena Arlindo (Arus Lintas Indonesia) yang mengalirkan massa air laut raksasa dari Samudra Pasifik ke Samudra Hindia.",
     "thingsToExplore_en": "Investigate the Indonesian Throughflow (ITF), the planetary conveyor transferring ocean heat between the Pacific and Indian oceans.",
     "whyUnique": "Mengeksplorasi bentang samudera khatulistiwa yang menjadi pusat keanekaragaman hayati terumbu karang dunia (Coral Triangle).",
     "whyUnique_en": "Explores the aquatic heart of the planetary Coral Triangle housing the highest marine biodiversity on Earth.",
@@ -4684,7 +4684,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     ],
     "keyCompetenciesDeveloped": [
       "Implementasi Sistem Informasi Kearsipan Dinamis Terintegrasi (SRIKANDI)",
-      "Preservasi format arsip digital bebas kadaluarsa (PDF/A, TIFF)",
+      "Preservasi format arsip digital bebas kedaluwarsa (PDF/A, TIFF)",
       "Audit kepatuhan jadwal retensi arsip korporasi"
     ],
     "keyCompetenciesDeveloped_en": [
@@ -4694,7 +4694,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     ],
     "thingsToExplore": "Pelajari bagaimana naskah asli Proklamasi Kemerdekaan RI dipreservasi secara saintifik agar tidak rusak dimakan usia.",
     "thingsToExplore_en": "Examine how the physical and digital original parchment of the Indonesian Proclamation of Independence is preserved.",
-    "whyUnique": "Menjamin memori kolektif bangsa dan akuntabilitas hukum korporasi tersimpan abadi dan otentik tanpa bisa dimanipulasi.",
+    "whyUnique": "Menjamin memori kolektif bangsa dan akuntabilitas hukum korporasi tersimpan abadi dan autentik tanpa bisa dimanipulasi.",
     "whyUnique_en": "Guarantees the authentic, unalterable preservation of national memories and institutional legal accountability.",
     "disciplineCluster": "Ilmu Sosial, Politik, dan Kebijakan Publik",
     "disciplineCluster_en": "Social Sciences, Politics & Public Policy"
@@ -4826,7 +4826,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "category_en": "Social & Humanities",
     "subCluster": "Komunikasi & Media",
     "subCluster_en": "Communication & Media",
-    "whatIsStudied": "Mempelajari produksi program televisi siaran langsung, penyutradaraan film dokumenter & fiksi, sinematografi kamera, tata artistik, penyuntingan video non-linear, manajemen produksi penyiaran, dan kritik sinema.",
+    "whatIsStudied": "Mempelajari produksi program televisi siaran langsung, penyutradaraan film dokumenter & fiksi, sinematografi kamera, tata artistik, penyuntingan video nonlinear, manajemen produksi penyiaran, dan kritik sinema.",
     "whatIsStudied_en": "Studies live broadcast studio television, documentary and narrative directing, cinematic lighting, production design, non-linear video editing, and critical cinema studies.",
     "topInstitutions": [
       "Unpad (Sumedang)",
@@ -4861,7 +4861,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
       "Post-Production Video Editor"
     ],
     "keyCompetenciesDeveloped": [
-      "Penyusunan rundown dan blocking studio multi-kamera",
+      "Penyusunan rundown dan blocking studio multikamera",
       "Penyutradaraan aktor dan perancangan storyboard visual film",
       "Koreksi warna sinematik (Color Grading di DaVinci Resolve)"
     ],
@@ -5161,7 +5161,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "careerOpportunities": [
       "Peneliti Sejarah Peradaban Islam Nusantara",
       "Kurator Museum Sejarah Islam & Manuskrip Kuno",
-      "Analis Kebijakan Hubungan Antar-Agama Kementerian Agama",
+      "Analis Kebijakan Hubungan Antaragama Kementerian Agama",
       "Pemandu Wisata Sejarah & Ziarah Budaya"
     ],
     "careerOpportunities_en": [
@@ -5552,7 +5552,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "category_en": "Social & Humanities",
     "subCluster": "Ekonomi & Bisnis",
     "subCluster_en": "Economics & Business",
-    "whatIsStudied": "Mempelajari prinsip fiqih muamalah ekonomi syariah: pelarangan riba, gharar, dan maysir, perbankan syariah (akad mudharabah, musyarakah, murabahah), pasar modal syariah & sukuk negara, tata kelola wakaf produktif & zakat terpadu.",
+    "whatIsStudied": "Mempelajari prinsip fikih muamalah ekonomi syariah: pelarangan riba, gharar, dan maysir, perbankan syariah (akad mudharabah, musyarakah, murabahah), pasar modal syariah & sukuk negara, tata kelola wakaf produktif & zakat terpadu.",
     "whatIsStudied_en": "Studies Islamic commercial jurisprudence (Fiqh Muamalah): prohibition of usury and speculative ambiguity, Islamic banking contracts (Murabaha, Mudaraba), sovereign Sukuk bonds, and productive Waqf governance.",
     "topInstitutions": [
       "UI (Depok)",
@@ -5709,7 +5709,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "keyCompetenciesDeveloped": [
       "Penyusunan strategi masuk pasar asing (foreign market entry mode)",
       "Mitigasi risiko fluktuasi kurs mata uang asing pada transaksi ekspor",
-      "Navigasi regulasi kepatuhan tarif dan non-tarif perdagangan internasional"
+      "Navigasi regulasi kepatuhan tarif dan nontarif perdagangan internasional"
     ],
     "keyCompetenciesDeveloped_en": [
       "Foreign market entry strategy formulation (JV, M&A, Greenfield)",
@@ -5949,7 +5949,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     ],
     "keyCompetenciesDeveloped": [
       "Administrasi dan skoring tes psikologi standar (WAIS, DISC, MBTI)",
-      "Wawancara klinis berbasis empati dan observasi perilaku non-verbal",
+      "Wawancara klinis berbasis empati dan observasi perilaku nonverbal",
       "Desain intervensi kesehatan mental dan psikoedukasi kelompok"
     ],
     "keyCompetenciesDeveloped_en": [
@@ -6075,7 +6075,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
       "Disability rights legal and social advocacy mediation",
       "Grassroots self-help community organizing facilitation"
     ],
-    "thingsToExplore": "Ikuti kegiatan kerelawanan di panti asuhan atau panti werdha dan dengarkan kisah perjalanan hidup para penghuninya.",
+    "thingsToExplore": "Ikuti kegiatan kesukarelawanan di panti asuhan atau panti werdha dan dengarkan kisah perjalanan hidup para penghuninya.",
     "thingsToExplore_en": "Volunteer at a community shelter and listen empathetically to the life narratives of residents.",
     "whyUnique": "Menjadi tangan pengasih yang merengkuh kaum yang paling terlupakan dan memperjuangkan martabat kemanusiaan mereka.",
     "whyUnique_en": "Champions the dignity, rights, and healing of the most vulnerable and marginalized souls in society.",
@@ -6113,7 +6113,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
       "peacebuilding"
     ],
     "careerOpportunities": [
-      "Fasilitator Dialog Antar-Iman & Perdamaian (Interfaith Specialist)",
+      "Fasilitator Dialog Antariman & Perdamaian (Interfaith Specialist)",
       "Konsultan Kerukunan Beragama di Kementerian Agama",
       "Peneliti Agama dan Resolusi Konflik di NGO Internasional",
       "Pendidik Nilai Etika & Moralitas Universal"
@@ -6126,7 +6126,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     ],
     "keyCompetenciesDeveloped": [
       "Penerapan metodologi fenomenologi dalam mengkaji ritual keagamaan",
-      "Fasilitasi mediasi toleransi dan rekonsiliasi antar-umat beragama",
+      "Fasilitasi mediasi toleransi dan rekonsiliasi antarumat beragama",
       "Analisis komparatif teks suci tentang nilai keadilan sosial"
     ],
     "keyCompetenciesDeveloped_en": [
@@ -6136,7 +6136,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     ],
     "thingsToExplore": "Kunjungi rumah ibadah agama lain di kotamu dan bincangkan nilai-nilai cinta kasih universal yang mereka yakini.",
     "thingsToExplore_en": "Engage in dialogue at an interfaith community forum exploring shared universal values of compassion.",
-    "whyUnique": "Membangun jembatan persaudaraan dan toleransi antar-umat beragama demi terciptanya perdamaian dunia.",
+    "whyUnique": "Membangun jembatan persaudaraan dan toleransi antarumat beragama demi terciptanya perdamaian dunia.",
     "whyUnique_en": "Builds sacred bridges of interfaith brotherhood and enduring peace across diverse religious convictions.",
     "disciplineCluster": "Ilmu Sosial, Politik, dan Kebijakan Publik",
     "disciplineCluster_en": "Social Sciences, Politics & Public Policy"
@@ -6302,7 +6302,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     ],
     "keyCompetenciesDeveloped": [
       "Optimasi tingkat hunian dan RevPAR (Revenue Per Available Room)",
-      "Standarisasi layanan bintang lima dan audit kepuasan tamu",
+      "Standardisasi layanan bintang lima dan audit kepuasan tamu",
       "Manajemen operasional perjamuan jamuan kenegaraan (banquet)"
     ],
     "keyCompetenciesDeveloped_en": [
@@ -6444,7 +6444,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "category_en": "Education & Arts",
     "subCluster": "Pendidikan & Keguruan",
     "subCluster_en": "Education & Pedagogy",
-    "whatIsStudied": "Mempelajari konseling individual dan kelompok, asesmen bakat minat siswa (Need Assessment), penanganan perundungan (anti-bullying), konseling karir masa depan, dan psikologi konseling krisis remaja.",
+    "whatIsStudied": "Mempelajari konseling individual dan kelompok, asesmen bakat minat siswa (Need Assessment), penanganan perundungan (anti-bullying), konseling karier masa depan, dan psikologi konseling krisis remaja.",
     "whatIsStudied_en": "Studies individual and group counseling, student career aptitude needs assessment, anti-bullying mitigation, adolescent crisis counseling, and preventive mental well-being in schools.",
     "topInstitutions": [
       "UPI (Bandung)",
@@ -6469,9 +6469,9 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     ],
     "careerOpportunities": [
       "Guru Bimbingan Konseling (BK) Sekolah Menengah",
-      "Konselor Karir & Penjurusan Remaja",
+      "Konselor Karier & Penjurusan Remaja",
       "Konselor Kesehatan Mental Anak dan Remaja",
-      "Fasilitator Program Anti-Perundungan Sekolah"
+      "Fasilitator Program Antiperundungan Sekolah"
     ],
     "careerOpportunities_en": [
       "School Guidance Counselor",
@@ -6481,7 +6481,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     ],
     "keyCompetenciesDeveloped": [
       "Wawancara konseling terapeutik empatik (Active Listening)",
-      "Pemberian asesmen pemetaan gaya belajar dan arah karir siswa",
+      "Pemberian asesmen pemetaan gaya belajar dan arah karier siswa",
       "Mediasi restoratif penanganan konflik dan perundungan antarsiswa"
     ],
     "keyCompetenciesDeveloped_en": [
@@ -6670,7 +6670,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     ],
     "thingsToExplore": "Buat permainan matematika sederhana menggunakan kartu angka bergambar untuk mengajarkan perkalian kepada anak usia SD.",
     "thingsToExplore_en": "Design an engaging card game that makes multiplication concepts intuitive and delightful for third graders.",
-    "whyUnique": "Peletak pondasi pertama kecerdasan, karakter, dan kecintaan belajar pada masa keemasan tumbuh kembang anak.",
+    "whyUnique": "Peletak fondasi pertama kecerdasan, karakter, dan kecintaan belajar pada masa keemasan tumbuh kembang anak.",
     "whyUnique_en": "Lays the foundational bricks of literacy, curiosity, and moral character in the formative golden years of life.",
     "disciplineCluster": "Pendidikan dan Keguruan",
     "disciplineCluster_en": "Education & Teacher Training"
@@ -6869,7 +6869,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "category_en": "Education & Arts",
     "subCluster": "Pendidikan & Keguruan",
     "subCluster_en": "Education & Pedagogy",
-    "whatIsStudied": "Mempelajari nilai-nilai luhur falsafah Pancasila, konstitusi UUD 1945, hukum dan hak asasi manusia, pendidikan karakter anti-korupsi, kebinekaan multikulturalisme, dan pembentukan warga negara yang cerdas dan bertanggung jawab (civic virtue).",
+    "whatIsStudied": "Mempelajari nilai-nilai luhur falsafah Pancasila, konstitusi UUD 1945, hukum dan hak asasi manusia, pendidikan karakter antikorupsi, kebinekaan multikulturalisme, dan pembentukan warga negara yang cerdas dan bertanggung jawab (civic virtue).",
     "whatIsStudied_en": "Studies the philosophical tenets of Pancasila, the 1945 Constitution, human rights jurisprudence, anti-corruption character education, multicultural pluralism, and cultivating civic virtue in youth.",
     "topInstitutions": [
       "UPI (Bandung)",
@@ -7107,7 +7107,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "category_en": "Education & Arts",
     "subCluster": "Pendidikan & Keguruan",
     "subCluster_en": "Education & Pedagogy",
-    "whatIsStudied": "Mempelajari pedagogi pengajaran Al-Qur'an dan Hadis dengan metode tartil, akhlak terpuji (akhlak mulia), fiqih ibadah praktis, penanaman moderasi beragama, dan strategi pengajaran nilai-nilai Islam rahmatan lil 'alamin di sekolah umum.",
+    "whatIsStudied": "Mempelajari pedagogi pengajaran Al-Qur'an dan Hadis dengan metode tartil, akhlak terpuji (akhlak mulia), fikih ibadah praktis, penanaman moderasi beragama, dan strategi pengajaran nilai-nilai Islam rahmatan lil 'alamin di sekolah umum.",
     "whatIsStudied_en": "Studies Quranic pedagogy, ethical character building (Akhlaq), practical worship jurisprudence, religious moderation, and infusing inclusive Islamic values in mainstream schools.",
     "topInstitutions": [
       "UIN Sunan Kalijaga (Yogyakarta)",
@@ -7143,7 +7143,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     ],
     "keyCompetenciesDeveloped": [
       "Metode cepat belajar membaca Al-Qur'an secara tartil dan menyenangkan",
-      "Desain pembiasaan ibadah praktis (shalat berjamaah dan sedekah sukarela)",
+      "Desain pembiasaan ibadah praktis (salat berjamaah dan sedekah sukarela)",
       "Penanaman wawasan moderasi beragama menangkal radikalisme remaja"
     ],
     "keyCompetenciesDeveloped_en": [
@@ -7151,7 +7151,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
       "Experiential daily worship and voluntary charity habits cultivation",
       "Religious moderation curricular frameworks preventing youth extremism"
     ],
-    "thingsToExplore": "Rancang kegiatan pesantren kilat Ramadhan yang menyenangkan dan memotivasi siswa untuk gemar berbagi dengan anak yatim.",
+    "thingsToExplore": "Rancang kegiatan pesantren kilat Ramadan yang menyenangkan dan memotivasi siswa untuk gemar berbagi dengan anak yatim.",
     "thingsToExplore_en": "Design an inspiring youth Ramadan retreat blending reflective spiritual journaling with community soup-kitchen service.",
     "whyUnique": "Membimbing generasi muda menjadi pribadi beriman kokoh, berakhlak mulia, dan menebarkan kedamaian bagi seluruh alam.",
     "whyUnique_en": "Nurtures youth with deep spiritual integrity, noble moral character, and universal kindness toward all creation.",
@@ -7495,7 +7495,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
       "Integrated Science Curriculum Specialist"
     ],
     "keyCompetenciesDeveloped": [
-      "Penyusunan proyek sains interdisipliner (misal membuat filter air sederhana dari pasir dan arang)",
+      "Penyusunan proyek sains interdisipliner (misalnya membuat filter air sederhana dari pasir dan arang)",
       "Pengembangan soal penalaran sains kontekstual berstandar PISA",
       "Fasilitasi pameran karya sains (science fair) siswa"
     ],
@@ -7563,7 +7563,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
       "Bebras computational thinking challenge curriculum integration",
       "Arduino educational robotics assembly coaching fostering mechanical logic"
     ],
-    "thingsToExplore": "Ajak siswa membuat game animasi sederhana di Scratch di mana sebuah karakter kucing menghindari rintangan.",
+    "thingsToExplore": "Ajak siswa membuat game animasi sederhana di Scratch tentang seekor kucing yang menghindari rintangan.",
     "thingsToExplore_en": "Guide students to code a fun interactive maze game on Scratch, introducing conditional logic seamlessly.",
     "whyUnique": "Mempersiapkan generasi masa depan yang bukan sekadar menjadi konsumen teknologi, melainkan pencipta teknologi cerdas.",
     "whyUnique_en": "Prepares young minds to graduate from passive tech consumers into empowered, ethical creators of technology.",
@@ -7674,7 +7674,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
       "School Performing Arts Director"
     ],
     "keyCompetenciesDeveloped": [
-      "Pelatihan harmonisasi vokal paduan suara siswa multi-suara (SATB)",
+      "Pelatihan harmonisasi vokal paduan suara siswa multisuara (SATB)",
       "Pengajaran instrumen musik tradisional gamelan dan angklung secara kolaboratif",
       "Penyusunan gerak tari bertema cerita rakyat nusantara"
     ],
@@ -7783,7 +7783,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     ],
     "careerOpportunities": [
       "Guru Produktif SMK Jurusan Teknik Otomotif / Kendaraan Ringan",
-      "Kepala Bengkel Praktek Kejuruan Sekolah",
+      "Kepala Bengkel Praktik Kejuruan Sekolah",
       "Instruktur Balai Latihan Kerja (BLK) Pemerintah",
       "Technical Trainer di Agen Tunggal Pemegang Merek (ATPM)"
     ],
@@ -8056,7 +8056,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "category_en": "Education & Arts",
     "subCluster": "Seni & Desain",
     "subCluster_en": "Art & Design",
-    "whatIsStudied": "Mempelajari tipografi huruf, perancangan identitas visual merek (branding identity), desain antarmuka digital (UI/UX), ilustrasi digital, desain kemasan produk (packaging), motion graphics, dan periklanan kreatif.",
+    "whatIsStudied": "Mempelajari tipografi, perancangan identitas visual merek (branding identity), desain antarmuka digital (UI/UX), ilustrasi digital, desain kemasan produk (packaging), motion graphics, dan periklanan kreatif.",
     "whatIsStudied_en": "Studies typography, corporate brand identity, UI/UX interaction design, digital illustration, consumer packaging design, motion graphic design, and integrated visual advertising.",
     "topInstitutions": [
       "ITB (Bandung) (FSRD ITB)",
@@ -8176,7 +8176,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "category_en": "Education & Arts",
     "subCluster": "Seni & Desain",
     "subCluster_en": "Art & Design",
-    "whatIsStudied": "Mempelajari perancangan produk industri fisik: ergonomi fisik manusia, sains material plastik/logam/kayu, sketsa konsep ide (product sketching), permodelan 3D CAD, rapid prototyping 3D printing, dan desain kemudahan manufaktur (DFM).",
+    "whatIsStudied": "Mempelajari perancangan produk industri fisik: ergonomi fisik manusia, sains material plastik/logam/kayu, sketsa konsep ide (product sketching), pemodelan 3D CAD, rapid prototyping 3D printing, dan desain kemudahan manufaktur (DFM).",
     "whatIsStudied_en": "Studies industrial product design: physical human ergonomics, materials selection (plastics, composites, metals), concept sketching, 3D CAD modeling, rapid 3D printing, and design for manufacturing (DFM).",
     "topInstitutions": [
       "ITB (Bandung)",
@@ -8212,7 +8212,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     ],
     "keyCompetenciesDeveloped": [
       "Sketsa konsep ide produk cepat dengan perspektif akurat",
-      "Permodelan permukaan 3D presisi (Rhino / SolidWorks)",
+      "Pemodelan permukaan 3D presisi (Rhino / SolidWorks)",
       "Pembuatan purwarupa fisik fungsional menggunakan 3D printer dan mesin CNC"
     ],
     "keyCompetenciesDeveloped_en": [
@@ -8256,7 +8256,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
       "cultural_festivals"
     ],
     "careerOpportunities": [
-      "Kurator Pameran Seni Rupa & Bienalle",
+      "Kurator Pameran Seni Rupa & Bienale",
       "Direktur Galeri Seni & Museum Seni Kontemporer",
       "Art Consultant / Penasihat Koleksi Seni Perorangan & Korporasi",
       "Manajer Festival Seni Budaya Internasional"
@@ -8329,7 +8329,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "keyCompetenciesDeveloped": [
       "Penyusunan skenario film format standar industri Hollywood (Final Draft)",
       "Animasi gerak karakter 3D berbasis prinsip 12 prinsip animasi",
-      "Compositing efek visual realistis multi-layer di Nuke / After Effects"
+      "Compositing efek visual realistis berlapis di Nuke / After Effects"
     ],
     "keyCompetenciesDeveloped_en": [
       "Industry-standard screenplay structuring (Final Draft format)",
@@ -8585,7 +8585,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "category_en": "Applied Vocational",
     "subCluster": "Bisnis & Administrasi Terapan",
     "subCluster_en": "Applied Business & Administration",
-    "whatIsStudied": "Mempelajari tata kelola administrasi eksekutif level C-Suite, korespondensi bisnis dwibahasa, manajemen jadwal rapat dewan direksi, protokol protokoler kenegaraan, dan otomatisasi aplikasi perkantoran berbasis cloud.",
+    "whatIsStudied": "Mempelajari tata kelola administrasi eksekutif level C-Suite, korespondensi bisnis dwibahasa, manajemen jadwal rapat dewan direksi, aturan protokoler kenegaraan, dan otomatisasi aplikasi perkantoran berbasis cloud.",
     "whatIsStudied_en": "Studies C-Suite executive administrative workflows, bilingual corporate correspondence, board meeting scheduling, diplomatic state protocol, and cloud enterprise office automation.",
     "topInstitutions": [
       "Politeknik Negeri Jakarta (PNJ)",
@@ -8621,7 +8621,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     ],
     "keyCompetenciesDeveloped": [
       "Penyusunan risalah rapat dewan direksi (Minutes of Meeting) formal berstandar hukum",
-      "Manajemen kalender eksekutif dan perjalanan bisnis internasional multi-zona waktu",
+      "Manajemen kalender eksekutif dan perjalanan bisnis internasional multizona waktu",
       "Pengelolaan sistem kearsipan digital perkantoran tanpa kertas (paperless office)"
     ],
     "keyCompetenciesDeveloped_en": [
@@ -8701,7 +8701,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "category_en": "Applied Vocational",
     "subCluster": "Keuangan & Asuransi Terapan",
     "subCluster_en": "Applied Finance & Insurance",
-    "whatIsStudied": "Mempelajari operasional perbankan harian: customer service excellence, transaksi teller & kliring BI-FAST, pemrosesan aplikasi kredit mikro/ritel, kepatuhan anti-pencucian uang (APU-PPT / AML), dan treasury back-office.",
+    "whatIsStudied": "Mempelajari operasional perbankan harian: customer service excellence, transaksi teller & kliring BI-FAST, pemrosesan aplikasi kredit mikro/ritel, kepatuhan antipencucian uang (APU-PPT / AML), dan treasury back-office.",
     "whatIsStudied_en": "Studies frontline banking operations: customer service excellence, BI-FAST clearing transactions, retail credit loan processing, Anti-Money Laundering (AML) compliance, and treasury operations.",
     "topInstitutions": [
       "Politeknik Negeri Bandung (Polban)",
@@ -8736,7 +8736,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
       "SME Credit Processing Underwriter"
     ],
     "keyCompetenciesDeveloped": [
-      "Pengoperasian core banking system untuk transaksi multi-valas",
+      "Pengoperasian core banking system untuk transaksi multivalas",
       "Analisis kelayakan debitur pembiayaan mikro dan survei lapangan usaha",
       "Penerapan prinsip Know Your Customer (KYC) dan pelaporan transaksi mencurigakan (PPATK)"
     ],
@@ -8877,7 +8877,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "category_en": "Applied Vocational",
     "subCluster": "Kesehatan Terapan (Vokasi)",
     "subCluster_en": "Applied Healthcare Sciences",
-    "whatIsStudied": "Mempelajari terapi modalitas fisik (elektroterapi, US terapi, traksi tulang), terapi latihan manual mobilitas sendi (manual therapy), rehabilitasi pasca-stroke, fisioterapi cedera olahraga atlet, dan pemulihan gerak fungsional lansia.",
+    "whatIsStudied": "Mempelajari terapi modalitas fisik (elektroterapi, US terapi, traksi tulang), terapi latihan manual mobilitas sendi (manual therapy), rehabilitasi pascastroke, fisioterapi cedera olahraga atlet, dan pemulihan gerak fungsional lansia.",
     "whatIsStudied_en": "Studies physical therapeutic modalities (electrotherapy, ultrasound therapy), manual joint mobilization, post-stroke neuro-rehabilitation, athletic sports injury rehab, and geriatric functional mobility.",
     "topInstitutions": [
       "Universitas Indonesia (Vokasi UI)",
@@ -8913,7 +8913,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "keyCompetenciesDeveloped": [
       "Pemeriksaan lingkup gerak sendi (Goniometri) dan tes kekuatan otot (MMT)",
       "Penerapan teknik mobilisasi sendi manual untuk mengurangi nyeri kronis",
-      "Perancangan program latihan fungsional berjalan bagi pasien pasca-operasi sendi"
+      "Perancangan program latihan fungsional berjalan bagi pasien pascaoperasi sendi"
     ],
     "keyCompetenciesDeveloped_en": [
       "Goniometric joint range-of-motion and manual muscle testing (MMT)",
@@ -8935,7 +8935,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "category_en": "Applied Vocational",
     "subCluster": "Kesehatan Terapan (Vokasi)",
     "subCluster_en": "Applied Healthcare Sciences",
-    "whatIsStudied": "Mempelajari terapi aktivitas fungsional: sensori integrasi anak autisme & ADHD, adaptasi alat bantu makan/mandi bagi pasien pasca-stroke, modifikasi lingkungan rumah ramah disabilitas, dan pemulihan kemandirian aktivitas hidup sehari-hari (ADL).",
+    "whatIsStudied": "Mempelajari terapi aktivitas fungsional: sensori integrasi anak autisme & ADHD, adaptasi alat bantu makan/mandi bagi pasien pascastroke, modifikasi lingkungan rumah ramah disabilitas, dan pemulihan kemandirian aktivitas hidup sehari-hari (ADL).",
     "whatIsStudied_en": "Studies functional occupational therapy: pediatric sensory integration (autism, ADHD), adaptive assistive device training, inclusive home environment retrofitting, and restoring Activities of Daily Living (ADL).",
     "topInstitutions": [
       "Universitas Indonesia (Vokasi UI)",
@@ -9199,7 +9199,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
       "Master Control Room (MCR) Operator"
     ],
     "keyCompetenciesDeveloped": [
-      "Pengoperasian video switcher multi-kamera siaran langsung tanpa jeda (ATEM Blackmagic)",
+      "Pengoperasian video switcher multikamera siaran langsung tanpa jeda (ATEM Blackmagic)",
       "Kalibrasi sinyal audio live menghindari clipping dan noise",
       "Pengaturan grafis on-air (lower third dan skor) secara real-time"
     ],

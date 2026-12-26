@@ -504,7 +504,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     dailyExample_en: 'Before submitting club budgets or lab sheets, you run a double-check column so zero errors slip through.',
     clarification: 'Pilihan ini menggambarkan ketelitian pembuktian sistematis, bukan sekadar menebak cepat.',
     clarification_en: 'This captures disciplined, methodical verification rather than fast guessing.',
-    reassurance: 'Kebiasaan memverifikasi pola secara tertib menjadikan hasil kerjamu sangat terpercaya dan akurat.',
+    reassurance: 'Kebiasaan memverifikasi pola secara tertib menjadikan hasil kerjamu sangat tepercaya dan akurat.',
     reassurance_en: 'Verifying consistency methodically makes your work remarkably reliable.'
   },
   q06_opt5: {
@@ -515,7 +515,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     dailyExample_en: 'When learning a new trick or mechanic, you look for the universal rule behind it so you can apply it anywhere.',
     clarification: 'Ketertarikan pada aturan umum menandakan pola pikir teoretis dan konseptual.',
     clarification_en: 'Seeking a general rule signals strong conceptual and theoretical thinking.',
-    reassurance: 'Berpikir mencari hukum umum sangat mendukung bidang matematika murni, ilmu komputer, dan permodelan sistem.',
+    reassurance: 'Berpikir mencari hukum umum sangat mendukung bidang matematika murni, ilmu komputer, dan pemodelan sistem.',
     reassurance_en: 'Generalizing rules is foundational for computer science, theoretical modeling, and mathematics.'
   },
   q06_opt6: {

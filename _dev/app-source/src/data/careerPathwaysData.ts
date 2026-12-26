@@ -197,7 +197,7 @@ export const CAREER_PATHWAYS: CareerPathwayDef[] = [
     cluster: 'Teknologi & Nalar Kuantitatif',
     cluster_en: 'Technology & Quantitative Inquiry',
     icon: '📊',
-    headline: 'Membongkar pola tersembunyi dari data raksasa untuk memandu keputusan strategis di masa depan.',
+    headline: 'Membongkar pola tersembunyi dari data berukuran besar untuk memandu keputusan strategis di masa depan.',
     headline_en: 'Uncovering latent patterns from complex data to navigate high-stakes strategic decisions.',
     exploratoryReason: 'Kecenderunganmu mengurai masalah secara runut, menyukai bukti angka, dan naluri analitis yang kuat membuka potensi besar di ranah pengambilan keputusan berbasis data.',
     exploratoryReason_en: 'Your disciplined decomposition of problems, affinity for numerical evidence, and strong analytical instincts open exceptional opportunities in data-driven strategy.',
@@ -280,7 +280,7 @@ export const CAREER_PATHWAYS: CareerPathwayDef[] = [
         uniqueFocus_en: 'Prioritizing throughput speed, automated execution pipelines, and high-availability software systems running data models.',
         typicalActivities: [
           'Menulis kode untuk membersihkan dan memproses miliaran baris data secara otomatis',
-          'Mendeploy model prediksi ke server cloud agar dapat diakses aplikasi web/mobile',
+          'Memasang model prediksi ke server cloud agar dapat diakses aplikasi web/mobile',
           'Memastikan latensi komputasi model AI tetap ringan dan hemat sumber daya'
         ],
         typicalActivities_en: [
@@ -308,7 +308,7 @@ export const CAREER_PATHWAYS: CareerPathwayDef[] = [
           'Menjembatani bahasa teknis tim pemrogram dengan kebutuhan manajer bisnis',
           'Perancangan dashboard visual interaktif (PowerBI, Tableau) yang mudah dibaca',
           'Pemahaman mendalam mengenai alur proses bisnis dan metrik profitabilitas',
-          'Identifikasi peluang efisiensi biaya melalui automasi data'
+          'Identifikasi peluang efisiensi biaya melalui otomatisasi data'
         ],
         keyStrengths_en: [
           'Bridging technical engineering verbiage with business strategy imperatives',
@@ -321,7 +321,7 @@ export const CAREER_PATHWAYS: CareerPathwayDef[] = [
         typicalActivities: [
           'Membuat dashboard metrik harian untuk pimpinan eksekutif',
           'Mewawancarai manajer operasional untuk merumuskan indikator keberhasilan proyek',
-          'Mendesain tata kelola integrasi data antar divisi di perusahaan'
+          'Mendesain tata kelola integrasi data antardivisi di perusahaan'
         ],
         typicalActivities_en: [
           'Curating executive briefing dashboards tracking core business health metrics',
@@ -413,7 +413,7 @@ export const CAREER_PATHWAYS: CareerPathwayDef[] = [
         majorName_en: 'Psychology',
         category: 'Soshum',
         relevanceTier: 'related',
-        relevanceReason: 'Analisis model mental manusia, pengujian usabilitas, dan psikologi kognitif untuk merancang alur interaksi produk yang ramah pengguna.',
+        relevanceReason: 'Analisis model mental manusia, pengujian kemudahan pakai, dan psikologi kognitif untuk merancang alur interaksi produk yang ramah pengguna.',
         relevanceReason_en: 'Cognitive models, user empathy research, and usability testing guiding user-centered workflow design.',
         keyStrengths: [
           'Pemahaman tentang beban kognitif (cognitive load) dan persepsi sensoris manusia',
@@ -604,7 +604,7 @@ export const CAREER_PATHWAYS: CareerPathwayDef[] = [
         majorName_en: 'Pharmacy / Biomedical Sciences',
         category: 'Saintek',
         relevanceTier: 'related',
-        relevanceReason: 'Farmakoterapi, interaksi zat kimiawi obat, dan uji laboratorium klinis terstandarisasi.',
+        relevanceReason: 'Farmakoterapi, interaksi zat kimiawi obat, dan uji laboratorium klinis terstandardisasi.',
         relevanceReason_en: 'Pharmacotherapy, drug interaction protocols, and rigorous biomedical laboratory analysis.',
         keyStrengths: [
           'Analisis interaksi senyawa obat pada tingkat seluler dan biokimiawi',
@@ -760,7 +760,7 @@ export const CAREER_PATHWAYS: CareerPathwayDef[] = [
         keyStrengths: [
           'Pemahaman ekosistem alami, rantai makanan, dan keanekaragaman hayati',
           'Metode inventarisasi flora dan fauna langka yang terancam punah',
-          'Analisis daya dukung lingkungan dan restorasi ekosistem terdegradasi (mangrove/gambut)',
+          'Analisis daya dukung lingkungan dan restorasi ekosistem yang rusak (mangrove/gambut)',
           'Riset biomonitoring indikator biologis kebersihan perairan'
         ],
         keyStrengths_en: [
@@ -774,7 +774,7 @@ export const CAREER_PATHWAYS: CareerPathwayDef[] = [
         typicalActivities: [
           'Melakukan ekspedisi sensus satwa liar di kawasan hutan lindung',
           'Meneliti efektivitas tanaman penyerap polutan untuk fitoremediasi tanah',
-          'Mempublikasikan riset dampak krisis iklim terhadap kepunahan biota laut lokal'
+          'Memublikasikan riset dampak krisis iklim terhadap kepunahan biota laut lokal'
         ],
         typicalActivities_en: [
           'Executing field ecological surveys in protected conservation preserves',
@@ -925,7 +925,7 @@ export const CAREER_PATHWAYS: CareerPathwayDef[] = [
         typicalActivities: [
           'Menganalisis dampak perubahan regulasi pemerintah terhadap strategi operasional institusi',
           'Menyusun kertas posisi (policy brief) advokasi isu perubahan iklim untuk parlemen',
-          'Menfasilitasi dialog diplomasi damai antara perwakilan komunitas dengan otoritas daerah'
+          'Memfasilitasi dialog diplomasi damai antara perwakilan komunitas dengan otoritas daerah'
         ],
         typicalActivities_en: [
           'Assessing national policy shifts to advise institutional strategic pivots',
@@ -1187,7 +1187,7 @@ export const CAREER_PATHWAYS: CareerPathwayDef[] = [
         typicalActivities: [
           'Mendesain papan sirkuit pengontrol motor servo berkecepatan tinggi',
           'Memprogram filter digital untuk membersihkan derau (noise) pada sinyal sensor',
-          'Merancang baterai manajemen sistem (BMS) untuk kendaraan listrik cerdas'
+          'Merancang sistem manajemen baterai (BMS) untuk kendaraan listrik cerdas'
         ],
         typicalActivities_en: [
           'Designing custom multi-layer PCBs for brushless motor servo drives',
@@ -1213,7 +1213,7 @@ export const CAREER_PATHWAYS: CareerPathwayDef[] = [
         keyStrengths: [
           'Pemrograman sistem benam (embedded systems) dengan bahasa tingkat rendah',
           'Integrasi algoritma kecerdasan buatan langsung pada perangkat mikroprosesor (Edge AI)',
-          'Protokol komunikasi waktu-nyata antar modul mesin tanpa jeda latensi',
+          'Protokol komunikasi waktu nyata antarmodul mesin tanpa jeda',
           'Menyatukan bagian mekanik, sirkuit elektronik, dan perangkat lunak dalam satu kesatuan'
         ],
         keyStrengths_en: [

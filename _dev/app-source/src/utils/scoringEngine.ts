@@ -323,7 +323,7 @@ export function calculateAssessmentResult(
   }
 
   const growthEdgeId = sortedCompetencies.length > 5 ? sortedCompetencies[5] : (sortedCompetencies[0] || 'reflective');
-  const growthEdge = "Setiap orang punya ruang untuk tumbuh. Dari petamu, bagian yang menarik untuk kamu kembangkan adalah " + (COMPETENCIES[growthEdgeId]?.name || 'mengenal diri') + ". \n\nIni bukan soal menambal kekurangan, tetapi menambah wawasan. Coba luangkan waktu sebentar untuk mengamati atau membaca hal yang berkaitan dengan bagian ini, di luar kebiasaanmu sehari-hari.";
+  const growthEdge = "Setiap orang punya ruang untuk tumbuh. Dari petamu, bagian yang menarik untuk kamu kembangkan adalah " + (COMPETENCIES[growthEdgeId]?.name || 'mengenal diri') + ". \n\nTujuannya menambah wawasan, bukan menambal kekurangan. Coba luangkan waktu sebentar untuk mengamati atau membaca hal yang berkaitan dengan bagian ini, di luar kebiasaanmu sehari-hari.";
   const growthEdge_en = "Every explorer has rich room for ongoing evolution. Based on your compass, an exciting growth area is " + (COMPETENCIES[growthEdgeId]?.name_en || COMPETENCIES[growthEdgeId]?.name || 'self-development') + ". \n\nThis is not about remediating a flaw, but expanding your cognitive horizon. Exploration Challenge: Dedicate moments to observe or read about topics in this area beyond your daily routines.";
 
   const areasToExplore: string[] = [];
@@ -612,7 +612,7 @@ export function calculateAssessmentResult(
       matchReason = `Pola jawabanmu menunjukkan ketertarikan pada kekayaan bahasa, tradisi menulis cerita, dan karya sastra Indonesia. Jurusan Sastra Indonesia (Sasindo) tempat yang pas untuk mengasah kepekaanmu bercerita dan memahami budaya sendiri.`;
       matchReason_en = `Your responses reflect deep interest in Indonesian linguistics, storytelling, and national literature. Indonesian Literature (Sasindo) provides an authentic environment to nurture your narrative sensitivity and national cultural insight.`;
     } else if (m.id === 'edu_pend_bhs_asing') {
-      matchReason = `Jawabanmu menunjukkan kamu pandai berbahasa dan senang menjelaskan serta menemani orang lain belajar. Jurusan Pendidikan Bahasa Asing tempat yang pas untuk memadukan kemampuan berbahasa dengan mengajar.`;
+      matchReason = `Jawabanmu menunjukkan kamu pandai berbahasa dan senang menjelaskan serta menemani orang lain belajar. Jurusan Pendidikan Bahasa Asing adalah tempat yang pas untuk memadukan kemampuan berbahasa dengan mengajar.`;
       matchReason_en = `Your responses reflect a strong combination of language communication skills and a natural inclination to explain, mentor, and guide others. Foreign Language Education offers the ideal platform to unite linguistic proficiency with pedagogical leadership.`;
     }
 
@@ -714,7 +714,7 @@ export function calculateAssessmentResult(
   const alternativePathway: CuratedPathwayItem = {
     ...alternativeCandidate,
     tier: 'alternative',
-    tierLabel: 'Rekomendasi 2 — Jalur Alternatif',
+    tierLabel: 'Rekomendasi 2: Jalur Alternatif',
     tierLabel_en: 'Recommendation 2 — Alternative Pathway',
     tierDescription: 'Pilihan kedua yang juga dekat dengan pola jawabanmu.',
     tierDescription_en: 'A second choice that is also close to your answer pattern.',
@@ -939,7 +939,7 @@ export function calculateAssessmentResult(
       related_fields_en: sortedCareers.map((c) => c.title_en || c.title),
       suggested_experiments: [
         'Bertanya langsung ke mahasiswa atau orang yang bekerja di bidang yang kamu minati',
-        'Ikut kursus online singkat untuk mencicipi mata kuliah yang terkait',
+        'Ikut kursus daring singkat untuk mencicipi mata kuliah yang terkait',
         'Membuat satu alat atau karya sederhana, lalu menunjukkannya ke teman'
       ],
       suggested_experiments_en: [
@@ -973,7 +973,7 @@ export function calculateAssessmentResult(
       title_en: `External Hype & Social Expectations (FOMO)`,
       explanation: `Hati-hati tergoda memilih jurusan atau pekerjaan hanya karena sedang ramai dibicarakan teman atau dianggap bergengsi, tanpa mencocokkannya dengan dirimu sendiri.`,
       explanation_en: `A critical external factor to navigate is the temptation to pursue paths solely driven by peer trends, social prestige, or hype, without anchoring them in your genuine compass.`,
-      mitigation: `Cara menghadapinya: bicarakan hasil ini dengan orang tua dan Guru BK. Bandingkan isi pelajaran jurusannya, bukan hanya gengsi namanya.`,
+      mitigation: `Cara menghadapinya: bicarakan hasil ini dengan orang tua dan guru BK. Bandingkan isi pelajaran jurusannya, bukan hanya gengsi namanya.`,
       mitigation_en: `Mitigation strategy: Use this exploration compass to facilitate transparent dialogues with parents and BK counselors. Investigate actual curricula rather than brand prestige alone.`
     },
     {
@@ -991,7 +991,7 @@ export function calculateAssessmentResult(
     weaknesses: swotWeaknesses,
     opportunities: swotOpportunities,
     threats: swotThreats,
-    disclaimer: 'Hasil ini adalah cermin awal berdasarkan jawabanmu hari ini—bukan vonis mutlak. Minat dan kemampuan selalu bisa bertumbuh seiring pengalaman dan obrolan bersama orang-orang yang mendukungmu.',
+    disclaimer: 'Hasil ini adalah cermin awal berdasarkan jawabanmu hari ini, bukan vonis mutlak. Minat dan kemampuan selalu bisa bertumbuh seiring pengalaman dan obrolan bersama orang-orang yang mendukungmu.',
     disclaimer_en: 'This result is a starting mirror based on your choices today—not a final verdict. Your interests and skills keep growing through real experience and supportive conversations.'
   };
 

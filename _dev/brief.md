@@ -25,7 +25,7 @@ Prinsip produk yang harus terasa di seluruh desain:
 - Saklar bahasa ID / EN.
 
 **Footer**
-- Nama platform dan kalimat "Bukan vonis masa depan, tapi alat refleksi untuk masa depanmu."
+- Nama platform dan kalimat "Alat refleksi untuk membantumu memikirkan masa depan, bukan vonis."
 - Tautan "Info Kampus & Biaya Kuliah" dan "Tentang Kami & Riset PISA".
 - Keterangan "30 SOAL • 8 PILIHAN • BILINGUAL" dan hak cipta "2026 Dermaga Harapan - All Rights Reserved".
 
@@ -230,7 +230,7 @@ Teks lengkap setiap halaman ada di Lampiran B (Tentang Kami), C (Info Kampus), d
 Dibuka dari tombol header "Tentang Kami", tautan footer "Tentang Kami & Riset PISA", atau tautan "Baca Misi & Riset Kami" di beranda. Satu halaman panjang yang di-scroll, terdiri dari 9 bagian berurutan:
 
 1. **Bilah atas**: tombol "← Kembali ke Halaman Utama" dan saklar bahasa.
-2. **Pembuka**: label "Tentang Dermaga Harapan", judul "Sebelum Menentukan Arahmu.", kutipan misi, dan satu paragraf definisi platform.
+2. **Pembuka**: label "Tentang Dermaga Harapan", judul "Sebelum Menentukan Arahmu", kutipan misi, dan satu paragraf definisi platform.
 3. **Landasan Masalah & Data Pendukung**, berisi tiga blok:
    - **PISA 2025**, yang terdiri dari:
      - label "Data Terbaru" dan "OECD Partner Country";
@@ -3356,7 +3356,7 @@ Urutan sama dengan tampilan. Teks Inggris ditulis miring di bawah teks Indonesia
 
 ### B2. Pembuka
 - Label: **TENTANG DERMAGA HARAPAN** · *ABOUT DERMAGA HARAPAN*
-- Judul: **Sebelum Menentukan Arahmu.** · *Before Choosing Your Direction.*
+- Judul: **Sebelum Menentukan Arahmu** · *Before Choosing Your Direction.*
 - Kutipan: "Kami tidak mendikte siswa harus menjadi siapa. Kami membantu mereka menemukan ruang di mana mereka dapat bertumbuh dan menjadi versi terbaik dari diri mereka sendiri."
   - *"We do not tell students who they must become. We help them discover where they can grow and become their best selves."*
 - Paragraf: Dermaga Harapan adalah platform digital gratis, inklusif, dan berorientasi pada pengabdian sosial yang dirancang untuk membantu siswa memahami minat, kemampuan, pengalaman, pola berpikir, gaya belajar, dan potensi yang belum disadari sebelum menentukan arah pendidikan dan masa depan.
@@ -3372,9 +3372,9 @@ Urutan sama dengan tampilan. Teks Inggris ditulis miring di bawah teks Indonesia
 - Paragraf: Hasil PISA 2025 menunjukkan bahwa kemampuan siswa Indonesia dalam sains dan membaca telah meningkat. Namun, capaian Indonesia masih tertinggal dari beberapa negara di Asia Tenggara. Indonesia bukan anggota OECD, namun termasuk negara mitra yang dilibatkan dalam studi PISA global.
   - *Results from PISA 2025 indicate that Indonesian students' competencies in science and reading have improved. However, Indonesia's overall achievement still lags behind neighboring countries in Southeast Asia. Although Indonesia is not an OECD member, it actively participates as a key partner economy in the international assessment.*
 
-**Tabel 1. Perkembangan Skor Indonesia (2025 vs 2022)** · *Indonesia Score Progression (2025 vs 2022)*
+**Tabel 1. Perkembangan Skor Indonesia, 2022 ke 2025** · *Indonesia Score Progression (2025 vs 2022)*
 
-| Bidang Pembelajaran · *Domain / Subject* | PISA 2025 | PISA 2022 | Perubahan vs 2022 · *Change vs 2022* |
+| Bidang Pembelajaran · *Domain / Subject* | PISA 2025 | PISA 2022 | Perubahan sejak 2022 · *Change vs 2022* |
 |---|---|---|---|
 | Sains · *Science* | 389 | 383 | ▲ +6 poin |
 | Membaca · *Reading Literacy* | 365 | 358 | ▲ +7 poin |
@@ -3395,8 +3395,8 @@ Urutan sama dengan tampilan. Teks Inggris ditulis miring di bawah teks Indonesia
 
 | Kartu | Angka besar | Pembanding | Penjelasan |
 |---|---|---|---|
-| Di Bawah Level 2 (Kemampuan Rendah) · *Below Level 2 (Low Achievers)* | **60,9%** | vs Rata-rata OECD: 19,7% | Sebanyak 60,9 persen siswa Indonesia berada di bawah Level 2 dalam sains, membaca, dan matematika. Sebagian besar masih bergulat pada pemahaman fondasi dasar. · *60.9% of Indonesian students perform below Level 2 across science, reading, and mathematics, compared to the OECD benchmark average of 19.7%.* |
-| Kelompok Berprestasi Tinggi · *High Achievers (Top Tier)* | **0,1%** | vs Rata-rata OECD: 11,9% | Sebaliknya, hanya 0,1 persen siswa Indonesia yang termasuk dalam kelompok berprestasi tinggi, berbanding jauh dengan rata-rata OECD sebesar 11,9 persen. · *Only 0.1% of Indonesian students reach the high-performing threshold, highlighting a major opportunity gap compared to the OECD average of 11.9%.* |
+| Di Bawah Level 2 (Kemampuan Rendah) · *Below Level 2 (Low Achievers)* | **60,9%** | vs Rata-rata OECD: 19,7% | Sebanyak 60,9 persen siswa Indonesia berada di bawah Level 2 dalam sains, membaca, dan matematika. Sebagian besar masih bergulat dengan kemampuan dasar. · *60.9% of Indonesian students perform below Level 2 across science, reading, and mathematics, compared to the OECD benchmark average of 19.7%.* |
+| Kelompok Berprestasi Tinggi · *High Achievers (Top Tier)* | **0,1%** | Rata-rata OECD: 11,9% | Sebaliknya, hanya 0,1 persen siswa Indonesia yang termasuk dalam kelompok berprestasi tinggi, jauh di bawah rata-rata OECD sebesar 11,9 persen. · *Only 0.1% of Indonesian students reach the high-performing threshold, highlighting a major opportunity gap compared to the OECD average of 11.9%.* |
 
 - Kotak **Perspektif Edukatif Dermaga Harapan** · *Our Educational Perspective at Dermaga Harapan*: Di tengah tantangan ini, pendidikan tidak cukup hanya berfokus pada hafalan atau latihan soal ujian formal. Siswa sangat membutuhkan ruang refleksi yang aman dan terarah untuk memahami diri, mengenali potensi nalar alaminya, dan mengeksplorasi pilihan pendidikan tinggi serta karier masa depan tanpa rasa tertekan.
   - *Amidst these systemic quality challenges, education must not reduce young people solely to rote scores or uniform test drilling. Students urgently require reflective spaces to discover their unique intrinsic strengths, map out genuine curiosities, and explore higher education and vocation pathways with clarity and agency.*
@@ -3407,9 +3407,9 @@ Urutan sama dengan tampilan. Teks Inggris ditulis miring di bawah teks Indonesia
   - *In a research study involving 1,283 university students across multiple campuses in Indonesia, nearly 30% of respondents stated they felt they had chosen the wrong major.*
 - **Faktor pendorong yang kerap muncul** · *Contributing factors often explored*:
   1. Pengaruh tren dan gengsi jurusan · *Social hype and major prestige*
-  2. Ekspektasi orang tua & pengaruh teman sebaya · *Parental expectations & peer influence*
-  3. Fear of Missing Out (FOMO)
-  4. Kurangnya eksplorasi terhadap minat & potensi pribadi · *Lack of structured self-discovery before choosing*
+  2. Harapan orang tua dan pengaruh teman sebaya · *Parental expectations & peer influence*
+  3. Takut tertinggal (fear of missing out, FOMO)
+  4. Kurang menjelajahi minat dan potensi diri · *Lack of structured self-discovery before choosing*
 - Penutup: Data ini menunjukkan bahwa keputusan memilih jurusan sering kali belum lahir dari pemahaman diri yang matang.
   - *This underscores that education choices are frequently made under rush or limited information rather than mature self-understanding.*
 
@@ -3427,14 +3427,14 @@ Urutan sama dengan tampilan. Teks Inggris ditulis miring di bawah teks Indonesia
 
 | No | Keresahan | *EN* |
 |---|---|---|
-| 1 | Pilihan jurusan kerap dipengaruhi tren sesaat dan gengsi status sosial. | *Major choices are often dictated by fleeting hype and social prestige.* |
-| 2 | Siswa mengalami FOMO melihat pilihan teman sebaya tanpa menengok potensi diri. | *Students experience FOMO following peer choices without looking inward.* |
-| 3 | Beban ekspektasi orang tua yang membatasi ruang eksplorasi anak. | *Parental expectations that restrict healthy exploration and dialogue.* |
-| 4 | Tuntutan menentukan masa depan pada usia yang relatif sangat dini. | *Pressure to fixate on lifelong paths at a very early and vulnerable age.* |
-| 5 | Potensi anak yang terlalu sempit dinilai hanya melalui angka ujian akademik. | *Human potential being narrowly judged solely through academic exam scores.* |
-| 6 | Akses bimbingan karier dan konseling individual yang belum merata antar sekolah. | *Unequal access to career guidance and individual counseling across schools.* |
+| 1 | Pilihan jurusan kerap dipengaruhi tren sesaat dan gengsi sosial. | *Major choices are often dictated by fleeting hype and social prestige.* |
+| 2 | Siswa merasa takut tertinggal (FOMO) saat melihat pilihan teman sebaya, tanpa menengok potensi dirinya. | *Students experience FOMO following peer choices without looking inward.* |
+| 3 | Beban harapan orang tua membatasi ruang eksplorasi anak. | *Parental expectations that restrict healthy exploration and dialogue.* |
+| 4 | Siswa dituntut menentukan masa depan pada usia yang masih sangat muda. | *Pressure to fixate on lifelong paths at a very early and vulnerable age.* |
+| 5 | Potensi anak dinilai terlalu sempit, hanya dari angka ujian akademik. | *Human potential being narrowly judged solely through academic exam scores.* |
+| 6 | Akses ke bimbingan karier dan konseling individual belum merata antarsekolah. | *Unequal access to career guidance and individual counseling across schools.* |
 | 7 | Sebagian besar siswa belum memiliki ruang yang cukup untuk memahami dirinya. | *Most students lack a dedicated, judgment-free space to understand themselves.* |
-| 8 | Banyak siswa berpotensi besar yang belum memperoleh kesempatan untuk mengenalinya. | *Vast numbers of talented students who lack opportunities to recognize their latent strengths.* |
+| 8 | Banyak siswa berpotensi besar belum memperoleh kesempatan untuk mengenali potensinya. | *Vast numbers of talented students who lack opportunities to recognize their latent strengths.* |
 
 **Makna Nama "Dermaga Harapan"** · *The Meaning Behind "Dermaga Harapan"*
 - **"Dermaga":** Dermaga dipilih karena merupakan ruang transisi—tempat berhenti sejenak, mempersiapkan perjalanan, menentukan bekal, dan menyelaraskan kompas. Dermaga bukan tujuan akhir. Dermaga adalah titik awal sebelum seseorang berlayar menuju kemungkinan yang lebih luas.
@@ -3448,11 +3448,11 @@ Urutan sama dengan tampilan. Teks Inggris ditulis miring di bawah teks Indonesia
 | ❌ Dermaga Harapan BUKAN · *What Dermaga Harapan IS NOT* | ✅ Dermaga Harapan ADALAH · *What Dermaga Harapan IS* |
 |---|---|
 | Bukan penentu mutlak masa depanmu · *Not a judge of your future or life decree* | Ruang refleksi dan titik awal eksplorasi diri · *A safe space for reflection and self-exploration* |
-| Bukan tes yang memvonis satu jurusan pasti · *Not an exam that outputs one single rigid major* | Jembatan antara potensi dan kesempatan belajar · *A bridge connecting natural potential with opportunities* |
-| Bukan pengganti Guru BK atau psikolog profesional · *Not a replacement for BK Teachers or counselors* | Alat bantu pendukung kerja Guru BK dan orang tua · *A collaborative companion tool for BK Teachers* |
-| Bukan alat diagnosis klinis/kejiwaan · *Not a clinical psychological diagnostic tool* | Sumber literasi multijalur pendidikan dan dunia kerja · *A source of educational & multi-pathway career literacy* |
-| Bukan sistem yang mengkotak-kotakkan jurusan ke satu profesi · *Not a system that limits one major to one job only* | Sarana untuk memperluas kemungkinan dan asa siswa · *A catalyst to broaden students' horizons and curiosity* |
-| Bukan platform berbayar yang membatasi siswa · *Not a paywalled platform that restricts access* | 100% gratis demi pengabdian pendidikan sosial · *100% free and dedicated to social empowerment* |
+| Bukan tes yang menetapkan satu jurusan secara pasti · *Not an exam that outputs one single rigid major* | Jembatan antara potensi dan kesempatan belajar · *A bridge connecting natural potential with opportunities* |
+| Bukan pengganti guru BK atau psikolog profesional · *Not a replacement for BK Teachers or counselors* | Alat bantu untuk mendukung guru BK dan orang tua · *A collaborative companion tool for BK Teachers* |
+| Bukan alat diagnosis klinis atau kejiwaan · *Not a clinical psychological diagnostic tool* | Sumber informasi tentang berbagai jalur pendidikan dan dunia kerja · *A source of educational & multi-pathway career literacy* |
+| Bukan sistem yang mengotak-ngotakkan jurusan ke dalam satu profesi · *Not a system that limits one major to one job only* | Sarana untuk memperluas kemungkinan dan harapan siswa · *A catalyst to broaden students' horizons and curiosity* |
+| Bukan platform berbayar yang membatasi siswa · *Not a paywalled platform that restricts access* | 100% gratis sebagai pengabdian sosial di bidang pendidikan · *100% free and dedicated to social empowerment* |
 
 ### B6. Hubungan Antara Pekerjaan dan Jurusan · *Multi-Major Pathways to Professions*
 - Subjudul: Satu bidang pekerjaan dapat ditempuh melalui berbagai latar belakang pendidikan · *One career field can be accessed through multiple academic backgrounds*
@@ -3474,22 +3474,22 @@ Urutan sama dengan tampilan. Teks Inggris ditulis miring di bawah teks Indonesia
 | Kartu | Pesan | *EN* |
 |---|---|---|
 | 🎒 Untuk Siswa · *For Students* | "Pendidikan adalah hak setiap warga negara. Sebelum menentukan ke mana kamu ingin melangkah, berikan dirimu kesempatan untuk mengenal siapa dirimu, apa yang kamu inginkan, dan potensi apa yang masih dapat kamu kembangkan." | *"Education is your fundamental right. Before deciding where to step next, give yourself the opportunity to understand who you are, what excites you, and what potentials you can still develop."* |
-| 🏡 Untuk Orang Tua · *For Parents* | "Kami ingin membantu anak Bapak dan Ibu menemukan tempatnya di dunia—bukan dengan menentukan masa depannya, tetapi dengan memberikan ruang untuk mengenali dirinya, memahami pilihannya, dan mengeksplorasi kemungkinan yang tersedia." | *"We want to help your child find their place in the world—not by dictating their future, but by giving them space to understand themselves, evaluate choices, and explore real possibilities."* |
-| 🍎 Untuk Guru BK · *For BK Teachers* | "Kami tidak ingin menggantikan peran Guru BK. Kami ingin membantu Guru BK memperoleh gambaran awal mengenai siswa, memperluas ruang eksplorasi, dan mendukung proses pendampingan yang sudah dilakukan." | *"We do not wish to replace your vital role. We want to help BK teachers gain rich initial baseline data about each student, expand exploration horizons, and empower your ongoing guidance."* |
+| 🏡 Untuk Orang Tua · *For Parents* | "Kami ingin membantu anak Bapak dan Ibu menemukan tempatnya di dunia. Caranya dengan memberikan ruang untuk mengenali dirinya, memahami pilihannya, dan menjelajahi kemungkinan yang tersedia, tanpa menentukan masa depannya." | *"We want to help your child find their place in the world—not by dictating their future, but by giving them space to understand themselves, evaluate choices, and explore real possibilities."* |
+| 🍎 Untuk Guru BK · *For BK Teachers* | "Kami tidak ingin menggantikan peran guru BK. Kami ingin membantu guru BK memperoleh gambaran awal mengenai siswa, memperluas ruang eksplorasi, dan mendukung proses pendampingan yang sudah dilakukan." | *"We do not wish to replace your vital role. We want to help BK teachers gain rich initial baseline data about each student, expand exploration horizons, and empower your ongoing guidance."* |
 
 ### B8. Visi Jangka Panjang, GEDSI & Etika Perlindungan Data · *Long-Term Vision, GEDSI & Data Ethics*
-- Visi: Dermaga Harapan diharapkan berkembang menjadi ekosistem eksplorasi potensi generasi muda Indonesia yang dapat diimplementasikan di sekolah, mendukung peran Guru BK di tingkat SMP, SMA, dan SMK, serta berkolaborasi dengan institusi pendidikan dan pemerintah.
+- Visi: Dermaga Harapan diharapkan berkembang menjadi ekosistem eksplorasi potensi generasi muda Indonesia yang dapat diterapkan di sekolah, mendukung peran guru BK di tingkat SMP, SMA, dan SMK, serta berkolaborasi dengan institusi pendidikan dan pemerintah.
   - *Dermaga Harapan aims to evolve into an empowering youth potential exploration ecosystem that can be implemented across junior high (SMP), high school (SMA), and vocational school (SMK) tiers nationwide, collaborating with educational institutions and government initiatives.*
-- **Komitmen GEDSI sebagai Arah Pengembangan Jangka Panjang** · *Our Long-Term GEDSI Commitment*
-  - Paragraf 1: Kami percaya setiap siswa berhak memiliki ruang untuk mengenali diri dan mengeksplorasi jalur pendidikan maupun karier. Dalam jangka panjang, kami ingin mengembangkan Dermaga Harapan agar semakin mampu merespons kebutuhan siswa yang beragam, termasuk siswa di wilayah tertinggal, terdepan, dan terluar (3T), siswa penyandang disabilitas, serta siswa dari berbagai gender. Kami ingin eksplorasi pendidikan dan karier bertolak dari minat dan aspirasi setiap siswa—bukan dibatasi oleh stereotip gender, hambatan aksesibilitas, atau ketimpangan akses informasi.
+- **Komitmen Jangka Panjang untuk Kesetaraan dan Inklusi (GEDSI)** · *Our Long-Term GEDSI Commitment*
+  - Paragraf 1: Kami percaya setiap siswa berhak memiliki ruang untuk mengenali diri dan mengeksplorasi jalur pendidikan maupun karier. Dalam jangka panjang, kami ingin mengembangkan Dermaga Harapan agar semakin mampu merespons kebutuhan siswa yang beragam, termasuk siswa di wilayah tertinggal, terdepan, dan terluar (3T), siswa penyandang disabilitas, serta siswa dari berbagai gender. Kami ingin eksplorasi pendidikan dan karier bertolak dari minat dan cita-cita setiap siswa, dan tidak dibatasi oleh stereotip gender, hambatan aksesibilitas, atau ketimpangan akses informasi.
     - *We believe every student deserves space to understand themselves and explore educational and career pathways. Over the long term, we aim to develop Dermaga Harapan so it can better respond to learners' diverse circumstances, including students in remote, outermost, and disadvantaged areas (3T), students with disabilities, and students of every gender. We want educational and career exploration to be guided by each student's interests and aspirations—not narrowed by gender stereotypes, accessibility barriers, or unequal access to information.*
-  - Paragraf 2: GEDSI—Kesetaraan Gender, Disabilitas, dan Inklusi Sosial—menjadi nilai yang mengarahkan pengembangan kami ke depan. Ini adalah komitmen jangka panjang, bukan klaim bahwa seluruh kebutuhan aksesibilitas telah terpenuhi saat ini. Dermaga Harapan masih bertumbuh; kami terus belajar, membangun kapasitas, dan ingin mewujudkan visi ini secara bertahap seiring perkembangan sumber daya serta kolaborasi yang tersedia.
+  - Paragraf 2: GEDSI (Kesetaraan Gender, Disabilitas, dan Inklusi Sosial) menjadi nilai yang mengarahkan pengembangan kami ke depan. Ini adalah komitmen jangka panjang, bukan klaim bahwa seluruh kebutuhan aksesibilitas telah terpenuhi saat ini. Dermaga Harapan masih bertumbuh; kami terus belajar, membangun kapasitas, dan ingin mewujudkan visi ini secara bertahap seiring perkembangan sumber daya serta kolaborasi yang tersedia.
     - *GEDSI—Gender Equality, Disability, and Social Inclusion—is a guiding value for our future development. This is a long-term commitment, not a claim that every accessibility need is already met today. Dermaga Harapan is still growing; we are learning, building our capacity, and aim to advance this vision step by step as our resources and partnerships develop.*
 - **Prinsip Perlindungan Data Pribadi** · *Data Protection Principles*
   1. Kami mengumpulkan data seminimal mungkin (nama sekolah, jenjang, dan nama panggilan). · *We collect minimal data (school name, education level, and self-chosen name).*
   2. Nama siswa dan hasil individual tidak pernah ditampilkan secara publik. · *Individual student names or private results are never displayed publicly.*
-  3. Pengumpulan nama sekolah semata-mata untuk memantau sebaran peserta dan membantu evaluasi pendampingan sekolah. · *School names are collected solely for aggregated participation monitoring and educational research evaluation.*
-  4. Hasil asesmen merupakan refleksi eksplorasi, bukan diagnosis psikologis atau vonis masa depan. · *Assessment results are exploratory reflections, not psychiatric diagnoses or final decrees.*
+  3. Nama sekolah dikumpulkan semata-mata untuk memantau sebaran peserta dan membantu evaluasi pendampingan sekolah. · *School names are collected solely for aggregated participation monitoring and educational research evaluation.*
+  4. Hasil asesmen adalah bahan refleksi, bukan diagnosis psikologis atau vonis masa depan. · *Assessment results are exploratory reflections, not psychiatric diagnoses or final decrees.*
 
 ### B9. Ajakan penutup
 - Judul: **Siap Mengenali Kompas Potensi Dirimu?** · *Ready to Uncover Your Compass?*

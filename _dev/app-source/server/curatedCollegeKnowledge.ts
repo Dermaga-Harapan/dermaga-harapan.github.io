@@ -106,7 +106,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
     title: "Portal Djarum Beasiswa Plus",
     uri: "https://djarumbeasiswaplus.org/",
     category: "Beasiswa Mitra",
-    description: "Bantuan dana perkuliahan Rp 1.000.000/bulan dan pembekalan kepemimpinan nasional Djarum Foundation.",
+    description: "Bantuan dana perkuliahan Rp1.000.000/bulan dan pembekalan kepemimpinan nasional Djarum Foundation.",
     domain: "djarumbeasiswaplus.org",
     isOfficial: true,
     subpageType: "beasiswa",
@@ -155,7 +155,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
     title: "Rincian Biaya UKT Jalur Mandiri & Nasional UI",
     uri: "https://enrollment.ui.ac.id/",
     category: "Halaman Biaya UKT",
-    description: "Tabel nominal UKT Golongan 1 s.d. 11 dan skema Iuran Pengembangan Institusi (IPI) SIMAK UI.",
+    description: "Tabel nominal UKT Golongan 1 sampai 11 dan skema Iuran Pengembangan Institusi (IPI) SIMAK UI.",
     domain: "enrollment.ui.ac.id",
     isOfficial: true,
     subpageType: "ukt",
@@ -164,7 +164,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
     title: "Pusat Penerimaan Mahasiswa Baru SIMAK UI",
     uri: "https://enrollment.ui.ac.id/",
     category: "Admisi Kampus",
-    description: "Portal pendaftaran online resmi program Sarjana dan Vokasi Universitas Indonesia.",
+    description: "Portal pendaftaran daring resmi program Sarjana dan Vokasi Universitas Indonesia.",
     domain: "enrollment.ui.ac.id",
     isOfficial: true,
     subpageType: "mandiri",
@@ -359,7 +359,7 @@ export const COMMON_OFFICIAL_PORTALS: Record<string, DirectLinkItem> = {
     title: "Jadwal Pendaftaran Ujian Mandiri (UM) Undip",
     uri: "https://pmb.undip.ac.id/",
     category: "Halaman Jadwal Seleksi",
-    description: "Jadwal pembukaan pendaftaran UM Undip Semarang, ujian online, dan pengumuman.",
+    description: "Jadwal pembukaan pendaftaran UM Undip Semarang, ujian daring, dan pengumuman.",
     domain: "pmb.undip.ac.id",
     isOfficial: true,
     subpageType: "jadwal",
@@ -747,30 +747,30 @@ export function getCuratedCollegeInfo(query: string, category: string = "all"): 
   if (q.includes("ui") || q.includes("indonesia") || q.includes("simak")) {
     const isUkt = q.includes("ukt") || q.includes("biaya");
     const raw = isUkt
-      ? `INFORMASI PRESISI BIAYA UKT JALUR MANDIRI UNIVERSITAS INDONESIA (SIMAK UI)
+      ? `INFORMASI BIAYA UKT JALUR MANDIRI UNIVERSITAS INDONESIA (SIMAK UI)
 
 Universitas Indonesia menerapkan sistem Biaya Operasional Pendidikan (BOP) berkeadilan dan transparan:
 
 1. Ketentuan Uang Pangkal / Iuran Pengembangan Institusi (IPI):
-• Mahasiswa jalur SNBP (Prestasi) dan SNBT (UTBK Nasional): 100% BEBAS Uang Pangkal (Rp 0).
-• Mahasiswa jalur Seleksi Mandiri SIMAK UI: Dikenakan UKT semesteran dan Iuran Pengembangan Institusi (IPI) yang besarannya disesuaikan pilihan saat registrasi pendaftaran.
+• Mahasiswa jalur SNBP (Prestasi) dan SNBT (UTBK Nasional): 100% bebas uang pangkal (Rp0).
+• Mahasiswa jalur Seleksi Mandiri SIMAK UI: dikenai UKT setiap semester dan Iuran Pengembangan Institusi (IPI) yang besarnya mengikuti pilihan saat mendaftar.
 
 2. Rincian Golongan Tarif UKT Semesteran UI:
-• Golongan 1: Rp 0 s.d. Rp 500.000 per semester (subsidi penuh negara).
-• Golongan 2: Rp 500.000 s.d. Rp 1.000.000 per semester.
-• Golongan 3 s.d. 5: Rp 2.500.000 s.d. Rp 7.500.000 per semester (rumpun Soshum & Sains).
-• Golongan 6 s.d. 11 (Tertinggi): Rp 10.000.000 s.d. Rp 20.000.000 per semester (khusus Kedokteran dan Teknik untuk penanggung biaya berpenghasilan tinggi).
+• Golongan 1: Rp0 sampai Rp500.000 per semester (subsidi penuh negara).
+• Golongan 2: Rp500.000 sampai Rp1.000.000 per semester.
+• Golongan 3 sampai 5: Rp2.500.000 sampai Rp7.500.000 per semester (rumpun Soshum & Sains).
+• Golongan 6 sampai 11 (Tertinggi): Rp10.000.000 sampai Rp20.000.000 per semester (khusus Kedokteran dan Teknik untuk penanggung biaya berpenghasilan tinggi).
 
 3. Tautan Langsung ke Halaman Relevan:
 • Halaman Rincian Biaya Pendidikan & UKT UI: https://enrollment.ui.ac.id/
 • Halaman Pendaftaran SIMAK UI: https://enrollment.ui.ac.id/`
-      : `INFORMASI PRESISI JADWAL PENDAFTARAN SELEKSI UNIVERSITAS INDONESIA (SIMAK UI)
+      : `INFORMASI JADWAL PENDAFTARAN SELEKSI UNIVERSITAS INDONESIA (SIMAK UI)
 
 Jadwal resmi seleksi penerimaan mahasiswa baru Universitas Indonesia diselenggarakan melalui 3 tahapan:
 
 1. Linimasa Seleksi Mandiri SIMAK UI:
 • Registrasi Akun SIMAK UI: Dibuka Mei hingga pertengahan Juni di portal enrollment.ui.ac.id.
-• Ujian Tertulis Daring (Online Test): Pertengahan Juni s.d. Awal Juli.
+• Ujian Tertulis Daring: pertengahan Juni sampai awal Juli.
 • Pengumuman Hasil Kelulusan Resmi: Akhir Juli.
 
 2. Jalur Prestasi PPKB & Talent Scouting:
@@ -798,24 +798,24 @@ Jadwal resmi seleksi penerimaan mahasiswa baru Universitas Indonesia diselenggar
   if (q.includes("itb") || q.includes("stei")) {
     const isUkt = q.includes("ukt") || q.includes("biaya");
     const raw = isUkt
-      ? `INFORMASI PRESISI BIAYA UKT JALUR MANDIRI INSTITUT TEKNOLOGI BANDUNG (SM-ITB)
+      ? `INFORMASI BIAYA UKT JALUR MANDIRI INSTITUT TEKNOLOGI BANDUNG (SM-ITB)
 
 Institut Teknologi Bandung menetapkan skema UKT berkeadilan serta Iuran Pengembangan Institusi (IPI) bagi jalur mandiri:
 
 1. Rincian Golongan UKT ITB:
-• UKT 1: Rp 0 per semester (subsidi penuh).
-• UKT 2: Rp 1.000.000 per semester.
-• UKT 3 s.d. 4: Rp 5.000.000 s.d. Rp 8.000.000 per semester.
-• UKT 5 (Tertinggi): Rp 12.500.000 per semester untuk seluruh fakultas rekayasa sains (FMIPA, FTTM, STEI, FTI).
+• UKT 1: Rp0 per semester (subsidi penuh).
+• UKT 2: Rp1.000.000 per semester.
+• UKT 3 sampai 4: Rp5.000.000 sampai Rp8.000.000 per semester.
+• UKT 5 (Tertinggi): Rp12.500.000 per semester untuk seluruh fakultas rekayasa sains (FMIPA, FTTM, STEI, FTI).
 
 2. Ketentuan IPI Jalur Mandiri (SM-ITB):
-• Jalur SNBP & SNBT: Bebas uang pangkal (Rp 0 IPI).
-• Jalur Mandiri SM-ITB: Dikenakan IPI minimal Rp 25.000.000 yang dapat dibayar bertahap. Siswa pemegang KIP Kuliah terverifikasi dapat dibebaskan dari IPI.
+• Jalur SNBP & SNBT: Bebas uang pangkal (Rp0 IPI).
+• Jalur Mandiri SM-ITB: dikenai IPI minimal Rp25.000.000 yang dapat dibayar bertahap. Siswa pemegang KIP Kuliah terverifikasi dapat dibebaskan dari IPI.
 
 3. Tautan Langsung ke Halaman Relevan:
 • Halaman Resmi Biaya Pendidikan UKT ITB: https://admission.itb.ac.id/biaya-pendidikan/
 • Halaman Seleksi Mandiri ITB: https://admission.itb.ac.id/sarjana/seleksi-mandiri/`
-      : `INFORMASI PRESISI JADWAL PENDAFTARAN SELEKSI INSTITUT TEKNOLOGI BANDUNG (SM-ITB)
+      : `INFORMASI JADWAL PENDAFTARAN SELEKSI INSTITUT TEKNOLOGI BANDUNG (SM-ITB)
 
 Institut Teknologi Bandung menyelenggarakan Seleksi Mandiri ITB (SM-ITB) sebagai alternatif jalur SNBP dan SNBT:
 
@@ -846,27 +846,27 @@ Institut Teknologi Bandung menyelenggarakan Seleksi Mandiri ITB (SM-ITB) sebagai
   if (q.includes("ugm") || q.includes("gadjah mada")) {
     const isUkt = q.includes("ukt") || q.includes("biaya");
     const raw = isUkt
-      ? `INFORMASI PRESISI BIAYA UKT JALUR MANDIRI UNIVERSITAS GADJAH MADA (UGM)
+      ? `INFORMASI BIAYA UKT JALUR MANDIRI UNIVERSITAS GADJAH MADA (UGM)
 
 Universitas Gadjah Mada menerapkan kebijakan UKT Pendidikan Unggul:
 
 1. Struktur Skema UKT Pendidikan Unggul UGM:
-• UKT Pendidikan Unggul Bersubsidi 100%: Rp 0 per semester (bebas biaya kuliah).
+• UKT Pendidikan Unggul Bersubsidi 100%: Rp0 per semester (bebas biaya kuliah).
 • UKT Pendidikan Unggul Bersubsidi 75%: Mahasiswa hanya membayar 25% dari nominal UKT penuh.
 • UKT Pendidikan Unggul Bersubsidi 50%: Mahasiswa hanya membayar 50% dari tarif nominal.
 • UKT Pendidikan Unggul Bersubsidi 25%: Mahasiswa membayar 75% dari tarif nominal.
-• UKT Pendidikan Unggul (Penuh): Rp 7.500.000 s.d. Rp 24.700.000 per semester (disesuaikan dengan klaster keilmuan dan kemampuan finansial orang tua).
+• UKT Pendidikan Unggul (Penuh): Rp7.500.000 sampai Rp24.700.000 per semester (disesuaikan dengan klaster keilmuan dan kemampuan finansial orang tua).
 
 2. Tautan Langsung ke Halaman Relevan:
 • Halaman Khusus Biaya Pendidikan & UKT UGM: https://um.ugm.ac.id/
 • Halaman Pendaftaran UM-UGM CBT: https://um.ugm.ac.id/`
-      : `INFORMASI PRESISI JADWAL PENDAFTARAN SELEKSI UNIVERSITAS GADJAH MADA (UM-UGM)
+      : `INFORMASI JADWAL PENDAFTARAN SELEKSI UNIVERSITAS GADJAH MADA (UM-UGM)
 
 Jadwal resmi Seleksi Mandiri Ujian Tulis Berbasis Komputer (UM-UGM CBT):
 
 1. Linimasa Ujian Mandiri UGM CBT:
 • Pendaftaran Akun Daring: Dibuka Mei hingga pertengahan Juni melalui portal um.ugm.ac.id.
-• Pelaksanaan Ujian CBT di Berbagai Kota: Akhir Juni s.d. Awal Juli (Yogyakarta, Jakarta, Medan, Surabaya, Balikpapan, Kupang).
+• Pelaksanaan Ujian CBT di Berbagai Kota: akhir Juni sampai awal Juli (Yogyakarta, Jakarta, Medan, Surabaya, Balikpapan, Kupang).
 • Pengumuman Hasil Seleksi Mandiri: Minggu kedua Juli.
 
 2. Tautan Langsung ke Halaman Relevan:
@@ -888,7 +888,7 @@ Jadwal resmi Seleksi Mandiri Ujian Tulis Berbasis Komputer (UM-UGM CBT):
 
   // 4. GENERAL / DEFAULT QUERY
   const queryDisplay = specificStructuredQuery || query || "Seleksi Perguruan Tinggi Negeri";
-  const raw = `PANDUAN PRESISI INFORMASI PERKULIAHAN & SELEKSI MASUK PTN: ${queryDisplay.toUpperCase()}
+  const raw = `PANDUAN INFORMASI PERKULIAHAN & SELEKSI MASUK PTN: ${queryDisplay.toUpperCase()}
 
 Informasi jadwal pendaftaran dan biaya kuliah diatur resmi oleh panitia seleksi mandiri perguruan tinggi dan BPPP Kemendikbudristek:
 
@@ -898,8 +898,8 @@ Informasi jadwal pendaftaran dan biaya kuliah diatur resmi oleh panitia seleksi 
 • Jalur Seleksi Mandiri Kampus: Dibuka Mei hingga Juli melalui ujian komputer mandiri atau portofolio sertifikat skor UTBK.
 
 2. Ketentuan Biaya Kuliah UKT:
-• Mahasiswa jalur nasional SNBP dan SNBT bebas dari Uang Pangkal (IPI Rp 0).
-• UKT Golongan 1 & 2 disubsidi maksimal oleh negara (Rp 0 s.d. Rp 1.000.000 per semester).
+• Mahasiswa jalur nasional SNBP dan SNBT bebas dari Uang Pangkal (IPI Rp0).
+• UKT Golongan 1 & 2 disubsidi maksimal oleh negara (Rp0 sampai Rp1.000.000 per semester).
 • Pemegang KIP Kuliah terverifikasi bebas biaya kuliah 100% dan bebas biaya tes UTBK.
 
 3. Tautan Langsung ke Halaman Relevan:

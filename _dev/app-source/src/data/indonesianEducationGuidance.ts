@@ -81,7 +81,7 @@ export const EVERYDAY_COMPETENCY_TRANSLATIONS: Record<CompetencyId, EverydayComp
     everydayName_en: 'Creative & Conceptual Exploration',
     dailyHabit: 'Sering punya sudut pandang berbeda, peka terhadap keindahan visual/cerita, dan senang membuat karya baru.',
     dailyHabit_en: 'Finds fresh angles, cares about aesthetics or stories, and enjoys creating original work.',
-    whenDrained: 'Cepat layu kalau kegiatannya kaku, sama terus setiap hari, dan tidak memberi ruang berkreasi.',
+    whenDrained: 'Cepat kehilangan semangat kalau kegiatannya kaku, sama terus setiap hari, dan tidak memberi ruang berkreasi.',
     whenDrained_en: 'Loses spark in repetitive routines with zero room for personal expression.',
     parentPhrase: 'anak memiliki daya cipta, imajinasi, dan kepekaan rasa seni yang kuat',
     parentPhrase_en: 'your child brings fresh imagination, originality, and creative sensitivity',
@@ -91,7 +91,7 @@ export const EVERYDAY_COMPETENCY_TRANSLATIONS: Record<CompetencyId, EverydayComp
     everydayName_en: 'Social Intelligence & Empathy',
     dailyHabit: 'Mudah membaca suasana hati teman, senang mendengarkan curhatan, dan peduli agar kelompok tetap rukun.',
     dailyHabit_en: 'Reads group mood well, listens warmly, and cares deeply about keeping people supported.',
-    whenDrained: 'Terasa hampa jika harus bekerja sendirian terlalu lama tanpa menyentuh manfaat bagi orang lain.',
+    whenDrained: 'Merasa kurang bersemangat jika harus bekerja sendirian terlalu lama tanpa menyentuh manfaat bagi orang lain.',
     whenDrained_en: 'Feels unfulfilled working in isolation with little human connection.',
     parentPhrase: 'anak punya kepekaan sosial tinggi, mudah berempati, dan tulus peduli pada orang lain',
     parentPhrase_en: 'your child has strong empathy, warmth, and genuine care for people around them',
@@ -101,7 +101,7 @@ export const EVERYDAY_COMPETENCY_TRANSLATIONS: Record<CompetencyId, EverydayComp
     everydayName_en: 'Communication & Idea Articulation',
     dailyHabit: 'Suka menerjemahkan hal rumit jadi bahasa sederhana lewat cerita, tulisan, presentasi, atau diskusi.',
     dailyHabit_en: 'Enjoys turning complex ideas into clear stories, writing, speaking, or discussion.',
-    whenDrained: 'Merasa terkurung bila tidak diberi kesempatan menyampaikan pendapat atau berdialog.',
+    whenDrained: 'Merasa kurang leluasa bila tidak diberi kesempatan menyampaikan pendapat atau berdialog.',
     whenDrained_en: 'Feels boxed in when given no space to speak, write, or exchange ideas.',
     parentPhrase: 'anak cakap menyampaikan gagasan lewat ucapan maupun tulisan sehingga mudah dipahami orang lain',
     parentPhrase_en: 'your child explains ideas clearly through speaking or writing so others understand easily',
@@ -161,7 +161,7 @@ export const EVERYDAY_COMPETENCY_TRANSLATIONS: Record<CompetencyId, EverydayComp
     everydayName_en: 'Curiosity & Exploration',
     dailyHabit: 'Suka mencari tahu hal baru di luar buku pelajaran, mencoba banyak topik, dan aktif bertanya.',
     dailyHabit_en: 'Eagerly explores topics beyond textbooks and asks open questions.',
-    whenDrained: 'Cepat mati gaya kalau belajar hanya disuruh menelan satu sumber tanpa boleh bertanya.',
+    whenDrained: 'Cepat bosan kalau belajar hanya disuruh menelan satu sumber tanpa boleh bertanya.',
     whenDrained_en: 'Feels stifled when only allowed to follow one textbook without exploring.',
     parentPhrase: 'anak memiliki rasa ingin tahu yang luas dan senang belajar hal-hal baru secara mandiri',
     parentPhrase_en: 'your child is naturally curious and enjoys discovering new topics on their own',
@@ -191,7 +191,7 @@ export const EVERYDAY_COMPETENCY_TRANSLATIONS: Record<CompetencyId, EverydayComp
     everydayName_en: 'Collaboration & Partnership',
     dailyHabit: 'Terbuka mendengar ide teman lain dan nyaman menyelesaikan proyek bersama-sama.',
     dailyHabit_en: 'Welcomes teammates’ ideas and enjoys building things together.',
-    whenDrained: 'Terasa kurang berenergi bila semua tugas harus dikerjakan dalam kesendirian total.',
+    whenDrained: 'Terasa kurang berenergi bila semua tugas harus dikerjakan sendirian.',
     whenDrained_en: 'Feels less energized when forced to work completely alone all the time.',
     parentPhrase: 'anak mudah bekerja sama dalam kelompok dan terbuka menghargai pendapat orang lain',
     parentPhrase_en: 'your child cooperates well in teams and respects different viewpoints',
@@ -525,7 +525,7 @@ export function buildHybridInsight(
   let scoreBalanceHeadline = 'Minatmu Menyebar Seimbang (Multi-Potensial)';
   let scoreBalanceHeadline_en = 'Balanced Multi-Potential Profile';
   let scoreBalanceNote =
-    'Selisih skor 3 kekuatan teratasmu cukup tipis. Ini BUKAN tanda kamu labil atau bingung—justru artinya kamu punya beberapa bakat sekaligus yang seru untuk dipadukan.';
+    'Selisih skor 3 kekuatan teratasmu cukup tipis. Ini bukan tanda kamu labil atau bingung. Artinya kamu punya beberapa bakat sekaligus yang seru untuk dipadukan.';
   let scoreBalanceNote_en =
     'Your top 3 strengths are close in score. This is NOT a sign of confusion—it means you carry multiple complementary strengths you can combine.';
 
@@ -542,7 +542,7 @@ export function buildHybridInsight(
     scoreBalanceHeadline = 'Rasa Ingin Tahumu Luas di Banyak Bidang';
     scoreBalanceHeadline_en = 'Broad & Curious Explorer';
     scoreBalanceNote =
-      'Hampir semua aspek skornya merata dan tinggi. Kamu mudah tertarik mencoba banyak hal—kuncinya adalah menjajal 2–3 pengalaman kecil untuk tahu mana yang paling bikin betah.';
+      'Hampir semua aspek skornya merata dan tinggi. Kamu mudah tertarik mencoba banyak hal. Coba 2–3 pengalaman kecil untuk tahu mana yang paling membuatmu betah.';
     scoreBalanceNote_en =
       'Your scores are evenly spread across many areas. Trying 2–3 small real activities will help you see which one feels best day to day.';
   }
@@ -593,7 +593,7 @@ export function buildHybridInsight(
     scoreBalanceNote,
     scoreBalanceNote_en,
     lowScoreGuidance:
-      'Skor yang lebih kecil di grafik BUKAN berarti kamu tidak mampu atau dilarang masuk ke bidang itu. Itu hanya tanda bidang tersebut saat ini butuh energi ekstra dibanding kebiasaan alamimu.',
+      'Skor yang lebih kecil di grafik bukan berarti kamu tidak mampu atau dilarang masuk ke bidang itu. Itu hanya tanda bahwa bidang tersebut saat ini butuh tenaga lebih dibandingkan kebiasaan alamimu.',
     lowScoreGuidance_en:
       'Lower scores do NOT mean you lack ability or cannot choose that field—they simply show where you spend more effort compared to your natural instincts.',
   };
@@ -667,7 +667,7 @@ export function buildStageGuidance(
   let recommendedTrack: 'SMA' | 'SMK' | 'SMA atau SMK' = 'SMA atau SMK';
   let recommendedTrack_en: 'SMA (General High School)' | 'SMK (Vocational High School)' | 'SMA or SMK (Both Fit Well)' =
     'SMA or SMK (Both Fit Well)';
-  let trackHeadline = 'Keduanya Cocok — Tinggal Pilih Sesuai Rencana Setelah Lulus';
+  let trackHeadline = 'Keduanya Cocok, Tinggal Pilih Sesuai Rencana Setelah Lulus';
   let trackHeadline_en = 'Both SMA & SMK Fit — Choose Based on Your Post-School Goal';
   let trackReasoning =
     'Kamu punya bekal berpikir yang cukup lentur. Pilih SMA kalau ingin menjaga pintu kuliah tetap terbuka lebar, atau pilih SMK kalau lebih bersemangat langsung belajar praktik keahlian spesifik.';
@@ -677,7 +677,7 @@ export function buildStageGuidance(
   if (handsOnScore - theoreticalScore >= 6 && prefersPractice) {
     recommendedTrack = 'SMK';
     recommendedTrack_en = 'SMK (Vocational High School)';
-    trackHeadline = 'Lebih Cepat Hidup di Jalur Praktik (SMK Nyambung Banget)';
+    trackHeadline = 'Lebih Bersemangat di Jalur Praktik (SMK Sangat Cocok)';
     trackHeadline_en = 'Hands-On Vocational Path (SMK) Matches Your Energy';
     trackReasoning =
       'Pola pilihanmu menunjukkan kamu lebih cepat paham lewat praktik langsung, merakit, mendesain, atau membuat karya nyata dibanding terlalu lama duduk di teori abstrak. SMK tetap bisa melanjutkan kuliah juga setelah lulus.';
@@ -795,7 +795,7 @@ export function buildStageGuidance(
             recommendedSubjects,
             extracurricularIdeas,
             extracurricularIdeas_en,
-            earlyCollegeBridge: `Kamu tidak perlu mengunci mati 1 jurusan kuliah sekarang. Cukup jaga nilai di mapel kunci di atas dan uji ketertarikanmu lewat 1–2 kegiatan nyata tiap semester.`,
+            earlyCollegeBridge: `Kamu tidak perlu menetapkan 1 jurusan kuliah sekarang. Cukup jaga nilai di mapel penting di atas dan uji ketertarikanmu lewat 1–2 kegiatan nyata tiap semester.`,
             earlyCollegeBridge_en: `You do not need to lock in one major today. Focus on those core electives and test your interest through 1–2 real activities each semester.`,
           }
         : undefined,
@@ -806,7 +806,7 @@ export function buildStageGuidance(
             headline_en: '3 Higher-Education Pathways in Indonesia to Consider',
             pathOptions: [
               {
-                title: 'Sarjana (S1 Akademik — PTN / PTS)',
+                title: 'Sarjana (S1 Akademik, PTN/PTS)',
                 title_en: 'Bachelor Degree (S1 Academic)',
                 desc: 'Kuat di teori, riset, dan fleksibilitas lintas karier. Cocok jika kamu suka mendalami konsep sebelum praktik.',
                 desc_en: 'Strong in theory, research, and broad long-term career flexibility.',
@@ -814,7 +814,7 @@ export function buildStageGuidance(
               {
                 title: 'Vokasi / Politeknik (D3 / D4 Sarjana Terapan)',
                 title_en: 'Vocational / Polytechnic (D3 / D4)',
-                desc: 'Sekitar 60–70% porsinya praktik lapangan dan siap kerja. Pilihan cerdas kalau kamu cepat bosan dengan teori murni.',
+                desc: 'Sekitar 60–70% porsinya praktik lapangan dan siap kerja. Cocok kalau kamu cepat bosan dengan teori murni.',
                 desc_en: 'Roughly 60–70% hands-on applied work, great if you prefer real practice over theory.',
               },
               {
@@ -843,7 +843,7 @@ function buildWeeklyExperiments(
       title_en: 'Break Down 1 Everyday Problem Around You',
       duration: '20 menit minggu ini',
       duration_en: '20 mins this week',
-      howToDoIt: 'Pilih satu hal yang sering bikin repot di rumah atau sekolah (misal antrean kantin atau cara belajar yang bikin ngantuk), lalu tulis 3 penyebab utamanya dan 1 usulan perbaikan.',
+      howToDoIt: 'Pilih satu hal yang sering merepotkan di rumah atau sekolah (misalnya antrean kantin atau cara belajar yang membuat mengantuk), lalu tulis 3 penyebab utamanya dan 1 usulan perbaikan.',
       howToDoIt_en: 'Pick one daily annoyance at school or home, list 3 root causes, and draft 1 simple improvement.',
       selfCheckQuestion: 'Apakah kamu merasa asyik saat mencari tahu penyebab masalahnya, bukan kesal?',
       selfCheckQuestion_en: 'Did you enjoy investigating the causes rather than feeling annoyed?',
@@ -872,11 +872,11 @@ function buildWeeklyExperiments(
     },
     systems: {
       id: 'exp_systems',
-      title: 'Bikin Alur Kerja (Checklist) untuk 1 Tugas Besar',
+      title: 'Buat Alur Kerja (Daftar Centang) untuk 1 Tugas Besar',
       title_en: 'Map a Step-by-Step Flow for 1 Task',
       duration: '20 menit',
       duration_en: '20 mins',
-      howToDoIt: 'Pecah satu tugas sekolah atau acara terdekat menjadi alur langkah: mana yang harus selesai duluan, mana yang bisa dikerjakan paralel.',
+      howToDoIt: 'Pecah satu tugas sekolah atau acara terdekat menjadi alur langkah: mana yang harus selesai duluan, mana yang bisa dikerjakan bersamaan.',
       howToDoIt_en: 'Break one upcoming project into clear steps showing what goes first and what runs together.',
       selfCheckQuestion: 'Apakah kamu merasa lebih lega setelah semuanya terpetakan jadi alur yang jelas?',
       selfCheckQuestion_en: 'Did you feel calmer once everything had a clear workflow?',
@@ -887,7 +887,7 @@ function buildWeeklyExperiments(
       title_en: 'Observe 1 Real Phenomenon & Test Why It Happens',
       duration: '25 menit',
       duration_en: '25 mins',
-      howToDoIt: 'Pilih satu gejala alam atau kesehatan yang sering kamu lihat (misal efek kurang tidur ke fokus, atau pertumbuhan tanaman di tempat teduh vs terang) dan cari penjelasannya dari sumber terpercaya.',
+      howToDoIt: 'Pilih satu gejala alam atau kesehatan yang sering kamu lihat (misalnya efek kurang tidur pada fokus, atau pertumbuhan tanaman di tempat teduh dan terang) dan cari penjelasannya dari sumber tepercaya.',
       howToDoIt_en: 'Pick one natural or health phenomenon you notice daily and research the mechanism behind it.',
       selfCheckQuestion: 'Apakah kamu makin penasaran pengen mencoba eksperimen kecil setelah membacanya?',
       selfCheckQuestion_en: 'Did reading how it works make you curious to test it yourself?',
@@ -898,7 +898,7 @@ function buildWeeklyExperiments(
       title_en: 'Make 1 Tiny Original Creation',
       duration: '30 menit',
       duration_en: '30 mins',
-      howToDoIt: 'Buat satu poster ringkas, cerita pendek 3 paragraf, atau sketsa konsep tentang topik yang kamu suka—cukup untuk dirimu sendiri dulu.',
+      howToDoIt: 'Buat satu poster ringkas, cerita pendek 3 paragraf, atau sketsa konsep tentang topik yang kamu suka. Cukup untuk dirimu sendiri dulu.',
       howToDoIt_en: 'Create one quick poster, short story, or visual concept on a topic you love—just for yourself.',
       selfCheckQuestion: 'Apakah rasa puas muncul saat melihat ide di kepalamu berubah jadi karya nyata?',
       selfCheckQuestion_en: 'Did seeing your idea become a real piece of work feel energizing?',
@@ -911,7 +911,7 @@ function buildWeeklyExperiments(
       duration_en: '15–20 mins',
       howToDoIt: 'Ajak ngobrol seorang teman atau adik/orang rumah tanpa buru-buru menasihati; fokus memahami apa yang sedang mereka rasakan dan butuhkan.',
       howToDoIt_en: 'Talk with a friend or family member without rushing to give advice—just listen and understand.',
-      selfCheckQuestion: 'Apakah membantu orang lain merasa dimengerti bikin hatimu terasa hangat dan hidup?',
+      selfCheckQuestion: 'Apakah membantu orang lain merasa dimengerti membuat hatimu terasa hangat?',
       selfCheckQuestion_en: 'Did helping someone feel understood leave you feeling fulfilled?',
     },
     communication: {
@@ -942,9 +942,9 @@ function buildWeeklyExperiments(
       title_en: 'Write an Honest Note: My Wish vs Outside Pressure',
       duration: '15 menit',
       duration_en: '15 mins',
-      howToDoIt: 'Bagi kertas jadi 2 kolom: hal yang benar-benar bikin kamu penasaran vs hal yang kamu pilih cuma karena ramai atau takut tertinggal.',
+      howToDoIt: 'Bagi kertas jadi 2 kolom: hal yang benar-benar membuatmu penasaran dan hal yang kamu pilih cuma karena ramai atau takut tertinggal.',
       howToDoIt_en: 'Split a page into two columns: what genuinely sparks your curiosity vs what feels like peer hype.',
-      selfCheckQuestion: 'Apakah menulis ini bikin pikiranmu terasa lebih jernih tentang arahmu sendiri?',
+      selfCheckQuestion: 'Apakah menulis ini membuat pikiranmu terasa lebih jernih tentang arahmu sendiri?',
       selfCheckQuestion_en: 'Did writing this bring clearer perspective on what you truly want?',
     },
     initiative: {
@@ -997,7 +997,7 @@ function buildWeeklyExperiments(
       title_en: 'Solve 1 Real Hiccup for Family or Friends',
       duration: '20 menit',
       duration_en: '20 mins',
-      howToDoIt: 'Tawarkan bantuan untuk membereskan satu masalah teknis atau rencana kecil yang sedang bikin bingung orang di sekitarmu.',
+      howToDoIt: 'Tawarkan bantuan untuk membereskan satu masalah teknis atau rencana kecil yang sedang membingungkan orang di sekitarmu.',
       howToDoIt_en: 'Offer to troubleshoot one practical hiccup someone near you is stuck on.',
       selfCheckQuestion: 'Apakah menemukan jalan keluar praktis memberimu kepuasan tersendiri?',
       selfCheckQuestion_en: 'Did finding a practical fix give you real satisfaction?',
@@ -1015,13 +1015,13 @@ function buildWeeklyExperiments(
     },
     collaboration: {
       id: 'exp_collab',
-      title: 'Belajar / Bikin Proyek Kecil Berpasangan dengan Teman',
+      title: 'Belajar atau Buat Proyek Kecil Berpasangan dengan Teman',
       title_en: 'Team Up with 1 Friend on a Mini Project',
       duration: '30 menit',
       duration_en: '30 mins',
       howToDoIt: 'Ajak satu teman yang cara berpikirnya berbeda darimu untuk mengerjakan tugas atau merancang ide bersama, lalu lihat hasilnya.',
       howToDoIt_en: 'Pair up with a friend who thinks differently from you on a small task and compare notes.',
-      selfCheckQuestion: 'Apakah bertukar pikiran langsung bikin idemu jadi lebih kaya?',
+      selfCheckQuestion: 'Apakah bertukar pikiran langsung membuat idemu jadi lebih kaya?',
       selfCheckQuestion_en: 'Did bouncing ideas off a partner make your work stronger?',
     },
   };
@@ -1036,7 +1036,7 @@ function buildWeeklyExperiments(
           title_en: `Peek Into a Day in ${targetLabel}`,
           duration: '20 menit',
           duration_en: '20 mins',
-          howToDoIt: `Cari video "keseharian anak SMA / siswa jurusan ${targetLabel}" di internet, perhatikan tugas hariannya—bukan cuma nama keren jurusannya.`,
+          howToDoIt: `Cari video "keseharian anak SMA / siswa jurusan ${targetLabel}" di internet, perhatikan tugas hariannya, bukan cuma nama jurusannya yang keren.`,
           howToDoIt_en: `Watch a "day in the life" video of a student in ${targetLabel} and notice their daily assignments.`,
           selfCheckQuestion: 'Kalau tugas seperti itu kamu kerjakan setiap minggu, kira-kira betah atau malah terbebani?',
           selfCheckQuestion_en: 'Could you enjoy doing tasks like that every week?',
@@ -1061,7 +1061,7 @@ function buildWeeklyExperiments(
             duration_en: '25 mins',
             howToDoIt: `Cek situs resmi 1 kampus yang kamu minati dan lihat mata kuliah wajib semester awal di ${targetLabel} (apakah banyak hitungannya, praktikum lab, hafalan, atau proyek lapangan).`,
             howToDoIt_en: `Look up the semester 1–2 courses for ${targetLabel} on a university site to see the actual study workload.`,
-            selfCheckQuestion: 'Mana mata kuliah yang bikin kamu paling bersemangat membayangkannya?',
+            selfCheckQuestion: 'Mata kuliah mana yang paling membuatmu bersemangat saat membayangkannya?',
             selfCheckQuestion_en: 'Which courses actually excite you when you picture taking them?',
           };
 
@@ -1074,7 +1074,7 @@ function buildWeeklyExperiments(
     howToDoIt:
       phase === 'smp'
         ? 'Tanya kakak kelas SMA atau SMK di sekitar rumah: "Bagian paling seru dan bagian paling capek dari sekolahmu apa?"'
-        : 'Tanya mahasiswa atau pekerja di bidang yang kamu lirik lewat chat/langsung: "Hal apa yang dulu nggak kamu duga sebelum masuk jurusan/kerjaan ini?"',
+        : 'Tanya mahasiswa atau pekerja di bidang yang kamu lirik lewat chat/langsung: "Hal apa yang dulu tidak kamu duga sebelum masuk jurusan atau pekerjaan ini?"',
     howToDoIt_en:
       phase === 'smp'
         ? 'Ask an older SMA/SMK student: "What is the best part and hardest part of your track?"'
@@ -1117,12 +1117,12 @@ export function buildParentSummary(
         ? `Untuk jenjang SMA/SMK nanti, ${childName} sangat berpotensi cepat berkembang di jalur praktik (SMK) seperti ${smkTop}, atau jalur SMA dengan banyak kegiatan proyek.`
         : stageGuidance.smpTrack.recommendedTrack === 'SMA'
           ? `Untuk jenjang berikutnya, ${childName} cocok masuk jalur SMA karena nyaman mengeksplorasi konsep secara luas sebelum mengunci satu jurusan kuliah.`
-          : `Untuk jenjang berikutnya, baik SMA maupun SMK sama-sama cocok—pilih SMA jika ingin jalur kuliah tetap lebar, atau SMK (${smkTop}) jika anak lebih semangat langsung praktik kerja.`;
+          : `Untuk jenjang berikutnya, baik SMA maupun SMK sama-sama cocok. Pilih SMA jika ingin jalur kuliah tetap lebar, atau SMK (${smkTop}) jika anak lebih semangat langsung praktik kerja.`;
     fittingDirection_en = stageGuidance.smpTrack.trackReasoning_en;
   } else if (stageGuidance.phase === 'sma_early' && stageGuidance.smaEarly) {
     const subjs = stageGuidance.smaEarly.recommendedSubjects.slice(0, 3).map((s) => s.subject).join(', ');
     const gradeNum = (profile.gradeLevel || '').match(/\d+/)?.[0];
-    fittingDirection = `Di ${gradeNum ? `kelas ${gradeNum}` : 'kelas 10–11'} ini, ${childName} belum harus memilih satu jurusan kuliah mati-matian. Fokus saja mendukung mapel yang sejalan dengan rekomendasi jurusannya, yaitu ${subjs}, serta kegiatan sekolah yang melatih kekuatannya.`;
+    fittingDirection = `Di ${gradeNum ? `kelas ${gradeNum}` : 'kelas 10–11'} ini, ${childName} belum harus menetapkan satu jurusan kuliah. Dukung saja mapel yang sejalan dengan rekomendasi jurusannya, yaitu ${subjs}, serta kegiatan sekolah yang melatih kekuatannya.`;
     fittingDirection_en = `In grades 10–11, ${childName} does not need to lock in one final major yet—focus on supporting core electives and active school exploration toward ${topMajorNameEn}.`;
   } else if (stageGuidance.phase === 'sma_final') {
     fittingDirection = `Menjelang kelulusan, ${childName} paling cocok diarahkan ke jurusan ${topMajorName}, baik melalui jalur sarjana (S1) maupun jalur terapan/vokasi (D4/Politeknik) sesuai kenyamanan belajarnya.`;
@@ -1370,8 +1370,8 @@ export function evaluateTargetChoiceBridge(
     affinityLevel = 'exploratory';
     headline =
       source === 'parent'
-        ? `${target.name} cukup jauh dari kebiasaan utamamu — bahan diskusi penting bersama orang tua`
-        : `${target.name} cukup berbeda dari kebiasaan utamamu — layak diuji dulu lewat langkah kecil`;
+        ? `${target.name} cukup jauh dari kebiasaan utamamu, jadi ini bahan diskusi penting bersama orang tua`
+        : `${target.name} cukup berbeda dari kebiasaan utamamu, jadi layak diuji dulu lewat langkah kecil`;
     headline_en =
       source === 'parent'
         ? `${target.name_en} stretches a different side of you — a helpful starting point to discuss with parents`

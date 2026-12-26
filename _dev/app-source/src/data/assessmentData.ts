@@ -3756,7 +3756,7 @@ export const CHAPTERS: Chapter[] = [
             "id": "q16_opt7",
             "label": "Membangun suasana tim yang akrab, saling percaya, dan memastikan semua anggota merasa dihargai",
             "label_en": "Nurturing team camaraderie, psychological safety, and ensuring every voice feels valued",
-            "description": "Kamu peka terhadap dinamika hubungan dan menciptakan kenyamanan emosional di mana tim bisa bekerja bahagia.",
+            "description": "Kamu peka terhadap dinamika hubungan dan menciptakan kenyamanan emosional sehingga tim bisa bekerja bahagia.",
             "description_en": "You safeguard team harmony and cultivate psychological safety where people flourish.",
             "weights": {
               "social": 3,
@@ -4233,7 +4233,7 @@ export const CHAPTERS: Chapter[] = [
               "spatial": 2,
               "communication": 2
             },
-            "evidenceNote": "Mengontekstualisasikan konsep teoritis ke dalam realitas lingkungan sekitar siswa",
+            "evidenceNote": "Mengontekstualisasikan konsep teoretis ke dalam realitas lingkungan sekitar siswa",
             "evidenceNote_en": "Contextualizes abstract theory within learners’ immediate physical reality",
             "indicators": {
               "ability": 3,

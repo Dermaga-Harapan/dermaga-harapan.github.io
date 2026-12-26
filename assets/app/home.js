@@ -66,10 +66,10 @@
       const errs = [];
       const need = (id, eid, id_, en) => { if (!$(id).value.trim()) { $(id).setAttribute('aria-invalid', 'true'); $(eid).textContent = L(id_, en); errs.push(id); } };
       need('f-name', 'e-name', 'Mohon isi namamu terlebih dahulu.', 'Please write your name first.');
-      if (!$('f-school').value.trim()) { $('f-school').setAttribute('aria-invalid', 'true'); $('e-school').textContent = L('Mohon isi nama asal sekolahmu terlebih dahulu.', 'Please write the name of your school first.'); errs.push('f-school'); }
+      if (!$('f-school').value.trim()) { $('f-school').setAttribute('aria-invalid', 'true'); $('e-school').textContent = L('Isi nama sekolahmu dulu, ya.', 'Please write the name of your school first.'); errs.push('f-school'); }
       need('f-grade', 'e-grade', 'Mohon pilih kelasmu.', 'Please choose your grade.');
       need('f-level', 'e-level', 'Mohon pilih jenjang pendidikanmu.', 'Please choose your school level.');
-      if (!$('f-ok').checked) { $('f-ok').setAttribute('aria-invalid', 'true'); $('e-ok').textContent = L('Harap setujui pemberitahuan privasi data untuk melanjutkan.', 'Please agree to the data privacy note to continue.'); errs.push('f-ok'); }
+      if (!$('f-ok').checked) { $('f-ok').setAttribute('aria-invalid', 'true'); $('e-ok').textContent = L('Setujui dulu pemberitahuan privasi untuk melanjutkan.', 'Please agree to the data privacy note to continue.'); errs.push('f-ok'); }
       const st = f.querySelector('[data-form-status]');
       if (errs.length) { st.textContent = L(`${errs.length} isian perlu diperbaiki.`, `${errs.length} ${errs.length > 1 ? 'fields need' : 'field needs'} fixing.`); $(errs[0]).focus(); return; }
       const bio = { name: $('f-name').value.trim(), school: $('f-school').value.trim(), grade: grade.value, level: level.value, dream: dream.value.trim(), consent: true, at: Date.now() };

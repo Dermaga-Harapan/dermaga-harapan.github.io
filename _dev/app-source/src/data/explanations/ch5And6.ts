@@ -30,7 +30,7 @@ export const CH5_6_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     meaning_en: 'Improving a neighborhood means caring for its people—creating warm activities for kids or seniors so nobody feels forgotten.',
     dailyExample: 'Kamu ingin mengadakan sore mendongeng untuk anak-anak komplek atau senam dan obrolan santai akhir pekan bersama warga lanjut usia di sekitar rumah.',
     dailyExample_en: 'You picture hosting weekend reading circles for neighborhood kids or friendly tea-and-story mornings for local seniors.',
-    clarification: 'Opsi ini menonjolkan pelayanan sosial antar-generasi dan kepedulian emosional pada warga rentan.',
+    clarification: 'Opsi ini menonjolkan pelayanan sosial antargenerasi dan kepedulian emosional pada warga rentan.',
     clarification_en: 'This highlights intergenerational care and emotional warmth in community life.',
     reassurance: 'Kepedulian terhadap kesejahteraan sosial warga menunjukkan panggilan kuat di bidang pekerjaan sosial, psikologi, dan pendidikan.',
     reassurance_en: 'Nurturing community well-being reflects strong instincts for social work, education, and care professions.'
