@@ -178,7 +178,7 @@ CH = [('#landasan', 'Akar masalah', 'The root', 'Bekal belajar yang belum kuat',
       ('#visi', 'Jawaban kami', 'Our answer', 'Kenapa Dermaga Harapan hadir', 'Why Dermaga Harapan exists'), ('#pesan', 'Janji kami', 'Our promise', 'Pesan, inklusi, dan data', 'Letters, inclusion and data')]
 
 # data principle 1 as the form's privacy note says it
-data4[0] = ('1', 'Kami mencatat nama, sekolah, kelas, cita-cita, jawaban, dan tautan hasilmu.', 'We record your name, school, grade, dream, answers and the link to your results.')
+data4[0] = ('1', 'Kami mencatat nama, sekolah, kelas, jenjang, cita-cita, jawaban, dan tautan hasilmu.', 'We record your name, school, grade, level, dream, answers and the link to your results.')
 ARROW = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>'
 def more(href, i, e):
     return f'<a class="ab-more" href="{href}"><span data-en="{en_attr(e)}">{A(i)}</span>{ARROW}</a>'
@@ -281,7 +281,7 @@ body = f'''<main id="top" class="about about--short">
 </main>'''
 page('tentang.html', 'Tentang Dermaga Harapan: siapa kami dan kenapa ini dibuat', 'About Dermaga Harapan: who we are and why we made this',
      'Apa itu Dermaga Harapan, kenapa dibuat, siapa pembuatnya, dan bagaimana datamu dijaga.',
-     body, '<script src="assets/app/cinema.js?v=136"></script>', current='tentang.html')
+     body, '<script src="assets/app/cinema.js?v=137"></script>', current='tentang.html')
 
 # ================= riset.html =================
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'peta.py')).read())
@@ -506,4 +506,4 @@ body = f'''<main id="top" class="about about--riset">
 </main>'''
 page('riset.html', 'Riset dan Komitmen Dermaga Harapan: PISA 2025, guru BK, inklusi, dan data', 'Dermaga Harapan research and commitments: PISA 2025, BK teachers, inclusion and data',
      'Dari bekal belajar yang belum kuat, salah jurusan, sampai bonus demografi 2045: kenapa Dermaga Harapan hadir dan apa yang kami janjikan.',
-     body, '<script src="assets/app/cinema.js?v=136"></script>')
+     body, '<script src="assets/app/cinema.js?v=137"></script>')

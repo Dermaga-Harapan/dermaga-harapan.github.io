@@ -758,36 +758,36 @@ export const CAREER_PATHWAYS: CareerPathwayDef[] = [
         relevanceReason: 'Analisis daya dukung lingkungan berbasis SIG, geomorfologi keruangan, dan pemetaan risiko bencana yang menjadi instrumen utama tata ruang.',
         relevanceReason_en: 'GIS spatial carrying capacity, terrain geomorphology, and environmental hazard zoning core to regional planning.',
         keyStrengths: [
-          'Pemahaman ekosistem alami, rantai makanan, dan keanekaragaman hayati',
-          'Metode inventarisasi flora dan fauna langka yang terancam punah',
-          'Analisis daya dukung lingkungan dan restorasi ekosistem yang rusak (mangrove/gambut)',
-          'Riset biomonitoring indikator biologis kebersihan perairan'
+          'Pembacaan bentang alam: bentuk lahan, iklim, tanah, dan aliran air di suatu wilayah',
+          'Pemetaan digital dengan sistem informasi geografis (SIG) dan citra satelit',
+          'Analisis daya dukung lingkungan sebagai dasar penataan ruang',
+          'Pemetaan daerah rawan bencana seperti banjir, longsor, dan kekeringan'
         ],
         keyStrengths_en: [
-          'Ecosystem dynamics, trophic webs, and species biodiversity stewardship',
-          'Field census methods for threatened and endangered biodiversity',
-          'Carrying capacity modeling and habitat restoration (mangroves, peatlands)',
-          'Aquatic biomonitoring using macroinvertebrate indicator species'
+          'Reading landscapes through landforms, climate, soils, and the flow of water',
+          'Digital mapping with geographic information systems (GIS) and satellite imagery',
+          'Environmental carrying capacity analysis as a basis for spatial planning',
+          'Mapping areas prone to hazards such as floods, landslides, and drought'
         ],
-        uniqueFocus: 'Melindungi keutuhan rantai kehidupan biologis dan memastikan ekosistem alami tetap seimbang.',
-        uniqueFocus_en: 'Safeguarding ecological biodiversity and understanding how living communities sustain planetary balance.',
+        uniqueFocus: 'Memahami hubungan antara manusia, alam, dan ruang, termasuk alasan suatu wilayah berkembang atau rawan bencana.',
+        uniqueFocus_en: 'Understanding how people, nature, and place are connected, including why some areas thrive and others are prone to disaster.',
         typicalActivities: [
-          'Melakukan ekspedisi sensus satwa liar di kawasan hutan lindung',
-          'Meneliti efektivitas tanaman penyerap polutan untuk fitoremediasi tanah',
-          'Memublikasikan riset dampak krisis iklim terhadap kepunahan biota laut lokal'
+          'Mengukur dan mencatat kondisi lahan di lapangan dengan GPS dan drone',
+          'Membandingkan citra satelit dari beberapa tahun untuk melihat perubahan tutupan lahan',
+          'Menyusun peta risiko banjir sebagai masukan bagi rencana tata ruang daerah'
         ],
         typicalActivities_en: [
-          'Executing field ecological surveys in protected conservation preserves',
-          'Testing native plant hyperaccumulators for soil phytoremediation',
-          'Authoring research on warming sea temperatures and coral reef resilience'
+          'Surveying and recording land conditions in the field with GPS and drones',
+          'Comparing satellite images from different years to track land cover change',
+          'Drafting flood risk maps as input for regional spatial plans'
         ],
         additionalCompetenciesNeeded: [
-          'Penguasaan metode statistik ekologi kuantitatif',
-          'Keterampilan menulis rekomendasi kebijakan konservasi yang menarik bagi pemerintah'
+          'Penguasaan statistik dan pemrograman dasar untuk mengolah data spasial',
+          'Kemampuan menjelaskan isi peta kepada warga dan pemerintah daerah'
         ],
         additionalCompetenciesNeeded_en: [
-          'Ecological informatics and biodiversity statistical modeling',
-          'Translating conservation findings into actionable legislative briefs'
+          'Statistics and basic programming for working with spatial data',
+          'Explaining what maps show to residents and local governments'
         ]
       }
     ],
@@ -869,36 +869,36 @@ export const CAREER_PATHWAYS: CareerPathwayDef[] = [
         relevanceReason: 'Kekuatan semantik, penyuntingan pesan persuasif, dan kepekaan stilistika wacana publik yang memikat audiens.',
         relevanceReason_en: 'Linguistic precision, persuasive discourse stylistics, and compelling semantic craftsmanship.',
         keyStrengths: [
-          'Ketajaman logika penalaran pasal dan konstruksi argumentasi hukum',
-          'Kemampuan menelaah risiko legal sebelum suatu pernyataan dipublikasikan',
-          'Penyusunan draf kontrak kerja sama dan perlindungan hak cipta intelektual',
-          'Advokasi hak-hak konstitusional publik melalui jalur regulasi'
+          'Kepekaan memilih kata dan gaya bahasa sesuai pembaca yang dituju',
+          'Penyuntingan naskah agar jelas, runtut, dan mudah dipahami',
+          'Analisis makna dan cara sebuah wacana memengaruhi pembaca',
+          'Penerjemahan pesan ke bahasa lain dengan tetap memperhatikan budaya pembacanya'
         ],
         keyStrengths_en: [
-          'Logical statutory analysis and disciplined legal argument construction',
-          'Pre-publication legal risk evaluation and liability mitigation',
-          'Drafting bilateral agreements and intellectual property protections',
-          'Constitutional rights advocacy through regulatory policy avenues'
+          'A feel for choosing words and style to suit the intended readers',
+          'Editing texts so they are clear, coherent, and easy to follow',
+          'Analyzing meaning and how a text influences its readers',
+          'Translating messages into other languages with the readers’ culture in mind'
         ],
-        uniqueFocus: 'Menjaga agar seluruh komunikasi dan langkah strategis institusi berdiri tegak di atas landasan hukum yang sah dan tak terbantahkan.',
-        uniqueFocus_en: 'Anchoring institutional communications and initiatives upon robust legal legitimacy and compliance.',
+        uniqueFocus: 'Mendalami cara kerja bahasa, lalu memakainya untuk menyusun pesan yang jelas, tepat, dan enak dibaca.',
+        uniqueFocus_en: 'Exploring how language works, then using it to craft messages that are clear, accurate, and a pleasure to read.',
         typicalActivities: [
-          'Menelaah risiko tuntutan hukum dari sebuah program kampanye sebelum diluncurkan',
-          'Menyusun draf perjanjian kerja sama kemitraan strategis dengan institusi lain',
-          'Melakukan mediasi formal ketika terjadi sengketa perselisihan antarlembaga'
+          'Menulis dan menyunting naskah pidato, artikel, atau konten kampanye',
+          'Menelaah pilihan kata dalam pemberitaan dan percakapan publik',
+          'Menerjemahkan materi komunikasi untuk pembaca dari negara lain'
         ],
         typicalActivities_en: [
-          'Reviewing campaign messaging to insulate organizations against legal disputes',
-          'Drafting strategic memoranda of understanding between international bodies',
-          'Mediating formal administrative disputes between regulatory bodies'
+          'Writing and editing speeches, articles, or campaign content',
+          'Examining word choice in news coverage and public conversation',
+          'Translating communication materials for readers in other countries'
         ],
         additionalCompetenciesNeeded: [
-          'Kemampuan menyederhanakan bahasa pasal yang kaku menjadi bahasa yang ramah bagi publik awam',
-          'Keterampilan komunikasi persuasif di media sosial'
+          'Dasar strategi komunikasi dan hubungan masyarakat',
+          'Keterampilan membuat konten untuk media digital'
         ],
         additionalCompetenciesNeeded_en: [
-          'Demystifying dense legal clauses into accessible, human language for the public',
-          'Modern digital advocacy and compelling narrative communication'
+          'The basics of communication strategy and public relations',
+          'Creating content for digital media'
         ]
       },
       {
