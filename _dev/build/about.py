@@ -281,7 +281,7 @@ body = f'''<main id="top" class="about about--short">
 </main>'''
 page('tentang.html', 'Tentang Dermaga Harapan: siapa kami dan kenapa ini dibuat', 'About Dermaga Harapan: who we are and why we made this',
      'Apa itu Dermaga Harapan, kenapa dibuat, siapa pembuatnya, dan bagaimana datamu dijaga.',
-     body, '<script src="assets/app/cinema.js?v=145"></script>', current='tentang.html')
+     body, '<script src="assets/app/cinema.js?v=146"></script>', current='tentang.html')
 
 # ================= riset.html =================
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'peta.py')).read())
@@ -313,6 +313,7 @@ body = f'''<main id="top" class="about about--riset">
       {p('Cerita tentang satu pilihan di bangku sekolah dan ke mana pilihan itu bisa membawa Indonesia pada 2045.', 'The story of one choice made at school, and where it could take Indonesia by 2045.', 'chero__lead')}
     </div>
   </section>
+  <aside class="wrap forstud" aria-label="Untuk siswa"><p><b data-en="Are you a student?">Kamu siswa?</b> <span data-en="This page is written for teachers, parents and schools. The figures describe many people at once, and they do not predict your own path. You can go straight to the test and get to know your interests.">Halaman ini ditulis untuk guru, orang tua, dan sekolah. Angkanya menggambarkan keadaan banyak orang sekaligus dan tidak meramalkan jalanmu sendiri. Kamu boleh langsung ke tes dan mengenali minatmu.</span> <a class="link" href="index.html#mulai" data-en="Go to the test">Ke tes</a></p></aside>
 
   <!-- the opening: one student, one evening -->
   <section class="scene scene--paper st st--open" aria-labelledby="st-open">
@@ -507,4 +508,4 @@ body = f'''<main id="top" class="about about--riset">
 </main>'''
 page('riset.html', 'Riset dan Komitmen Dermaga Harapan: PISA 2025, guru BK, inklusi, dan data', 'Dermaga Harapan research and commitments: PISA 2025, BK teachers, inclusion and data',
      'Dari bekal belajar yang belum kuat, salah jurusan, sampai bonus demografi 2045: kenapa Dermaga Harapan hadir dan apa yang kami janjikan.',
-     body, '<script src="assets/app/cinema.js?v=145"></script>')
+     body, '<script src="assets/app/cinema.js?v=146"></script>')

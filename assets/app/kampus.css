@@ -4,11 +4,10 @@
   --ed-rule: color-mix(in oklab, var(--p-ink) 15%, transparent);
   --ed-rule-2: color-mix(in oklab, var(--p-ink) 34%, transparent);
   --ed-in: 12px; --ed-ease: cubic-bezier(.22, 1, .36, 1);
-  --ed-ember: #9f4514; --ed-lamp: #ffb27d;
   --bw: 1px; --r-card: 16px; --pop: none; --pop-lg: none; --g-accent-soft: #fbeadb;
   --fs-h2: clamp(28px, 1.25vw + 23px, 42px); --lh-head: 1.14;
 }
-html[data-theme="dark"] .app--campus { --pop: none; --pop-lg: none; --ed-ember: #f6ad7f; --g-accent-soft: #2c2320; }
+html[data-theme="dark"] .app--campus { --pop: none; --pop-lg: none; --g-accent-soft: #2c2320; }
 
 /* ground: plain paper; the gulls keep to the open sky at the top right, and leave on phones */
 html:not([data-theme="dark"]) body:has(> .app--campus) { background-image: var(--paper-tex) !important; background-size: 240px 240px !important; }
@@ -16,16 +15,9 @@ html:not([data-theme="dark"]) body .app--campus .has-stars { background-image: n
 html:not([data-theme="dark"]) body:has(> .app--campus) .has-stars > .dh-stars, html:not([data-theme="dark"]) body.has-stars:has(> .app--campus) > .dh-stars { -webkit-mask: radial-gradient(46% 200px at 100% 0, #000 30%, transparent) no-repeat; mask: radial-gradient(46% 200px at 100% 0, #000 30%, transparent) no-repeat; }
 @media (max-width: 767px) { html:not([data-theme="dark"]) body:has(> .app--campus) .has-stars > .dh-stars, html:not([data-theme="dark"]) body.has-stars:has(> .app--campus) > .dh-stars { display: none !important; } }
 
-/* headings and chapter markers: 03 / PELABUHAN RESMI */
+/* headings (the section badges stay as on the other pages) */
 html body .app--campus :is(h1, h2) { font-weight: 700 !important; }
 html body .app--campus .results__head h2 { font-size: var(--fs-h2); letter-spacing: -.028em; line-height: var(--lh-head); }
-html body .app--campus .slate { gap: 0; color: var(--ed-ember); font: 500 13px/1.3 var(--mono) !important; letter-spacing: .08em; }
-html body .app--campus .chero .slate { color: var(--ed-lamp); }
-html body .app--campus .slate .slate__n.slate__n.slate__n { padding: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; outline: 0 !important; border: 0 !important; transform: none; color: inherit !important; font: inherit; letter-spacing: inherit; }
-html body .app--campus .slate .slate__n.slate__n.slate__n::after { content: "/"; position: static; margin: 0 10px; border: 0; opacity: .55; }
-html body .app--campus .slate:has(.slate__n svg) .slate__n.slate__n.slate__n, html body .app--campus .chero .slate .slate__n.slate__n.slate__n { margin-right: 10px; }
-html body .app--campus .slate:has(.slate__n svg) .slate__n.slate__n.slate__n::after, html body .app--campus .chero .slate .slate__n.slate__n.slate__n::after { content: none; }
-html body .app--campus .slate::after { width: 56px !important; height: 1px !important; margin-left: 16px; background: currentColor !important; -webkit-mask: none; mask: none; opacity: .5; }
 
 /* buttons */
 html body .app--campus .btn { border: 1px solid transparent !important; border-radius: 12px !important; font-weight: 600 !important; box-shadow: none !important; }
