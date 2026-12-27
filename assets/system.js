@@ -78,6 +78,8 @@ function nav() {
   const setOpen = open => {
     nav.classList.toggle('is-open', open);
     document.body.classList.toggle('nav-locked', open);
+    /* the page behind the open menu can't be reached with Tab or a screen reader */
+    document.querySelectorAll('main, footer').forEach(el => { el.inert = open; });
     if (toggle) { toggle.setAttribute('aria-expanded', String(open)); toggle.innerHTML = open ? cross : bars; }
   };
   toggle?.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));

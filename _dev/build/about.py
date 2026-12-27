@@ -281,7 +281,7 @@ body = f'''<main id="top" class="about about--short">
 </main>'''
 page('tentang.html', 'Tentang Dermaga Harapan: siapa kami dan kenapa ini dibuat', 'About Dermaga Harapan: who we are and why we made this',
      'Apa itu Dermaga Harapan, kenapa dibuat, siapa pembuatnya, dan bagaimana datamu dijaga.',
-     body, '<script src="assets/app/cinema.js?v=141"></script>', current='tentang.html')
+     body, '<script src="assets/app/cinema.js?v=142"></script>', current='tentang.html')
 
 # ================= riset.html =================
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'peta.py')).read())
@@ -323,7 +323,7 @@ body = f'''<main id="top" class="about about--riset">
           {p('Nara kelas 12. Formulir pendaftaran kuliah sudah terbuka di layar, tapi kolom jurusannya masih kosong. Ia belum tahu apa yang ia suka, apa yang ia bisa, dan kepada siapa harus bertanya.', 'Nara is in grade 12. The university application is open on the screen, but the major is still blank. Nara does not know what they like, what they are good at, or whom to ask.')}
           {p('Nara tokoh rekaan. Keadaannya tidak. Setiap angka di halaman ini berasal dari data nyata tentang siswa Indonesia.', 'Nara is made up. The situation is not. Every number on this page comes from real data about Indonesian students.')}
         </div>
-        <nav class="chapters" aria-label="Alur cerita" data-en-aria-label="How the story goes" data-rise>
+        <nav class="chapters" id="alur" aria-label="Alur cerita" data-en-aria-label="How the story goes" data-rise>
           <p class="t-label" data-en="How the story goes">Alur cerita</p>
           <ol>{''.join(f'<li><a href="{href}"><span class="chapters__n">{n}</span><span><small data-en="{A(ke)}">{A(k)}</small><span data-en="{A(e)}">{A(i)}</span></span></a></li>' for n, (href, k, ke, i, e) in enumerate(CH, 1))}</ol>
         </nav>
@@ -503,7 +503,8 @@ body = f'''<main id="top" class="about about--riset">
     </div>
   </section>
 
+<a class="toindex" href="#alur"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10.5v-8M2.5 6 6 2.5 9.5 6"/></svg><span data-en="Story outline">Alur cerita</span></a>
 </main>'''
 page('riset.html', 'Riset dan Komitmen Dermaga Harapan: PISA 2025, guru BK, inklusi, dan data', 'Dermaga Harapan research and commitments: PISA 2025, BK teachers, inclusion and data',
      'Dari bekal belajar yang belum kuat, salah jurusan, sampai bonus demografi 2045: kenapa Dermaga Harapan hadir dan apa yang kami janjikan.',
-     body, '<script src="assets/app/cinema.js?v=141"></script>')
+     body, '<script src="assets/app/cinema.js?v=142"></script>')

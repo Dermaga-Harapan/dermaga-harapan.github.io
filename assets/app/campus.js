@@ -9,7 +9,9 @@
   let filter = 'all', query = '', searched = null, searching = false, copied = null;
   /* the campus directory: every campus in assets/data/kampus.js, searchable by name, abbreviation, old name, city or province */
   const KAMPUS = window.DH_KAMPUS || [];
-  let dq = '', dg = 'all', dn = 24;
+  /* the first screenful of campuses: fewer on a phone, where each card takes a full row */
+  const STEP = matchMedia('(max-width: 639px)').matches ? 8 : 24;
+  let dq = '', dg = 'all', dn = STEP;
   const GROUPS = () => ({ all: L('Semua', 'All'), ptn: L('Universitas negeri', 'State universities'), poltek: L('Politeknik negeri', 'State polytechnics'), seni: L('Seni negeri', 'State arts'), ptkin: L('Islam negeri', 'State Islamic'), agama: L('Keagamaan lain', 'Other faiths'), pts: L('Swasta', 'Private'), dinas: L('Kedinasan & akademi', 'Civil-service & academies') });
   const inGroup = (c, g) => g === 'all' || c.g === g || (g === 'poltek' && c.g === 'akn') || (g === 'dinas' && c.g === 'akad');
   const ROUTE = { ptn: 'SNBP · SNBT · ' + 'Mandiri', poltek: 'SNBP · SNBT · SM-KPN', seni: 'SNBP · SNBT · Mandiri', ptkin: 'SPAN-PTKIN · UM-PTKIN · SNBP · SNBT' };
@@ -71,8 +73,10 @@
     const titles = { all: L('Semua jadwal 2027', 'The combined 2027 timeline'), ptn: L('Jadwal seleksi PTN 2027', '2027 state university admissions'), bea: L('Peluang beasiswa 2027', '2027 scholarships'), news: L('Kabar & tips kampus', 'Campus news & tips') };
     const catName = c => ({ ptn: L('Jadwal Seleksi PTN', 'State University Intake'), bea: L('Peluang Beasiswa', 'Scholarship Opportunity'), news: L('Kabar & Kebijakan Kampus', 'Campus News & Policy') }[c]);
     const active = document.activeElement && document.activeElement.id;
+    /* the page is drawn again on every choice, so a keyboard user keeps their place on the button they pressed */
+    const held = root.contains(document.activeElement) && ['filter', 'dgroup'].find(k => k in document.activeElement.dataset), heldV = held && document.activeElement.dataset[held];
     root.innerHTML = `
-      <div class="cbar"><div><p class="slate"><span class="slate__n">01</span><span>${L('Cari rute', 'Find your route')}</span></p><h2 class="cbar__h">${L('Cari agenda, beasiswa, atau tautan resmi', 'Search the timeline, scholarships or official links')}</h2></div>
+      <div class="cbar" id="cari"><div><p class="slate"><span class="slate__n">01</span><span>${L('Cari rute', 'Find your route')}</span></p><h2 class="cbar__h">${L('Cari agenda, beasiswa, atau tautan resmi', 'Search the timeline, scholarships or official links')}</h2></div>
         ${hasResult ? `<a class="btn btn--secondary" href="hasil.html">← ${L('Kembali ke hasil asesmenmu', 'Back to my assessment results')}</a>` : ''}</div>
       <div class="controls">
         <form class="search" role="search" data-search>
@@ -90,7 +94,7 @@
           <div class="btn-row"><a class="btn btn--secondary btn--sm" href="${esc(l.url)}" target="_blank" rel="noopener">${L('Buka halaman resminya', 'Open the page')}</a><button class="btn btn--secondary btn--sm" type="button" data-copy="${i}">${copied === i ? L('Tersalin', 'Copied') : L('Salin', 'Copy')}</button></div></article>`).join('')}</div>`
         : searched.campus.length ? '' : `<div class="answer">${esc(searched.text)}</div>`}</section>` : ''}
       ${seaSection(items, titles[filter], catName)}
-      <section class="results results--dir" aria-labelledby="dir-h">
+      <section class="results results--dir" id="situs" aria-labelledby="dir-h">
         <div class="results__head"><div><p class="slate"><span class="slate__n">03</span><span>${L('Pelabuhan resmi', 'Official harbours')}</span></p><h2 id="dir-h">${L('Pintasan ke Situs Resmi Kampus dan Seleksi', 'Quick directory of official campus and admission portals')}</h2><p class="muted" style="margin:6px 0 0">${L('Langsung ke situs penerimaan resmi, tanpa perantara.', 'Straight to the official admission sites, no middlemen.')}</p></div></div>
         <div class="portals">${PORTALS.map(p => `<a class="portal" href="${esc(p.url)}" target="_blank" rel="noopener"><b>${esc(p.ab)}</b><span>${esc(p.name)}</span><small>${esc(t(p.desc))}</small></a>`).join('')}</div>
       </section>
@@ -102,6 +106,7 @@
       if (fp === 'jump') { const d = [...root.querySelectorAll('.sea__card')].find(vis); if (d) { d.setAttribute('tabindex', '-1'); d.focus({ preventScroll: true }); d.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
       else { const b = root.querySelector(fp[0] === 'm' ? `.seam [data-pick="${fp.slice(1)}"]` : `.sea [data-pick="${fp.slice(1)}"]`); if (b) { b.focus({ preventScroll: true }); const d = fp[0] === 'm' ? b.closest('.seam__m') : root.querySelector('#tl-detail'); const r = d && d.getBoundingClientRect(); if (r && (r.bottom > innerHeight || r.top < 0)) d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }
     }
+    if (held) root.querySelector(`[data-${held}="${heldV}"]`)?.focus({ preventScroll: true });
     if (active === 'cq' || active === 'dq') { const i = document.getElementById(active); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
   }
 
@@ -149,7 +154,7 @@
       return `${pre}<div class="seam__m"><h3 class="seam__mh">${esc(monthName(m, true))}</h3><div class="seam__items">${l.map(it => `<button type="button" class="seam__it seam__it--${it.cat}${status(it).k === 'past' ? ' is-past' : ''}" data-pick="${idx(it)}" aria-expanded="${it === sel}"><b>${esc(t(it.sh || it.title))}</b><span>${esc(t(it.time))}${it.est ? ' · ' + L('perkiraan', 'estimate') : ''}</span></button>`).join('')}</div>
         ${l.includes(sel) ? detail(sel) : ''}</div>`;
     }).join('');
-    return `<section class="results results--tl" aria-labelledby="tl-h">
+    return `<section class="results results--tl" id="jadwal" aria-labelledby="tl-h">
         <div class="results__head"><div><p class="slate"><span class="slate__n">02</span><span>${L('Jadwal pelayaran', 'Sailing schedule')}</span></p><h2 id="tl-h">${esc(title)}</h2></div><span class="t-small muted" role="status">${L(`Menampilkan ${items.length} agenda`, `Showing ${items.length} ${items.length === 1 ? 'item' : 'items'}`)}</span></div>
         ${!items.length ? `<div class="empty"><h3>${L('Tidak ada agenda yang cocok', 'No matching items')}</h3><p class="muted">${L('Coba kata kunci lain, misalnya SNBP, KIP, UTBK, atau nama beasiswa.', 'Try another keyword, such as SNBP, KIP, UTBK, or a scholarship name.')}</p><button class="btn btn--secondary" type="button" data-reset>${L('Hapus pencarian', 'Reset the search')}</button></div>` : `
         ${next.length ? `<div class="deps"><div class="deps__head"><h3>${L('Papan keberangkatan', 'Departures board')}</h3><button type="button" class="btn btn--secondary btn--sm" data-ics="all">${L(`Simpan ${items.filter(it => status(it).k !== 'past').length} agenda ke kalender`, `Add ${items.filter(it => status(it).k !== 'past').length} items to your calendar`)}</button></div>
@@ -203,17 +208,18 @@
         <div class="filters" role="group" aria-label="${L('Jenis kampus', 'Campus type')}">${Object.entries(GROUPS()).map(([k, v]) => `<button type="button" data-dgroup="${k}" aria-pressed="${dg === k}">${esc(v)}</button>`).join('')}</div></div>
         <p class="t-small muted" role="status" style="margin:14px 0">${L(`${all.length} kampus ditemukan`, `${all.length} ${all.length === 1 ? 'campus' : 'campuses'} found`)}</p>
         ${shown.length ? `<div class="kcards">${shown.map(campusCard).join('')}</div>${all.length > shown.length ? `<p style="margin:18px 0 0;text-align:center"><button class="btn btn--secondary" type="button" data-dmore>${L(`Tampilkan lebih banyak (${all.length - shown.length} lagi)`, `Show more (${all.length - shown.length} left)`)}</button></p>` : ''}`
-        : `<div class="empty"><h3>${L('Kampus itu belum ada di daftar ini', 'No campus found')}</h3><p class="muted">${L('Coba singkatan atau nama kotanya. Kalau kampusmu belum ada, cek datanya di PDDikti.', 'Try its abbreviation or city. If your campus is missing, look it up on PDDikti.')}</p><a class="btn btn--secondary" href="https://pddikti.kemdiktisaintek.go.id/" target="_blank" rel="noopener">${L('Buka PDDikti', 'Open PDDikti')}</a></div>`}
+        : `<div class="empty"><h3>${L('Kampus itu belum ada di daftar ini', 'No campus found')}</h3><p class="muted">${L('Coba singkatan atau nama kotanya. Kalau kampusmu belum ada, cek datanya di PDDikti.', 'Try its abbreviation or city. If your campus is missing, look it up on PDDikti.')}</p><div class="btn-row"><button class="btn btn--primary" type="button" data-dreset>${L('Hapus pencarian', 'Reset the search')}</button><a class="btn btn--secondary" href="https://pddikti.kemdiktisaintek.go.id/" target="_blank" rel="noopener">${L('Buka PDDikti', 'Open PDDikti')}</a></div></div>`}
         <p class="kdir__note t-small muted">${L('Alamat situs dicek ulang pada 18 Desember 2026. Selalu cek status akreditasi kampus dan program studi di PDDikti atau BAN-PT, karena bisa berubah.', 'Addresses re-checked on 18 December 2026. Always check accreditation on PDDikti or BAN-PT, as it can change.')}</p>
       </section>`;
   }
 
   function wire() {
     const dinp = document.getElementById('dq');
-    if (dinp) dinp.oninput = () => { dq = dinp.value; dn = 24; paint(); };
-    root.querySelector('[data-dclear]')?.addEventListener('click', () => { dq = ''; dn = 24; paint(); document.getElementById('dq').focus(); });
-    root.querySelectorAll('[data-dgroup]').forEach(b => b.onclick = () => { dg = b.dataset.dgroup; dn = 24; paint(); });
-    root.querySelector('[data-dmore]')?.addEventListener('click', () => { dn += 48; paint(); });
+    if (dinp) dinp.oninput = () => { dq = dinp.value; dn = STEP; paint(); };
+    root.querySelector('[data-dclear]')?.addEventListener('click', () => { dq = ''; dn = STEP; paint(); document.getElementById('dq').focus(); });
+    root.querySelectorAll('[data-dgroup]').forEach(b => b.onclick = () => { dg = b.dataset.dgroup; dn = STEP; paint(); });
+    root.querySelector('[data-dmore]')?.addEventListener('click', () => { const from = dn; dn += STEP * 2; paint(); const c = root.querySelectorAll('.results--kampus .kcard')[from]; if (c) { c.setAttribute('tabindex', '-1'); c.focus({ preventScroll: true }); } });
+    root.querySelector('[data-dreset]')?.addEventListener('click', () => { dq = ''; dg = 'all'; dn = STEP; paint(); document.getElementById('dq').focus(); });
     const inp = document.getElementById('cq');
     inp.oninput = () => { query = inp.value; paint(); };
     root.querySelector('[data-search]').onsubmit = e => { e.preventDefault(); runSearch(query); };
@@ -235,6 +241,8 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     paint();
+    /* the sections are drawn by this script, so a link such as kampus.html#direktori is followed here */
+    if (/^#(cari|jadwal|situs|direktori)$/.test(location.hash)) document.querySelector(location.hash)?.scrollIntoView();
     const q = new URL(location.href).searchParams.get('q'); if (q) { query = q; runSearch(q); }
   });
   document.addEventListener('dh:lang', paint);

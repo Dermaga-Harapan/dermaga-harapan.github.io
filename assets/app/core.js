@@ -75,6 +75,13 @@
   addEventListener('load', starSoon);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { starSoon(); const m = document.querySelector('main'); if (m) new MutationObserver(starSoon).observe(m, { childList: true, subtree: true }); });
   else { starSoon(); const m = document.querySelector('main'); if (m) new MutationObserver(starSoon).observe(m, { childList: true, subtree: true }); }
+  /* printing: parts that wait for the scroll are shown at once, on the light colours; the chosen theme comes back after */
+  let kept = null;
+  addEventListener('beforeprint', () => {
+    document.querySelectorAll('[data-rise], [data-grow], .petafig').forEach(el => el.classList.add('is-in'));
+    if (kept === null) kept = document.documentElement.dataset.theme || ''; document.documentElement.dataset.theme = 'light';
+  });
+  addEventListener('afterprint', () => { if (kept === null) return; if (kept) document.documentElement.dataset.theme = kept; else delete document.documentElement.dataset.theme; kept = null; });
   document.addEventListener('click', e => { if (e.target.closest('[data-theme-toggle]')) DH.setTheme(DH.theme() === 'dark' ? 'light' : 'dark'); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paintTheme); else paintTheme(); document.addEventListener('dh:lang', paintTheme);
 

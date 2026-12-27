@@ -36,9 +36,9 @@ def page(name, title_id, title_en, desc, body, scripts, current=None, results=Fa
 {nav(current, results)}
 {body}
 {FOOT}
-<script src="assets/app/config.js?v=141"></script>
+<script src="assets/app/config.js?v=142"></script>
 <script src="assets/data/questions.js"></script>
-<script src="assets/app/core.js?v=141"></script>
+<script src="assets/app/core.js?v=142"></script>
 {scripts}
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
@@ -46,9 +46,9 @@ def page(name, title_id, title_en, desc, body, scripts, current=None, results=Fa
 </html>
 '''
     if name in ANIM_PAGES:   # the pages that show Dema (the seagull) or the lantern load the animation sheet (assets/css/animasi.css)
-        app = '<link rel="stylesheet" href="assets/app/app.css?v=141">'
+        app = '<link rel="stylesheet" href="assets/app/app.css?v=142">'
         assert app in out
-        out = out.replace(app, app + '\n<link rel="stylesheet" href="assets/css/animasi.css?v=141">', 1)
+        out = out.replace(app, app + '\n<link rel="stylesheet" href="assets/css/animasi.css?v=142">', 1)
     if name != 'hasil.html':   # only the results page loads three.js (the closing scene)
         out = '\n'.join(l for l in out.split('\n') if 'type="importmap"' not in l)
     if name == 'tes.html':   # inside the test the student has already set sail: no "Set sail" buttons
@@ -62,13 +62,13 @@ def page(name, title_id, title_en, desc, body, scripts, current=None, results=Fa
 page('tes.html', 'Tes Dermaga Harapan: 30 pertanyaan minat, bidang, dan jurusan', 'Dermaga Harapan test: 30 questions on interests, fields and majors',
      'Panduan singkat dan asesmen adaptif 30 pertanyaan dengan 8 pilihan, dalam bahasa Indonesia dan Inggris.',
      '<main class="app" id="top"><div class="wrap" data-app></div></main>',
-     '<script src="assets/data/engine.js?v=141"></script>\n<script src="assets/data/option-art.js?v=141"></script>\n<script src="assets/app/bank-loader.js?v=141"></script>\n<script src="assets/app/voyage-map.js?v=141"></script>\n<script src="assets/app/sparks.js?v=141"></script>\n<script src="assets/app/qr.js?v=141"></script>\n<script src="assets/app/quiz.js?v=141"></script>')
+     '<script src="assets/data/engine.js?v=142"></script>\n<script src="assets/data/option-art.js?v=142"></script>\n<script src="assets/app/bank-loader.js?v=142"></script>\n<script src="assets/app/voyage-map.js?v=142"></script>\n<script src="assets/app/sparks.js?v=142"></script>\n<script src="assets/app/qr.js?v=142"></script>\n<script src="assets/app/quiz.js?v=142"></script>')
 
 # ---------------- hasil.html ----------------
 page('hasil.html', 'Hasil Dermaga Harapan: peta potensi, cara belajar, karier dan jurusan', 'Dermaga Harapan results: potential map, how you like to learn, careers and majors',
      'Kilas cerita lima slide dan laporan lengkap: kekuatan, bukti pilihan, ide karier multijalur, jurusan, SWOT, dan kartu diskusi.',
      '<main id="top" data-app></main>',
-     '<script src="assets/data/engine.js?v=141"></script>\n<script src="assets/data/option-art.js?v=141"></script>\n<script src="assets/app/bank-loader.js?v=141"></script>\n<script src="assets/app/voyage-map.js?v=141"></script>\n<script src="assets/app/sparks.js?v=141"></script>\n<script src="assets/app/qr.js?v=141"></script>\n<script src="assets/app/finale.js?v=141"></script>\n<script src="assets/app/report.js?v=141"></script>', results=True)
+     '<script src="assets/data/engine.js?v=142"></script>\n<script src="assets/data/option-art.js?v=142"></script>\n<script src="assets/app/bank-loader.js?v=142"></script>\n<script src="assets/app/voyage-map.js?v=142"></script>\n<script src="assets/app/sparks.js?v=142"></script>\n<script src="assets/app/qr.js?v=142"></script>\n<script src="assets/app/finale.js?v=142"></script>\n<script src="assets/app/report.js?v=142"></script>', results=True)
 
 # ---------------- kampus.html ----------------
 page('kampus.html', 'Info Kampus Dermaga Harapan: jadwal seleksi PTN dan beasiswa 2027', 'Dermaga Harapan campus info: 2027 admissions and scholarship timeline',
@@ -83,6 +83,9 @@ page('kampus.html', 'Info Kampus Dermaga Harapan: jadwal seleksi PTN dan beasisw
     <p class="chero__kicker" data-en="A companion guide for students and future undergraduates">Panduan tambahan bagi siswa dan calon mahasiswa</p>
     <h1 id="kampus-h" class="ahero__h" data-en="Campus &amp; Scholarship Timeline 2027">Jadwal Kampus dan Beasiswa 2027</h1>
     <p class="chero__lead" data-en="State university admissions, scholarships and tuition policy in one timeline, each with a link to its official site. It follows the 2027 admissions cycle: the SNPMB dates are official, the scholarship dates are still estimates, so always check the official site.">Temukan jadwal seleksi PTN (perguruan tinggi negeri), peluang beasiswa, dan kebijakan biaya kuliah di satu tempat, lengkap dengan tautan ke situs resminya. Isinya mengikuti seleksi tahun 2027. Tanggal SNPMB sudah resmi, sedangkan tanggal beasiswa masih perkiraan, jadi selalu cek situs resminya.</p>
+    <nav class="jumps" aria-label="Isi halaman" data-en-aria-label="On this page">
+      <a href="#cari" data-en="Search">Cari</a><a href="#jadwal" data-en="2027 dates">Jadwal 2027</a><a href="#situs" data-en="Official sites">Situs resmi</a><a href="#direktori" data-en="All campuses">Daftar kampus</a>
+    </nav>
     <dl class="board-sign chero__board" aria-label="Ringkasan halaman" data-en-aria-label="Page summary">
       <div><dt data-en="Timeline">Jadwal</dt><dd data-en="16 items">16 agenda</dd></div>
       <div><dt data-en="Directory">Daftar kampus</dt><dd data-en="378 campuses">378 kampus</dd></div>
@@ -92,7 +95,7 @@ page('kampus.html', 'Info Kampus Dermaga Harapan: jadwal seleksi PTN dan beasisw
   </div>
 </section>
 <div class="wrap" data-app></div></main>''',
-     '<script src="assets/app/cinema.js?v=141"></script>\n<script src="assets/data/campus.js?v=141"></script>\n<script src="assets/data/kampus.js?v=141"></script>\n<script src="assets/data/college.js?v=141"></script>\n<script src="assets/app/campus.js?v=141"></script>', current='kampus.html')
+     '<script src="assets/app/cinema.js?v=142"></script>\n<script src="assets/data/campus.js?v=142"></script>\n<script src="assets/data/kampus.js?v=142"></script>\n<script src="assets/data/college.js?v=142"></script>\n<script src="assets/app/campus.js?v=142"></script>', current='kampus.html')
 
 # ---------------- ai-labs.html ----------------
 page('ai-labs.html', 'AI Labs Dermaga Harapan: Guru BK AI', 'Dermaga Harapan AI Labs: AI counsellor',
@@ -116,7 +119,7 @@ page('ai-labs.html', 'AI Labs Dermaga Harapan: Guru BK AI', 'Dermaga Harapan AI 
   </div>
 </section>
 <div class="wrap" data-app></div></main>''',
-     '<script src="assets/app/cinema.js?v=141"></script>\n<script src="assets/app/ailabs.js?v=141"></script>', current='ai-labs.html')
+     '<script src="assets/app/cinema.js?v=142"></script>\n<script src="assets/app/ailabs.js?v=142"></script>', current='ai-labs.html')
 
 # ---------------- tentang.html (Appendix B, word for word) ----------------
 b = BRIEF[BRIEF.find('## Lampiran B'):BRIEF.find('## Lampiran C')]

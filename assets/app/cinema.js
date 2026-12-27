@@ -18,3 +18,13 @@
   }
   document.addEventListener('DOMContentLoaded', go);
 })();
+
+/* the research page: a way back to the story outline once it has scrolled out of view */
+document.addEventListener('DOMContentLoaded', () => {
+  const up = document.querySelector('.toindex'), list = document.getElementById('alur'), foot = document.querySelector('.aclose');
+  if (!up || !list) return;
+  let raf = 0;
+  const check = () => { raf = 0; up.classList.toggle('is-on', list.getBoundingClientRect().bottom < 0 && !(foot && foot.getBoundingClientRect().top < innerHeight)); };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(check); };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); check();
+});
