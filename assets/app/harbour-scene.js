@@ -3,10 +3,6 @@
    pier. Everything is built in code (no model files). The poster under it stays when WebGL, the CDN
    or the module fails; under reduced motion it draws one still frame. */
 import * as THREE from 'three';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const canvas = document.querySelector('[data-harbour]');
 const host = canvas && canvas.closest('.hero');
@@ -15,7 +11,10 @@ const host = canvas && canvas.closest('.hero');
 async function boot() {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || canvas.hasAttribute('data-still');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+  /* drawn straight to the screen, with no effect passes: the lamps carry their own glow (see dots) */
+  const touch = matchMedia('(pointer: coarse)').matches || matchMedia('(max-width: 1023px)').matches;
+  let dpr = Math.min(devicePixelRatio || 1, touch ? 1.25 : 1.5);
+  renderer.setPixelRatio(dpr);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.78;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -26,27 +25,18 @@ async function boot() {
   let loopT = null;
   try { const v = sessionStorage.getItem('dh_loop_t'); if (v !== null) { loopT = Number(v) || null; sessionStorage.removeItem('dh_loop_t'); } } catch (e) { /* private mode */ }
 
-  /* ---------------- post ---------------- */
-  /* the renderer's own antialiasing does not reach the composer's target, so it gets samples of its own */
-  const db = renderer.getDrawingBufferSize(new THREE.Vector2());
-  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(db.x, db.y, { type: THREE.HalfFloatType, samples: matchMedia('(max-width: 639px)').matches ? 2 : 4 }));
-  composer.setPixelRatio(renderer.getPixelRatio());
-  composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.42, 0.18, 0.92);
-  composer.addPass(bloom);
-  composer.addPass(new OutputPass());
-
   /* ---------------- framing ---------------- */
   const look = new THREE.Vector3(), camBase = new THREE.Vector3();
   function frame() {
     const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1;
-    renderer.setSize(w, h, false); composer.setSize(w, h);
+    renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); W.setHeight(h * dpr);
     const f = heroFrame(camera, w, h, canvas.dataset.cam);
     camBase.copy(f.base); look.copy(f.look);
     camera.position.copy(camBase); camera.lookAt(look);
   }
   frame();
-  new ResizeObserver(frame).observe(canvas);
+  const draw = () => renderer.render(scene, camera);
+  new ResizeObserver(() => { frame(); draw(); }).observe(canvas);
 
   /* ---------------- motion ---------------- */
   const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -68,14 +58,22 @@ async function boot() {
   function loop() {
     if (loop.on) return; loop.on = true;
     const tick = now => {
-      if (!running || !inView || document.hidden) { loop.on = false; last = now; return; }
-      tAcc += Math.min(0.05, (now - last) / 1000); last = now;
-      step(tAcc); composer.render();
+      if (!running || !inView || document.hidden) { loop.on = false; return; }
       requestAnimationFrame(tick);
+      if (now < hold) { last = now; n = 0; return; }            /* the page is being swiped: the picture waits, the scroll gets the whole device */
+      if (touch && now - last < 30) return;                     /* 30 pictures a second are plenty for a slow swell */
+      const d = now - last; last = now;
+      tAcc += Math.min(0.05, d / 1000);
+      step(tAcc); draw();
+      /* a device that cannot keep up gets a coarser picture, and at last a still one */
+      if (n++ === 0) { since = now; return; }
+      if (n > 40) { const avg = (now - since) / (n - 1); n = 0; if (avg > 45) { if (++slow < 3) { dpr *= 0.75; frame(); draw(); } else { running = false; setBtn(); } } }
     };
-    last = performance.now(); requestAnimationFrame(tick);
+    last = performance.now(); n = 0; requestAnimationFrame(tick);
   }
-  step(loopT !== null ? loopT : HERO_T0); composer.render();
+  let hold = 0, n = 0, since = 0, slow = 0;
+  if (!reduced) addEventListener('scroll', () => { hold = performance.now() + 160; }, { passive: true });
+  step(loopT !== null ? loopT : HERO_T0); draw();
   host.classList.add('harbour--ready');
   document.documentElement.dataset.harbour = 'ready';
   if (running) loop();
@@ -106,6 +104,7 @@ export function buildHarbour({ reduced = false, allLit = false } = {}) {
       c += vec3(1.0, 0.5, 0.2) * pow(s, 22.0) * 0.5 * (1.0 - smoothstep(0.02, 0.28, e));
       c += vec3(1.0, 0.68, 0.38) * pow(s, 140.0) * 0.6;
       c += vec3(1.3, 1.0, 0.7) * smoothstep(0.99955, 0.9998, s) * 1.6;
+      c += vec3(1.0, 0.74, 0.44) * (pow(s, 1100.0) * 1.5 + pow(s, 320.0) * 0.35);   /* the sun's own glow */
       c = mix(c, c * vec3(0.45, 0.55, 0.85), smoothstep(-0.25, 0.6, -d.x) * smoothstep(0.0, 0.2, e) * 0.85);
       return c;
     }`;
@@ -115,7 +114,10 @@ export function buildHarbour({ reduced = false, allLit = false } = {}) {
     side: THREE.BackSide, depthWrite: false, fog: false,
     uniforms: { uSun: { value: SUN } },
     vertexShader: `varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
-    fragmentShader: SKY_GLSL + `varying vec3 vD; void main(){ gl_FragColor = vec4(skyCol(normalize(vD)), 1.0); }`
+    fragmentShader: SKY_GLSL + `varying vec3 vD; void main(){ gl_FragColor = vec4(skyCol(normalize(vD)), 1.0);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+}`
   }));
   sky.renderOrder = -10; scene.add(sky);
 
@@ -156,7 +158,10 @@ export function buildHarbour({ reduced = false, allLit = false } = {}) {
           vec3 c = uBase * (0.78 + 0.32 * vH);
           c = mix(c, uHaze * 0.9, (1.0 - vH) * 0.35);
           c += vec3(1.0, 0.55, 0.25) * pow(az, 40.0) * uRim * 0.55 * vH;
+          float sg = max(dot(d, uSun), 0.0); c += vec3(1.0, 0.66, 0.36) * (pow(sg, 1100.0) * 0.8 + pow(sg, 320.0) * 0.18);   /* and its spill over the ridge */
           gl_FragColor = vec4(c, 1.0);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
         }`
     });
     return new THREE.Mesh(g, m);
@@ -201,25 +206,28 @@ export function buildHarbour({ reduced = false, allLit = false } = {}) {
         float fres = 0.04 + 0.96 * pow(1.0 - max(dot(N, V), 0.0), 5.0);
         vec3 deep = vec3(0.035, 0.06, 0.085);
         vec3 c = mix(deep, refl, clamp(fres * 1.25, 0.0, 1.0));
-        float sp = pow(max(dot(R, uSun), 0.0), 1200.0) * 4.0 + pow(max(dot(R, uSun), 0.0), 90.0) * 0.15;
+        float sp = pow(max(dot(R, uSun), 0.0), 1200.0) * 6.0 + pow(max(dot(R, uSun), 0.0), 90.0) * 0.26;
         c += vec3(1.0, 0.7, 0.38) * sp;
         for (int i = 0; i < 24; i++) {
-          vec3 L = uLamps[i] - vW; float dl = length(L);
-          if (uLamps[i].y < -50.0) continue;
-          float s = pow(max(dot(R, L / dl), 0.0), 320.0);
-          c += vec3(1.0, 0.62, 0.26) * s * 1.4 / (1.0 + dl * 0.12);
+          if (uLamps[i].y < -50.0) break;
+          vec3 L = uLamps[i] - vW; float k = dot(R, L), d2 = dot(L, L);
+          if (k < 0.0 || k * k < 0.965 * d2) continue;
+          float dl = sqrt(d2);
+          c += vec3(1.0, 0.62, 0.26) * pow(k / dl, 320.0) * 1.4 / (1.0 + dl * 0.12);
         }
         c *= mix(0.55, 1.0, smoothstep(-110.0, -12.0, vW.x));
         float fogF = 1.0 - exp(-pow(dist * 0.0021, 2.0));
         c = mix(c, uHaze * 0.85, fogF * 0.7);
         gl_FragColor = vec4(c, 1.0);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
       }`
   }));
   sea.rotation.x = -Math.PI / 2; scene.add(sea);
 
   /* ---------------- materials ---------------- */
   const woodTex = makeWood();
-  const hullMat = new THREE.MeshStandardMaterial({ color: '#5a3a24', map: woodTex, bumpMap: woodTex, bumpScale: 1.6, roughness: 0.78, metalness: 0.0 });
+  const hullMat = new THREE.MeshStandardMaterial({ color: '#5a3a24', map: woodTex, roughness: 0.78, metalness: 0.0 });
   const darkWood = new THREE.MeshStandardMaterial({ color: '#2a1b12', roughness: 0.9 });
   const trimMat = new THREE.MeshStandardMaterial({ color: '#b07b3a', roughness: 0.6, metalness: 0.25 });
   const deckMat = new THREE.MeshStandardMaterial({ color: '#8a6a48', map: woodTex, roughness: 0.85 });
@@ -227,7 +235,6 @@ export function buildHarbour({ reduced = false, allLit = false } = {}) {
   const sailTex = makeCanvas();
   const sailMat = new THREE.MeshLambertMaterial({ color: '#e6d8bd', map: sailTex, emissive: new THREE.Color('#c4713e'), emissiveMap: sailTex, emissiveIntensity: 0.2, side: THREE.DoubleSide });
   const ropeMat = new THREE.LineBasicMaterial({ color: '#1c130d', transparent: true, opacity: 0.85 });
-  const glowMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(3.2, 1.9, 0.75) });
   const windowMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 1.35, 0.5) });
 
   const bulbs = [];
@@ -379,7 +386,7 @@ export function buildHarbour({ reduced = false, allLit = false } = {}) {
 
   /* ---------------- lamps: string lights, rail lights, lanterns ---------------- */
   function bulb(p, r, parent) {
-    const m = new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), glowMat.clone());
+    const m = new THREE.Object3D(); m.userData.r = r;   /* a place and a brightness; dots() draws them all at once */
     m.position.copy(p); (parent || ship).add(m);
     m.userData.ph = rnd() * 6.28; m.userData.amp = 0.12 + rnd() * 0.18; m.userData.on = 1; m.userData.tgt = 1; bulbs.push(m);
     return m;
@@ -464,6 +471,60 @@ export function buildHarbour({ reduced = false, allLit = false } = {}) {
   }
   sea.material.uniforms.uLamps.value.forEach((v, i) => { if (lampWorld[i]) v.copy(lampWorld[i]); });
 
+  /* ---------------- one draw call instead of many ---------------- */
+  merge(ship, new Set([...sailMeshes, ...flags.map(x => x.f)]));
+  merge(pier, new Set());
+  const dotMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
+    uniforms: { uH: { value: 800 } },
+    vertexShader: `attribute vec3 aCol; attribute float aR; attribute float aCore; uniform float uH; varying vec3 vC; varying float vK;
+      void main(){ vC = aCol; vK = aCore; vec4 m = modelViewMatrix * vec4(position, 1.0); gl_PointSize = aR * projectionMatrix[1][1] * uH / -m.z; gl_Position = projectionMatrix * m; m.z += 0.7; vec4 q = projectionMatrix * m; gl_Position.z = q.z / q.w * gl_Position.w; }`,
+    fragmentShader: `varying vec3 vC; varying float vK;
+      void main(){ float d = length(gl_PointCoord - 0.5) * 2.0; if (d > 1.0) discard;
+        float core = vK * (1.0 - smoothstep(0.17, 0.27, d)), halo = pow(1.0 - d, 2.6) * 0.2;
+        gl_FragColor = vec4(vC * (core + halo), core);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`
+  });
+  const lampDots = [ship, pier].map(root => {
+    const list = bulbs.filter(b => { let o = b; while (o && o !== root) o = o.parent; return !!o; });
+    const p = dots(list.map(b => b.getWorldPosition(new THREE.Vector3())), list.map(b => b.userData.r * 4.6), 1);
+    list.forEach((b, i) => { b.userData.i = i; b.userData.col = p.geometry.attributes.aCol.array; });
+    root.add(p); return p;
+  });
+  scene.add(dots(lampWorld, lampWorld.map(() => 1.5), 0));
+  function dots(at, size, core) {
+    const g = new THREE.BufferGeometry().setFromPoints(at), k = at.length;
+    g.setAttribute('aCol', new THREE.Float32BufferAttribute(Array.from({ length: k }, () => [2.4, 1.35, 0.5]).flat(), 3));
+    g.setAttribute('aR', new THREE.Float32BufferAttribute(size, 1));
+    g.setAttribute('aCore', new THREE.Float32BufferAttribute(new Array(k).fill(core), 1));
+    const p = new THREE.Points(g, dotMat); p.frustumCulled = false; p.renderOrder = 5; return p;
+  }
+  /* fixed parts that share a material become one mesh */
+  function merge(root, skip) {
+    root.updateMatrixWorld(true);
+    const by = new Map();
+    root.traverse(o => { if (o.isMesh && !o.isInstancedMesh && !skip.has(o) && o.geometry.index) (by.get(o.material) || by.set(o.material, []).get(o.material)).push(o); });
+    by.forEach((list, mat) => {
+      if (list.length < 2) return;
+      const P = [], N = [], U = [], I = [], v = new THREE.Vector3(), nm = new THREE.Matrix3(); let base = 0;
+      list.forEach(o => {
+        const a = o.geometry.attributes, c = a.position.count; nm.getNormalMatrix(o.matrixWorld);
+        for (let i = 0; i < c; i++) {
+          v.fromBufferAttribute(a.position, i).applyMatrix4(o.matrixWorld); P.push(v.x, v.y, v.z);
+          v.fromBufferAttribute(a.normal, i).applyMatrix3(nm).normalize(); N.push(v.x, v.y, v.z);
+          if (a.uv) U.push(a.uv.getX(i), a.uv.getY(i)); else U.push(0, 0);
+        }
+        const ix = o.geometry.index; for (let i = 0; i < ix.count; i++) I.push(ix.getX(i) + base);
+        base += c; o.parent.remove(o); o.geometry.dispose();
+      });
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I);
+      root.add(new THREE.Mesh(g, mat));
+    });
+  }
+
   /* the student's lamps: one string-light run per answered question, all of them once finished */
   (function lamps() {
     if (allLit) return;            /* the closing scene: every lamp already burns, and the home page's count is left alone */
@@ -490,7 +551,8 @@ export function buildHarbour({ reduced = false, allLit = false } = {}) {
     ship.rotation.x = Math.sin(t * 0.55) * 0.012;
     ship.rotation.z = Math.sin(t * 0.45 + 1) * 0.008;
     const boat = pier.userData.boat; if (boat) { boat.position.y = 0.15 + Math.sin(t * 1.1 + 2) * 0.08; boat.rotation.z = Math.sin(t * 0.9) * 0.04; }
-    bulbs.forEach(b => { const f = 1 + Math.sin(t * (3 + b.userData.ph) + b.userData.ph) * b.userData.amp * 0.35 + Math.sin(t * 11 + b.userData.ph * 3) * b.userData.amp * 0.15; const u = b.userData; u.on += (u.tgt - u.on) * 0.06; const g = 0.07 + 0.93 * Math.max(0, u.on); b.material.color.setRGB(3.2 * f * g, 1.9 * f * g * (0.75 + 0.25 * Math.min(1, u.on)), 0.75 * f * g); });
+    bulbs.forEach(b => { const f = 1 + Math.sin(t * (3 + b.userData.ph) + b.userData.ph) * b.userData.amp * 0.35 + Math.sin(t * 11 + b.userData.ph * 3) * b.userData.amp * 0.15; const u = b.userData; u.on += (u.tgt - u.on) * 0.06; const g = 0.07 + 0.93 * Math.max(0, u.on); const c = u.col, k = u.i * 3; c[k] = 3.2 * f * g; c[k + 1] = 1.9 * f * g * (0.75 + 0.25 * Math.min(1, u.on)); c[k + 2] = 0.75 * f * g; });
+    lampDots.forEach(p => { p.geometry.attributes.aCol.needsUpdate = true; });
     warm.forEach((l, i) => l.intensity = 14 * (1 + Math.sin(t * 2.3 + i) * 0.06));
     flags.forEach(({ f, w, base }, i) => {
       const a = f.geometry.attributes.position;
@@ -499,7 +561,7 @@ export function buildHarbour({ reduced = false, allLit = false } = {}) {
     });
     sailMeshes.forEach((s, i) => s.scale.x = 1 + Math.sin(t * 0.8 + i) * 0.05);
   }
-  return { scene, sea, step, SUN, HAZE, woodTex, pier: { P0, P1, PY, PW } };
+  return { scene, sea, step, setHeight: h => { dotMat.uniforms.uH.value = h; }, SUN, HAZE, woodTex, pier: { P0, P1, PY, PW } };
 
   /* ---------------- helpers ---------------- */
   function cyl(a, b, r0, r1, mat) {
