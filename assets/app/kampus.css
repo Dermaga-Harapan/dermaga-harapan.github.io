@@ -1,0 +1,70 @@
+/* Info Kampus only: a directory with hairlines and one ground, over app.css.
+   Everything is scoped to main.app--campus, so the shared header and footer stay as on every other page. */
+.app--campus {
+  --ed-rule: color-mix(in oklab, var(--p-ink) 15%, transparent);
+  --ed-rule-2: color-mix(in oklab, var(--p-ink) 34%, transparent);
+  --ed-in: 12px; --ed-ease: cubic-bezier(.22, 1, .36, 1);
+  --ed-ember: #9f4514; --ed-lamp: #ffb27d;
+  --bw: 1px; --r-card: 16px; --pop: none; --pop-lg: none; --g-accent-soft: #fbeadb;
+  --fs-h2: clamp(28px, 1.25vw + 23px, 42px); --lh-head: 1.14;
+}
+html[data-theme="dark"] .app--campus { --pop: none; --pop-lg: none; --ed-ember: #f6ad7f; --g-accent-soft: #2c2320; }
+
+/* ground: plain paper; the gulls keep to the open sky at the top right, and leave on phones */
+html:not([data-theme="dark"]) body:has(> .app--campus) { background-image: var(--paper-tex) !important; background-size: 240px 240px !important; }
+html:not([data-theme="dark"]) body .app--campus .has-stars { background-image: none !important; }
+html:not([data-theme="dark"]) body:has(> .app--campus) .has-stars > .dh-stars, html:not([data-theme="dark"]) body.has-stars:has(> .app--campus) > .dh-stars { -webkit-mask: radial-gradient(46% 200px at 100% 0, #000 30%, transparent) no-repeat; mask: radial-gradient(46% 200px at 100% 0, #000 30%, transparent) no-repeat; }
+@media (max-width: 767px) { html:not([data-theme="dark"]) body:has(> .app--campus) .has-stars > .dh-stars, html:not([data-theme="dark"]) body.has-stars:has(> .app--campus) > .dh-stars { display: none !important; } }
+
+/* headings and chapter markers: 03 / PELABUHAN RESMI */
+html body .app--campus :is(h1, h2) { font-weight: 700 !important; }
+html body .app--campus .results__head h2 { font-size: var(--fs-h2); letter-spacing: -.028em; line-height: var(--lh-head); }
+html body .app--campus .slate { gap: 0; color: var(--ed-ember); font: 500 13px/1.3 var(--mono) !important; letter-spacing: .08em; }
+html body .app--campus .chero .slate { color: var(--ed-lamp); }
+html body .app--campus .slate .slate__n.slate__n.slate__n { padding: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; outline: 0 !important; border: 0 !important; transform: none; color: inherit !important; font: inherit; letter-spacing: inherit; }
+html body .app--campus .slate .slate__n.slate__n.slate__n::after { content: "/"; position: static; margin: 0 10px; border: 0; opacity: .55; }
+html body .app--campus .slate:has(.slate__n svg) .slate__n.slate__n.slate__n, html body .app--campus .chero .slate .slate__n.slate__n.slate__n { margin-right: 10px; }
+html body .app--campus .slate:has(.slate__n svg) .slate__n.slate__n.slate__n::after, html body .app--campus .chero .slate .slate__n.slate__n.slate__n::after { content: none; }
+html body .app--campus .slate::after { width: 56px !important; height: 1px !important; margin-left: 16px; background: currentColor !important; -webkit-mask: none; mask: none; opacity: .5; }
+
+/* buttons */
+html body .app--campus .btn { border: 1px solid transparent !important; border-radius: 12px !important; font-weight: 600 !important; box-shadow: none !important; }
+html body .app--campus .btn--primary { background: var(--c-primary) !important; }
+html[data-theme="dark"] body .app--campus .btn--primary { background: #2a6da6 !important; }
+html body .app--campus .btn--secondary { border-color: var(--ed-rule-2) !important; background: transparent !important; }
+html:not([data-motion="off"]) body .app--campus .btn { transition: background-color .18s var(--ed-ease), border-color .18s var(--ed-ease), transform .18s var(--ed-ease); }
+html:not([data-motion="off"]) body .app--campus .btn:hover:not(:disabled) { transform: none; box-shadow: none !important; }
+html:not([data-motion="off"]) body .app--campus .btn:active:not(:disabled) { transform: scale(.985); }
+html:not([data-motion="off"]) body .app--campus .btn--primary:hover { background: #174b75 !important; }
+html[data-theme="dark"]:not([data-motion="off"]) body .app--campus .btn--primary:hover { background: #245f92 !important; }
+html:not([data-motion="off"]) body .app--campus .btn--secondary:hover { border-color: currentColor !important; background: color-mix(in oklab, currentColor 6%, transparent) !important; }
+html body .app--campus .jumps a { border-radius: 12px; font-weight: 600; }
+
+/* sections open with one rule instead of a coloured board */
+html body .app--campus :is(.results, .controls) { padding-inline: 0 !important; background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+html body .app--campus .results { border-top: 1px solid var(--ed-rule-2) !important; }
+html body .app--campus .controls { padding-block: 4px 0 !important; }
+
+/* search and filters */
+html body .app--campus input { border: 1px solid var(--ed-rule-2) !important; border-radius: 12px !important; box-shadow: none !important; background-color: var(--paper); }
+html body .app--campus input:focus { border-color: var(--p-action) !important; }
+html body .app--campus :is(.filters, .chips, .kfilter) button, html body .app--campus .controls button:not(.btn), html body .app--campus .results button[aria-pressed] { border: 1px solid var(--ed-rule-2) !important; box-shadow: none !important; }
+html body .app--campus .controls button:not(.btn):not([aria-pressed="true"]) { background: transparent !important; }
+
+/* cards */
+html body .app--campus :is(.sea, .sea__card, .tl__card, .dep, .kcard, .mini-drawer, .soft) { border-width: 1px !important; border-color: var(--ed-rule) !important; box-shadow: none !important; }
+html body .app--campus .sea { border-radius: 16px !important; }
+html body .app--campus :is(.kcard, .dep, .mini-drawer) { border-radius: var(--ed-in) !important; }
+html body .app--campus .portals .portal:nth-child(n) { background: var(--paper) !important; border: 1px solid var(--ed-rule) !important; border-radius: var(--ed-in) !important; box-shadow: none !important; }
+html body .app--campus .portal::before { content: none; }
+html:not([data-motion="off"]) body .app--campus :is(.portal, .kcard) { transition: border-color .2s var(--ed-ease), transform .2s var(--ed-ease); }
+html:not([data-motion="off"]) body .app--campus :is(.portal, .kcard):hover { transform: translateY(-2px); border-color: var(--ed-rule-2) !important; box-shadow: none !important; }
+html body .app--campus .portals .portal:nth-child(n):hover { border-color: var(--ed-rule-2) !important; }
+html body .app--campus .kcard__tag { border: 0; padding: 0; background: none !important; color: var(--p-muted); font-weight: 500; }
+
+/* dates */
+html body .app--campus .dep { border-top: 3px solid var(--c-primary) !important; border-radius: 0 0 var(--ed-in) var(--ed-in) !important; }
+html body .app--campus .dep--bea { border-top-color: var(--c-accent) !important; }
+html body .app--campus .sea__bar { border-width: 1px !important; }
+html body .app--campus .seam .tl__card, html body .app--campus .tl__card.sea__card { border: 0 !important; border-top: 1px solid var(--ed-rule) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+html body .app--campus .when.when, html body .app--campus .tl__meta .when.when { border: 0 !important; background: var(--c-primary-l) !important; color: var(--p-ink) !important; }
