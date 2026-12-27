@@ -334,7 +334,7 @@
         <p class="t-label muted">${DH.L('Verifikasi resmi keaslian', 'Official verification')}</p>
         <h2 id="verify-h" class="dlg__title">${DH.L('Keabsahan Sertifikat Asesmen', 'Certificate Authenticity')}</h2>
         <p class="dlg__no">${esc(no)}</p>
-        ${state === 'load' ? `<p class="state state--load"><span class="spin" aria-hidden="true"></span>${DH.L('Memverifikasi keabsahan sertifikat...', 'Verifying certificate authenticity...')}</p>` : ''}
+        ${state === 'load' ? `<p class="state state--load">${window.DHMuat ? DHMuat.art(true) : ""}${DH.L('Memverifikasi keabsahan sertifikat...', 'Verifying certificate authenticity...')}</p>` : ''}
         ${state === 'ok' ? `<p class="state state--ok">${DH.L('Dokumen Terverifikasi Sah di Basis Data', 'Authentic & Verified in Dermaga Harapan Database')}</p>
           <dl class="kv"><div><dt>${DH.L('Nama Siswa', 'Student Name')}</dt><dd>${esc(rec.name)}</dd></div>
           <div><dt>${DH.L('Sekolah / Kelas', 'School & Grade')}</dt><dd>${esc(rec.school)} · ${esc(DH.gradeLabel(rec.grade))}</dd></div>

@@ -3257,3 +3257,53 @@ body:has(.dhero) .nav .nav__logo .logo__sub { display: none; }
 /* the quieter habits (report) and the note for students (Riset) */
 .lesser { display: grid; gap: 10px; align-content: center; } .lesser .chips { margin: 0; }
 .forstud { margin-block: 24px; } .tres > .dots { list-style: disc; padding-left: 22px; } .forstud p { margin: 0; padding: 16px 20px; border-radius: 16px; background: var(--c-primary-l); color: var(--p-ink); max-width: 78ch; }
+
+/* ============================================================
+   M. LOADING (assets/app/muat.js): an hourglass in light mode, a tilted orbit in dark mode
+   Everything is sized in em, so .muat__art's font-size is the size of the picture.
+   ============================================================ */
+.muat { position: fixed; inset: 0; z-index: 9500; display: grid; place-content: center; justify-items: center; gap: 18px; background: var(--p-bg); transition: opacity .38s ease, visibility 0s .38s; }
+.muat.is-off { opacity: 0; visibility: hidden; pointer-events: none; }
+.muat__t { font: 600 15px/1.4 var(--font-text); color: var(--p-muted); }
+.muat:not(.is-first) > * { animation: muat-in .25s ease .22s both; }
+@keyframes muat-in { from { opacity: 0; } }
+.muat__art { position: relative; display: inline-grid; place-items: center; width: 1em; height: 1em; font-size: 128px; line-height: 1; }
+.muat__art--sm { font-size: 56px; flex: none; }
+.muat__orbit { display: none; }
+html[data-theme="dark"] .muat__glass { display: none; }
+html[data-theme="dark"] .muat__orbit { display: block; }
+
+/* the hourglass: it turns with the sand held at the cap, the sand slides to the neck, then runs through */
+.muat__glass { width: 1em; height: 1em; overflow: visible; animation: muat-turn 2.8s cubic-bezier(.6, 0, .25, 1) infinite; }
+.muat__pane { fill: rgb(78 95 172 / .1); stroke: #4e5fac; stroke-width: 2; stroke-linejoin: round; }
+.muat__cap { fill: #2b2a7a; }
+.muat__top, .muat__heap { fill: #e78d4e; }
+.muat__fall { fill: none; stroke: #e78d4e; stroke-width: 2.4; stroke-dasharray: 4 4; animation: muat-fall 2.8s linear infinite, muat-run .28s linear infinite; }
+.muat__top { animation: muat-top 2.8s linear infinite; }
+.muat__heap { animation: muat-heap 2.8s linear infinite; }
+@keyframes muat-turn { 0% { transform: rotate(-180deg); } 24%, 100% { transform: none; } }
+@keyframes muat-top { 0%, 18% { transform: none; animation-timing-function: ease-in; } 28% { transform: translateY(27px); } 92%, 100% { transform: translateY(66px); } }
+@keyframes muat-heap { 0%, 30% { transform: translateY(26px); } 94%, 100% { transform: none; } }
+@keyframes muat-fall { 0%, 26% { opacity: 0; } 29%, 90% { opacity: 1; } 93%, 100% { opacity: 0; } }
+@keyframes muat-run { to { stroke-dashoffset: -8; } }
+
+/* the orbit: two real 3D rings, so each ball passes behind the sun and grows as it comes near */
+.muat__orbit { position: relative; width: 1em; height: 1em; perspective: 2.6em; transform-style: preserve-3d; }
+.muat__sun { position: absolute; inset: 0; margin: auto; width: .27em; height: .27em; border-radius: 50%; background: radial-gradient(circle at 36% 32%, #fff3c4, #f0d765 45%, #ecb256); box-shadow: 0 0 .22em rgb(240 215 101 / .38); }
+.muat__ring { position: absolute; inset: 0; margin: auto; border: max(1.5px, .012em) solid rgb(169 180 199 / .5); border-radius: 50%; transform-style: preserve-3d; }
+.muat__ring--a { width: .98em; height: .98em; transform: rotateZ(-22deg) rotateX(68deg); }
+.muat__ring--b { width: .74em; height: .74em; transform: rotateZ(38deg) rotateX(38deg); }
+.muat__ring i { position: absolute; inset: 0; margin: auto; border-radius: 50%; }
+.muat__ring--a i { width: .13em; height: .13em; background: #8cc4f2; box-shadow: 0 0 .12em rgb(140 196 242 / .75); --r: .49em; --x: -68deg; --z: 22deg; animation: muat-go 1.9s linear infinite; }
+.muat__ring--b i { width: .1em; height: .1em; background: #f08a4b; box-shadow: 0 0 .12em rgb(240 138 75 / .75); --r: .37em; --x: -38deg; --z: -38deg; animation: muat-go 2.8s linear infinite reverse; }
+@keyframes muat-go {
+  from { transform: rotateZ(0deg) translateX(var(--r)) rotateZ(0deg) rotateX(var(--x)); }
+  to { transform: rotateZ(360deg) translateX(var(--r)) rotateZ(-360deg) rotateX(var(--x)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .muat, .muat * { animation: none !important; transition: none !important; }
+  .muat__top { transform: translateY(40px); } .muat__heap { transform: translateY(10px); }
+  .muat__ring--a i { transform: rotateZ(150deg) translateX(var(--r)) rotateZ(-150deg) rotateX(var(--x)); }
+  .muat__ring--b i { transform: rotateZ(320deg) translateX(var(--r)) rotateZ(-320deg) rotateX(var(--x)); }
+}
+@media print { .muat { display: none !important; } }
