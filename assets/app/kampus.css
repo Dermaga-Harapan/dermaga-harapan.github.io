@@ -9,11 +9,7 @@
 }
 html[data-theme="dark"] .app--campus { --pop: none; --pop-lg: none; --g-accent-soft: #2c2320; }
 
-/* ground: plain paper; the gulls keep to the open sky at the top right, and leave on phones */
-html:not([data-theme="dark"]) body:has(> .app--campus) { background-image: var(--paper-tex) !important; background-size: 240px 240px !important; }
-html:not([data-theme="dark"]) body .app--campus .has-stars { background-image: none !important; }
-html:not([data-theme="dark"]) body:has(> .app--campus) .has-stars > .dh-stars, html:not([data-theme="dark"]) body.has-stars:has(> .app--campus) > .dh-stars { -webkit-mask: radial-gradient(46% 200px at 100% 0, #000 30%, transparent) no-repeat; mask: radial-gradient(46% 200px at 100% 0, #000 30%, transparent) no-repeat; }
-@media (max-width: 767px) { html:not([data-theme="dark"]) body:has(> .app--campus) .has-stars > .dh-stars, html:not([data-theme="dark"]) body.has-stars:has(> .app--campus) > .dh-stars { display: none !important; } }
+/* ground: the same paper and daylight glints as the other pages */
 
 /* headings (the section badges stay as on the other pages) */
 html body .app--campus :is(h1, h2) { font-weight: 700 !important; }
@@ -41,7 +37,7 @@ html body .app--campus .controls { padding-block: 4px 0 !important; }
 html body .app--campus input { border: 1px solid var(--ed-rule-2) !important; border-radius: 12px !important; box-shadow: none !important; background-color: var(--paper); }
 html body .app--campus input:focus { border-color: var(--p-action) !important; }
 html body .app--campus :is(.filters, .chips, .kfilter) button, html body .app--campus .controls button:not(.btn), html body .app--campus .results button[aria-pressed] { border: 1px solid var(--ed-rule-2) !important; box-shadow: none !important; }
-html body .app--campus .controls button:not(.btn):not([aria-pressed="true"]) { background: transparent !important; }
+html body .app--campus .controls button:not(.btn):not([aria-pressed="true"]), html body .app--campus .results .btn--secondary { background: var(--paper) !important; }
 
 /* cards */
 html body .app--campus :is(.sea, .sea__card, .tl__card, .dep, .kcard, .mini-drawer, .soft) { border-width: 1px !important; border-color: var(--ed-rule) !important; box-shadow: none !important; }
@@ -60,3 +56,7 @@ html body .app--campus .dep--bea { border-top-color: var(--c-accent) !important;
 html body .app--campus .sea__bar { border-width: 1px !important; }
 html body .app--campus .seam .tl__card, html body .app--campus .tl__card.sea__card { border: 0 !important; border-top: 1px solid var(--ed-rule) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
 html body .app--campus .when.when, html body .app--campus .tl__meta .when.when { border: 0 !important; background: var(--c-primary-l) !important; color: var(--p-ink) !important; }
+
+/* the hero picture stands to the right, so the title never covers a face; on phones only the porthole side shows */
+@media (min-width: 1024px) { .app--campus > .chero .chero__img { left: 15%; width: 85%; object-position: 60% 40%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%); mask-image: linear-gradient(90deg, transparent, #000 34%); } }
+@media (max-width: 1023px) { .app--campus > .chero .chero__img { object-position: 100% 40%; } }

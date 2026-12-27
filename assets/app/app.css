@@ -2984,11 +2984,11 @@ button.link { appearance: none; background: none; border: 0; cursor: pointer; fo
 }
 
 /* ============================================================
-   v128. Light mode ornament: far gulls and short map waves, the morning twin of the night stars.
+   v128, redrawn in v148. Light mode ornament: small warm glints of sunlight, the morning twin of the night stars.
    One still tile, drawn on the page ground and on the light bands (the same .dh-stars layer, core.js);
    bands with a dark ground or a photo stay clean (.no-day).
    ============================================================ */
-html:not([data-theme="dark"]) { --day: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560'%3E%3Cg fill='none' stroke='%232b5a8e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M-12 -3Q-6 -9 0 0Q6 -9 12 -3' stroke-opacity='0.3' transform='translate(92 70) rotate(-6) scale(1)'/%3E%3Cpath d='M-12 -3Q-6 -9 0 0Q6 -9 12 -3' stroke-opacity='0.24' transform='translate(124 92) rotate(4) scale(0.6)'/%3E%3Cpath d='M-12 -3Q-6 -9 0 0Q6 -9 12 -3' stroke-opacity='0.26' transform='translate(398 48) rotate(6) scale(0.75)'/%3E%3Cpath d='M-12 -3Q-6 -9 0 0Q6 -9 12 -3' stroke-opacity='0.28' transform='translate(486 214) rotate(-4) scale(1.05)'/%3E%3Cpath d='M-12 -3Q-6 -9 0 0Q6 -9 12 -3' stroke-opacity='0.22' transform='translate(258 226) rotate(8) scale(0.65)'/%3E%3Cpath d='M-12 -3Q-6 -9 0 0Q6 -9 12 -3' stroke-opacity='0.26' transform='translate(60 330) rotate(3) scale(0.8)'/%3E%3Cpath d='M-12 -3Q-6 -9 0 0Q6 -9 12 -3' stroke-opacity='0.28' transform='translate(350 392) rotate(-8) scale(1)'/%3E%3Cpath d='M-12 -3Q-6 -9 0 0Q6 -9 12 -3' stroke-opacity='0.22' transform='translate(380 414) rotate(2) scale(0.55)'/%3E%3Cpath d='M-12 -3Q-6 -9 0 0Q6 -9 12 -3' stroke-opacity='0.24' transform='translate(196 500) rotate(5) scale(0.75)'/%3E%3Cpath d='M-14 0q7 -6 14 0t14 0' stroke-opacity='0.2' transform='translate(238 118) scale(1)'/%3E%3Cpath d='M-14 0q7 -6 14 0t14 0' stroke-opacity='0.18' transform='translate(116 206) scale(0.8)'/%3E%3Cpath d='M-14 0q7 -6 14 0t14 0' stroke-opacity='0.2' transform='translate(382 284) scale(1)'/%3E%3Cpath d='M-14 0q7 -6 14 0t14 0' stroke-opacity='0.18' transform='translate(500 350) scale(0.8)'/%3E%3Cpath d='M-14 0q7 -6 14 0t14 0' stroke-opacity='0.18' transform='translate(470 506) scale(0.9)'/%3E%3C/g%3E%3C/svg%3E"); }
+html:not([data-theme="dark"]) { --day: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560'%3E%3Cpath fill='%23f2a93b' fill-opacity='.62' d='M80.3 83.8Q81.5 89.1 86.8 90.3Q81.5 91.5 80.3 96.8Q79.2 91.5 73.8 90.3Q79.2 89.1 80.3 83.8Z'/%3E%3Cpath fill='%23f2a93b' fill-opacity='.62' d='M510.2 102.3Q510.7 104.9 513.4 105.5Q510.7 106.1 510.2 108.7Q509.6 106.1 507.0 105.5Q509.6 104.9 510.2 102.3Z'/%3E%3Cpath fill='%237db9ea' fill-opacity='.62' d='M30.4 201.7Q31.4 206.1 35.8 207.1Q31.4 208.1 30.4 212.5Q29.5 208.1 25.0 207.1Q29.5 206.1 30.4 201.7Z'/%3E%3Cpath fill='%23f6bd55' fill-opacity='.62' d='M383.7 172.9Q384.5 176.7 388.3 177.5Q384.5 178.3 383.7 182.1Q382.8 178.3 379.1 177.5Q382.8 176.7 383.7 172.9Z'/%3E%3Cpath fill='%23f08a4b' fill-opacity='.62' d='M487.4 185.3Q488.0 188.1 490.8 188.7Q488.0 189.3 487.4 192.1Q486.8 189.3 484.0 188.7Q486.8 188.1 487.4 185.3Z'/%3E%3Cpath fill='%23f2a93b' fill-opacity='.62' d='M73.7 349.7Q74.8 355.0 80.2 356.2Q74.8 357.4 73.7 362.7Q72.5 357.4 67.2 356.2Q72.5 355.0 73.7 349.7Z'/%3E%3Cpath fill='%23f6bd55' fill-opacity='.62' d='M471.5 381.8Q472.1 384.4 474.7 385.0Q472.1 385.5 471.5 388.2Q470.9 385.5 468.3 385.0Q470.9 384.4 471.5 381.8Z'/%3E%3Cpath fill='%23f08a4b' fill-opacity='.62' d='M92.3 456.0Q93.3 460.4 97.7 461.4Q93.3 462.4 92.3 466.8Q91.3 462.4 86.9 461.4Q91.3 460.4 92.3 456.0Z'/%3E%3Cpath fill='%237db9ea' fill-opacity='.62' d='M359.9 454.0Q360.7 457.8 364.5 458.6Q360.7 459.5 359.9 463.2Q359.0 459.5 355.3 458.6Q359.0 457.8 359.9 454.0Z'/%3E%3C/svg%3E"); }
 @media screen {
   html:not([data-theme="dark"]) body { background-image: var(--day), var(--paper-tex) !important; background-size: 560px 560px, 240px 240px !important; }
   html:not([data-theme="dark"]) .has-stars:not(.no-day) { isolation: isolate; }
@@ -3256,7 +3256,7 @@ body:has(.dhero) .nav .nav__logo .logo__sub { display: none; }
 
 /* the quieter habits (report) and the note for students (Riset) */
 .lesser { display: grid; gap: 10px; align-content: center; } .lesser .chips { margin: 0; }
-.forstud { margin-block: 24px; } .tres > .dots { list-style: disc; padding-left: 22px; } .forstud p { margin: 0; padding: 16px 20px; border-radius: 16px; background: var(--c-primary-l); color: var(--p-ink); max-width: 78ch; }
+.tres > .dots { list-style: disc; padding-left: 22px; }
 
 /* ============================================================
    M. LOADING (assets/app/muat.js): an hourglass in light mode, a tilted orbit in dark mode
@@ -3307,3 +3307,39 @@ html[data-theme="dark"] .muat__orbit { display: block; }
   .muat__ring--b i { transform: rotateZ(320deg) translateX(var(--r)) rotateZ(-320deg) rotateX(var(--x)); }
 }
 @media print { .muat { display: none !important; } }
+
+/* ============================================================
+   v148
+   ============================================================ */
+/* a few of the daylight glints twinkle (core.js places them in each light band; small elements, so they cost little) */
+.dh-stars b { display: none; }
+@media screen {
+  html:not([data-theme="dark"]) .has-stars:not(.no-day) > .dh-stars b { display: block; position: absolute; width: 16px; height: 16px; background: #f2a93b; clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%); opacity: 0; animation: dh-glint 5s ease-in-out infinite; }
+  .dh-stars b:nth-child(3n) { background: #f08a4b !important; width: 12px !important; height: 12px !important; } .dh-stars b:nth-child(4n) { background: #5fa9e6 !important; }
+}
+@keyframes dh-glint { 0%, 100% { opacity: 0; transform: scale(.4) rotate(0deg); } 45%, 55% { opacity: .95; transform: scale(1) rotate(45deg); } }
+@media (prefers-reduced-motion: reduce) { .dh-stars b { animation: none !important; opacity: .7 !important; } }
+
+/* the four facts under "Aturan di Kapal": strong colours, a big icon, everything centred */
+.points { gap: 28px var(--gutter); margin-top: 88px; }
+.points li { position: relative; display: grid; justify-items: center; align-content: start; gap: 10px; text-align: center; padding: 60px 22px 30px; border-radius: 24px; color: #fff; box-shadow: var(--pop-lg); transition: transform .2s ease; }
+.points li:nth-child(1) { background: #0f2f4d; } .points li:nth-child(2) { background: #a84813; } .points li:nth-child(3) { background: #1d5c8f; } .points li:nth-child(4) { background: #f4c24d; color: #18212f; }
+.points__ic { position: absolute; top: -38px; left: 50%; width: 76px; height: 76px; margin-left: -38px; display: grid; place-items: center; border-radius: 50%; border: var(--bw) solid #18212f; background: #fdf8f0; color: #18212f; }
+.points__ic svg { width: 38px; height: 38px; }
+.points b { margin: 0; font: 800 clamp(21px, .7vw + 13px, 25px)/1.2 var(--font-display); letter-spacing: -.015em; text-wrap: balance; }
+.points li > span:not(.points__ic) { color: inherit; font-size: 17px; line-height: 1.5; text-wrap: balance; }
+.points__dot { font-style: normal; } @media (min-width: 640px) { .points__dot { display: block; height: 0; overflow: hidden; } }
+@media (hover: hover) { .points li:hover { transform: translateY(-3px); } }
+@media (max-width: 1023px) { .points { row-gap: 64px; } }
+@media (max-width: 639px) { .points { grid-template-columns: 1fr; } }
+
+/* Riset: the pictures of Nara's story */
+.st__wide { margin: 0 0 var(--sp-5); border-radius: 28px; overflow: hidden; aspect-ratio: 21 / 9; }
+.st__wide img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block; }
+.st__pic--16 { aspect-ratio: 16 / 10; }
+@media (max-width: 767px) { .st__wide { aspect-ratio: 4 / 3; border-radius: 20px; } }
+/* phones: text fills the width, so the glints keep to the two edges and never sit under a letter */
+@media (max-width: 767px) {
+  html:not([data-theme="dark"]) { --day: none; }
+  html:not([data-theme="dark"]) .dh-stars b:nth-child(odd) { left: 4px !important; } html:not([data-theme="dark"]) .dh-stars b:nth-child(even) { left: calc(100% - 20px) !important; }
+}

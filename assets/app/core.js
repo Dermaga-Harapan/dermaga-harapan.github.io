@@ -51,10 +51,13 @@
     try { localStorage.setItem('dh_theme', t); } catch {}
     paintTheme(); document.dispatchEvent(new CustomEvent('dh:theme'));
   };
-  /* night stars, or by day gulls and waves, on wide bands that paint their own ground (they would hide the page ground's own):
+  /* night stars, or by day warm glints of light, on wide bands that paint their own ground (they would hide the page ground's own):
      a .dh-stars layer under the band's content; checked again after the page renders or the theme changes */
   /* by day a band with light text (so a dark ground) or a photo gets no ornament */
   const dayOff = (el, cs) => { const c = (cs.color.match(/[\d.]+/g) || []).map(Number); return (/^rgb/.test(cs.color) && c[0] + c[1] + c[2] > 420) || /url\("?https?:/.test(cs.backgroundImage); };
+  /* six small glints per band; their places repeat from a fixed list, so a page always looks the same */
+  let gl = 0;
+  const glints = () => Array.from({ length: 6 }, () => { const n = ++gl; return `<b style="left:${(n * 61.8) % 96 + 2}%;top:${(n * 37.3) % 88 + 5}%;animation-delay:${-(n * 1.7 % 5).toFixed(1)}s"></b>`; }).join('');
   const starBands = () => {
     const day = DH.theme() !== 'dark';
     if (day) document.querySelectorAll('.has-stars').forEach(el => el.classList.toggle('no-day', dayOff(el, getComputedStyle(el))));
@@ -67,7 +70,7 @@
       if (!opaque || /^(CANVAS|IMG|VIDEO|svg)$/i.test(el.tagName) || /absolute|fixed|sticky/.test(cs.position)) return;
       if (day && dayOff(el, cs)) return;
       if (cs.position === 'static') el.style.position = 'relative';
-      el.classList.add('has-stars'); el.insertAdjacentHTML('afterbegin', '<i class="dh-stars" aria-hidden="true"></i>');
+      el.classList.add('has-stars'); el.insertAdjacentHTML('afterbegin', `<i class="dh-stars" aria-hidden="true">${glints()}</i>`);
     });
   };
   let starT = 0; const starSoon = () => { clearTimeout(starT); starT = setTimeout(starBands, 250); };

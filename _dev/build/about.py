@@ -281,13 +281,16 @@ body = f'''<main id="top" class="about about--short">
 </main>'''
 page('tentang.html', 'Tentang Dermaga Harapan: siapa kami dan kenapa ini dibuat', 'About Dermaga Harapan: who we are and why we made this',
      'Apa itu Dermaga Harapan, kenapa dibuat, siapa pembuatnya, dan bagaimana datamu dijaga.',
-     body, '<script src="assets/app/cinema.js?v=147"></script>', current='tentang.html')
+     body, '<script src="assets/app/cinema.js?v=148"></script>', current='tentang.html')
 
 # ================= riset.html =================
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'peta.py')).read())
 def st_text(n, k, ke, hid, t, te, paras):
     """the telling side of a chapter: slate, heading, a few short paragraphs"""
     return f'''<div class="st__text">{slate(n, k, ke)}{h('h2', t, te, f' id="{hid}" data-rise')}{''.join(p(i, e) for i, e in paras)}</div>'''
+def nara(n, alt, alt_en, cls='st__wide'):
+    """one picture of Nara's story (assets/art/nara)"""
+    return f'<figure class="{cls}" data-rise><img src="assets/art/nara/{n}.jpg" width="1600" height="900" alt="{A(alt)}" data-en-alt="{A(alt_en)}" loading="lazy"></figure>'
 def bridge(i, e):
     """the last line of a chapter leads into the next one"""
     return f'<p class="st__next" data-rise><span data-en="{en_attr(e)}">{A(i)}</span></p>'
@@ -313,11 +316,10 @@ body = f'''<main id="top" class="about about--riset">
       {p('Cerita tentang satu pilihan di bangku sekolah dan ke mana pilihan itu bisa membawa Indonesia pada 2045.', 'The story of one choice made at school, and where it could take Indonesia by 2045.', 'chero__lead')}
     </div>
   </section>
-  <aside class="wrap forstud" aria-label="Untuk siswa"><p><b data-en="Are you a student?">Kamu siswa?</b> <span data-en="This page is written for teachers, parents and schools. The figures describe many people at once, and they do not predict your own path. You can go straight to the test and get to know your interests.">Halaman ini ditulis untuk guru, orang tua, dan sekolah. Angkanya menggambarkan keadaan banyak orang sekaligus dan tidak meramalkan jalanmu sendiri. Kamu boleh langsung ke tes dan mengenali minatmu.</span> <a class="link" href="index.html#mulai" data-en="Go to the test">Ke tes</a></p></aside>
-
   <!-- the opening: one student, one evening -->
   <section class="scene scene--paper st st--open" aria-labelledby="st-open">
     <div class="wrap">
+      {nara('malam', 'Nara duduk di meja belajar menjelang tengah malam, menatap formulir di laptop yang kolomnya masih kosong', 'Nara at a desk close to midnight, looking at a form on the laptop with one field still empty')}
       <div class="aintro__grid">
         <div class="st__text">
           {h('h2', 'Malam ini Nara harus memilih jurusan', 'Tonight Nara has to choose a major', ' id="st-open" data-rise')}
@@ -372,7 +374,7 @@ body = f'''<main id="top" class="about about--riset">
         {st_text('2', 'Akar masalah', 'The root', 'bk-h', 'Nara ingin bertanya, tapi antreannya 570 orang', 'Nara wants to ask, but 570 students share one counsellor', [
           ('Di sekolah, orang yang paling tepat untuk ditanya soal jurusan adalah guru BK (bimbingan dan konseling). Seharusnya satu guru BK mendampingi 150 siswa. Kenyataannya 570.', 'At school, the best person to ask about majors is the guidance counsellor (Guru BK). One counsellor should look after 150 students. In reality it is 570.'),
           ('Ini bukan salah guru BK. Dengan jumlah siswa sebanyak itu, mereka mustahil mengenal minat setiap siswa satu per satu.', 'This is not the counsellors’ fault. With that many students, nobody could get to know the interests of each one.')])}
-        <figure class="st__pic" data-rise><img src="assets/art/canva/guru-bk-siswa.jpg" width="1600" height="900" alt="" aria-hidden="true" loading="lazy"></figure>
+        {nara('antre', 'Nara berdiri di ujung antrean panjang siswa menuju ruang satu guru BK yang mejanya penuh berkas', 'Nara at the end of a long line of students waiting for one school counsellor with a desk full of files', 'st__pic st__pic--16')}
       </div>
       {bk_gap()}
       {bridge('Bekalnya belum kuat, tempat bertanya pun kurang. Padahal formulirnya tetap harus diisi.', 'Weak foundations, and hardly anyone to ask. Yet the form still has to be filled in.')}
@@ -382,9 +384,12 @@ body = f'''<main id="top" class="about about--riset">
   <!-- 3. the choice -->
   <section class="scene scene--dusk2 st" id="akar" aria-labelledby="b4-h">
     <div class="wrap">
-      {st_text('3', 'Titik pilihan', 'The choice', 'b4-h', 'Akhirnya, Nara memilih dengan menebak', 'So Nara makes a guess', [
+      <div class="st__grid st__grid--pic">
+        {st_text('3', 'Titik pilihan', 'The choice', 'b4-h', 'Akhirnya, Nara memilih dengan menebak', 'So Nara makes a guess', [
         ('Teman-temannya memilih jurusan yang sedang ramai. Orang tuanya punya harapan sendiri. Waktunya tinggal sedikit. Suara Nara sendiri justru paling pelan.', 'Friends are picking whatever is popular. Parents have hopes of their own. Time is short. The quietest voice is Nara’s own.'),
         ('Inilah delapan keresahan yang kami temui, dari pengalaman pribadi, kuliah Sosiologi, sampai riset lapangan:', 'These are the eight worries we met, through our own lives, our studies in Sociology and our field research:')])}
+        {nara('meja-makan', 'Nara diam memegang pensil di meja makan sementara orang tua dan dua temannya berbicara bersamaan', 'Nara sits quietly with a pencil at the dinner table while parents and two friends all talk at once', 'st__pic st__pic--16')}
+      </div>
       <ol class="worries">{''.join(f'<li data-rise><span class="worries__n">{n}</span><span class="worries__ic">{ic(worry_ic[int(n) - 1])}</span><span class="worries__t" data-en="{en_attr(e)}">{A(i)}</span></li>' for n, i, e in worries)}</ol>
       {bridge('Tebakan itu mungkin terasa biasa saja malam ini. Akibatnya baru terasa setelah kuliah dimulai.', 'Tonight the guess may feel harmless. It starts to hurt once university begins.')}
     </div>
@@ -393,6 +398,7 @@ body = f'''<main id="top" class="about about--riset">
   <!-- 4. the effect: the wrong major -->
   <section class="scene scene--paper st" id="jurusan" aria-labelledby="b32-h">
     <div class="wrap">
+      {nara('kuliah', 'Nara duduk sendiri di ruang kuliah, termenung dengan sketsa kapal di bukunya saat mahasiswa lain asyik menyimak', 'Nara sits alone in a lecture hall, lost in thought over a sketch of a ship while the others follow the class')}
       <div class="st__grid">
         {st_text('4', 'Akibat', 'The effect', 'b32-h', 'Setahun kemudian: “Kayaknya aku salah jurusan”', 'A year later: “I think I chose the wrong major”', [
           ('Nara tidak sendirian. Dalam penelitian terhadap 1.283 mahasiswa dari berbagai kampus di Indonesia, hampir 30% merasa salah memilih jurusan.', 'Nara is not alone. In a study of 1,283 students from universities across Indonesia, nearly 30% felt they had chosen the wrong major.'),
@@ -411,8 +417,11 @@ body = f'''<main id="top" class="about about--riset">
   <!-- 5. the effect: work -->
   <section class="scene scene--sand st" id="kerja" aria-labelledby="kj-h">
     <div class="wrap">
-      {st_text('5', 'Akibat', 'The effect', 'kj-h', 'Lalu dunia kerja bertanya: kamu bisa apa?', 'Then the job market asks: what can you do?', [
+      <div class="st__grid st__grid--pic">
+        {st_text('5', 'Akibat', 'The effect', 'kj-h', 'Lalu dunia kerja bertanya: kamu bisa apa?', 'Then the job market asks: what can you do?', [
         ('Nara masuk ke pasar kerja yang sedang tidak ramah bagi anak muda. Mereka yang belum mengenal kekuatannya mulai dari posisi yang lebih sulit.', 'Nara enters a job market that is hard on young people. Those who do not yet know their strengths start from a weaker position.')])}
+        {nara('kerja', 'Nara membawa map lamaran di halte pagi hari, memandang gedung-gedung kantor', 'Nara holds a folder of job applications at a bus stop in the morning, looking towards the offices', 'st__pic st__pic--16')}
+      </div>
       <ol class="jobs">
         {jobstat('17,37', 17.37, 'dari angkatan kerja berusia 15–24 tahun masih menganggur (Mei 2026). Angka nasionalnya 4,65%.', 'of people aged 15-24 in the labour force are unemployed (May 2026). The national figure is 4.65%.')}
         {jobstat('19,44', 19.44, 'anak muda berusia 15–24 tahun tidak sekolah, tidak bekerja, dan tidak ikut pelatihan (2025).', 'of people aged 15-24 are not in school, work or training (2025).')}
@@ -452,7 +461,7 @@ body = f'''<main id="top" class="about about--riset">
         {st_text('7', 'Jawaban kami', 'Our answer', 'b5-h', 'Karena itu Dermaga Harapan ada', 'That is why Dermaga Harapan exists', [
           ('Kami tidak bisa menambah 242 ribu guru BK atau membuka jutaan lapangan kerja. Yang bisa kami lakukan adalah memberi setiap siswa tempat untuk berhenti sejenak dan mengenal dirinya sebelum memilih.', 'We cannot add 242 thousand counsellors or create millions of jobs. What we can do is give every student a place to pause and get to know themselves before they choose.'),
           ('Caranya sederhana: 30 soal berisi cerita sehari-hari, gratis, dan bisa dibuka dari HP. Hasilnya menjadi bahan obrolan pertama dengan guru BK dan orang tua, jadi pertemuan yang singkat pun bisa langsung ke intinya.', 'It is simple: 30 questions built on everyday stories, free, and open on any phone. The result starts the first conversation with a counsellor and parents, so even a short meeting can get straight to the point.')])}
-        <figure class="st__pic" data-rise><img src="assets/art/canva/tentang-dermaga-senja.jpg" width="1344" height="758" alt="" aria-hidden="true" loading="lazy"></figure>
+        {nara('dermaga', 'Nara berdiri di dermaga saat fajar dengan lentera di tangan, tersenyum melihat kapal yang siap berlayar', 'Nara on a pier at dawn with a lantern in hand, smiling at a ship that is ready to sail', 'st__pic st__pic--16')}
       </div>
       <p class="vision" data-rise data-en="{en_attr(visi.group(2))}">{A(visi.group(1))}</p>
       {h('h3', 'Kami ingin jujur sejak awal: inilah batas kami', 'To be honest from the start, here are our limits', ' class="visi__sub" data-rise')}
@@ -508,4 +517,4 @@ body = f'''<main id="top" class="about about--riset">
 </main>'''
 page('riset.html', 'Riset dan Komitmen Dermaga Harapan: PISA 2025, guru BK, inklusi, dan data', 'Dermaga Harapan research and commitments: PISA 2025, BK teachers, inclusion and data',
      'Dari bekal belajar yang belum kuat, salah jurusan, sampai bonus demografi 2045: kenapa Dermaga Harapan hadir dan apa yang kami janjikan.',
-     body, '<script src="assets/app/cinema.js?v=147"></script>')
+     body, '<script src="assets/app/cinema.js?v=148"></script>')
