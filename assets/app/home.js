@@ -95,6 +95,43 @@
     if (sec) { sec.href = res ? 'hasil.html' : 'tes.html?lanjut=1'; sec.textContent = res ? L('Lihat hasil pelayaranmu', 'See your voyage results') : L(`Lanjutkan pelayaran (${n}${of})`, `Continue the voyage (${n}${of})`); }
   }
   function paint() { paintSamples(); paintMini(); resume(); heroShip(); }
-  document.addEventListener('DOMContentLoaded', () => { paint(); form(); });
+  /* the compass in the title: its needle follows the pointer, and at rest it points to the start button.
+     A tap or click spins it once. The title is rewritten on a language change, so it is looked up each time. */
+  function compass() {
+    const hero = document.querySelector('.dhero'), cta = hero && hero.querySelector('.dhero__cta');
+    if (!cta || matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'off') return;
+    let ptr = null, idle = 0, ang = 0, vel = 0, raf = 0, last = 0, seen = true;
+    const parts = () => { const o = hero.querySelector('.dh-o'); return o && [o, o.querySelector('.dh-needle')]; };
+    function frame(now) {
+      raf = 0;
+      const p = parts(); if (!p || !p[1] || !seen || document.hidden) return;
+      const dt = Math.min(0.25, Math.max(0, now - last) / 1000 || 0.016); last = now;
+      const b = p[0].getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+      if (ptr && now > idle) ptr = null;
+      let to = ptr;
+      if (!to || Math.hypot(to.x - cx, to.y - cy) < b.width * 0.6) { const c = cta.getBoundingClientRect(); to = { x: c.left + c.width / 2, y: c.top + c.height / 2 }; }
+      const want = Math.atan2(to.x - cx, cy - to.y) * 180 / Math.PI;
+      const off = () => ((want - ang) % 360 + 540) % 360 - 180;
+      for (let left = dt; left > 0; left -= 0.008) {      /* small steps, so a slow phone sees the same motion */
+        const h = Math.min(0.008, left), slow = Math.abs(vel) < 700;
+        if (slow) vel += off() * 70 * h;                  /* while it spins, the pull waits */
+        vel *= Math.exp(-(slow ? 7 : 1.6) * h); ang += vel * h;
+      }
+      const gap = off();
+      p[1].classList.add('is-live'); p[1].style.transform = `rotate(${ang.toFixed(2)}deg) scale(1.5)`;
+      if (ptr || Math.abs(vel) > 0.4 || Math.abs(gap) > 0.4) wake();
+    }
+    function wake() { if (!raf) { raf = requestAnimationFrame(frame); } }
+    const start = () => { last = performance.now(); wake(); };
+    hero.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; ptr = { x: e.clientX, y: e.clientY }; idle = performance.now() + 2500; start(); }, { passive: true });
+    hero.addEventListener('pointerleave', () => { ptr = null; start(); });
+    hero.addEventListener('click', e => { if (e.target.closest('.dh-o')) { ptr = null; vel += 1900; start(); } });
+    new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) start(); }).observe(hero);
+    document.addEventListener('visibilitychange', start);
+    document.addEventListener('dh:lang', () => requestAnimationFrame(start));
+    addEventListener('resize', start);
+    start();
+  }
+  document.addEventListener('DOMContentLoaded', () => { paint(); form(); compass(); });
   document.addEventListener('dh:lang', paint);
 })();

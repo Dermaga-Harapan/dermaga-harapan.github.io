@@ -27,7 +27,10 @@ async function boot() {
   try { const v = sessionStorage.getItem('dh_loop_t'); if (v !== null) { loopT = Number(v) || null; sessionStorage.removeItem('dh_loop_t'); } } catch (e) { /* private mode */ }
 
   /* ---------------- post ---------------- */
-  const composer = new EffectComposer(renderer);
+  /* the renderer's own antialiasing does not reach the composer's target, so it gets samples of its own */
+  const db = renderer.getDrawingBufferSize(new THREE.Vector2());
+  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(db.x, db.y, { type: THREE.HalfFloatType, samples: matchMedia('(max-width: 639px)').matches ? 2 : 4 }));
+  composer.setPixelRatio(renderer.getPixelRatio());
   composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.42, 0.18, 0.92);
   composer.addPass(bloom);
@@ -83,7 +86,7 @@ export function buildHarbour({ reduced = false, allLit = false } = {}) {
   const scene = new THREE.Scene();
   const HAZE = new THREE.Color('#8a5a4a');
   scene.fog = new THREE.FogExp2(HAZE, 0.0021);
-  const SUN = new THREE.Vector3(0.17, 0.05, -1).normalize();
+  const SUN = new THREE.Vector3(0.17, 0.043, -1).normalize();
   const rnd = mulberry(7);
 
   /* ---------------- shared GLSL: the sky ---------------- */
@@ -118,7 +121,7 @@ export function buildHarbour({ reduced = false, allLit = false } = {}) {
 
   /* ---------------- mountains: three ranges plus a near headland ---------------- */
   const ranges = [
-    { z: -760, h: 70, base: '#8d6a66', rim: 1.0, seed: 3, amp: 0.55, x0: -1400, x1: 1400, sunDip: 0.5 },
+    { z: -760, h: 70, base: '#6f5358', rim: 0.35, seed: 3, amp: 0.55, x0: -1400, x1: 1400, sunDip: 0.3 },
     { z: -520, h: 92, base: '#4a3f48', rim: 0.7, seed: 11, amp: 0.8, x0: -1100, x1: 1100, sunDip: 0.4 },
     { z: -330, h: 70, base: '#263040', rim: 0.45, seed: 23, amp: 1.0, x0: -900, x1: 900, sunDip: 0.75 },
     { z: -150, h: 48, base: '#141d29', rim: 0.25, seed: 41, amp: 1.0, x0: -420, x1: -10, sunDip: 0 }
@@ -136,7 +139,7 @@ export function buildHarbour({ reduced = false, allLit = false } = {}) {
       y = r.h * (0.55 + 0.45 * y * r.amp);
       if (r.sunDip) { const d = (x - sunX(r.z)) / (Math.abs(r.z) * 0.22); y *= 1 - r.sunDip * Math.exp(-d * d); }
       if (r.z === -150) y *= Math.min(1, Math.max(0, (-x - 10) / 60)) * (1 + 0.6 * Math.max(0, (-x - 120) / 260));
-      pos.push(x, -2, r.z, x, Math.max(2, y), r.z + (R() - 0.5) * 6); hv.push(0, 1, 1, 1);
+      pos.push(x, -2, r.z, x, Math.max(r.z === -150 ? -1 : 2, y), r.z + (R() - 0.5) * 6); hv.push(0, 1, 1, 1);
     }
     for (let i = 0; i < n; i++) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
     const g = new THREE.BufferGeometry();
@@ -187,11 +190,11 @@ export function buildHarbour({ reduced = false, allLit = false } = {}) {
         float mtn = 1.0 - smoothstep(0.035, 0.11, R.y);
         refl = mix(refl, mix(vec3(0.10, 0.12, 0.17), vec3(0.85, 0.48, 0.25), pow(az, 300.0)), mtn * 0.85);
         /* the hull's mirror image: the reflected ray meets the ship's near side under its rail */
-        if (vW.z > uShip.z && vW.x > uShip.x - 2.0 && vW.x < uShip.y + 2.0) {
+        if (vW.z > uShip.z) {
           float t = (vW.z - uShip.z) / max(-R.z, 0.001);
           float hy = R.y * t;
           float xs = vW.x + R.x * t;
-          float inside = step(uShip.x, xs) * step(xs, uShip.y);
+          float inside = smoothstep(uShip.x - 2.5, uShip.x + 2.5, xs) * (1.0 - smoothstep(uShip.y - 5.0, uShip.y + 3.0, xs)) * (1.0 - smoothstep(6.0, 26.0, vW.z - uShip.z));
           float k = inside * (1.0 - smoothstep(uShip.w * 0.7, uShip.w, hy)) * step(0.0, -R.z);
           refl = mix(refl, vec3(0.06, 0.045, 0.04), k * 0.9);
         }
@@ -216,12 +219,13 @@ export function buildHarbour({ reduced = false, allLit = false } = {}) {
 
   /* ---------------- materials ---------------- */
   const woodTex = makeWood();
-  const hullMat = new THREE.MeshStandardMaterial({ color: '#5a3a24', map: woodTex, roughness: 0.82, metalness: 0.0 });
+  const hullMat = new THREE.MeshStandardMaterial({ color: '#5a3a24', map: woodTex, bumpMap: woodTex, bumpScale: 1.6, roughness: 0.78, metalness: 0.0 });
   const darkWood = new THREE.MeshStandardMaterial({ color: '#2a1b12', roughness: 0.9 });
   const trimMat = new THREE.MeshStandardMaterial({ color: '#b07b3a', roughness: 0.6, metalness: 0.25 });
   const deckMat = new THREE.MeshStandardMaterial({ color: '#8a6a48', map: woodTex, roughness: 0.85 });
   const spar = new THREE.MeshStandardMaterial({ color: '#3b2717', roughness: 0.8 });
-  const sailMat = new THREE.MeshLambertMaterial({ color: '#ddd0b6', emissive: new THREE.Color('#b8693a'), emissiveIntensity: 0.16, side: THREE.DoubleSide });
+  const sailTex = makeCanvas();
+  const sailMat = new THREE.MeshLambertMaterial({ color: '#e6d8bd', map: sailTex, emissive: new THREE.Color('#c4713e'), emissiveMap: sailTex, emissiveIntensity: 0.2, side: THREE.DoubleSide });
   const ropeMat = new THREE.LineBasicMaterial({ color: '#1c130d', transparent: true, opacity: 0.85 });
   const glowMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(3.2, 1.9, 0.75) });
   const windowMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 1.35, 0.5) });
@@ -331,7 +335,7 @@ export function buildHarbour({ reduced = false, allLit = false } = {}) {
           roll.rotation.x = Math.PI / 2; roll.position.set(0.12, y - 0.32, 0); g.add(roll);
         } else {
           const below = ys[k - 1] + 0.5, h = y - below;
-          const sail = sailMesh(w * 0.86, m.yards[k - 1] * 0.86, h, 0.9 - k * 0.15);
+          const sail = sailMesh(w * 0.86, m.yards[k - 1] * 0.86, h, 1.9 - k * 0.3);
           sail.position.set(0.25, below, 0); g.add(sail); sailMeshes.push(sail);
         }
       });
@@ -340,20 +344,21 @@ export function buildHarbour({ reduced = false, allLit = false } = {}) {
       const g = new THREE.Group(); g.position.set(x, 0, SHIP.z); ship.add(g);
       const a = new THREE.Vector3(-5.5, y0 + 3.2, 0.4), b = new THREE.Vector3(4.2, y0 + 13.5, 0.4);
       g.add(cyl(a, b, 0.12, 0.08, spar));
-      const sg = new THREE.BufferGeometry();
-      const pts = [a.clone().add(new THREE.Vector3(0.2, -0.1, 0)), b.clone().add(new THREE.Vector3(-0.3, -0.3, 0)), new THREE.Vector3(0.2, y0 + 2.6, 0.45)];
-      sg.setFromPoints(pts); sg.setIndex([0, 1, 2]); sg.computeVertexNormals();
-      g.add(new THREE.Mesh(sg, sailMat));
+      g.add(lateen(a.clone().add(new THREE.Vector3(0.2, -0.1, 0)), b.clone().add(new THREE.Vector3(-0.3, -0.3, 0)), new THREE.Vector3(0.2, y0 + 2.6, 0.45), 0.9));
       bulb(b.clone().add(new THREE.Vector3(0, -0.3, 0)), 0.15, g);
     }
   });
   /* flags */
   const flags = [];
   for (const [p, w, h, col] of [[tops[1], 3.6, 0.7, '#b4440f'], [tops[0], 2.6, 0.55, '#e7d7b6'], [tops[2], 2.2, 0.5, '#b4440f']]) {
-    const g = new THREE.PlaneGeometry(w, h, 12, 2); g.translate(w / 2, 0, 0);
+    const g = new THREE.PlaneGeometry(w, h, 24, 6); g.translate(w / 2, 0, 0);
+    { /* tapered, with a swallowtail end */
+      const a = g.attributes.position;
+      for (let k = 0; k < a.count; k++) { const u = a.getX(k) / w, v = a.getY(k) / (h / 2); a.setX(k, a.getX(k) - Math.max(0, u - 0.7) / 0.3 * (1 - Math.abs(v)) * w * 0.2); a.setY(k, a.getY(k) * (1.25 - 0.45 * u)); }
+    }
     const f = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: col, side: THREE.DoubleSide, emissive: new THREE.Color(col), emissiveIntensity: 0.2 }));
     f.position.copy(p).add(new THREE.Vector3(0, 0.2, 0)); f.rotation.y = -0.35; ship.add(f);
-    flags.push({ f, base: g.attributes.position.array.slice() });
+    flags.push({ f, w, base: g.attributes.position.array.slice() });
   }
   /* rigging: shrouds to the rails and stays between the tops */
   {
@@ -487,10 +492,10 @@ export function buildHarbour({ reduced = false, allLit = false } = {}) {
     const boat = pier.userData.boat; if (boat) { boat.position.y = 0.15 + Math.sin(t * 1.1 + 2) * 0.08; boat.rotation.z = Math.sin(t * 0.9) * 0.04; }
     bulbs.forEach(b => { const f = 1 + Math.sin(t * (3 + b.userData.ph) + b.userData.ph) * b.userData.amp * 0.35 + Math.sin(t * 11 + b.userData.ph * 3) * b.userData.amp * 0.15; const u = b.userData; u.on += (u.tgt - u.on) * 0.06; const g = 0.07 + 0.93 * Math.max(0, u.on); b.material.color.setRGB(3.2 * f * g, 1.9 * f * g * (0.75 + 0.25 * Math.min(1, u.on)), 0.75 * f * g); });
     warm.forEach((l, i) => l.intensity = 14 * (1 + Math.sin(t * 2.3 + i) * 0.06));
-    flags.forEach(({ f, base }, i) => {
+    flags.forEach(({ f, w, base }, i) => {
       const a = f.geometry.attributes.position;
-      for (let k = 0; k < a.count; k++) { const x = base[k * 3]; a.array[k * 3 + 2] = Math.sin(x * 2.2 - t * 4 - i) * 0.12 * (x / 3); }
-      a.needsUpdate = true;
+      for (let k = 0; k < a.count; k++) { const x = base[k * 3], u = x / w; a.array[k * 3 + 2] = Math.sin(x * 2.6 - t * 4 - i) * 0.34 * u; a.array[k * 3 + 1] = base[k * 3 + 1] + Math.sin(x * 2.1 - t * 3.4 - i) * 0.13 * u - u * u * 0.3; }
+      a.needsUpdate = true; f.geometry.computeVertexNormals();
     });
     sailMeshes.forEach((s, i) => s.scale.x = 1 + Math.sin(t * 0.8 + i) * 0.05);
   }
@@ -502,15 +507,47 @@ export function buildHarbour({ reduced = false, allLit = false } = {}) {
     const m = new THREE.Mesh(g, mat); m.position.copy(a);
     m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); return m;
   }
+  /* a square sail full of wind: it bellies out, its sides draw in and its foot curves up between the corners */
   function sailMesh(wTop, wBot, h, belly) {
-    const nx = 10, ny = 8, pos = [], idx = [];
+    const nx = 20, ny = 14, pos = [], uv = [], idx = [];
     for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) {
-      const v = j / ny, u = i / nx; const w = wBot + (wTop - wBot) * v;
-      pos.push(Math.sin(Math.PI * u) * Math.sin(Math.PI * (0.15 + v * 0.75)) * belly, v * h, (u - 0.5) * w);
+      const v = j / ny, u = i / nx; const w = (wBot + (wTop - wBot) * v) * (1 - 0.05 * Math.sin(Math.PI * v));
+      const across = Math.sin(Math.PI * u);
+      pos.push(Math.pow(across, 0.8) * Math.sin(Math.PI * (0.12 + v * 0.82)) * belly, v * h + across * (1 - v) * h * 0.1, (u - 0.5) * w);
+      uv.push(u, v);
     }
     for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i; idx.push(a, a + 1, a + nx + 1, a + 1, a + nx + 2, a + nx + 1); }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+    return cloth(pos, uv, idx);
+  }
+  /* the three-cornered mizzen sail: a and b on the yard, c at the foot */
+  function lateen(a, b, c, belly) {
+    const n = 14, pos = [], uv = [], idx = [], at = (i, j) => i * (i + 1) / 2 + j;
+    for (let i = 0; i <= n; i++) for (let j = 0; j <= i; j++) {
+      const wc = 1 - i / n, wb = j / n, wa = 1 - wc - wb;
+      const p = new THREE.Vector3().addScaledVector(a, wa).addScaledVector(b, wb).addScaledVector(c, wc);
+      const full = 27 * wa * wb * wc, leech = 4 * wb * wc;
+      p.z += full * belly; p.x -= leech * 0.45; p.y += 4 * wa * wc * 0.35;
+      pos.push(p.x, p.y, p.z); uv.push(wb * 0.9 + wc * 0.5, 1 - wc);
+    }
+    for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) { idx.push(at(i, j), at(i + 1, j), at(i + 1, j + 1)); if (j < i) idx.push(at(i, j), at(i + 1, j + 1), at(i, j + 1)); }
+    return cloth(pos, uv, idx);
+  }
+  function cloth(pos, uv, idx) {
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
     return new THREE.Mesh(g, sailMat);
+  }
+  /* sailcloth drawn in code: woven strips, their seams, two rows of reef points, a hem and some weather */
+  function makeCanvas() {
+    const S = 512, c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d'); const R = mulberry(19);
+    x.fillStyle = '#efe6d4'; x.fillRect(0, 0, S, S);
+    const strip = S / 8;
+    for (let i = 0; i < 8; i++) { x.fillStyle = `rgba(${R() > 0.5 ? '120,92,60' : '255,250,238'},${0.05 + R() * 0.12})`; x.fillRect(i * strip, 0, strip, S); }
+    for (let k = 0; k < 26; k++) { const px = R() * S, py = R() * S, r = 30 + R() * 90, g = x.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, `rgba(116,84,52,${0.05 + R() * 0.1})`); g.addColorStop(1, 'rgba(116,84,52,0)'); x.fillStyle = g; x.fillRect(px - r, py - r, r * 2, r * 2); }
+    for (let k = 0; k < S; k += 2) { x.fillStyle = `rgba(90,66,40,${R() * 0.09})`; x.fillRect(0, k, S, 1); x.fillStyle = `rgba(90,66,40,${R() * 0.08})`; x.fillRect(k, 0, 1, S); }
+    for (let i = 1; i < 8; i++) { x.fillStyle = 'rgba(84,58,34,.5)'; x.fillRect(i * strip - 1, 0, 2, S); x.fillStyle = 'rgba(255,248,232,.4)'; x.fillRect(i * strip + 1, 0, 2, S); }
+    for (const y of [S * 0.24, S * 0.42]) { x.fillStyle = 'rgba(84,58,34,.42)'; x.fillRect(0, y, S, 3); for (let i = 0; i < 24; i++) x.fillRect((i + 0.5) * S / 24, y, 2, 20); }
+    x.strokeStyle = 'rgba(84,58,34,.6)'; x.lineWidth = 9; x.strokeRect(4, 4, S - 8, S - 8);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
   }
   function rowboat() {
     const g = new THREE.Group(); const n = 14, pos = [], idx = [];
@@ -549,7 +586,8 @@ export function heroFrame(camera, w, h, cam = '') {
   else if (cam === 'pier') { camera.fov = 46; base.set(22.5, 3.4, 33); look.set(11.5, 7.5, -6); }
   else if (a >= 1.25) {
     /* wide: the ship sits on the right half, the calm dark left carries the words */
-    camera.fov = 34; base.set(-13, 8.2, 52); look.set(-6.5, 7.6, -8); off = [-0.02, -0.03];
+    const k = Math.max(1, 1.78 / a);   /* narrower windows step back, so masts and bowsprit always stay whole */
+    camera.fov = 34; base.set(-14, 8.8, -9 + 72 * k); look.set(-5.8, 8.6, -8); off = [-0.015, -0.04];
   } else { camera.fov = 44; base.set(8, 7.5, 44); look.set(11, 9.5, -8); }
   if (off) camera.setViewOffset(w, h, w * off[0], h * off[1], w, h); else camera.clearViewOffset();
   camera.updateProjectionMatrix();

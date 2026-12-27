@@ -1390,11 +1390,12 @@ main > section.dhero { position: relative; min-height: 100svh; padding: 0 !impor
 .dhero__wrap { position: relative; z-index: 2; height: auto !important; display: grid !important; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--sp-5); padding-top: calc(var(--nav, 72px) + 48px); padding-bottom: clamp(40px, 7svh, 80px); }
 .dhero__text { max-width: 760px; }
 .dhero .slate { color: #ffc49b; } .dhero .slate__n { background: var(--c-accent); }
-.dhero__h { font: 800 clamp(44px, 5.6vw + 8px, 104px)/0.98 var(--font-display) !important; letter-spacing: -0.035em; margin: 0; color: #fff; text-wrap: balance; }
+.dhero__h { font: 800 clamp(44px, min(5.6vw + 8px, 10.2svh), 104px)/0.98 var(--font-display) !important; letter-spacing: -0.035em; margin: 0; color: #fff; text-wrap: balance; }
 .dhero__h span { display: block; }
 .dhero__h em { display: block; font-style: normal; color: #ffb27d; }
 .dhero__lead { margin: var(--sp-4) 0 0; max-width: 46ch; font-size: clamp(17px, .4vw + 15px, 20px); line-height: 1.55; color: rgb(255 255 255 / .9); }
-.dhero__acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-5); }
+.dhero__acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin-top: var(--sp-5); }
+.dhero__note { margin: var(--sp-3) 0 0; font-size: 15px; line-height: 1.5; color: rgb(255 255 255 / .82); }
 .dhero .btn--primary { background: var(--c-accent) !important; color: var(--p-ink) !important; }
 .dhero .btn--secondary { background: rgb(255 255 255 / .1) !important; color: #fff !important; border-color: rgb(255 255 255 / .5) !important; backdrop-filter: blur(6px); }
 .board-sign { margin: 0; display: grid; grid-template-columns: auto auto; gap: 1px; background: rgb(255 255 255 / .18); border: 1px solid rgb(255 255 255 / .22); border-radius: 14px; overflow: hidden; backdrop-filter: blur(10px); min-width: 300px; }
@@ -3178,3 +3179,14 @@ html[data-theme="dark"] .first__list li:not(:first-child) .first__n { background
   .qhero__text .chips { justify-content: center; }
 }
 @media (max-width: 480px) { .resume { flex-direction: column; align-items: stretch; } }
+
+/* ---------- the hero: one clear button, a plain link beside it, and a compass that answers ---------- */
+.dhero .dhero__cta.btn { min-height: 60px; padding-inline: 32px; font-size: 19px; }
+.dhero .btn--secondary.dhero__link { background: none !important; border-color: transparent !important; box-shadow: none !important; backdrop-filter: none; padding-inline: 8px; text-decoration: underline; text-decoration-color: rgb(255 255 255 / .5); text-underline-offset: 6px; text-decoration-thickness: 1.5px; }
+.dhero .btn--secondary.dhero__link:hover { text-decoration-color: #fff; }
+/* four short lines on wide screens, so the title never runs into the ship */
+@media (min-width: 1024px) { .dhero__h { max-width: 8em; } .dhero__h .dh-word { display: block; } }
+@media (min-width: 1024px) and (max-width: 1279px) { .dhero__lead { max-width: 36ch; } }
+.dhero__h .dh-o { cursor: pointer; touch-action: manipulation; }
+.dhero__h .dh-needle.is-live { animation: none; }
+@media (max-width: 639px) { .dhero__note { text-align: center; margin-top: var(--sp-2); } }
