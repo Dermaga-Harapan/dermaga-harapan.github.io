@@ -3343,3 +3343,25 @@ html[data-theme="dark"] .muat__orbit { display: block; }
   html:not([data-theme="dark"]) { --day: none; }
   html:not([data-theme="dark"]) .dh-stars b:nth-child(odd) { left: 4px !important; } html:not([data-theme="dark"]) .dh-stars b:nth-child(even) { left: calc(100% - 20px) !important; }
 }
+
+/* ============================================================
+   v149. About opening: the whole island of rectorate buildings stays in the picture
+   ============================================================ */
+main.about--short > section.ahero { min-height: min(100svh, 56.4vw); }
+main.about--short .ahero__img { object-position: 50% 0; transform-origin: 50% 0; }
+main.about--short .ahero__h { font-size: clamp(38px, 3.6vw + 10px, 80px) !important; max-width: none !important; }
+main.about--short .ahero__wrap { padding-bottom: clamp(32px, 6svh, 64px); row-gap: clamp(14px, 1.6vw, 24px) !important; }
+/* the next section starts on the same left edge as the opening */
+@media (min-width: 768px) {
+  main.about--short .nm__head { left: max(var(--nm-x), calc(50vw - 640px)); }
+  main.about--short .nm__dl { width: min(1280px, 100% - 2 * clamp(24px, 6.25vw, 80px)); }
+}
+main.about--short .ahero__shade { background: linear-gradient(0deg, rgb(10 22 38 / .94) 0%, rgb(10 22 38 / .74) 26%, rgb(10 22 38 / 0) 56%); }
+/* tall screens: the picture is a band on top, framed on the island, and the words sit under it */
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  main.about--short > section.ahero { min-height: 0; background: #0a1626; }
+  main.about--short .ahero__img { top: 44px; height: var(--band); object-position: 88% 0; }
+  main.about--short > section.ahero { --band: clamp(330px, 82vw, 760px); }
+  main.about--short .ahero__shade { inset: 0 0 auto; height: calc(var(--band) + 45px); background: linear-gradient(0deg, #0a1626 0%, rgb(10 22 38 / .6) 14%, rgb(10 22 38 / 0) 40%); }
+  main.about--short .ahero__wrap { padding-top: calc(var(--band) + 16px); }
+}
