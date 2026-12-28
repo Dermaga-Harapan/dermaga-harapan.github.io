@@ -3487,3 +3487,57 @@ html[data-theme="dark"] .tenun { filter: brightness(.78); }
 @media print { .tenun { display: none; } }
 /* phones: the voyage line gets a row of its own, so the ship has room to sail */
 @media (max-width: 639px) { .qbar:has(.qbar__focus) { display: flex; flex-wrap: wrap; align-items: center; } .qbar:has(.qbar__focus) > :first-child { margin-right: auto; } .qbar:has(.qbar__focus) > .qtrack { order: 9; flex: 1 0 100%; width: 100%; height: 32px; margin: 0 0 6px; } }
+
+/* ============================================================
+   v152. Waves between sections, a soft sweep between pages, and Dema's packing list beside the ticket
+   ============================================================ */
+/* waves: the next section's colour rises over the end of the one before; tied to the scroll, so nothing runs while the page rests */
+.ombak { --o: var(--p-bg); --h: clamp(34px, 4.6vw, 68px); position: relative; z-index: 1; height: var(--h); margin: calc(var(--h) * -1) 0 -1px; overflow: clip; pointer-events: none; view-timeline: --ombak block; }
+.ombak--sand { --o: #f6eee1; } html[data-theme="dark"] .ombak--sand { --o: #1a2539; } .ombak--night { --o: #0c1a2c; } .ombak--dusk { --o: #172235; }
+.ombak::before, .ombak::after { content: ""; position: absolute; inset: 0 -260px -1px; background: var(--o);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30C40 6 80 6 120 30S200 54 240 30V60H0z'/%3E%3C/svg%3E") 0 0 / 240px 100% repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30C40 6 80 6 120 30S200 54 240 30V60H0z'/%3E%3C/svg%3E") 0 0 / 240px 100% repeat-x; }
+.ombak::before { opacity: .45; transform: translate3d(96px, -8%, 0); }
+.ombak::after { transform: translate3d(0, 30%, 0); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="off"]) .ombak::before { animation: dh-ombak-a linear both; animation-timeline: --ombak; animation-range: entry 0% cover 55%; }
+    html:not([data-motion="off"]) .ombak::after { animation: dh-ombak-b linear both; animation-timeline: --ombak; animation-range: entry 0% cover 55%; }
+  }
+}
+@keyframes dh-ombak-a { from { transform: translate3d(216px, 70%, 0); } to { transform: translate3d(96px, -8%, 0); } }
+@keyframes dh-ombak-b { from { transform: translate3d(-120px, 88%, 0); } to { transform: translate3d(0, 30%, 0); } }
+@media print { .ombak { display: none; } }
+
+/* pages: the new page is swept in from the left, the bar at the top stays put. Browsers without this simply open the page. */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+.nav { view-transition-name: dh-nav; }
+::view-transition { pointer-events: none; }
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { mix-blend-mode: normal; animation: dh-sapu .52s cubic-bezier(.4, 0, .2, 1) both;
+  -webkit-mask: linear-gradient(100deg, #000 0 42%, transparent 58%) 0 0 / 300% 100% no-repeat; mask: linear-gradient(100deg, #000 0 42%, transparent 58%) 0 0 / 300% 100% no-repeat; }
+@keyframes dh-sapu { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+/* the last scene of the voyage hands over to the home page without a cut */
+html.dh-loop::view-transition-new(root), html[data-motion="off"]::view-transition-new(root) { animation: none; -webkit-mask: none; mask: none; }
+
+/* Dema's packing list: only where the ticket leaves room beside it */
+.bekal { display: none; }
+@media (min-width: 1024px) {
+  .bekal { display: grid; gap: 14px; }
+  .bekal__dema { display: flex; align-items: center; gap: 18px; }
+  .bekal__dema .dh-camar { width: clamp(112px, 10vw, 148px); }
+  .bekal__dema .dh-bubble { font-size: 17px; padding: 14px 18px; max-width: 18em; text-wrap: balance; }
+  .bekal__dema .dh-bubble::after { left: -9px; bottom: calc(50% - 7px); transform: rotate(135deg); }
+  .bekal__card { padding: 22px 24px; border: 2px solid var(--p-ink); border-radius: 20px; background: var(--paper); box-shadow: 4px 4px 0 var(--p-ink); }
+  .bekal__card h3 { margin: 0 0 10px; font: 800 20px/1.2 var(--font-display); }
+  .bekal__facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 16px; line-height: 1.45; }
+  .bekal__facts li { position: relative; padding-left: 22px; }
+  .bekal__facts li::before { content: ""; position: absolute; left: 2px; top: .48em; width: 9px; height: 9px; border-radius: 50%; background: var(--c-accent); }
+  .bekal__ticks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 2px dashed color-mix(in oklab, var(--p-ink) 28%, transparent); }
+  .bekal__ticks p { flex: 1 0 100%; display: flex; justify-content: space-between; margin: 0; font-size: 15px; }
+  .bekal__tick { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; margin-right: 6px; }
+  .bekal__tick i { width: 20px; height: 20px; flex: none; border: 2px solid var(--p-ink); border-radius: 6px; background: transparent; position: relative; transition: background-color .2s; }
+  .bekal__tick.is-on i { background: #3f8f6a; }
+  .bekal__tick i::after { content: ""; position: absolute; left: 5px; top: 1px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) scale(0); transition: transform .22s cubic-bezier(.3, 1.6, .5, 1); }
+  .bekal__tick.is-on i::after { transform: rotate(45deg) scale(1); }
+}

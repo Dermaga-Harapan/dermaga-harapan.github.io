@@ -14,11 +14,11 @@
 <meta property="og:description" content="30 pertanyaan adaptif, 8–12 menit, gratis. Hasilnya peta potensi untuk direfleksikan, bukan vonis jurusan.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.ico?v=150" sizes="48x48">
-<link rel="icon" href="favicon.svg?v=150" type="image/svg+xml">
-<link rel="icon" href="assets/pwa/favicon-32.png?v=150" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.ico?v=152" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=152" type="image/svg+xml">
+<link rel="icon" href="assets/pwa/favicon-32.png?v=152" sizes="32x32" type="image/png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon.png?v=150">
+<link rel="apple-touch-icon" href="assets/pwa/apple-touch-icon.png?v=152">
 <meta name="apple-mobile-web-app-title" content="Dermaga Harapan">
 <meta name="theme-color" content="#fdf8f0">
 <!-- <link rel="canonical" href="https://[domain Dermaga Harapan]/"> -->
@@ -26,6 +26,7 @@
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var v=e.viewTransition;if(!v)return;v.ready.then(function(){performance.mark('dh-sapu')},function(){});v.finished.catch(function(){});v.updateCallbackDone&&v.updateCallbackDone.catch(function(){})})})</script>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..700&family=Inter:wght@400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
@@ -49,8 +50,8 @@
   --ly-scale: 0.98;
 }
 </style>
-<link rel="stylesheet" href="assets/app/app.css?v=150">
-<link rel="stylesheet" href="assets/css/animasi.css?v=150">
+<link rel="stylesheet" href="assets/app/app.css?v=152">
+<link rel="stylesheet" href="assets/css/animasi.css?v=152">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
@@ -63,7 +64,7 @@
 </style>
 </head>
 <body>
-<script src="assets/app/muat.js?v=150"></script>
+<script src="assets/app/muat.js?v=152"></script>
 <!-- type: software (an assessment web app for students)
      deal: hero photo (the 3D render as its full-bleed layer; the dealer printed "product", an object on a bare
      stage, which cannot hold the sky, mountains and sea the brief asks for), nav nav-split (dealt nav-cards; no
@@ -172,6 +173,7 @@
   </section>
 
   <!-- Adegan 03: on deck. One question, eight cards. -->
+  <div class="ombak ombak--paper" aria-hidden="true"></div>
   <section class="scene" id="cara" aria-labelledby="cara-h">
     <div class="wrap">
       <div class="grid grid--top deck">
@@ -217,6 +219,7 @@
   </section>
 
   <!-- Adegan 05: the rules on board. -->
+  <div class="ombak ombak--paper" aria-hidden="true"></div>
   <section class="scene" id="pegangan" data-moment="word-highlight" aria-labelledby="pegangan-h">
     <div class="wrap">
       <div class="grid grid--top">
@@ -252,6 +255,14 @@
             <div class="btn-row" style="margin:0"><a class="btn btn--primary btn--sm" href="tes.html?lanjut=1" data-en="Continue the voyage">Lanjutkan pelayaran</a><button class="btn btn--secondary btn--sm" type="button" data-start-over data-en="Start over">Mulai dari awal</button></div>
           </div>
           <div class="frame frame--photo still still--sm" data-rise><img class="frame__img" src="assets/app/harbour-pier.jpg" alt="Dermaga kayu dengan lentera menyala mengarah ke kapal yang bersandar saat senja" data-en-alt="A timber pier with lit lanterns leading to the moored ship at dusk" loading="lazy" data-source="shoot" data-subject="the harbour render, pier"></div>
+          <div class="bekal" data-bekal data-rise>
+            <div class="bekal__dema"><span data-bekal-dema aria-hidden="true"></span><p class="dh-bubble" data-bekal-say>Isi tiketmu dulu, ya. Aku tunggu di dermaga.</p></div>
+            <div class="bekal__card">
+              <h3 data-en="Before you set sail">Sebelum berangkat</h3>
+              <ul class="bekal__facts"><li data-en="Set aside about 12 minutes">Siapkan sekitar 12 menit</li><li data-en="There are no wrong answers">Tidak ada jawaban yang salah</li><li data-en="You can pause and carry on later">Tes bisa dijeda dan dilanjutkan nanti</li></ul>
+              <div class="bekal__ticks" aria-hidden="true"><p><b data-en="Your ticket">Isian tiketmu</b><span data-bekal-n>0/5</span></p><span class="bekal__tick" data-tick="f-name"><i></i><span data-en="Name">Nama</span></span><span class="bekal__tick" data-tick="f-school"><i></i><span data-en="School">Sekolah</span></span><span class="bekal__tick" data-tick="f-grade"><i></i><span data-en="Grade">Kelas</span></span><span class="bekal__tick" data-tick="f-level"><i></i><span data-en="Level">Jenjang</span></span><span class="bekal__tick" data-tick="f-ok"><i></i><span data-en="Consent">Persetujuan</span></span></div>
+            </div>
+          </div>
           <p><a class="link" href="tentang.html" data-en="Why we made this">Kenapa kami membuat ini</a></p>
         </div>
         <div class="span-7 start-6" data-rise>
@@ -370,16 +381,16 @@
   <div class="tenun tenun--foot" aria-hidden="true"></div>
 </footer>
 
-<script src="assets/app/config.js?v=150"></script>
-<script src="assets/data/samples.js?v=150"></script>
-<script src="assets/data/option-art.js?v=150"></script>
+<script src="assets/app/config.js?v=152"></script>
+<script src="assets/data/samples.js?v=152"></script>
+<script src="assets/data/option-art.js?v=152"></script>
 <script src="assets/data/questions.js"></script>
-<script src="assets/app/core.js?v=150"></script>
-<script src="assets/app/home.js?v=150"></script>
-<script src="assets/app/voyage-landing.js?v=150"></script>
+<script src="assets/app/core.js?v=152"></script>
+<script src="assets/app/home.js?v=152"></script>
+<script src="assets/app/voyage-landing.js?v=152"></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="assets/app/harbour.js?v=150"></script>
+<script type="module" src="assets/app/harbour.js?v=152"></script>
 </body>
 </html>

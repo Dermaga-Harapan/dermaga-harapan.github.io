@@ -60,6 +60,22 @@
     fields.forEach(id => $(id).addEventListener('input', () => { count(); dirty(); }));
     /* the ticket answers while it is filled in: the ship sails a quarter of the way per answer, the name and the dream
        appear on it, and the stamp lands when everything required is there */
+    /* Dema's packing list beside the ticket (desktop): one tick per answer, and Dema has a word for each stage */
+    const bekal = document.querySelector('[data-bekal]'), dema = bekal && bekal.querySelector('[data-bekal-dema]');
+    if (dema) dema.innerHTML = DH.camar();
+    const pack = all => {
+      if (!bekal) return;
+      let n = 0;
+      bekal.querySelectorAll('[data-tick]').forEach(t => { const el = $(t.dataset.tick), on = el.type === 'checkbox' ? el.checked : !!el.value.trim(); if (on) n++; t.classList.toggle('is-on', on); });
+      bekal.querySelector('[data-bekal-n]').textContent = `${n}/5`;
+      const name = $('f-name').value.trim().split(/\s+/)[0].slice(0, 18);
+      bekal.querySelector('[data-bekal-say]').textContent = all ? L('Tiketmu lengkap. Ayo naik ke kapal!', 'Your ticket is complete. Come aboard!')
+        : n === 4 ? L('Tinggal satu lagi, lalu kita berangkat.', 'One more to go, then we set sail.')
+        : name ? L(`Halo, ${name}! Lanjutkan isiannya, ya.`, `Hi, ${name}! Keep going.`)
+        : L('Isi tiketmu dulu, ya. Aku tunggu di dermaga.', 'Fill in your ticket first. I will wait on the pier.');
+      dema.firstElementChild.classList.toggle('dh-cheer', all);
+      dema.firstElementChild.classList.toggle('dh-wave', !all && n > 0);
+    };
     const trip = () => {
       const done = ['f-name', 'f-school', 'f-grade', 'f-level'].filter(id => $(id).value.trim()).length, all = done === 4 && $('f-ok').checked;
       f.style.setProperty('--trip', done / 4);
@@ -67,6 +83,7 @@
       f.querySelector('[data-tkt-to]').textContent = dream.value.trim() || L('Masa depanmu', 'Your future');
       f.querySelector('[data-tkt-name]').textContent = $('f-name').value.trim() || L('Namamu di sini', 'Your name here');
       f.classList.toggle('is-ready', all);
+      pack(all);
     };
     f.addEventListener('input', trip); f.addEventListener('change', trip); document.addEventListener('dh:lang', trip);
     const wipe = () => { f.reset(); grade.value = ''; level.value = ''; count(); dirty(); clearErr(); trip(); };

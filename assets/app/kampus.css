@@ -60,3 +60,14 @@ html body .app--campus .when.when, html body .app--campus .tl__meta .when.when {
 /* the hero picture stands to the right, so the title never covers a face; on phones only the porthole side shows */
 @media (min-width: 1024px) { .app--campus > .chero .chero__img { left: 15%; width: 85%; object-position: 60% 40%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%); mask-image: linear-gradient(90deg, transparent, #000 34%); } }
 @media (max-width: 1023px) { .app--campus > .chero .chero__img { object-position: 100% 40%; } }
+
+/* the directory opens with a drawn row of university buildings (drawn by _dev/build/rektorat.cjs) */
+html body .app--campus .results--kampus { border-top: 0 !important; padding-top: 0 !important; }
+.kban { overflow: hidden; border: 1px solid var(--ed-rule-2); border-radius: 20px; background: linear-gradient(180deg, #cfe5f4 0%, #e9f0ea 46%, #fbe3c6 78%); }
+.kban .results__head { margin: 0; padding: clamp(20px, 2.6vw, 36px) clamp(18px, 2.8vw, 40px) 0; }
+.kban .results__head .muted { max-width: 68ch; color: inherit; }
+.kban picture { display: block; }
+.kban__art { display: block; width: 100%; height: auto; margin-top: clamp(4px, 1vw, 12px); }
+html[data-theme="dark"] .kban { background: linear-gradient(180deg, #131d33 0%, #2a3b60 52%, #8a5f5c 84%); }
+html[data-theme="dark"] .kban__art { filter: brightness(.78) saturate(.92); }
+@media (max-width: 639px) { .kban__art { margin-top: -14px; } }

@@ -234,6 +234,7 @@ body = f'''<main id="top" class="about about--short">
     </div>
   </section>
 
+  <div class="ombak ombak--sand" aria-hidden="true"></div>
   <section class="scene scene--paper" id="batas" aria-labelledby="b5-h">
     <div class="wrap">
       <div class="ahead">
@@ -281,7 +282,7 @@ body = f'''<main id="top" class="about about--short">
 </main>'''
 page('tentang.html', 'Tentang Dermaga Harapan: siapa kami dan kenapa ini dibuat', 'About Dermaga Harapan: who we are and why we made this',
      'Apa itu Dermaga Harapan, kenapa dibuat, siapa pembuatnya, dan bagaimana datamu dijaga.',
-     body, '<script src="assets/app/cinema.js?v=150"></script>', current='tentang.html')
+     body, '<script src="assets/app/cinema.js?v=152"></script>', current='tentang.html')
 
 # ================= riset.html =================
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'peta.py')).read())
@@ -317,6 +318,7 @@ body = f'''<main id="top" class="about about--riset">
     </div>
   </section>
   <!-- the opening: one student, one evening -->
+  <div class="ombak ombak--sand" aria-hidden="true"></div>
   <section class="scene scene--paper st st--open" aria-labelledby="st-open">
     <div class="wrap">
       {nara('malam', 'Nara duduk di meja belajar menjelang tengah malam, menatap formulir di laptop yang kolomnya masih kosong', 'Nara at a desk close to midnight, looking at a form on the laptop with one field still empty')}
@@ -336,6 +338,7 @@ body = f'''<main id="top" class="about about--riset">
   </section>
 
   <!-- 1. the root: foundations -->
+  <div class="ombak ombak--night" aria-hidden="true"></div>
   <section class="scene scene--night st" id="landasan" aria-labelledby="b3-h">
     <div class="wrap">
       <div class="st__grid">
@@ -368,6 +371,7 @@ body = f'''<main id="top" class="about about--riset">
   </section>
 
   <!-- 2. the root: nobody to ask -->
+  <div class="ombak ombak--sand" aria-hidden="true"></div>
   <section class="scene scene--sand st" id="bimbingan" aria-labelledby="bk-h">
     <div class="wrap">
       <div class="st__grid st__grid--pic">
@@ -382,6 +386,7 @@ body = f'''<main id="top" class="about about--riset">
   </section>
 
   <!-- 3. the choice -->
+  <div class="ombak ombak--dusk" aria-hidden="true"></div>
   <section class="scene scene--dusk2 st" id="akar" aria-labelledby="b4-h">
     <div class="wrap">
       <div class="st__grid st__grid--pic">
@@ -396,6 +401,7 @@ body = f'''<main id="top" class="about about--riset">
   </section>
 
   <!-- 4. the effect: the wrong major -->
+  <div class="ombak ombak--sand" aria-hidden="true"></div>
   <section class="scene scene--paper st" id="jurusan" aria-labelledby="b32-h">
     <div class="wrap">
       {nara('kuliah', 'Nara duduk sendiri di ruang kuliah, termenung dengan sketsa kapal di bukunya saat mahasiswa lain asyik menyimak', 'Nara sits alone in a lecture hall, lost in thought over a sketch of a ship while the others follow the class')}
@@ -434,6 +440,7 @@ body = f'''<main id="top" class="about about--riset">
   </section>
 
   <!-- 6. the long run: 2045 -->
+  <div class="ombak ombak--night" aria-hidden="true"></div>
   <section class="scene scene--night st st--2045" id="2045" aria-labelledby="ix-h">
     <div class="wrap">
       {st_text('6', 'Jangka panjang', 'The long run', 'ix-h', 'Tahun 2045: bonus, atau kesempatan yang sia-sia?', '2045: a bonus, or a chance gone to waste?', [
@@ -455,6 +462,7 @@ body = f'''<main id="top" class="about about--riset">
   </section>
 
   <!-- 7. our answer -->
+  <div class="ombak ombak--sand" aria-hidden="true"></div>
   <section class="scene scene--paper st" id="visi" aria-labelledby="b5-h">
     <div class="wrap">
       <div class="st__grid st__grid--pic">
@@ -517,4 +525,4 @@ body = f'''<main id="top" class="about about--riset">
 </main>'''
 page('riset.html', 'Riset dan Komitmen Dermaga Harapan: PISA 2025, guru BK, inklusi, dan data', 'Dermaga Harapan research and commitments: PISA 2025, BK teachers, inclusion and data',
      'Dari bekal belajar yang belum kuat, salah jurusan, sampai bonus demografi 2045: kenapa Dermaga Harapan hadir dan apa yang kami janjikan.',
-     body, '<script src="assets/app/cinema.js?v=150"></script>')
+     body, '<script src="assets/app/cinema.js?v=152"></script>')
