@@ -58,8 +58,21 @@
       level.value = ['7', '8', '9'].includes(g) ? 'SMP' : g === 'gap' ? 'Lainnya' : (['SMA', 'SMK'].includes(level.value) ? level.value : '');
     });
     fields.forEach(id => $(id).addEventListener('input', () => { count(); dirty(); }));
-    clear.addEventListener('click', () => { f.reset(); grade.value = ''; level.value = ''; count(); dirty(); clearErr(); $('f-name').focus(); });
-    count(); dirty();
+    /* the ticket answers while it is filled in: the ship sails a quarter of the way per answer, the name and the dream
+       appear on it, and the stamp lands when everything required is there */
+    const trip = () => {
+      const done = ['f-name', 'f-school', 'f-grade', 'f-level'].filter(id => $(id).value.trim()).length, all = done === 4 && $('f-ok').checked;
+      f.style.setProperty('--trip', done / 4);
+      f.querySelector('[data-tkt-from]').textContent = $('f-school').value.trim() || L('Sekolahmu', 'Your school');
+      f.querySelector('[data-tkt-to]').textContent = dream.value.trim() || L('Masa depanmu', 'Your future');
+      f.querySelector('[data-tkt-name]').textContent = $('f-name').value.trim() || L('Namamu di sini', 'Your name here');
+      f.classList.toggle('is-ready', all);
+    };
+    f.addEventListener('input', trip); f.addEventListener('change', trip); document.addEventListener('dh:lang', trip);
+    const wipe = () => { f.reset(); grade.value = ''; level.value = ''; count(); dirty(); clearErr(); trip(); };
+    clear.addEventListener('click', () => { wipe(); $('f-name').focus(); });
+    document.addEventListener('dh:reset', () => { wipe(); paint(); document.getElementById('mulai').scrollIntoView({ block: 'start' }); $('f-name').focus({ preventScroll: true }); });
+    count(); dirty(); trip();
     const clearErr = () => { ['f-name', 'f-school', 'f-grade', 'f-level', 'f-ok'].forEach(id => $(id).removeAttribute('aria-invalid')); ['e-name', 'e-school', 'e-grade', 'e-level'].forEach(id => $(id).textContent = ''); $('e-ok').textContent = ''; f.querySelector('[data-form-status]').textContent = ''; };
     f.addEventListener('submit', e => {
       e.preventDefault(); clearErr();

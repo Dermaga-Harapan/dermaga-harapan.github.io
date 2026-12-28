@@ -2294,7 +2294,7 @@ html[data-theme="dark"] :is(img, video):not(.ahero__img):not(.chero__img) { filt
 html[data-theme="dark"] .nav { background: color-mix(in oklab, var(--p-bg) 88%, transparent); }
 html[data-theme="dark"] :is(input, select, textarea) { background-color: var(--paper); color: var(--p-ink); }
 /* the islands that keep their light design: the answer cards and their preview */
-html[data-theme="dark"] :is(.tcards, .mini-opts, .story, .namecard, .letter, .kartu, .crew) {
+html[data-theme="dark"] :is(.tcards, .mini-opts, .story, .namecard, .letter, .kartu, .crew, .ticket) {
   color-scheme: light; color: #1d2340; --p-ink: #18212f; --p-muted: #4a5363; --edge: #18212f;
   --paper: #fff; --on-ink: #fff; --p-bg: #fdf8f0; --p-surface: #f3eadb;
   --c-primary: #1d5c8f; --c-primary-l: #e2eef8; --c-primary-soft: #a9cbe6; --c-accent-l: #fde6d5; --c-accent-d: #b4521c; --c-sand: #f3eadb;
@@ -3365,3 +3365,125 @@ main.about--short .ahero__shade { background: linear-gradient(0deg, rgb(10 22 38
   main.about--short .ahero__shade { inset: 0 0 auto; height: calc(var(--band) + 45px); background: linear-gradient(0deg, #0a1626 0%, rgb(10 22 38 / .6) 14%, rgb(10 22 38 / 0) 40%); }
   main.about--short .ahero__wrap { padding-top: calc(var(--band) + 16px); }
 }
+
+/* ============================================================
+   v150. A playful ticket that stays light, focus mode in the test, the rating as five faces
+   ============================================================ */
+/* the two crew photos: both pairs of eyes on one line */
+.crew--s .crew__ph img[src*="jodi"] { object-position: 50% 47%; }
+@media (max-width: 559px) { .crew--s .crew__ph img[src*="jodi"] { object-position: 50% 100%; } }
+
+/* Dema, big enough for a wide screen */
+@media (min-width: 1024px) {
+  .dh-guide { max-width: 520px; gap: 16px; }
+  .dh-guide .dema { width: min(100%, 480px, 54svh); }
+  .dh-guide .dh-bubble { max-width: 400px; padding: 14px 20px; font-size: 18px; text-wrap: balance; }
+}
+
+/* the ship on the progress line: a little bigger, and visible on the dark card */
+.qtrack { height: 28px; } .qtrack__ship { width: 34px; height: 27px; margin-left: -17px; }
+html[data-theme="dark"] .qtrack__ship { color: #ffe3c2; filter: drop-shadow(0 0 5px rgb(255 196 107 / .55)); }
+
+/* focus mode: the logo, the language and light or dark, nothing else */
+.qbar__focus { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 2px solid var(--p-ink); border-radius: 999px; background: var(--paper); color: inherit; font: 700 14px/1 var(--font-text); cursor: pointer; transition: background .2s, transform .15s; }
+.qbar__focus .ic { width: 18px; height: 18px; } .qbar__focus i { font-style: normal; white-space: pre; }
+.qbar__focus:hover { background: var(--c-accent-l); transform: translateY(-1px); }
+.qbar__focus[aria-pressed="true"] { background: var(--p-ink); color: var(--on-ink); }
+.qbar__focus:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 2px; }
+html.is-focus :is(.nav__links, .nav__toggle, .sitefoot, .dsize) { display: none !important; }
+html.is-focus .nav { border-bottom-color: transparent; }
+html.is-focus .nav .nav__actions { display: flex !important; margin-left: auto; gap: 4px; }
+html.is-focus .nav .nav__actions > :is(.theme-btn, .lang) { display: inline-flex !important; align-items: center; justify-content: center; }
+html.is-focus .nav .nav__actions .btn { display: none !important; }
+@media (max-width: 639px) {
+  .qbar__focus { padding: 0 11px; gap: 6px; font-size: 13px; } .qbar__focus i { display: none; } .qbar__focus .ic { width: 16px; height: 16px; }
+}
+
+/* the ticket */
+.ticket { --tkt: 32px; --ink: #18212f; --muted: #4a5363; --bg: #fdf8f0; --action: #1d5c8f; overflow: visible; padding: 0 var(--tkt) var(--tkt) !important; background: #fffdf8; box-shadow: 0 7px 0 #18212f, 0 28px 50px -22px rgb(24 33 47 / .45) !important; }
+.ticket::before, .ticket::after { display: none; }
+.ticket .tkt__top { margin: 0 calc(var(--tkt) * -1); padding: 22px var(--tkt) 26px !important; border: 0; border-radius: 19px 19px 0 0; color: #18212f;
+  background: radial-gradient(12px 11px at 50% 100%, #fffdf8 97%, transparent) 0 100% / 24px 12px repeat-x, linear-gradient(100deg, #ffc98f 0%, #ffb27a 45%, #f7955a 100%); }
+.ticket .ticket__kicker { background: none; color: #5c2708; -webkit-text-fill-color: currentColor; }
+.ticket .tkt__top .btn-row { flex: none; width: auto; flex-wrap: nowrap; }
+.ticket .tkt__top .btn--ghostish { color: #18212f; min-height: 44px; }
+.tkt__route { display: grid; grid-template-columns: minmax(0, 1fr) minmax(90px, 1.5fr) minmax(0, 1fr); align-items: center; gap: 16px; margin: 14px 0 22px; }
+.tkt__route p, .tkt__stub p { margin: 0; min-width: 0; display: grid; gap: 3px; }
+.tkt__route small, .tkt__stub small { font: 700 12px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #4a5363; }
+.tkt__route b, .tkt__stub p b { font: 800 17px/1.25 var(--font-display); color: #18212f; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tkt__to { text-align: right; }
+.tkt__sea { position: relative; height: 40px; --t: var(--trip, 0); }
+.tkt__sea::before { content: ""; position: absolute; inset: auto 0 6px; height: 4px; background: repeating-linear-gradient(90deg, #a9cbe6 0 8px, transparent 8px 15px); border-radius: 4px; }
+.tkt__done { position: absolute; left: 0; bottom: 6px; height: 4px; width: calc(var(--t) * 100%); border-radius: 4px; background: #1d5c8f; transition: width .8s cubic-bezier(.3,.7,.2,1); }
+.tkt__ship { position: absolute; bottom: 7px; left: calc(var(--t) * (100% - 40px)); width: 40px; height: 32px; transition: left .8s cubic-bezier(.3,.7,.2,1); animation: dh-bob 2.6s ease-in-out infinite; }
+.ticket .field :is(input, select, textarea) { border: 2px solid #18212f; border-radius: 14px; background-color: #fff; color: #18212f; transition: box-shadow .15s, transform .15s; }
+.ticket .field :is(input, select, textarea):focus { outline: none; box-shadow: 0 4px 0 #f08a4b; border-color: #b4521c; transform: translateY(-2px); }
+.ticket .field label { font-weight: 700; color: #18212f; }
+.ticket .privacy { border: 0; box-shadow: none; border-radius: 18px; background: #e2eef8; padding: 18px 20px; color: #18212f; }
+.ticket .check { font-weight: 600; color: #18212f; }
+/* the tear line, the stub and the stamp */
+.tkt__stub { position: relative; display: grid; grid-template-columns: 96px minmax(0, 1fr) 104px; align-items: center; gap: 18px; min-height: 112px; margin: 24px calc(var(--tkt) * -1) 0; padding: 14px var(--tkt) 4px; border-top: 3px dashed #18212f59; }
+.tkt__stub::before, .tkt__stub::after { content: ""; position: absolute; top: -16px; width: 30px; height: 30px; border-radius: 50%; background: #f6dcc4; border: 2px solid #18212f; }
+.tkt__stub::before { left: -17px; clip-path: inset(0 0 0 50%); } .tkt__stub::after { right: -17px; clip-path: inset(0 50% 0 0); }
+html[data-theme="dark"] .tkt__stub::before, html[data-theme="dark"] .tkt__stub::after { background: #2b2020; }
+.tkt__bars { height: 52px; background: repeating-linear-gradient(90deg, #18212f 0 3px, transparent 3px 5px, #18212f 5px 6px, transparent 6px 10px, #18212f 10px 14px, transparent 14px 17px); }
+.tkt__stamp { position: relative; display: grid; place-items: center; width: 96px; height: 96px; justify-self: end; border: 2px dashed #18212f40; border-radius: 50%; }
+.tkt__stamp b { display: grid; place-items: center; width: 92px; height: 92px; border: 3px double #a83a1c; border-radius: 50%; color: #a83a1c; background: #fff1e6; font: 800 13px/1.15 var(--font-display); letter-spacing: .04em; text-align: center; opacity: 0; transform: rotate(-14deg) scale(1.7); }
+.ticket.is-ready .tkt__stamp b { opacity: 1; transform: rotate(-14deg); transition: transform .32s cubic-bezier(.3,1.5,.5,1), opacity .12s; }
+.ticket .form__foot { margin-top: 14px; }
+@media (max-width: 639px) {
+  .ticket { --tkt: 18px; }
+  .tkt__route { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 14px; } .tkt__sea { grid-column: 1 / -1; grid-row: 2; }
+  .tkt__stub { grid-template-columns: 56px minmax(0, 1fr) 96px; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .tkt__ship { animation: none; } .tkt__ship, .tkt__done, .ticket.is-ready .tkt__stamp b, .ticket .field :is(input, select, textarea) { transition: none; } }
+html[data-motion="off"] .tkt__ship { animation: none; }
+
+/* the rating: five faces */
+.rk { container-type: inline-size; position: relative; margin: 28px 0; padding: 28px 30px; border: var(--bw) solid #0d1124; border-radius: var(--r-card); box-shadow: var(--pop); color: #fff; background: radial-gradient(90% 140% at 100% 0, #2a72ad 0%, transparent 60%), linear-gradient(150deg, #1d5c8f, #0f2f4d); }
+.rk__ask h2 { margin: 0; font: 800 clamp(24px, 1.4vw + 16px, 36px)/1.12 var(--font-display) !important; letter-spacing: -.02em; color: #fff; text-wrap: balance; }
+.rk__ask p { margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: rgb(255 255 255 / .88); }
+.rk__faces { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.rk__face { --f: #ffd23f; appearance: none; display: grid; justify-items: center; align-content: start; gap: 8px; min-width: 0; padding: 14px 6px 12px; border: 2px solid rgb(255 255 255 / .3); border-radius: 18px; background: rgb(255 255 255 / .08); color: #fff; font: 700 15px/1.2 var(--font-text); text-align: center; cursor: pointer; transition: transform .18s cubic-bezier(.3,1.4,.5,1), background .18s; }
+.rk__face svg { width: 58px; height: 58px; transition: transform .22s cubic-bezier(.3,1.6,.5,1); }
+.rk__face--1 { --f: #ff9a86; } .rk__face--2 { --f: #ffb978; } .rk__face--3 { --f: #ffdf6b; } .rk__face--4 { --f: #b9e58c; } .rk__face--5 { --f: #7fe0bd; }
+.rk__skin { fill: var(--f); stroke: #18212f; stroke-width: 2.4; } .rk__eye { fill: #18212f; } .rk__mouth { fill: none; stroke: #18212f; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; } .rk__mouth--open { fill: #18212f; }
+button.rk__face:hover { transform: translateY(-3px); background: rgb(255 255 255 / .16); } button.rk__face:hover svg { transform: rotate(-6deg) scale(1.06); }
+.rk__face[aria-pressed="true"] { background: #fff; color: #18212f; border-color: #18212f; box-shadow: 0 4px 0 #0d1124; } .rk__face[aria-pressed="true"] svg { transform: scale(1.1); }
+.rk__face:focus-visible { outline: 3px solid #ffb27a; outline-offset: 3px; }
+.rk__more { margin-top: 20px; } .rk__more[hidden] { display: none; }
+.rk__more label { display: block; margin-bottom: 8px; font-weight: 700; font-size: 15px; line-height: 1.4; }
+.rk__more textarea, html[data-theme="dark"] .rk__more textarea { width: 100%; padding: 12px 14px; border: 2px solid #18212f; border-radius: 14px; background: #fff; color: #18212f; font: 400 16px/1.45 var(--font-text); resize: vertical; }
+.rk__send { display: flex; align-items: center; gap: 12px 18px; flex-wrap: wrap; margin-top: 12px; } .rk__send small { flex: 1 1 220px; font-size: 13.5px; line-height: 1.45; color: rgb(255 255 255 / .85); }
+.rk .btn--primary { background: var(--g-accent) !important; color: #18212f !important; }
+.rk__st { margin: 10px 0 0; font-weight: 700; } .rk__st:empty { display: none; }
+.rk__done { display: flex; align-items: center; gap: 18px; } .rk__done p { margin: 0; display: grid; gap: 4px; } .rk__done b { font: 800 20px/1.25 var(--font-display); outline: none; } .rk__done .rk__face { flex: none; padding: 0; border: 0; background: none; cursor: default; }
+@container (max-width: 520px) { .rk__faces { gap: 6px; } .rk__face { padding: 10px 2px; font-size: 12.5px; border-radius: 14px; } .rk__face svg { width: 42px; height: 42px; } }
+/* asked once more at the downloads */
+.rk-pop { position: fixed; left: 20px; bottom: 20px; z-index: 60; width: min(460px, calc(100vw - 24px)); max-height: calc(100svh - 100px); overflow: auto; border-radius: var(--r-card); animation: rk-up .45s cubic-bezier(.2,.9,.3,1.1) both; }
+.rk-pop .rk { margin: 0; padding: 20px; box-shadow: 0 20px 50px rgb(0 0 0 / .4); } .rk-pop .rk__ask h2 { font-size: 21px !important; padding-right: 48px; } .rk-pop .rk__ask p { font-size: 14.5px; } .rk-pop .rk__faces { margin-top: 14px; }
+.rk-pop__x { position: absolute; top: 10px; right: 10px; z-index: 1; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgb(255 255 255 / .16); color: #fff; font: 700 16px/1 var(--font-text); cursor: pointer; }
+@keyframes rk-up { from { opacity: 0; transform: translateY(40px); } }
+@media (max-width: 639px) { .rk { padding: 22px 16px; } .rk-pop { left: 12px; right: 12px; bottom: 12px; width: auto; } }
+@media (prefers-reduced-motion: reduce) { .rk-pop { animation: none; } .rk__face, .rk__face svg { transition: none; } }
+@media print { .rk, .rk-pop { display: none !important; } }
+
+/* the download buttons: every label in the middle, like the orange one */
+.banner .dlbtns .btn { justify-content: center; text-align: center; padding-inline: 22px; }
+
+/* the rating card stays dark on the light story slide, so its words stay light */
+.story .rk p, .story .rk label, .story .rk small { color: #e6edf6 !important; }
+
+/* Indonesian touches: a woven tenun band between parts of the page and under the footer, batik kawung on the ticket, and
+   pinisi ships with the red and white flag (drawn in the pages and in quiz.js) */
+.tenun { height: 24px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 24'%3E%3Crect width='48' height='24' fill='%237a2e1c'/%3E%3Cpath d='M0 0h48v2.5H0zM0 21.5h48V24H0z' fill='%23f2b84b'/%3E%3Cpath d='M24 4 36 12 24 20 12 12z' fill='%23f2b84b'/%3E%3Cpath d='M24 7.5 30.700 12 24 16.500 17.300 12z' fill='%237a2e1c'/%3E%3Cpath d='M24 10l3 2-3 2-3-2z' fill='%23fdf0dc'/%3E%3Cpath d='M0 5l8 7-8 7zM48 5l-8 7 8 7z' fill='%23fdf0dc'/%3E%3Cpath d='M0 8.500 4 12l-4 3.500zM48 8.500 44 12l4 3.500z' fill='%237a2e1c'/%3E%3C/svg%3E") center / 48px 24px repeat-x; }
+html[data-theme="dark"] .tenun { filter: brightness(.78); }
+.tenun--foot, html[data-theme="dark"] .tenun--foot { position: relative; height: 18px; margin: var(--sp-3) 0 calc(var(--sp-4) * -1); background-size: 36px 18px; filter: brightness(.85); }
+.ticket .tkt__top { position: relative; isolation: isolate; }
+.ticket .tkt__top::before { content: ""; position: absolute; inset: 0 0 12px; z-index: -1; border-radius: inherit; opacity: .26; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%237a3410' stroke-width='1.4'%3E%3Cg id='k'%3E%3Cellipse cx='10' cy='10' rx='5' ry='11' transform='rotate(45 10 10)'/%3E%3Cellipse cx='30' cy='30' rx='5' ry='11' transform='rotate(45 30 30)'/%3E%3Cellipse cx='30' cy='10' rx='5' ry='11' transform='rotate(-45 30 10)'/%3E%3Cellipse cx='10' cy='30' rx='5' ry='11' transform='rotate(-45 10 30)'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%237a3410'%3E%3Ccircle cx='20' cy='20' r='1.6'/%3E%3Ccircle cx='0' cy='0' r='1.6'/%3E%3Ccircle cx='40' cy='0' r='1.6'/%3E%3Ccircle cx='0' cy='40' r='1.6'/%3E%3Ccircle cx='40' cy='40' r='1.6'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 40px 40px; -webkit-mask: linear-gradient(90deg, transparent 30%, #000 75%); mask: linear-gradient(90deg, transparent 30%, #000 75%); pointer-events: none; }
+.tkt__sea { height: 54px; } .tkt__ship { width: 54px; height: 48px; left: calc(var(--t) * (100% - 54px)); bottom: 5px; }
+.board__ship { width: 58px; height: 52px; } .board__ship svg { width: 58px; height: 54px; }
+.qtrack { height: 36px; } .qtrack__ship { width: 40px; height: 35px; margin-left: -20px; bottom: 4px; }
+@media print { .tenun { display: none; } }
+/* phones: the voyage line gets a row of its own, so the ship has room to sail */
+@media (max-width: 639px) { .qbar:has(.qbar__focus) { display: flex; flex-wrap: wrap; align-items: center; } .qbar:has(.qbar__focus) > :first-child { margin-right: auto; } .qbar:has(.qbar__focus) > .qtrack { order: 9; flex: 1 0 100%; width: 100%; height: 32px; margin: 0 0 6px; } }

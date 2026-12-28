@@ -178,30 +178,59 @@
   });
 
   /* ---------------- rating ---------------- */
-  const lvl = x => x < 40 ? L('Kurang sesuai', 'A bit off') : x < 75 ? L('Cukup sesuai', 'Fairly accurate') : L('Sangat sesuai', 'Spot on');
-  function rateHtml(id) {
-    const saved = LS.get('dh_rating', null); const v = saved ? saved.v : 80;
-    return `<div class="rate" data-rate="${id}"><label class="t-label" for="rate-${id}">${L('Seberapa akurat hasil yang diberikan?', 'How accurate are these results?')}</label>
-      <div class="rate__row"><button class="rate__step" type="button" data-step="-1" aria-label="${L('Kurangi 1 persen', 'Minus 1 percent')}">−</button><input type="range" id="rate-${id}" min="0" max="100" value="${v}"><button class="rate__step" type="button" data-step="1" aria-label="${L('Tambah 1 persen', 'Plus 1 percent')}">+</button></div>
-      <div class="rate__row"><span class="rate__val" data-val>${v}%</span><span class="rate__lbl" data-lvl>${lvl(v)}</span><button class="btn btn--secondary btn--sm" type="button" data-send>${L('Kirim penilaian', 'Send rating')}</button></div>
-      <p class="t-small" data-sent role="status">${saved ? L(`Penilaian tersimpan di perangkat ini: ${saved.v}%.`, `Rating saved on this device: ${saved.v}%.`) : ''}</p></div>`;
+  /* five faces, one tap. Each stands for a percentage, so the numbers in the team's sheet stay on the 0 to 100 scale.
+     The card sits in Kilas 5 and right under the first summary; a small panel asks once more when the student
+     reaches the downloads without having answered. One rating per result (kept by certificate number). */
+  const FACES = () => [[20, L('Jauh banget', 'Way off')], [40, L('Kurang pas', 'A bit off')], [60, L('Lumayan', 'Fair')], [80, L('Pas', 'Accurate')], [100, L('Aku banget!', 'So me!')]];
+  const MOUTH = ['M14 32q8-9 16 0', 'M15 30q7-4 14 0', 'M15 29h14', 'M14 27q8 7 16 0', 'M12 25h20q-2 11-10 11t-10-11z'];
+  const face = i => `<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" class="rk__skin"/><circle cx="15.5" cy="18" r="2.4" class="rk__eye"/><circle cx="28.5" cy="18" r="2.4" class="rk__eye"/><path d="${MOUTH[i]}" class="rk__mouth${i === 4 ? ' rk__mouth--open' : ''}"/></svg>`;
+  const real = () => !sample && !R.shared;
+  const rated = () => { const r = LS.get('dh_rating', null); return real() && r && r.cert && r.cert === R.cert ? r : null; };
+  let rv = 0, rnote = '', later = false;
+  function rateIn(id) {
+    const done = rated(), F = FACES();
+    if (done) { const k = F.findIndex(f => f[0] === done.v); return `<div class="rk__done"><span class="rk__face rk__face--${k + 1}">${face(Math.max(0, k))}</span><p><b tabindex="-1" data-rk-ok>${L('Terima kasih, penilaianmu sudah terkirim!', 'Thank you, your rating has been sent!')}</b><span>${L(`Kamu memilih "${F[k] ? F[k][1] : done.v + '%'}".`, `You chose "${F[k] ? F[k][1] : done.v + '%'}".`)}</span></p></div>`; }
+    return `<div class="rk__ask"><h2 id="rk-h-${id}">${L('Seberapa akurat hasil yang diberikan?', 'How accurate are these results?')}</h2><p>${L('Pilih satu wajah. Penilaianmu membantu kami memperbaiki asesmen ini.', 'Pick a face. Your rating helps us improve this assessment.')}</p></div>
+      <div class="rk__faces" role="group" aria-labelledby="rk-h-${id}">${F.map(([v, n], i) => `<button type="button" class="rk__face rk__face--${i + 1}" data-rv="${v}" aria-pressed="${rv === v}">${face(i)}<span>${n}</span></button>`).join('')}</div>
+      <div class="rk__more"${rv ? '' : ' hidden'}><label for="rk-n-${id}">${L('Bagian mana yang paling pas atau kurang pas? (boleh dikosongkan)', 'Which part fits best, or does not fit? (optional)')}</label><textarea id="rk-n-${id}" maxlength="300" rows="2">${esc(rnote)}</textarea>
+        <div class="rk__send"><button class="btn btn--primary" type="button" data-rk-send>${L('Kirim penilaian', 'Send rating')}${arrow}</button><small>${real() ? L('Dikirim bersama nama, sekolah, dan kelasmu ke catatan tim Dermaga Harapan.', 'Sent with your name, school and grade to the Dermaga Harapan team\'s records.') : L('Ini hasil contoh atau hasil dari tautan, jadi penilaiannya tidak dikirim.', 'This is a sample or a shared result, so the rating is not sent.')}</small></div></div>
+      <p class="rk__st" role="status"></p>`;
   }
+  const rateHtml = id => `<section class="rk rk--${id}" data-rk="${id}" aria-label="${L('Penilaian hasil', 'Rate the result')}">${rateIn(id)}</section>`;
   function wireRate() {
-    document.querySelectorAll('[data-rate]').forEach(box => {
-      const r = box.querySelector('input'), val = box.querySelector('[data-val]'), lv = box.querySelector('[data-lvl]');
-      const upd = () => { val.textContent = r.value + '%'; lv.textContent = lvl(+r.value); };
-      r.oninput = upd;
-      box.querySelectorAll('[data-step]').forEach(b => b.onclick = () => { r.value = Math.max(0, Math.min(100, +r.value + +b.dataset.step)); upd(); });
-      box.querySelector('[data-send]').onclick = async () => {
-        const st = box.querySelector('[data-sent]'); const b = box.querySelector('[data-send]');
+    document.querySelectorAll('[data-rk]').forEach(box => {
+      if (box.dataset.on) return; box.dataset.on = '1';
+      box.addEventListener('input', e => { if (e.target.matches('textarea')) rnote = e.target.value; });
+      box.addEventListener('click', async e => {
+        const f = e.target.closest('[data-rv]');
+        if (f) { rv = +f.dataset.rv; document.querySelectorAll('[data-rk]').forEach(b => { b.querySelectorAll('[data-rv]').forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.rv === rv))); }); { const m = box.querySelector('.rk__more'); if (m) m.hidden = false; } DH.sfx && DH.sfx('pick'); return; }
+        const b = e.target.closest('[data-rk-send]'); if (!b || !rv) return;
+        const st = box.querySelector('.rk__st');
+        if (!real()) { st.textContent = L('Tidak dikirim, karena ini bukan hasil tesmu di perangkat ini.', 'Not sent, because this is not your own result on this device.'); return; }
         b.disabled = true; st.textContent = L('Mengirim...', 'Sending...');
-        const ep = window.DH_CONFIG && window.DH_CONFIG.ratingEndpoint; let remote = false;
-        if (ep) { try { const res = await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ v: +r.value, badge: badge && badge.id, sample: !!sample }) }); remote = res.ok; } catch {} }
-        LS.set('dh_rating', { v: +r.value, at: Date.now() });
-        st.textContent = remote ? L(`Terima kasih. Skor terkirim: ${r.value}%.`, `Thank you. Score sent: ${r.value}%.`) : L(`Penilaian tersimpan di perangkat ini: ${r.value}%.`, `Rating saved on this device: ${r.value}%.`);
-        b.disabled = false;
-      };
+        const ok = await DH.sendRating(R, P, rv, rnote.trim());
+        if (!ok) { b.disabled = false; st.textContent = L('Belum terkirim. Cek internetmu, lalu coba lagi.', 'Not sent yet. Check your connection and try again.'); return; }
+        LS.set('dh_rating', { v: rv, cert: R.cert, at: Date.now() });
+        document.querySelectorAll('[data-rk]').forEach(x => { x.innerHTML = rateIn(x.dataset.rk); });
+        const t = box.querySelector('[data-rk-ok]'); if (t) t.focus({ preventScroll: true });
+        const n = document.querySelector('.rk-pop'); if (n) setTimeout(closeNudge, 2600);
+      });
     });
+  }
+  function closeNudge() { const n = document.querySelector('.rk-pop'); if (n) n.remove(); }
+  function nudge() {
+    if (!real() || rated() || later || view !== 'report' || document.querySelector('.rk-pop')) return;
+    later = true;
+    const n = document.createElement('aside'); n.className = 'rk-pop'; n.setAttribute('aria-label', L('Penilaian hasil', 'Rate the result'));
+    n.innerHTML = `<button class="rk-pop__x" type="button" aria-label="${L('Nanti saja', 'Maybe later')}">✕</button>${rateHtml('n')}`;
+    document.body.appendChild(n); n.querySelector('.rk-pop__x').onclick = closeNudge; wireRate();
+  }
+  let seeSave = null;
+  function watchSave() {
+    if (seeSave) seeSave.disconnect();
+    const s = document.getElementById('simpan'); if (!s || !window.IntersectionObserver) return;
+    seeSave = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { seeSave.disconnect(); nudge(); } }, { threshold: 0.35 });
+    seeSave.observe(s);
   }
 
   /* ---------------- the report ---------------- */
@@ -248,8 +277,8 @@
       : cards.map((f, i) => `<section class="rcard" data-ch="${i + 1}" id="card-${i}" aria-labelledby="rh-${i}">${isle(i)}${f()}${i === 4 ? finaleCta : ''}</section>`).join('');
     const bar = `<nav class="chapbar" data-ch="${card + 1}" aria-label="${L('Penanda bab', 'Chapter marker')}"><div class="wrap chapbar__in"><p class="chapbar__now"><span class="chapbar__n mono" data-chapbar-n>${card + 1}/5</span><b data-chapbar-t>${esc(ISLES()[card][0])}</b><span class="chapbar__sub" data-chapbar-s>${esc(CARDS()[card][1])}</span></p>
         <ol class="chapbar__dots">${ISLES().map((s, i) => `<li><button type="button" data-ch="${i + 1}" data-chjump="${i}" aria-label="${L('Ke', 'Go to')} ${esc(s[0])}"><span aria-hidden="true">${i + 1}</span></button></li>`).join('')}</ol></div><span class="chapbar__prog" aria-hidden="true"><i></i></span></nav>`;
-    root.innerHTML = `<div class="app">${bar}<div class="wrap">${head}${nav}${body}${saveBlock()}<div class="ratebox"><div><h2 class="cardnav__title" style="margin:0 0 6px">${L('Seberapa akurat hasil yang diberikan?', 'How accurate are these results?')}</h2><p class="muted" style="margin:0">${L('Penilaianmu membantu kami memperbaiki asesmen ini.', 'Your rating helps us improve this assessment.')}</p></div>${rateHtml('r')}</div></div></div>`;
-    wireReport(); wireCommon();
+    root.innerHTML = `<div class="app">${bar}<div class="wrap">${head}${nav}${body}${saveBlock()}</div></div>`;
+    wireReport(); wireCommon(); watchSave();
   }
   const sub = (h, ic, col = '') => `<h3 class="rsub">${ic ? `<span class="rsub__ic${col ? ' rsub__ic--' + col : ''}">${icon(ic)}</span>` : ''}${h}</h3>`;
   const list = arr => `<ul class="dots">${(arr || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
@@ -892,20 +921,17 @@
       <ol class="first__list">${rows.map(([n, w], i) => `<li><span class="first__n" aria-hidden="true">${i + 1}</span><b>${esc(n)}</b><p>${esc(w)}</p></li>`).join('')}</ol>
       ${x ? `<div class="first__step">${icon('flag')}<p><span>${L('Satu langkah kecil', 'One small step')} · ${esc(X(x, 'duration'))}</span><b>${esc(X(x, 'title'))}</b></p><button class="link" type="button" data-goto="4" data-anchor="logbook">${L('Caranya', 'How')}</button></div>` : ''}
       <div class="first__go"><button class="btn btn--primary" type="button" data-goto="3"${smp ? '' : ' data-anchor="jalur3"'}>${L('Lihat detail', 'See the details')}${arrow}</button><button class="link" type="button" data-tosave>${L('Simpan atau bagikan hasil', 'Save or share the results')}</button></div>
-    </section>` + sharedNote;
+    </section>` + sharedNote + rateHtml('r');
   }
   /* certificate, downloads and the link: at the end of the report */
   function saveBlock() {
     const certLine = R.cert ? `<p class="cert"><span>${L('No. sertifikat', 'Certificate no.')} ${esc(R.cert)}</span><button type="button" data-verify-cert>${L('Verifikasi Keaslian', 'Verify authenticity')}</button></p>`
       : `<p class="cert">${L('Profil contoh: tidak ada sertifikat.', 'Sample profile: no certificate.')}</p>`;
     return `<section class="simpan" id="simpan" aria-labelledby="simpan-h"><div class="banner"><span class="banner__orn" aria-hidden="true"><i class="orn-compass"></i><i class="banner__waves"></i></span>
-        <div><h2 id="simpan-h" tabindex="-1">${L('Simpan atau bagikan hasilmu', 'Save or share your results')}</h2><p>${L('Laporan 2 halaman paling cocok dibawa ke orang tua atau guru BK.', 'The 2-page report is the best one to bring to parents or a counsellor.')}</p>${certLine}</div>
+        <div><h2 id="simpan-h" tabindex="-1">${L('Simpan atau bagikan hasilmu', 'Save or share your results')}</h2><p>${R.cert ? L('Laporan 2 halaman paling cocok dibawa ke orang tua atau guru BK. PDF lengkap memuat infografis, sertifikat, dan laporanmu.', 'The 2-page report is the best one to bring to parents or a counsellor. The full PDF holds your infographic, certificate and report.') : L('Laporan 2 halaman paling cocok dibawa ke orang tua atau guru BK.', 'The 2-page report is the best one to bring to parents or a counsellor.')}</p>${certLine}</div>
         <div class="dlbtns"><button class="btn btn--primary" type="button" data-dl="parent">${L('Laporan untuk Orang Tua & Guru BK', 'Report for parents & counsellor')}</button>
           <button class="btn btn--secondary" type="button" data-link>${L('Tautan & QR Hasil', 'Result link & QR')}</button>
-          <button class="btn btn--secondary" type="button" data-dl="info">${L('Unduh Infografis', 'Download infographic')}</button>
-          ${R.cert ? `<button class="btn btn--secondary" type="button" data-dl="cert">${L('Unduh Sertifikat', 'Download certificate')}</button>` : ''}
-          <button class="btn btn--secondary" type="button" data-dl="pdf">${L('Laporan Lengkap (PDF)', 'Full report (PDF)')}</button>
-          <button class="btn btn--secondary" type="button" data-dl="all">${L('Unduh Semua sebagai PDF', 'Download everything as PDF')}</button></div></div></section>`;
+          <button class="btn btn--secondary" type="button" data-dl="all">${L('Unduh Hasil Lengkap (PDF)', 'Download full results (PDF)')}</button></div></div></section>`;
   }
 
   function wireCommon() {
@@ -929,5 +955,5 @@
       history.replaceState(null, '', location.pathname + (sampleId ? `?profil=${sampleId}&kilas=1` : '?kilas=1'));
     }
   });
-  document.addEventListener('dh:lang', render);
+  document.addEventListener('dh:lang', () => { closeNudge(); render(); });
 })();

@@ -186,7 +186,11 @@
   });
   DH.startOver = async () => {
     const ok = await DH.confirm(DH.L('Mulai dari awal?', 'Start over?'), DH.L('Semua jawaban dan biodatamu di perangkat ini akan dihapus. Sertifikat yang sudah terbit tetap tercatat.', 'All your answers and your profile on this device will be erased. Certificates already issued stay on record.'), DH.L('Ya, hapus dan mulai lagi', 'Yes, erase and start again'), DH.L('Batal', 'Cancel'));
-    if (ok) { DH.clearAll(); location.href = 'index.html#mulai'; }
+    if (!ok) return;
+    DH.clearAll();
+    /* on the home page the address does not change, so the browser would not load it again: tidy the page in place */
+    if (document.getElementById('bio-form')) { document.dispatchEvent(new CustomEvent('dh:reset')); DH.toast(DH.L('Sudah dikosongkan. Isi tiketmu untuk mulai lagi.', 'All cleared. Fill in your ticket to start again.'), 'ok'); }
+    else location.href = 'index.html#mulai';
   };
   document.addEventListener('click', e => { const b = e.target.closest('[data-start-over]'); if (b) { e.preventDefault(); DH.startOver(); } });
 
@@ -280,6 +284,20 @@
       major: pf ? { id: pf.majorName, en: pf.majorName_en } : null, phase: res.stageGuidance && res.stageGuidance.phase };
   };
 
+  const isoLocal = at => {
+    const d = new Date(at), off = -d.getTimezoneOffset(), pad = n => String(Math.floor(Math.abs(n))).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}${off >= 0 ? '+' : '-'}${pad(off / 60)}:${pad(off % 60)}`;
+  };
+  /* the student's rating of the result. It goes to the same tab as the results, marked "Feedback Akurasi" in the learning
+     column: the summary tab leaves such rows out, and the tab "Ulasan Hasil" collects them by these five Indonesian labels, so they are sent in Indonesian from the English page too. Resolves to true once it left the device. */
+  DH.sendRating = (res, out, v, note) => {
+    const ep = window.DH_CONFIG && window.DH_CONFIG.sheetEndpoint; if (!ep) return Promise.resolve(false);
+    const pf = out.curatedPathways && out.curatedPathways.primaryFit;
+    const row = { type: 'rating', timestamp: isoLocal(Date.now()), name: res.bio.name, school: res.bio.school, grade: DH.gradeLabel(res.bio.grade), learning: 'Feedback Akurasi',
+      field: v + '%', major: pf ? `${pf.majorName} (${pf.matchScore}%)` : '', badge: { 20: 'Jauh banget', 40: 'Kurang pas', 60: 'Lumayan', 80: 'Pas', 100: 'Aku banget!' }[v], strength: note || '', id: 'dh_fb_' + String(res.cert || '').replace(/\W/g, '') + '_' + Math.random().toString(16).slice(2, 10), answers: [] };
+    return fetch(ep, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(row) }).then(() => true, () => false);
+  };
+
   /* one row for the team's spreadsheet (Form Responses 1), sent once when a real test finishes.
      The columns follow the sheet: time, name, school, grade, learning, field, major, badge, strength,
      submission id, then 30 answers as option id and words, then the certificate number and the result link.
@@ -295,8 +313,7 @@
       const pf = out.curatedPathways && out.curatedPathways.primaryFit;
       const qs = E().ALL_CANONICAL_QUESTIONS.map(x => x.question);
       const ans = res.order.filter(id => res.answers[id]).map(id => { const oid = DH.optId(id, res.answers[id]); const o = ((qs.find(q => q.id === id) || {}).options || []).find(o => o.id === oid); return [oid, o ? o.label : '']; });
-      const off = -new Date().getTimezoneOffset(), pad = n => String(Math.floor(Math.abs(n))).padStart(2, '0');
-      const d = new Date(res.at), iso = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}${off >= 0 ? '+' : '-'}${pad(off / 60)}:${pad(off % 60)}`;
+      const iso = isoLocal(res.at);
       const row = { timestamp: iso, name: res.bio.name, school: res.bio.school, grade: DH.gradeLabel(res.bio.grade),
         learning: out.learningPreference ? out.learningPreference.title : '', field: field ? field.name : '',
         major: pf ? `${pf.majorName} (${pf.matchScore}%)` : '', badge: out.badge ? `${out.badge.title_id}${out.badge.title_en ? ` (${out.badge.title_en})` : ''}` : '',

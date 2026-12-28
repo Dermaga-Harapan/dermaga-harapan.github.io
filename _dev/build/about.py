@@ -178,13 +178,13 @@ CH = [('#landasan', 'Akar masalah', 'The root', 'Bekal belajar yang belum kuat',
       ('#visi', 'Jawaban kami', 'Our answer', 'Kenapa Dermaga Harapan hadir', 'Why Dermaga Harapan exists'), ('#pesan', 'Janji kami', 'Our promise', 'Pesan, inklusi, dan data', 'Letters, inclusion and data')]
 
 # data principle 1 as the form's privacy note says it
-data4[0] = ('1', 'Kami mencatat nama, sekolah, kelas, jenjang, cita-cita, jawaban, dan tautan hasilmu.', 'We record your name, school, grade, level, dream, answers and the link to your results.')
+data4[0] = ('1', 'Kami mencatat nama, sekolah, kelas, jenjang, cita-cita, jawaban, dan tautan hasilmu, serta penilaianmu atas hasil itu kalau kamu mengirimnya.', 'We record your name, school, grade, level, dream, answers and the link to your results, plus your rating of those results if you send one.')
 ARROW = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>'
 def more(href, i, e):
     return f'<a class="ab-more" href="{href}"><span data-en="{en_attr(e)}">{A(i)}</span>{ARROW}</a>'
 
 short = [worries[0], worries[5], worries[6]]
-safe = [('clip', 'Yang kami catat: nama, sekolah, kelas, cita-cita, jawaban, dan tautan hasilmu.', 'What we record: your name, school, grade, dream, answers and the link to your results.'),
+safe = [('clip', 'Yang kami catat: nama, sekolah, kelas, cita-cita, jawaban, tautan hasilmu, dan penilaianmu kalau kamu mengirimnya.', 'What we record: your name, school, grade, dream, answers, the link to your results, and your rating if you send one.'),
         ('eyeoff', 'Nama dan hasilmu tidak pernah ditampilkan ke publik.', 'Your name and results are never shown to the public.'),
         ('compass', 'Hasilnya bahan refleksi, bukan diagnosis atau vonis masa depan.', 'The result is for reflection, not a diagnosis or a verdict on your future.')]
 
@@ -281,7 +281,7 @@ body = f'''<main id="top" class="about about--short">
 </main>'''
 page('tentang.html', 'Tentang Dermaga Harapan: siapa kami dan kenapa ini dibuat', 'About Dermaga Harapan: who we are and why we made this',
      'Apa itu Dermaga Harapan, kenapa dibuat, siapa pembuatnya, dan bagaimana datamu dijaga.',
-     body, '<script src="assets/app/cinema.js?v=149"></script>', current='tentang.html')
+     body, '<script src="assets/app/cinema.js?v=150"></script>', current='tentang.html')
 
 # ================= riset.html =================
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'peta.py')).read())
@@ -508,7 +508,7 @@ body = f'''<main id="top" class="about about--riset">
     <img class="aclose__img" src="assets/art/canva/dermaga-3d.jpg" width="1600" height="900" alt="" aria-hidden="true" loading="lazy">
     <div class="aclose__shade" aria-hidden="true"></div>
     <div class="wrap aclose__wrap">
-      {h('h2', 'Kolom itu masih kosong. Kita bantu Nara mengisinya.', 'The field is still blank. Let us help Nara fill it in.', ' id="b10-h" data-rise')}
+      {h('h2', 'Beri dirimu kesempatan untuk mengenal diri sendiri.', 'Give yourself the chance to know who you are.', ' id="b10-h" data-rise')}
       <a class="btn btn--primary aclose__btn" href="index.html#mulai" data-rise><span data-en="Set sail">Mulai Berlayar</span>{ARROW}</a>
     </div>
   </section>
@@ -517,4 +517,4 @@ body = f'''<main id="top" class="about about--riset">
 </main>'''
 page('riset.html', 'Riset dan Komitmen Dermaga Harapan: PISA 2025, guru BK, inklusi, dan data', 'Dermaga Harapan research and commitments: PISA 2025, BK teachers, inclusion and data',
      'Dari bekal belajar yang belum kuat, salah jurusan, sampai bonus demografi 2045: kenapa Dermaga Harapan hadir dan apa yang kami janjikan.',
-     body, '<script src="assets/app/cinema.js?v=149"></script>')
+     body, '<script src="assets/app/cinema.js?v=150"></script>')

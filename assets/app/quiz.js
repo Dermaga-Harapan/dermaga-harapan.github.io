@@ -16,10 +16,13 @@
   const auto = () => true;   /* a chosen card always moves on by itself; Kembali goes back */
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  let focusOn = false; try { focusOn = !!sessionStorage.getItem('dh_focus'); } catch (e) {}
+  const FOCUS_IC = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/><circle cx="12" cy="12" r="2.6"/></svg>';
+
   const sentence = s => s.charAt(0) + s.slice(1).toLowerCase();
   const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>';
   const ISLANDS = [null, 'Pulau Minat|Interest Island', 'Pulau Petualangan|Adventure Island', 'Pulau Arah|Direction Island'].map(s => s && DH.b(s));
-  const SHIP = '<svg viewBox="0 0 40 32" aria-hidden="true"><path d="M4 22h32l-5 7H9z" fill="currentColor"/><path d="M19 3v18M19 4l11 15H19M19 7 10 19h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="30" cy="20" r="1.6" fill="#ffc46b"/><circle cx="10" cy="20" r="1.6" fill="#ffc46b"/></svg>';
+  const SHIP = '<svg viewBox="0 -12 120 106" aria-hidden="true"><path d="M44 21v52M72 -14v88M94 71l24-13" fill="none" stroke="currentColor" stroke-width="3.4"/><path d="M70 34 52 40 48 65 70 67zM42 41 27 46 20 63 42 66zM70 14v17L55 36zM42 25v12l-13 5zM75 25 88 65 76 67zM77 22l24 41-10 2zM79 19l35 40-10 3zM10 65l12 7h70l17-7-14 21q-35 6-69 0z" fill="currentColor"/><path d="M73.5 -12h30v10h-30z" fill="#e5232e"/><path d="M73.5 -2h30v10h-30z" fill="#fff"/><path d="M73.5 -12h30v20h-30z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
   if (window.DH_ICON_SVG && !DH_ICON_SVG.keyboard) DH_ICON_SVG.keyboard = '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/>';
   const icon = (n, cls = '') => { const p = (window.DH_ICON_SVG || {})[n]; return p ? `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>` : ''; };
 
@@ -59,7 +62,7 @@
   ].map(([a, c]) => [DH.b(a), DH.b(c)]);
 
   const DEMA = () => [
-    L('Halo! Aku Dema, aku temani kamu sampai pelabuhan.', 'Hi! I am Dema, and I will keep you company all the way to the port.'),
+    L('Halo! aku Dema, dan aku yang akan menemani kamu sampai pelabuhan', 'Hi! I am Dema, and I will be with you all the way to the port'),
     L('Hore! Jawab apa adanya, ya. Tidak ada yang salah.', 'Hooray! Just answer as you are. Nothing is wrong.'),
     L('Bingung? Balik kartunya, aku jelaskan di sana.', 'Unsure? Turn the card over and it explains.'),
     L('Ayo, 30 lampu menunggu dinyalakan!', 'Come on, 30 lamps are waiting to be lit!')
@@ -326,6 +329,7 @@
         <div class="qbar">
           <p class="qbar__n"><b>${L('Soal', 'Question')} ${pos}</b> ${L('dari', 'of')} ${DH.MAX}<span class="qbar__ch"> · ${esc(t(DH.CH_SHORT[q.ch]))}</span></p>
           <div class="qtrack" aria-hidden="true"><i class="qtrack__done"></i>${(DH.isles ? DH.isles() : [10, 23, 30]).map(n => `<b class="qtrack__isle${pos > n || (n === pos && chosen) ? ' is-lit' : ''}" style="--p:${n / DH.MAX}"></b>`).join('')}<span class="qtrack__ship">${SHIP}</span></div>
+          <button class="qbar__focus" type="button" data-focus aria-pressed="${focusOn}">${FOCUS_IC}<span>${focusOn ? L('Keluar<i> mode fokus</i>', 'Exit<i> focus mode</i>') : L('<i>Mode </i>Fokus', 'Focus<i> mode</i>')}</span></button>
           <button class="qbar__pause" type="button" data-pause>${L('Jeda', 'Pause')}</button>
         </div>
         <header class="qhero">
@@ -416,6 +420,7 @@
       const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return;
       e.preventDefault(); btns[(i + d + btns.length) % btns.length].focus();
     });
+    root.querySelector('[data-focus]').onclick = () => setFocus(!focusOn);
     root.querySelector('[data-pause]').onclick = () => { clearTimeout(advTimer); DH.toast(L('Perjalanan dijeda. Lanjutkan kapan saja dari beranda.', 'Voyage paused. Continue any time from the home page.'), 'ok'); setTimeout(() => location.href = 'index.html#mulai', 900); };
     const back = root.querySelector('[data-back]'); if (back) back.onclick = () => { clearTimeout(advTimer); const r = DH.run(); r.idx--; LS.set('dh_run', r); warn = info = ''; quiz(); focusTop(); };
     root.querySelector('[data-next]').onclick = () => { clearTimeout(advTimer); next(); };
@@ -470,6 +475,7 @@
 
   /* a run answered without reading gets no result, no certificate and no row in the team's sheet: only this page and a fresh start */
   function unread() {
+    document.documentElement.classList.remove('is-focus');
     const TIPS = [['clock', L('Sediakan sekitar 12 menit', 'Set aside about 12 minutes'), L('Isi saat tidak sedang terburu-buru.', 'Take the test when you are not in a hurry.')],
       ['book-open', L('Baca soal dan kartunya', 'Read the question and the cards'), L('Bingung? Ketuk "Apa maksudnya?" di kartu itu.', 'Unsure? Tap "What does it mean?" on that card.')],
       ['heart', L('Pilih yang paling mirip kamu', 'Choose what is most like you'), L('Bukan yang paling atas, bukan yang terlihat keren.', 'Not the first one, not the one that looks cool.')]];
@@ -550,7 +556,17 @@
     setTimeout(() => location.href = 'hasil.html?kilas=1&tiba=1', 600);
   }
 
-  function render() { view === 'guide' ? guide() : view === 'unread' ? unread() : quiz(); }
+  /* focus mode: only the logo, the language and the light or dark switch stay above the question. Kept until the tab closes. */
+  function setFocus(on) {
+    focusOn = on; try { sessionStorage.setItem('dh_focus', on ? '1' : ''); } catch (e) {}
+    paintFocus();
+    const b = root.querySelector('[data-focus]'); if (!b) return;
+    b.setAttribute('aria-pressed', String(on));
+    b.querySelector('span').innerHTML = on ? L('Keluar<i> mode fokus</i>', 'Exit<i> focus mode</i>') : L('<i>Mode </i>Fokus', 'Focus<i> mode</i>');
+  }
+  const paintFocus = () => document.documentElement.classList.toggle('is-focus', focusOn && view === 'quiz');
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && focusOn && view === 'quiz' && !e.defaultPrevented && !document.querySelector('dialog[open]')) setFocus(false); });
+  function render() { paintFocus(); view === 'guide' ? guide() : view === 'unread' ? unread() : quiz(); }
   document.addEventListener('DOMContentLoaded', render);
   document.addEventListener('dh:lang', render);
 })();
