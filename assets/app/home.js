@@ -42,6 +42,27 @@
     } else el.hidden = true;
   }
 
+  /* the terms, asked after "Set sail" is pressed: nothing is saved or sent until the student agrees.
+     Resolves to true on agreement, false when the window is closed any other way. */
+  const terms = () => new Promise(res => {
+    let d = document.getElementById('dh-terms');
+    if (!d) { d = document.createElement('dialog'); d.id = 'dh-terms'; d.className = 'dlg dlg--terms'; d.setAttribute('aria-labelledby', 'dh-terms-h'); document.body.appendChild(d); }
+    const rows = [
+      [L('Yang dicatat', 'What we record'), L('Nama, sekolah, kelas, jenjang, cita-cita, jawaban, serta tautan dan QR hasilmu. Penilaian dan komentarmu juga, kalau kamu mengirimnya.', 'Your name, school, grade, level, aspiration, answers, and the link and QR code to your result. Your rating and comment too, if you send them.')],
+      [L('Disimpan di mana', 'Where it is kept'), L('Di browser ini, lalu dikirim ke catatan tim Dermaga Harapan saat tes selesai.', 'In this browser, then sent to the Dermaga Harapan team\'s records when you finish.')],
+      [L('Siapa yang bisa membaca', 'Who can read it'), L('Hanya tim kami. Guru dan orang tuamu baru bisa melihat hasilmu kalau kamu yang membagikannya.', 'Only our team. Your teachers and parents see your result only if you share it.')],
+      [L('Untuk apa', 'What it is for'), L('Meninjau ulang hasil, melihat sebaran peserta, dan mendukung pendampingan BK di sekolahmu. Tidak pernah ditampilkan ke publik.', 'To review results, see how widely the tool is used and support counselling at your school. Never shown publicly.')],
+      [L('Mau datamu dihapus?', 'Want it deleted?'), L('Kirim email ke dermagaharapan2026@gmail.com.', 'Email dermagaharapan2026@gmail.com.')]
+    ];
+    d.innerHTML = `<div class="dlg__body"><h2 id="dh-terms-h" class="dlg__title" tabindex="-1">${L('Sebelum berlayar, baca ini dulu', 'Before you sail, read this')}</h2>
+      <dl class="terms">${rows.map(([a, c]) => `<div><dt>${esc(a)}</dt><dd>${esc(c)}</dd></div>`).join('')}</dl>
+      <p class="terms__note">${L('Ini alat refleksi, bukan diagnosis psikologis atau penentu masa depanmu.', 'This is a reflection tool, not a psychological diagnosis or a decision on your future.')}</p></div>
+      <div class="terms__foot"><button class="btn btn--primary" type="button" data-ok>${L('Setuju dan berlayar', 'Agree and set sail')}</button><button class="btn btn--secondary" type="button" data-no>${L('Kembali', 'Go back')}</button></div>`;
+    let ok = false;
+    d.querySelector('[data-ok]').onclick = () => { ok = true; d.close(); }; d.querySelector('[data-no]').onclick = () => d.close();
+    d.onclose = () => res(ok); d.showModal(); d.scrollTop = 0; d.querySelector('.dlg__title').focus({ preventScroll: true });
+  });
+
   function form() {
     const f = document.getElementById('bio-form'); if (!f) return;
     const $ = id => document.getElementById(id);
@@ -66,18 +87,18 @@
     const pack = all => {
       if (!bekal) return;
       let n = 0;
-      bekal.querySelectorAll('[data-tick]').forEach(t => { const el = $(t.dataset.tick), on = el.type === 'checkbox' ? el.checked : !!el.value.trim(); if (on) n++; t.classList.toggle('is-on', on); });
-      bekal.querySelector('[data-bekal-n]').textContent = `${n}/5`;
+      bekal.querySelectorAll('[data-tick]').forEach(t => { const on = !!$(t.dataset.tick).value.trim(); if (on) n++; t.classList.toggle('is-on', on); });
+      bekal.querySelector('[data-bekal-n]').textContent = `${n}/4`;
       const name = $('f-name').value.trim().split(/\s+/)[0].slice(0, 18);
       bekal.querySelector('[data-bekal-say]').textContent = all ? L('Tiketmu lengkap. Ayo naik ke kapal!', 'Your ticket is complete. Come aboard!')
-        : n === 4 ? L('Tinggal satu lagi, lalu kita berangkat.', 'One more to go, then we set sail.')
+        : n === 3 ? L('Tinggal satu lagi, lalu kita berangkat.', 'One more to go, then we set sail.')
         : name ? L(`Halo, ${name}! Lanjutkan isiannya, ya.`, `Hi, ${name}! Keep going.`)
         : L('Isi tiketmu dulu, ya. Aku tunggu di dermaga.', 'Fill in your ticket first. I will wait on the pier.');
       dema.firstElementChild.classList.toggle('dh-cheer', all);
       dema.firstElementChild.classList.toggle('dh-wave', !all && n > 0);
     };
     const trip = () => {
-      const done = ['f-name', 'f-school', 'f-grade', 'f-level'].filter(id => $(id).value.trim()).length, all = done === 4 && $('f-ok').checked;
+      const done = ['f-name', 'f-school', 'f-grade', 'f-level'].filter(id => $(id).value.trim()).length, all = done === 4;
       f.style.setProperty('--trip', done / 4);
       f.querySelector('[data-tkt-from]').textContent = $('f-school').value.trim() || L('Sekolahmu', 'Your school');
       f.querySelector('[data-tkt-to]').textContent = dream.value.trim() || L('Masa depanmu', 'Your future');
@@ -90,7 +111,7 @@
     clear.addEventListener('click', () => { wipe(); $('f-name').focus(); });
     document.addEventListener('dh:reset', () => { wipe(); paint(); document.getElementById('mulai').scrollIntoView({ block: 'start' }); $('f-name').focus({ preventScroll: true }); });
     count(); dirty(); trip();
-    const clearErr = () => { ['f-name', 'f-school', 'f-grade', 'f-level', 'f-ok'].forEach(id => $(id).removeAttribute('aria-invalid')); ['e-name', 'e-school', 'e-grade', 'e-level'].forEach(id => $(id).textContent = ''); $('e-ok').textContent = ''; f.querySelector('[data-form-status]').textContent = ''; };
+    const clearErr = () => { ['f-name', 'f-school', 'f-grade', 'f-level'].forEach(id => $(id).removeAttribute('aria-invalid')); ['e-name', 'e-school', 'e-grade', 'e-level'].forEach(id => $(id).textContent = ''); f.querySelector('[data-form-status]').textContent = ''; };
     f.addEventListener('submit', e => {
       e.preventDefault(); clearErr();
       const errs = [];
@@ -99,14 +120,16 @@
       if (!$('f-school').value.trim()) { $('f-school').setAttribute('aria-invalid', 'true'); $('e-school').textContent = L('Isi nama sekolahmu dulu, ya.', 'Please write the name of your school first.'); errs.push('f-school'); }
       need('f-grade', 'e-grade', 'Mohon pilih kelasmu.', 'Please choose your grade.');
       need('f-level', 'e-level', 'Mohon pilih jenjang pendidikanmu.', 'Please choose your school level.');
-      if (!$('f-ok').checked) { $('f-ok').setAttribute('aria-invalid', 'true'); $('e-ok').textContent = L('Setujui dulu pemberitahuan privasi untuk melanjutkan.', 'Please agree to the data privacy note to continue.'); errs.push('f-ok'); }
       const st = f.querySelector('[data-form-status]');
       if (errs.length) { st.textContent = L(`${errs.length} isian perlu diperbaiki.`, `${errs.length} ${errs.length > 1 ? 'fields need' : 'field needs'} fixing.`); $(errs[0]).focus(); return; }
       const bio = { name: $('f-name').value.trim(), school: $('f-school').value.trim(), grade: grade.value, level: level.value, dream: dream.value.trim(), consent: true, at: Date.now() };
-      LS.set('dh_bio', bio); LS.del('dh_result');
-      st.textContent = L('Menyimpan identitas...', 'Saving your profile...');
-      const go = () => { location.href = 'tes.html'; };
-      if (window.DHDepart) window.DHDepart(bio, go); else go();
+      terms().then(ok => {
+        if (!ok) { st.textContent = ''; f.querySelector('[data-board]').focus({ preventScroll: true }); return; }
+        bio.at = Date.now(); LS.set('dh_bio', bio); LS.del('dh_result');
+        st.textContent = L('Menyimpan identitas...', 'Saving your profile...');
+        const go = () => { location.href = 'tes.html'; };
+        if (window.DHDepart) window.DHDepart(bio, go); else go();
+      });
     });
   }
 

@@ -73,7 +73,7 @@
         <div class="guide-hero__text">
           <p class="eyebrow"><span class="dot" aria-hidden="true"></span>${L('Panduan Singkat · Langkah 2 dari 2', 'Quick guide · Step 2 of 2')}</p>
           <h1>${L('Kenali kartunya, lalu <mark class="mk">berlayar</mark>', 'Learn the cards, then <mark class="mk">set sail</mark>')}</h1>
-          <p class="lead guide-lead">${L('30 soal, biasanya 8–12 menit. Tidak ada jawaban yang salah.', '30 questions, usually 8 to 12 minutes. There are no wrong answers.')}</p>
+          <p class="lead guide-lead">${L('30 soal, biasanya 8–12 menit. Tidak ada jawaban yang salah. Jawab apa adanya, meskipun berbeda dari harapan orang lain.', '30 questions, usually 8 to 12 minutes. There are no wrong answers. Answer honestly, even if others expect something else.')}</p>
           <ol class="grules">${RULES.map(([a, c], i) => `<li><b class="grules__n" aria-hidden="true">${i + 1}</b><span><strong>${esc(t(a))}</strong> ${esc(t(c))}</span></li>`).join('')}</ol>
           <div class="gpass" aria-label="${L('Ringkasan profil', 'Profile summary')}">
             <span class="gpass__ic" aria-hidden="true">${icon('sailboat')}</span>

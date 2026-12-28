@@ -3541,3 +3541,27 @@ html.dh-loop::view-transition-new(root), html[data-motion="off"]::view-transitio
   .bekal__tick i::after { content: ""; position: absolute; left: 5px; top: 1px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) scale(0); transition: transform .22s cubic-bezier(.3, 1.6, .5, 1); }
   .bekal__tick.is-on i::after { transform: rotate(45deg) scale(1); }
 }
+
+/* v153: the terms window after "Set sail" */
+.dlg--terms { width: min(600px, calc(100% - 24px)); max-height: calc(100dvh - 24px); overflow: auto; overscroll-behavior: contain; }
+.dlg--terms .dlg__body { padding: 28px 28px 18px; }
+.dlg--terms .dlg__title { margin: 0 0 14px; outline: 0; }
+.terms { margin: 0; display: grid; }
+.terms > div { padding: 10px 0; border-top: 1px solid color-mix(in oklab, var(--p-ink) 16%, transparent); }
+.terms dt { font-weight: 700; font-size: 16px; line-height: 1.4; }
+.terms dd { margin: 2px 0 0; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+.terms__note { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.terms__foot { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: 12px; padding: 14px 28px 20px; background: var(--paper); border-top: 2px solid var(--p-ink); }
+@media (max-width: 560px) {
+  .dlg--terms .dlg__body { padding: 20px 18px 12px; } .terms > div { padding: 8px 0; }
+  .terms__foot { padding: 12px 18px 16px; } .terms__foot { flex-wrap: nowrap; gap: 8px; } .terms__foot .btn { padding-inline: 14px; white-space: nowrap; } .terms__foot [data-ok] { flex: 1; }
+}
+/* the ticket is shorter without the privacy note, so the column beside it is too */
+@media (min-width: 1024px) {
+  .scene .boarding { gap: 14px; }
+  .bekal__dema .dh-camar { width: 104px; }
+  .boarding > .frame { aspect-ratio: auto; height: 160px; }
+  .boarding > .frame .frame__img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+}
+.dlg--terms [data-no]::after { content: none; display: none; }
+@media (min-width: 1024px) and (max-width: 1199px) { .boarding > .frame { height: 96px; } .bekal__dema .dh-camar { width: 84px; } .bekal__card { padding: 16px 20px; } }
