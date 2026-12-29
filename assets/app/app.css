@@ -3565,3 +3565,6 @@ html.dh-loop::view-transition-new(root), html[data-motion="off"]::view-transitio
 }
 .dlg--terms [data-no]::after { content: none; display: none; }
 @media (min-width: 1024px) and (max-width: 1199px) { .boarding > .frame { height: 96px; } .bekal__dema .dh-camar { width: 84px; } .bekal__card { padding: 16px 20px; } }
+/* About: the test has not been validated yet */
+.ab-valid { display: flex; gap: 12px; align-items: flex-start; margin: var(--sp-4) 0 0; max-width: 68ch; line-height: 1.55; }
+.ab-valid .ic { flex: none; width: 22px; height: 22px; margin-top: 2px; }

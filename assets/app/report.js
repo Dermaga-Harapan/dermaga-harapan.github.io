@@ -306,6 +306,7 @@
         ${badge ? `<div class="badge-mini badge-mini--${esc(badge.id)}"><span class="badge-mini__ic" aria-hidden="true">${esc(badge.icon)}</span><div><span class="t-label">${L('Lencanamu', 'Your badge')}</span><b>${esc(X(badge, 'title'))}</b></div></div>` : ''}
       </div>
       <div class="hls">${hl.map(([k, v, ic, col, sb]) => `<div class="hlc hlc--${col}"><span class="hlc__ic">${icon(ic)}</span><span class="t-label">${esc(k)}</span><b>${esc(v)}</b>${sb ? `<small class="hlc__sub">${esc(sb)}</small>` : ''}</div>`).join('')}</div></div>
+      <p class="callout callout--sky" data-valid>${icon('info')}<span><b>${L('Tes ini belum divalidasi secara ilmiah.', 'This test has not been scientifically validated yet.')}</b> ${L('Belum ada penelitian yang memastikan seberapa tepat hasilnya. Pakai peta ini untuk mengenali minatmu, lalu obrolkan dengan guru BK atau orang tua sebelum memilih.', 'No study has confirmed how accurate the results are. Use this map to explore your interests, then talk it over with your school counsellor or parents before you choose.')}</span></p>
       <details class="fold fold--parent" data-fold="ortu"${openFolds.has('ortu') ? ' open' : ''}><summary><span class="sticker sticker--coral">${L('1 menit', '1 minute')}</span>${L('Ringkasan 1 Menit untuk Orang Tua', 'A one-minute summary for parents')}</summary>
         <div class="fold__body">
           <div class="pgrid">
@@ -327,7 +328,7 @@
   /* the question number a student saw: its place in the run on bank v2 (ids like B01, M-S-1), the id's own number on v1 */
   const qNo = id => { const i = P.funnel && R.order ? R.order.indexOf(id) : -1; return i >= 0 ? String(i + 1).padStart(2, '0') : id.slice(1); };
 
-  /* card 2: strengths, evidence, RIASEC, reading scores, the 17-aspect web, learning */
+  /* card 2: strengths, evidence, activities, reading scores, the 17-aspect web, learning */
   function c2() {
     const hy = P.hybridInsight || {}; const tr = P.evidenceTrail || {};
     const COLS = ['sun', 'sky', 'coral', 'leaf'];
@@ -342,7 +343,7 @@
         <div class="lesser"><h4 class="minor">${L('Kebiasaan lain yang juga kami lihat', 'Other habits we also look at')}</h4><ul class="chips">${top.slice(8).map(a => X(a.meta, 'name')).sort((a, b) => a.localeCompare(b)).map(n => `<li class="chip">${esc(n)}</li>`).join('')}</ul>
         <p class="t-small muted">${L('Urut abjad. Kebiasaan ini lebih jarang kamu pilih kali ini, dan itu bisa berubah saat kamu mencoba hal baru.', 'In alphabetical order. You picked these less often this time, and that can change as you try new things.')}</p></div></div></div>`)}
       ${fold('aktivitas', L('3 jenis aktivitas yang paling membuatmu bersemangat', '3 kinds of activity that make you come alive'), 'zap', 'coral', `
-      <div class="grid3">${(hy.riasecTop || []).map((r, i) => `<div class="pcard pcard--${['coral', 'sun', 'teal'][i]}"><span class="pcard__n">${esc(r.code)}</span><h4>${esc(X(r, 'label'))}</h4><p>${esc(X(r, 'everydayMeaning'))}</p></div>`).join('')}</div>
+      <div class="grid3">${(hy.riasecTop || []).map((r, i) => `<div class="pcard pcard--${['coral', 'sun', 'teal'][i]}"><span class="pcard__n">${n2(i + 1)}</span><h4>${esc(X(r, 'label'))}</h4><p>${esc(X(r, 'everydayMeaning'))}</p></div>`).join('')}</div>
       ${hy.workValue ? `<div class="callout callout--sun">${icon('heart')}<span><b>${L('Yang paling membuatmu betah', 'What keeps you going')}: ${esc(X(hy.workValue, 'title'))}.</b> ${esc(X(hy.workValue, 'description'))}</span></div>` : ''}
       `)}
       ${fold('skor', L('Cara bijak membaca skor', 'How to read the scores in a healthy way'), 'info', 'leaf', `
@@ -790,7 +791,7 @@
     body(`${L('Gaya berpikir utama', 'Main thinking style')}: ${X(dna[0], 'name')}. ${X(dna[0], 'description')}`); y += 14;
     sec(L('Kekuatan utama', 'Main strengths')); top.slice(0, 4).forEach(a => body(`• ${X(a.ev, 'everydayName')} (${a.v}): ${X(a.ev, 'dailyHabit')}`)); y += 14;
     sec(L('Cara belajar yang disukai', 'How they like to learn')); body(`${X(learn, 'title')}. ${X(learn, 'shortDescription')}`); arrX(learn, 'studyTips').forEach(tp => body('– ' + tp)); y += 14;
-    sec(L('Aktivitas yang membuatmu bersemangat (RIASEC)', 'Activities that energise you (RIASEC)')); body(((P.hybridInsight || {}).riasecTop || []).map(r => `${r.code} ${X(r, 'label')}`).join(' · ')); y += 14;
+    sec(L('Aktivitas yang membuatmu bersemangat', 'Activities that energise you')); body(((P.hybridInsight || {}).riasecTop || []).map(r => X(r, 'label')).join(' · ')); y += 14;
     sec(L('Ide bidang kerja', 'Fields of work')); careers.forEach(c => body(`• ${X(c, 'title')} (${c.matchScore}%): ${X(c, 'headline')}`)); y += 14;
     sec(L('Jurusan untuk dijelajahi', 'Majors to explore')); tiers.forEach(m => body(`• ${X(m, 'tierLabel')}: ${X(m, 'majorName')} (${m.matchScore}%)`)); y += 14;
     sec(L('Arah sesuai jenjang', 'Next step for your stage')); body(`${X(stage, 'phaseLabel')}: ${targetDirection()}`); y += 14;
@@ -800,6 +801,7 @@
     sec(L('3 eksperimen minggu ini', '3 experiments this week')); (stage.weeklyExperiments || []).forEach((e, i) => body(`${i + 1}. ${X(e, 'title')}: ${X(e, 'howToDoIt')}`)); y += 14;
     const ps = P.parentSummary || {}; sec(L('Untuk orang tua', 'For parents')); body(X(ps, 'whoChildIs')); body(X(ps, 'fittingDirection')); arrX(ps, 'howToSupportAtHome').forEach(s => body('– ' + s)); y += 14;
     body(X(sw, 'disclaimer') || L('Hasil ini bahan refleksi, bukan vonis jurusan.', 'These results are for reflection, not a verdict on a major.'), 18);
+    body(L('Tes ini belum divalidasi secara ilmiah.', 'This test has not been scientifically validated yet.'), 18);
     pages.forEach(c => { const g = c.getContext('2d'); g.fillStyle = K.muted; g.font = F(400, 18, 'm'); g.fillText((R.cert ? 'No. ' + R.cert + ' · ' : '') + new Date(R.at).toISOString().slice(0, 10), 96, H - 80); });
     return pages;
   }
@@ -853,7 +855,7 @@
     const sy = Math.max(y + 90, H - 250); const sw = (CW - 80) / 3;
     [L('Siswa', 'Student'), L('Orang tua / wali', 'Parent / guardian'), 'Guru BK'].forEach((r, i) => { const X0 = M0 + i * (sw + 40); x.strokeStyle = K.ink; x.lineWidth = 2; x.beginPath(); x.moveTo(X0, sy); x.lineTo(X0 + sw, sy); x.stroke();
       x.fillStyle = K.ink; x.font = F(700, 20, 'd'); x.fillText(r, X0, sy + 32); if (i === 0) { x.fillStyle = K.muted; x.font = F(500, 17, 't'); x.fillText(name, X0, sy + 58); } });
-    x.fillStyle = K.muted; x.font = F(400, 17, 't'); wrap(x, L('Hasil ini bahan refleksi dari pola pilihan siswa, bukan diagnosis atau vonis jurusan. Gunakan sebagai pembuka obrolan.', 'These results reflect the student’s choices. They are not a diagnosis or a verdict on a major: use them to start a conversation.'), M0, H - 96, CW, 24, 2);
+    x.fillStyle = K.muted; x.font = F(400, 17, 't'); wrap(x, L('Hasil ini bahan refleksi dari pola pilihan siswa, bukan diagnosis atau vonis jurusan. Gunakan sebagai pembuka obrolan. Tes ini belum divalidasi secara ilmiah.', 'These results reflect the student’s choices. They are not a diagnosis or a verdict on a major: use them to start a conversation. The test has not been scientifically validated yet.'), M0, H - 96, CW, 24, 2);
     return pages;
   }
   /* the link and QR dialog */

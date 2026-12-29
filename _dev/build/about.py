@@ -198,7 +198,7 @@ body = f'''<main id="top" class="about about--short">
     <div class="wrap ahero__wrap">
       {slate('01', 'Tentang Dermaga Harapan', 'About Dermaga Harapan')}
       {h('h1', 'Sebelum Menentukan Arahmu', 'Before Choosing Your Direction.', ' id="ab-h" class="ahero__h"')}
-      {p('Dermaga Harapan adalah tes gratis berisi 30 soal untuk mengenali minat dan kemampuanmu sebelum memilih jurusan.', 'Dermaga Harapan is a free 30-question test that helps you see your interests and abilities before you choose a major.', 'chero__lead')}
+      {p('Dermaga Harapan adalah tes gratis berisi 30 soal untuk mengenali minatmu sebelum memilih jurusan.', 'Dermaga Harapan is a free 30-question test that helps you see your interests before you choose a major.', 'chero__lead')}
     </div>
   </section>
 
@@ -245,6 +245,7 @@ body = f'''<main id="top" class="about about--short">
         <div class="swap__head" role="row"><span role="columnheader" class="swap__no">{ic('x')}<span data-en="What Dermaga Harapan IS NOT">Dermaga Harapan BUKAN</span></span><span aria-hidden="true"></span><span role="columnheader" class="swap__yes">{ic('check')}<span data-en="What Dermaga Harapan IS">Dermaga Harapan ADALAH</span></span></div>
         {''.join(f'<div class="swap__row" role="row" data-rise><p role="cell" class="swap__no" data-en="{en_attr(r[1])}">{A(r[0])}</p><span class="swap__arrow" aria-hidden="true">→</span><p role="cell" class="swap__yes" data-en="{en_attr(r[3])}">{A(r[2])}</p></div>' for r in pos[:3])}
       </div>
+      <p class="ab-valid" data-rise>{ic('scale')}<span><b data-en="This test has not been scientifically validated yet.">Tes ini belum divalidasi secara ilmiah.</b> <span data-en="Our own team wrote the questions and the scoring, and no study has confirmed how accurate the results are.">Soal dan cara menghitungnya disusun sendiri oleh tim kami, dan belum ada penelitian yang memastikan seberapa tepat hasilnya.</span></span></p>
     </div>
   </section>
 
@@ -282,7 +283,7 @@ body = f'''<main id="top" class="about about--short">
 </main>'''
 page('tentang.html', 'Tentang Dermaga Harapan: siapa kami dan kenapa ini dibuat', 'About Dermaga Harapan: who we are and why we made this',
      'Apa itu Dermaga Harapan, kenapa dibuat, siapa pembuatnya, dan bagaimana datamu dijaga.',
-     body, '<script src="assets/app/cinema.js?v=153"></script>', current='tentang.html')
+     body, '<script src="assets/app/cinema.js?v=154"></script>', current='tentang.html')
 
 # ================= riset.html =================
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'peta.py')).read())
@@ -525,4 +526,4 @@ body = f'''<main id="top" class="about about--riset">
 </main>'''
 page('riset.html', 'Riset dan Komitmen Dermaga Harapan: PISA 2025, guru BK, inklusi, dan data', 'Dermaga Harapan research and commitments: PISA 2025, BK teachers, inclusion and data',
      'Dari bekal belajar yang belum kuat, salah jurusan, sampai bonus demografi 2045: kenapa Dermaga Harapan hadir dan apa yang kami janjikan.',
-     body, '<script src="assets/app/cinema.js?v=153"></script>')
+     body, '<script src="assets/app/cinema.js?v=154"></script>')
