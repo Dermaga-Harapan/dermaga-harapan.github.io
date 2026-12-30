@@ -10,7 +10,7 @@
   const bio = DH.bio();
   if (!bio) { location.replace('index.html#mulai'); return; }
   const params = new URL(location.href).searchParams;
-  let view = (params.get('lanjut') && DH.run()) ? 'quiz' : 'guide';
+  let view = (params.get('lanjut') && DH.run()) ? 'quiz' : 'guide';   /* guide, quiz, review or unread */
   let shownId = null, shownAt = 0, why = null;   /* when the question on screen appeared; why a run was turned down */
   let warn = '', info = '', advTimer = null, justPicked = null, sailIn = false, trackP = null;
   const auto = () => true;   /* a chosen card always moves on by itself; Kembali goes back */
@@ -322,7 +322,7 @@
     const isLast = pos >= DH.MAX || (!!chosen && run.idx === run.order.length - 1 && !DH.nextQuestion(run.order, run.answers));
     const enough = pos >= 24 && DH.enough(run.order, run.answers);
     /* the bar at the bottom stays in view only when it is needed: an answer already given, waiting to go on */
-    const stick = !!chosen && justPicked !== pos;
+    const stick = !!chosen && justPicked !== pos && !edit;
     root.innerHTML = `
       ${enough ? `<div class="enough"><span class="enough__ic">${icon('sparkles')}</span><p>${L('Kecukupan informasi telah tercapai: polamu sudah cukup jelas. Kamu boleh lanjut sampai 30 soal, atau langsung lihat hasilmu.', 'There is enough information: your pattern is clear. Carry on to 30 questions, or see your results now.')}</p><button class="btn btn--secondary" type="button" data-finish>${L('Lihat Hasil Sekarang (Informasi Cukup)', 'See results now (enough information)')}</button></div>` : ''}
       <article class="qcard game${sailIn ? ' is-sail' : ''}" aria-labelledby="qtext">
@@ -335,7 +335,7 @@
         <header class="qhero">
           <figure class="qhero__art"><img src="${DH.art ? DH.art(qid) : `assets/art/q/${qid}.jpg`}" width="800" height="446" alt="" decoding="async"></figure>
           <div class="qhero__text">
-            ${isLast ? `<p class="chips"><span class="chip chip--coral">${L('Ini adalah pertanyaan penutup!', 'This is the closing question!')}</span></p>` : ''}
+            ${edit ? `<p class="chips"><span class="chip chip--coral">${L('Pilih jawaban penggantinya', 'Choose the new answer')}</span></p>` : isLast ? `<p class="chips"><span class="chip chip--coral">${L('Ini adalah pertanyaan penutup!', 'This is the closing question!')}</span></p>` : ''}
             <h1 class="qtext" id="qtext">${esc(t(q.q))}</h1>
             <p class="qkeys" aria-hidden="true">${icon('keyboard')}<span>${L('Ketuk kartunya, atau ketik', 'Tap a card, or type')} <kbd>A</kbd>–<kbd>${q.opts[q.opts.length - 1].k}</kbd></span></p>
           </div>
@@ -347,8 +347,8 @@
         <div class="qnav${stick ? ' qnav--stick' : ''}">
           <p class="qnav__hint">${L('Tidak ada jawaban salah.', 'There are no wrong answers.')}</p>
           <div class="btn-row">
-            ${run.idx > 0 ? `<button class="btn btn--secondary" type="button" data-back>← ${L('Kembali', 'Back')}</button>` : ''}
-            <button class="btn btn--primary" type="button" data-next aria-disabled="${!chosen}">${isLast ? L('Selesaikan & Buka Peti Hasil', 'Finish and open the results chest') : L('Lanjutkan', 'Continue')}${arrow}</button>
+            ${edit ? `<button class="btn btn--secondary" type="button" data-cancel>← ${L('Tidak jadi ganti', 'Keep my answer')}</button>` : ''}${!edit && run.idx > 0 ? `<button class="btn btn--secondary" type="button" data-back>← ${L('Kembali', 'Back')}</button>` : ''}
+            ${edit ? '' : `<button class="btn btn--primary" type="button" data-next aria-disabled="${!chosen}">${isLast ? L('Periksa semua jawabanku', 'Review all my answers') : L('Lanjutkan', 'Continue')}${arrow}</button>`}
           </div>
         </div>
       </article>
@@ -432,8 +432,9 @@
     root.querySelector('[data-focus]').onclick = () => setFocus(!focusOn);
     root.querySelector('[data-pause]').onclick = () => { clearTimeout(advTimer); DH.toast(L('Perjalanan dijeda. Lanjutkan kapan saja dari beranda.', 'Voyage paused. Continue any time from the home page.'), 'ok'); setTimeout(() => location.href = 'index.html#mulai', 900); };
     const back = root.querySelector('[data-back]'); if (back) back.onclick = () => { clearTimeout(advTimer); const r = DH.run(); r.idx--; LS.set('dh_run', r); warn = info = ''; quiz(); focusTop(); };
-    root.querySelector('[data-next]').onclick = () => { clearTimeout(advTimer); next(); };
-    const fin = root.querySelector('[data-finish]'); if (fin) fin.onclick = () => { clearTimeout(advTimer); finish(); };
+    const nxt = root.querySelector('[data-next]'); if (nxt) nxt.onclick = () => { clearTimeout(advTimer); next(); };
+    const fin = root.querySelector('[data-finish]'); if (fin) fin.onclick = toReview;
+    const can = root.querySelector('[data-cancel]'); if (can) can.onclick = () => backToReview(DH.run().idx);
   }
   document.addEventListener('keydown', e => {
     const tg = e.target instanceof Element ? e.target : null;
@@ -445,7 +446,7 @@
   function focusTop() { const h = root.querySelector('#qtext'); window.scrollTo({ top: 0 }); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
 
   function pick(k) {
-    clearTimeout(advTimer);
+    clearTimeout(advTimer); if (edit) return change(k);
     const r = DH.run(); if (!r || !r.order) return; const qid = r.order[r.idx];
     if (r.answers[qid] && r.answers[qid] !== k && r.idx < r.order.length - 1) {
       r.order = r.order.slice(0, r.idx + 1);
@@ -507,13 +508,15 @@
     if (!r.answers[qid]) { warn = L('Pilih salah satu pilihan terlebih dahulu sebelum melanjutkan.', 'Choose one of the options before you continue.'); const y = window.scrollY; quiz(); window.scrollTo(0, y); return; }
     if (r.idx === r.order.length - 1) {
       const nx = r.order.length < DH.MAX ? DH.nextQuestion(r.order, r.answers) : null;
-      if (!nx) return finish();
+      if (!nx) return toReview();
       r.order.push(nx);
+      /* after a change from the review page, questions that already have an answer are passed over */
+      if (r.rev && r.bank === 'v2') { const h = DH.heldOf(r); const s = DH.settle(r.answers, { C00: h.C00, P00: r.hold }); r.order = s.order; r.answers = s.answers; if (!s.missing) { LS.set('dh_run', r); return toReview(); } r.idx = r.order.length - 2; }
     }
     const before = DH.q(qid).ch; r.idx++; LS.set('dh_run', r);
     const now = DH.q(r.order[r.idx]).ch;
     warn = info = '';
-    { const [i1, i2] = DH.isles ? DH.isles() : [10, 23]; if (r.idx === i1 || r.idx === i2) return milestone(r.idx === i1 ? 1 : 2); }
+    { const [i1, i2] = DH.isles ? DH.isles() : [10, 23]; if (!r.rev && (r.idx === i1 || r.idx === i2)) return milestone(r.idx === i1 ? 1 : 2); }
     if (now !== before) camarPop(L(`Masuk Bab ${String(now).padStart(2, '0')}: ${t(DH.CH_SHORT[now])}`, `On to chapter ${now}: ${t(DH.CH_SHORT[now])}`));
     DH.sfx('step'); sailIn = !reduced; quiz(); focusTop();
   }
@@ -547,6 +550,73 @@
     b.onclick = () => { quiz(); focusTop(); };
   }
 
+
+  /* ---------------- the review: every answer once more before anything is counted or sent ----------------
+     Nothing leaves the browser on this page. The box for the team's copy starts empty, and the result is the same either way. */
+  let edit = false, openStage = 1, sendCopy = false;
+  const whole = r => !!r && r.order.every(id => r.answers[id]) && !(r.order.length < DH.MAX && DH.nextQuestion(r.order, r.answers));
+  function toReview() {
+    const r = DH.run(); if (!r || finishing) return; clearTimeout(advTimer);
+    const order = r.order.filter(id => r.answers[id]);
+    why = DH.careless(order, Object.fromEntries(order.map(id => [id, r.answers[id]])), r.t);
+    if (why) return finish();
+    r.rev = 1; r.idx = r.order.length - 1; LS.set('dh_run', r);
+    edit = false; view = 'review'; shownId = null; warn = info = ''; DH.sfx('big'); render();
+    window.scrollTo(0, 0); const h = root.querySelector('#rev-h'); if (h) h.focus({ preventScroll: true });
+  }
+  function review() {
+    const r = DH.run(); if (!r) { view = 'guide'; return render(); }
+    const ids = r.order.filter(id => r.answers[id]), isl = DH.isles ? DH.isles() : [10, 23, 30];
+    const parts = [ids.slice(0, isl[0]), ids.slice(isl[0], isl[1]), ids.slice(isl[1])];
+    const row = id => {
+      const q = DH.q(id), i = 'ABCDEFGH'.indexOf(r.answers[id]), o = q.opts[i], n = r.order.indexOf(id) + 1, [bg, ink] = PAL[i];
+      return `<li class="rev__row"><img src="${DH.art ? DH.art(id) : `assets/art/q/${id}.jpg`}" width="96" height="54" alt="" loading="lazy" decoding="async">
+        <div class="rev__txt"><p class="rev__q"><b>${n}.</b> ${esc(t(q.q))}</p><p class="rev__a"><span class="rev__ic" style="--tc:${bg};--ti:${ink}" aria-hidden="true">${icon(((window.DH_OPT_ICON || {})[id] || [])[i] || 'sparkles')}</span><span class="sr-only">${L('Jawabanmu', 'Your answer')}: </span>${esc(t(o.t))}</p></div>
+        <button class="btn btn--secondary btn--sm" type="button" data-change="${n - 1}">${L('Ganti', 'Change')}<span class="sr-only"> ${L('jawaban nomor', 'answer number')} ${n}</span></button></li>`;
+    };
+    root.innerHTML = `<section class="rev" aria-labelledby="rev-h">
+      <header class="rev__head">${DH.camar()}<div><p class="eyebrow">${L(`${ids.length} soal sudah terisi`, `${ids.length} questions answered`)}</p>
+        <h1 id="rev-h" tabindex="-1">${L('Periksa dulu sebelum berlabuh', 'One last look before you dock')}</h1>
+        <p>${L('Ini semua pilihanmu tadi. Kalau ada yang terasa kurang pas, ganti saja sekarang. Hasilnya baru dihitung setelah kamu menekan tombol selesai.', 'These are all your choices. If one does not feel right, change it now. Your result is only worked out after you press the finish button.')}</p></div></header>
+      ${parts.map((p, i) => p.length ? `<details class="rev__part" data-part="${i + 1}"${openStage === i + 1 ? ' open' : ''}><summary><span class="rev__n">${L('Tahap', 'Stage')} ${i + 1}</span><b>${esc(t(DH.STAGES[i + 1]))}</b><small>${L(`${p.length} jawaban`, `${p.length} answers`)}</small></summary><ol>${p.map(row).join('')}</ol></details>` : '').join('')}
+      <div class="rev__send"><label><input type="checkbox" data-send${sendCopy ? ' checked' : ''}><span><b>${L('Kirim salinannya ke tim Dermaga Harapan', 'Send a copy to the Dermaga Harapan team')}</b>
+        ${L('Isinya nama, sekolah, kelas, jenjang, cita-cita, jawaban, serta ringkasan dan tautan hasilmu. Tim memakainya untuk meninjau hasil dan mendukung pendampingan BK.', 'It holds your name, school, grade, level, aspiration, answers, and the summary and link of your result. The team uses it to review results and support school counselling.')}</span></label>
+        <p>${L('Boleh tidak dicentang. Hasilmu tetap sama dan tetap tersimpan di browser ini.', 'You may leave this unticked. Your result stays the same and is still kept in this browser.')}</p></div>
+      <div class="btn-row rev__btns"><button class="btn btn--primary" type="button" data-done>${L('Selesai dan lihat hasil', 'Finish and see my result')}${arrow}</button><button class="btn btn--secondary" type="button" data-last>← ${L('Kembali ke soal terakhir', 'Back to the last question')}</button></div>
+    </section>`;
+    root.querySelectorAll('.rev__part').forEach(d => d.addEventListener('toggle', () => { if (d.open) openStage = +d.dataset.part; }));
+    root.querySelectorAll('[data-change]').forEach(b => b.onclick = () => { const x = DH.run(); x.idx = +b.dataset.change; LS.set('dh_run', x); edit = true; view = 'quiz'; warn = info = ''; render(); focusTop(); });
+    root.querySelector('[data-send]').onchange = e => { sendCopy = e.target.checked; };
+    root.querySelector('[data-last]').onclick = () => { view = 'quiz'; render(); focusTop(); };
+    root.querySelector('[data-done]').onclick = () => finish();
+  }
+  function backToReview(i) {
+    const r = DH.run(); r.idx = r.order.length - 1; LS.set('dh_run', r); edit = false; view = 'review'; render();
+    const isl = DH.isles ? DH.isles() : [10, 23, 30], s = i < isl[0] ? 1 : i < isl[1] ? 2 : 3;
+    if (openStage !== s) { openStage = s; review(); }
+    const b = root.querySelector(`[data-change="${i}"]`); if (b) { b.scrollIntoView({ block: 'center' }); b.focus({ preventScroll: true }); }
+  }
+  /* a changed answer can lead to other questions: say how many first, and keep every answer that still has its question */
+  function change(k) {
+    const r = DH.run(), i = r.idx, qid = r.order[i];
+    if (r.answers[qid] === k) return backToReview(i);
+    const v2 = r.bank === 'v2' && DH.settle, held = v2 ? DH.heldOf(r) : {}, ans = { ...r.answers, [qid]: k };
+    if (v2 && qid === 'C00') held.C00 = DH.q('C00').opts['ABCDEFGH'.indexOf(k)].rumpun;
+    if (v2 && qid === 'P00') held.P00 = DH.q('P00').opts['ABCDEFGH'.indexOf(k)].major;
+    const s = v2 ? DH.settle(ans, held) : { order: r.order, answers: ans, missing: 0 };
+    const save = () => { r.order = s.order; r.answers = s.answers; r.hold = held.P00 || null; LS.set('dh_run', r); DH.sfx('pick'); };
+    if (!s.missing) { save(); DH.toast(L('Jawabanmu sudah diganti.', 'Your answer has been changed.'), 'ok'); return backToReview(i); }
+    let d = document.getElementById('dh-change');
+    if (!d) { d = document.createElement('dialog'); d.id = 'dh-change'; d.className = 'dlg'; d.setAttribute('aria-labelledby', 'dh-change-h'); document.body.appendChild(d); }
+    d.innerHTML = `<div class="dlg__body"><h2 id="dh-change-h" class="dlg__title">${s.missing === 1 ? L('Ada 1 soal baru', 'There is 1 new question') : L(`Ada paling banyak ${s.missing} soal baru`, `There are up to ${s.missing} new questions`)}</h2>
+      <p>${L('Soal berikutnya mengikuti pilihanmu, jadi jawaban yang baru ini membuka soal lain. Jawaban yang soalnya masih sama tetap tersimpan. Lanjut ganti?', 'The questions follow your choices, so this new answer opens others. Answers whose question stays are kept. Change it?')}</p>
+      <div class="btn-row" style="margin-top:20px"><button class="btn btn--primary" type="button" data-ok>${L('Lanjut ganti', 'Change it')}</button><button class="btn btn--secondary" type="button" data-no>${L('Batal', 'Cancel')}</button></div></div>`;
+    let ok = false;
+    d.querySelector('[data-ok]').onclick = () => { ok = true; d.close(); }; d.querySelector('[data-no]').onclick = () => d.close();
+    d.onclose = () => { if (!ok) return; save(); r.idx = r.order.length - 1; LS.set('dh_run', r); edit = false; openStage = 3; quiz(); focusTop(); };
+    d.showModal();
+  }
+
   let finishing = false;
   function finish() {
     const r = DH.run(); if (!r || finishing) return; finishing = true; clearTimeout(advTimer);
@@ -557,7 +627,7 @@
     const res = Object.assign({ bio, answers, order, at: Date.now(), cert: DH.newCertNo() }, r.bank ? { bank: r.bank } : {});
     try {
       const out = DH.compute(res); res.brief = DH.brief(out);
-      DH.sendToSheet(res, out);
+      res.sent = !!sendCopy; if (sendCopy) DH.sendToSheet(res, out);
       DH.registerCert(res.cert, { name: bio.name, school: bio.school, grade: bio.grade, arch: res.brief.badge || '', at: res.at });
     } catch (e) { console.warn(e); }
     LS.set('dh_result', res); LS.del('dh_run');
@@ -575,7 +645,7 @@
   }
   const paintFocus = () => document.documentElement.classList.toggle('is-focus', focusOn && view === 'quiz');
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && focusOn && view === 'quiz' && !e.defaultPrevented && !document.querySelector('dialog[open]')) setFocus(false); });
-  function render() { paintFocus(); view === 'guide' ? guide() : view === 'unread' ? unread() : quiz(); }
-  document.addEventListener('DOMContentLoaded', render);
+  function render() { paintFocus(); view === 'guide' ? guide() : view === 'unread' ? unread() : view === 'review' ? review() : quiz(); }
+  document.addEventListener('DOMContentLoaded', () => { const r = DH.run(); if (view === 'quiz' && r && r.rev && whole(r)) view = 'review'; render(); });
   document.addEventListener('dh:lang', render);
 })();

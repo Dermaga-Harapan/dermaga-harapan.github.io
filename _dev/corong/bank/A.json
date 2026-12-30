@@ -5,8 +5,8 @@
     "rumpun": "A",
     "bidang": null,
     "q": {
-      "id": "Kelasmu akan tampil di pentas seni sekolah bulan depan. Tugas mana yang paling ingin kamu ambil?",
-      "en": "Your class performs at the school arts show next month. Which job would you most like?"
+      "id": "Kelasmu kebagian tampil di pentas seni. Ketua kelas menempel delapan tugas di papan, masih kosong semua. Namamu kamu tulis di sebelah mana?",
+      "en": "Your class has a slot in the school show. The class leader puts eight jobs on the board, all still empty. Where do you write your name?"
     },
     "img": {
       "scene": "Sekelompok siswa SMA di aula sekolah sibuk menyiapkan pentas: ada yang melukis kain latar, berlatih menari, memetik gitar, dan memegang kamera HP.",
@@ -287,8 +287,8 @@
     "rumpun": "A",
     "bidang": null,
     "q": {
-      "id": "Sekolah mengadakan lomba menghias kelas menyambut 17 Agustus. Hiasan mana yang paling ingin kamu buat?",
-      "en": "Your school holds a classroom decorating contest for Independence Day. Which decoration would you most like to make?"
+      "id": "Lomba menghias kelas untuk 17 Agustus tinggal dua hari, tetapi kelasmu masih polos. Kamu mulai dari hiasan yang mana?",
+      "en": "The Independence Day classroom contest is two days away and your room is still bare. Which decoration do you start with?"
     },
     "img": {
       "scene": "Siswa SMP berseragam putih-biru menghias ruang kelas dengan bendera kecil, anyaman, dan mural sederhana di dinding.",
@@ -569,8 +569,8 @@
     "rumpun": "A",
     "bidang": null,
     "q": {
-      "id": "Kantin sekolah sepi pembeli. Ibu kantin meminta ide dari kelasmu. Ide mana yang paling ingin kamu coba?",
-      "en": "The school canteen has few customers. The canteen owner asks your class to help bring people back. Which idea would you most like to try?"
+      "id": "\"Sudah tiga hari dagangan Ibu tidak habis,\" kata ibu kantin. Teman-temanmu terdiam. Usul apa yang keluar dari mulutmu?",
+      "en": "\"I haven't sold out in three days,\" says the canteen lady. Your friends go quiet. What idea do you speak up with?"
     },
     "img": {
       "scene": "Siswa SMA berkumpul di kantin sekolah bersama ibu kantin; ada yang memotret jajanan, menggambar logo, dan mencicipi masakan.",
@@ -851,8 +851,8 @@
     "rumpun": "A",
     "bidang": null,
     "q": {
-      "id": "Kelasmu ikut pawai 17 Agustus dengan tema tokoh dan budaya daerah. Persiapan mana yang paling ingin kamu kerjakan?",
-      "en": "Your class joins the Independence Day carnival parade with a theme of regional characters and culture. Which preparation would you most like to work on?"
+      "id": "Barisan kelasmu lewat di pawai 17 Agustus, dan warga bertepuk tangan. Kamu berbisik ke teman di sebelahmu, \"Yang itu bagianku.\" Bagian yang mana?",
+      "en": "Your class marches past in the Independence Day parade and people clap. You whisper to the friend beside you, \"That part was mine.\" Which part?"
     },
     "img": {
       "scene": "Barisan siswa SMP dengan kostum daerah, topeng kertas, dan alat musik pukul berjalan di jalan kampung yang dihiasi umbul-umbul.",
@@ -1134,8 +1134,8 @@
     "rumpun": "A",
     "bidang": null,
     "q": {
-      "id": "Keluarga besarmu akan berkumpul di rumah untuk reuni. Persiapan mana yang paling ingin kamu bantu?",
-      "en": "Your extended family is gathering at home for a reunion. Which preparation would you most like to help with?"
+      "id": "Tiga puluh anggota keluarga besar datang ke rumahmu akhir pekan ini. Ibu bertanya, \"Kamu mau pegang apa?\" Kamu jawab apa?",
+      "en": "Thirty relatives are coming to your house this weekend. Your mother asks, \"What will you take care of?\" What do you answer?"
     },
     "img": {
       "scene": "Rumah sederhana yang sedang disiapkan untuk kumpul keluarga: remaja memasak di dapur, menata kursi di ruang tamu, dan merangkai hiasan.",
@@ -1415,8 +1415,8 @@
     "rumpun": "A",
     "bidang": null,
     "q": {
-      "id": "Sekolahmu mengadakan pameran karya akhir tahun, dan setiap siswa boleh memilih peran. Peran mana yang paling kamu inginkan?",
-      "en": "Your school is holding an end-of-year showcase and every student can pick a role. How would you like to take part?"
+      "id": "Pameran karya akhir tahun baru saja selesai. Kalau waktu diputar ulang, kamu ingin dikenang pengunjung karena apa?",
+      "en": "The end-of-year exhibition has just closed. If you could go back, what would you like visitors to remember you for?"
     },
     "img": {
       "scene": "Aula sekolah berubah jadi ruang pameran: lukisan di dinding, benda buatan siswa di meja, baju batik di manekin, dan layar yang memutar animasi.",
@@ -1697,8 +1697,8 @@
     "rumpun": "A",
     "bidang": "A1",
     "q": {
-      "id": "Sekolahmu menyediakan satu ruang kosong untuk pameran seni selama seminggu. Tugas mana yang paling ingin kamu kerjakan?",
-      "en": "Your school gives one empty room for a week-long art show and you can pick your job. What would you most like to do for that room?"
+      "id": "Selama seminggu, satu ruang kosong di sekolah menjadi milik siapa saja yang mau berkarya. Kamu masuk hari pertama. Apa yang kamu lakukan?",
+      "en": "For a week, one empty room at school belongs to anyone who wants to create. You walk in on day one. What do you do?"
     },
     "img": {
       "scene": "Ruang kelas kosong yang sedang disulap jadi galeri: siswa memasang lukisan, membentuk tanah liat, dan menempel kartu keterangan.",
@@ -1978,8 +1978,8 @@
     "rumpun": "A",
     "bidang": "A1",
     "q": {
-      "id": "Karang taruna di lingkunganmu mengadakan pekan seni dan bazar kerajinan. Bagian mana yang paling ingin kamu bantu?",
-      "en": "The youth group in your neighbourhood is holding an arts week and craft fair, and you are helping out. What kind of help would you like to give?"
+      "id": "Tenda bazar kerajinan sudah berdiri di lapangan kampung. Karang taruna menunggumu di delapan tempat sekaligus. Mana yang kamu bantu lebih dulu?",
+      "en": "The craft bazaar tents are up on the village field. The youth group could use you in eight places. Which do you help with first?"
     },
     "img": {
       "scene": "Lapangan kampung dengan tenda-tenda bazar kerajinan, panggung kecil, dan dinding yang sedang dimural remaja.",
@@ -2259,8 +2259,8 @@
     "rumpun": "A",
     "bidang": "A2",
     "q": {
-      "id": "Kelasmu akan tampil di pentas seni dan berlatih setiap sore. Bagian mana yang paling ingin kamu latih?",
-      "en": "Your class is performing at the school show and rehearses every afternoon. Which part of rehearsal gets you most excited?"
+      "id": "Latihan pentas berakhir, tetapi kamu masih tinggal di ruang musik sampai penjaga sekolah menegur. Kamu sedang asyik apa?",
+      "en": "Rehearsal is over, but you stay in the music room until the caretaker calls. What are you absorbed in?"
     },
     "img": {
       "scene": "Ruang musik sekolah sore hari: siswa berlatih gitar, keyboard, menyanyi, dan menari di depan cermin.",
@@ -2546,8 +2546,8 @@
     "rumpun": "A",
     "bidang": "A2",
     "q": {
-      "id": "Sanggar seni di sekolahmu akan mengikuti festival budaya. Persiapan mana yang paling ingin kamu kerjakan?",
-      "en": "Your school arts club is entering an inter-school culture festival. Which part of the preparation would you most like to dig into?"
+      "id": "Sanggar sekolahmu berangkat ke festival budaya tiga minggu lagi. Pelatih bertanya apa yang mau kamu tekuni sampai hari itu. Kamu jawab apa?",
+      "en": "Your school troupe leaves for a culture festival in three weeks. The coach asks what you will work on until then. What do you say?"
     },
     "img": {
       "scene": "Siswa sanggar sekolah berlatih di pendopo atau aula: ada gamelan, kendang, HP perekam, dan kelompok penari.",
@@ -2831,8 +2831,8 @@
     "rumpun": "A",
     "bidang": "A3",
     "q": {
-      "id": "OSIS mengadakan festival sekolah dan membutuhkan tim desain. Bagian mana yang paling ingin kamu kerjakan?",
-      "en": "The student council is holding a school festival and needs a design team. Which one would you like to work on?"
+      "id": "Festival sekolah tinggal sepuluh hari, tetapi aula dan spanduknya masih polos. Tim desain membagi kertas kosong. Kertasmu kamu pakai untuk apa?",
+      "en": "The school festival is ten days away, but the hall and banners are blank. The design team hands out paper. What do you use yours for?"
     },
     "img": {
       "scene": "Ruang OSIS dengan meja penuh sketsa logo, contoh suvenir, denah aula, dan laptop atau HP yang menampilkan desain spanduk.",
@@ -3114,8 +3114,8 @@
     "rumpun": "A",
     "bidang": "A3",
     "q": {
-      "id": "Warung makan tetanggamu ingin tampil lebih menarik dan meminta bantuanmu. Bagian mana yang paling ingin kamu benahi?",
-      "en": "Your neighbour's family food stall wants a fresher look and asks for your help. What would you like to improve first?"
+      "id": "Kamu makan di warung tetangga sambil melihat sekeliling. \"Tolong kasih tahu, apa yang kurang?\" tanya pemiliknya. Kamu langsung punya usul apa?",
+      "en": "You eat at your neighbour's food stall and look around. \"Tell me, what is missing?\" asks the owner. What is your first suggestion?"
     },
     "img": {
       "scene": "Warung makan sederhana di pinggir jalan; remaja menggambar papan nama, menggeser meja, dan memegang contoh bungkus makanan.",
@@ -3398,8 +3398,8 @@
     "rumpun": "A",
     "bidang": "A4",
     "q": {
-      "id": "Kelasmu membuat video pendek tentang sekolah untuk lomba. Bagian mana yang paling ingin kamu kerjakan?",
-      "en": "Your class must make a short video about your school for a competition. What would you like to do for the video?"
+      "id": "Video lomba kelasmu harus dikirim lusa, dan baru separuh jadi. Kamu begadang untuk bagian apa?",
+      "en": "Your class video for the contest is due the day after tomorrow and only half done. Which part do you stay up for?"
     },
     "img": {
       "scene": "Siswa SMA syuting di halaman sekolah: satu memegang HP di penyangga, satu mewawancarai penjaga sekolah, satu menggambar di tablet.",
@@ -3681,8 +3681,8 @@
     "rumpun": "A",
     "bidang": "A4",
     "q": {
-      "id": "Sekolahmu menyiarkan lomba antarkelas secara langsung dan membutuhkan tim media. Tugas mana yang paling ingin kamu ambil?",
-      "en": "Your school streams its inter-class games live and needs a media team. Which job would you most like?"
+      "id": "Lima menit sebelum siaran langsung final futsal, semua orang di meja media panik. Kamu yang paling tenang, dan kamu mengambil bagian apa?",
+      "en": "Five minutes before the futsal final goes live, everyone at the media table panics. You are the calmest. Which part do you take?"
     },
     "img": {
       "scene": "Pinggir lapangan sekolah dengan meja berisi HP, laptop, mikrofon, dan kabel; siswa menyiarkan pertandingan futsal antarkelas.",
@@ -3964,8 +3964,8 @@
     "rumpun": "A",
     "bidang": "A5",
     "q": {
-      "id": "Kelasmu mementaskan drama untuk acara perpisahan, dan kamu bekerja di belakang panggung. Tugas mana yang paling ingin kamu ambil?",
-      "en": "Your class is staging a play for the farewell event, and you are on the backstage crew. Which work would you hope to get?"
+      "id": "Tirai belum dibuka. Di belakang panggung perpisahan, satu orang berteriak, \"Siapa bisa bantu sini?\" Kamu berharap diminta melakukan apa?",
+      "en": "The curtain is still closed. Backstage at the farewell play someone shouts, \"Who can help here?\" What do you hope to be asked to do?"
     },
     "img": {
       "scene": "Ruang belakang panggung sekolah: ada kostum digantung, meja rias, kain batik, dan meja berisi makanan untuk para pemain.",
@@ -4249,8 +4249,8 @@
     "rumpun": "A",
     "bidang": "A5",
     "q": {
-      "id": "Keluarga besarmu mengadakan pesta pernikahan sepupu di rumah. Persiapan mana yang paling ingin kamu bantu?",
-      "en": "Your extended family is holding a cousin's wedding at home. What would you like to help prepare?"
+      "id": "Seminggu lagi sepupumu menikah, dan rumah keluarga sudah penuh orang. Kamu menghilang dari obrolan karena sedang sibuk apa?",
+      "en": "Your cousin marries in a week and the family house is full. You slip away from the chatter because you are busy with what?"
     },
     "img": {
       "scene": "Rumah keluarga yang sibuk menjelang pesta pernikahan: dapur penuh masakan, kain batik seragam, meja rias, dan dekorasi pelaminan.",

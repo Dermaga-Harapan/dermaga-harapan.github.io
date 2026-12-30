@@ -5,8 +5,8 @@
     "rumpun": "H",
     "bidang": null,
     "q": {
-      "id": "Kelasmu ramai membahas jadwal piket yang dianggap tidak adil. Apa yang paling ingin kamu lakukan?",
-      "en": "Your class is arguing over a cleaning rota that seems unfair. What would you most like to do?"
+      "id": "Grup kelas ribut semalaman gara-gara jadwal piket. Paginya suasana masih dingin. Apa yang kamu lakukan pertama kali?",
+      "en": "The class chat argued all night over the cleaning rota. In the morning things are still cold. What do you do first?"
     },
     "img": {
       "scene": "Beberapa siswa SMP duduk di bangku kelas sambil menatap ponsel, seorang siswi berjilbab menunjuk layar, jadwal piket tertempel di dinding.",
@@ -287,8 +287,8 @@
     "rumpun": "H",
     "bidang": null,
     "q": {
-      "id": "Sebuah video tentang sekolahmu ramai dibicarakan orang yang tidak mengenal sekolahmu. Apa yang paling ingin kamu lakukan?",
-      "en": "A video about your school is widely discussed by people who do not know it. What would you most like to do?"
+      "id": "Video sekolahmu mendadak ramai, dan komentarnya datang dari orang yang tidak kamu kenal. Sepulang sekolah, apa yang kamu kerjakan?",
+      "en": "A video of your school suddenly goes viral, with comments from people you do not know. What do you do after school?"
     },
     "img": {
       "scene": "Sekelompok siswa SMA berseragam putih-abu berkumpul di koridor sekolah, menatap ponsel yang menampilkan video ramai komentar; seorang siswi berjilbab memegang buku catatan.",
@@ -568,8 +568,8 @@
     "rumpun": "H",
     "bidang": null,
     "q": {
-      "id": "Saat membereskan rumah nenek, kamu menemukan kotak berisi surat, foto, dan benda lama. Nenek mengizinkanmu melihatnya. Apa yang paling ingin kamu lakukan?",
-      "en": "Tidying your grandmother's house, you find a box of letters, photos and old things. She lets you look. What would you most like to do?"
+      "id": "Di bawah ranjang nenek ada kotak berisi surat, foto, dan benda lama. Nenek mengangguk, tanda kamu boleh membukanya. Kamu betah berlama-lama dengan apa?",
+      "en": "Under your grandmother's bed is a box of letters, photos and old things. She nods, so you may open it. What do you linger over?"
     },
     "img": {
       "scene": "Seorang remaja dan sepupunya yang berjilbab duduk di lantai rumah nenek, membuka kotak kayu berisi surat, foto hitam-putih, dan piring tua.",
@@ -852,8 +852,8 @@
     "rumpun": "H",
     "bidang": null,
     "q": {
-      "id": "Ada teman baru dari daerah lain yang masih canggung di kelasmu. Apa yang paling ingin kamu lakukan bersamanya?",
-      "en": "A new classmate from another region still feels awkward. What would you most like to do with them?"
+      "id": "Teman baru dari pulau lain makan sendirian di pojok kelas. Kamu membawa bekalmu ke mejanya. Obrolan atau ajakan apa yang kamu mulai?",
+      "en": "A new classmate from another island is eating alone in the corner. You take your lunch over. What do you talk about or suggest?"
     },
     "img": {
       "scene": "Di kelas, seorang siswa baru duduk agak canggung sementara dua teman, salah satunya siswi berjilbab, menghampirinya sambil tersenyum.",
@@ -1134,8 +1134,8 @@
     "rumpun": "H",
     "bidang": null,
     "q": {
-      "id": "Sekolahmu membuat aturan baru: HP dikumpulkan setiap pagi. Pendapat siswa berbeda-beda. Apa yang paling ingin kamu lakukan?",
-      "en": "Your school has a new rule: phones are collected every morning. Students have different opinions. What would you most like to do?"
+      "id": "Mulai Senin, HP dikumpulkan setiap pagi. Kantin langsung ramai membahasnya. Apa yang membuatmu ikut bersuara atau bergerak?",
+      "en": "From Monday, phones are collected every morning. The canteen is buzzing about it. What makes you speak up or act?"
     },
     "img": {
       "scene": "Di depan kelas, sebuah kotak berisi ponsel siswa diletakkan di meja guru; beberapa siswa SMA, termasuk siswi berjilbab, berdiskusi dengan wajah serius.",
@@ -1419,8 +1419,8 @@
     "rumpun": "H",
     "bidang": null,
     "q": {
-      "id": "Perpustakaan sekolahmu sepi, dan siswa diajak membuatnya ramai lagi. Cara mana yang paling ingin kamu coba?",
-      "en": "Your school library is quiet and students are asked to bring it back to life. Which way would you most like to try?"
+      "id": "Penjaga perpustakaan berkata, \"Seminggu ini cuma dua orang yang datang.\" Kamu merasa sayang. Minggu depan kamu mencoba apa?",
+      "en": "\"Only two people came this week,\" says the librarian. It seems a waste. What do you try next week?"
     },
     "img": {
       "scene": "Perpustakaan sekolah yang sederhana dengan rak kayu; beberapa siswa SMP, termasuk siswi berjilbab, menata buku, menempel poster, dan mengobrol di meja baca.",
@@ -1702,8 +1702,8 @@
     "rumpun": "H",
     "bidang": "H1",
     "q": {
-      "id": "Sekolahmu sedang memilih ketua OSIS dan pada saat yang sama kedatangan pelajar dari negara tetangga. Tugas mana yang paling ingin kamu ambil?",
-      "en": "Your student council is electing a new leader and is also hosting visiting students from a neighbouring country. Which task would you take?"
+      "id": "Hari pemilihan ketua OSIS bertepatan dengan kedatangan pelajar dari negara tetangga. Aula penuh sesak. Kamu ada di bagian mana?",
+      "en": "The student council election falls on the day students from a neighbouring country arrive. The hall is packed. Where are you?"
     },
     "img": {
       "scene": "Aula sekolah dengan papan calon ketua OSIS di satu sisi dan rombongan pelajar tamu dari luar negeri di sisi lain; siswa Indonesia, termasuk siswi berjilbab, menyambut mereka.",
@@ -1985,8 +1985,8 @@
     "rumpun": "H",
     "bidang": "H1",
     "q": {
-      "id": "Jalan di depan sekolahmu rusak dan sering membuat siswa jatuh. Warga dan sekolah ingin jalan itu diperbaiki. Apa yang paling ingin kamu lakukan?",
-      "en": "The road in front of your school is damaged and students often fall. Residents and the school want it fixed soon. What would you like to do to get the road fixed?"
+      "id": "Pagi ini ada lagi siswa yang jatuh di jalan rusak depan sekolah. Kamu memutuskan untuk tidak diam. Apa langkahmu?",
+      "en": "This morning another student fell on the broken road by the school. You decide not to stay quiet. What is your step?"
     },
     "img": {
       "scene": "Jalan berlubang di depan gerbang sekolah; beberapa siswa SMP, termasuk siswi berjilbab, memotret lubang dan berbicara dengan seorang warga.",
@@ -2269,8 +2269,8 @@
     "rumpun": "H",
     "bidang": "H2",
     "q": {
-      "id": "Temanmu menjual barang bekas kepada teman sekelas, tetapi pembelinya merasa barang itu tidak sesuai. Wali kelas mengajak kalian membahasnya. Apa yang paling ingin kamu lakukan?",
-      "en": "A friend sold a used item to a classmate, who feels it was not as described. Your teacher invites everyone to talk. What would you most like to do?"
+      "id": "\"Barangnya tidak seperti di foto!\" Dua temanmu sama-sama merasa benar, dan wali kelas mengajak semua duduk. Kamu melakukan apa?",
+      "en": "\"It does not look like the photo!\" Two friends each think they are right, and your teacher sits everyone down. What do you do?"
     },
     "img": {
       "scene": "Dua siswa SMA saling menunjukkan layar ponsel di bangku taman sekolah, sementara seorang siswi berjilbab dan seorang siswa lain ikut menyimak.",
@@ -2551,8 +2551,8 @@
     "rumpun": "H",
     "bidang": "H2",
     "q": {
-      "id": "Keluarga besarmu membahas pembagian rumah peninggalan kakek bersama orang yang paham hukum. Kamu boleh ikut mendengarkan. Apa yang paling menarik perhatianmu?",
-      "en": "Your extended family discusses your grandfather's house with someone who knows the law. You may listen in. What interests you most?"
+      "id": "Keluarga besarmu berkumpul membahas rumah peninggalan kakek. Pembicaraannya panjang, tetapi kamu tetap duduk menyimak. Bagian mana yang membuatmu bertahan?",
+      "en": "Your family gathers to discuss your grandfather's house. The talk is long, but you stay and listen. Which part keeps you there?"
     },
     "img": {
       "scene": "Ruang tamu rumah keluarga; beberapa orang dewasa duduk melingkar membahas map berisi surat, sementara seorang remaja dan sepupunya yang berjilbab menyimak dari dekat.",
@@ -2836,8 +2836,8 @@
     "rumpun": "H",
     "bidang": "H3",
     "q": {
-      "id": "Temanmu yang biasanya ceria sekarang lebih sering diam. Kamu ingin peduli tanpa memaksanya bercerita. Apa yang paling ingin kamu lakukan?",
-      "en": "A cheerful friend has become quieter. You want to care without forcing them to talk. What would you most like to do?"
+      "id": "Sudah seminggu bangku di sebelahmu lebih hening. Temanmu masih datang, tetapi jarang bicara. Apa yang kamu lakukan?",
+      "en": "The seat next to you has been quieter for a week. Your friend still comes but rarely talks. What do you do?"
     },
     "img": {
       "scene": "Seorang remaja duduk sendirian di bangku pojok kelas saat istirahat, sementara dua teman, salah satunya siswi berjilbab, memperhatikannya dari pintu.",
@@ -3118,8 +3118,8 @@
     "rumpun": "H",
     "bidang": "H3",
     "q": {
-      "id": "Kampungmu bersiap mengadakan kerja bakti dan lomba 17 Agustus, tetapi beberapa warga jarang ikut. Apa yang paling ingin kamu lakukan?",
-      "en": "Your neighbourhood is getting ready for a clean-up day and Independence Day games, but some residents rarely take part. What would you like to do before the day comes?"
+      "id": "Kerja bakti menjelang 17 Agustus hanya didatangi orang yang itu-itu saja. Sambil menyapu, kamu terpikir untuk apa?",
+      "en": "Only the usual few turn up for the clean-up before Independence Day. As you sweep, what do you think of doing?"
     },
     "img": {
       "scene": "Jalan kampung dihiasi bendera merah putih; remaja, termasuk siswi berjilbab, membawa sapu dan karung lomba sambil mengobrol dengan warga di teras rumah.",
@@ -3401,8 +3401,8 @@
     "rumpun": "H",
     "bidang": "H4",
     "q": {
-      "id": "Sekolahmu mengadakan pentas seni dan mengundang warga sekitar. Tugas mana yang paling ingin kamu ambil?",
-      "en": "Your school is holding a big arts show and inviting the local community. Which job would you take on?"
+      "id": "Undangan pentas seni sudah dicetak, tetapi warga sekitar belum ada yang tahu. Panitia menatapmu. Kamu bilang, \"Biar aku yang...\"",
+      "en": "The show invitations are printed, but nobody nearby has heard of it. The committee looks at you. You say, \"Let me...\""
     },
     "img": {
       "scene": "Halaman sekolah yang sedang disiapkan untuk pentas seni; siswa SMA, termasuk siswi berjilbab, menempel poster, memegang map, dan menyusun kursi.",
@@ -3685,8 +3685,8 @@
     "rumpun": "H",
     "bidang": "H4",
     "q": {
-      "id": "Angkatanmu membuat kenangan sebelum lulus: buku tahunan, media sosial angkatan, dan acara perpisahan. Bagian mana yang paling ingin kamu kerjakan?",
-      "en": "Your year group is making a farewell project before graduating: a yearbook, a social media account for the year and a farewell event. Which would you like to work on?"
+      "id": "Dua puluh tahun lagi, teman seangkatanmu membuka kotak kenangan. Kamu ingin mereka ingat, dulu kamu sibuk dengan apa?",
+      "en": "In twenty years your classmates open the box of memories. What do you want them to remember you were busy with?"
     },
     "img": {
       "scene": "Ruang kelas penuh foto tercetak, laptop, dan draf buku tahunan; siswa SMA, termasuk siswi berjilbab, berbagi tugas sambil tertawa.",
@@ -3971,8 +3971,8 @@
     "rumpun": "H",
     "bidang": "H5",
     "q": {
-      "id": "Saat liburan, kamu mengunjungi kota tua dengan museum, rumah ibadah kuno, dan toko buku bekas. Apa yang paling ingin kamu lakukan?",
-      "en": "On holiday you visit an old town with a museum, old houses of worship and a second-hand bookshop. What would you most like to do there?"
+      "id": "Kamu terpisah dari rombongan di kota tua, dan masih ada dua jam sebelum bus berangkat. Dua jam itu kamu pakai untuk apa?",
+      "en": "You drift from your group in the old town with two hours until the bus leaves. How do you use those two hours?"
     },
     "img": {
       "scene": "Jalan kota tua di Indonesia dengan museum, toko buku bekas, dan beberapa rumah ibadah berbeda; remaja, termasuk siswi berjilbab, berjalan sambil melihat-lihat.",
@@ -4253,8 +4253,8 @@
     "rumpun": "H",
     "bidang": "H5",
     "q": {
-      "id": "Kelasmu membuat pameran kecil bertema \"Dari Mana Kita Berasal\". Bagian mana yang paling ingin kamu siapkan?",
-      "en": "Your class is putting on a small exhibition called \"Where We Come From\". What would you like to prepare for it?"
+      "id": "Pameran \"Dari Mana Kita Berasal\" dibuka besok. Satu meja masih kosong, dan itu mejamu. Kamu menyiapkan isinya dengan cara apa?",
+      "en": "The \"Where We Come From\" exhibition opens tomorrow. One table is still empty, and it is yours. How do you prepare what goes on it?"
     },
     "img": {
       "scene": "Ruang kelas yang disulap jadi pameran kecil dengan meja berisi benda lama, kertas cerita, dan foto keluarga; siswa SMP, termasuk siswi berjilbab, menata pajangan.",

@@ -5,8 +5,8 @@
     "rumpun": "S",
     "bidang": null,
     "q": {
-      "id": "Kelasmu berkemah tiga hari di dekat kaki gunung. Setiap kelompok membawa pulang satu cerita hasil pengamatan. Kelompokmu mau mencari tahu tentang apa?",
-      "en": "Your class camps for three days near a mountain. Each group brings home one thing it has observed. What would your group like to look into?"
+      "id": "Api unggun tinggal bara. Kakak pembina meminta tiap kelompok menyebut satu hal yang akan diamati besok. Kelompokmu menunggu usulmu. Kamu bilang apa?",
+      "en": "The campfire is down to embers. Each group must name one thing to observe tomorrow. Your group waits for your idea. What do you say?"
     },
     "img": {
       "scene": "Remaja berkemah di bumi perkemahan dekat kaki gunung, tenda, api unggun, langit sore berawan.",
@@ -291,8 +291,8 @@
     "rumpun": "S",
     "bidang": null,
     "q": {
-      "id": "Kelasmu mendapat proyek sebulan tentang sungai di dekat sekolah. Kelompokmu boleh memilih satu bagian. Kamu ingin mengusulkan kegiatan yang mana?",
-      "en": "Your class has a month-long project about the river near school. Your group can pick one part. Which activity would you suggest?"
+      "id": "Warga bilang sungai dekat sekolahmu dulu bisa dipakai berenang. Kelasmu punya waktu sebulan untuk mengenalnya lagi. Kamu mulai dari mana?",
+      "en": "People say you could once swim in the river near your school. Your class has a month to get to know it again. Where do you begin?"
     },
     "img": {
       "scene": "Remaja di tepi sungai kecil dekat sekolah, membawa buku catatan, ember, dan botol air.",
@@ -583,8 +583,8 @@
     "rumpun": "S",
     "bidang": null,
     "q": {
-      "id": "Sekolahmu mengadakan pameran sains dan kamu boleh menjaga satu meja percobaan. Meja mana yang paling ingin kamu jaga?",
-      "en": "Your school is holding a science fair and you may look after one table. Which one would you most like?"
+      "id": "Pengunjung pameran sains baru datang, dan satu meja percobaan belum ada penjaganya. Kamu berharap itu meja yang mana?",
+      "en": "Visitors are arriving at the science fair and one table still has nobody at it. Which table do you hope it is?"
     },
     "img": {
       "scene": "Pameran sains di aula sekolah, beberapa meja percobaan, remaja menjelaskan kepada pengunjung.",
@@ -867,8 +867,8 @@
     "rumpun": "S",
     "bidang": null,
     "q": {
-      "id": "Kelasmu berwisata sehari ke pantai. Sambil menunggu makan siang, kalian boleh melihat-lihat sekitar pantai. Apa yang paling membuatmu penasaran?",
-      "en": "Your class spends a day at the beach. While waiting for lunch, you can look around. What makes you most curious?"
+      "id": "Teman-temanmu tertidur di tikar pantai setelah makan. Kamu berjalan sendiri menyusuri pasir. Apa yang membuatmu berhenti dan memperhatikan?",
+      "en": "Your friends doze on the beach mat after lunch. You walk along the sand alone. What makes you stop and look?"
     },
     "img": {
       "scene": "Remaja di pantai berpasir dengan batu karang, tebing, dan pengunjung lain.",
@@ -1150,8 +1150,8 @@
     "rumpun": "S",
     "bidang": null,
     "q": {
-      "id": "Sekolahmu ikut lomba sekolah hijau. Setiap siswa mengerjakan satu proyek kecil selama sebulan. Proyek mana yang paling ingin kamu kerjakan?",
-      "en": "Your school has entered a green school contest, and each student leads one small project for a month. Which project would you most like to lead?"
+      "id": "Sebulan dari sekarang, tiap siswa menunjukkan satu hal yang berubah di sekolah berkat tangannya. Kamu ingin menunjukkan apa?",
+      "en": "A month from now, each student shows one thing at school that changed because of them. What would you like to show?"
     },
     "img": {
       "scene": "Halaman sekolah dengan kebun kecil, tempat kompos, penampung air hujan, dan meja bazar.",
@@ -1437,8 +1437,8 @@
     "rumpun": "S",
     "bidang": null,
     "q": {
-      "id": "Malam ini ada gerhana bulan dan kelasmu menontonnya bersama di lapangan sekolah. Sambil menunggu, apa yang paling ingin kamu lakukan?",
-      "en": "There is a lunar eclipse tonight and your class watches it on the school field. While waiting, what would you most like to do?"
+      "id": "Lampu lapangan dimatikan. Sebentar lagi bulan memerah, dan semua orang menunggu gerhana. Kamu mengisi waktu menunggu itu dengan apa?",
+      "en": "The field lights go off. Soon the moon will turn red and everyone is waiting for the eclipse. How do you spend the wait?"
     },
     "img": {
       "scene": "Remaja berkumpul di lapangan pada malam hari menatap bulan yang memerah, beberapa memegang HP dan senter.",
@@ -1720,8 +1720,8 @@
     "rumpun": "S",
     "bidang": "S1",
     "q": {
-      "id": "Kelasmu membuka stan jajanan di bazar sekolah. Ada banyak hal yang perlu dihitung. Hitungan mana yang paling ingin kamu kerjakan?",
-      "en": "Your class runs a snack stall at the school fair. There is plenty to work out. Which calculation would you most like to do?"
+      "id": "Stan jajanan kelasmu penuh angka: harga, kotak, nomor undian, antrean. Temanmu pusing melihatnya, kamu justru betah. Kamu sedang mengerjakan apa?",
+      "en": "Your class snack stall is full of numbers: prices, boxes, raffle tickets, queues. They make your friend dizzy, but you are enjoying it. What are you working on?"
     },
     "img": {
       "scene": "Stan jajanan kelas di bazar sekolah, meja penuh kue dan minuman, remaja mencatat di buku.",
@@ -2008,8 +2008,8 @@
     "rumpun": "S",
     "bidang": "S1",
     "q": {
-      "id": "Sekolahmu mengadakan lomba 17 Agustus antarkelas dan kamu membantu panitia. Hitungan mana yang paling ingin kamu kerjakan?",
-      "en": "Your school holds Independence Day games between classes and you help the committee. Which would you most like to work out?"
+      "id": "Papan lomba 17 Agustus masih kosong dan panitia berdebat. Kamu mengambil pensil dan mulai mencoret-coret. Kamu sedang menghitung apa?",
+      "en": "The Independence Day contest board is blank and the committee is arguing. You take a pencil and start scribbling. What are you working out?"
     },
     "img": {
       "scene": "Lapangan sekolah saat lomba tujuh belasan, bendera merah putih, panitia remaja di meja dengan papan skor.",
@@ -2295,8 +2295,8 @@
     "rumpun": "S",
     "bidang": "S2",
     "q": {
-      "id": "Seharian kamu membantu memasak di dapur. Jendelanya menghadap ke halaman dan langit. Hal mana yang paling ingin kamu cari tahu?",
-      "en": "You spend the day helping cook. The kitchen window looks out on the yard and the sky. What would you most like to find out?"
+      "id": "Kamu menunggu masakan matang sambil memandangi dapur dan jendela. Pertanyaan apa yang muncul di kepalamu?",
+      "en": "You wait for the food to cook, looking around the kitchen and out of the window. What question pops up?"
     },
     "img": {
       "scene": "Dapur rumah sederhana dengan kompor, panci, bumbu, dan jendela yang terkena sinar matahari pagi.",
@@ -2577,8 +2577,8 @@
     "rumpun": "S",
     "bidang": "S2",
     "q": {
-      "id": "Listrik di lingkunganmu padam semalaman. Kamu dan teman duduk di teras dengan lilin dan senter. Hal mana yang paling membuatmu penasaran?",
-      "en": "The power in your area is out all night. You and friends sit on the porch with candles and torches. What makes you most curious?"
+      "id": "Listrik padam, HP hampir habis baterai, dan malam terasa lebih gelap dari biasanya. Apa yang kamu perhatikan lama-lama?",
+      "en": "The power is out, your phone is nearly flat and the night is darker than usual. What do you look at for a long time?"
     },
     "img": {
       "scene": "Teras rumah pada malam hari saat listrik padam, remaja duduk dengan lilin dan senter, langit berbintang.",
@@ -2865,8 +2865,8 @@
     "rumpun": "S",
     "bidang": "S3",
     "q": {
-      "id": "Kelasmu mengurus kebun sekolah selama sebulan untuk tugas IPA. Kamu boleh memilih satu kegiatan. Kegiatan mana yang paling ingin kamu kerjakan?",
-      "en": "Your class is looking after the school garden for a month as a science task. You may choose one activity. Which would you most like to do?"
+      "id": "Sebulan mengurus kebun sekolah, kamu selalu mampir ke satu titik sebelum bel masuk. Kamu ke sana untuk apa?",
+      "en": "During a month of tending the school garden, you always stop at one spot before the bell. What do you go there for?"
     },
     "img": {
       "scene": "Kebun sekolah dengan bedengan sayur, pot tanaman, botol bekas, dan remaja yang sedang mengamati.",
@@ -3151,8 +3151,8 @@
     "rumpun": "S",
     "bidang": "S3",
     "q": {
-      "id": "Keluargamu membuat tempe dan tapai untuk acara kampung. Kamu ikut membantu dari awal sampai jadi. Apa yang paling ingin kamu perhatikan atau coba?",
-      "en": "Your family is making tempeh and fermented cassava for a neighbourhood event. You help from start to finish. What would you most like to watch or try?"
+      "id": "Dapur rumahmu berbau ragi. Tempe dan tapai untuk acara kampung sedang disiapkan. Saat orang lain mengobrol, kamu asyik dengan apa?",
+      "en": "Your kitchen smells of yeast. Tempeh and tapai, a sweet fermented cassava, are being made for a village event. While others chat, what absorbs you?"
     },
     "img": {
       "scene": "Dapur rumah dengan kedelai rebus, daun pembungkus, singkong, dan wadah tapai; remaja membantu keluarga.",
@@ -3439,8 +3439,8 @@
     "rumpun": "S",
     "bidang": "S4",
     "q": {
-      "id": "Kelasmu berwisata melewati gunung berapi, pemandian air panas, desa di lereng, lalu berakhir di pantai. Apa yang paling ingin kamu cari tahu di perjalanan itu?",
-      "en": "Your class trip passes a volcano, hot springs and a hillside village, then ends at the beach. What would you most like to find out along the way?"
+      "id": "Dari jendela bus, pemandangan berganti dari gunung, desa, sampai pantai. Di perhentian mana pun, kamu selalu paling akhir naik karena apa?",
+      "en": "From the bus window the view changes from mountain to village to beach. At every stop you are last back on board. Why?"
     },
     "img": {
       "scene": "Rombongan remaja di jalur pegunungan dekat pemandian air panas, dengan pemandangan laut di kejauhan.",
@@ -3723,8 +3723,8 @@
     "rumpun": "S",
     "bidang": "S4",
     "q": {
-      "id": "Kelasmu mengisi mading bertema \"Alam di Sekitar Kita\". Setiap siswa memilih satu topik untuk diselidiki. Topik mana yang paling ingin kamu pilih?",
-      "en": "Your class is filling the wall magazine with the theme \"Nature Around Us\". Each student picks one topic to investigate. Which topic would you most like?"
+      "id": "Mading \"Alam di Sekitar Kita\" menyisakan satu kotak kosong. Semalaman kamu mencari bahan untuk mengisinya. Tentang apa?",
+      "en": "The \"Nature Around Us\" board has one empty square left. You spend the evening finding material for it. What about?"
     },
     "img": {
       "scene": "Remaja menempelkan gambar dan peta di mading sekolah bertema alam sekitar.",

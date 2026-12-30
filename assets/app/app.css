@@ -3573,3 +3573,53 @@ html.dh-loop::view-transition-new(root), html[data-motion="off"]::view-transitio
 /* v155: long words in a card title break between syllables instead of running past a narrow card */
 .tcard__pick.is-tight { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
 @media (max-width: 400px) { .tcard__pick { font-size: 14px; } }
+
+/* the review page at the end of the test: every answer in three folds, then the box for the team's copy */
+.rev { display: grid; gap: 18px; max-width: 860px; margin-inline: auto; }
+.rev__head { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; }
+.rev__head > svg, .rev__head > img { width: 92px; height: auto; }
+.rev__head h1 { margin: 4px 0 8px; outline: 0; }
+.rev__head p:last-child { margin: 0; max-width: 58ch; }
+.rev__part { border: var(--bw) solid var(--p-ink); border-radius: var(--r-card); background: var(--paper); box-shadow: var(--pop); overflow: hidden; }
+.rev__part summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 16px 20px; min-height: 56px; cursor: pointer; }
+.rev__part summary small { margin-left: auto; color: var(--muted); font-size: 14px; }
+.rev__n { font-weight: 700; font-size: 14px; color: var(--muted); }
+.rev__part ol { list-style: none; margin: 0; padding: 0; }
+.rev__row { display: grid; grid-template-columns: 96px 1fr auto; gap: 14px; align-items: center; padding: 12px 20px; border-top: 1px solid var(--line); }
+.rev__row img { width: 96px; height: 54px; object-fit: cover; border-radius: 10px; border: 2px solid var(--p-ink); }
+.rev__q { margin: 0 0 6px; font-size: 14.5px; line-height: 1.4; color: var(--muted); }
+.rev__a { margin: 0; display: flex; gap: 8px; align-items: center; font-weight: 700; line-height: 1.3; }
+.rev__ic { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--tc); color: var(--ti); }
+.rev__ic .ic, .rev__ic svg { width: 18px; height: 18px; }
+.rev__row .btn { min-height: 44px; }
+.rev__send { border: 2px dashed var(--p-ink); border-radius: var(--r-card); padding: 16px 20px; background: var(--c-sky-l); }
+.rev__send label { display: grid; grid-template-columns: 28px 1fr; gap: 12px; cursor: pointer; line-height: 1.5; }
+.rev__send input { width: 26px; height: 26px; margin: 2px 0 0; accent-color: var(--p-ink); }
+.rev__send label b { display: block; }
+.rev__send p { margin: 10px 0 0 40px; font-size: 14.5px; }
+@media (max-width: 639px) {
+  .rev__head { grid-template-columns: 1fr; } .rev__head > svg, .rev__head > img { width: 68px; }
+  .rev__part summary { padding: 14px 16px; }
+  .rev__row { grid-template-columns: 72px 1fr; padding: 12px 16px; align-items: start; }
+  .rev__row img { width: 72px; height: 40px; }
+  .rev__row .btn { grid-column: 2; justify-self: start; }
+  .rev__send p { margin-left: 0; }
+  .rev__btns .btn { width: 100%; justify-content: center; }
+}
+
+/* realistic and idealistic majors (report, card 4) */
+.jk { margin-top: 36px; display: grid; gap: 14px; } .jk p { margin: 0; } .jk__intro { max-width: 62ch; font-size: 17px; line-height: 1.55; }
+.jk__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.jk__col { border: 2px solid var(--p-ink); border-radius: 18px; padding: 20px; background: var(--paper); }
+.jk__col > h4 { margin: 0; font: 800 clamp(26px, 1vw + 18px, 34px)/1.1 var(--font-display); letter-spacing: -.02em; }
+.jk__tag { display: inline-block; margin: 8px 0 0 !important; padding: 5px 12px; border-radius: 999px; font-weight: 700; font-size: 15px; background: var(--c-leaf-l); } .jk__col--i .jk__tag { background: var(--c-sky-l); }
+.jk__list { list-style: none; margin: 14px 0 0; padding: 0; } .jk__it { padding: 16px 0; border-top: 1px solid var(--line); } .jk__it:last-child { padding-bottom: 0; }
+.jk__it h5 { margin: 0; font: 800 20px/1.2 var(--font-display); overflow-wrap: break-word; }
+.jk__it dl { margin: 10px 0 0; display: grid; gap: 2px; } .jk__it dt { font-weight: 700; font-size: 15px; margin-top: 8px; } .jk__it dd { margin: 0; font-size: 16px; line-height: 1.5; }
+.jk__few { margin-top: 14px !important; } .jk__how summary { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; } .jk__how p + p { margin-top: 8px; }
+@media (max-width: 759px) { .jk__cols { grid-template-columns: 1fr; } .jk__col { padding: 18px 16px; } }
+/* review page: a small arrow says the stage can be opened */
+.rev__part > summary { position: relative; padding-right: 48px !important; }
+.rev__part > summary::after { content: ""; position: absolute; right: 22px; top: 50%; width: 10px; height: 10px; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: translateY(-70%) rotate(45deg); }
+.rev__part[open] > summary::after { transform: translateY(-25%) rotate(225deg); }
+.jk { scroll-margin-top: 150px; }

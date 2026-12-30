@@ -5,8 +5,8 @@
     "rumpun": "T",
     "bidang": null,
     "q": {
-      "id": "Sekolahmu ikut lomba \"Sekolah Hemat dan Nyaman\". Kelasmu boleh memilih satu tugas untuk dikerjakan bersama. Ide mana yang paling ingin kamu kerjakan?",
-      "en": "Your school joins a \"Thrifty and Comfortable School\" contest. Your class may pick one task to work on together. Which idea would you most like to work on?"
+      "id": "Tagihan listrik dan air sekolah naik, dan kelasmu diminta mencari akal. Di kertas usul, kamu menulis apa?",
+      "en": "The school's electricity and water bills are up and your class must find a way. What do you write on the suggestion slip?"
     },
     "img": {
       "scene": "Siswa-siswi SMP berseragam putih-biru berkumpul di depan kelas, membagi tugas lomba sekolah hemat dan nyaman.",
@@ -289,8 +289,8 @@
     "rumpun": "T",
     "bidang": null,
     "q": {
-      "id": "OSIS menyiapkan pentas seni di lapangan sekolah. Kamu ikut dalam tim persiapan. Bagian mana yang paling ingin kamu urus?",
-      "en": "The student council is preparing an arts show on the school field. You join the preparation team. Which part would you most like to handle?"
+      "id": "Panggung pentas seni belum berdiri, padahal langit sudah mendung. Setiap orang memegang satu urusan. Kamu memegang yang mana?",
+      "en": "The stage for the school show is not up yet and the sky is turning grey. Everyone takes one job. Which is yours?"
     },
     "img": {
       "scene": "Lapangan sekolah sore hari: siswa SMA memasang panggung kayu, lampu, dan dekorasi untuk pentas seni.",
@@ -569,8 +569,8 @@
     "rumpun": "T",
     "bidang": null,
     "q": {
-      "id": "Kampungmu mengadakan kerja bakti hari Minggu dan anak muda diajak membantu. Bagian mana yang paling ingin kamu bantu?",
-      "en": "Your neighbourhood holds a clean-up on Sunday and young people are asked to help. Which part would you most like to help with?"
+      "id": "Minggu pagi, suara sapu lidi dan cangkul sudah terdengar. Pak RT menunjuk beberapa hal yang belum beres di kampung. Kamu mendekati yang mana?",
+      "en": "On Sunday morning you hear brooms and hoes. The neighbourhood head points out what still needs doing. Which one do you walk over to?"
     },
     "img": {
       "scene": "Pagi hari di gang kampung: warga dan remaja bergotong royong membersihkan selokan, memperbaiki lampu, dan menanam pohon.",
@@ -853,8 +853,8 @@
     "rumpun": "T",
     "bidang": null,
     "q": {
-      "id": "Saat libur sekolah, kamu menginap seminggu di rumah nenek. Hal mana yang paling ingin kamu cari tahu atau coba di sana?",
-      "en": "On school holiday you stay a week at your grandmother's. What would you most like to explore or try there?"
+      "id": "Hari ketiga di rumah nenek, kamu mulai memperhatikan hal-hal kecil di sana. Yang mana yang akhirnya kamu utak-atik atau telusuri?",
+      "en": "On your third day at your grandmother's, you start noticing small things. Which one do you end up tinkering with or looking into?"
     },
     "img": {
       "scene": "Rumah nenek yang sederhana: remaja duduk di teras, ada radio tua, sumur, tabung gas, dan pagar besi.",
@@ -1133,8 +1133,8 @@
     "rumpun": "T",
     "bidang": null,
     "q": {
-      "id": "Kantin sekolahmu akan ditata ulang dan siswa boleh mengusulkan ide. Ide mana yang paling ingin kamu ajukan?",
-      "en": "Your school canteen will be rearranged and students can suggest ideas. Which idea would you most like to put forward?"
+      "id": "Bel istirahat berbunyi dan kantin langsung sesak. Kamu mengantre sambil berpikir, \"Harusnya bisa lebih enak.\" Apa yang terlintas di kepalamu?",
+      "en": "The break bell rings and the canteen fills at once. You queue and think, \"This could be better.\" What comes to mind?"
     },
     "img": {
       "scene": "Kantin sekolah yang ramai saat istirahat; siswa mencatat ide di buku sambil mengamati antrean dan meja.",
@@ -1413,8 +1413,8 @@
     "rumpun": "T",
     "bidang": null,
     "q": {
-      "id": "Ada pameran sains di sekolahmu dengan banyak stan yang boleh dicoba. Stan mana yang paling ingin kamu datangi lebih dulu?",
-      "en": "There is a science fair at your school with many stands to try. Which one would you visit first?"
+      "id": "Pameran sains tutup setengah jam lagi, dan kamu baru sempat masuk. Kamu berlari ke stan mana?",
+      "en": "The science fair closes in half an hour and you have only just got in. Which stall do you run to?"
     },
     "img": {
       "scene": "Aula sekolah penuh stan pameran sains: maket kota, perahu dan pesawat mini, tangan robot, batu-batuan, dan alat pengolah sampah.",
@@ -1693,8 +1693,8 @@
     "rumpun": "T",
     "bidang": "T1",
     "q": {
-      "id": "Warung makan tetanggamu ingin menerima pesanan lewat HP dan meminta bantuanmu. Bagian mana yang paling ingin kamu kerjakan?",
-      "en": "Your neighbour's food stall wants to take phone orders and asks you to help. Which part would you most like to do?"
+      "id": "\"Pesanannya dobel lagi!\" seru pemilik warung sambil menunjukkan HP yang penuh pesan. Kamu menarik kursi dan mulai membenahi apa?",
+      "en": "\"Double orders again!\" cries the stall owner, showing a phone full of messages. You pull up a chair and start fixing what?"
     },
     "img": {
       "scene": "Warung makan sederhana di pinggir jalan; seorang remaja duduk dengan HP dan laptop pinjaman di samping pemilik warung.",
@@ -1980,8 +1980,8 @@
     "rumpun": "T",
     "bidang": "T1",
     "q": {
-      "id": "Kelasmu membuat proyek \"Kelas Pintar\" untuk pameran akhir tahun. Setiap siswa memilih satu bagian. Mana yang paling ingin kamu kerjakan?",
-      "en": "Your class is making a \"Smart Classroom\" project for the end-of-year exhibition. Everyone picks one part. Which one would you like to work on?"
+      "id": "Pameran akhir tahun tinggal dua minggu, dan \"Kelas Pintar\" kalian baru berupa gambar di papan. Kamu mewujudkan bagian mana?",
+      "en": "The year-end fair is two weeks away and your \"Smart Classroom\" is only a drawing on the board. Which part do you make real?"
     },
     "img": {
       "scene": "Ruang kelas yang sedang disulap jadi \"kelas pintar\": laptop, sensor kecil, kipas, dan layar proyektor.",
@@ -2267,8 +2267,8 @@
     "rumpun": "T",
     "bidang": "T2",
     "q": {
-      "id": "Sekolahmu akan membangun gedung kelas baru di lahan dekat sungai, dan siswa boleh memberi masukan. Hal mana yang paling ingin kamu bahas?",
-      "en": "Your school will build new classrooms near a river and students may give input. Which would you most like to discuss?"
+      "id": "Patok gedung baru sudah tertancap di dekat sungai. Pelaksana proyeknya mendatangi kelasmu dan bertanya, \"Ada yang mengganjal?\" Kamu bertanya soal apa?",
+      "en": "The stakes for the new building stand near the river. The site manager visits your class and asks, \"Anything worrying you?\" What do you raise?"
     },
     "img": {
       "scene": "Lahan kosong di samping sekolah dekat sungai kecil; siswa dan guru melihat patok batas dan gambar rencana gedung.",
@@ -2549,8 +2549,8 @@
     "rumpun": "T",
     "bidang": "T2",
     "q": {
-      "id": "Daerahmu mengadakan lomba ide \"Kampung Nyaman 10 Tahun Lagi\", dan kamu ikut bersama teman. Ide mana yang paling ingin kamu ajukan?",
-      "en": "Your village or ward runs an ideas contest called \"A Comfortable Neighbourhood in 10 Years\". You join with friends. Which idea would you put forward?"
+      "id": "Bayangkan kampungmu sepuluh tahun lagi, dan orang bilang, \"Untung dulu ada yang memikirkan ini.\" Kamu ingin itu soal apa?",
+      "en": "Picture your village in ten years, with people saying, \"Lucky someone thought of this.\" What do you want it to be?"
     },
     "img": {
       "scene": "Balai desa dengan papan ide; remaja menempelkan gambar jembatan, sawah, taman, dan peta kampung.",
@@ -2831,8 +2831,8 @@
     "rumpun": "T",
     "bidang": "T3",
     "q": {
-      "id": "Kelasmu ikut lomba membuat alat bantu untuk sekolah. Setiap siswa memilih satu ide. Ide mana yang paling ingin kamu kerjakan?",
-      "en": "Your class enters a contest to build aids for the school. Each student picks one idea. Which would you most like to work on?"
+      "id": "Di pojok ruang keterampilan ada kardus, roda bekas, kabel, dan botol. Lomba alat bantu dimulai Senin. Kamu langsung terpikir apa?",
+      "en": "In the corner of the workshop lie cardboard, old wheels, cables and bottles. The contest starts on Monday. What do you think of at once?"
     },
     "img": {
       "scene": "Ruang keterampilan sekolah penuh kardus, kabel, roda bekas, botol plastik, dan pesawat kertas; siswa bekerja berkelompok.",
@@ -3120,8 +3120,8 @@
     "rumpun": "T",
     "bidang": "T3",
     "q": {
-      "id": "Kamu menonton video tentang pekerjaan di tempat-tempat yang sibuk setiap hari. Pekerjaan mana yang paling membuatmu penasaran?",
-      "en": "You watch a video about jobs in busy places. Which job makes you most curious?"
+      "id": "Tengah malam, saat kamu tidur, banyak orang masih bekerja supaya semuanya berjalan. Kalau boleh ikut satu orang semalam, kamu ingin melihat pekerjaan apa?",
+      "en": "At midnight, while you sleep, many people work to keep things going. If you could follow one for a night, which job would you like to see?"
     },
     "img": {
       "scene": "Seorang remaja menonton video di HP; layar menampilkan gardu listrik, gudang paket, bandara, kapal, dan rumah sakit.",
@@ -3405,8 +3405,8 @@
     "rumpun": "T",
     "bidang": "T4",
     "q": {
-      "id": "Kelasmu membuat proyek tentang asal benda dan energi yang dipakai sehari-hari. Bagian mana yang paling ingin kamu pelajari?",
-      "en": "Your class makes a project on where everyday things and energy come from. Which part would you most like to learn about?"
+      "id": "Kamu memegang botol sampo dan tiba-tiba berpikir, \"Benda ini awalnya apa, ya?\" Dari situ rasa penasaranmu berlanjut ke mana?",
+      "en": "You hold a shampoo bottle and suddenly think, \"What was this to begin with?\" Where does your curiosity go next?"
     },
     "img": {
       "scene": "Meja kelas berisi botol sampo, tapai singkong, rangka sepeda, bongkahan batu bara, botol bensin kosong, dan batu berlapis.",
@@ -3685,8 +3685,8 @@
     "rumpun": "T",
     "bidang": "T4",
     "q": {
-      "id": "Kamu ikut kemah sains tiga hari bersama peneliti yang membawa alatnya sendiri. Kegiatan mana yang paling ingin kamu coba?",
-      "en": "You join a three-day science camp with researchers who bring their own equipment. Which activity would you most like to try?"
+      "id": "Peneliti di kemah itu membuka kotak-kotak alatnya di atas terpal. \"Siapa mau ikut saya?\" Kamu mengikuti yang mengerjakan apa?",
+      "en": "The researchers at the camp open their tool cases on a tarp. \"Who will come with me?\" Which one do you follow?"
     },
     "img": {
       "scene": "Perkemahan sains di kaki bukit: tenda, tungku tanah liat, kelapa, kandang ternak di kejauhan, lereng tanah, dan bekas galian yang mulai hijau.",

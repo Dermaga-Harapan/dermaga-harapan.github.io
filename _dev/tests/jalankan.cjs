@@ -42,6 +42,10 @@ for (const [nama, f] of Object.entries(P.orang)) uji(nama, () => {
   pas(R.order.slice(0, 12), ['q01', 'B01', 'q02', 'B02', 'q03', 'B03', 'q04', 'B04', 'q05', 'B05', 'q10', 'B06']); pas([R.order[12], R.order[29]], ['C00', 'P00']);
   return 'rumpun ' + [r.funnel.chosen.p, r.funnel.chosen.s].filter(Boolean).join(' dan ');
 });
+uji('pilihan realistis dan idealis: ke-169 jurusan terdaftar, urut dari minat siswa', () => { const g = {}; new Function('window', 'with (window) {' + fs.readFileSync(path.join(__dirname, '../../assets/data/jalur-kerja.js'), 'utf8') + '}')(g); const J = g.DH_JALUR;
+  const semua = Object.values(J.groups).flatMap(x => x.m.split(' ')), kat = DHE.INDONESIAN_MAJORS_CATALOG.map(x => x.id); pas([semua.length, new Set(semua).size, kat.filter(i => !J.of[i]).length], [169, 169, 0]);
+  const c = [0, 0, 0, 0], d = [0, 0, 0, 0]; for (let i = 1; i <= 300; i++) { const r = J.pick(DH.compute(m.jalan(P.acak(i * 43), bio())).allIndonesianMajorMatches); c[r.realistis.length]++; d[r.idealis.length]++; [r.realistis, r.idealis].forEach(l => l.forEach((x, j) => { if (j && l[j - 1].matchScoreExact < x.matchScoreExact) throw new Error('urutan'); if (!J.of[x.majorId].awal || !J.of[x.majorId].siap) throw new Error(x.majorId); })); r.idealis.forEach(x => { if (!J.of[x.majorId].jembatan) throw new Error(x.majorId); }); }
+  return `jumlah 0-1-2-3 kartu, realistis ${c.join('/')}, idealis ${d.join('/')}`; });
 uji('300 siswa acak selalu mendapat tepat 30 soal tanpa pengulangan', () => { for (let i = 1; i <= 300; i++) { const o = m.jalan(P.acak(i * 31), bio()).order; if (o.length !== 30 || new Set(o).size !== 30) throw new Error('acak ' + i); } });
 
 console.log('\nHasil');

@@ -209,6 +209,26 @@
     if (!liveV2()) return next1(order, answers);
     return plan(order, answers).find(id => !order.includes(id)) || null;
   };
+  /* ---------- changing an answer from the review page ----------
+     The cards of C00 and P00 are built from the other answers, so a choice there is kept by what it says
+     (the rumpun, the major) and turned back into the right letter afterwards. */
+  DH.heldOf = r => ({ C00: r.answers.C00 ? confirmOrder(r.answers)[optIdx(r.answers.C00)] : null,
+    P00: r.answers.P00 && r.order.includes('P00') ? finalMajors(r.order, r.answers)[optIdx(r.answers.P00)] : null });
+  /* the route rebuilt from the answers there are: it stops at the first question that has none.
+     missing = how many new questions follow at most (0: the route is complete). */
+  DH.settle = (answers0, held) => {
+    const answers = { ...answers0 }, order = []; delete answers.P00;
+    if (held.C00 && STAGE1.every(id => answers[id])) answers.C00 = KEYS[confirmOrder(answers).indexOf(held.C00)];
+    for (;;) {
+      if (order.length >= 30) return { order, answers, missing: 0 };
+      const nx = plan(order, answers).find(id => !order.includes(id)); order.push(nx);
+      if (nx === 'P00' && held.P00) { const i = finalMajors(order, answers).indexOf(held.P00); if (i >= 0) answers.P00 = KEYS[i]; }
+      if (!answers[nx]) break;
+    }
+    const list = plan(order, answers), left = list.filter(id => id !== 'P00' && !answers[id]).length;
+    const mid = list.some(id => id[0] === 'M' && !answers[id]);
+    return { order, answers, missing: order[order.length - 1] === 'P00' ? 1 : left + (mid ? 9 : 0) + 1 };
+  };
   const enough1 = DH.enough; DH.enough = (order, answers) => liveV2() ? false : enough1(order, answers);
   let max1 = DH.MAX; Object.defineProperty(DH, 'MAX', { configurable: true, set: v => { max1 = v; },
     get: () => isV2(DH.run()) ? 30 : max1 }); /* 13 + 7 middle + 9 small + the tie-breaker */

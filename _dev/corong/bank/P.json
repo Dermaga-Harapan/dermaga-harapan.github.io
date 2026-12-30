@@ -5,8 +5,8 @@
     "rumpun": "P",
     "bidang": null,
     "q": {
-      "id": "Sekolahmu punya lahan kosong untuk proyek kelas selama satu semester. Tugas mana yang paling ingin kamu kerjakan?",
-      "en": "Your school has an empty plot for a class project this semester. Which task would you most like to do?"
+      "id": "Lahan di belakang kantin sudah lama hanya ditumbuhi rumput. Satu semester ini kelasmu boleh memakainya. Sore pertama di sana, kamu langsung mengerjakan apa?",
+      "en": "The plot behind the canteen has grown nothing but grass for years. Your class may use it this semester. On your first afternoon there, what do you start on?"
     },
     "img": {
       "scene": "Siswa SMP berseragam putih-biru berdiri di lahan kosong di belakang kantin sekolah sambil membawa cangkul kecil, polybag, dan ember.",
@@ -286,8 +286,8 @@
     "rumpun": "P",
     "bidang": null,
     "q": {
-      "id": "Desa nenekmu akan mengadakan bazar hasil panen dan kamu diajak menjadi panitia. Bagian mana yang paling ingin kamu urus?",
-      "en": "Your grandmother's village is holding a harvest fair and you are asked to join the committee. Which part would you most like to handle?"
+      "id": "Subuh sebelum bazar panen, desa nenekmu sudah sibuk. Panitia kekurangan orang di mana-mana. Kamu membantu yang mana dulu?",
+      "en": "Before dawn on harvest bazaar day, your grandmother's village is already busy. They are short of hands everywhere. Which do you help with first?"
     },
     "img": {
       "scene": "Lapangan desa penuh lapak sayur, ikan, dan jajanan; remaja panitia memakai kaus seragam dan tanda pengenal.",
@@ -567,8 +567,8 @@
     "rumpun": "P",
     "bidang": null,
     "q": {
-      "id": "Kantin sekolahmu ingin memakai bahan makanan dari petani dan peternak sekitar. Kamu ikut tim siswa yang membantu. Apa yang paling ingin kamu kerjakan?",
-      "en": "Your canteen wants to use food from nearby farmers. You join the student team that helps. What would you most like to do?"
+      "id": "Ibu kantin ingin membeli bahan langsung dari petani dekat sekolah, tetapi bingung memulainya. Kamu menawarkan diri untuk apa?",
+      "en": "The canteen lady wants to buy straight from farmers near school but does not know how to begin. What do you offer to do?"
     },
     "img": {
       "scene": "Kantin sekolah yang ramai; tim siswa membawa keranjang sayur, telur, dan buku catatan sambil berbincang dengan ibu kantin.",
@@ -847,8 +847,8 @@
     "rumpun": "P",
     "bidang": null,
     "q": {
-      "id": "Kelasmu berkunjung dua hari ke desa di kaki gunung. Di sana ada hutan, sawah, kolam ikan, dan peternakan sapi. Kegiatan mana yang paling ingin kamu ikuti?",
-      "en": "Your class visits a village near a mountain for two days. It has forest, rice fields, fish ponds and a cattle farm. Which activity would you most like to join?"
+      "id": "Bus berhenti di desa kaki gunung. Pemandu berkata, \"Pilih satu rombongan, kita kumpul lagi sore nanti.\" Kamu ikut rombongan mana?",
+      "en": "The bus stops in a village at the foot of a mountain. \"Pick one group, we meet again this afternoon,\" says the guide. Which group do you join?"
     },
     "img": {
       "scene": "Rombongan siswa turun dari bus di desa kaki gunung; tampak sawah, hutan, kolam, dan kandang sapi di kejauhan.",
@@ -1128,8 +1128,8 @@
     "rumpun": "P",
     "bidang": null,
     "q": {
-      "id": "Halaman rumah di lingkunganmu sempit, tetapi warga ingin punya kebun bersama. Kamu ikut kelompok remaja yang mengurusnya. Bagian mana yang paling ingin kamu kerjakan?",
-      "en": "Yards in your neighbourhood are small, but residents want a shared garden. You join the youth group that runs it. Which part would you most like to do?"
+      "id": "Gang rumahmu sempit dan panas. Setelah arisan, warga sepakat membuat kebun bersama di dinding dan pojoknya. Kamu mengusulkan untuk mengurus apa?",
+      "en": "Your alley is narrow and hot. After the monthly gathering, residents agree to grow a shared garden along its walls. What do you offer to look after?"
     },
     "img": {
       "scene": "Gang sempit di perkotaan dengan rak tanaman bertingkat, ember ikan, dan kandang ayam kecil; remaja dan warga bekerja bersama.",
@@ -1413,8 +1413,8 @@
     "rumpun": "P",
     "bidang": null,
     "q": {
-      "id": "Kamu berlibur di kampung nelayan tempat sepupumu tinggal. Kalian ingin membuat satu proyek selama liburan. Proyek mana yang paling ingin kamu kerjakan?",
-      "en": "You are on holiday in the fishing village where your cousin lives. You want to do one project together. Which would you most like to do?"
+      "id": "Sepupumu di kampung nelayan membangunkanmu sebelum matahari terbit. \"Kita punya dua minggu, mau bikin apa?\" Apa jawabanmu?",
+      "en": "Your cousin in the fishing village wakes you before sunrise. \"We have two weeks. What shall we do?\" What do you answer?"
     },
     "img": {
       "scene": "Pantai kampung nelayan dengan perahu kayu, jaring, hutan bakau, dan tempat pelelangan ikan; dua remaja berjalan di dermaga.",
@@ -1693,8 +1693,8 @@
     "rumpun": "P",
     "bidang": "P1",
     "q": {
-      "id": "Sekolahmu ikut lomba sekolah hijau. Tugas mana yang paling ingin kamu kerjakan di kebun dan taman sekolah?",
-      "en": "Your school enters a green school contest. Each student may pick one task in the school garden and grounds. Which task would you most like to do?"
+      "id": "Juri lomba sekolah hijau datang dua bulan lagi. Kebunnya masih berantakan, dan setiap orang boleh memilih petaknya. Petakmu untuk apa?",
+      "en": "The green school judges come in two months. The garden is still a mess and everyone picks a plot. What is yours for?"
     },
     "img": {
       "scene": "Kebun dan taman sekolah dengan pot cabai, rak pipa berisi sayur, pohon peneduh, dan siswa yang membawa alat kebun.",
@@ -1974,8 +1974,8 @@
     "rumpun": "P",
     "bidang": "P1",
     "q": {
-      "id": "Desa kakekmu dekat hutan. Akhir-akhir ini sering terjadi longsor kecil dan hasil kebun menurun. Apa yang paling ingin kamu lakukan bersama warga?",
-      "en": "Your grandfather's village is near a forest. Lately there are small landslides and poorer harvests. What would you most like to do with residents?"
+      "id": "Kakekmu menunjuk lereng yang longsor minggu lalu. \"Dulu di sini rimbun,\" katanya. Kamu tinggal sebulan. Apa yang kamu lakukan?",
+      "en": "Your grandfather points to the slope that slid last week. \"It used to be thick with trees,\" he says. You stay a month. What do you do?"
     },
     "img": {
       "scene": "Desa di lereng bukit dekat hutan, dengan kebun kopi, sawah, dan lereng gundul; remaja dan warga membawa bibit pohon.",
@@ -2255,8 +2255,8 @@
     "rumpun": "P",
     "bidang": "P2",
     "q": {
-      "id": "Pamanmu punya kandang ayam, beberapa kambing, dan kolam ikan. Selama liburan kamu boleh membantu. Apa yang paling ingin kamu urus?",
-      "en": "Your uncle in the village keeps chickens, a few goats and a fish pond. During the holidays you can help out. What would you like to look after while there?"
+      "id": "Paman pergi tiga hari dan menitipkan ayam, kambing, serta kolamnya. \"Kamu pasti bisa,\" katanya. Pagi pertama, kamu mulai dari mana?",
+      "en": "Your uncle leaves for three days and trusts you with his chickens, goats and pond. \"You can do it,\" he says. On the first morning, where do you begin?"
     },
     "img": {
       "scene": "Pekarangan desa dengan kandang ayam, kambing, dan kolam ikan; seorang remaja membantu pamannya membawa ember pakan.",
@@ -2535,8 +2535,8 @@
     "rumpun": "P",
     "bidang": "P2",
     "q": {
-      "id": "Kelasmu berkunjung ke desa pesisir yang punya pelabuhan ikan, tambak, dan kandang ternak warga. Kegiatan mana yang paling ingin kamu ikuti?",
-      "en": "Your class visits a coastal village with a fishing harbour, ponds and livestock pens. Which activity would you most like to join?"
+      "id": "Bau laut tercium begitu bus berhenti di desa pesisir. Warga sudah mulai bekerja, dan kalian boleh ikut siapa saja. Kamu ikut kegiatan yang mana?",
+      "en": "You smell the sea as the bus stops in the coastal village. People are already at work and you may join anyone. Which activity do you join?"
     },
     "img": {
       "scene": "Pelabuhan ikan dengan perahu nelayan, tambak udang, tali rumput laut, kandang bebek, dan siswa berseragam membawa buku catatan.",
@@ -2815,8 +2815,8 @@
     "rumpun": "P",
     "bidang": "P3",
     "q": {
-      "id": "Usaha keripik pisang keluargamu mulai menerima banyak pesanan dari luar kota. Bagian mana yang paling ingin kamu bantu?",
-      "en": "Your family's banana chip business is getting lots of orders from other towns. Everyone is busy helping. What would you like to help your family with?"
+      "id": "Lima puluh bungkus keripik pisang harus dikirim besok, dan dapur keluargamu kewalahan. Kamu membenahi bagian mana?",
+      "en": "Fifty packs of banana chips must ship tomorrow and your family kitchen is swamped. Which part do you put right?"
     },
     "img": {
       "scene": "Dapur rumah yang dijadikan tempat produksi keripik pisang, dengan tandan pisang, wajan, dan tumpukan kemasan.",
@@ -3097,8 +3097,8 @@
     "rumpun": "P",
     "bidang": "P3",
     "q": {
-      "id": "Petani kopi di desa temanmu menjual biji mentah dengan harga murah. Kelasmu ingin membantu lewat proyek bersama. Bagian mana yang paling ingin kamu kerjakan?",
-      "en": "Coffee farmers in your friend's village sell raw beans cheaply. Your class wants to help them through a joint project. How would you like to help?"
+      "id": "Petani kopi itu menuang biji mentahnya ke karung sambil menghela napas. Harganya turun lagi. Kelasmu ingin membantu, dan usulmu apa?",
+      "en": "The coffee farmer pours raw beans into a sack with a sigh. The price fell again. Your class wants to help. What is your idea?"
     },
     "img": {
       "scene": "Halaman rumah petani kopi di desa dengan biji kopi dijemur di terpal, alat sangrai, dan siswa yang mencatat.",
@@ -3380,8 +3380,8 @@
     "rumpun": "P",
     "bidang": "P4",
     "q": {
-      "id": "Kamu membantu bibimu berjualan sayur dan ikan di pasar pagi. Harganya sering naik turun. Bagian mana yang paling ingin kamu bantu?",
-      "en": "You help your aunt sell vegetables and fish at the morning market. Prices often change. Which part would you most like to help with?"
+      "id": "Pukul lima pagi, lapak bibimu di pasar sudah buka. Harga ikan turun lagi, dan bibimu bingung. Kamu membantu dengan cara apa?",
+      "en": "It is five in the morning and your aunt's market stall is open. Fish prices have dropped again and she is puzzled. How do you help?"
     },
     "img": {
       "scene": "Lapak pasar pagi dengan tumpukan sayur dan baskom ikan; seorang remaja membantu budenya melayani pembeli.",
@@ -3660,8 +3660,8 @@
     "rumpun": "P",
     "bidang": "P4",
     "q": {
-      "id": "Karang taruna desamu ingin membuat usaha dari hasil kebun dan tambak warga. Tugas mana yang paling ingin kamu ambil?",
-      "en": "Your village youth group wants to start a shared business from local gardens and fish ponds. You join the planning meeting. What would you offer to do?"
+      "id": "Karang taruna sepakat membuat usaha dari hasil kebun dan tambak, lalu suasana hening karena belum ada yang mulai. Kamu berkata, \"Aku mulai dari...\"",
+      "en": "The youth group agrees to start a business from the gardens and ponds, then goes quiet because nobody has begun. You say, \"I will start with...\""
     },
     "img": {
       "scene": "Balai desa tempat remaja rapat dengan papan tulis, contoh hasil kebun, dan udang dalam baskom.",

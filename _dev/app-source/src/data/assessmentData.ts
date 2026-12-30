@@ -14,17 +14,17 @@ export const CHAPTERS: Chapter[] = [
         "chapterId": 1,
         "type": "visual-cards",
         "title": "Pertanyaan 01",
-        "contextPrompt": "Kalau sekolah memberimu satu hari bebas untuk mencoba hal baru, apa yang paling ingin kamu coba?",
+        "contextPrompt": "Hujan deras menahanmu di rumah nenek seharian, dan sinyal HP hilang. Akhirnya kamu sibuk dengan apa?",
         "options": [
           {
             "id": "q01_opt0",
-            "label": "Mencampur beberapa bahan di ruang praktik IPA, lalu melihat apa yang terjadi",
+            "label": "Mencampur cuka, soda kue, dan sabun sedikit-sedikit untuk melihat busa mana yang paling banyak",
             "weights": {
               "scientific": 3,
               "analytical": 2
             },
             "evidenceNote": "Tertarik pada pengujian hipotesis dan eksplorasi ilmiah",
-            "label_en": "Mixing a few materials in the science room and seeing what happens",
+            "label_en": "Mixing vinegar, baking soda and soap bit by bit to see which makes the most foam",
             "description_en": "",
             "evidenceNote_en": "Tertarik pada pengujian hipotesis dan eksplorasi ilmiah",
             "indicators": {
@@ -47,13 +47,13 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q01_opt1",
-            "label": "Membuka barang yang rusak, melihat bagian dalamnya, lalu mencoba merakitnya kembali",
+            "label": "Membuka radio tua yang sudah tidak dipakai, melihat isinya, lalu memasangnya kembali",
             "weights": {
               "spatial": 3,
               "systems": 2
             },
             "evidenceNote": "Tertarik pada manipulasi objek fisik dan mekanisme mekanikal",
-            "label_en": "Opening something broken, looking inside, then trying to put it back together",
+            "label_en": "Opening an old unused radio, looking inside, then putting it back together",
             "description_en": "",
             "evidenceNote_en": "Tertarik pada manipulasi objek fisik dan mekanisme mekanikal",
             "indicators": {
@@ -76,13 +76,13 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q01_opt2",
-            "label": "Membuat cerita bergambar dari idemu sendiri",
+            "label": "Menggambar orang-orang yang lewat berpayung, lalu mengarang cerita tentang mereka",
             "weights": {
               "creative": 3,
               "spatial": 1
             },
             "evidenceNote": "Mengekspresikan imajinasi melalui media kreasi visual/audio",
-            "label_en": "Making a picture story from your own idea",
+            "label_en": "Drawing the people passing with umbrellas, then making up stories about them",
             "description_en": "",
             "evidenceNote_en": "Mengekspresikan imajinasi melalui media kreasi visual/audio",
             "indicators": {
@@ -105,13 +105,13 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q01_opt3",
-            "label": "Mengobrol bersama teman yang pendapatnya berbeda sampai ada pilihan yang bisa diterima bersama",
+            "label": "Mengajak tetangga yang berteduh di teras duduk dan mengobrol sampai hujan reda",
             "weights": {
               "social": 3,
               "communication": 2
             },
             "evidenceNote": "Menemukan energi dalam dialog dan interaksi antarpribadi",
-            "label_en": "Talking with friends who disagree until there is a choice everyone can accept",
+            "label_en": "Inviting the neighbours sheltering on the porch to sit and chat until the rain stops",
             "description_en": "",
             "evidenceNote_en": "Menemukan energi dalam dialog dan interaksi antarpribadi",
             "indicators": {
@@ -134,13 +134,13 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q01_opt4",
-            "label": "Mencoba aplikasi yang belum pernah dipakai dan mencari tahu kegunaan tiap fiturnya",
+            "label": "Mencoba tombol dan menu di HP lama nenek sampai tahu semua isinya",
             "weights": {
               "quantitative": 3,
               "systems": 2
             },
             "evidenceNote": "Fokus pada nalar komputasional dan arsitektur digital",
-            "label_en": "Trying an app you have never used and finding out what each feature does",
+            "label_en": "Trying the buttons and menus on your grandmother's old phone until you know them all",
             "description_en": "",
             "evidenceNote_en": "Fokus pada nalar komputasional dan arsitektur digital",
             "indicators": {
@@ -163,14 +163,14 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q01_opt5",
-            "label": "Berkeliling kebun sekolah untuk mengamati tumbuhan dan hewan kecil di sana",
+            "label": "Mengamati siput, daun, dan aliran air di halaman dari teras",
             "weights": {
               "scientific": 2,
               "systems": 2,
               "analytical": 1
             },
             "evidenceNote": "Memiliki kepekaan ekologis dan rasa ingin tahu hayati",
-            "label_en": "Walking around the school garden to observe the plants and small animals there",
+            "label_en": "Watching the snails, leaves and running water in the yard from the porch",
             "description_en": "",
             "evidenceNote_en": "Memiliki kepekaan ekologis dan rasa ingin tahu hayati",
             "indicators": {
@@ -194,8 +194,8 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q01_opt6",
-            "label": "Membaca buku tentang kejadian dan kehidupan orang pada zaman dulu",
-            "label_en": "Quiet corner with records to explore stories and ideas of the past",
+            "label": "Membaca koran dan surat lama di lemari nenek, lalu menanyakan kejadiannya",
+            "label_en": "Reading the old newspapers and letters in grandma's cupboard, then asking what happened",
             "description": "Kamu menyukai ketenangan untuk membaca, merenungkan ide besar, dan menelusuri akar peristiwa masa lalu.",
             "description_en": "You cherish quiet focus to read, contemplate big ideas, and trace historical roots of thought.",
             "weights": {
@@ -217,8 +217,8 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q01_opt7",
-            "label": "Menyusun rencana kegiatan sederhana bersama teman, misalnya bazar buku bekas untuk warga sekitar",
-            "label_en": "Collaborative planning room to design new initiatives with practical impact",
+            "label": "Mengajak sepupu menyusun acara kecil untuk sore nanti, lengkap dengan pembagian tugasnya",
+            "label_en": "Getting your cousins to plan a little event for the afternoon, with a job for everyone",
             "description": "Kamu bersemangat mengelola gagasan, menghitung peluang, dan memimpin tim untuk mewujudkan target nyata.",
             "description_en": "You are energized by planning ventures, weighing strategic opportunities, and mobilizing initiatives.",
             "weights": {
@@ -241,24 +241,24 @@ export const CHAPTERS: Chapter[] = [
           }
         ],
         "title_en": "Question 01",
-        "contextPrompt_en": "If your school gave you a free day to explore whatever you want, where would you most like to spend it?"
+        "contextPrompt_en": "Heavy rain keeps you at your grandmother's all day, and the phone signal is gone. What do you end up doing?"
       },
       {
         "id": "q02",
         "chapterId": 1,
         "type": "visual-cards",
         "title": "Pertanyaan 02",
-        "contextPrompt": "Kakekmu menunjukkan sebuah alat kuno yang belum pernah kamu lihat. Apa yang paling ingin kamu cari tahu?",
+        "contextPrompt": "Di loteng rumah kakek ada benda logam yang tidak dikenali siapa pun. Kakek hanya tersenyum. Kamu paling lama penasaran soal apa?",
         "options": [
           {
             "id": "q02_opt0",
-            "label": "Mencari tahu bagian mana yang diputar dan apa yang ikut bergerak",
+            "label": "Memutar pelan bagian yang bergerak, lalu melihat bagian lain yang ikut bergerak",
             "weights": {
               "systems": 3,
               "analytical": 2
             },
             "evidenceNote": "Fokus pada alur mekanisme operasional internal",
-            "label_en": "Finding out which part you turn and what moves with it",
+            "label_en": "Slowly turning the moving part and seeing what else moves with it",
             "description_en": "",
             "evidenceNote_en": "Fokus pada alur mekanisme operasional internal",
             "indicators": {
@@ -281,13 +281,13 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q02_opt1",
-            "label": "Mencari tahu mengapa logam yang dulu mengilap bisa berubah warna setelah puluhan tahun",
+            "label": "Memperhatikan noda hijau di logamnya dan mencari tahu kenapa warnanya berubah",
             "weights": {
               "scientific": 3,
               "analytical": 2
             },
             "evidenceNote": "Menyelidiki kausalitas dan latar belakang ilmiah",
-            "label_en": "Finding out why metal that used to shine changes colour after decades",
+            "label_en": "Looking at the green stain on the metal and finding out why the colour changed",
             "description_en": "",
             "evidenceNote_en": "Menyelidiki kausalitas dan latar belakang ilmiah",
             "indicators": {
@@ -310,13 +310,13 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q02_opt2",
-            "label": "Bertanya siapa pemilik pertamanya dan untuk apa alat itu dipakai",
+            "label": "Membaca nama yang terukir di baliknya, lalu bertanya siapa orang itu",
             "weights": {
               "social": 2,
               "reflective": 3
             },
             "evidenceNote": "Mencari makna kemanusiaan dan niat di balik suatu ciptaan",
-            "label_en": "Asking who first owned it and what they used it for",
+            "label_en": "Reading the name carved on the back and asking who that was",
             "description_en": "",
             "evidenceNote_en": "Mencari makna kemanusiaan dan niat di balik suatu ciptaan",
             "indicators": {
@@ -339,13 +339,13 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q02_opt3",
-            "label": "Membayangkan bentuk, warna, dan hiasan alat itu kalau dibuat ulang sekarang",
+            "label": "Menjiplak hiasan di pinggirnya ke kertas, lalu mengembangkannya menjadi gambar baru",
             "weights": {
               "creative": 3,
               "initiative": 2
             },
             "evidenceNote": "Melihat peluang inovasi dan eksplorasi bentuk baru",
-            "label_en": "Imagining the shape, colours and decoration if it were remade today",
+            "label_en": "Tracing the pattern along its edge onto paper and turning it into a new drawing",
             "description_en": "",
             "evidenceNote_en": "Melihat peluang inovasi dan eksplorasi bentuk baru",
             "indicators": {
@@ -368,13 +368,13 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q02_opt4",
-            "label": "Membandingkan data alat serupa untuk memperkirakan umur dan harganya",
+            "label": "Membandingkannya dengan benda lama lain untuk memperkirakan umur dan harganya",
             "weights": {
               "analytical": 3,
               "quantitative": 2
             },
             "evidenceNote": "Mengidentifikasi ukuran objektif dan parameter terukur",
-            "label_en": "Comparing data on similar instruments to estimate its age and price",
+            "label_en": "Comparing it with other old things to estimate its age and price",
             "description_en": "",
             "evidenceNote_en": "Mengidentifikasi ukuran objektif dan parameter terukur",
             "indicators": {
@@ -397,14 +397,14 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q02_opt5",
-            "label": "Mencari tahu apa yang berubah dalam kehidupan warga setelah alat itu dipakai",
+            "label": "Mencari tahu apa yang berubah di kampung sampai benda itu tidak dipakai lagi",
             "weights": {
               "reflective": 3,
               "social": 2,
               "systems": 1
             },
             "evidenceNote": "Menimbang efek etis dan konsekuensi sosial jangka panjang",
-            "label_en": "Finding out what changed in people's lives once it came into use",
+            "label_en": "Finding out what changed in the village so that it was no longer used",
             "description_en": "",
             "evidenceNote_en": "Menimbang efek etis dan konsekuensi sosial jangka panjang",
             "indicators": {
@@ -428,8 +428,8 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q02_opt6",
-            "label": "Mencari tahu apakah dulu semua orang boleh memakai alat itu atau hanya orang tertentu",
-            "label_en": "\"What is the ethical implication and long-term societal impact of this creation?\"",
+            "label": "Bertanya apakah dulu semua orang boleh memakainya atau hanya orang tertentu",
+            "label_en": "Asking whether anyone could use it, or only certain people",
             "description": "Kamu memandang sesuatu dari lensa tanggung jawab etis dan dampaknya terhadap kehidupan bersama.",
             "description_en": "You evaluate phenomena through the lens of moral responsibility and collective human impact.",
             "weights": {
@@ -451,8 +451,8 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q02_opt7",
-            "label": "Membandingkan waktu dan tenaga yang dibutuhkan alat itu dengan alat zaman sekarang",
-            "label_en": "\"How efficient and scalable is this compared to existing alternatives?\"",
+            "label": "Mencoba memakainya, lalu membandingkan waktu dan tenaganya dengan alat zaman sekarang",
+            "label_en": "Trying it out and comparing the time and effort with a modern tool",
             "description": "Kamu secara naluriah membandingkan rasio manfaat, efisiensi waktu, biaya, atau energi.",
             "description_en": "You instinctively compare utility, cost-benefit ratios, time efficiency, and scalable performance.",
             "weights": {
@@ -474,24 +474,24 @@ export const CHAPTERS: Chapter[] = [
           }
         ],
         "title_en": "Question 02",
-        "contextPrompt_en": "When you encounter something you have never seen before, what usually sparks your curiosity first?"
+        "contextPrompt_en": "In your grandfather's attic is a metal object nobody recognises. He only smiles. What keeps you wondering the longest?"
       },
       {
         "id": "q03",
         "chapterId": 1,
         "type": "visual-cards",
         "title": "Pertanyaan 03",
-        "contextPrompt": "Kamu sedang mencari tontonan di internet. Video seperti apa yang paling mungkin kamu tonton sampai selesai?",
+        "contextPrompt": "Grup WhatsApp keluarga mendadak penuh kiriman. Kiriman mana yang kamu buka sampai habis?",
         "options": [
           {
             "id": "q03_opt0",
-            "label": "Percobaan yang menguji apakah sebuah kabar benar atau hanya mitos",
+            "label": "Membaca kabar aneh dari paman, lalu mencari cara menguji benar atau tidaknya",
             "weights": {
               "scientific": 3,
               "curiosity": 2
             },
             "evidenceNote": "Menikmati demonstrasi empiris dan fakta baru",
-            "label_en": "An experiment that tests whether a claim is true or just a myth",
+            "label_en": "Reading your uncle's odd claim, then looking for a way to test whether it is true",
             "description_en": "",
             "evidenceNote_en": "Menikmati demonstrasi empiris dan fakta baru",
             "indicators": {
@@ -514,13 +514,13 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q03_opt1",
-            "label": "Seseorang merakit sebuah benda dari awal sampai benda itu bisa bergerak",
+            "label": "Menonton tetangga mengakali pompa air yang rusak dengan barang seadanya",
             "weights": {
               "spatial": 3,
               "systems": 2
             },
             "evidenceNote": "Tertarik pada rekayasa fisik dan konstruksi struktural",
-            "label_en": "Someone building an object from the first part until it can move",
+            "label_en": "Watching a neighbour get a broken water pump going with whatever is at hand",
             "description_en": "",
             "evidenceNote_en": "Tertarik pada rekayasa fisik dan konstruksi struktural",
             "indicators": {
@@ -543,13 +543,13 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q03_opt2",
-            "label": "Cerita tentang cara sebuah film atau animasi dibuat",
+            "label": "Menonton video lebaran yang disunting sepupu seperti film laga, lengkap dengan musiknya",
             "weights": {
               "creative": 3,
               "reflective": 2
             },
             "evidenceNote": "Tergugah oleh kedalaman narasi dan estetika ekspresif",
-            "label_en": "The story of how a film or an animation is made",
+            "label_en": "Watching the holiday video your cousin cut like an action film, music and all",
             "description_en": "",
             "evidenceNote_en": "Tergugah oleh kedalaman narasi dan estetika ekspresif",
             "indicators": {
@@ -572,13 +572,13 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q03_opt3",
-            "label": "Dua orang yang berbeda pendapat membahas kejadian yang sedang terjadi di masyarakat",
+            "label": "Mengikuti perdebatan bibi dan paman soal parkir di gang dari awal sampai akhir",
             "weights": {
               "social": 3,
               "communication": 2
             },
             "evidenceNote": "Memperhatikan dinamika opini publik dan isu sosial",
-            "label_en": "Two people with different views discussing something happening in society",
+            "label_en": "Following your aunt and uncle's argument about parking in the alley from start to finish",
             "description_en": "",
             "evidenceNote_en": "Memperhatikan dinamika opini publik dan isu sosial",
             "indicators": {
@@ -601,13 +601,13 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q03_opt4",
-            "label": "Penjelasan dengan grafik tentang jumlah orang yang mengikuti sebuah tren dan perubahannya",
+            "label": "Memperhatikan daftar harga tiket mudik, lalu menebak kapan harganya turun",
             "weights": {
               "quantitative": 3,
               "analytical": 2
             },
             "evidenceNote": "Menganalisis pergerakan tren dan proyeksi berbasis bukti",
-            "label_en": "An explanation with charts of how many people follow a trend and how that changes",
+            "label_en": "Studying the list of holiday ticket prices and guessing when they will drop",
             "description_en": "",
             "evidenceNote_en": "Menganalisis pergerakan tren dan proyeksi berbasis bukti",
             "indicators": {
@@ -630,14 +630,14 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q03_opt5",
-            "label": "Kisah warga yang bersama-sama membantu orang yang sedang kesulitan",
+            "label": "Membaca kabar tetangga yang baru pulang dari rumah sakit dan siapa saja yang membantunya",
             "weights": {
               "collaboration": 3,
               "leadership": 2,
               "social": 1
             },
             "evidenceNote": "Terinspirasi oleh aksi nyata kolaboratif dan kepemimpinan moral",
-            "label_en": "A story of people working together to help someone in difficulty",
+            "label_en": "Reading about the neighbour just home from hospital and everyone who helped",
             "description_en": "",
             "evidenceNote_en": "Terinspirasi oleh aksi nyata kolaboratif dan kepemimpinan moral",
             "indicators": {
@@ -661,8 +661,8 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q03_opt6",
-            "label": "Perjalanan hidup seseorang, dari masa kecil sampai mencapai cita-citanya",
-            "label_en": "Life journeys of individuals steadfastly standing up for their beliefs",
+            "label": "Mendengarkan pesan suara kakek tentang masa mudanya merantau naik kapal",
+            "label_en": "Listening to grandpa's voice note about leaving home by ship as a young man",
             "description": "Kamu terinspirasi oleh perjalanan hidup manusia, kepemimpinan moral, dan kegigihan melewati ujian besar.",
             "description_en": "You are inspired by personal life arcs, principled leadership, and persistence through adversity.",
             "weights": {
@@ -685,8 +685,8 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q03_opt7",
-            "label": "Seseorang mengajarkan keterampilan baru langkah demi langkah sampai penonton bisa mengikutinya",
-            "label_en": "Step-by-step guides for mastering a fresh habit or creative craft",
+            "label": "Mengikuti cara menganyam ketupat langkah demi langkah, lalu membagikannya kepada sepupu",
+            "label_en": "Following how to weave a ketupat rice case step by step, then showing your cousins",
             "description": "Kamu menyukai materi praktis terstruktur yang langsung bisa kamu terapkan saat itu juga.",
             "description_en": "You enjoy hands-on, highly actionable guides that you can immediately apply in practice.",
             "weights": {
@@ -708,24 +708,24 @@ export const CHAPTERS: Chapter[] = [
           }
         ],
         "title_en": "Question 03",
-        "contextPrompt_en": "If you stumble upon an intriguing video on the internet, what topic would you watch all the way to the end without skipping?"
+        "contextPrompt_en": "Your family WhatsApp group suddenly fills up with posts. Which one do you follow to the end?"
       },
       {
         "id": "q04",
         "chapterId": 1,
         "type": "visual-cards",
         "title": "Pertanyaan 04",
-        "contextPrompt": "Dari kegiatan berikut, mana yang paling sering membuatmu lupa waktu?",
+        "contextPrompt": "Bus malam baru separuh jalan dan hampir semua penumpang tertidur. Kamu masih segar. Apa yang membuat waktu terasa cepat?",
         "options": [
           {
             "id": "q04_opt0",
-            "label": "Membaca satu topik yang membuatmu penasaran dari satu sumber ke sumber lain",
+            "label": "Membaca asal-usul nama kota yang baru saja dilewati, lalu lanjut ke kota berikutnya",
             "weights": {
               "scientific": 3,
               "curiosity": 2
             },
             "evidenceNote": "Rasa ingin tahu yang intens pada eksplorasi ilmu",
-            "label_en": "Reading about one topic that interests you, from one source to the next",
+            "label_en": "Reading where the name of the last town comes from, then the next one",
             "description_en": "",
             "evidenceNote_en": "Rasa ingin tahu yang intens pada eksplorasi ilmu",
             "indicators": {
@@ -748,13 +748,13 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q04_opt1",
-            "label": "Menuangkan ide menjadi gambar atau cerita buatan sendiri",
+            "label": "Menggambar pose tidur penumpang yang lucu di buku kecilmu",
             "weights": {
               "creative": 3,
               "spatial": 2
             },
             "evidenceNote": "Fokus tinggi saat mentransformasikan ide ke bentuk karya",
-            "label_en": "Turning an idea into your own drawing or story",
+            "label_en": "Sketching the funny ways passengers sleep in your little notebook",
             "description_en": "",
             "evidenceNote_en": "Fokus tinggi saat mentransformasikan ide ke bentuk karya",
             "indicators": {
@@ -777,13 +777,13 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q04_opt2",
-            "label": "Membuat benda dengan tangan, misalnya miniatur rumah dari stik es krim",
+            "label": "Melipat tiket dan bungkus permen menjadi perahu, burung, atau kotak kecil",
             "weights": {
               "spatial": 3,
               "systems": 2
             },
             "evidenceNote": "Keterlibatan taktil langsung dengan benda dan alat",
-            "label_en": "Making something by hand, such as a model house from ice cream sticks",
+            "label_en": "Folding tickets and sweet wrappers into boats, birds or little boxes",
             "description_en": "",
             "evidenceNote_en": "Keterlibatan taktil langsung dengan benda dan alat",
             "indicators": {
@@ -806,13 +806,13 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q04_opt3",
-            "label": "Mendengarkan cerita teman dan mengobrol tentang hal yang sedang ia pikirkan",
+            "label": "Mendengarkan cerita teman sebangku yang juga belum bisa tidur",
             "weights": {
               "social": 3,
               "communication": 2
             },
             "evidenceNote": "Menemukan kepuasan dalam koneksi emosional manusia",
-            "label_en": "Listening to a friend and talking about what is on their mind",
+            "label_en": "Listening to the friend beside you who cannot sleep either",
             "description_en": "",
             "evidenceNote_en": "Menemukan kepuasan dalam koneksi emosional manusia",
             "indicators": {
@@ -835,13 +835,13 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q04_opt4",
-            "label": "Memikirkan langkah berikutnya dalam catur atau mencari jawaban sebuah teka-teki",
+            "label": "Mencari pola dari angka pelat kendaraan yang lewat, lalu menebak yang berikutnya",
             "weights": {
               "analytical": 3,
               "problem_solving": 2
             },
             "evidenceNote": "Tertantang oleh kerumitan pola dan strategi berpikir",
-            "label_en": "Thinking about the next move in chess or solving a puzzle",
+            "label_en": "Finding patterns in the number plates going by and guessing the next",
             "description_en": "",
             "evidenceNote_en": "Tertantang oleh kerumitan pola dan strategi berpikir",
             "indicators": {
@@ -864,13 +864,13 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q04_opt5",
-            "label": "Menyusun jadwal dan daftar tugas supaya kegiatanmu lebih mudah dijalankan",
+            "label": "Menyusun urutan kegiatan sejak bus tiba sampai malam, termasuk rencana cadangannya",
             "weights": {
               "structured": 3,
               "systems": 2
             },
             "evidenceNote": "Menikmati ketertiban, keteraturan sistemik, dan kepastian alur",
-            "label_en": "Making a schedule and a to-do list so your activities run more easily",
+            "label_en": "Planning the order of things from arrival until evening, with a back-up plan",
             "description_en": "",
             "evidenceNote_en": "Menikmati ketertiban, keteraturan sistemik, dan kepastian alur",
             "indicators": {
@@ -893,8 +893,8 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q04_opt6",
-            "label": "Mengelompokkan barang atau catatan menurut jenisnya agar mudah dicari",
-            "label_en": "Cataloging, organizing, and categorizing information or materials systematically",
+            "label": "Memilah ratusan foto perjalanan ke album yang diberi nama sesuai tempatnya",
+            "label_en": "Sorting hundreds of trip photos into albums named after each place",
             "description": "Ada kepuasan tersendiri saat kamu berhasil membuat hal yang berserakan menjadi tertata rapi dan mudah ditemukan.",
             "description_en": "You find deep satisfaction in turning chaotic clutter into orderly, easily navigated taxonomies.",
             "weights": {
@@ -916,8 +916,8 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q04_opt7",
-            "label": "Menjelaskan pelajaran kepada teman yang belum paham dengan cara yang lebih mudah",
-            "label_en": "Mentoring or tutoring a peer who is struggling to understand school concepts",
+            "label": "Mengajari anak di kursi depan sulap koin sampai ia bisa melakukannya sendiri",
+            "label_en": "Teaching the child in the front seat a coin trick until they can do it alone",
             "description": "Kamu merasa berenergi saat melihat pemahaman teman bertumbuh berkat caramu menjelaskan.",
             "description_en": "You feel invigorated when witnessing a peer’s breakthrough thanks to your empathetic guidance.",
             "weights": {
@@ -940,24 +940,24 @@ export const CHAPTERS: Chapter[] = [
           }
         ],
         "title_en": "Question 04",
-        "contextPrompt_en": "Of the following activities, which one makes you lose track of time most easily?"
+        "contextPrompt_en": "The night bus is only halfway and nearly everyone is asleep. You are wide awake. What makes the time fly?"
       },
       {
         "id": "q05",
         "chapterId": 1,
         "type": "visual-cards",
         "title": "Pertanyaan 05",
-        "contextPrompt": "Kamu punya waktu sebulan untuk mengerjakan satu proyek pilihanmu sendiri. Proyek mana yang paling ingin kamu coba?",
+        "contextPrompt": "Pak RT menitipkan kunci pos ronda yang sudah lama kosong. Kamu boleh memakainya sebulan. Saat pintunya dibuka lagi, ada apa di dalamnya?",
         "options": [
           {
             "id": "q05_opt0",
-            "label": "Mengamati satu tanaman atau hewan di sekitar rumah dan mencatat perubahannya setiap hari",
+            "label": "Merawat tanaman di stoples dengan air dan cahaya berbeda, lalu mencatat perubahannya tiap hari",
             "weights": {
               "scientific": 3,
               "analytical": 2
             },
             "evidenceNote": "Dorongan kuat untuk menghasilkan wawasan riset orisinal",
-            "label_en": "Watching one plant or animal near home and noting how it changes each day",
+            "label_en": "Growing plants in jars with different water and light, noting the changes each day",
             "description_en": "",
             "evidenceNote_en": "Dorongan kuat untuk menghasilkan wawasan riset orisinal",
             "indicators": {
@@ -980,13 +980,13 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q05_opt1",
-            "label": "Membuat satu cerita bergambar dari ide pertama sampai selesai",
+            "label": "Menggambar cerita bersambung di dinding, satu adegan setiap malam",
             "weights": {
               "creative": 3,
               "communication": 2
             },
             "evidenceNote": "Ambisi menciptakan artefak budaya yang membekas",
-            "label_en": "Making one picture story from the first idea to the end",
+            "label_en": "Drawing a serial story on the walls, one scene each night",
             "description_en": "",
             "evidenceNote_en": "Ambisi menciptakan artefak budaya yang membekas",
             "indicators": {
@@ -1009,13 +1009,13 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q05_opt2",
-            "label": "Membuat alat dari barang bekas untuk mempermudah satu pekerjaan di rumah",
+            "label": "Merakit barang bekas menjadi alat yang bisa dipakai warga, misalnya penjepit untuk mengambil sampah",
             "weights": {
               "spatial": 3,
               "problem_solving": 2
             },
             "evidenceNote": "Orientasi pada penciptaan solusi fungsional nyata",
-            "label_en": "Making a tool from used items to make one household job easier",
+            "label_en": "Building useful tools for neighbours from scrap, such as a litter picker",
             "description_en": "",
             "evidenceNote_en": "Orientasi pada penciptaan solusi fungsional nyata",
             "indicators": {
@@ -1038,13 +1038,13 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q05_opt3",
-            "label": "Mengajak teman mengumpulkan buku layak baca untuk taman baca anak di dekat sekolah",
+            "label": "Mengisi rak dengan makanan dan barang layak pakai yang boleh diambil siapa saja",
             "weights": {
               "social": 3,
               "leadership": 2
             },
             "evidenceNote": "Panggilan menggerakkan empati menjadi aksi kemanusiaan",
-            "label_en": "Getting friends to collect good used books for a children's reading corner near school",
+            "label_en": "Keeping a shelf of food and good used things that anyone may take",
             "description_en": "",
             "evidenceNote_en": "Panggilan menggerakkan empati menjadi aksi kemanusiaan",
             "indicators": {
@@ -1067,13 +1067,13 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q05_opt4",
-            "label": "Mengumpulkan data sederhana, lalu menyajikannya dalam grafik dan gambar yang mudah dibaca",
+            "label": "Mencatat berapa orang yang lewat tiap jam, lalu menggambarnya menjadi papan grafik",
             "weights": {
               "quantitative": 3,
               "analytical": 2
             },
             "evidenceNote": "Mengeksplorasi wawasan berbasis bukti angka yang tajam",
-            "label_en": "Collecting simple data, then showing it in charts and pictures that are easy to read",
+            "label_en": "Counting how many people pass each hour and drawing it as a chart",
             "description_en": "",
             "evidenceNote_en": "Mengeksplorasi wawasan berbasis bukti angka yang tajam",
             "indicators": {
@@ -1096,14 +1096,14 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q05_opt5",
-            "label": "Membagi tugas dan menyusun jadwal supaya proyek kelompok selesai tepat waktu",
+            "label": "Mengatur giliran supaya tempat itu terpakai oleh kelompok yang berbeda setiap hari",
             "weights": {
               "structured": 3,
               "leadership": 2,
               "systems": 2
             },
             "evidenceNote": "Bakat manajerial dalam menyatukan elemen tim dan kepatuhan rencana",
-            "label_en": "Sharing out tasks and making a schedule so a group project finishes on time",
+            "label_en": "Arranging turns so a different group uses the place each day",
             "description_en": "",
             "evidenceNote_en": "Bakat manajerial dalam menyatukan elemen tim dan kepatuhan rencana",
             "indicators": {
@@ -1127,8 +1127,8 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q05_opt6",
-            "label": "Menulis tentang hal yang penting bagimu, dari pengalaman pribadi sampai kejadian di sekitarmu",
-            "label_en": "Writing personal reflections and thoughtful insights on everyday life",
+            "label": "Menulis cerita tetangga yang mampir, satu orang satu halaman",
+            "label_en": "Writing down the stories of neighbours who stop by, one page each",
             "description": "Menyusun rangkaian kata dan argumen untuk mengekspresikan sudut pandangmu tentang dunia.",
             "description_en": "Weaving narrative prose and reasoned arguments to express your perspective on our world.",
             "weights": {
@@ -1151,8 +1151,8 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q05_opt7",
-            "label": "Membuat ajakan supaya teman lebih rajin menjaga kebersihan kelas",
-            "label_en": "Crafting a friendly invitation encouraging care for community surroundings",
+            "label": "Menyediakan air minum dan sabun, lalu mengajak anak-anak membiasakan cuci tangan",
+            "label_en": "Setting out drinking water and soap and getting children used to washing hands",
             "description": "Menggerakkan komunitas sebaya untuk lebih peduli terhadap isu-isu penting di sekitar kita.",
             "description_en": "Mobilizing student communities around ecological stewardship and empathetic wellbeing.",
             "weights": {
@@ -1175,7 +1175,7 @@ export const CHAPTERS: Chapter[] = [
           }
         ],
         "title_en": "Question 05",
-        "contextPrompt_en": "If you were given a whole month to work on any open project of your choice, which one would excite you most?"
+        "contextPrompt_en": "The neighbourhood head hands you the key to an empty night-watch post. It is yours for a month. When the door opens again, what is inside?"
       }
     ],
     "title_en": "WHAT NATURALLY ATTRACTS YOU?",
@@ -2126,17 +2126,17 @@ export const CHAPTERS: Chapter[] = [
         "chapterId": 2,
         "type": "visual-cards",
         "title": "Pertanyaan 10",
-        "contextPrompt": "Kamu mau mempelajari sesuatu yang benar-benar baru. Dengan cara apa kamu paling nyaman memulainya?",
+        "contextPrompt": "Festival layang-layang tinggal dua minggu, dan kamu belum pernah membuat satu pun. Bagaimana kamu memulainya?",
         "options": [
           {
             "id": "q10_opt0",
-            "label": "Melihat gambar, bagan, atau video tentang hal itu lebih dulu",
+            "label": "Melihat gambar pola dan video orang membuat layang-layang sampai terbayang bentuknya",
             "weights": {
               "spatial": 3,
               "creative": 2
             },
             "evidenceNote": "Gaya belajar visual dan observasi demonstratif",
-            "label_en": "Looking at pictures, charts or videos about it first",
+            "label_en": "Looking at patterns and videos of kite making until you can picture it",
             "description_en": "",
             "evidenceNote_en": "Gaya belajar visual dan observasi demonstratif",
             "indicators": {
@@ -2159,13 +2159,13 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q10_opt1",
-            "label": "Mendengarkan orang menjelaskan hal itu dari awal",
+            "label": "Mendatangi pembuat layang-layang dan mendengarkan penjelasannya dari awal",
             "weights": {
               "communication": 3,
               "social": 2
             },
             "evidenceNote": "Gaya belajar auditori dan pemahaman lisan",
-            "label_en": "Listening to someone explain it from the start",
+            "label_en": "Visiting a kite maker and listening to the explanation from the start",
             "description_en": "",
             "evidenceNote_en": "Gaya belajar auditori dan pemahaman lisan",
             "indicators": {
@@ -2188,13 +2188,13 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q10_opt2",
-            "label": "Langsung mencoba, lalu bertanya atau melihat panduan saat bingung",
+            "label": "Meraut bambu dan merakitnya langsung, lalu memperbaikinya sambil jalan",
             "weights": {
               "scientific": 3,
               "initiative": 2
             },
             "evidenceNote": "Gaya belajar kinestetik dan eksplorasi eksperimental",
-            "label_en": "Trying it straight away, then asking or checking a guide when stuck",
+            "label_en": "Shaving the bamboo and putting it together at once, fixing it as you go",
             "description_en": "",
             "evidenceNote_en": "Gaya belajar kinestetik dan eksplorasi eksperimental",
             "indicators": {
@@ -2217,13 +2217,13 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q10_opt3",
-            "label": "Membaca penjelasannya, lalu menulis ringkasan dengan kata-katamu sendiri",
+            "label": "Membaca panduannya sampai selesai, lalu menulis langkahnya dengan kata-katamu",
             "weights": {
               "structured": 3,
               "analytical": 2
             },
             "evidenceNote": "Gaya belajar literasi teks dan sintesis konseptual",
-            "label_en": "Reading the explanation, then writing a summary in your own words",
+            "label_en": "Reading the guide through, then writing the steps in your own words",
             "description_en": "",
             "evidenceNote_en": "Gaya belajar literasi teks dan sintesis konseptual",
             "indicators": {
@@ -2246,14 +2246,14 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q10_opt4",
-            "label": "Membahas hal itu bersama teman, lalu mencoba menjelaskannya dengan kata-katamu",
+            "label": "Membahas rancangannya bersama teman, lalu bergantian menjelaskan bagian masing-masing",
             "weights": {
               "collaboration": 3,
               "social": 3,
               "communication": 2
             },
             "evidenceNote": "Gaya belajar sosial kolaboratif dan peer-teaching",
-            "label_en": "Talking it over with a friend, then explaining it in your own words",
+            "label_en": "Talking over the design with friends, then taking turns to explain each part",
             "description_en": "",
             "evidenceNote_en": "Gaya belajar sosial kolaboratif dan peer-teaching",
             "indicators": {
@@ -2277,14 +2277,14 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q10_opt5",
-            "label": "Melihat beberapa contoh sampai polanya terlihat, lalu membaca penjelasannya",
+            "label": "Membandingkan beberapa layang-layang jadi untuk menemukan kesamaannya, lalu membaca alasannya",
             "weights": {
               "analytical": 3,
               "quantitative": 2,
               "systems": 2
             },
             "evidenceNote": "Gaya belajar induktif dan analisis pola berbasis data",
-            "label_en": "Looking at several examples until you see the pattern, then reading the explanation",
+            "label_en": "Comparing several finished kites to find what they share, then reading why",
             "description_en": "",
             "evidenceNote_en": "Gaya belajar induktif dan analisis pola berbasis data",
             "indicators": {
@@ -2308,8 +2308,8 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q10_opt6",
-            "label": "Mencari tahu dari mana hal itu berasal dan mengapa orang membutuhkannya",
-            "label_en": "Contemplating ethical values, historical context, and philosophical relevance to life",
+            "label": "Mencari tahu dari mana tradisi itu berasal dan kenapa bentuknya berbeda tiap daerah",
+            "label_en": "Finding out where the tradition began and why shapes differ from region to region",
             "description": "Kamu termotivasi saat mengetahui *mengapa* suatu ilmu penting bagi kemanusiaan.",
             "description_en": "You are energized by understanding the deeper human *why* and philosophical history.",
             "weights": {
@@ -2331,8 +2331,8 @@ export const CHAPTERS: Chapter[] = [
           },
           {
             "id": "q10_opt7",
-            "label": "Memilih satu masalah nyata, lalu mempelajari hal yang dibutuhkan untuk menyelesaikannya",
-            "label_en": "Tackling authentic problem scenarios, case challenges, and practical puzzles",
+            "label": "Mengambil layang-layang yang selalu miring, lalu belajar apa saja yang perlu untuk membetulkannya",
+            "label_en": "Taking a kite that always tilts and learning whatever is needed to fix it",
             "description": "Belajar terasa paling hidup ketika ada misteri atau tantangan konkret yang perlu dipecahkan.",
             "description_en": "Learning feels most alive when challenged with an authentic, unsolved problem.",
             "weights": {
@@ -2355,7 +2355,7 @@ export const CHAPTERS: Chapter[] = [
           }
         ],
         "title_en": "Question 10",
-        "contextPrompt_en": "You need to master a completely new subject. Which way feels most comfortable and effective for you?"
+        "contextPrompt_en": "The kite festival is two weeks away and you have never made one. How do you begin?"
       }
     ],
     "title_en": "HOW DO YOU THINK AND REASON?",
