@@ -1,8 +1,8 @@
-q01 flask-conical wrench palette messages-square smartphone sprout scroll-text lightbulb
+q01 flask-conical wrench palette messages-square database sprout scroll-text lightbulb
 q02 cog search user-round-search shapes chart-column globe scale piggy-bank
 q03 test-tubes hammer clapperboard message-circle trending-up hand-heart mountain-snow list-ordered
 q04 book-open-text pen-tool puzzle heart-handshake crown calendar-check archive graduation-cap
-q05 leaf pen-tool drill hand-heart chart-pie calendar-clock notebook-pen recycle
+q05 leaf mic drill hand-heart chart-pie calendar-clock notebook-pen recycle
 q06 plus calculator pencil-line chart-spline table sigma trending-up grid-3x3
 q07 plug book-marked clock-arrow-down lightbulb cable users monitor-smartphone hard-hat
 q08 siren clipboard-list sparkles box message-square-heart workflow wallet users-round

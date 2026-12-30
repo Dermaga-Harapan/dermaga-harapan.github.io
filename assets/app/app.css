@@ -3592,18 +3592,13 @@ html.dh-loop::view-transition-new(root), html[data-motion="off"]::view-transitio
 .rev__ic { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--tc); color: var(--ti); }
 .rev__ic .ic, .rev__ic svg { width: 18px; height: 18px; }
 .rev__row .btn { min-height: 44px; }
-.rev__send { border: 2px dashed var(--p-ink); border-radius: var(--r-card); padding: 16px 20px; background: var(--c-sky-l); }
-.rev__send label { display: grid; grid-template-columns: 28px 1fr; gap: 12px; cursor: pointer; line-height: 1.5; }
-.rev__send input { width: 26px; height: 26px; margin: 2px 0 0; accent-color: var(--p-ink); }
-.rev__send label b { display: block; }
-.rev__send p { margin: 10px 0 0 40px; font-size: 14.5px; }
+.rev__send { border: 2px dashed var(--p-ink); border-radius: var(--r-card); padding: 16px 20px; background: var(--c-sky-l); line-height: 1.5; }
 @media (max-width: 639px) {
   .rev__head { grid-template-columns: 1fr; } .rev__head > svg, .rev__head > img { width: 68px; }
   .rev__part summary { padding: 14px 16px; }
   .rev__row { grid-template-columns: 72px 1fr; padding: 12px 16px; align-items: start; }
   .rev__row img { width: 72px; height: 40px; }
   .rev__row .btn { grid-column: 2; justify-self: start; }
-  .rev__send p { margin-left: 0; }
   .rev__btns .btn { width: 100%; justify-content: center; }
 }
 

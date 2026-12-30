@@ -5,24 +5,24 @@ Simpan tiap gambar sebagai `assets/art/q/<id>.jpg` (800×446). Lampirkan q12.jpg
 **Blok gaya (sama untuk semua):** Hand-drawn illustration with confident dark ink outlines and soft, warm watercolour-style flat colour fills, like a detailed editorial storybook drawing. Wide landscape 16:9 frame, eye-level view, rich background detail, natural daylight, warm greens, terracotta, soft blues and sunny yellows. Characters are Indonesian teenagers (SMP/SMA age) with varied skin tones and hairstyles; some girls wear a hijab; school uniforms (white shirt with grey or blue) or casual clothes as the scene needs. Friendly, curious expressions. No text, letters, numbers, signs with writing, logos or watermarks anywhere in the image.
 
 ## B01
-Pesta pernikahan di kampung pada malam hari, lampu tenda padam; seorang remaja berbatik berpikir sementara tamu memakai lilin dan senter HP.
+Seorang remaja duduk santai di teras rumah pada Sabtu pagi, dikelilingi buku catatan, pot tanaman, kardus, dan kipas angin.
 
 ```
-An Indonesian village wedding party in the evening just after the power went out: unlit bulbs, candles and phone torches, a buffet table, restless guests in batik and kebaya, a teenager thinking, small children and a grandmother. Hand-drawn illustration with confident dark ink outlines and soft, warm watercolour-style flat colour fills, like a detailed editorial storybook drawing. Wide landscape 16:9 frame, eye-level view, rich background detail, natural daylight, warm greens, terracotta, soft blues and sunny yellows. Characters are Indonesian teenagers (SMP/SMA age) with varied skin tones and hairstyles; some girls wear a hijab; school uniforms (white shirt with grey or blue) or casual clothes as the scene needs. Friendly, curious expressions. No text, letters, numbers, signs with writing, logos or watermarks anywhere in the image.
+An Indonesian teenager in casual clothes sits on a house terrace on a relaxed Saturday morning, surrounded by a notebook, a small plant pot, a cardboard box and a desk fan. A quiet neighbourhood street is in the background. Hand-drawn illustration with confident dark ink outlines and soft, warm watercolour-style flat colour fills, like a detailed editorial storybook drawing. Wide landscape 16:9 frame, eye-level view, rich background detail, natural daylight, warm greens, terracotta, soft blues and sunny yellows. Characters are Indonesian teenagers (SMP/SMA age) with varied skin tones and hairstyles; some girls wear a hijab; school uniforms (white shirt with grey or blue) or casual clothes as the scene needs. Friendly, curious expressions. No text, letters, numbers, signs with writing, logos or watermarks anywhere in the image.
 ```
 
 ## B02
-Pasar malam di lapangan kampung: bianglala, komidi putar, lempar gelang, warung makanan, dan meja cek kesehatan gratis.
+Sekelompok siswa SMP berseragam putih-biru berkumpul di kelas dengan kertas karton, maket kardus, dan catatan wawancara untuk proyek tentang kampung mereka.
 
 ```
-A lively Indonesian village night market with strings of lights: a big wheel, a carousel, a ring toss, food stalls, a free health check table, and a teenager who has stopped to look around. Hand-drawn illustration with confident dark ink outlines and soft, warm watercolour-style flat colour fills, like a detailed editorial storybook drawing. Wide landscape 16:9 frame, eye-level view, rich background detail, natural daylight, warm greens, terracotta, soft blues and sunny yellows. Characters are Indonesian teenagers (SMP/SMA age) with varied skin tones and hairstyles; some girls wear a hijab; school uniforms (white shirt with grey or blue) or casual clothes as the scene needs. Friendly, curious expressions. No text, letters, numbers, signs with writing, logos or watermarks anywhere in the image.
+A group of Indonesian junior high students in white and blue uniforms, some girls in hijab, gather around desks with cardboard, a small model of a neighbourhood, notebooks and survey sheets. Hand-drawn illustration with confident dark ink outlines and soft, warm watercolour-style flat colour fills, like a detailed editorial storybook drawing. Wide landscape 16:9 frame, eye-level view, rich background detail, natural daylight, warm greens, terracotta, soft blues and sunny yellows. Characters are Indonesian teenagers (SMP/SMA age) with varied skin tones and hairstyles; some girls wear a hijab; school uniforms (white shirt with grey or blue) or casual clothes as the scene needs. Friendly, curious expressions. No text, letters, numbers, signs with writing, logos or watermarks anywhere in the image.
 ```
 
 ## B03
-Dermaga pulau kecil di siang hari: remaja menunggu perahu di antara penjual nasi, pemusik jalanan, nelayan, dan derek kecil.
+Seorang remaja berbaring di kasur pada malam hari, menatap layar HP dengan wajah penasaran.
 
 ```
-A small Indonesian island pier where passengers wait for a late boat: a teenager on a bag, a rice seller, a guitarist, fishermen, a small crane and a wooden ship. Hand-drawn illustration with confident dark ink outlines and soft, warm watercolour-style flat colour fills, like a detailed editorial storybook drawing. Wide landscape 16:9 frame, eye-level view, rich background detail, natural daylight, warm greens, terracotta, soft blues and sunny yellows. Characters are Indonesian teenagers (SMP/SMA age) with varied skin tones and hairstyles; some girls wear a hijab; school uniforms (white shirt with grey or blue) or casual clothes as the scene needs. Friendly, curious expressions. No text, letters, numbers, signs with writing, logos or watermarks anywhere in the image.
+An Indonesian teenager lies on a bed at night in a simple bedroom, looking at a phone screen with a curious, absorbed face. A small lamp lights the room. Hand-drawn illustration with confident dark ink outlines and soft, warm watercolour-style flat colour fills, like a detailed editorial storybook drawing. Wide landscape 16:9 frame, eye-level view, rich background detail, natural daylight, warm greens, terracotta, soft blues and sunny yellows. Characters are Indonesian teenagers (SMP/SMA age) with varied skin tones and hairstyles; some girls wear a hijab; school uniforms (white shirt with grey or blue) or casual clothes as the scene needs. Friendly, curious expressions. No text, letters, numbers, signs with writing, logos or watermarks anywhere in the image.
 ```
 
 ## B04
@@ -40,10 +40,10 @@ Two Indonesian high school students in white and grey uniforms, one girl in a hi
 ```
 
 ## B06
-Malam perpisahan di teras rumah: tetangga duduk di tikar, kardus pindahan bertumpuk, seorang kakek berdiri memberi sambutan.
+Seorang siswa menerima piala kecil dari guru di halaman sekolah; orang-orang yang pernah ia bantu bertepuk tangan.
 
 ```
-An evening gathering on the terrace of an Indonesian house: neighbours on woven mats with tea, moving boxes by the door, and a grandfather giving a short speech. Hand-drawn illustration with confident dark ink outlines and soft, warm watercolour-style flat colour fills, like a detailed editorial storybook drawing. Wide landscape 16:9 frame, eye-level view, rich background detail, natural daylight, warm greens, terracotta, soft blues and sunny yellows. Characters are Indonesian teenagers (SMP/SMA age) with varied skin tones and hairstyles; some girls wear a hijab; school uniforms (white shirt with grey or blue) or casual clothes as the scene needs. Friendly, curious expressions. No text, letters, numbers, signs with writing, logos or watermarks anywhere in the image.
+In an Indonesian schoolyard, a smiling teacher in batik hands a small golden trophy to a shy, happy teenage student on a low wooden stage, while the people the student has helped clap: a canteen seller, an elderly man with a walking stick, a younger pupil with a book, a neighbour with a basket of chillies and tomatoes. Hand-drawn illustration with confident dark ink outlines and soft, warm watercolour-style flat colour fills, like a detailed editorial storybook drawing. Wide landscape 16:9 frame, eye-level view, rich background detail, natural daylight, warm greens, terracotta, soft blues and sunny yellows. Characters are Indonesian teenagers (SMP/SMA age) with varied skin tones and hairstyles; some girls wear a hijab; school uniforms (white shirt with grey or blue) or casual clothes as the scene needs. Friendly, curious expressions. No text, letters, numbers, signs with writing, logos or watermarks anywhere in the image.
 ```
 
 ## M-S-1

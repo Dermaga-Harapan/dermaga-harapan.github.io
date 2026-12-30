@@ -5,8 +5,8 @@
     "rumpun": "D",
     "bidang": null,
     "q": {
-      "id": "Ada delapan tikar di balai warga, dan tiap tikar menunggu satu kakak pendamping. Kamu duduk di tikar yang mana?",
-      "en": "There are eight mats in the community hall, each waiting for one older helper. Which mat do you sit on?"
+      "id": "Sekolahmu mengadakan pekan berbagi ilmu. Selama seminggu kamu boleh menemani satu kelompok belajar. Siapa yang paling ingin kamu temani?",
+      "en": "Your school holds a week of sharing knowledge. You may join one learning group. Who would you most like to help?"
     },
     "img": {
       "scene": "Siswa SMA berseragam putih-abu menemani beberapa kelompok belajar di sekolah dan balai warga: anak TK, anak SD, adik SMP, dan warga dewasa.",
@@ -293,8 +293,8 @@
     "rumpun": "D",
     "bidang": null,
     "q": {
-      "id": "Hari pertama tempat belajar gratismu dibuka, anak yang datang jauh lebih banyak dari perkiraan. Kamu langsung mengambil bagian apa?",
-      "en": "On the first day of your free study place, far more children come than you expected. Which part do you take on right away?"
+      "id": "Kamu dan teman sekelas membuka tempat belajar gratis setiap sore di balai warga. Apa yang paling ingin kamu kerjakan di sana?",
+      "en": "You and classmates run free afternoon study sessions at the community hall. What would you most like to do there?"
     },
     "img": {
       "scene": "Beberapa remaja SMA mengajar anak-anak dan adik SMP di balai warga pada sore hari, ada papan tulis kecil dan tikar.",
@@ -579,8 +579,8 @@
     "rumpun": "D",
     "bidang": null,
     "q": {
-      "id": "Sepulang dari \"Hari Belajar Ceria\", anak-anak SD masih membicarakan satu hal. Kamu berharap hal itu hasil kerjamu di bagian mana?",
-      "en": "After the \"Fun Learning Day\", the primary school children keep talking about one thing. Which part do you hope it was, thanks to you?"
+      "id": "OSIS mengajak kelasmu mengadakan \"Hari Belajar Ceria\" untuk SD dekat sekolah. Tugas mana yang paling ingin kamu ambil?",
+      "en": "The student council asks your class to run a \"Fun Learning Day\" for a nearby primary school. What would you take on that day?"
     },
     "img": {
       "scene": "Halaman SD yang ramai dengan stan-stan belajar; siswa SMP dan SMA membantu anak-anak SD di setiap stan.",
@@ -865,8 +865,8 @@
     "rumpun": "D",
     "bidang": null,
     "q": {
-      "id": "Pos ronda di kampungmu sekarang punya rak buku. Sore ini hujan rintik dan pengunjungnya beragam. Siapa yang kamu hampiri duluan?",
-      "en": "The night-watch post in your neighbourhood now has a bookshelf. It is drizzling this afternoon and all kinds of visitors come. Whom do you go to first?"
+      "id": "Pemuda kampungmu membuka sudut baca di pos ronda. Pengunjungnya dari balita sampai orang dewasa. Siapa yang paling ingin kamu bantu setiap minggu?",
+      "en": "Young people open a reading corner at the neighbourhood guard post. Visitors range from toddlers to adults. Who would you most like to help each week?"
     },
     "img": {
       "scene": "Sudut baca sederhana di pos kampung dengan rak buku kayu; remaja menemani balita, anak, remaja, dan warga dewasa membaca.",
@@ -1149,8 +1149,8 @@
     "rumpun": "D",
     "bidang": null,
     "q": {
-      "id": "Malam kedua perkemahan Pramuka, kakak pembina kelelahan dan memintamu menggantikan satu kegiatan. Kamu pilih menggantikan yang mana?",
-      "en": "On the second night of scout camp, the leader is worn out and asks you to take over one activity. Which one do you take?"
+      "id": "Kamu membantu kakak pembina di perkemahan Pramuka adik kelas selama tiga hari. Apa yang paling ingin kamu lakukan?",
+      "en": "You help the Scout leader at a three-day camp for younger students. What would you most like to do?"
     },
     "img": {
       "scene": "Bumi perkemahan Pramuka dengan tenda-tenda; kakak pembina SMA mendampingi adik-adik SMP dan SD di berbagai kegiatan.",
@@ -1437,8 +1437,8 @@
     "rumpun": "D",
     "bidang": null,
     "q": {
-      "id": "Lorong kosong di sekolah boleh kalian ubah menjadi pojok belajar adik kelas. Kamu datang besok pagi dengan rencana apa?",
-      "en": "You may turn an empty corridor into a study corner for younger students. What plan do you bring tomorrow morning?"
+      "id": "Kelasmu membuat pojok belajar untuk adik-adik di sekolah. Bagian mana yang paling ingin kamu kerjakan?",
+      "en": "Your class makes a study corner for younger students. Which part would you most like to do?"
     },
     "img": {
       "scene": "Siswa SMA menata pojok belajar di lorong sekolah: rak, alat peraga, layar kecil, dan papan jadwal.",
@@ -1723,8 +1723,8 @@
     "rumpun": "D",
     "bidang": "D1",
     "q": {
-      "id": "Orang tuamu dan para bibi asyik mengobrol, dan delapan anak kecil sekarang menatapmu. Kamu mulai dengan apa?",
-      "en": "Your parents and aunts are deep in talk, and eight small children are now looking at you. What do you start with?"
+      "id": "Saat libur, adik sepupu dan teman-temannya bermain ke rumahmu. Ada yang masih balita dan ada yang sudah SD. Kegiatan mana yang paling ingin kamu lakukan bersama mereka?",
+      "en": "During the holidays, your little cousins and their friends come over. Some are toddlers, some are in primary school. What would you most like to do with them?"
     },
     "img": {
       "scene": "Ruang tamu sederhana penuh anak kecil; remaja bermain dengan balita di tikar dan membantu anak SD dengan buku di meja.",
@@ -2009,8 +2009,8 @@
     "rumpun": "D",
     "bidang": "D1",
     "q": {
-      "id": "Guru di sekolah kecil itu berkata, \"Satu jam ini saya titip anak-anak, ya.\" Jam itu kamu isi bagaimana?",
-      "en": "The teacher at the small school says, \"Look after the children for an hour, will you?\" How do you fill that hour?"
+      "id": "Kamu menjadi relawan sehari di sekolah kecil yang punya kelas TK dan SD. Kegiatan mana yang paling ingin kamu bantu?",
+      "en": "You volunteer for a day at a small school that has both kindergarten and primary classes. What would you most like to do that day?"
     },
     "img": {
       "scene": "Sekolah kecil dengan halaman bermain TK di satu sisi dan ruang kelas SD di sisi lain; remaja relawan membantu di keduanya.",
@@ -2295,8 +2295,8 @@
     "rumpun": "D",
     "bidang": "D2",
     "q": {
-      "id": "Ujian tinggal dua hari. Di teras rumahmu, teman-teman saling menunjuk bagian yang tidak mereka mengerti. Bagian mana yang membuatmu langsung mengambil kapur?",
-      "en": "The exam is two days away. On your terrace, friends point to parts they do not get. Which makes you reach for the chalk?"
+      "id": "Kelompok belajarmu berkumpul menjelang ujian. Teman-teman memintamu membantu satu bagian. Bagian mana yang paling ingin kamu pilih?",
+      "en": "Your study group meets before the end-of-year exams. Friends ask you to explain one topic. What would you most like to explain or prepare?"
     },
     "img": {
       "scene": "Sekelompok siswa SMP duduk melingkar di teras rumah dengan buku dan papan kecil; satu siswa sedang menjelaskan.",
@@ -2581,8 +2581,8 @@
     "rumpun": "D",
     "bidang": "D2",
     "q": {
-      "id": "Rombongan anak SD masuk ke aula pameran sains, dan salah satu dari mereka menarik tanganmu. Kamu membawanya ke stan mana?",
-      "en": "Primary school children enter the science hall and one of them takes your hand. Which stall do you take them to?"
+      "id": "Sekolahmu mengadakan pameran sains untuk siswa SD di sekitar. Stan mana yang paling ingin kamu pandu?",
+      "en": "Your school holds a science fair for nearby primary pupils. You run one stall. Which stall would you most like to guide?"
     },
     "img": {
       "scene": "Aula sekolah berisi stan-stan pameran sains; siswa SMA menjelaskan percobaan kepada rombongan anak SD.",
@@ -2868,8 +2868,8 @@
     "rumpun": "D",
     "bidang": "D3",
     "q": {
-      "id": "Guru berhalangan hadir, dan adik kelas menunggu. Kamu punya waktu satu jam pelajaran dan bebas mengisinya. Kamu membawakan apa?",
-      "en": "The teacher cannot come and the younger class is waiting. You have one lesson and a free hand. What do you bring them?"
+      "id": "Kelasmu bergiliran mengajar adik kelas, dan kamu boleh memilih topik sendiri. Topik mana yang paling ingin kamu ajarkan?",
+      "en": "Your class takes turns presenting to younger students, and you may choose your own topic. Which topic would be the most fun to teach?"
     },
     "img": {
       "scene": "Ruang kelas SMP; seorang siswa SMA berdiri di depan dengan gambar dan peta di papan, adik kelas menyimak.",
@@ -3153,8 +3153,8 @@
     "rumpun": "D",
     "bidang": "D3",
     "q": {
-      "id": "Balai warga ramai oleh anak SMP yang bosan liburan. Tersedia satu ruangan untukmu selama seminggu. Apa yang terjadi di ruangan itu?",
-      "en": "The community hall is full of younger teens bored with the holiday. One room is yours for a week. What happens in it?"
+      "id": "Balai warga mengadakan kegiatan belajar liburan untuk anak SMP. Kegiatan mana yang paling ingin kamu pandu?",
+      "en": "You are organising holiday learning activities for junior high kids at the village hall. Which session would you most like to lead?"
     },
     "img": {
       "scene": "Balai warga yang dibagi beberapa sudut kelas; remaja SMA memandu anak-anak SMP dengan peta, buku, dan kertas plano.",
@@ -3438,8 +3438,8 @@
     "rumpun": "D",
     "bidang": "D4",
     "q": {
-      "id": "Peluit berbunyi, pekan ekstrakurikuler dimulai, dan adik kelas berlarian memilih tempat. Kamu sudah berdiri menunggu mereka di mana?",
-      "en": "The whistle blows, club week begins, and younger students run to pick a spot. Where are you already standing, waiting for them?"
+      "id": "Sekolahmu mengadakan pekan ekstrakurikuler, dan kamu membantu melatih adik kelas. Kegiatan mana yang paling ingin kamu pandu?",
+      "en": "Your school holds an extracurricular week, and you are asked to help coach younger students. Which activity would you most like to lead?"
     },
     "img": {
       "scene": "Halaman dan ruang sekolah yang ramai kegiatan ekskul: melukis, menari, bola voli, bengkel motor, dan bazar.",
@@ -3723,8 +3723,8 @@
     "rumpun": "D",
     "bidang": "D4",
     "q": {
-      "id": "Setiap Sabtu pagi, remaja kampungmu berkumpul untuk belajar satu keterampilan. Minggu ini giliranmu memimpin. Apa isinya?",
-      "en": "Every Saturday morning the young people of your village meet to learn a skill. This week it is your turn to lead. What is it?"
+      "id": "Kamu dan teman membuka kelas keterampilan setiap Sabtu pagi untuk remaja di kampungmu. Kelas mana yang paling ingin kamu bantu?",
+      "en": "You and your friends start Saturday morning skills classes for teenagers in your neighbourhood. Which class would you most like to run?"
     },
     "img": {
       "scene": "Lapangan dan balai kampung pada Sabtu pagi; remaja belajar membatik, bermain musik, berolahraga, dan memperbaiki motor.",
@@ -4008,8 +4008,8 @@
     "rumpun": "D",
     "bidang": "D5",
     "q": {
-      "id": "Ada teman yang selalu pulang paling cepat karena merasa sekolah tidak ramah baginya. Kamu dan para guru ingin mengubah itu. Langkahmu apa?",
-      "en": "One friend always goes home first because school does not feel welcoming. You and the teachers want to change that. What is your step?"
+      "id": "Sekolahmu memulai program \"sekolah ramah untuk semua\", dan kamu diajak membantu para guru. Kegiatan mana yang paling ingin kamu bantu?",
+      "en": "Your school starts a \"school for everyone\" programme. You are invited to help for one semester. How would you like to help?"
     },
     "img": {
       "scene": "Sekolah yang ramai kegiatan; siswa SMA membantu teman, menyiapkan bahan belajar, dan menata papan pengumuman.",
@@ -4298,8 +4298,8 @@
     "rumpun": "D",
     "bidang": "D5",
     "q": {
-      "id": "Rumah belajar di balai warga dibuka malam ini. Yang datang kakek, remaja, juga anak-anak. Kamu mengambil peran apa?",
-      "en": "The learning house in the community hall opens tonight. Grandparents, teenagers and children come. What role do you take?"
+      "id": "Desa atau kelurahanmu membuka rumah belajar di balai warga. Kegiatan mana yang paling ingin kamu bantu?",
+      "en": "Your village or ward opens a shared learning house at the community hall. What would you like to offer or run there?"
     },
     "img": {
       "scene": "Balai warga yang menjadi rumah belajar: warga dewasa belajar membaca, anak berkebutuhan khusus belajar, dan remaja mengatur jadwal.",

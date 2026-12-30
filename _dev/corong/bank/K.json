@@ -5,8 +5,8 @@
     "rumpun": "K",
     "bidang": null,
     "q": {
-      "id": "Adik sepupumu demam. Petugas puskesmas sudah memeriksanya, dan rumah menjadi lebih sepi dari biasanya. Malam itu perhatianmu tertuju ke mana?",
-      "en": "Your little cousin has a fever. The clinic has checked them and the house is quieter than usual. Where does your attention go that night?"
+      "id": "Adik sepupumu demam dan sudah diperiksa di puskesmas. Orang tuanya merawatnya di rumah, dan kamu ingin membantu atau belajar. Mana yang paling ingin kamu lakukan?",
+      "en": "Your young cousin has a fever and has been seen at the health centre. The parents are caring for them at home, and you want to help or learn. What would you most like to do?"
     },
     "img": {
       "scene": "Rumah sederhana di malam hari, keluarga mengurus adik sepupu yang demam di kasur.",
@@ -298,8 +298,8 @@
     "rumpun": "K",
     "bidang": null,
     "q": {
-      "id": "Seorang pelari tersandung di putaran kedua lomba antarkelas. Guru dan petugas sudah menanganinya. Untuk lomba berikutnya, kamu ingin membantu di bagian mana?",
-      "en": "A runner trips on the second lap of the class race. The teacher and medic have it in hand. Where would you help at the next race?"
+      "id": "Sekolahmu mengadakan lomba lari antarkelas. Guru olahraga dan petugas kesehatan mengajak siswa membantu. Bagian mana yang paling ingin kamu kerjakan?",
+      "en": "Your school holds a running competition between classes. The PE teacher and health staff ask students to help. Which part would you most like to do?"
     },
     "img": {
       "scene": "Lapangan sekolah saat class meeting, seorang siswa duduk memegang pergelangan kaki, teman-teman membantu.",
@@ -586,8 +586,8 @@
     "rumpun": "K",
     "bidang": null,
     "q": {
-      "id": "Pagi di posyandu selalu riuh: balita menangis, ibu-ibu mengantre, timbangan berderit. Kamu datang membantu dan langsung menuju ke mana?",
-      "en": "Mornings at the posyandu, the monthly mother-and-child clinic, are always lively. You come to help. Where do you head straight away?"
+      "id": "Hari Minggu kamu membantu kegiatan posyandu, tempat ibu dan balita memeriksakan kesehatannya. Tugas mana yang paling ingin kamu bantu?",
+      "en": "On Sunday you help at the posyandu, where mothers and small children have health checks. Which task would you most like to help with?"
     },
     "img": {
       "scene": "Posyandu di teras balai warga, ada timbangan bayi, ibu-ibu antre, remaja membantu.",
@@ -874,8 +874,8 @@
     "rumpun": "K",
     "bidang": null,
     "q": {
-      "id": "Nenek baru pulih dan sekarang tinggal di rumahmu. Di pintu kulkas ada daftar bantuan untuk seminggu. Bagian mana yang kamu lingkari?",
-      "en": "Your grandmother is recovering and now lives with you. The week's list of tasks is on the fridge door. Which one do you circle?"
+      "id": "Nenekmu tinggal bersamamu dan baru pulih dari sakit. Keluargamu berbagi tugas untuk membantunya. Bagian mana yang paling ingin kamu lakukan?",
+      "en": "Your grandmother lives with you and has just recovered from an illness. Your family shares the work of helping her. Which part would you most like to do?"
     },
     "img": {
       "scene": "Ruang keluarga, nenek duduk di kursi, cucu remaja membantu dengan berbagai cara.",
@@ -1158,8 +1158,8 @@
     "rumpun": "K",
     "bidang": null,
     "q": {
-      "id": "Tiga tetangga terkena demam berdarah dalam seminggu. Petugas puskesmas mengumpulkan anak muda di pos ronda. Saat ditanya siapa mau apa, kamu mengangkat tangan untuk yang mana?",
-      "en": "Three neighbours catch dengue in a week. The clinic staff gather the young people. When they ask who will do what, which one do you raise your hand for?"
+      "id": "Saat musim hujan, beberapa warga di kampungmu terkena demam berdarah. Petugas puskesmas mengajak anak muda membantu. Kegiatan mana yang paling ingin kamu ikuti?",
+      "en": "In the rainy season several residents get dengue fever. Health centre staff ask young people to help. Which activity would you most like to join?"
     },
     "img": {
       "scene": "Gang kampung saat musim hujan, remaja membawa senter dan buku catatan, ada poster di dinding.",
@@ -1442,8 +1442,8 @@
     "rumpun": "K",
     "bidang": null,
     "q": {
-      "id": "Pekan kesehatan di sekolahmu hampir tutup, dan kamu masih punya waktu untuk satu stan. Kamu menuju stan yang mana?",
-      "en": "Health week at your school is about to close and you have time for one more stall. Which one do you go to?"
+      "id": "Sekolahmu mengadakan pekan kesehatan bersama guru dan petugas puskesmas. Setiap siswa membantu satu stan. Stan mana yang paling ingin kamu bantu?",
+      "en": "Your school holds a health week with teachers and health centre staff. Each student helps at one stand. Which would you most like?"
     },
     "img": {
       "scene": "Halaman sekolah penuh stan kecil bertenda dengan berbagai kegiatan kesehatan.",
@@ -1727,8 +1727,8 @@
     "rumpun": "K",
     "bidang": "K1",
     "q": {
-      "id": "Antrean pemeriksaan gratis di balai warga mengular sampai jalan. Petugas mengajakmu mendekat dan melihat dari samping. Bagian mana yang kamu dekati?",
-      "en": "The queue for free check-ups at the hall reaches the street. The staff invite you to come closer and watch. Which part do you go up to?"
+      "id": "Ada pemeriksaan kesehatan gratis di balai warga, lengkap dengan pojok gigi dan pojok hewan. Kamu membantu petugas. Bagian mana yang paling ingin kamu ikuti?",
+      "en": "There is a free health check at the community hall, with a dental corner and an animal corner. You help the staff. Which part would you most like to join?"
     },
     "img": {
       "scene": "Balai warga dengan meja pemeriksaan warga, kursi periksa gigi sederhana, dan pojok hewan di luar.",
@@ -2012,8 +2012,8 @@
     "rumpun": "K",
     "bidang": "K1",
     "q": {
-      "id": "Sampul tugas IPA-mu bertuliskan \"Tubuh\". Isinya boleh apa saja, asalkan kamu sanggup menekuninya sebulan. Apa judulmu?",
-      "en": "Your science project cover says \"The Body\". It can hold anything you can stay with for a month. What is your title?"
+      "id": "Guru IPA memberi tugas bertema \"tubuh dan kesehatan\" selama sebulan. Topik mana yang paling ingin kamu pilih?",
+      "en": "Your science teacher gives a free month-long project on \"the body and health\". Which topic would you most like to investigate?"
     },
     "img": {
       "scene": "Meja kelas dengan berbagai proyek siswa: model rahang plastisin, poster tubuh, foto hewan.",
@@ -2296,8 +2296,8 @@
     "rumpun": "K",
     "bidang": "K2",
     "q": {
-      "id": "Balai warga penuh dari pagi: ibu hamil, bayi, anak-anak, dan lansia, semuanya punya kegiatan sendiri. Kamu bergabung di kegiatan mana?",
-      "en": "The hall is full from early on: expectant mothers, babies, children and elders, each with their own session. Which session do you join?"
+      "id": "Selama seminggu kamu membantu petugas di balai warga. Ada kelas ibu hamil, posyandu, terapi anak, dan senam lansia. Kegiatan mana yang paling ingin kamu bantu?",
+      "en": "For a week you help staff at the community hall. There is a class for expectant mothers, a baby clinic, children's therapy and exercise for older people. Which would you most like to help with?"
     },
     "img": {
       "scene": "Balai warga yang ramai dengan beberapa sudut kegiatan kesehatan sekaligus.",
@@ -2578,8 +2578,8 @@
     "rumpun": "K",
     "bidang": "K2",
     "q": {
-      "id": "Liburan tersisa satu minggu. Ibumu berkata, \"Pilih satu saja, tapi ikuti sampai selesai.\" Kamu pilih yang mana?",
-      "en": "One week of holiday is left. Your mother says, \"Pick just one, but see it through.\" Which do you pick?"
+      "id": "Saat liburan sekolah, kamu boleh mengikuti satu kegiatan selama seminggu. Kegiatan mana yang paling ingin kamu ikuti?",
+      "en": "In the school holidays you may join one activity for a week. Which would you most like?"
     },
     "img": {
       "scene": "Kolase beberapa tempat: rumah keluarga dengan bayi, UKS, lapangan bulu tangkis, teras rumah kakek.",
@@ -2861,8 +2861,8 @@
     "rumpun": "K",
     "bidang": "K3",
     "q": {
-      "id": "Lemari obat UKS berantakan, papan menu kantin kosong, dan OSIS menyerahkan keduanya kepadamu dan teman-teman. Kamu mengerjakan apa?",
-      "en": "The medicine cupboard is a mess, the canteen menu board is blank, and the student council leaves both to you and your friends. What do you work on?"
+      "id": "OSIS mengajakmu membenahi kantin, UKS, dan papan informasi kesehatan sekolah. Tugas mana yang paling ingin kamu kerjakan?",
+      "en": "The student council asks you to improve the canteen, the health room and the health notice board. Which job would you most like?"
     },
     "img": {
       "scene": "Kantin sekolah dan ruang UKS bersebelahan, siswa menata lemari obat dan papan menu.",
@@ -3152,8 +3152,8 @@
     "rumpun": "K",
     "bidang": "K3",
     "q": {
-      "id": "Di meja lab ada jahe, tablet vitamin, bekal, dan air putih. Guru hanya berkata, \"Buat sesuatu dari pertanyaanmu sendiri.\" Kamu mencoba apa?",
-      "en": "On the lab table are ginger, vitamin tablets, a packed lunch and water. \"Make something from your own question,\" says the teacher. What do you try?"
+      "id": "Kelas IPA-mu mengerjakan proyek akhir bertema \"makanan, obat, dan tubuh\". Proyek mana yang paling ingin kamu pilih?",
+      "en": "Your science class is choosing a final project on \"food, medicine, and the body\". Which project would you most like to do?"
     },
     "img": {
       "scene": "Laboratorium sekolah sederhana dengan gelas ukur, tablet vitamin, bekal makanan, dan buku catatan.",
@@ -3442,8 +3442,8 @@
     "rumpun": "K",
     "bidang": "K4",
     "q": {
-      "id": "Hujan belum berhenti, dan banyak tetangga sakit perut dalam waktu berdekatan. Petugas puskesmas mengajakmu berkeliling. Kamu membantu apa?",
-      "en": "The rain has not stopped and many neighbours have upset stomachs at about the same time. The clinic staff take you along. What do you help with?"
+      "id": "Saat musim hujan, banyak warga di lingkunganmu terkena diare. Petugas puskesmas mengajak remaja membantu. Apa yang paling ingin kamu lakukan?",
+      "en": "In the rainy season many neighbours get diarrhoea. The clinic asks teenagers to help. What would you most like to do?"
     },
     "img": {
       "scene": "Lingkungan rumah warga dengan sumur, saluran air, bengkel kecil, dan posko kesehatan.",
@@ -3728,8 +3728,8 @@
     "rumpun": "K",
     "bidang": "K4",
     "q": {
-      "id": "Seorang adik kelas terpeleset di tangga kemarin. Tim \"sekolah sehat dan aman\" dibentuk hari ini, dan kamu ikut. Kamu memulai dari apa?",
-      "en": "A younger student slipped on the stairs yesterday. A \"healthy, safe school\" team forms today and you join. What do you start with?"
+      "id": "Sekolahmu ingin menjadi \"sekolah sehat dan aman\" dan membentuk tim siswa. Tugas mana yang paling ingin kamu ambil?",
+      "en": "Your school wants to become a \"healthy and safe school\". The principal forms a student team. If you joined the team, what would you like to do?"
     },
     "img": {
       "scene": "Lingkungan sekolah: tangga, toilet, ruang kelas, UKS, dan papan pengumuman.",

@@ -552,8 +552,8 @@
 
 
   /* ---------------- the review: every answer once more before anything is counted or sent ----------------
-     Nothing leaves the browser on this page. The box for the team's copy starts empty, and the result is the same either way. */
-  let edit = false, openStage = 1, sendCopy = false;
+     Nothing leaves the browser until the finish button is pressed, and the page says what is sent then. */
+  let edit = false, openStage = 1;
   const whole = r => !!r && r.order.every(id => r.answers[id]) && !(r.order.length < DH.MAX && DH.nextQuestion(r.order, r.answers));
   function toReview() {
     const r = DH.run(); if (!r || finishing) return; clearTimeout(advTimer);
@@ -579,14 +579,11 @@
         <h1 id="rev-h" tabindex="-1">${L('Periksa dulu sebelum berlabuh', 'One last look before you dock')}</h1>
         <p>${L('Ini semua pilihanmu tadi. Kalau ada yang terasa kurang pas, ganti saja sekarang. Hasilnya baru dihitung setelah kamu menekan tombol selesai.', 'These are all your choices. If one does not feel right, change it now. Your result is only worked out after you press the finish button.')}</p></div></header>
       ${parts.map((p, i) => p.length ? `<details class="rev__part" data-part="${i + 1}"${openStage === i + 1 ? ' open' : ''}><summary><span class="rev__n">${L('Tahap', 'Stage')} ${i + 1}</span><b>${esc(t(DH.STAGES[i + 1]))}</b><small>${L(`${p.length} jawaban`, `${p.length} answers`)}</small></summary><ol>${p.map(row).join('')}</ol></details>` : '').join('')}
-      <div class="rev__send"><label><input type="checkbox" data-send${sendCopy ? ' checked' : ''}><span><b>${L('Kirim salinannya ke tim Dermaga Harapan', 'Send a copy to the Dermaga Harapan team')}</b>
-        ${L('Isinya nama, sekolah, kelas, jenjang, cita-cita, jawaban, serta ringkasan dan tautan hasilmu. Tim memakainya untuk meninjau hasil dan mendukung pendampingan BK.', 'It holds your name, school, grade, level, aspiration, answers, and the summary and link of your result. The team uses it to review results and support school counselling.')}</span></label>
-        <p>${L('Boleh tidak dicentang. Hasilmu tetap sama dan tetap tersimpan di browser ini.', 'You may leave this unticked. Your result stays the same and is still kept in this browser.')}</p></div>
+      <p class="rev__send">${L('Setelah kamu menekan tombol selesai, salinan jawaban dan hasilmu masuk ke catatan tim Dermaga Harapan, sesuai ketentuan yang kamu setujui di awal.', 'Once you press the finish button, a copy of your answers and result goes to the Dermaga Harapan team\'s records, as in the terms you agreed to at the start.')}</p>
       <div class="btn-row rev__btns"><button class="btn btn--primary" type="button" data-done>${L('Selesai dan lihat hasil', 'Finish and see my result')}${arrow}</button><button class="btn btn--secondary" type="button" data-last>← ${L('Kembali ke soal terakhir', 'Back to the last question')}</button></div>
     </section>`;
     root.querySelectorAll('.rev__part').forEach(d => d.addEventListener('toggle', () => { if (d.open) openStage = +d.dataset.part; }));
     root.querySelectorAll('[data-change]').forEach(b => b.onclick = () => { const x = DH.run(); x.idx = +b.dataset.change; LS.set('dh_run', x); edit = true; view = 'quiz'; warn = info = ''; render(); focusTop(); });
-    root.querySelector('[data-send]').onchange = e => { sendCopy = e.target.checked; };
     root.querySelector('[data-last]').onclick = () => { view = 'quiz'; render(); focusTop(); };
     root.querySelector('[data-done]').onclick = () => finish();
   }
@@ -627,7 +624,7 @@
     const res = Object.assign({ bio, answers, order, at: Date.now(), cert: DH.newCertNo() }, r.bank ? { bank: r.bank } : {});
     try {
       const out = DH.compute(res); res.brief = DH.brief(out);
-      res.sent = !!sendCopy; if (sendCopy) DH.sendToSheet(res, out);
+      DH.sendToSheet(res, out);
       DH.registerCert(res.cert, { name: bio.name, school: bio.school, grade: bio.grade, arch: res.brief.badge || '', at: res.at });
     } catch (e) { console.warn(e); }
     LS.set('dh_result', res); LS.del('dh_run');
