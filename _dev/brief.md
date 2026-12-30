@@ -3489,7 +3489,7 @@ Urutan sama dengan tampilan. Teks Inggris ditulis miring di bawah teks Indonesia
   1. Kami mengumpulkan data seminimal mungkin (nama sekolah, jenjang, dan nama panggilan). · *We collect minimal data (school name, education level, and self-chosen name).*
   2. Nama siswa dan hasil individual tidak pernah ditampilkan secara publik. · *Individual student names or private results are never displayed publicly.*
   3. Nama sekolah dikumpulkan untuk meninjau ulang hasil, memantau sebaran peserta, dan membantu evaluasi pendampingan sekolah. · *School names are collected to review results, see how widely the tool is used, and help evaluate counselling support at schools.*
-  4. Hasil asesmen adalah bahan refleksi, bukan diagnosis psikologis atau vonis masa depan. · *Assessment results are exploratory reflections, not psychiatric diagnoses or final decrees.*
+  4. Hasil tes adalah bahan refleksi, bukan diagnosis psikologis atau vonis masa depan. · *Test results are exploratory reflections, not psychiatric diagnoses or final decrees.*
 
 ### B9. Ajakan penutup
 - Judul: **Siap Mengenali Kompas Potensi Dirimu?** · *Ready to Uncover Your Compass?*

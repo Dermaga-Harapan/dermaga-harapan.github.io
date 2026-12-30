@@ -33,13 +33,13 @@ def page(name, title_id, title_en, desc, body, scripts, current=None, results=Fa
 {extra_head}
 </head>
 <body>
-<script src="assets/app/muat.js?v=154"></script>
+<script src="assets/app/muat.js?v=155"></script>
 {nav(current, results)}
 {body}
 {FOOT}
-<script src="assets/app/config.js?v=154"></script>
+<script src="assets/app/config.js?v=155"></script>
 <script src="assets/data/questions.js"></script>
-<script src="assets/app/core.js?v=154"></script>
+<script src="assets/app/core.js?v=155"></script>
 {scripts}
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
@@ -47,13 +47,13 @@ def page(name, title_id, title_en, desc, body, scripts, current=None, results=Fa
 </html>
 '''
     if name in ANIM_PAGES:   # the pages that show Dema (the seagull) or the lantern load the animation sheet (assets/css/animasi.css)
-        app = '<link rel="stylesheet" href="assets/app/app.css?v=154">'
+        app = '<link rel="stylesheet" href="assets/app/app.css?v=155">'
         assert app in out
-        out = out.replace(app, app + '\n<link rel="stylesheet" href="assets/css/animasi.css?v=154">', 1)
+        out = out.replace(app, app + '\n<link rel="stylesheet" href="assets/css/animasi.css?v=155">', 1)
     if name == 'kampus.html':   # Info Kampus has its own quieter look (assets/app/kampus.css)
-        app = '<link rel="stylesheet" href="assets/app/app.css?v=154">'
+        app = '<link rel="stylesheet" href="assets/app/app.css?v=155">'
         assert app in out
-        out = out.replace(app, app + '\n<link rel="stylesheet" href="assets/app/kampus.css?v=154">', 1)
+        out = out.replace(app, app + '\n<link rel="stylesheet" href="assets/app/kampus.css?v=155">', 1)
     if name != 'hasil.html':   # only the results page loads three.js (the closing scene)
         out = '\n'.join(l for l in out.split('\n') if 'type="importmap"' not in l)
     if name == 'tes.html':   # inside the test the student has already set sail: no "Set sail" buttons
@@ -65,15 +65,15 @@ def page(name, title_id, title_en, desc, body, scripts, current=None, results=Fa
 
 # ---------------- tes.html ----------------
 page('tes.html', 'Tes Dermaga Harapan: 30 pertanyaan minat, bidang, dan jurusan', 'Dermaga Harapan test: 30 questions on interests, fields and majors',
-     'Panduan singkat dan asesmen adaptif 30 pertanyaan dengan 8 pilihan, dalam bahasa Indonesia dan Inggris.',
+     'Panduan singkat dan 30 pertanyaan minat dengan 8 pilihan, dalam bahasa Indonesia dan Inggris.',
      '<main class="app" id="top"><div class="wrap" data-app></div></main>',
-     '<script src="assets/data/engine.js?v=154"></script>\n<script src="assets/data/option-art.js?v=154"></script>\n<script src="assets/app/bank-loader.js?v=154"></script>\n<script src="assets/app/voyage-map.js?v=154"></script>\n<script src="assets/app/sparks.js?v=154"></script>\n<script src="assets/app/qr.js?v=154"></script>\n<script src="assets/app/quiz.js?v=154"></script>')
+     '<script src="assets/data/engine.js?v=155"></script>\n<script src="assets/data/option-art.js?v=155"></script>\n<script src="assets/app/bank-loader.js?v=155"></script>\n<script src="assets/app/voyage-map.js?v=155"></script>\n<script src="assets/app/sparks.js?v=155"></script>\n<script src="assets/app/qr.js?v=155"></script>\n<script src="assets/app/quiz.js?v=155"></script>')
 
 # ---------------- hasil.html ----------------
 page('hasil.html', 'Hasil Dermaga Harapan: peta potensi, cara belajar, karier dan jurusan', 'Dermaga Harapan results: potential map, how you like to learn, careers and majors',
      'Kilas cerita lima slide dan laporan lengkap: kekuatan, bukti pilihan, ide karier multijalur, jurusan, SWOT, dan kartu diskusi.',
      '<main id="top" data-app></main>',
-     '<script src="assets/data/engine.js?v=154"></script>\n<script src="assets/data/option-art.js?v=154"></script>\n<script src="assets/app/bank-loader.js?v=154"></script>\n<script src="assets/app/voyage-map.js?v=154"></script>\n<script src="assets/app/sparks.js?v=154"></script>\n<script src="assets/app/qr.js?v=154"></script>\n<script src="assets/app/finale.js?v=154"></script>\n<script src="assets/app/report.js?v=154"></script>', results=True)
+     '<script src="assets/data/engine.js?v=155"></script>\n<script src="assets/data/option-art.js?v=155"></script>\n<script src="assets/app/bank-loader.js?v=155"></script>\n<script src="assets/app/voyage-map.js?v=155"></script>\n<script src="assets/app/sparks.js?v=155"></script>\n<script src="assets/app/qr.js?v=155"></script>\n<script src="assets/app/finale.js?v=155"></script>\n<script src="assets/app/report.js?v=155"></script>', results=True)
 
 # ---------------- kampus.html ----------------
 page('kampus.html', 'Info Kampus Dermaga Harapan: jadwal seleksi PTN dan beasiswa 2027', 'Dermaga Harapan campus info: 2027 admissions and scholarship timeline',
@@ -101,11 +101,11 @@ page('kampus.html', 'Info Kampus Dermaga Harapan: jadwal seleksi PTN dan beasisw
 </section>
 <div class="ombak ombak--paper" aria-hidden="true"></div>
 <div class="wrap" data-app></div></main>''',
-     '<script src="assets/app/cinema.js?v=154"></script>\n<script src="assets/data/campus.js?v=154"></script>\n<script src="assets/data/kampus.js?v=154"></script>\n<script src="assets/data/college.js?v=154"></script>\n<script src="assets/app/campus.js?v=154"></script>', current='kampus.html')
+     '<script src="assets/app/cinema.js?v=155"></script>\n<script src="assets/data/campus.js?v=155"></script>\n<script src="assets/data/kampus.js?v=155"></script>\n<script src="assets/data/college.js?v=155"></script>\n<script src="assets/app/campus.js?v=155"></script>', current='kampus.html')
 
 # ---------------- ai-labs.html ----------------
-page('ai-labs.html', 'AI Labs Dermaga Harapan: Konselor AI', 'Dermaga Harapan AI Labs: AI counsellor',
-     'Tanya jawab dengan Konselor AI tentang jurusan, karier, dan cara belajar, dalam bahasa Indonesia atau Inggris.',
+page('ai-labs.html', 'AI Labs Dermaga Harapan: Teman Diskusi AI', 'Dermaga Harapan AI Labs: AI discussion partner',
+     'Tanya jawab dengan Teman Diskusi AI tentang jurusan, karier, dan cara belajar, dalam bahasa Indonesia atau Inggris.',
      '''<main class="app app--ai" id="top">
 <section class="hero chero aihero" data-enter data-tone="dark" aria-labelledby="ai-h">
   <img class="ahero__img chero__img" src="assets/art/canva/ai-radio-room.jpg" width="1600" height="900" alt="" aria-hidden="true">
@@ -114,7 +114,7 @@ page('ai-labs.html', 'AI Labs Dermaga Harapan: Konselor AI', 'Dermaga Harapan AI
   <div class="wrap ahero__wrap">
     <p class="slate" data-rise><span class="slate__n">📡</span><span data-en="The ship's radio room">Ruang Radio Kapal</span></p>
     <p class="chero__kicker" data-en="AI Labs · Dermaga Harapan">AI Labs · Dermaga Harapan</p>
-    <h1 id="ai-h" class="ahero__h" data-en="AI counsellor">Konselor AI</h1>
+    <h1 id="ai-h" class="ahero__h" data-en="AI discussion partner">Teman Diskusi AI</h1>
     <p class="chero__lead" data-en="Ask about majors, careers or how to study. AI answers can be wrong: use them to start a talk with your counsellor.">Tanya soal jurusan, karier, atau cara belajar. Jawaban AI bisa keliru: pakai sebagai bahan diskusi dengan Guru BK.</p>
     <dl class="board-sign chero__board" aria-label="Ringkasan halaman" data-en-aria-label="Page summary">
       <div><dt data-en="Topics">Topik</dt><dd data-en="Majors · careers · study">Jurusan · karier · belajar</dd></div>
@@ -126,7 +126,7 @@ page('ai-labs.html', 'AI Labs Dermaga Harapan: Konselor AI', 'Dermaga Harapan AI
 </section>
 <div class="ombak ombak--paper" aria-hidden="true"></div>
 <div class="wrap" data-app></div></main>''',
-     '<script src="assets/app/cinema.js?v=154"></script>\n<script src="assets/app/ailabs.js?v=154"></script>', current='ai-labs.html')
+     '<script src="assets/app/cinema.js?v=155"></script>\n<script src="assets/app/ailabs.js?v=155"></script>', current='ai-labs.html')
 
 # ---------------- tentang.html (Appendix B, word for word) ----------------
 b = BRIEF[BRIEF.find('## Lampiran B'):BRIEF.find('## Lampiran C')]

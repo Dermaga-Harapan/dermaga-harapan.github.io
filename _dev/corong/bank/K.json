@@ -5,8 +5,8 @@
     "rumpun": "K",
     "bidang": null,
     "q": {
-      "id": "Liburan sekolah, adik sepupumu yang menginap di rumahmu tiba-tiba demam tinggi. Keluargamu sibuk mengurusnya. Kamu ingin membantu dengan melakukan apa?",
-      "en": "During the school holiday, your younger cousin who is staying at your house suddenly gets a high fever. Your family is busy looking after them. What would you like to do to help?"
+      "id": "Adik sepupumu demam dan sudah diperiksa di puskesmas. Orang tuanya merawatnya di rumah, dan kamu ingin membantu atau belajar. Mana yang paling ingin kamu lakukan?",
+      "en": "Your young cousin has a fever and has been seen at the health centre. The parents are caring for them at home, and you want to help or learn. What would you most like to do?"
     },
     "img": {
       "scene": "Rumah sederhana di malam hari, keluarga mengurus adik sepupu yang demam di kasur.",
@@ -16,28 +16,28 @@
       {
         "k": "A",
         "t": {
-          "id": "Mencari tahu penyebab demamnya",
-          "en": "Finding out why the fever came"
+          "id": "Mempelajari kemungkinan penyebab demam",
+          "en": "Learning what can cause a fever"
         },
         "full": {
-          "id": "Menanyai gejalanya satu per satu lalu menebak demam itu karena apa",
-          "en": "Asking about each symptom one by one, then working out what is causing the fever"
+          "id": "Mempelajari penyebab demam dari sumber kesehatan tepercaya, lalu menanyakannya kepada petugas",
+          "en": "Reading trusted health sources about what causes fever, then asking a health worker"
         },
         "mean": {
-          "id": "Kamu tertarik memecahkan teka-teki tubuh: dari tanda-tanda kecil, kamu ingin tahu sakitnya apa.",
-          "en": "You are drawn to solving the puzzle of the body: from small signs, you want to know what the illness is."
+          "id": "Kamu penasaran bagaimana dokter mencari penyebab sakit dari tanda di tubuh.",
+          "en": "You are curious how doctors look for the cause of an illness from signs in the body."
         },
         "ex": {
-          "id": "Saat teman bilang pusing, kamu refleks bertanya, \"Sejak kapan? Sudah makan? Ada batuk?\"",
-          "en": "When a friend says they feel dizzy, you instinctively ask, \"Since when? Have you eaten? Any cough?\""
+          "id": "Saat ada teman yang demam, kamu penasaran apa saja yang bisa membuat badan panas.",
+          "en": "When a friend has a fever, you wonder what can make a body heat up."
         },
         "note": {
-          "id": "Fokus pilihan ini ada pada menebak sebab dari gejala, bukan pada merawat atau mengurus obatnya.",
-          "en": "The focus here is on working out the cause from the symptoms, not on nursing or handling medicine."
+          "id": "Penyakitnya tetap ditentukan oleh dokter.",
+          "en": "The doctor is the one who decides what the illness is."
         },
         "calm": {
-          "id": "Rasa penasaran \"kenapa bisa begini?\" adalah awal yang bagus.",
-          "en": "Wondering \"why is this happening?\" is a good place to start."
+          "id": "Kamu cukup belajar dulu; memeriksa orang sakit tetap tugas tenaga kesehatan.",
+          "en": "Learning is enough for now; examining sick people stays with health workers."
         },
         "icon": "stethoscope",
         "w": {
@@ -53,12 +53,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Menemani dan merawatnya",
-          "en": "Staying close and caring for them"
+          "id": "Menemani dan membuatnya nyaman",
+          "en": "Keeping them company and comfortable"
         },
         "full": {
-          "id": "Mengompres, mengingatkan minum, dan mencatat suhunya tiap jam sampai turun",
-          "en": "Applying a cool cloth, reminding them to drink, and noting their temperature every hour until it drops"
+          "id": "Menemani sepupumu, mengambilkan air minum, dan memberi tahu orang tuanya kalau ia merasa tidak enak",
+          "en": "Sitting with your cousin, fetching water and telling the parents if they feel worse"
         },
         "mean": {
           "id": "Kamu senang hadir di dekat orang yang sakit dan merawatnya dengan sabar, hari demi hari.",
@@ -68,13 +68,9 @@
           "id": "Kalau adikmu sakit, kamu yang paling rajin menyiapkan air minum dan menanyakan rasanya.",
           "en": "When your sibling is sick, you are the one who keeps bringing water and asking how they feel."
         },
-        "note": {
-          "id": "Yang membedakan pilihan ini adalah hadir terus di samping orang yang sakit dan merawatnya jam demi jam.",
-          "en": "What sets this apart is staying beside the sick person and caring for them hour by hour."
-        },
         "calm": {
-          "id": "Kepedulian yang tenang dan telaten itu kekuatan yang nyata.",
-          "en": "Calm, careful attention is a real strength."
+          "id": "Duduk menemani dan mengambilkan minum sudah membantu.",
+          "en": "Sitting with them and fetching a drink already helps."
         },
         "icon": "heart-handshake",
         "w": {
@@ -90,12 +86,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Mengurus obatnya dengan tepat",
-          "en": "Getting the medicine right"
+          "id": "Mengingat jadwal obat dari petugas",
+          "en": "Remembering the medicine schedule"
         },
         "full": {
-          "id": "Membaca label obat penurun panas dan menghitung takarannya sesuai berat badannya",
-          "en": "Reading the fever medicine label and working out the dose for their body weight"
+          "id": "Membantu keluarga mengingat jadwal obat yang sudah ditentukan tenaga kesehatan",
+          "en": "Helping the family remember the medicine times set by the health worker"
         },
         "mean": {
           "id": "Kamu tertarik pada obat: isinya apa, berapa takarannya, dan kapan aman diminum.",
@@ -106,12 +102,12 @@
           "en": "You like reading the small print on medicine or vitamin packs before taking them."
         },
         "note": {
-          "id": "Kunci pilihan ini adalah ketepatan: membaca aturan pakai dan memastikan takaran obatnya pas untuk tubuhnya.",
-          "en": "The key here is accuracy: reading the instructions and making sure the dose fits their body."
+          "id": "Obatnya tetap diberikan oleh orang dewasa.",
+          "en": "An adult still gives the medicine."
         },
         "calm": {
-          "id": "Ketelitian kecil seperti ini sangat berarti bagi keselamatan orang.",
-          "en": "Small carefulness like this matters a lot for people's safety."
+          "id": "Kalau ragu, tanyakan lagi kepada petugas atau baca catatannya.",
+          "en": "If unsure, ask the health worker again or read the note."
         },
         "icon": "pill",
         "w": {
@@ -127,12 +123,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Menyiapkan makan supaya pulih",
-          "en": "Preparing food to help recovery"
+          "id": "Menyiapkan makanan yang mudah ditelan",
+          "en": "Preparing food that is easy to swallow"
         },
         "full": {
-          "id": "Memilih makanan dan minuman yang mudah ditelan dan membantu tubuhnya cepat pulih",
-          "en": "Choosing food and drinks that are easy to swallow and help the body recover faster"
+          "id": "Membantu memasak bubur atau sup yang mudah ditelan sepupumu",
+          "en": "Helping cook porridge or soup your cousin can swallow easily"
         },
         "mean": {
           "id": "Kamu penasaran bagaimana makanan bisa membantu tubuh kuat lagi saat sakit.",
@@ -142,13 +138,9 @@
           "id": "Kamu sering bertanya, \"Kalau lagi sakit, sebaiknya makan apa ya?\"",
           "en": "You often ask, \"What should someone eat when they are ill?\""
         },
-        "note": {
-          "id": "Berbeda dengan mengurus obat, pilihan ini melihat makanan dan minuman sebagai jalan untuk pulih.",
-          "en": "Unlike handling medicine, this choice sees food and drink as the way back to health."
-        },
         "calm": {
-          "id": "Memikirkan makanan untuk orang lain adalah bentuk peduli yang cerdas.",
-          "en": "Thinking about food for others is a smart kind of care."
+          "id": "Makanan yang sederhana dan hangat sudah cukup.",
+          "en": "Simple, warm food is enough."
         },
         "icon": "soup",
         "w": {
@@ -165,12 +157,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Mencari siapa lagi yang sakit",
-          "en": "Checking who else is ill"
+          "id": "Mempelajari cara demam menyebar",
+          "en": "Learning how fevers spread"
         },
         "full": {
-          "id": "Bertanya apakah anak-anak lain di kampung juga demam, lalu mencari polanya",
-          "en": "Asking whether other children in the neighbourhood also have a fever, then looking for a pattern"
+          "id": "Mempelajari mengapa demam kadang dialami banyak anak di kampung pada waktu yang sama",
+          "en": "Learning why many children in one neighbourhood sometimes get a fever at the same time"
         },
         "mean": {
           "id": "Kamu berpikir lebih luas: kalau satu orang sakit, apakah banyak orang lain juga terkena?",
@@ -180,13 +172,9 @@
           "id": "Kamu suka memperhatikan kalau banyak teman sekelas sakit di minggu yang sama.",
           "en": "You notice when many classmates get sick in the same week."
         },
-        "note": {
-          "id": "Pilihan ini lebih ke melihat seluruh kampung daripada satu anak yang sedang sakit.",
-          "en": "This choice looks at the whole neighbourhood rather than the one child who is ill."
-        },
         "calm": {
-          "id": "Melihat pola di sekitar bisa melindungi banyak orang sekaligus.",
-          "en": "Seeing patterns around you can protect many people at once."
+          "id": "Kamu bisa mulai dari peta kecil lingkunganmu.",
+          "en": "You can start with a small map of your area."
         },
         "icon": "map-pin",
         "w": {
@@ -202,24 +190,20 @@
       {
         "k": "F",
         "t": {
-          "id": "Memeriksa sarang nyamuk di rumah",
-          "en": "Checking the house for mosquitoes"
+          "id": "Mencari tempat nyamuk berkembang biak",
+          "en": "Looking for mosquito breeding spots"
         },
         "full": {
-          "id": "Memeriksa bak mandi, got, dan barang bekas: adakah tempat nyamuk bersarang?",
-          "en": "Checking the water tub, gutters, and old containers: is there anywhere mosquitoes breed?"
+          "id": "Memeriksa genangan air di bak dan barang bekas yang bisa menjadi tempat nyamuk bertelur",
+          "en": "Checking standing water in tubs and old containers where mosquitoes may lay eggs"
         },
         "mean": {
-          "id": "Kamu tertarik mencari sumber penyakit di lingkungan, bukan hanya di tubuh orangnya.",
-          "en": "You are drawn to finding sources of illness in the surroundings, not only in the person's body."
+          "id": "Kamu tertarik mencari sumber penyakit yang ada di lingkungan sekitar.",
+          "en": "You are drawn to finding sources of illness in the surroundings."
         },
         "ex": {
-          "id": "Kamu yang pertama curiga kalau air tergenang di pot bunga tidak pernah dibuang.",
-          "en": "You are the first to be suspicious when water in a flower pot is never emptied."
-        },
-        "note": {
-          "id": "Di sini perhatianmu pindah dari orangnya ke tempatnya: mencari sumber penyakit di rumah dan sekitarnya.",
-          "en": "Here your attention moves from the person to the place: looking for where the illness comes from."
+          "id": "Kamu pernah melihat air tergenang di pot bunga, lalu membuangnya.",
+          "en": "You have seen water standing in a flower pot and emptied it."
         },
         "calm": {
           "id": "Menjaga lingkungan tetap bersih sama pentingnya dengan merawat orang sakit.",
@@ -239,28 +223,28 @@
       {
         "k": "G",
         "t": {
-          "id": "Membaca hasil cek darahnya",
-          "en": "Reading the blood test result"
+          "id": "Mempelajari guna pemeriksaan darah",
+          "en": "Learning what blood tests are for"
         },
         "full": {
-          "id": "Ikut ke puskesmas dan bertanya apa arti angka-angka di kertas hasil cek darahnya",
-          "en": "Going along to the health centre and asking what the numbers on the blood test sheet mean"
+          "id": "Mendengarkan penjelasan petugas tentang guna pemeriksaan darah",
+          "en": "Listening to a health worker explain what blood tests are for"
         },
         "mean": {
-          "id": "Kamu ingin tahu bagaimana orang memutuskan sakitnya apa dari hasil pemeriksaan.",
-          "en": "You want to know how people decide what an illness is from test results."
+          "id": "Kamu ingin tahu apa yang bisa dipelajari dokter dari hasil pemeriksaan darah.",
+          "en": "You want to know what doctors can learn from a blood test."
         },
         "ex": {
-          "id": "Kamu penasaran membaca kertas hasil pemeriksaan kesehatan saat dibawa pulang orang tuamu.",
-          "en": "You are curious to read health check results when your parents bring them home."
+          "id": "Kamu penasaran mengapa darah seseorang perlu diperiksa saat ia sakit.",
+          "en": "You wonder why someone's blood needs testing when they are ill."
         },
         "note": {
-          "id": "Kartu ini tertarik pada angka hasil pemeriksaan dan apa yang diceritakannya tentang tubuh.",
-          "en": "This card is drawn to the numbers in a test result and what they say about the body."
+          "id": "Arti hasilnya tetap dijelaskan oleh tenaga kesehatan.",
+          "en": "A health worker explains what the results mean."
         },
         "calm": {
-          "id": "Bertanya \"artinya apa?\" adalah kebiasaan yang sangat berguna.",
-          "en": "Asking \"what does this mean?\" is a very useful habit."
+          "id": "Hasil pemeriksaan dibaca oleh tenaga kesehatan, dan kamu boleh bertanya artinya.",
+          "en": "Test results are read by health workers, and you may ask what they mean."
         },
         "icon": "scan-search",
         "w": {
@@ -276,24 +260,20 @@
       {
         "k": "H",
         "t": {
-          "id": "Mencari tahu cara tubuh melawan",
-          "en": "Finding out how the body fights"
+          "id": "Bagaimana tubuh melawan kuman?",
+          "en": "How does the body fight germs?"
         },
         "full": {
-          "id": "Mencari tahu kenapa tubuh bisa jadi panas saat sedang melawan kuman",
-          "en": "Finding out why the body heats up while it is fighting germs"
+          "id": "Mencari tahu mengapa suhu tubuh naik saat melawan kuman",
+          "en": "Finding out why body temperature rises when fighting germs"
         },
         "mean": {
-          "id": "Kamu lebih tertarik pada cara kerja makhluk hidup itu sendiri daripada mengurus orang sakitnya.",
-          "en": "You are more interested in how living things work than in looking after the sick person."
+          "id": "Kamu tertarik pada cara kerja tubuh dan makhluk hidup.",
+          "en": "You are interested in how the body and living things work."
         },
         "ex": {
           "id": "Kamu suka menonton video tentang sel, kuman, atau cara kerja tubuh.",
           "en": "You enjoy watching videos about cells, germs, or how the body works."
-        },
-        "note": {
-          "id": "Bedanya, yang menarik di sini adalah cara kerja tubuh itu sendiri, bukan menolong anak itu saat ini.",
-          "en": "The difference is that what draws you here is how the body works, not helping the child right now."
         },
         "calm": {
           "id": "Bertanya \"bagaimana ini bekerja?\" membuka banyak jalan.",
@@ -318,8 +298,8 @@
     "rumpun": "K",
     "bidang": null,
     "q": {
-      "id": "Saat class meeting, seorang temanmu terkilir waktu lomba lari estafet. Panitia butuh bantuan. Apa yang ingin kamu lakukan lebih dulu?",
-      "en": "During the class sports day, a friend twists an ankle in the relay race. The organisers need help. What would you like to do first?"
+      "id": "Sekolahmu mengadakan lomba lari antarkelas. Guru olahraga dan petugas kesehatan mengajak siswa membantu. Bagian mana yang paling ingin kamu kerjakan?",
+      "en": "Your school holds a running competition between classes. The PE teacher and health staff ask students to help. Which part would you most like to do?"
     },
     "img": {
       "scene": "Lapangan sekolah saat class meeting, seorang siswa duduk memegang pergelangan kaki, teman-teman membantu.",
@@ -329,28 +309,24 @@
       {
         "k": "A",
         "t": {
-          "id": "Melatihnya bisa lari lagi",
-          "en": "Helping them run again"
+          "id": "Mempelajari latihan setelah cedera",
+          "en": "Learning about exercise after an injury"
         },
         "full": {
-          "id": "Menemani ia latihan gerak pelan-pelan tiap hari sampai kakinya kuat dipakai lari",
-          "en": "Guiding them through gentle movement practice each day until the foot can run again"
+          "id": "Mempelajari latihan pemulihan yang diberikan tenaga profesional kepada pelari yang pernah cedera",
+          "en": "Learning about the recovery exercises professionals give to runners who were injured"
         },
         "mean": {
-          "id": "Kamu senang membantu tubuh orang pulih lewat gerakan yang dilatih sedikit demi sedikit.",
-          "en": "You like helping someone's body recover through movement practised little by little."
+          "id": "Kamu tertarik pada cara tubuh pulih lewat latihan yang ditambah sedikit demi sedikit.",
+          "en": "You are interested in how the body recovers through practice added little by little."
         },
         "ex": {
           "id": "Kamu sabar menemani teman yang baru sembuh supaya tidak langsung main keras.",
           "en": "You patiently stay with a friend who just recovered so they do not play hard too soon."
         },
-        "note": {
-          "id": "Kartu ini tentang perjalanan panjang: menemani latihan sampai kaki itu kuat dipakai lari lagi.",
-          "en": "This card is about the long road: guiding practice until that leg is strong enough to run again."
-        },
         "calm": {
-          "id": "Kesabaran melatih orang lain adalah bakat yang jarang.",
-          "en": "Patience in training others is a rare gift."
+          "id": "Latihannya ditentukan oleh ahlinya, dan kamu bisa belajar dengan memperhatikan.",
+          "en": "The exercises are set by a professional, and you can learn by watching."
         },
         "icon": "footprints",
         "w": {
@@ -366,12 +342,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Menyusun pemanasan yang pas",
-          "en": "Planning a proper warm-up"
+          "id": "Menyusun pemanasan sebelum lomba",
+          "en": "Planning the warm-up"
         },
         "full": {
-          "id": "Menyusun gerakan pemanasan dan pendinginan supaya peserta lain tidak ikut cedera",
-          "en": "Planning warm-up and cool-down moves so other runners do not get hurt too"
+          "id": "Menyusun urutan pemanasan bersama guru sebelum lomba dimulai",
+          "en": "Planning the warm-up steps with the teacher before the race"
         },
         "mean": {
           "id": "Kamu tertarik pada cara tubuh bergerak dan bagaimana latihan bisa membuatnya lebih kuat dan aman.",
@@ -380,10 +356,6 @@
         "ex": {
           "id": "Kamu suka mencoba urutan latihan dari video lalu memperhatikan efeknya ke tubuhmu.",
           "en": "You like trying exercise routines from videos and noticing how your body responds."
-        },
-        "note": {
-          "id": "Pilihan ini bekerja sebelum cedera terjadi, lewat gerakan yang menyiapkan tubuh semua peserta.",
-          "en": "This choice works before injuries happen, with movements that prepare everyone's body."
         },
         "calm": {
           "id": "Memikirkan keselamatan orang lain saat bergerak itu sangat berharga.",
@@ -403,12 +375,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Merawatnya di UKS",
-          "en": "Looking after them in the sick room"
+          "id": "Menemani teman yang cedera di UKS",
+          "en": "Keeping an injured friend company"
         },
         "full": {
-          "id": "Mengompres dingin, membalut, dan menemaninya di UKS sampai ia merasa tenang",
-          "en": "Applying a cold pack, wrapping the ankle, and staying with them in the sick room until they feel calm"
+          "id": "Menemani teman yang terkilir di UKS dan mengambilkan kebutuhan petugas",
+          "en": "Staying with a friend who twisted an ankle and fetching what the staff need"
         },
         "mean": {
           "id": "Kamu senang merawat orang dari dekat: membuatnya nyaman, aman, dan tidak sendirian.",
@@ -417,10 +389,6 @@
         "ex": {
           "id": "Kamu yang biasanya menemani teman ke UKS waktu ia tidak enak badan.",
           "en": "You are usually the one who walks a friend to the sick room when they feel unwell."
-        },
-        "note": {
-          "id": "Yang diurus di sini adalah saat-saat pertama setelah cedera: mendinginkan, membalut, dan menenangkan.",
-          "en": "What you handle here are the first moments after the injury: cooling, wrapping, and calming."
         },
         "calm": {
           "id": "Kehadiranmu yang menenangkan sudah sangat membantu orang lain.",
@@ -440,28 +408,28 @@
       {
         "k": "D",
         "t": {
-          "id": "Memeriksa seberapa parah cederanya",
-          "en": "Checking how bad the injury is"
+          "id": "Mengenali tanda cedera",
+          "en": "Recognising signs of injury"
         },
         "full": {
-          "id": "Memperhatikan bengkak dan cara ia berjalan, lalu menilai apakah perlu dibawa ke puskesmas",
-          "en": "Watching the swelling and how they walk, then judging whether they need to go to the clinic"
+          "id": "Belajar mengenali tanda cedera dan kapan harus memanggil bantuan",
+          "en": "Learning the signs of injury and when to call for help"
         },
         "mean": {
-          "id": "Kamu suka memutuskan apa yang sebenarnya terjadi di dalam tubuh dari tanda-tanda luar.",
-          "en": "You like deciding what is really happening inside the body from outside signs."
+          "id": "Kamu tertarik mengenali tanda cedera supaya tahu kapan harus memanggil bantuan.",
+          "en": "You are interested in recognising signs of injury so you know when to call for help."
         },
         "ex": {
-          "id": "Kamu sering menebak, \"Kayaknya cuma keseleo, bukan patah,\" lalu penasaran apakah benar.",
-          "en": "You often guess, \"It's probably just a sprain, not broken,\" and wonder if you were right."
+          "id": "Saat teman jatuh, kamu segera memanggil guru dan memperhatikan bagian mana yang sakit.",
+          "en": "When a friend falls, you call a teacher at once and notice where it hurts."
         },
         "note": {
-          "id": "Fokusnya ada pada mengamati dan menilai seberapa serius cederanya, bukan pada merawat atau melatihnya.",
-          "en": "The focus is on observing and judging how serious the injury is, not on treating it or training."
+          "id": "Seberapa parah cederanya diputuskan oleh petugas kesehatan.",
+          "en": "Health staff decide how serious it is."
         },
         "calm": {
-          "id": "Kebiasaan mengamati dengan cermat akan terus berguna.",
-          "en": "The habit of observing closely will keep paying off."
+          "id": "Kalau ragu, langsung panggil guru atau petugas kesehatan.",
+          "en": "If in doubt, call a teacher or health worker straight away."
         },
         "icon": "search",
         "w": {
@@ -477,12 +445,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Mengatur makan dan minum pelari",
-          "en": "Planning runners' food and drink"
+          "id": "Menyiapkan minum dan bekal pelari",
+          "en": "Preparing drinks and snacks for runners"
         },
         "full": {
-          "id": "Memikirkan bekal dan minuman yang pas supaya para pelari kuat sampai lomba selesai",
-          "en": "Working out the right snacks and drinks so the runners stay strong until the race ends"
+          "id": "Menyiapkan air minum dan buah untuk peserta sebelum dan sesudah lomba",
+          "en": "Preparing water and fruit for runners before and after the race"
         },
         "mean": {
           "id": "Kamu tertarik pada hubungan antara apa yang dimakan dan seberapa kuat tubuh bekerja.",
@@ -492,13 +460,9 @@
           "id": "Kamu suka membandingkan bekal teman: mana yang bikin cepat lapar, mana yang tahan lama.",
           "en": "You like comparing friends' packed lunches: which make you hungry fast and which keep you going."
         },
-        "note": {
-          "id": "Berbeda dengan kartu yang mengurus cedera, pilihan ini menjaga tenaga para pelari lewat makan dan minum.",
-          "en": "Unlike the cards that deal with the injury, this one keeps the runners' energy up through food and drink."
-        },
         "calm": {
-          "id": "Makanan yang tepat bisa membuat banyak orang lebih sehat.",
-          "en": "The right food can make many people healthier."
+          "id": "Bekal sederhana dari rumah pun bisa seimbang.",
+          "en": "Even a simple packed meal can be balanced."
         },
         "icon": "apple",
         "w": {
@@ -514,12 +478,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Memilih isi kotak P3K",
-          "en": "Choosing from the first aid box"
+          "id": "Memeriksa isi kotak P3K",
+          "en": "Checking the first-aid box"
         },
         "full": {
-          "id": "Membaca isi kotak P3K dan memilih salep atau obat yang cocok dan aman dipakai",
-          "en": "Reading through the first aid box and picking the ointment or medicine that is right and safe to use"
+          "id": "Membantu petugas mencatat isi kotak P3K dan tanggal kedaluwarsanya",
+          "en": "Helping the staff list what is in the first-aid box and its expiry dates"
         },
         "mean": {
           "id": "Kamu tertarik pada obat: apa gunanya, bagaimana memakainya, dan mana yang aman.",
@@ -530,12 +494,12 @@
           "en": "You like tidying the medicine box at home and throwing out expired items."
         },
         "note": {
-          "id": "Kunci pilihan ini adalah memilih salep atau obat yang tepat dan aman dari isi kotak yang ada.",
-          "en": "The key here is picking the right, safe cream or medicine from what is in the kit."
+          "id": "Obat hanya diberikan oleh petugas.",
+          "en": "Only the staff give out medicine."
         },
         "calm": {
-          "id": "Ketelitian membaca aturan pakai melindungi banyak orang.",
-          "en": "Careful reading of instructions protects many people."
+          "id": "Kamu cukup mencatat isinya; pemakaian obat ditanyakan kepada petugas.",
+          "en": "Just note what is inside; ask a health worker about using any medicine."
         },
         "icon": "pill-bottle",
         "w": {
@@ -551,12 +515,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Membuat lapangan lebih aman",
-          "en": "Making the field safer"
+          "id": "Memeriksa keamanan lintasan lari",
+          "en": "Checking the track is safe"
         },
         "full": {
-          "id": "Mengecek lintasan lari: ada lubang, batu, atau lantai licin yang bisa bikin cedera lagi?",
-          "en": "Checking the track: are there holes, stones, or slippery spots that could cause another injury?"
+          "id": "Mencari lubang, batu, atau bagian licin di lintasan yang bisa membuat peserta jatuh",
+          "en": "Looking for holes, stones or slippery spots that could make runners fall"
         },
         "mean": {
           "id": "Kamu berpikir mencegah: bagaimana supaya kejadian yang sama tidak menimpa orang lain.",
@@ -565,10 +529,6 @@
         "ex": {
           "id": "Kamu sering mengingatkan teman soal lantai basah atau kabel yang melintang di jalan.",
           "en": "You often warn friends about wet floors or cables lying across the path."
-        },
-        "note": {
-          "id": "Pilihan ini melihat lapangannya, bukan orangnya: mencari bahaya supaya cedera tidak terulang pada siapa pun.",
-          "en": "This choice looks at the track, not the person: finding hazards so no one else gets hurt."
         },
         "calm": {
           "id": "Mencegah lebih dulu adalah cara peduli yang luas jangkauannya.",
@@ -588,24 +548,20 @@
       {
         "k": "H",
         "t": {
-          "id": "Mengajari cara lari yang benar",
-          "en": "Teaching good running technique"
+          "id": "Mengajari cara mengoper tongkat estafet",
+          "en": "Teaching how to pass the baton"
         },
         "full": {
-          "id": "Mengajari adik kelas cara berlari dan mengoper tongkat estafet dengan benar",
-          "en": "Teaching younger students how to run and pass the relay baton the right way"
+          "id": "Mengajari adik kelas cara berlari sambil mengoper tongkat estafet",
+          "en": "Teaching younger pupils to run and pass the relay baton"
         },
         "mean": {
-          "id": "Kamu lebih senang mengajarkan keterampilan kepada orang lain daripada mengurus yang sakit.",
-          "en": "You enjoy teaching skills to others more than looking after someone who is hurt."
+          "id": "Kamu senang mengajarkan keterampilan kepada orang lain.",
+          "en": "You enjoy teaching skills to others."
         },
         "ex": {
           "id": "Kamu suka membantu teman yang belum bisa sebuah gerakan sampai ia berhasil.",
           "en": "You like helping a friend who cannot do a move yet until they get it."
-        },
-        "note": {
-          "id": "Di sini yang seru adalah mengajari orang lain teknik yang benar, bukan mengurus tubuh yang cedera.",
-          "en": "Here the fun is teaching others the right technique, not looking after an injured body."
         },
         "calm": {
           "id": "Kesenangan mengajar adalah bekal yang berharga.",
@@ -630,8 +586,8 @@
     "rumpun": "K",
     "bidang": null,
     "q": {
-      "id": "Hari Minggu kamu ikut membantu posyandu di lingkungan rumahmu. Banyak ibu, bayi, dan balita datang. Kamu ingin kebagian tugas apa?",
-      "en": "On Sunday you help at the neighbourhood baby and mother health post. Many mothers, babies, and toddlers come. Which task would you hope to get?"
+      "id": "Hari Minggu kamu membantu kegiatan posyandu, tempat ibu dan balita memeriksakan kesehatannya. Tugas mana yang paling ingin kamu bantu?",
+      "en": "On Sunday you help at the posyandu, where mothers and small children have health checks. Which task would you most like to help with?"
     },
     "img": {
       "scene": "Posyandu di teras balai warga, ada timbangan bayi, ibu-ibu antre, remaja membantu.",
@@ -641,12 +597,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Menemani ibu yang sedang hamil",
-          "en": "Supporting expecting mothers"
+          "id": "Menemani ibu hamil yang menunggu",
+          "en": "Keeping expectant mothers company"
         },
         "full": {
-          "id": "Mengukur tensi ibu hamil, menanyakan keluhannya, dan mencatat perkembangan kandungannya",
-          "en": "Checking pregnant mothers' blood pressure, asking how they feel, and noting how the pregnancy is going"
+          "id": "Mengantar ibu hamil ke meja bidan dan menyimak penjelasan tentang menjaga kehamilan",
+          "en": "Taking expectant mothers to the midwife and listening to advice on a healthy pregnancy"
         },
         "mean": {
           "id": "Kamu senang mendampingi orang dari dekat di masa penting hidupnya, dengan sabar dan hangat.",
@@ -656,13 +612,9 @@
           "id": "Kamu suka menemani tante atau tetangga yang sedang hamil dan menanyakan kabarnya.",
           "en": "You like keeping an aunt or neighbour company during pregnancy and asking how they are."
         },
-        "note": {
-          "id": "Pilihan ini mendampingi masa kehamilan, sebelum bayinya lahir, dengan memantau keadaan dan mendengar keluhan.",
-          "en": "This choice supports people through pregnancy, before the baby arrives, by checking how they are and listening."
-        },
         "calm": {
-          "id": "Perhatian yang lembut sangat dibutuhkan di saat seperti ini.",
-          "en": "Gentle attention is much needed at times like this."
+          "id": "Mengobrol ringan sambil menunggu pun sudah menemani.",
+          "en": "Light conversation while waiting is already good company."
         },
         "icon": "heart-pulse",
         "w": {
@@ -678,12 +630,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Merawat bayi yang baru lahir",
-          "en": "Caring for newborn babies"
+          "id": "Belajar cara merawat bayi",
+          "en": "Learning how to care for a baby"
         },
         "full": {
-          "id": "Membantu orang tua baru belajar memandikan, menggendong, dan menyusui bayinya",
-          "en": "Helping new parents learn to bathe, hold, and feed their baby"
+          "id": "Memperhatikan bidan menunjukkan cara menggendong dan memandikan bayi",
+          "en": "Watching the midwife show how to hold and bathe a baby"
         },
         "mean": {
           "id": "Kamu tertarik merawat bayi yang baru lahir dan membantu keluarganya merasa siap.",
@@ -693,13 +645,9 @@
           "id": "Kamu senang kalau ada bayi di keluarga dan ingin tahu cara merawatnya dengan benar.",
           "en": "You love it when there is a baby in the family and want to know how to care for it properly."
         },
-        "note": {
-          "id": "Fokusnya ada pada hari-hari pertama bayi dan membantu orang tuanya merasa siap merawat.",
-          "en": "The focus is on a baby's first days and helping the parents feel ready to care for them."
-        },
         "calm": {
-          "id": "Kelembutan saat merawat yang baru lahir menandakan kepekaan yang sangat berharga.",
-          "en": "Gentleness in caring for a newborn shows a very valuable sensitivity."
+          "id": "Kamu boleh belajar dengan melihat dulu sebelum ikut membantu.",
+          "en": "You can learn by watching first before you help."
         },
         "icon": "baby",
         "w": {
@@ -715,12 +663,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Memberi saran makanan balita",
-          "en": "Advising on toddlers' food"
+          "id": "Mempelajari makanan sehat balita",
+          "en": "Learning about healthy food for toddlers"
         },
         "full": {
-          "id": "Menimbang balita lalu menyarankan menu bergizi dari bahan yang mudah dibeli di pasar",
-          "en": "Weighing toddlers, then suggesting healthy meals from ingredients easy to buy at the market"
+          "id": "Mempelajari contoh makanan bergizi untuk balita bersama petugas",
+          "en": "Learning examples of nutritious toddler food with the health worker"
         },
         "mean": {
           "id": "Kamu tertarik pada makanan dan bagaimana makanan membuat anak tumbuh sehat.",
@@ -730,13 +678,9 @@
           "id": "Kamu suka memperhatikan isi piring adik atau keponakan dan memikirkan yang lebih sehat.",
           "en": "You like looking at your younger sibling's plate and thinking of healthier options."
         },
-        "note": {
-          "id": "Berbeda dengan memeriksa atau mencatat, kartu ini mencari menu yang membuat balita tumbuh sehat.",
-          "en": "Unlike examining or recording, this card looks for meals that help toddlers grow well."
-        },
         "calm": {
-          "id": "Saran sederhana soal makan bisa mengubah masa depan seorang anak.",
-          "en": "Simple advice about food can change a child's future."
+          "id": "Menu sederhana dari bahan di rumah pun bisa dipelajari.",
+          "en": "You can learn from simple meals made with what is at home."
         },
         "icon": "salad",
         "w": {
@@ -752,12 +696,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Merekap data semua balita",
-          "en": "Tallying data for all toddlers"
+          "id": "Merapikan data berat badan balita",
+          "en": "Organising toddlers' weight records"
         },
         "full": {
-          "id": "Merekap berat badan semua balita sebulan ini lalu menandai siapa yang perlu perhatian",
-          "en": "Tallying this month's weights for every toddler and marking who needs extra attention"
+          "id": "Membantu petugas menyalin data berat badan balita ke tabel bulanan",
+          "en": "Helping staff copy toddlers' weights into the monthly table"
         },
         "mean": {
           "id": "Kamu senang melihat gambaran besar: bagaimana kesehatan banyak orang sekaligus.",
@@ -768,12 +712,12 @@
           "en": "You like tidying lists and spotting who is falling behind the rest."
         },
         "note": {
-          "id": "Yang membedakan pilihan ini adalah melihat semua balita sekaligus lewat catatan, lalu menandai yang perlu dibantu.",
-          "en": "What sets this apart is seeing all the toddlers at once through records, then flagging who needs help."
+          "id": "Data anak dijaga kerahasiaannya dan dinilai oleh petugas.",
+          "en": "Children's data stays private and is assessed by the staff."
         },
         "calm": {
-          "id": "Data yang rapi bisa membuat bantuan sampai ke orang yang tepat.",
-          "en": "Tidy data helps support reach the right people."
+          "id": "Mulai dari tabel dengan tiga kolom dulu.",
+          "en": "Start with a three-column table."
         },
         "icon": "chart-column",
         "w": {
@@ -789,12 +733,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Mengajak warga datang",
-          "en": "Getting families to come"
+          "id": "Mengajak warga datang ke posyandu",
+          "en": "Inviting residents to come"
         },
         "full": {
-          "id": "Membuat pengumuman menarik di grup WhatsApp warga supaya yang belum datang mau ikut",
-          "en": "Making a catchy announcement in the neighbourhood WhatsApp group so families who have not come will join"
+          "id": "Membuat poster ajakan supaya warga ingat jadwal posyandu",
+          "en": "Making a poster so residents remember the schedule"
         },
         "mean": {
           "id": "Kamu senang menggerakkan banyak orang agar mau menjaga kesehatan bersama.",
@@ -804,13 +748,9 @@
           "id": "Kamu sering jadi yang mengingatkan teman-teman lewat grup kelas.",
           "en": "You are often the one reminding friends in the class group chat."
         },
-        "note": {
-          "id": "Pilihan ini lebih ke menggerakkan warga supaya datang daripada melayani yang sudah hadir.",
-          "en": "This choice is more about getting families to come than serving those already there."
-        },
         "calm": {
-          "id": "Satu ajakan yang tepat bisa membuat satu kampung lebih sehat.",
-          "en": "One well-made invitation can make a whole neighbourhood healthier."
+          "id": "Mengajak satu tetangga dulu juga boleh.",
+          "en": "Inviting one neighbour first is fine too."
         },
         "icon": "megaphone",
         "w": {
@@ -826,28 +766,28 @@
       {
         "k": "F",
         "t": {
-          "id": "Memeriksa balita yang batuk",
-          "en": "Checking a coughing toddler"
+          "id": "Mencatat keluhan kesehatan",
+          "en": "Noting health complaints"
         },
         "full": {
-          "id": "Menanyai orang tuanya sejak kapan batuk, lalu menebak penyebabnya dari tanda-tanda yang ada",
-          "en": "Asking the parents when the cough started, then working out the cause from the signs"
+          "id": "Membantu petugas mencatat keluhan kesehatan yang diceritakan orang tua balita",
+          "en": "Helping staff write down the health complaints parents describe"
         },
         "mean": {
-          "id": "Kamu suka memecahkan teka-teki: dari keluhan dan tanda, sakitnya sebenarnya apa.",
-          "en": "You like solving puzzles: from complaints and signs, what the illness really is."
+          "id": "Kamu suka mendengarkan keluhan orang dan mencatatnya dengan runtut untuk petugas.",
+          "en": "You like listening to people's complaints and noting them in order for the health worker."
         },
         "ex": {
-          "id": "Kamu suka menebak alasan di balik kejadian, termasuk kenapa seseorang sakit.",
-          "en": "You like guessing the reasons behind things, including why someone got sick."
+          "id": "Kamu menuliskan sejak kapan adikmu batuk supaya ibumu mudah bercerita kepada dokter.",
+          "en": "You note when your sibling's cough began so your mother can tell the doctor easily."
         },
         "note": {
-          "id": "Kunci kartu ini adalah menyusun petunjuk dari cerita orang tua sampai ketemu kemungkinan penyebabnya.",
-          "en": "The key to this card is piecing together clues from the parents' story until a likely cause appears."
+          "id": "Penyebab keluhannya dicari oleh petugas.",
+          "en": "The staff look for the cause."
         },
         "calm": {
-          "id": "Pikiran yang cermat sangat berguna bagi orang yang sedang cemas.",
-          "en": "A careful mind is very helpful for people who are worried."
+          "id": "Tugasmu mencatat; petugas yang akan memeriksa.",
+          "en": "Your job is to take notes; the health worker will do the check."
         },
         "icon": "stethoscope",
         "w": {
@@ -863,12 +803,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Melihat gigi susu balita",
-          "en": "Looking at toddlers' baby teeth"
+          "id": "Mempelajari kesehatan gigi anak",
+          "en": "Learning about children's teeth"
         },
         "full": {
-          "id": "Mengajak balita membuka mulut dengan senter kecil dan mencari gigi yang mulai berlubang",
-          "en": "Coaxing toddlers to open their mouths with a small torch and looking for teeth starting to decay"
+          "id": "Mempelajari cara menjaga gigi susu supaya tidak berlubang bersama petugas",
+          "en": "Learning with staff how to keep milk teeth free of cavities"
         },
         "mean": {
           "id": "Kamu tertarik pada pemeriksaan yang teliti di bagian kecil tubuh, dengan tangan yang hati-hati.",
@@ -878,13 +818,9 @@
           "id": "Kamu suka pekerjaan detail, seperti merangkai manik-manik atau memperbaiki benda kecil.",
           "en": "You enjoy detailed work, like threading beads or fixing small things."
         },
-        "note": {
-          "id": "Kartu ini memusatkan perhatian pada mulut dan gigi, bagian kecil yang butuh mata dan tangan yang cermat.",
-          "en": "This card zooms in on mouths and teeth, a small area that needs a careful eye and hand."
-        },
         "calm": {
-          "id": "Tangan yang sabar dan teliti adalah bakat yang berharga.",
-          "en": "Patient, precise hands are a valuable talent."
+          "id": "Kamu bisa mulai dari kebiasaan menyikat gigi di rumah.",
+          "en": "You can start from the tooth-brushing habit at home."
         },
         "icon": "smile",
         "w": {
@@ -915,13 +851,9 @@
           "id": "Kamu cepat akrab dengan anak-anak kecil di keluarga atau di lingkungan rumah.",
           "en": "You quickly bond with small children in your family or neighbourhood."
         },
-        "note": {
-          "id": "Di sini yang menarik adalah membuat anak senang sambil belajar, bukan memeriksa kesehatannya.",
-          "en": "Here what draws you is helping children enjoy learning, not checking their health."
-        },
         "calm": {
-          "id": "Membuat anak kecil tertawa sambil belajar itu keterampilan yang hebat.",
-          "en": "Making little children laugh while they learn is a great skill."
+          "id": "Lagu pendek sering membantu anak kecil mengingat.",
+          "en": "A short song often helps small children remember."
         },
         "icon": "puzzle",
         "w": {
@@ -942,8 +874,8 @@
     "rumpun": "K",
     "bidang": null,
     "q": {
-      "id": "Nenekmu tinggal bersamamu dan baru pulih dari sakit. Sekarang ia sulit melakukan banyak hal sendiri. Apa yang paling ingin kamu lakukan untuknya?",
-      "en": "Your grandmother lives with you and is recovering from an illness. Now she finds many things hard to do on her own. What would you most like to do for her?"
+      "id": "Nenekmu tinggal bersamamu dan baru pulih dari sakit. Keluargamu berbagi tugas untuk membantunya. Bagian mana yang paling ingin kamu lakukan?",
+      "en": "Your grandmother lives with you and has just recovered from an illness. Your family shares the work of helping her. Which part would you most like to do?"
     },
     "img": {
       "scene": "Ruang keluarga, nenek duduk di kursi, cucu remaja membantu dengan berbagai cara.",
@@ -953,12 +885,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Membuatnya bisa mandiri lagi",
-          "en": "Helping her be independent again"
+          "id": "Membantu nenek melakukan kegiatan harian",
+          "en": "Helping grandma with daily activities"
         },
         "full": {
-          "id": "Mengubah sendok, pegangan, dan tata kamar supaya nenek bisa makan dan berpakaian sendiri",
-          "en": "Adapting spoons, handles, and her room so Grandma can eat and dress by herself"
+          "id": "Mendampingi nenek makan dan berpakaian sendiri dengan barang yang mudah dijangkau",
+          "en": "Helping grandma eat and dress by herself with things within easy reach"
         },
         "mean": {
           "id": "Kamu senang mencari cara agar orang bisa kembali melakukan kegiatan sehari-harinya sendiri.",
@@ -968,13 +900,9 @@
           "id": "Kamu suka mengakali barang supaya lebih mudah dipakai, misalnya memberi karet pada gagang.",
           "en": "You like tweaking things so they are easier to use, like adding rubber to a handle."
         },
-        "note": {
-          "id": "Yang membedakan pilihan ini adalah mengakali benda dan ruangan supaya nenek bisa mengurus dirinya sendiri.",
-          "en": "What sets this apart is adapting objects and the room so Grandma can look after herself."
-        },
         "calm": {
-          "id": "Membuat orang bisa mandiri lagi adalah hadiah yang besar.",
-          "en": "Helping someone be independent again is a big gift."
+          "id": "Biarkan nenek mencoba dulu, lalu bantu kalau ia meminta.",
+          "en": "Let Grandma try first, then help if she asks."
         },
         "icon": "hand-helping",
         "w": {
@@ -990,12 +918,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Melatihnya berjalan lagi",
-          "en": "Helping her walk again"
+          "id": "Mendampingi latihan gerak nenek",
+          "en": "Joining grandma's movement exercises"
         },
         "full": {
-          "id": "Menemani nenek latihan berjalan dan menggerakkan kaki, sedikit lebih jauh setiap hari",
-          "en": "Practising walking and leg movements with Grandma, a little further each day"
+          "id": "Mendampingi nenek berlatih berjalan sesuai arahan tenaga kesehatan",
+          "en": "Being with grandma as she practises walking the way the health worker advised"
         },
         "mean": {
           "id": "Kamu senang membantu tubuh orang pulih lewat latihan gerak yang bertahap.",
@@ -1005,13 +933,9 @@
           "id": "Kamu sabar menghitung langkah atau menemani latihan pelan tanpa terburu-buru.",
           "en": "You patiently count steps or join slow exercises without rushing."
         },
-        "note": {
-          "id": "Fokusnya ada pada gerak tubuh: menambah kekuatan kaki sedikit demi sedikit lewat latihan.",
-          "en": "The focus is on movement: building leg strength bit by bit through practice."
-        },
         "calm": {
-          "id": "Langkah kecil tiap hari bisa berujung pada kemajuan besar.",
-          "en": "Small steps each day can lead to big progress."
+          "id": "Ikuti latihan yang sudah diberikan petugas, sedikit demi sedikit.",
+          "en": "Follow the exercises the health worker gave, a little at a time."
         },
         "icon": "footprints",
         "w": {
@@ -1027,12 +951,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Mengatur obat-obatnya",
-          "en": "Sorting out her medicines"
+          "id": "Memahami aturan minum obat",
+          "en": "Understanding medicine instructions"
         },
         "full": {
-          "id": "Menyusun kotak obat harian dan mengecek obat mana yang tidak boleh diminum bersamaan",
-          "en": "Setting up a daily pill box and checking which medicines must not be taken together"
+          "id": "Ikut mendengarkan penjelasan apoteker tentang aturan minum dan cara menyimpan obat nenek",
+          "en": "Listening to the pharmacist explain how grandma's medicine is taken and stored"
         },
         "mean": {
           "id": "Kamu tertarik pada obat: cara kerjanya, waktunya, dan bagaimana menjaganya tetap aman.",
@@ -1043,12 +967,12 @@
           "en": "You like marking schedules and making sure nothing is missed or doubled."
         },
         "note": {
-          "id": "Kartu ini menjaga keamanan obat, terutama memastikan obat-obatan itu tidak saling berbenturan.",
-          "en": "This card keeps medicines safe, especially making sure they do not clash with each other."
+          "id": "Obat nenek tetap disiapkan oleh orang dewasa di rumah.",
+          "en": "An adult at home still prepares the medicine."
         },
         "calm": {
-          "id": "Teliti soal obat bisa mencegah banyak masalah.",
-          "en": "Being careful with medicine can prevent many problems."
+          "id": "Aturan minum obat selalu bisa ditanyakan kepada dokter atau apoteker.",
+          "en": "You can always ask a doctor or pharmacist how a medicine is taken."
         },
         "icon": "pill-bottle",
         "w": {
@@ -1064,12 +988,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Merancang menu sehat nenek",
-          "en": "Planning Grandma's healthy menu"
+          "id": "Membantu memasak makanan sehat nenek",
+          "en": "Helping cook grandma's healthy meals"
         },
         "full": {
-          "id": "Merancang menu rendah garam yang tetap enak dan disukai nenek",
-          "en": "Planning a low-salt menu that still tastes good and that Grandma enjoys"
+          "id": "Mencari resep yang disukai nenek dan sesuai dengan anjuran tenaga kesehatan",
+          "en": "Finding recipes grandma likes that follow the health worker's advice"
         },
         "mean": {
           "id": "Kamu tertarik pada bagaimana makanan bisa menjaga kesehatan orang yang punya kebutuhan khusus.",
@@ -1078,10 +1002,6 @@
         "ex": {
           "id": "Kamu suka membaca label kemasan untuk melihat kandungan gula atau garamnya.",
           "en": "You like reading package labels to check the sugar or salt content."
-        },
-        "note": {
-          "id": "Berbeda dengan mengurus obat, pilihan ini menjaga kesehatan nenek lewat menu sehari-hari yang tetap enak.",
-          "en": "Unlike handling medicine, this choice protects Grandma's health through everyday meals that still taste good."
         },
         "calm": {
           "id": "Makanan yang dipikirkan dengan baik adalah bentuk perhatian.",
@@ -1101,28 +1021,24 @@
       {
         "k": "E",
         "t": {
-          "id": "Mencari tahu penyebab sakitnya",
-          "en": "Finding out what caused it"
+          "id": "Mempelajari penyakit yang dialami nenek",
+          "en": "Learning about grandma's illness"
         },
         "full": {
-          "id": "Mencari tahu kenapa nenek bisa sakit seperti itu dan apa tanda kalau sakitnya kambuh",
-          "en": "Finding out why Grandma got ill like that and what signs show it is coming back"
+          "id": "Bertanya kepada tenaga kesehatan mengapa penyakit nenek bisa terjadi",
+          "en": "Asking a health worker how grandma's illness happens"
         },
         "mean": {
-          "id": "Kamu ingin memahami sakitnya dari akar: apa yang terjadi di dalam tubuh dan kenapa.",
+          "id": "Kamu ingin memahami sakitnya dari akar: apa yang terjadi di dalam tubuh dan mengapa.",
           "en": "You want to understand the illness at its root: what happens inside the body and why."
         },
         "ex": {
-          "id": "Kamu sering bertanya kepada orang dewasa, \"Sakitnya itu sebenarnya kenapa?\"",
+          "id": "Kamu sering bertanya kepada orang dewasa, \"Sakitnya itu sebenarnya mengapa?\"",
           "en": "You often ask adults, \"What actually causes that illness?\""
         },
-        "note": {
-          "id": "Pilihan ini lebih ke memahami sakitnya daripada membantu kegiatan sehari-hari nenek.",
-          "en": "This choice is more about understanding the illness than helping with Grandma's daily routine."
-        },
         "calm": {
-          "id": "Rasa ingin tahu yang dalam akan membawamu jauh.",
-          "en": "Deep curiosity will take you far."
+          "id": "Satu pertanyaan sudah cukup untuk mulai mencari tahu.",
+          "en": "One question is enough to start finding out."
         },
         "icon": "search",
         "w": {
@@ -1138,12 +1054,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Mengurus jadwal dan berkas",
-          "en": "Handling check-up schedules and papers"
+          "id": "Mengatur jadwal pemeriksaan nenek",
+          "en": "Organising grandma's check-ups"
         },
         "full": {
-          "id": "Mengatur jadwal kontrol, kartu berobat, dan antrean nenek supaya semuanya lancar",
-          "en": "Organising Grandma's check-up dates, health card, and queue numbers so everything runs smoothly"
+          "id": "Membantu keluarga mencatat jadwal pemeriksaan nenek supaya tidak terlewat",
+          "en": "Helping the family note grandma's check-up dates so none are missed"
         },
         "mean": {
           "id": "Kamu senang membuat urusan kesehatan berjalan rapi, dari jadwal sampai berkas.",
@@ -1153,13 +1069,9 @@
           "id": "Kamu yang biasanya ingat jadwal dan menyiapkan dokumen keluarga sebelum pergi.",
           "en": "You are usually the one who remembers appointments and prepares family documents."
         },
-        "note": {
-          "id": "Inti kartu ini adalah urusan di balik layar: jadwal, kartu berobat, dan antrean yang tertata.",
-          "en": "The heart of this card is the work behind the scenes: schedules, clinic cards, and orderly queues."
-        },
         "calm": {
-          "id": "Urusan yang rapi membuat orang sakit lebih tenang.",
-          "en": "Smooth arrangements make sick people calmer."
+          "id": "Tanggal yang ditulis di kalender sudah memudahkan keluarga.",
+          "en": "Dates written on a calendar already make it easier for the family."
         },
         "icon": "clipboard-list",
         "w": {
@@ -1175,12 +1087,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Mengajak lansia lain sehat",
-          "en": "Getting other elders healthy too"
+          "id": "Mengajak nenek berkegiatan bersama warga",
+          "en": "Taking grandma to neighbourhood activities"
         },
         "full": {
-          "id": "Mengajak lansia lain di RT ikut senam pagi dan cek kesehatan rutin bareng-bareng",
-          "en": "Inviting other elderly neighbours to join morning exercise and regular health checks together"
+          "id": "Mengajak nenek ikut kegiatan ringan bersama warga, misalnya senam pagi lansia",
+          "en": "Inviting grandma to light activities with neighbours, such as morning exercise for older people"
         },
         "mean": {
           "id": "Kamu berpikir lebih luas: bagaimana supaya banyak orang tua di sekitarmu tetap sehat.",
@@ -1189,10 +1101,6 @@
         "ex": {
           "id": "Kamu suka mengajak tetangga ikut kegiatan bersama di lingkungan rumah.",
           "en": "You like inviting neighbours to join activities together."
-        },
-        "note": {
-          "id": "Di sini sasarannya bukan nenek saja, tetapi banyak lansia di lingkunganmu sekaligus.",
-          "en": "Here the aim is not just Grandma, but many older people in your neighbourhood at once."
         },
         "calm": {
           "id": "Kebiasaan sehat yang dilakukan bersama lebih mudah bertahan.",
@@ -1212,28 +1120,24 @@
       {
         "k": "H",
         "t": {
-          "id": "Mendengarkan perasaannya",
-          "en": "Listening to how she feels"
+          "id": "Mendengarkan cerita nenek",
+          "en": "Listening to grandma"
         },
         "full": {
-          "id": "Mendengarkan cerita nenek yang sering merasa kesepian dan sedih sejak sakit",
-          "en": "Listening to Grandma, who often feels lonely and sad since she got ill"
+          "id": "Mendengarkan cerita nenek yang sering merasa kesepian sejak sakit",
+          "en": "Listening to grandma, who has often felt lonely since her illness"
         },
         "mean": {
-          "id": "Kamu lebih tertarik pada perasaan dan pikiran orang daripada keadaan tubuhnya.",
-          "en": "You are more interested in people's feelings and thoughts than in their body."
+          "id": "Kamu tertarik pada perasaan dan pikiran orang yang sedang bercerita.",
+          "en": "You are interested in the feelings and thoughts of the person telling the story."
         },
         "ex": {
           "id": "Teman sering curhat kepadamu karena kamu mendengarkan tanpa menghakimi.",
           "en": "Friends often confide in you because you listen without judging."
         },
-        "note": {
-          "id": "Kartu ini merawat perasaan, bukan tubuh: hadir dan mendengarkan saat nenek merasa sepi.",
-          "en": "This card looks after feelings, not the body: being there and listening when Grandma feels lonely."
-        },
         "calm": {
-          "id": "Telinga yang sabar bisa sangat menyembuhkan hati.",
-          "en": "A patient ear can be very healing."
+          "id": "Kamu boleh diam dan menyimak sampai ceritanya selesai.",
+          "en": "You can stay quiet and listen until the story ends."
         },
         "icon": "message-circle",
         "w": {
@@ -1254,8 +1158,8 @@
     "rumpun": "K",
     "bidang": null,
     "q": {
-      "id": "Musim hujan, beberapa tetangga di kampungmu terkena demam berdarah. Pak RT mengajak anak muda membantu. Kamu mau ikut turun tangan lewat apa?",
-      "en": "In the rainy season, several neighbours in your area catch dengue fever. The neighbourhood head asks young people to help. How would you pitch in?"
+      "id": "Saat musim hujan, beberapa warga di kampungmu terkena demam berdarah. Petugas puskesmas mengajak anak muda membantu. Kegiatan mana yang paling ingin kamu ikuti?",
+      "en": "In the rainy season several residents get dengue fever. Health centre staff ask young people to help. Which activity would you most like to join?"
     },
     "img": {
       "scene": "Gang kampung saat musim hujan, remaja membawa senter dan buku catatan, ada poster di dinding.",
@@ -1265,12 +1169,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Memetakan rumah yang terkena",
-          "en": "Mapping affected houses"
+          "id": "Memetakan genangan air di kampung",
+          "en": "Mapping standing water in the area"
         },
         "full": {
-          "id": "Menandai rumah yang warganya sakit di peta kampung lalu mencari polanya",
-          "en": "Marking homes with sick residents on a neighbourhood map, then looking for the pattern"
+          "id": "Menandai tempat genangan air di peta kampung bersama petugas untuk melihat polanya",
+          "en": "Marking standing water on a map with the staff to see the pattern"
         },
         "mean": {
           "id": "Kamu senang melihat gambaran besar: dari banyak kasus, terlihat di mana masalahnya bermula.",
@@ -1280,13 +1184,9 @@
           "id": "Kamu suka menandai hal-hal di peta atau denah untuk melihat polanya.",
           "en": "You like marking things on maps or floor plans to see patterns."
         },
-        "note": {
-          "id": "Fokus pilihan ini ada pada peta dan pola: dari mana penyakit itu menyebar di kampung.",
-          "en": "This choice focuses on maps and patterns: where the illness is spreading in the neighbourhood."
-        },
         "calm": {
-          "id": "Melihat pola bisa menghentikan penyakit sebelum menyebar luas.",
-          "en": "Seeing patterns can stop illness before it spreads widely."
+          "id": "Data dari satu lingkungan kecil sudah bisa dipelajari.",
+          "en": "Data from one small area is enough to study."
         },
         "icon": "map",
         "w": {
@@ -1317,10 +1217,6 @@
           "id": "Kamu suka menyelidiki sudut-sudut rumah yang jarang diperhatikan orang.",
           "en": "You like investigating corners of the house that people rarely notice."
         },
-        "note": {
-          "id": "Berbeda dengan memetakan rumah, kartu ini turun langsung mencari tempat nyamuk bertelur.",
-          "en": "Unlike mapping houses, this card goes out to find where mosquitoes lay their eggs."
-        },
         "calm": {
           "id": "Lingkungan yang bersih melindungi semua orang sekaligus.",
           "en": "A clean environment protects everyone at once."
@@ -1339,12 +1235,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Membuat ajakan bersih-bersih",
-          "en": "Making a clean-up campaign"
+          "id": "Membuat ajakan menguras bak air",
+          "en": "Making a reminder to empty water tubs"
         },
         "full": {
-          "id": "Membuat poster dan video pendek ajakan menguras dan menutup bak air untuk grup warga",
-          "en": "Making posters and a short video urging neighbours to drain and cover water tubs"
+          "id": "Membuat poster yang mengajak warga menguras dan menutup tempat air",
+          "en": "Making a poster asking residents to empty and cover water containers"
         },
         "mean": {
           "id": "Kamu senang mengubah kebiasaan banyak orang lewat pesan yang menarik.",
@@ -1353,10 +1249,6 @@
         "ex": {
           "id": "Kamu suka membuat pengumuman kelas jadi lebih menarik supaya dibaca.",
           "en": "You like making class announcements more appealing so people read them."
-        },
-        "note": {
-          "id": "Yang membedakan pilihan ini adalah merangkai pesan yang membuat warga mau bergerak bersama.",
-          "en": "What sets this apart is crafting a message that gets residents moving together."
         },
         "calm": {
           "id": "Pesan yang tepat bisa menggerakkan satu kampung.",
@@ -1376,28 +1268,28 @@
       {
         "k": "D",
         "t": {
-          "id": "Membedakan jenis demamnya",
-          "en": "Telling the fevers apart"
+          "id": "Mempelajari tanda perlu periksa",
+          "en": "Learning when to see a doctor"
         },
         "full": {
-          "id": "Mencari tahu bedanya demam biasa dan demam berdarah dari tanda-tanda pada tubuh",
-          "en": "Finding out how ordinary fever and dengue differ from the signs on the body"
+          "id": "Mempelajari tanda-tanda penyakit yang perlu segera diperiksakan ke puskesmas",
+          "en": "Learning signs that mean someone should be seen at the health centre soon"
         },
         "mean": {
-          "id": "Kamu suka memutuskan \"sakitnya apa\" dengan membandingkan tanda-tanda yang muncul.",
-          "en": "You like deciding \"what illness is this\" by comparing the signs that appear."
+          "id": "Kamu tertarik mempelajari tanda yang membuat seseorang perlu diperiksa petugas kesehatan.",
+          "en": "You are interested in the signs that mean someone needs to see a health worker."
         },
         "ex": {
-          "id": "Kamu sering membandingkan gejala flu, pilek, dan alergi saat teman sakit.",
-          "en": "You often compare cold, flu, and allergy symptoms when a friend is ill."
+          "id": "Kamu membaca poster di puskesmas tentang kapan demam harus diperiksa.",
+          "en": "You read a clinic poster about when a fever needs a check-up."
         },
         "note": {
-          "id": "Pilihan ini lebih ke membandingkan tanda-tanda pada tubuh daripada mengurus lingkungan.",
-          "en": "This choice is more about comparing signs in the body than dealing with the surroundings."
+          "id": "Jenis penyakitnya dipastikan lewat pemeriksaan dokter.",
+          "en": "A doctor's examination confirms the illness."
         },
         "calm": {
-          "id": "Pikiran yang teliti membantu orang mendapat penanganan yang tepat.",
-          "en": "A careful mind helps people get the right care."
+          "id": "Kalau tandanya membuatmu khawatir, beri tahu orang dewasa.",
+          "en": "If the signs worry you, tell an adult."
         },
         "icon": "stethoscope",
         "w": {
@@ -1413,12 +1305,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Menjenguk dan merawat tetangga",
-          "en": "Visiting and caring for neighbours"
+          "id": "Menjenguk tetangga yang sedang pulih",
+          "en": "Visiting neighbours who are recovering"
         },
         "full": {
-          "id": "Menjenguk tetangga yang lemas, mengingatkan minum, dan menemaninya sampai pulih",
-          "en": "Visiting a weak neighbour, reminding them to drink, and staying by them until they recover"
+          "id": "Menjenguk tetangga bersama orang tua dan menanyakan apa yang bisa dibantu",
+          "en": "Visiting a neighbour with your parents and asking what would help"
         },
         "mean": {
           "id": "Kamu senang merawat orang dari dekat dan membuat mereka merasa ditemani.",
@@ -1428,13 +1320,9 @@
           "id": "Kamu yang pertama datang membawa minum saat ada tetangga atau teman sakit.",
           "en": "You are the first to bring a drink when a neighbour or friend is ill."
         },
-        "note": {
-          "id": "Kunci kartu ini adalah kehadiran: menemani tetangga yang lemas sampai ia kembali kuat.",
-          "en": "The key to this card is being there: staying with a weak neighbour until they are strong again."
-        },
         "calm": {
-          "id": "Kehadiranmu bisa membuat orang sakit lebih kuat.",
-          "en": "Your presence can make a sick person stronger."
+          "id": "Obrolan ringan sudah cukup untuk menemani.",
+          "en": "A light chat is enough to keep someone company."
         },
         "icon": "heart-handshake",
         "w": {
@@ -1450,12 +1338,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Mencari tahu isi tes darah",
-          "en": "Finding out what a blood test shows"
+          "id": "Mempelajari guna tes darah",
+          "en": "Learning what blood tests show"
         },
         "full": {
-          "id": "Penasaran apa yang diperiksa petugas pada setetes darah di ruang laboratorium",
-          "en": "Wondering what the staff check in a single drop of blood in the laboratory"
+          "id": "Membaca informasi kesehatan tepercaya tentang hal yang diperiksa dari setetes darah",
+          "en": "Reading trusted health information about what is checked in a drop of blood"
         },
         "mean": {
           "id": "Kamu tertarik pada kerja yang teliti di ruang bersih: mengukur, menguji, dan mencatat dengan tepat.",
@@ -1465,13 +1353,9 @@
           "id": "Kamu suka praktikum IPA yang perlu menakar dan mencatat dengan tepat.",
           "en": "You like science practicals that need careful measuring and recording."
         },
-        "note": {
-          "id": "Di sini rasa penasarannya tertuju pada apa yang bisa dibaca dari setetes darah, kerja teliti di balik layar.",
-          "en": "Here your curiosity is about what a single drop of blood can reveal, careful work behind the scenes."
-        },
         "calm": {
-          "id": "Ketelitian di balik layar sangat menentukan kesehatan orang.",
-          "en": "Careful work behind the scenes shapes people's health."
+          "id": "Membaca hasilnya tetap tugas petugas laboratorium dan dokter.",
+          "en": "Reading the results stays with laboratory staff and doctors."
         },
         "icon": "test-tube",
         "w": {
@@ -1487,12 +1371,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Menyiapkan makan yang memulihkan",
-          "en": "Preparing recovery meals"
+          "id": "Menyiapkan makanan untuk yang sakit",
+          "en": "Preparing food for people who are ill"
         },
         "full": {
-          "id": "Menyiapkan minuman dan makanan yang membantu tetangga yang sakit cepat pulih",
-          "en": "Preparing drinks and meals that help sick neighbours recover faster"
+          "id": "Membantu warga memasak makanan bergizi sesuai anjuran petugas",
+          "en": "Helping residents cook nutritious food as the staff advise"
         },
         "mean": {
           "id": "Kamu tertarik pada bagaimana makanan dan minuman membantu tubuh pulih.",
@@ -1502,13 +1386,9 @@
           "id": "Kamu suka mencari tahu makanan yang cocok untuk orang yang sedang sakit.",
           "en": "You like finding out which foods suit people who are ill."
         },
-        "note": {
-          "id": "Kartu ini membantu pemulihan lewat makanan dan minuman, bukan lewat obat atau pemeriksaan.",
-          "en": "This card helps recovery through food and drink, not through medicine or tests."
-        },
         "calm": {
-          "id": "Makanan yang tepat bisa mempercepat pemulihan.",
-          "en": "The right food can speed up recovery."
+          "id": "Pantangan makanannya bisa ditanyakan kepada petugas.",
+          "en": "You can ask the health worker which foods to avoid."
         },
         "icon": "glass-water",
         "w": {
@@ -1532,16 +1412,12 @@
           "en": "Watching mosquito larvae in a jar and noting how they change until they become mosquitoes"
         },
         "mean": {
-          "id": "Kamu lebih tertarik pada kehidupan makhluk kecil itu sendiri daripada mengurus orang sakitnya.",
-          "en": "You are more interested in the life of small creatures than in looking after sick people."
+          "id": "Kamu tertarik pada kehidupan makhluk kecil di sekitarmu.",
+          "en": "You are interested in the life of small creatures around you."
         },
         "ex": {
           "id": "Kamu suka mengamati serangga, ikan, atau tanaman dan mencatat perubahannya.",
           "en": "You like watching insects, fish, or plants and noting how they change."
-        },
-        "note": {
-          "id": "Bedanya, kartu ini mengamati nyamuknya sendiri dan tahap hidupnya, bukan orang yang sakit.",
-          "en": "The difference is that this card watches the mosquito itself and its life stages, not the people who are ill."
         },
         "calm": {
           "id": "Pengamatan sederhana bisa membuka pengetahuan baru.",
@@ -1566,8 +1442,8 @@
     "rumpun": "K",
     "bidang": null,
     "q": {
-      "id": "Sekolahmu mengadakan pekan hidup sehat. Setiap siswa boleh mengurus satu stan. Stan mana yang paling ingin kamu jaga?",
-      "en": "Your school holds a healthy living week. Each student can run one stall. Which stall would you most like to look after?"
+      "id": "Sekolahmu mengadakan pekan kesehatan bersama guru dan petugas puskesmas. Setiap siswa membantu satu stan. Stan mana yang paling ingin kamu bantu?",
+      "en": "Your school holds a health week with teachers and health centre staff. Each student helps at one stand. Which would you most like?"
     },
     "img": {
       "scene": "Halaman sekolah penuh stan kecil bertenda dengan berbagai kegiatan kesehatan.",
@@ -1577,12 +1453,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Stan cek isi jajanan",
-          "en": "Snack check stall"
+          "id": "Stan gula dan garam di jajanan",
+          "en": "Sugar and salt in snacks"
         },
         "full": {
-          "id": "Menghitung gula dan garam di jajanan kantin lalu memberi pilihan yang lebih sehat",
-          "en": "Counting the sugar and salt in canteen snacks, then offering healthier choices"
+          "id": "Membandingkan kandungan gula dan garam beberapa jajanan lewat label kemasannya",
+          "en": "Comparing the sugar and salt in snacks from their labels"
         },
         "mean": {
           "id": "Kamu tertarik pada isi makanan dan bagaimana pilihan makan sehari-hari memengaruhi tubuh.",
@@ -1591,10 +1467,6 @@
         "ex": {
           "id": "Kamu suka membandingkan label kemasan minuman sebelum membeli.",
           "en": "You like comparing drink labels before buying."
-        },
-        "note": {
-          "id": "Stan ini membedah isi jajanan sehari-hari dan menawarkan pilihan yang lebih baik.",
-          "en": "This stand breaks down everyday snacks and offers better choices."
         },
         "calm": {
           "id": "Pilihan makan yang lebih baik bisa dimulai dari satu stan kecil.",
@@ -1614,12 +1486,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Stan tes kebugaran",
-          "en": "Fitness test stall"
+          "id": "Stan mengukur kebugaran",
+          "en": "Measuring fitness"
         },
         "full": {
-          "id": "Mengukur lari bolak-balik, lompat, dan denyut nadi teman lalu mencatat hasilnya",
-          "en": "Timing shuttle runs, jumps, and friends' pulse rates, then recording the results"
+          "id": "Mencatat denyut nadi pengunjung sebelum dan sesudah naik turun bangku",
+          "en": "Recording visitors' pulse before and after stepping on a bench"
         },
         "mean": {
           "id": "Kamu tertarik pada gerak tubuh: seberapa kuat, cepat, dan bugar seseorang, dan cara melatihnya.",
@@ -1628,10 +1500,6 @@
         "ex": {
           "id": "Kamu suka mencatat waktu lari atau jumlah push-up untuk melihat kemajuan.",
           "en": "You like logging run times or push-up counts to see progress."
-        },
-        "note": {
-          "id": "Fokusnya ada pada mengukur tubuh yang sedang bergerak: lari, lompat, dan denyut nadi.",
-          "en": "The focus is on measuring the body in motion: running, jumping, and pulse."
         },
         "calm": {
           "id": "Mengukur kemajuan bisa membuat banyak orang semangat bergerak.",
@@ -1651,12 +1519,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Stan gigi sehat",
-          "en": "Healthy teeth stall"
+          "id": "Stan cara menyikat gigi",
+          "en": "How to brush teeth"
         },
         "full": {
-          "id": "Memeriksa gigi teman dengan cermin kecil dan mengajari cara menyikat yang benar",
-          "en": "Checking friends' teeth with a small mirror and showing how to brush properly"
+          "id": "Menunjukkan cara menyikat gigi yang benar memakai model gigi",
+          "en": "Showing the right way to brush using a model of teeth"
         },
         "mean": {
           "id": "Kamu tertarik pada pemeriksaan teliti di area kecil tubuh, dengan tangan yang cermat.",
@@ -1666,13 +1534,9 @@
           "id": "Kamu suka pekerjaan tangan yang detail, seperti merakit model kecil.",
           "en": "You like detailed handwork, like assembling small models."
         },
-        "note": {
-          "id": "Yang membedakan stan ini adalah kerja dekat dan teliti pada gigi, ditambah mengajari cara merawatnya.",
-          "en": "What sets this stand apart is close, careful work on teeth, plus teaching how to look after them."
-        },
         "calm": {
-          "id": "Tangan yang teliti adalah bakat yang istimewa.",
-          "en": "Precise hands are a special talent."
+          "id": "Kamu bisa berlatih dengan model gigi dari plastisin.",
+          "en": "You can practise on teeth made of modelling clay."
         },
         "icon": "smile",
         "w": {
@@ -1688,12 +1552,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Stan hewan peliharaan sehat",
-          "en": "Healthy pets stall"
+          "id": "Stan merawat hewan peliharaan",
+          "en": "Caring for pets"
         },
         "full": {
-          "id": "Memeriksa kucing dan ayam yang dibawa warga dan mencari tanda-tanda kalau hewan itu sakit",
-          "en": "Checking cats and chickens brought by residents and looking for signs that they are ill"
+          "id": "Membantu dokter hewan menjelaskan tanda kucing yang sehat dan yang perlu diperiksa",
+          "en": "Helping a vet explain signs of a healthy cat and one that needs a check"
         },
         "mean": {
           "id": "Kamu ingin tahu sakitnya hewan, padahal hewan tidak bisa bercerita apa yang dirasakan.",
@@ -1703,13 +1567,9 @@
           "id": "Kamu cepat sadar kalau kucing di rumah tidak mau makan atau terlihat lesu.",
           "en": "You quickly notice when the cat at home will not eat or looks tired."
         },
-        "note": {
-          "id": "Berbeda dengan stan lain, yang diperiksa di sini adalah hewan yang tidak bisa bercerita tentang sakitnya.",
-          "en": "Unlike the other stands, the ones checked here are animals that cannot say what hurts."
-        },
         "calm": {
-          "id": "Kepekaan pada makhluk yang tak bisa bicara adalah kepekaan yang langka.",
-          "en": "Sensitivity to creatures that cannot speak is rare."
+          "id": "Mulai dari cara memberi makan dan minum yang benar.",
+          "en": "Start with how to give food and water properly."
         },
         "icon": "paw-print",
         "w": {
@@ -1726,28 +1586,24 @@
       {
         "k": "E",
         "t": {
-          "id": "Stan tebak penyakit",
-          "en": "Guess-the-illness stall"
+          "id": "Stan mengenali gejala umum",
+          "en": "Recognising common symptoms"
         },
         "full": {
-          "id": "Membuat kuis: pengunjung membaca kumpulan gejala lalu menebak penyakitnya",
-          "en": "Running a quiz where visitors read a set of symptoms and guess the illness"
+          "id": "Menjelaskan gejala umum dan kapan seseorang harus mencari bantuan medis",
+          "en": "Explaining common symptoms and when someone should get medical help"
         },
         "mean": {
-          "id": "Kamu suka menyambungkan petunjuk tentang tubuh untuk sampai pada satu jawaban.",
-          "en": "You like linking clues about the body to reach one answer."
+          "id": "Kamu suka menghubungkan petunjuk tentang tubuh dan belajar apa artinya.",
+          "en": "You like connecting clues about the body and learning what they mean."
         },
         "ex": {
           "id": "Kamu senang permainan detektif dan teka-teki yang perlu menyimpulkan.",
           "en": "You enjoy detective games and puzzles that need reasoning."
         },
-        "note": {
-          "id": "Stan ini mengubah cara menebak sakit dari gejala menjadi permainan untuk pengunjung.",
-          "en": "This stand turns working out an illness from its symptoms into a game for visitors."
-        },
         "calm": {
-          "id": "Cara berpikir seperti detektif sangat berharga.",
-          "en": "Detective-style thinking is very valuable."
+          "id": "Permainan ini untuk belajar; orang yang sakit tetap perlu diperiksa petugas.",
+          "en": "This game is for learning; anyone who is ill still needs a health worker."
         },
         "icon": "scan-search",
         "w": {
@@ -1763,12 +1619,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Stan kenali obatmu",
-          "en": "Know your medicine stall"
+          "id": "Stan membaca label obat",
+          "en": "Reading medicine labels"
         },
         "full": {
-          "id": "Menjelaskan cara membaca label obat, tanggal kedaluwarsa, dan cara menyimpannya",
-          "en": "Explaining how to read medicine labels, expiry dates, and how to store them"
+          "id": "Menunjukkan cara membaca label, tanggal kedaluwarsa, dan aturan pakai pada kemasan obat",
+          "en": "Showing how to read labels, expiry dates and directions on medicine packs"
         },
         "mean": {
           "id": "Kamu tertarik pada obat: isinya, aturannya, dan bagaimana memakainya dengan aman.",
@@ -1778,13 +1634,9 @@
           "id": "Kamu suka memeriksa tanggal kedaluwarsa barang di dapur atau lemari obat.",
           "en": "You like checking expiry dates in the kitchen or medicine cabinet."
         },
-        "note": {
-          "id": "Kunci stan ini adalah membuat orang paham cara memakai dan menyimpan obat dengan aman.",
-          "en": "The key to this stand is helping people understand how to use and store medicine safely."
-        },
         "calm": {
-          "id": "Pengetahuan kecil soal obat bisa melindungi satu keluarga.",
-          "en": "A little knowledge about medicine can protect a whole family."
+          "id": "Kalau labelnya sulit dibaca, tanyakan kepada apoteker.",
+          "en": "If a label is hard to read, ask a pharmacist."
         },
         "icon": "pill",
         "w": {
@@ -1800,12 +1652,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Stan survei kebiasaan sehat",
-          "en": "Healthy habits survey stall"
+          "id": "Stan kebiasaan tidur dan sarapan",
+          "en": "Sleep and breakfast habits"
         },
         "full": {
-          "id": "Menanyai teman satu sekolah soal jam tidur dan sarapan, lalu mengolahnya jadi grafik",
-          "en": "Asking students across the school about sleep and breakfast, then turning it into a chart"
+          "id": "Menanyai siswa tentang jam tidur dan sarapan, lalu membuat grafiknya tanpa nama",
+          "en": "Asking students about sleep and breakfast, then charting it without names"
         },
         "mean": {
           "id": "Kamu senang melihat kesehatan banyak orang sekaligus dan mencari tahu apa yang bisa diperbaiki.",
@@ -1815,13 +1667,9 @@
           "id": "Kamu suka membuat polling di grup kelas dan membahas hasilnya.",
           "en": "You like running polls in the class group and discussing the results."
         },
-        "note": {
-          "id": "Pilihan ini lebih ke mengumpulkan kebiasaan banyak orang daripada memeriksa satu per satu.",
-          "en": "This choice is more about gathering many people's habits than checking each person one by one."
-        },
         "calm": {
-          "id": "Data dari banyak orang bisa membawa perubahan besar.",
-          "en": "Data from many people can bring big change."
+          "id": "Data dari sepuluh pengunjung sudah bisa digambar.",
+          "en": "Data from ten visitors can already be drawn."
         },
         "icon": "chart-bar",
         "w": {
@@ -1837,24 +1685,24 @@
       {
         "k": "H",
         "t": {
-          "id": "Stan curhat santai",
-          "en": "Chill talk stall"
+          "id": "Stan mengobrol santai",
+          "en": "A relaxed chat corner"
         },
         "full": {
-          "id": "Mendengarkan teman yang sedang stres menjelang ujian dan membantunya merasa lebih lega",
-          "en": "Listening to friends stressed about exams and helping them feel lighter"
+          "id": "Menemani teman mengobrol santai menjelang ujian bersama Guru BK",
+          "en": "Chatting with friends before exams, together with the school counsellor"
         },
         "mean": {
-          "id": "Kamu lebih tertarik pada perasaan dan pikiran orang daripada keadaan tubuhnya.",
-          "en": "You are more drawn to people's feelings and thoughts than to their physical condition."
+          "id": "Kamu tertarik mengobrol dan memahami perasaan orang.",
+          "en": "You are drawn to talking with people and understanding how they feel."
         },
         "ex": {
           "id": "Teman sering datang kepadamu saat sedang ada masalah.",
           "en": "Friends often come to you when they have a problem."
         },
         "note": {
-          "id": "Di sini yang dijaga adalah perasaan teman, bukan tubuhnya: memberi ruang untuk bercerita.",
-          "en": "Here what you look after is a friend's feelings, not their body: giving them space to talk."
+          "id": "Kalau ada masalah yang berat, Guru BK yang akan membantu.",
+          "en": "The counsellor helps with anything serious."
         },
         "calm": {
           "id": "Mendengarkan dengan tulus adalah keterampilan yang kuat.",
@@ -1879,8 +1727,8 @@
     "rumpun": "K",
     "bidang": "K1",
     "q": {
-      "id": "Ada pemeriksaan kesehatan gratis di balai warga. Di sebelahnya ada pojok pemeriksaan hewan peliharaan dan ternak. Kamu ingin membantu apa di sana?",
-      "en": "There is a free health check at the community hall, with a corner next door for checking pets and livestock. What would you like to help with there?"
+      "id": "Ada pemeriksaan kesehatan gratis di balai warga, lengkap dengan pojok gigi dan pojok hewan. Kamu membantu petugas. Bagian mana yang paling ingin kamu ikuti?",
+      "en": "There is a free health check at the community hall, with a dental corner and an animal corner. You help the staff. Which part would you most like to join?"
     },
     "img": {
       "scene": "Balai warga dengan meja pemeriksaan warga, kursi periksa gigi sederhana, dan pojok hewan di luar.",
@@ -1890,24 +1738,20 @@
       {
         "k": "A",
         "t": {
-          "id": "Mendampingi dokter memeriksa warga",
-          "en": "Assisting the doctor"
+          "id": "Melihat cara dokter bertanya",
+          "en": "Seeing how a doctor asks questions"
         },
         "full": {
-          "id": "Mendampingi dokter mendengarkan keluhan warga dan belajar mengenali penyakit dari tanda-tandanya",
-          "en": "Assisting the doctor as residents describe their complaints, and learning to recognise illness from its signs"
+          "id": "Mendampingi dokter dan belajar pertanyaan apa yang diajukan kepada warga",
+          "en": "Joining a doctor and learning what questions are asked"
         },
         "mean": {
           "id": "Kamu tertarik pada cara dokter menemukan penyebab sakit dari cerita dan tanda di tubuh.",
           "en": "You are interested in how a doctor finds the cause of an illness from a story and signs in the body."
         },
         "ex": {
-          "id": "Saat keluarga sakit, kamu suka menanyakan gejalanya satu per satu.",
-          "en": "When family members are ill, you like asking about each symptom."
-        },
-        "note": {
-          "id": "Fokus kartu ini adalah keluhan warga dan cara dokter menemukan sebab sakitnya.",
-          "en": "This card focuses on residents' complaints and how a doctor finds the cause."
+          "id": "Kamu penasaran mengapa dokter menanyakan banyak hal sebelum memeriksa.",
+          "en": "You wonder why doctors ask so much before an examination."
         },
         "calm": {
           "id": "Rasa ingin tahu tentang tubuh adalah awal yang kuat.",
@@ -1927,30 +1771,26 @@
       {
         "k": "B",
         "t": {
-          "id": "Memilah siapa perlu periksa lagi",
-          "en": "Sorting who needs a follow-up"
+          "id": "Memahami arti tekanan darah",
+          "en": "Understanding blood pressure"
         },
         "full": {
-          "id": "Membandingkan angka tensi dan gula darah warga, lalu memilah siapa yang perlu diperiksa lagi",
-          "en": "Comparing residents' blood pressure and sugar readings, then picking out who needs another check"
+          "id": "Melihat dokter mengukur tekanan darah dan mencari tahu arti angkanya",
+          "en": "Watching a doctor measure blood pressure and learning what the numbers mean"
         },
         "mean": {
-          "id": "Kamu suka mengambil keputusan tentang kesehatan seseorang dari hasil pemeriksaan.",
-          "en": "You like making decisions about someone's health from test results."
+          "id": "Kamu penasaran apa yang dipelajari dokter dari angka hasil pemeriksaan.",
+          "en": "You are curious what doctors learn from the numbers in a check-up."
         },
         "ex": {
-          "id": "Kamu penasaran membaca hasil cek kesehatan dan bertanya artinya.",
-          "en": "You are curious to read health check results and ask what they mean."
-        },
-        "note": {
-          "id": "Berbeda dengan menebak dari cerita, pilihan ini memakai angka pemeriksaan untuk memilah siapa yang perlu ditindaklanjuti.",
-          "en": "Unlike guessing from stories, this choice uses check-up numbers to sort out who needs a follow-up."
+          "id": "Kamu melihat dua angka pada alat tensi dan ingin tahu artinya.",
+          "en": "You see two numbers on the monitor and want to know what they mean."
         },
         "calm": {
-          "id": "Keputusan yang cermat bisa sangat membantu orang.",
-          "en": "Careful decisions can help people a lot."
+          "id": "Kamu boleh bertanya kepada petugas arti angka itu.",
+          "en": "You may ask the health worker what the numbers mean."
         },
-        "icon": "clipboard-check",
+        "icon": "heart-pulse",
         "w": {
           "analytical": 2,
           "quantitative": 2,
@@ -1965,12 +1805,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Menjelaskan tubuh dengan mudah",
-          "en": "Explaining the body simply"
+          "id": "Membuat poster cara kerja tubuh",
+          "en": "Making a poster on how the body works"
         },
         "full": {
-          "id": "Menjelaskan kepada warga apa yang sedang terjadi di tubuhnya dengan kata-kata sederhana",
-          "en": "Explaining to residents what is happening in their body using simple words"
+          "id": "Membuat poster sederhana tentang cara kerja jantung untuk dibaca warga",
+          "en": "Making a simple poster on how the heart works"
         },
         "mean": {
           "id": "Kamu senang membuat orang paham keadaan tubuhnya sendiri supaya tidak cemas.",
@@ -1980,15 +1820,11 @@
           "id": "Kamu suka menjelaskan ulang pelajaran IPA kepada teman dengan contoh sehari-hari.",
           "en": "You like re-explaining science lessons to friends with everyday examples."
         },
-        "note": {
-          "id": "Yang membedakan pilihan ini adalah menerjemahkan hal rumit soal tubuh ke kata-kata yang mudah dimengerti.",
-          "en": "What sets this apart is turning complicated facts about the body into words people easily understand."
-        },
         "calm": {
           "id": "Penjelasan yang jelas menenangkan orang yang khawatir.",
           "en": "Clear explanations calm worried people."
         },
-        "icon": "message-circle",
+        "icon": "megaphone",
         "w": {
           "communication": 3,
           "social": 2
@@ -2002,12 +1838,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Mencari gigi yang berlubang",
-          "en": "Looking for tooth decay"
+          "id": "Melihat cara dokter memeriksa gigi",
+          "en": "Seeing how a dentist checks teeth"
         },
         "full": {
-          "id": "Memeriksa gigi anak-anak dengan senter dan cermin kecil, mencari yang mulai berlubang",
-          "en": "Checking children's teeth with a torch and small mirror, looking for early decay"
+          "id": "Mendampingi dokter gigi dan mencari tahu mengapa gigi bisa berlubang",
+          "en": "Joining a dentist and learning why teeth get holes"
         },
         "mean": {
           "id": "Kamu tertarik pada pemeriksaan teliti di area kecil, dengan tangan yang mantap dan hati-hati.",
@@ -2017,13 +1853,9 @@
           "id": "Kamu suka pekerjaan detail seperti merangkai manik atau melukis bagian kecil.",
           "en": "You like detailed work like threading beads or painting tiny parts."
         },
-        "note": {
-          "id": "Pilihan ini memusatkan perhatian pada gigi, mencari lubang kecil sebelum jadi masalah besar.",
-          "en": "This choice zooms in on teeth, spotting small holes before they become big problems."
-        },
         "calm": {
-          "id": "Tangan yang teliti adalah bakat yang berharga.",
-          "en": "Precise hands are a valuable talent."
+          "id": "Kamu cukup melihat dan boleh bertanya.",
+          "en": "You only need to watch, and you may ask questions."
         },
         "icon": "smile",
         "w": {
@@ -2039,11 +1871,11 @@
       {
         "k": "E",
         "t": {
-          "id": "Mengajari cara sikat gigi",
+          "id": "Mengajari cara menyikat gigi",
           "en": "Teaching tooth brushing"
         },
         "full": {
-          "id": "Mengajari anak-anak menyikat gigi dengan benar memakai model gigi besar",
+          "id": "Mengajari anak-anak cara menyikat gigi dengan model gigi yang besar",
           "en": "Teaching children to brush properly using a big model of teeth"
         },
         "mean": {
@@ -2051,12 +1883,8 @@
           "en": "You like looking after mouth and tooth health, from checking to preventing problems."
         },
         "ex": {
-          "id": "Kamu memperhatikan kalau senyum teman terlihat berbeda setelah memakai behel.",
-          "en": "You notice when a friend's smile looks different after getting braces."
-        },
-        "note": {
-          "id": "Kartu ini lebih ke mencegah lewat kebiasaan daripada memeriksa gigi yang sudah sakit.",
-          "en": "This card is more about prevention through habits than examining teeth that already hurt."
+          "id": "Kamu mengingatkan adik menyikat gigi sebelum tidur.",
+          "en": "You remind a younger sibling to brush before bed."
         },
         "calm": {
           "id": "Kebiasaan kecil yang diajarkan bisa bertahan seumur hidup.",
@@ -2077,28 +1905,24 @@
       {
         "k": "F",
         "t": {
-          "id": "Memeriksa kucing yang lesu",
-          "en": "Checking a listless cat"
+          "id": "Melihat pemeriksaan kucing",
+          "en": "Watching a cat being examined"
         },
         "full": {
-          "id": "Memeriksa kucing yang tidak mau makan dan mencari tahu apa penyebabnya",
-          "en": "Examining a cat that will not eat and finding out the cause"
+          "id": "Membantu dokter hewan menenangkan kucing dan belajar cara memeriksanya",
+          "en": "Helping a vet calm a cat and learning how it is examined"
         },
         "mean": {
-          "id": "Kamu ingin menyembuhkan hewan, padahal hewan tidak bisa bercerita apa yang dirasakan.",
-          "en": "You want to heal animals, even though they cannot say how they feel."
+          "id": "Kamu tertarik pada cara dokter hewan memeriksa hewan yang tidak bisa bercerita.",
+          "en": "You are interested in how vets examine animals that cannot say how they feel."
         },
         "ex": {
           "id": "Kamu cepat sadar kalau hewan di sekitar rumah terlihat tidak sehat.",
           "en": "You quickly notice when animals around your home look unwell."
         },
-        "note": {
-          "id": "Di sini yang diperiksa adalah kucing, jadi petunjuknya datang dari perilaku, bukan dari cerita.",
-          "en": "Here the one being checked is a cat, so clues come from how it behaves, not from what it says."
-        },
         "calm": {
-          "id": "Kepekaan pada hewan adalah kekuatan tersendiri.",
-          "en": "Sensitivity to animals is a strength of its own."
+          "id": "Melihat dari dekat sambil bertanya sudah cukup untuk mulai.",
+          "en": "Watching closely and asking questions is enough to start."
         },
         "icon": "cat",
         "w": {
@@ -2115,28 +1939,24 @@
       {
         "k": "G",
         "t": {
-          "id": "Memeriksa ternak warga",
-          "en": "Checking residents' livestock"
+          "id": "Mengikuti pemeriksaan ternak",
+          "en": "Joining a livestock check"
         },
         "full": {
-          "id": "Memeriksa kambing dan sapi warga, memastikan tidak ada yang membawa penyakit menular",
-          "en": "Checking residents' goats and cows to make sure none carry a disease that spreads"
+          "id": "Mendampingi dokter hewan memeriksa kambing dan belajar cara mencegah penyakit menular",
+          "en": "Joining a vet who checks goats and learning how disease is prevented"
         },
         "mean": {
           "id": "Kamu tertarik menjaga hewan tetap sehat sekaligus melindungi orang di sekitarnya.",
           "en": "You are interested in keeping animals healthy while protecting the people around them."
         },
         "ex": {
-          "id": "Kamu penasaran kenapa ada penyakit yang bisa menular dari hewan ke manusia.",
+          "id": "Kamu penasaran mengapa ada penyakit yang bisa menular dari hewan ke manusia.",
           "en": "You wonder why some illnesses can pass from animals to people."
         },
-        "note": {
-          "id": "Kunci pilihan ini adalah menjaga ternak supaya penyakitnya tidak sampai ke hewan lain atau ke manusia.",
-          "en": "The key here is keeping farm animals healthy so illness does not spread to other animals or to people."
-        },
         "calm": {
-          "id": "Menjaga hewan juga berarti menjaga manusia.",
-          "en": "Protecting animals also means protecting people."
+          "id": "Kamu cukup melihat dan mencatat bersama petugas.",
+          "en": "You only need to watch and take notes with the officer."
         },
         "icon": "shield-check",
         "w": {
@@ -2154,24 +1974,20 @@
       {
         "k": "H",
         "t": {
-          "id": "Menemani warga beristirahat",
-          "en": "Staying with residents as they rest"
+          "id": "Menemani warga menunggu",
+          "en": "Keeping residents company"
         },
         "full": {
-          "id": "Menemani warga yang lemas beristirahat dan memastikan ia minum cukup",
-          "en": "Staying with a weak resident while they rest and making sure they drink enough"
+          "id": "Menemani warga di ruang tunggu dan memanggil petugas kalau ada yang butuh bantuan",
+          "en": "Keeping people company in the waiting room and calling staff if someone needs help"
         },
         "mean": {
-          "id": "Kamu lebih senang merawat dan menemani orang dari dekat daripada memutuskan sakitnya apa.",
-          "en": "You prefer caring for and staying close to people over deciding what their illness is."
+          "id": "Kamu senang menemani orang dari dekat saat mereka menunggu.",
+          "en": "You enjoy keeping people company while they wait."
         },
         "ex": {
           "id": "Kamu yang biasanya menemani teman yang sedang tidak enak badan.",
           "en": "You are usually the one keeping an unwell friend company."
-        },
-        "note": {
-          "id": "Kartu ini memilih peran menemani: membuat warga yang lemas nyaman, bukan mencari tahu sakitnya.",
-          "en": "This card takes the role of companion: keeping weak residents comfortable, not working out the illness."
         },
         "calm": {
           "id": "Kehadiran yang tenang sangat berarti bagi orang sakit.",
@@ -2196,7 +2012,7 @@
     "rumpun": "K",
     "bidang": "K1",
     "q": {
-      "id": "Guru IPA memberi tugas bebas bertema \"tubuh dan kesehatan\" selama sebulan. Topik mana yang paling ingin kamu selidiki?",
+      "id": "Guru IPA memberi tugas bertema \"tubuh dan kesehatan\" selama sebulan. Topik mana yang paling ingin kamu pilih?",
       "en": "Your science teacher gives a free month-long project on \"the body and health\". Which topic would you most like to investigate?"
     },
     "img": {
@@ -2207,30 +2023,26 @@
       {
         "k": "A",
         "t": {
-          "id": "Cara tubuh bereaksi saat sakit",
-          "en": "How the body reacts when ill"
+          "id": "Mengapa tubuh bisa demam?",
+          "en": "Why does the body get a fever?"
         },
         "full": {
-          "id": "Mencari tahu kenapa tubuh bisa demam, batuk, atau pusing, dan bagaimana menebak sebabnya",
-          "en": "Finding out why the body gets a fever, cough, or headache, and how to work out the cause"
+          "id": "Mencari tahu apa yang terjadi di dalam tubuh saat demam",
+          "en": "Finding out what happens inside the body during a fever"
         },
         "mean": {
           "id": "Kamu ingin memahami apa yang terjadi di dalam tubuh manusia saat sakit, lalu memakainya untuk menolong.",
           "en": "You want to understand what happens inside the human body during illness and use that to help."
         },
         "ex": {
-          "id": "Kamu suka bertanya, \"Kenapa kalau flu hidung tersumbat?\"",
+          "id": "Kamu suka bertanya, \"Mengapa kalau flu hidung tersumbat?\"",
           "en": "You like asking, \"Why does a cold block your nose?\""
         },
-        "note": {
-          "id": "Fokusnya ada pada pertanyaan dasar: apa yang terjadi di dalam tubuh sampai muncul demam atau batuk.",
-          "en": "The focus is on a basic question: what happens inside the body to cause a fever or a cough."
-        },
         "calm": {
-          "id": "Pertanyaan \"kenapa\" adalah awal setiap penemuan.",
+          "id": "Pertanyaan \"mengapa\" adalah awal setiap penemuan.",
           "en": "The question \"why\" starts every discovery."
         },
-        "icon": "brain",
+        "icon": "thermometer",
         "w": {
           "scientific": 3,
           "curiosity": 2
@@ -2244,30 +2056,26 @@
       {
         "k": "B",
         "t": {
-          "id": "Kuis tebak penyakit",
-          "en": "Guess-the-illness quiz"
+          "id": "Mengenal pekerjaan dokter",
+          "en": "Learning what doctors do"
         },
         "full": {
-          "id": "Membuat kuis \"tebak penyakit\" dari kumpulan gejala untuk dimainkan teman sekelas",
-          "en": "Making a \"guess the illness\" quiz from sets of symptoms for classmates to play"
+          "id": "Mewawancarai dokter tentang cara ia mencari tahu penyebab keluhan pasien",
+          "en": "Interviewing a doctor on how they work out what causes a complaint"
         },
         "mean": {
-          "id": "Kamu senang menyambungkan banyak petunjuk tentang tubuh untuk sampai pada satu jawaban.",
-          "en": "You enjoy linking many clues about the body to reach a single answer."
+          "id": "Kamu tertarik pada cara dokter berpikir sebelum mengambil keputusan.",
+          "en": "You are interested in how doctors think before deciding."
         },
         "ex": {
           "id": "Kamu suka cerita detektif dan permainan yang perlu menyimpulkan.",
           "en": "You like detective stories and games that need reasoning."
         },
-        "note": {
-          "id": "Pilihan ini mengubah cara menebak sakit jadi permainan yang bisa dicoba teman sekelas.",
-          "en": "This choice turns working out an illness into a game your classmates can try."
-        },
         "calm": {
-          "id": "Cara berpikir runtut seperti ini sangat berguna.",
-          "en": "Step-by-step thinking like this is very useful."
+          "id": "Kamu bisa mulai dari bertanya seperti apa hari kerja mereka.",
+          "en": "You can start by asking what their working day is like."
         },
-        "icon": "puzzle",
+        "icon": "stethoscope",
         "w": {
           "analytical": 3,
           "creative": 1,
@@ -2282,12 +2090,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Organ tubuh saling terhubung",
-          "en": "How organs connect"
+          "id": "Mengapa jantung dan paru-paru bekerja bersama?",
+          "en": "Why do the heart and lungs work together?"
         },
         "full": {
-          "id": "Menelusuri bagaimana jantung, paru-paru, dan perut saling memengaruhi saat seseorang sakit",
-          "en": "Tracing how the heart, lungs, and stomach affect each other when someone is ill"
+          "id": "Mencari tahu mengapa napas dan detak jantung sama-sama cepat setelah berlari",
+          "en": "Finding out why breathing and heartbeat both speed up after running"
         },
         "mean": {
           "id": "Kamu tertarik melihat tubuh sebagai satu kesatuan yang bagian-bagiannya saling terhubung.",
@@ -2297,13 +2105,9 @@
           "id": "Kamu suka menonton video animasi tentang cara kerja organ tubuh.",
           "en": "You like watching animated videos about how organs work."
         },
-        "note": {
-          "id": "Yang membedakan kartu ini adalah melihat tubuh sebagai satu kesatuan yang bagian-bagiannya saling memengaruhi.",
-          "en": "What sets this card apart is seeing the body as one whole whose parts affect each other."
-        },
         "calm": {
-          "id": "Melihat hubungan antarbagian adalah cara berpikir yang hebat.",
-          "en": "Seeing how parts connect is a great way of thinking."
+          "id": "Mulai dari dua bagian tubuh dulu.",
+          "en": "Start with two parts of the body."
         },
         "icon": "heart-pulse",
         "w": {
@@ -2319,12 +2123,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Model rahang dari plastisin",
+          "id": "Model gigi dari plastisin",
           "en": "A clay jaw model"
         },
         "full": {
-          "id": "Membuat model rahang dari plastisin dan menyusun gigi sesuai bentuk dan letak aslinya",
-          "en": "Making a clay jaw model and placing each tooth in its real shape and position"
+          "id": "Membuat model gigi dan rahang dari plastisin sesuai bentuk aslinya",
+          "en": "Making a clay model of teeth and jaw that follows the real shape"
         },
         "mean": {
           "id": "Kamu senang kerja tangan yang presisi pada bentuk kecil, sambil memahami fungsinya bagi tubuh.",
@@ -2334,13 +2138,9 @@
           "id": "Kamu betah lama-lama membuat miniatur atau merakit benda kecil.",
           "en": "You can spend a long time making miniatures or assembling small things."
         },
-        "note": {
-          "id": "Kunci pilihan ini adalah kerja tangan yang presisi: meniru bentuk dan susunan gigi dengan tepat.",
-          "en": "The key here is precise handwork: copying the shape and order of the teeth exactly."
-        },
         "calm": {
-          "id": "Kesabaran pada detail kecil adalah bakat yang jarang.",
-          "en": "Patience with small details is a rare gift."
+          "id": "Bagian yang kecil boleh dilihat pelan-pelan.",
+          "en": "Take your time looking at small parts."
         },
         "icon": "shapes",
         "w": {
@@ -2356,12 +2156,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Kebiasaan sikat gigi",
-          "en": "Brushing habits and results"
+          "id": "Mengapa gula bisa merusak gigi?",
+          "en": "Why can sugar harm teeth?"
         },
         "full": {
-          "id": "Membandingkan gigi teman yang rajin dan jarang sikat gigi, lalu mencari polanya",
-          "en": "Comparing the teeth of friends who brush often and rarely, then looking for a pattern"
+          "id": "Merendam cangkang telur di minuman manis untuk melihat apa yang terjadi pada permukaannya",
+          "en": "Soaking eggshell in a sweet drink to see what happens to its surface"
         },
         "mean": {
           "id": "Kamu tertarik pada kesehatan mulut dan gigi serta apa yang membuatnya rusak atau terjaga.",
@@ -2371,13 +2171,9 @@
           "id": "Kamu memperhatikan kalau minuman manis membuat gigimu ngilu.",
           "en": "You notice when sweet drinks make your teeth sensitive."
         },
-        "note": {
-          "id": "Berbeda dengan membuat model, kartu ini mengamati kebiasaan orang dan pengaruhnya pada gigi.",
-          "en": "Unlike building a model, this card looks at people's habits and how they affect teeth."
-        },
         "calm": {
-          "id": "Mengamati dengan sabar bisa menghasilkan temuan bagus.",
-          "en": "Patient observation can lead to good findings."
+          "id": "Mulai dari membandingkan makanan yang lengket dan yang tidak.",
+          "en": "Start by comparing sticky foods with ones that are not."
         },
         "icon": "search",
         "w": {
@@ -2394,28 +2190,24 @@
       {
         "k": "F",
         "t": {
-          "id": "Tanda hewan sedang sakit",
-          "en": "Signs an animal is ill"
+          "id": "Bagaimana hewan menunjukkan rasa sakit?",
+          "en": "How do animals show pain?"
         },
         "full": {
-          "id": "Mengamati tanda-tanda hewan peliharaan sakit, padahal hewan tidak bisa bercerita",
-          "en": "Observing the signs that a pet is ill, even though animals cannot tell you"
+          "id": "Mencari tahu tanda yang diperhatikan dokter hewan karena hewan tidak bisa bercerita",
+          "en": "Finding out what signs vets look for, since animals cannot tell us"
         },
         "mean": {
-          "id": "Kamu ingin menyembuhkan hewan dan memahami tubuh mereka yang berbeda-beda.",
-          "en": "You want to heal animals and understand their very different bodies."
+          "id": "Kamu tertarik memahami tubuh hewan dan tanda saat mereka kesakitan.",
+          "en": "You are interested in animals' bodies and the signs when they are in pain."
         },
         "ex": {
           "id": "Kamu tahu dari gerak-gerik kucing atau ayam di rumah kalau ia sedang tidak sehat.",
           "en": "You can tell from a cat's or chicken's behaviour when it is unwell."
         },
-        "note": {
-          "id": "Di sini tantangannya adalah membaca tanda pada makhluk yang tidak bisa bercerita.",
-          "en": "Here the challenge is reading signs in creatures that cannot tell you how they feel."
-        },
         "calm": {
-          "id": "Peduli pada makhluk yang tak bisa bicara itu istimewa.",
-          "en": "Caring for creatures that cannot speak is special."
+          "id": "Kucing atau ayam di sekitar rumah bisa menjadi awal pengamatanmu.",
+          "en": "A cat or chicken near your home can be where you start observing."
         },
         "icon": "paw-print",
         "w": {
@@ -2435,8 +2227,8 @@
           "en": "Illness from animals to people"
         },
         "full": {
-          "id": "Mencari tahu penyakit apa yang bisa menular dari hewan ke manusia dan cara mencegahnya",
-          "en": "Finding out which illnesses can pass from animals to people and how to prevent them"
+          "id": "Mencari tahu bagaimana penyakit bisa menular dari hewan dan cara mencegahnya",
+          "en": "Finding out how illnesses pass from animals to people and how to prevent it"
         },
         "mean": {
           "id": "Kamu tertarik menjaga kesehatan hewan sekaligus melindungi manusia di sekitarnya.",
@@ -2445,10 +2237,6 @@
         "ex": {
           "id": "Kamu penasaran saat ada berita flu burung atau rabies di televisi.",
           "en": "You get curious when bird flu or rabies is in the news."
-        },
-        "note": {
-          "id": "Pilihan ini menjembatani kesehatan hewan dan manusia, dengan fokus pada mencegah penularan.",
-          "en": "This choice links animal and human health, with a focus on stopping illness from spreading."
         },
         "calm": {
           "id": "Menjaga hewan berarti juga menjaga manusia.",
@@ -2469,28 +2257,24 @@
       {
         "k": "H",
         "t": {
-          "id": "Membesarkan ternak",
-          "en": "Raising productive livestock"
+          "id": "Makanan yang baik untuk ayam",
+          "en": "Good feed for chickens"
         },
         "full": {
-          "id": "Mencoba pakan dan kandang terbaik supaya ayam tumbuh sehat dan bertelur banyak",
-          "en": "Testing the best feed and coop so chickens grow healthy and lay lots of eggs"
+          "id": "Membandingkan pakan dan mencatat pertumbuhan ayam",
+          "en": "Comparing feeds and recording how chickens grow"
         },
         "mean": {
-          "id": "Kamu lebih tertarik membesarkan dan mengelola banyak hewan daripada mengobati yang sakit.",
-          "en": "You are more drawn to raising and managing many animals than to treating sick ones."
+          "id": "Kamu tertarik memelihara banyak hewan dan mengatur makanannya.",
+          "en": "You are drawn to raising many animals and managing their feed."
         },
         "ex": {
           "id": "Kamu suka membantu memberi makan ayam atau ikan dan mencatat pertumbuhannya.",
           "en": "You like helping feed chickens or fish and noting how they grow."
         },
-        "note": {
-          "id": "Kartu ini lebih ke membesarkan banyak hewan supaya tumbuh dan menghasilkan daripada mengobati yang sakit.",
-          "en": "This card is more about raising many animals so they grow and produce than treating sick ones."
-        },
         "calm": {
-          "id": "Merawat banyak hewan dengan tekun adalah keterampilan berharga.",
-          "en": "Patiently caring for many animals is a valuable skill."
+          "id": "Ayam di rumah bisa menjadi awal pengamatanmu.",
+          "en": "Chickens at home can be where you start observing."
         },
         "icon": "egg",
         "w": {
@@ -2512,8 +2296,8 @@
     "rumpun": "K",
     "bidang": "K2",
     "q": {
-      "id": "Seminggu ini kamu membantu di balai warga yang dipakai untuk kelas ibu hamil, posyandu, terapi anak, dan senam lansia. Kamu ingin membantu yang mana?",
-      "en": "This week you help at the community hall used for pregnancy classes, a baby clinic, children's therapy, and seniors' exercise. Which would you like to help with?"
+      "id": "Selama seminggu kamu membantu petugas di balai warga. Ada kelas ibu hamil, posyandu, terapi anak, dan senam lansia. Kegiatan mana yang paling ingin kamu bantu?",
+      "en": "For a week you help staff at the community hall. There is a class for expectant mothers, a baby clinic, children's therapy and exercise for older people. Which would you most like to help with?"
     },
     "img": {
       "scene": "Balai warga yang ramai dengan beberapa sudut kegiatan kesehatan sekaligus.",
@@ -2523,12 +2307,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Memantau keadaan warga",
-          "en": "Monitoring residents' condition"
+          "id": "Membantu perawat mencatat",
+          "en": "Helping a nurse take notes"
         },
         "full": {
-          "id": "Mengukur suhu, menanyakan keluhan, dan mencatat perkembangan tiap warga yang datang",
-          "en": "Taking temperatures, asking about complaints, and recording each resident's progress"
+          "id": "Membantu perawat mencatat suhu tubuh warga dan belajar cara merawat orang",
+          "en": "Helping a nurse record temperatures and learning how to care for people"
         },
         "mean": {
           "id": "Kamu senang merawat orang secara menyeluruh dan memperhatikan perubahan kecil dari hari ke hari.",
@@ -2538,15 +2322,11 @@
           "id": "Kamu rajin mencatat dan mengingat kondisi anggota keluarga yang sedang sakit.",
           "en": "You carefully note and remember how a sick family member is doing."
         },
-        "note": {
-          "id": "Fokusnya ada pada memantau keadaan tiap orang dari waktu ke waktu dan mencatat perubahannya.",
-          "en": "The focus is on tracking each person's condition over time and noting any changes."
-        },
         "calm": {
-          "id": "Perhatian yang rapi dan hangat sangat berarti.",
-          "en": "Careful, warm attention means a lot."
+          "id": "Tulis satu per satu, lalu minta perawat memeriksanya.",
+          "en": "Write things one by one, then ask the nurse to check."
         },
-        "icon": "thermometer",
+        "icon": "clipboard-list",
         "w": {
           "structured": 3,
           "social": 2
@@ -2560,12 +2340,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Menemani kelas ibu hamil",
-          "en": "Supporting pregnancy class"
+          "id": "Membantu kelas ibu hamil",
+          "en": "Helping at the expectant mothers' class"
         },
         "full": {
-          "id": "Menemani ibu hamil di kelas persiapan melahirkan dan menjawab rasa cemas mereka",
-          "en": "Supporting expecting mothers in a birth preparation class and easing their worries"
+          "id": "Membantu bidan menyiapkan alat peraga untuk kelas persiapan melahirkan",
+          "en": "Helping a midwife prepare materials for the class"
         },
         "mean": {
           "id": "Kamu senang mendampingi keluarga sepanjang kehamilan dengan sabar dan menenangkan.",
@@ -2575,13 +2355,9 @@
           "id": "Kamu suka menanyakan kabar kakak atau tetangga yang sedang hamil.",
           "en": "You like checking on a sister or neighbour who is pregnant."
         },
-        "note": {
-          "id": "Pilihan ini mendampingi calon orang tua sebelum bayi lahir, terutama menenangkan rasa cemas mereka.",
-          "en": "This choice supports parents-to-be before the baby is born, especially by easing their worries."
-        },
         "calm": {
-          "id": "Ketenanganmu bisa menguatkan orang yang sedang cemas.",
-          "en": "Your calm can strengthen someone who is anxious."
+          "id": "Menyiapkan kursi dan air minum sudah membantu.",
+          "en": "Setting out chairs and water already helps."
         },
         "icon": "heart-pulse",
         "w": {
@@ -2597,12 +2373,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Merawat bayi baru lahir",
-          "en": "Newborn care"
+          "id": "Belajar cara merawat bayi",
+          "en": "Learning how babies are cared for"
         },
         "full": {
-          "id": "Menimbang bayi baru lahir dan mengajari orang tuanya cara memandikan dan menyusui",
-          "en": "Weighing newborns and showing parents how to bathe and feed them"
+          "id": "Melihat bidan menunjukkan cara menggendong dan memandikan bayi dengan aman",
+          "en": "Watching a midwife show how to hold and bathe a baby safely"
         },
         "mean": {
           "id": "Kamu tertarik merawat bayi sejak hari pertama dan membuat orang tuanya percaya diri.",
@@ -2612,13 +2388,9 @@
           "id": "Kamu senang membantu saat ada bayi baru di keluarga besar.",
           "en": "You love helping when there is a new baby in the extended family."
         },
-        "note": {
-          "id": "Berbeda dengan kelas persiapan, kartu ini dimulai setelah bayi lahir: menimbang dan mengajari perawatan pertamanya.",
-          "en": "Unlike the preparation class, this card begins after birth: weighing babies and teaching their first care."
-        },
         "calm": {
-          "id": "Kelembutan dan ketelitian adalah pasangan yang hebat.",
-          "en": "Gentleness and precision make a great pair."
+          "id": "Berlatih dengan boneka dulu akan membuatmu lebih tenang.",
+          "en": "Practising with a doll first will make you calmer."
         },
         "icon": "baby",
         "w": {
@@ -2636,28 +2408,24 @@
       {
         "k": "D",
         "t": {
-          "id": "Melatih lutut yang kaku",
-          "en": "Exercising stiff knees"
+          "id": "Mengikuti latihan gerak lansia",
+          "en": "Joining movement practice for older people"
         },
         "full": {
-          "id": "Membantu lansia yang lututnya kaku melatih gerak pelan-pelan sampai lebih lentur",
-          "en": "Helping elderly people with stiff knees practise gentle movement until they loosen up"
+          "id": "Membantu fisioterapis menemani lansia berlatih gerakan ringan",
+          "en": "Helping a physiotherapist while older people practise gentle movements"
         },
         "mean": {
-          "id": "Kamu senang memulihkan gerak tubuh lewat latihan bertahap, seperti pelatih yang sabar.",
-          "en": "You like restoring body movement through gradual exercise, like a patient coach."
+          "id": "Kamu tertarik pada latihan gerak yang membantu orang bergerak lebih mudah.",
+          "en": "You are interested in exercises that help people move more easily."
         },
         "ex": {
-          "id": "Kamu suka memijat ringan atau membantu orang tua meregangkan badan.",
-          "en": "You like giving light massages or helping parents stretch."
-        },
-        "note": {
-          "id": "Yang membedakan pilihan ini adalah melatih gerak sendi pelan-pelan sampai tubuh kembali lentur.",
-          "en": "What sets this apart is training joint movement slowly until the body loosens up again."
+          "id": "Kamu sabar menemani kakek atau nenek berjalan pelan.",
+          "en": "You patiently walk slowly with a grandparent."
         },
         "calm": {
-          "id": "Kesabaran melatih bisa mengembalikan banyak hal.",
-          "en": "Patient training can bring a lot back."
+          "id": "Ikut gerakannya pelan-pelan sudah termasuk belajar.",
+          "en": "Following the movements slowly already counts as learning."
         },
         "icon": "footprints",
         "w": {
@@ -2673,12 +2441,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Latihan lewat permainan",
+          "id": "Latihan tangan lewat permainan",
           "en": "Practice through play"
         },
         "full": {
-          "id": "Membantu anak yang masih belajar memegang pensil berlatih lewat meronce dan menempel",
-          "en": "Helping a child who is still learning to hold a pencil practise through bead-threading and sticking games"
+          "id": "Membantu terapis menyiapkan permainan meronce untuk anak yang berlatih memegang pensil",
+          "en": "Helping a therapist prepare threading games for a child practising pencil grip"
         },
         "mean": {
           "id": "Kamu senang membantu orang bisa melakukan kegiatan sehari-hari lewat aktivitas yang dirancang kreatif.",
@@ -2688,13 +2456,9 @@
           "id": "Kamu suka mengubah latihan membosankan jadi permainan untuk adik-adik.",
           "en": "You like turning boring practice into games for younger kids."
         },
-        "note": {
-          "id": "Kunci kartu ini adalah merancang permainan yang sekaligus melatih kemampuan sehari-hari anak.",
-          "en": "The key to this card is designing games that also build a child's everyday skills."
-        },
         "calm": {
-          "id": "Membuat orang lebih mandiri adalah hadiah yang besar.",
-          "en": "Helping people be more independent is a big gift."
+          "id": "Biarkan orangnya mencoba dulu, lalu bantu seperlunya.",
+          "en": "Let the person try first, then help as needed."
         },
         "icon": "puzzle",
         "w": {
@@ -2710,12 +2474,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Memimpin senam dan mengukur",
+          "id": "Membantu senam lansia",
           "en": "Leading exercise and measuring"
         },
         "full": {
-          "id": "Memimpin senam lansia dan mencatat denyut nadi sebelum dan sesudah latihan",
-          "en": "Leading seniors' exercise and recording pulse rates before and after"
+          "id": "Membantu instruktur memimpin senam dan mencatat denyut nadi peserta",
+          "en": "Helping the instructor lead exercise and note pulse rates"
         },
         "mean": {
           "id": "Kamu tertarik pada bagaimana latihan membuat tubuh lebih bugar, dan suka mengukurnya.",
@@ -2724,10 +2488,6 @@
         "ex": {
           "id": "Kamu suka mencatat langkah harian atau waktu larimu di HP.",
           "en": "You like tracking your daily steps or running times on your phone."
-        },
-        "note": {
-          "id": "Pilihan ini lebih ke memimpin orang bergerak bersama dan mengukur pengaruh latihannya daripada memulihkan cedera.",
-          "en": "This choice is more about leading group exercise and measuring its effect than healing an injury."
         },
         "calm": {
           "id": "Mengajak orang bergerak adalah cara peduli yang menyenangkan.",
@@ -2747,12 +2507,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Menemani yang sedang lemas",
+          "id": "Menemani warga yang beristirahat",
           "en": "Staying with those who feel weak"
         },
         "full": {
-          "id": "Menemani warga yang lemas di ruang istirahat, memastikan ia minum dan merasa nyaman",
-          "en": "Staying with a weak resident in the rest area, making sure they drink and feel comfortable"
+          "id": "Menemani warga di ruang istirahat dan memberi tahu perawat kalau mereka butuh sesuatu",
+          "en": "Keeping people company in the rest room and telling the nurse if they need anything"
         },
         "mean": {
           "id": "Kamu senang hadir di dekat orang sakit dan membuat mereka merasa aman dan ditemani.",
@@ -2762,13 +2522,9 @@
           "id": "Kamu yang biasanya menemani teman ke UKS dan menunggunya sampai baikan.",
           "en": "You usually walk friends to the sick room and wait until they feel better."
         },
-        "note": {
-          "id": "Di sini perannya menjaga rasa nyaman orang yang sedang lemas, bukan mengukur atau mencatat.",
-          "en": "Here your role is keeping a weak person comfortable, not measuring or recording."
-        },
         "calm": {
-          "id": "Rasa aman yang kamu berikan sangat membantu pemulihan.",
-          "en": "The sense of safety you give really helps recovery."
+          "id": "Tempat duduk yang nyaman pun sudah menolong.",
+          "en": "Even a comfortable seat helps."
         },
         "icon": "bed-single",
         "w": {
@@ -2784,24 +2540,20 @@
       {
         "k": "H",
         "t": {
-          "id": "Mengingatkan yang belum datang",
+          "id": "Mengingatkan jadwal posyandu",
           "en": "Reminding those who have not come"
         },
         "full": {
-          "id": "Mendata siapa yang belum datang ke posyandu lalu mengingatkan mereka lewat grup WhatsApp",
-          "en": "Listing who has not come to the baby clinic, then reminding them in the WhatsApp group"
+          "id": "Membantu kader mengingatkan warga tentang jadwal posyandu berikutnya",
+          "en": "Helping volunteers remind residents of the next clinic day"
         },
         "mean": {
-          "id": "Kamu lebih tertarik mengurus kesehatan banyak orang sekaligus daripada merawat satu per satu.",
-          "en": "You are more drawn to looking after many people's health at once than caring for one person at a time."
+          "id": "Kamu tertarik pada kegiatan kesehatan yang menjangkau banyak warga.",
+          "en": "You are drawn to health activities that reach many residents."
         },
         "ex": {
           "id": "Kamu suka jadi pengingat jadwal di grup kelas atau keluarga.",
           "en": "You like being the schedule reminder in your class or family group."
-        },
-        "note": {
-          "id": "Kartu ini bekerja di luar ruang kegiatan: memastikan warga yang belum datang tetap terjangkau.",
-          "en": "This card works beyond the hall: making sure residents who have not come are still reached."
         },
         "calm": {
           "id": "Satu pengingat bisa membuat satu keluarga lebih sehat.",
@@ -2826,8 +2578,8 @@
     "rumpun": "K",
     "bidang": "K2",
     "q": {
-      "id": "Liburan sekolah, kamu boleh membantu di salah satu tempat ini selama seminggu. Mana yang paling ingin kamu jalani?",
-      "en": "During the school holiday, you can help at one of these places for a week. Which would you most like to do?"
+      "id": "Saat liburan sekolah, kamu boleh mengikuti satu kegiatan selama seminggu. Kegiatan mana yang paling ingin kamu ikuti?",
+      "en": "In the school holidays you may join one activity for a week. Which would you most like?"
     },
     "img": {
       "scene": "Kolase beberapa tempat: rumah keluarga dengan bayi, UKS, lapangan bulu tangkis, teras rumah kakek.",
@@ -2837,12 +2589,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Membantu tante merawat bayinya",
-          "en": "Helping an aunt with her baby"
+          "id": "Membantu keluarga yang punya bayi",
+          "en": "Helping a family with a baby"
         },
         "full": {
-          "id": "Membantu tante yang baru melahirkan merawat bayinya dan memantau kesehatan mereka berdua",
-          "en": "Helping an aunt who just gave birth care for her baby and keep an eye on both their health"
+          "id": "Membantu tante menyiapkan keperluan bayinya dan belajar kebutuhan bayi baru lahir",
+          "en": "Helping your aunt prepare things for her baby and learning what newborns need"
         },
         "mean": {
           "id": "Kamu senang mendampingi ibu dan bayi di masa-masa awal yang penting.",
@@ -2852,13 +2604,9 @@
           "id": "Kamu suka mengamati bayi dan ingin tahu cara merawatnya dengan benar.",
           "en": "You like watching babies and want to know how to care for them properly."
         },
-        "note": {
-          "id": "Fokusnya ada pada masa awal setelah kelahiran, menjaga kesehatan yang baru melahirkan dan bayinya sekaligus.",
-          "en": "The focus is on the early days after birth, looking after both the new parent and the baby."
-        },
         "calm": {
-          "id": "Kepedulianmu pada awal kehidupan sangat berharga.",
-          "en": "Your care for new life is very valuable."
+          "id": "Bertanya apa yang dibutuhkan keluarga sudah cukup untuk mulai.",
+          "en": "Asking what the family needs is enough to start."
         },
         "icon": "baby",
         "w": {
@@ -2874,28 +2622,24 @@
       {
         "k": "B",
         "t": {
-          "id": "Menemani cek rutin kehamilan",
-          "en": "Joining pregnancy check-ups"
+          "id": "Mengenal pekerjaan bidan",
+          "en": "Learning what a midwife does"
         },
         "full": {
-          "id": "Menemani kakak yang sedang hamil cek rutin dan mencatat perkembangan kandungannya",
-          "en": "Going with your pregnant sister to check-ups and noting how the pregnancy is progressing"
+          "id": "Berkunjung ke tempat bidan bekerja dan mencari tahu cara ia mendampingi ibu hamil",
+          "en": "Visiting a midwife and finding out how they support expectant mothers"
         },
         "mean": {
-          "id": "Kamu tertarik memantau kehamilan dengan teliti dan membuat calon orang tua tenang.",
-          "en": "You are drawn to carefully monitoring pregnancy and keeping parents-to-be calm."
+          "id": "Kamu tertarik pada cara bidan mendampingi ibu hamil.",
+          "en": "You are interested in how midwives support pregnant women."
         },
         "ex": {
-          "id": "Kamu suka mencatat jadwal dan perkembangan sesuatu dari minggu ke minggu.",
-          "en": "You like noting schedules and how things change week by week."
-        },
-        "note": {
-          "id": "Berbeda dengan merawat bayi, pilihan ini mengikuti perkembangan kehamilan dari satu pemeriksaan ke pemeriksaan berikutnya.",
-          "en": "Unlike caring for a baby, this choice follows a pregnancy from one check-up to the next."
+          "id": "Kamu penasaran apa yang dilakukan bidan saat seorang ibu datang periksa.",
+          "en": "You wonder what a midwife does at a check-up."
         },
         "calm": {
-          "id": "Pendampingan yang tenang sangat dihargai keluarga.",
-          "en": "Calm support is deeply valued by families."
+          "id": "Kamu bisa mulai dari bertanya tentang pekerjaan mereka.",
+          "en": "You can start by asking about their work."
         },
         "icon": "calendar-check",
         "w": {
@@ -2912,12 +2656,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Piket di UKS",
-          "en": "On duty in the sick room"
+          "id": "Membantu petugas UKS",
+          "en": "Helping the school health room"
         },
         "full": {
-          "id": "Memeriksa suhu, mengatur waktu istirahat, dan menemani teman yang sakit di UKS",
-          "en": "Checking temperatures, managing rest time, and staying with sick friends in the school sick room"
+          "id": "Menemani teman yang beristirahat di UKS dan memanggil petugas saat dibutuhkan",
+          "en": "Keeping a resting classmate company and calling staff when needed"
         },
         "mean": {
           "id": "Kamu senang merawat orang sakit dari dekat dengan teratur dan penuh perhatian.",
@@ -2927,13 +2671,9 @@
           "id": "Teman-teman sering mencarimu kalau ada yang pusing atau mual di kelas.",
           "en": "Friends often look for you when someone feels dizzy or sick in class."
         },
-        "note": {
-          "id": "Pilihan ini merawat orang sakit di tempat yang dekat dengan keseharianmu, dengan rutinitas yang teratur.",
-          "en": "This choice cares for sick people in a place close to your daily life, with a steady routine."
-        },
         "calm": {
-          "id": "Kepedulian yang teratur adalah kekuatan yang nyata.",
-          "en": "Steady care is a real strength."
+          "id": "Bagian yang belum kamu pahami bisa ditanyakan kepada petugas.",
+          "en": "Ask the staff about anything you do not understand."
         },
         "icon": "thermometer",
         "w": {
@@ -2949,28 +2689,24 @@
       {
         "k": "D",
         "t": {
-          "id": "Melatih kakek berjalan",
+          "id": "Menemani kakek berlatih jalan",
           "en": "Helping Grandpa walk"
         },
         "full": {
-          "id": "Menemani kakek latihan berjalan setelah jatuh, sedikit lebih jauh setiap hari",
-          "en": "Helping Grandpa practise walking after a fall, a little further each day"
+          "id": "Menemani kakek berlatih jalan sesuai arahan fisioterapisnya",
+          "en": "Walking with grandpa as his physiotherapist advises"
         },
         "mean": {
-          "id": "Kamu senang memulihkan gerak tubuh lewat latihan yang ditambah pelan-pelan.",
-          "en": "You like restoring body movement through practice increased little by little."
+          "id": "Kamu senang menemani orang berlatih bergerak sedikit demi sedikit.",
+          "en": "You enjoy keeping someone company as they practise moving bit by bit."
         },
         "ex": {
           "id": "Kamu sabar menemani orang tua jalan pagi tanpa terburu-buru.",
           "en": "You patiently walk with older relatives in the morning without rushing."
         },
-        "note": {
-          "id": "Kunci kartu ini adalah memulihkan kemampuan berjalan setelah jatuh, selangkah demi selangkah.",
-          "en": "The key to this card is restoring walking after a fall, one step at a time."
-        },
         "calm": {
-          "id": "Setiap langkah tambahan adalah kemenangan kecil.",
-          "en": "Every extra step is a small victory."
+          "id": "Berhenti sebentar untuk istirahat itu wajar.",
+          "en": "Pausing to rest is fine."
         },
         "icon": "footprints",
         "w": {
@@ -2986,12 +2722,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Melatih kemandirian adik sepupu",
-          "en": "Building a cousin's independence"
+          "id": "Melatih adik memakai baju sendiri",
+          "en": "Helping a cousin learn to dress"
         },
         "full": {
-          "id": "Membantu adik sepupu yang punya cara belajarnya sendiri agar bisa memakai baju dan merapikan mainan sendiri",
-          "en": "Helping a younger cousin who learns in their own way to get dressed and tidy their toys by themselves"
+          "id": "Membuat permainan bergambar supaya adik sepupu belajar memakai baju sendiri",
+          "en": "Making a picture game so a young cousin learns to dress"
         },
         "mean": {
           "id": "Kamu senang mencari cara kreatif agar seseorang bisa melakukan kegiatan sehari-harinya sendiri.",
@@ -3000,10 +2736,6 @@
         "ex": {
           "id": "Kamu suka membuat tabel bergambar atau permainan supaya adik mau rapi.",
           "en": "You like making picture charts or games so younger kids tidy up."
-        },
-        "note": {
-          "id": "Yang membedakan pilihan ini adalah mencari cara belajar yang cocok untuk anak itu, supaya ia bisa mengurus dirinya sendiri.",
-          "en": "What sets this apart is finding a way of learning that suits that child, so they can manage on their own."
         },
         "calm": {
           "id": "Kemandirian kecil bisa membuka banyak pintu.",
@@ -3024,12 +2756,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Mengatur porsi latihan klub",
-          "en": "Planning club training"
+          "id": "Membantu latihan klub olahraga",
+          "en": "Helping a sports club train"
         },
         "full": {
-          "id": "Membantu klub bulu tangkis kampung mengukur kebugaran pemain dan mengatur porsi latihannya",
-          "en": "Helping the neighbourhood badminton club measure players' fitness and plan their training load"
+          "id": "Membantu pelatih bulu tangkis mencatat kemampuan pemain dari minggu ke minggu",
+          "en": "Helping a badminton coach record players' progress each week"
         },
         "mean": {
           "id": "Kamu tertarik pada ilmu di balik tubuh yang kuat: mengukur, merencanakan, dan melatih.",
@@ -3039,13 +2771,9 @@
           "id": "Kamu suka membandingkan catatan waktu atau skor latihan dari minggu ke minggu.",
           "en": "You like comparing training times or scores week by week."
         },
-        "note": {
-          "id": "Di sini yang dilatih adalah orang yang sehat: mengatur latihan supaya kemampuan mereka naik dengan aman.",
-          "en": "Here you work with healthy people: planning training so their ability grows safely."
-        },
         "calm": {
-          "id": "Latihan yang terencana membuat orang berkembang lebih aman.",
-          "en": "Well-planned training helps people improve safely."
+          "id": "Latihan yang ringan dulu, lalu ditambah pelan-pelan.",
+          "en": "Start light, then add a little at a time."
         },
         "icon": "trophy",
         "w": {
@@ -3061,28 +2789,24 @@
       {
         "k": "G",
         "t": {
-          "id": "Kembali bermain setelah cedera",
-          "en": "Back to play after injury"
+          "id": "Belajar pemulihan cedera olahraga",
+          "en": "Learning about sports injury recovery"
         },
         "full": {
-          "id": "Membantu teman yang cedera saat futsal kembali bermain lewat latihan bertahap",
-          "en": "Helping a friend injured at futsal get back to playing through gradual exercises"
+          "id": "Mengunjungi fisioterapis dan mencari tahu cara atlet berlatih lagi setelah cedera",
+          "en": "Visiting a physiotherapist to learn how athletes return after injury"
         },
         "mean": {
-          "id": "Kamu senang memulihkan tubuh yang cedera sampai bisa bergerak lincah lagi.",
-          "en": "You like helping an injured body recover until it can move freely again."
+          "id": "Kamu tertarik mempelajari cara tubuh pulih setelah cedera.",
+          "en": "You are interested in learning how the body recovers after an injury."
         },
         "ex": {
           "id": "Kamu ikut senang dan sabar menemani teman yang sedang pemulihan cedera.",
           "en": "You patiently support friends who are recovering from injuries."
         },
-        "note": {
-          "id": "Pilihan ini lebih ke membawa teman yang cedera kembali ke lapangan daripada melatih yang sudah bugar.",
-          "en": "This choice is more about getting an injured friend back on the pitch than training people who are already fit."
-        },
         "calm": {
-          "id": "Membantu orang kembali melakukan yang ia sukai itu luar biasa.",
-          "en": "Helping people return to what they love is wonderful."
+          "id": "Tempo pemulihannya diatur oleh tenaga kesehatan.",
+          "en": "The pace of recovery is set by a health professional."
         },
         "icon": "dumbbell",
         "w": {
@@ -3099,28 +2823,24 @@
       {
         "k": "H",
         "t": {
-          "id": "Mencari sebab kakek jatuh",
-          "en": "Finding why Grandpa fell"
+          "id": "Mencari tahu cara kerja keseimbangan",
+          "en": "Finding out how balance works"
         },
         "full": {
-          "id": "Mencari tahu kenapa kakek bisa jatuh: apakah ada penyakit di balik pusing dan lemasnya",
-          "en": "Finding out why Grandpa fell: is there an illness behind his dizziness and weakness?"
+          "id": "Mencari tahu bagaimana mata, telinga, dan otot membantu tubuh tidak jatuh",
+          "en": "Finding out how eyes, ears and muscles keep us from falling"
         },
         "mean": {
-          "id": "Kamu lebih tertarik memutuskan sakitnya apa daripada melatih atau merawat sesudahnya.",
-          "en": "You are more drawn to deciding what the illness is than to training or caring afterwards."
+          "id": "Kamu tertarik pada cara tubuh bekerja.",
+          "en": "You are interested in how the body works."
         },
         "ex": {
-          "id": "Kamu suka menebak penyebab sesuatu dari tanda-tanda yang muncul.",
-          "en": "You like guessing the cause of something from the signs."
-        },
-        "note": {
-          "id": "Kartu ini mencari penyebab di balik kejadian, bukan melatih atau merawat sesudahnya.",
-          "en": "This card looks for the cause behind what happened, not training or caring afterwards."
+          "id": "Kamu mencoba berdiri dengan satu kaki sambil menutup mata dan heran mengapa lebih sulit.",
+          "en": "You try standing on one leg with eyes shut and wonder why it is harder."
         },
         "calm": {
-          "id": "Pertanyaan yang tepat bisa menemukan jawaban penting.",
-          "en": "The right question can uncover important answers."
+          "id": "Coba berdiri dengan satu kaki, lalu rasakan bagian mana yang bekerja.",
+          "en": "Try standing on one leg and notice which parts are working."
         },
         "icon": "search",
         "w": {
@@ -3141,8 +2861,8 @@
     "rumpun": "K",
     "bidang": "K3",
     "q": {
-      "id": "OSIS mengajakmu membenahi kantin dan UKS sekolah supaya lebih sehat. Kamu boleh memegang satu tugas. Tugas mana yang paling seru?",
-      "en": "The student council invites you to improve the school canteen and sick room so they are healthier. You can take one task. Which is most fun?"
+      "id": "OSIS mengajakmu membenahi kantin, UKS, dan papan informasi kesehatan sekolah. Tugas mana yang paling ingin kamu kerjakan?",
+      "en": "The student council asks you to improve the canteen, the health room and the health notice board. Which job would you most like?"
     },
     "img": {
       "scene": "Kantin sekolah dan ruang UKS bersebelahan, siswa menata lemari obat dan papan menu.",
@@ -3156,7 +2876,7 @@
           "en": "Planning a balanced canteen menu"
         },
         "full": {
-          "id": "Menyusun menu kantin seminggu yang seimbang gizinya dan tetap enak",
+          "id": "Menyusun menu kantin seminggu yang bergizi dan enak",
           "en": "Planning a week of canteen meals that are balanced and still tasty"
         },
         "mean": {
@@ -3166,10 +2886,6 @@
         "ex": {
           "id": "Kamu suka mengusulkan menu yang lebih sehat saat makan bersama keluarga.",
           "en": "You like suggesting healthier dishes at family meals."
-        },
-        "note": {
-          "id": "Fokus pilihan ini ada pada menu untuk satu sekolah, menyeimbangkan gizi dengan rasa yang disukai.",
-          "en": "This choice focuses on a menu for the whole school, balancing nutrition with taste."
         },
         "calm": {
           "id": "Menu yang baik bisa membuat satu sekolah lebih bertenaga.",
@@ -3190,12 +2906,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Membantu teman memilih jajanan",
-          "en": "Helping a friend choose snacks"
+          "id": "Membuat label kandungan gula",
+          "en": "Making sugar labels"
         },
         "full": {
-          "id": "Membantu teman yang harus membatasi gula memilih jajanan yang aman dan tetap enak",
-          "en": "Helping a friend who must limit sugar pick snacks that are safe and still tasty"
+          "id": "Membuat label supaya teman tahu berapa banyak gula dalam jajanan kantin",
+          "en": "Making labels so friends know how much sugar snacks contain"
         },
         "mean": {
           "id": "Kamu senang menyesuaikan makanan dengan kebutuhan tubuh tiap orang.",
@@ -3205,15 +2921,11 @@
           "id": "Kamu perhatian pada teman yang alergi atau tidak boleh makan sesuatu.",
           "en": "You pay attention to friends who are allergic or cannot eat certain things."
         },
-        "note": {
-          "id": "Berbeda dengan menyusun menu umum, kartu ini menyesuaikan pilihan makanan dengan kebutuhan satu orang.",
-          "en": "Unlike planning a general menu, this card fits food choices to one person's needs."
-        },
         "calm": {
-          "id": "Perhatian pada kebutuhan orang lain adalah kebaikan yang cerdas.",
-          "en": "Paying attention to others' needs is smart kindness."
+          "id": "Tulisan yang besar dan jelas sudah cukup.",
+          "en": "Large, clear writing is enough."
         },
-        "icon": "apple",
+        "icon": "tag",
         "w": {
           "social": 3,
           "scientific": 2
@@ -3264,12 +2976,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Menata lemari obat UKS",
+          "id": "Membantu menata lemari obat UKS",
           "en": "Organising the sick room cabinet"
         },
         "full": {
-          "id": "Menata lemari obat UKS sesuai jenis, cara simpan, dan tanggal kedaluwarsanya",
-          "en": "Organising the sick room medicine cabinet by type, storage needs, and expiry date"
+          "id": "Membantu petugas UKS mengelompokkan obat dan memeriksa tanggal kedaluwarsa",
+          "en": "Helping staff sort medicine and check expiry dates"
         },
         "mean": {
           "id": "Kamu tertarik pada obat dan senang memastikan semuanya tepat, rapi, dan aman.",
@@ -3278,10 +2990,6 @@
         "ex": {
           "id": "Kamu suka merapikan barang sesuai kelompok dan membuang yang kedaluwarsa.",
           "en": "You like sorting things into groups and throwing out expired items."
-        },
-        "note": {
-          "id": "Kunci kartu ini adalah keteraturan: obat tersimpan dengan benar dan tidak ada yang kedaluwarsa.",
-          "en": "The key to this card is order: medicines stored properly and none past their date."
         },
         "calm": {
           "id": "Keteraturan kecil seperti ini menjaga banyak orang.",
@@ -3301,12 +3009,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Kartu panduan minum obat",
-          "en": "A medicine guide card"
+          "id": "Membuat poster cara membaca label obat",
+          "en": "Making a poster on reading medicine labels"
         },
         "full": {
-          "id": "Membuat kartu panduan: obat mana yang tidak boleh diminum bersamaan atau setelah makan tertentu",
-          "en": "Making a guide card: which medicines must not be taken together or after certain foods"
+          "id": "Bertanya kepada apoteker, lalu membuat poster tentang tulisan pada label obat",
+          "en": "Asking a pharmacist, then making a poster on what medicine labels say"
         },
         "mean": {
           "id": "Kamu tertarik pada cara obat bekerja di tubuh dan aturan agar aman dipakai.",
@@ -3316,13 +3024,9 @@
           "id": "Kamu suka membaca aturan pakai di brosur obat sampai habis.",
           "en": "You like reading a medicine leaflet's instructions to the end."
         },
-        "note": {
-          "id": "Pilihan ini lebih ke aturan memakai obat daripada menyimpannya, supaya tidak ada yang salah minum.",
-          "en": "This choice is more about how to take medicine than how to store it, so no one takes it wrongly."
-        },
         "calm": {
-          "id": "Aturan yang jelas mencegah banyak kesalahan.",
-          "en": "Clear rules prevent many mistakes."
+          "id": "Isi posternya bisa diperiksa dulu oleh apoteker atau guru.",
+          "en": "A pharmacist or teacher can check the poster first."
         },
         "icon": "clipboard-list",
         "w": {
@@ -3338,28 +3042,24 @@
       {
         "k": "F",
         "t": {
-          "id": "Tanaman obat di halaman sekolah",
-          "en": "Medicinal plants at school"
+          "id": "Mengenal tanaman obat",
+          "en": "Getting to know medicinal plants"
         },
         "full": {
-          "id": "Mencari tahu tanaman obat di halaman sekolah, apa kandungannya, dan cara mengolahnya",
-          "en": "Finding out which medicinal plants grow at school, what they contain, and how to prepare them"
+          "id": "Mencari tahu nama dan kegunaan tanaman obat di halaman sekolah",
+          "en": "Finding the names and uses of medicinal plants in the yard"
         },
         "mean": {
           "id": "Kamu tertarik pada bahan yang bisa diolah menjadi obat, dari tanaman sampai tablet.",
           "en": "You are drawn to materials that can be made into medicine, from plants to tablets."
         },
         "ex": {
-          "id": "Kamu penasaran kenapa jahe atau kunyit sering dipakai saat orang tidak enak badan.",
+          "id": "Kamu penasaran mengapa jahe atau kunyit sering dipakai saat orang tidak enak badan.",
           "en": "You wonder why ginger or turmeric is often used when people feel unwell."
         },
-        "note": {
-          "id": "Di sini rasa ingin tahunya tertuju pada tumbuhan: zat apa di dalamnya dan bagaimana mengolahnya.",
-          "en": "Here your curiosity turns to plants: what is inside them and how to prepare them."
-        },
         "calm": {
-          "id": "Pengetahuan lama dan baru bisa saling melengkapi.",
-          "en": "Old and new knowledge can complement each other."
+          "id": "Mengenal namanya dulu sudah cukup; pemakaiannya ditanyakan kepada ahlinya.",
+          "en": "Knowing the names is enough for now; ask an expert about using them."
         },
         "icon": "leaf",
         "w": {
@@ -3375,12 +3075,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Membandingkan label kemasan",
+          "id": "Membandingkan label jajanan",
           "en": "Comparing package labels"
         },
         "full": {
-          "id": "Membandingkan label gizi dan bahan tambahan di kemasan jajanan kantin",
-          "en": "Comparing nutrition labels and additives on canteen snack packets"
+          "id": "Membandingkan gula dan garam pada label kemasan jajanan",
+          "en": "Comparing sugar and salt on snack labels"
         },
         "mean": {
           "id": "Kamu suka membaca isi sebuah produk dengan teliti dan menilai dampaknya bagi tubuh.",
@@ -3389,10 +3089,6 @@
         "ex": {
           "id": "Kamu sering membalik bungkus jajanan untuk melihat komposisinya.",
           "en": "You often flip snack packets to read the ingredients."
-        },
-        "note": {
-          "id": "Kartu ini menyelidiki tulisan di kemasan dan membandingkan isi jajanan satu dengan lainnya.",
-          "en": "This card investigates what is printed on packs and compares one snack with another."
         },
         "calm": {
           "id": "Pembaca label yang teliti membantu orang memilih lebih baik.",
@@ -3456,7 +3152,7 @@
     "rumpun": "K",
     "bidang": "K3",
     "q": {
-      "id": "Kelas IPA-mu memilih proyek akhir bertema \"makanan, obat, dan tubuh\". Proyek mana yang paling ingin kamu kerjakan?",
+      "id": "Kelas IPA-mu mengerjakan proyek akhir bertema \"makanan, obat, dan tubuh\". Proyek mana yang paling ingin kamu pilih?",
       "en": "Your science class is choosing a final project on \"food, medicine, and the body\". Which project would you most like to do?"
     },
     "img": {
@@ -3467,12 +3163,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Meracik ramuan dengan tepat",
+          "id": "Menakar minuman jahe dengan tepat",
           "en": "Mixing a remedy precisely"
         },
         "full": {
-          "id": "Membuat ramuan jahe dan madu untuk tenggorokan dengan takaran yang ditimbang tepat",
-          "en": "Making a ginger and honey remedy for the throat with carefully weighed amounts"
+          "id": "Membuat minuman jahe dengan takaran yang sama setiap kali",
+          "en": "Making a ginger drink with the same amounts each time"
         },
         "mean": {
           "id": "Kamu tertarik meracik bahan menjadi sesuatu yang berguna bagi tubuh, dengan teliti.",
@@ -3482,13 +3178,9 @@
           "id": "Kamu suka menakar bahan dengan tepat saat membuat sesuatu di dapur.",
           "en": "You like measuring ingredients precisely when making things in the kitchen."
         },
-        "note": {
-          "id": "Fokusnya ada pada meracik sesuatu dengan takaran yang ditimbang tepat, bukan sekadar mengira-ngira.",
-          "en": "The focus is on mixing something from carefully weighed amounts, not just guessing."
-        },
         "calm": {
-          "id": "Tangan yang teliti bisa membuat sesuatu yang menolong orang.",
-          "en": "Careful hands can make something that helps people."
+          "id": "Contoh pertama boleh dari tanah liat.",
+          "en": "The first sample can be made of clay."
         },
         "icon": "flask-conical",
         "w": {
@@ -3504,12 +3196,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Uji larut tablet vitamin",
-          "en": "Vitamin tablet dissolving test"
+          "id": "Seberapa cepat tablet vitamin larut?",
+          "en": "How fast does a vitamin tablet dissolve?"
         },
         "full": {
-          "id": "Menguji berapa lama tablet vitamin larut di air dingin, hangat, dan dalam jus",
-          "en": "Testing how long a vitamin tablet takes to dissolve in cold water, warm water, and juice"
+          "id": "Membandingkan waktu larut tablet vitamin di air dingin dan air hangat",
+          "en": "Comparing how fast a vitamin tablet dissolves in cold and warm water"
         },
         "mean": {
           "id": "Kamu senang menguji bahan dan mencatat hasilnya dengan rapi dan tepat.",
@@ -3518,10 +3210,6 @@
         "ex": {
           "id": "Kamu suka percobaan IPA yang hasilnya bisa diukur dengan stopwatch atau timbangan.",
           "en": "You like science experiments whose results can be timed or weighed."
-        },
-        "note": {
-          "id": "Pilihan ini berupa percobaan: membandingkan cara tablet larut dalam keadaan yang berbeda.",
-          "en": "This choice is an experiment: comparing how tablets dissolve under different conditions."
         },
         "calm": {
           "id": "Percobaan kecil bisa menjawab pertanyaan besar.",
@@ -3541,24 +3229,20 @@
       {
         "k": "C",
         "t": {
-          "id": "Takaran obat anak dan dewasa",
-          "en": "Child and adult doses"
+          "id": "Mengapa takaran obat berbeda?",
+          "en": "Why do medicine doses differ?"
         },
         "full": {
-          "id": "Mencari tahu kenapa obat yang sama punya takaran berbeda untuk anak dan dewasa",
-          "en": "Finding out why the same medicine has different doses for children and adults"
+          "id": "Bertanya kepada apoteker mengapa takaran obat anak dan dewasa berbeda",
+          "en": "Asking a pharmacist why doses differ for children and adults"
         },
         "mean": {
-          "id": "Kamu tertarik pada cara obat bekerja di tubuh dan kenapa takarannya harus tepat.",
+          "id": "Kamu tertarik pada cara obat bekerja di tubuh dan mengapa takarannya harus tepat.",
           "en": "You are drawn to how medicine works in the body and why doses must be exact."
         },
         "ex": {
           "id": "Kamu suka membaca tabel takaran di bungkus obat.",
           "en": "You like reading the dose table on medicine packs."
-        },
-        "note": {
-          "id": "Yang membedakan kartu ini adalah pertanyaan kenapa tubuh anak dan orang dewasa butuh takaran berbeda.",
-          "en": "What sets this card apart is asking why children's and adults' bodies need different doses."
         },
         "calm": {
           "id": "Ketepatan kecil sangat menentukan keselamatan.",
@@ -3616,28 +3300,24 @@
       {
         "k": "E",
         "t": {
-          "id": "Menghitung gizi isi piring",
-          "en": "Working out what's on the plate"
+          "id": "Menghitung gizi sepiring makanan",
+          "en": "Working out the nutrition on a plate"
         },
         "full": {
-          "id": "Mencatat isi piring teman selama seminggu lalu menghitung gizinya cukup atau kurang",
-          "en": "Recording friends' meals for a week, then working out whether they get enough nutrients"
+          "id": "Mencari tahu kandungan gizi nasi, lauk, dan sayur dalam satu piring",
+          "en": "Finding the nutrition in a plate of rice, protein and vegetables"
         },
         "mean": {
           "id": "Kamu tertarik pada hubungan antara makanan sehari-hari dan kesehatan seseorang.",
           "en": "You are drawn to the link between everyday meals and a person's health."
         },
         "ex": {
-          "id": "Kamu suka memperhatikan pola makan teman: siapa yang jarang sarapan.",
-          "en": "You notice friends' eating patterns, like who often skips breakfast."
-        },
-        "note": {
-          "id": "Berbeda dengan proyek obat, pilihan ini mengamati isi piring sehari-hari dan menilai cukup tidaknya gizi.",
-          "en": "Unlike the medicine projects, this choice looks at everyday plates and judges whether the nutrition is enough."
+          "id": "Kamu penasaran apa saja yang ada dalam sepiring nasi pecel.",
+          "en": "You wonder what is in a plate of rice with vegetables."
         },
         "calm": {
-          "id": "Memahami makanan bisa mengubah kebiasaan banyak orang.",
-          "en": "Understanding food can change many people's habits."
+          "id": "Mulai dari satu piring makan siangmu.",
+          "en": "Start with your own lunch plate."
         },
         "icon": "notebook-pen",
         "w": {
@@ -3654,12 +3334,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Bekal untuk pelari",
+          "id": "Merancang bekal untuk pelari",
           "en": "Packed food for runners"
         },
         "full": {
-          "id": "Merancang bekal untuk teman yang ikut lomba lari agar tenaganya cukup sampai garis akhir",
-          "en": "Planning packed food for a friend in a running race so they have energy to the finish line"
+          "id": "Merancang bekal yang memberi cukup tenaga untuk teman yang ikut lomba lari",
+          "en": "Planning a packed meal that gives a friend enough energy for a running race"
         },
         "mean": {
           "id": "Kamu senang menyesuaikan makanan dengan kebutuhan tubuh dan kegiatan seseorang.",
@@ -3669,13 +3349,9 @@
           "id": "Kamu suka menyarankan camilan yang pas untuk teman sebelum bertanding.",
           "en": "You like suggesting the right snacks for friends before a match."
         },
-        "note": {
-          "id": "Kunci pilihan ini adalah menyesuaikan makanan dengan tenaga yang dibutuhkan untuk satu kegiatan tertentu.",
-          "en": "The key here is matching food to the energy needed for one particular activity."
-        },
         "calm": {
-          "id": "Makanan yang tepat bisa jadi penentu kemenangan kecil.",
-          "en": "The right food can make the difference."
+          "id": "Pisang dan air putih pun sudah bisa dibahas.",
+          "en": "Even bananas and water are worth looking at."
         },
         "icon": "carrot",
         "w": {
@@ -3691,12 +3367,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Menu murah bergizi keluarga",
+          "id": "Menu bergizi dengan harga murah",
           "en": "Cheap, healthy family meals"
         },
         "full": {
-          "id": "Mencari menu bergizi dan murah dari bahan pasar untuk keluarga besar selama seminggu",
-          "en": "Finding healthy, affordable meals from market ingredients for a big family for a week"
+          "id": "Menyusun menu bergizi dari bahan pasar yang murah",
+          "en": "Planning nutritious meals from cheap market ingredients"
         },
         "mean": {
           "id": "Kamu tertarik membuat makan sehat bisa dijangkau siapa saja.",
@@ -3706,13 +3382,9 @@
           "id": "Kamu suka membandingkan harga dan isi bahan makanan di pasar.",
           "en": "You like comparing prices and contents of food at the market."
         },
-        "note": {
-          "id": "Di sini tantangannya adalah membuat makan sehat tetap terjangkau untuk satu keluarga besar.",
-          "en": "Here the challenge is keeping healthy eating affordable for a big family."
-        },
         "calm": {
-          "id": "Makan sehat yang terjangkau adalah kebaikan besar.",
-          "en": "Affordable healthy eating is a great kindness."
+          "id": "Bahan dari pasar terdekat pun bisa dipakai.",
+          "en": "Ingredients from the nearest market will do."
         },
         "icon": "wheat",
         "w": {
@@ -3770,8 +3442,8 @@
     "rumpun": "K",
     "bidang": "K4",
     "q": {
-      "id": "Saat musim hujan, banyak warga di lingkunganmu terkena diare. Pengurus RT mengajak remaja membantu. Apa yang ingin kamu lakukan?",
-      "en": "In the rainy season, many residents in your neighbourhood get diarrhoea. The neighbourhood committee asks teenagers to help. What would you like to do?"
+      "id": "Saat musim hujan, banyak warga di lingkunganmu terkena diare. Petugas puskesmas mengajak remaja membantu. Apa yang paling ingin kamu lakukan?",
+      "en": "In the rainy season many neighbours get diarrhoea. The clinic asks teenagers to help. What would you most like to do?"
     },
     "img": {
       "scene": "Lingkungan rumah warga dengan sumur, saluran air, bengkel kecil, dan posko kesehatan.",
@@ -3781,12 +3453,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Mencari pola rumah yang sakit",
-          "en": "Finding the pattern of sick households"
+          "id": "Mencari pola penyebaran",
+          "en": "Looking for a pattern"
         },
         "full": {
-          "id": "Mendata rumah mana yang warganya sakit, lalu mencari polanya: minum dari mana, makan apa",
-          "en": "Listing which households have sick residents, then finding the pattern: where they get water, what they ate"
+          "id": "Membantu petugas menandai peta untuk melihat daerah mana yang paling banyak kasusnya",
+          "en": "Helping staff mark a map to see where most cases are"
         },
         "mean": {
           "id": "Kamu senang melihat kesehatan banyak orang sekaligus dan menemukan akar masalahnya.",
@@ -3796,13 +3468,9 @@
           "id": "Kamu suka menghubungkan kejadian: \"Yang sakit semua jajan di tempat yang sama!\"",
           "en": "You like connecting events: \"Everyone who got sick ate at the same place!\""
         },
-        "note": {
-          "id": "Fokus pilihan ini ada pada data warga yang sakit dan pola yang menghubungkan mereka.",
-          "en": "This choice focuses on data about who is ill and the pattern that links them."
-        },
         "calm": {
-          "id": "Menemukan pola bisa melindungi seluruh kampung.",
-          "en": "Finding a pattern can protect the whole neighbourhood."
+          "id": "Peta kecil satu RT sudah cukup untuk mulai.",
+          "en": "A small map of one neighbourhood unit is enough to start."
         },
         "icon": "map",
         "w": {
@@ -3818,12 +3486,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Mengajak cuci tangan dengan seru",
+          "id": "Mengajak anak mencuci tangan",
           "en": "Making handwashing fun"
         },
         "full": {
-          "id": "Membuat kegiatan cuci tangan yang seru untuk anak-anak, lengkap dengan lagu dan permainan",
-          "en": "Creating a fun handwashing activity for children, complete with a song and a game"
+          "id": "Membuat lagu atau permainan cuci tangan untuk anak-anak",
+          "en": "Making a handwashing song or game for children"
         },
         "mean": {
           "id": "Kamu senang mengubah kebiasaan banyak orang lewat cara yang menarik dan mudah diingat.",
@@ -3832,10 +3500,6 @@
         "ex": {
           "id": "Kamu suka membuat ajakan kreatif untuk kegiatan kelas.",
           "en": "You like making creative invitations for class activities."
-        },
-        "note": {
-          "id": "Berbeda dengan mencari pola, kartu ini mengajak orang mengubah kebiasaan lewat kegiatan yang menyenangkan.",
-          "en": "Unlike finding patterns, this card gets people to change habits through fun activities."
         },
         "calm": {
           "id": "Kebiasaan kecil yang menyebar bisa mencegah banyak penyakit.",
@@ -3855,12 +3519,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Memeriksa sumur dan saluran air",
-          "en": "Checking wells and drains"
+          "id": "Memeriksa jarak sumur",
+          "en": "Checking well distances"
         },
         "full": {
-          "id": "Memeriksa sumur warga: apakah terlalu dekat dengan saluran atau tempat pembuangan",
-          "en": "Checking residents' wells: are they too close to drains or waste pits?"
+          "id": "Mengukur jarak sumur dari tempat pembuangan bersama petugas",
+          "en": "Measuring the distance from wells to waste sites with staff"
         },
         "mean": {
           "id": "Kamu tertarik mencari tahu bagaimana air, udara, dan tempat tinggal memengaruhi kesehatan warga.",
@@ -3869,10 +3533,6 @@
         "ex": {
           "id": "Kamu memperhatikan kalau air di rumah berbau atau keruh.",
           "en": "You notice when water at home smells or looks cloudy."
-        },
-        "note": {
-          "id": "Yang membedakan pilihan ini adalah menyelidiki sumber air, tempat penyakit bisa bermula.",
-          "en": "What sets this apart is investigating water sources, where illness can begin."
         },
         "calm": {
           "id": "Air yang bersih adalah dasar kesehatan semua orang.",
@@ -3892,12 +3552,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Menelusuri sarang lalat",
+          "id": "Mencari tempat lalat berkembang biak",
           "en": "Tracking down fly hotspots"
         },
         "full": {
-          "id": "Menelusuri tumpukan sampah dan genangan yang jadi sarang lalat dan nyamuk di kampung",
-          "en": "Tracking down rubbish piles and puddles where flies and mosquitoes breed in the neighbourhood"
+          "id": "Menandai tumpukan sampah dan genangan yang perlu dibersihkan",
+          "en": "Marking rubbish piles and puddles that need clearing"
         },
         "mean": {
           "id": "Kamu senang menyelidiki lingkungan untuk menemukan sumber penyakit.",
@@ -3906,10 +3566,6 @@
         "ex": {
           "id": "Kamu yang sering protes kalau sampah dibiarkan menumpuk di gang.",
           "en": "You are the one who complains when rubbish piles up in the lane."
-        },
-        "note": {
-          "id": "Pilihan ini menelusuri sampah dan genangan, tempat lalat dan nyamuk berkembang biak.",
-          "en": "This choice tracks down rubbish and puddles, where flies and mosquitoes breed."
         },
         "calm": {
           "id": "Lingkungan yang bersih melindungi semua orang sekaligus.",
@@ -3930,28 +3586,24 @@
       {
         "k": "E",
         "t": {
-          "id": "Memeriksa keamanan tempat kerja",
-          "en": "Checking workplace safety"
+          "id": "Menjaga keselamatan saat kerja bakti",
+          "en": "Keeping the clean-up safe"
         },
         "full": {
-          "id": "Mengecek bengkel dan penggilingan padi warga: adakah debu, bising, atau alat yang bisa melukai?",
-          "en": "Checking the neighbourhood repair shop and rice mill: is there dust, noise, or a tool that could hurt someone?"
+          "id": "Menyiapkan sarung tangan dan sepatu bot supaya warga aman saat membersihkan saluran air",
+          "en": "Preparing gloves and boots so residents clear drains safely"
         },
         "mean": {
-          "id": "Kamu tertarik menjaga orang tetap sehat dan selamat di tempat mereka bekerja.",
-          "en": "You are drawn to keeping people healthy and safe where they work."
+          "id": "Kamu memikirkan keselamatan orang yang sedang bekerja.",
+          "en": "You think about the safety of people at work."
         },
         "ex": {
-          "id": "Kamu cepat sadar kalau ada kabel terkelupas atau alat yang dipakai tanpa pengaman.",
-          "en": "You quickly notice a frayed cable or a tool used without protection."
-        },
-        "note": {
-          "id": "Di sini sasarannya tempat orang bekerja, mencari bahaya yang bisa melukai atau membuat sakit.",
-          "en": "Here the target is where people work, finding hazards that could injure them or make them ill."
+          "id": "Kamu mengingatkan teman memakai sarung tangan saat memungut pecahan kaca.",
+          "en": "You remind a friend to wear gloves when picking up broken glass."
         },
         "calm": {
-          "id": "Mencegah kecelakaan adalah cara peduli yang nyata.",
-          "en": "Preventing accidents is a real way to care."
+          "id": "Sarung tangan dan sapu yang cukup sudah menjadi awal.",
+          "en": "Enough gloves and brooms are already a start."
         },
         "icon": "hard-hat",
         "w": {
@@ -3967,12 +3619,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Mengatur alur warga berobat",
-          "en": "Organising residents' visits"
+          "id": "Mengatur antrean berobat",
+          "en": "Organising the clinic queue"
         },
         "full": {
-          "id": "Mengatur antrean dan berkas warga yang dirujuk ke puskesmas supaya alurnya lancar",
-          "en": "Organising queues and papers for residents referred to the health centre so everything flows"
+          "id": "Membantu petugas mengatur nomor antrean supaya warga tidak menunggu terlalu lama",
+          "en": "Helping staff run the queue so people do not wait too long"
         },
         "mean": {
           "id": "Kamu senang membuat layanan kesehatan berjalan rapi dan tidak membingungkan.",
@@ -3982,13 +3634,9 @@
           "id": "Kamu suka mengatur antrean atau urutan saat ada acara di sekolah.",
           "en": "You like organising queues or order at school events."
         },
-        "note": {
-          "id": "Kunci kartu ini adalah membuat perjalanan warga dari kampung ke tempat berobat berjalan lancar.",
-          "en": "The key to this card is making residents' trip from the neighbourhood to the clinic go smoothly."
-        },
         "calm": {
-          "id": "Alur yang rapi membuat orang sakit lebih cepat tertolong.",
-          "en": "A smooth flow helps sick people get help sooner."
+          "id": "Nomor antrean dari kertas pun sudah membantu.",
+          "en": "Even paper queue numbers help."
         },
         "icon": "route",
         "w": {
@@ -4005,12 +3653,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Merapikan catatan berobat",
-          "en": "Tidying health records"
+          "id": "Merancang kartu antrean yang rapi",
+          "en": "Designing a tidy queue card"
         },
         "full": {
-          "id": "Merapikan catatan berobat warga supaya mudah dicari saat mereka datang lagi",
-          "en": "Tidying residents' health records so they are easy to find when people come back"
+          "id": "Membantu petugas membuat kartu dan jadwal berobat yang mudah dibaca",
+          "en": "Helping staff make clear visit cards and schedules"
         },
         "mean": {
           "id": "Kamu tertarik mengatur informasi kesehatan agar rapi, aman, dan cepat ditemukan.",
@@ -4021,8 +3669,8 @@
           "en": "You like making neat tables or folders on your phone or computer."
         },
         "note": {
-          "id": "Pilihan ini lebih ke merapikan catatan daripada mengatur antrean, supaya riwayat warga mudah ditemukan.",
-          "en": "This choice is more about tidying records than managing queues, so each resident's history is easy to find."
+          "id": "Catatan penyakit seseorang hanya boleh dibuka petugas kesehatan.",
+          "en": "Only health staff may open someone's medical notes."
         },
         "calm": {
           "id": "Catatan yang rapi membantu banyak orang dilayani lebih baik.",
@@ -4042,28 +3690,24 @@
       {
         "k": "H",
         "t": {
-          "id": "Merawat warga yang sakit",
-          "en": "Caring for sick residents"
+          "id": "Menjenguk tetangga yang sakit",
+          "en": "Visiting a sick neighbour"
         },
         "full": {
-          "id": "Menjenguk warga yang lemas, mengingatkan minum oralit, dan menemaninya sampai pulih",
-          "en": "Visiting weak residents, reminding them to drink rehydration fluid, and staying until they recover"
+          "id": "Menjenguk tetangga bersama kader dan menanyakan bantuan yang mereka perlukan",
+          "en": "Visiting with a health volunteer and asking what help is needed"
         },
         "mean": {
-          "id": "Kamu lebih senang merawat orang dari dekat daripada mengurus kesehatan satu kampung.",
-          "en": "You prefer caring for people up close over managing a whole neighbourhood's health."
+          "id": "Kamu senang menemani orang yang sedang sakit dari dekat.",
+          "en": "You enjoy keeping someone company while they are ill."
         },
         "ex": {
           "id": "Kamu yang biasanya menemani anggota keluarga yang sedang sakit.",
           "en": "You are usually the one keeping a sick family member company."
         },
-        "note": {
-          "id": "Kartu ini memilih merawat orangnya langsung, bukan mencari sebab atau membenahi lingkungan.",
-          "en": "This card chooses to care for the person directly, not to find causes or fix the surroundings."
-        },
         "calm": {
-          "id": "Kehadiranmu bisa mempercepat pemulihan orang lain.",
-          "en": "Your presence can speed up others' recovery."
+          "id": "Datang sebentar dan bertanya kabar sudah cukup.",
+          "en": "A short visit to ask how they are is enough."
         },
         "icon": "heart-handshake",
         "w": {
@@ -4084,7 +3728,7 @@
     "rumpun": "K",
     "bidang": "K4",
     "q": {
-      "id": "Sekolahmu ingin menjadi \"sekolah sehat dan aman\". Kepala sekolah membentuk tim siswa. Kalau masuk tim itu, kamu ingin mengerjakan apa?",
+      "id": "Sekolahmu ingin menjadi \"sekolah sehat dan aman\" dan membentuk tim siswa. Tugas mana yang paling ingin kamu ambil?",
       "en": "Your school wants to become a \"healthy and safe school\". The principal forms a student team. If you joined the team, what would you like to do?"
     },
     "img": {
@@ -4095,12 +3739,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Mencari titik rawan celaka",
-          "en": "Finding accident risks"
+          "id": "Mencari tempat yang berbahaya",
+          "en": "Finding hazards"
         },
         "full": {
-          "id": "Memeriksa lab, bengkel, dan tangga sekolah: bagian mana yang bisa membuat orang celaka?",
-          "en": "Inspecting the lab, workshop, and stairs: which spots could cause an accident?"
+          "id": "Menandai lantai licin, tangga, dan tempat lain yang bisa membuat siswa cedera",
+          "en": "Marking slippery floors, stairs and other places where students could get hurt"
         },
         "mean": {
           "id": "Kamu tertarik menjaga orang tetap selamat dan sehat di tempat mereka beraktivitas.",
@@ -4109,10 +3753,6 @@
         "ex": {
           "id": "Kamu sering mengingatkan teman soal lantai licin atau stop kontak yang rusak.",
           "en": "You often warn friends about slippery floors or broken sockets."
-        },
-        "note": {
-          "id": "Fokusnya ada pada menemukan titik rawan sebelum ada yang celaka.",
-          "en": "The focus is on spotting danger points before anyone gets hurt."
         },
         "calm": {
           "id": "Mata yang waspada bisa mencegah banyak kecelakaan.",
@@ -4136,8 +3776,8 @@
           "en": "Planning an evacuation route"
         },
         "full": {
-          "id": "Menyusun jalur evakuasi dan memimpin latihan saat gempa atau kebakaran",
-          "en": "Planning evacuation routes and leading drills for earthquakes or fires"
+          "id": "Membantu guru menyusun jalur keluar dan latihan saat gempa",
+          "en": "Helping teachers plan exit routes and earthquake drills"
         },
         "mean": {
           "id": "Kamu senang menyiapkan rencana supaya semua orang selamat saat keadaan darurat.",
@@ -4147,13 +3787,9 @@
           "id": "Kamu serius saat ada simulasi bencana di sekolah dan memperhatikan jalurnya.",
           "en": "You take school disaster drills seriously and pay attention to the routes."
         },
-        "note": {
-          "id": "Berbeda dengan mencari titik rawan, pilihan ini menyiapkan semua orang menghadapi keadaan darurat.",
-          "en": "Unlike spotting hazards, this choice gets everyone ready for an emergency."
-        },
         "calm": {
-          "id": "Kesiapan adalah bentuk peduli yang besar.",
-          "en": "Being prepared is a big form of care."
+          "id": "Berlatih sekali sebelum acara sudah membantu.",
+          "en": "One practice before the event already helps."
         },
         "icon": "siren",
         "w": {
@@ -4169,12 +3805,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Mengecek air minum dan toilet",
+          "id": "Memeriksa air dan toilet",
           "en": "Checking drinking water and toilets"
         },
         "full": {
-          "id": "Memeriksa kebersihan air minum dan toilet sekolah, lalu mencari sumber masalahnya",
-          "en": "Checking the school's drinking water and toilets, then finding the source of any problem"
+          "id": "Memeriksa kebersihan air dan toilet, lalu mengusulkan perbaikannya",
+          "en": "Checking whether the water and toilets are clean, then suggesting improvements"
         },
         "mean": {
           "id": "Kamu tertarik pada bagaimana lingkungan sekitar memengaruhi kesehatan banyak orang.",
@@ -4183,10 +3819,6 @@
         "ex": {
           "id": "Kamu memperhatikan kalau keran atau toilet sekolah tidak bersih.",
           "en": "You notice when the school taps or toilets are not clean."
-        },
-        "note": {
-          "id": "Yang membedakan kartu ini adalah memeriksa air dan toilet, lalu melacak sumber masalahnya.",
-          "en": "What sets this card apart is checking water and toilets, then tracking down the source of the problem."
         },
         "calm": {
           "id": "Lingkungan yang sehat membuat semua orang lebih nyaman belajar.",
@@ -4206,12 +3838,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Mengecek udara di kelas",
+          "id": "Memeriksa udara di kelas",
           "en": "Checking classroom air"
         },
         "full": {
-          "id": "Mengecek udara kelas: terlalu panas, pengap, atau berdebu? Lalu mengusulkan perbaikannya",
-          "en": "Checking classroom air: too hot, stuffy, or dusty? Then suggesting fixes"
+          "id": "Mencatat kelas mana yang panas, pengap, atau berdebu, lalu mengusulkan perbaikannya",
+          "en": "Noting which classrooms are hot, stuffy or dusty, then suggesting improvements"
         },
         "mean": {
           "id": "Kamu senang mencari tahu bagaimana udara dan ruangan memengaruhi tubuh orang di dalamnya.",
@@ -4220,10 +3852,6 @@
         "ex": {
           "id": "Kamu cepat sadar kalau kelas terasa pengap dan membuat teman mengantuk.",
           "en": "You quickly notice when the classroom feels stuffy and makes friends sleepy."
-        },
-        "note": {
-          "id": "Pilihan ini memperhatikan udara di dalam ruangan: panas, pengap, atau debu yang memengaruhi kesehatan.",
-          "en": "This choice pays attention to indoor air: heat, stuffiness, or dust that affects health."
         },
         "calm": {
           "id": "Perubahan kecil pada ruangan bisa membuat semua orang lebih sehat.",
@@ -4244,12 +3872,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Menyurvei kebiasaan siswa",
+          "id": "Mencari tahu kebiasaan siswa",
           "en": "Surveying students' habits"
         },
         "full": {
-          "id": "Membuat survei jam tidur dan jajan siswa, lalu mengolahnya jadi grafik dan saran",
-          "en": "Running a survey on students' sleep and snacking, then turning it into charts and advice"
+          "id": "Membuat survei tanpa nama tentang jam tidur siswa dan merangkum hasilnya",
+          "en": "Running a no-name survey on sleep and summing up the results"
         },
         "mean": {
           "id": "Kamu senang melihat gambaran kesehatan banyak orang dan mencari cara memperbaikinya.",
@@ -4258,10 +3886,6 @@
         "ex": {
           "id": "Kamu suka membuat polling di grup kelas lalu membahas hasilnya.",
           "en": "You like running polls in the class group and discussing the results."
-        },
-        "note": {
-          "id": "Kunci pilihan ini adalah bertanya ke banyak orang, lalu mengubah jawabannya jadi gambaran dan saran.",
-          "en": "The key here is asking many people, then turning their answers into a clear picture and suggestions."
         },
         "calm": {
           "id": "Data dari banyak orang bisa membawa perubahan nyata.",
@@ -4281,12 +3905,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Mengajak teman menjauhi rokok",
-          "en": "Getting friends to avoid smoking"
+          "id": "Membuat kampanye tentang bahaya rokok",
+          "en": "Making a campaign on the harm of smoking"
         },
         "full": {
-          "id": "Membuat kampanye kreatif agar pelajar menjauhi rokok dan rokok elektrik",
-          "en": "Creating a creative campaign so students stay away from cigarettes and vapes"
+          "id": "Membuat poster atau video tentang pengaruh rokok bagi tubuh",
+          "en": "Making a poster or video on what smoking does to the body"
         },
         "mean": {
           "id": "Kamu tertarik mengubah kebiasaan banyak orang supaya mereka lebih sehat.",
@@ -4295,10 +3919,6 @@
         "ex": {
           "id": "Kamu suka membuat konten ajakan yang dibagikan di media sosial sekolah.",
           "en": "You like making messages that get shared on the school's social media."
-        },
-        "note": {
-          "id": "Di sini tujuannya mengubah pilihan teman-teman lewat pesan yang kreatif dan menyentuh.",
-          "en": "Here the aim is to change friends' choices through a creative, heartfelt message."
         },
         "calm": {
           "id": "Satu kampanye bisa melindungi banyak teman.",
@@ -4318,12 +3938,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Merapikan layanan UKS",
+          "id": "Merapikan jadwal UKS",
           "en": "Running the sick room smoothly"
         },
         "full": {
-          "id": "Mengurus jadwal piket, buku kunjungan, dan data UKS supaya layanannya rapi dan cepat",
-          "en": "Managing duty rosters, the visitor book, and sick room data so the service runs neatly and quickly"
+          "id": "Mengatur jadwal piket dan buku kunjungan supaya UKS mudah dipakai",
+          "en": "Arranging the duty roster and visitor book so the health room is easy to use"
         },
         "mean": {
           "id": "Kamu senang membuat layanan kesehatan berjalan teratur dari balik meja.",
@@ -4332,10 +3952,6 @@
         "ex": {
           "id": "Kamu suka menyusun jadwal piket kelas supaya adil dan jelas.",
           "en": "You like drawing up class duty rosters that are fair and clear."
-        },
-        "note": {
-          "id": "Kartu ini mengurus layanan supaya rapi dan cepat, bukan memeriksa lingkungan atau kebiasaan.",
-          "en": "This card runs the service so it is tidy and quick, not checking surroundings or habits."
         },
         "calm": {
           "id": "Layanan yang rapi membuat semua orang merasa diperhatikan.",
@@ -4359,20 +3975,16 @@
           "en": "Designing machine guards"
         },
         "full": {
-          "id": "Merancang dan membuat pelindung sederhana agar mesin di bengkel sekolah tidak melukai tangan",
-          "en": "Designing and building a simple guard so workshop machines do not hurt anyone's hands"
+          "id": "Bersama guru, merancang pelindung supaya mesin di bengkel sekolah lebih aman",
+          "en": "With a teacher, designing guards to make workshop machines safer"
         },
         "mean": {
-          "id": "Kamu lebih tertarik merancang dan membuat alatnya daripada mengurus kesehatan orangnya.",
-          "en": "You are more drawn to designing and building the device than to looking after people's health."
+          "id": "Kamu tertarik merancang dan membuat alat supaya lebih aman dipakai.",
+          "en": "You are drawn to designing and building tools that are safer to use."
         },
         "ex": {
           "id": "Kamu suka mengutak-atik alat supaya lebih aman dan nyaman dipakai.",
           "en": "You like tinkering with tools to make them safer and easier to use."
-        },
-        "note": {
-          "id": "Pilihan ini lebih ke merancang dan membuat benda pelindung daripada mengatur orang atau aturan.",
-          "en": "This choice is more about designing and building a safety guard than organising people or rules."
         },
         "calm": {
           "id": "Benda yang dirancang baik bisa melindungi banyak orang.",

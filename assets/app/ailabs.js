@@ -1,33 +1,35 @@
-/* Dermaga Harapan: AI Labs. A chat with the AI counsellor. It sends the whole conversation and the
+/* Dermaga Harapan: AI Labs. A chat with the AI discussion partner. It sends the whole conversation and the
    page language to the endpoint in config.js, and shows every failure inside the page. */
 (function () {
   const { L, esc, LS } = DH;
   const root = document.querySelector('[data-app]');
   let msgs = LS.get('dh_chat', []), loading = false, err = '';
-  const STARTERS = () => [L('Apa bedanya jurusan Psikologi dan Bimbingan Konseling?', 'How is Psychology different from Guidance and Counselling?'), L('Bagaimana cara belajar yang cocok untuk UTBK?', 'How should I study for the UTBK exam?'), L('Saya suka menggambar dan teknologi, jurusan apa yang bisa dicoba?', 'I like drawing and technology. Which majors could I try?')];
+  const STARTERS = () => [L('Apa bedanya jurusan Psikologi dan Bimbingan Konseling?', 'How is Psychology different from Guidance and Counselling?'), L('Bagaimana cara belajar untuk UTBK?', 'How should I study for the UTBK exam?'), L('Saya suka menggambar dan teknologi, jurusan apa yang bisa dicoba?', 'I like drawing and technology. Which majors could I try?')];
 
   /* the student's result in a few lines, saved with it when the test finished (DH.brief) */
   function context() {
     const r = DH.result(); if (!r || !r.brief) return null; const b = r.brief;
-    return { grade: r.bio.grade, badge: b.badge && DH.t(b.badge), thinkingStyle: b.dna && DH.t(b.dna), strengths: (b.top || []).map(DH.t), learning: b.learn && DH.t(b.learn), career: b.career && DH.t(b.career), major: b.major && DH.t(b.major), stage: b.phase };
+    /* no name, school, dream or score. Results saved before wording v2.1 carry trait labels, so only their grade and badge go */
+    const base = { grade: r.bio.grade, badge: b.badge && DH.t(b.badge) }; if (b.v !== 'v2.1') return base;
+    return { ...base, oftenChosenActivities: (b.top || []).map(DH.t), comfortableStart: b.learn && DH.t(b.learn), majorsToExplore: (b.majors || []).map(DH.t), stage: b.phase, note: 'reflection only, not validated' };
   }
 
   function paint() {
     root.innerHTML = `
-      <div class="cbar aibar"><div><p class="slate"><span class="slate__n">01</span><span>${L('Panggil Konselor AI', 'Call the AI counsellor')}</span></p>
-        <h2 class="cbar__h">${L('Tanya jawab dengan Konselor AI', 'Ask the AI counsellor')}</h2></div>
+      <div class="cbar aibar"><div><p class="slate"><span class="slate__n">01</span><span>${L('Panggil Teman Diskusi AI', 'Call the AI discussion partner')}</span></p>
+        <h2 class="cbar__h">${L('Tanya jawab dengan Teman Diskusi AI', 'Ask the AI discussion partner')}</h2></div>
         ${msgs.length ? `<button class="btn btn--secondary btn--sm" type="button" data-reset-chat>${L('Mulai obrolan baru', 'Start a new chat')}</button>` : ''}</div>
       <div class="ailab">
       <aside class="ailab__side" aria-label="${L('Cara memakai', 'How to use it')}">
         <div class="ailab__tip"><span class="ailab__n">1</span><p>${L('Tanya soal jurusan, karier, atau cara belajar.', 'Ask about majors, careers or how to study.')}</p></div>
-        <div class="ailab__tip"><span class="ailab__n">2</span><p>${L('Jawaban AI bisa keliru.', 'AI answers can be wrong.')}</p></div>
-        <div class="ailab__tip"><span class="ailab__n">3</span><p>${L('Pakai sebagai bahan diskusi dengan Guru BK.', 'Use them to start a talk with your counsellor.')}</p></div>
+        <div class="ailab__tip"><span class="ailab__n">2</span><p>${L('Jawaban AI bisa keliru, dan AI ini tidak menggantikan guru BK.', 'AI answers can be wrong, and this AI does not replace a counsellor.')}</p></div>
+        <div class="ailab__tip"><span class="ailab__n">3</span><p>${L('Obrolan diproses oleh layanan AI Google. Jangan tulis nama lengkap, alamat, atau nomor teleponmu.', 'Chats are processed by a Google AI service. Do not type your full name, address or phone number.')}</p></div>
         <a class="link t-small" href="kampus.html">${L('Lihat Info Kampus', 'Open Campus info')}</a>
       </aside>
       <div class="chat">
-        <div class="chat__bar" aria-hidden="true"><span class="chat__dot"></span>${L('Konselor AI', 'AI counsellor')}<span class="chat__wave"><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="chat__bar" aria-hidden="true"><span class="chat__dot"></span>${L('Teman Diskusi AI', 'AI discussion partner')}<span class="chat__wave"><i></i><i></i><i></i><i></i><i></i></span></div>
         <div class="chat__log" aria-live="polite" data-log>
-          ${msgs.length ? '' : `<div class="dh-ai-row">${DH.camar()}<div class="bubble bubble--ai">${L('Halo! Saya Dema, konselor AI-mu. Ada yang bisa saya bantu soal sekolah, jurusan, atau kariermu?', 'Hello! I am Dema, your AI counsellor. How can I help with school, majors or your career?')}</div></div>
+          ${msgs.length ? '' : `<div class="dh-ai-row">${DH.camar()}<div class="bubble bubble--ai">${L('Halo! Saya Dema, teman diskusi AI-mu. Ada yang bisa saya bantu soal sekolah, jurusan, atau kariermu?', 'Hello! I am Dema, your AI discussion partner. How can I help with school, majors or your career?')}</div></div>
             <div class="starters">${STARTERS().map((s, i) => `<button type="button" data-starter="${i}">${esc(s)}</button>`).join('')}</div>`}
           ${msgs.map(m => m.role === 'user' ? `<div class="bubble bubble--me">${esc(m.content)}</div>` : `<div class="dh-ai-row">${DH.camar()}<div class="bubble bubble--ai">${md(m.content)}</div></div>`).join('')}
           ${loading ? `<div class="dh-ai-row">${DH.camar()}<div class="bubble bubble--ai"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span> ${L('Mengetik...', 'Typing...')}</div></div>` : ''}
@@ -68,9 +70,9 @@
       if (!reply) { err = L('Gagal mendapatkan tanggapan. Coba kirim ulang pertanyaanmu.', 'Failed to get a response. Try sending your question again.'); }
       else msgs.push({ role: 'assistant', content: reply });
     } catch (e) {
-      err = e.message === 'rate' ? L('Konselor AI sedang menerima banyak pertanyaan. Tunggu sekitar satu menit, lalu kirim lagi.', 'The AI counsellor is getting a lot of questions. Wait about a minute, then send again.')
+      err = e.message === 'rate' ? L('Teman Diskusi AI sedang menerima banyak pertanyaan. Tunggu sekitar satu menit, lalu kirim lagi.', 'The AI discussion partner is getting a lot of questions. Wait about a minute, then send again.')
         : e.message === 'no-endpoint'
-        ? L('Kesalahan saat mengirim pesan: konselor AI belum tersambung ke server. Pesanmu tersimpan di sini; sementara itu, bawa pertanyaan ini ke Guru BK atau lihat Info Kampus.', 'Error sending message: the AI counsellor is not connected to a server yet. Your message is kept here; meanwhile, take this question to your counsellor or open Campus info.')
+        ? L('Kesalahan saat mengirim pesan: Teman Diskusi AI belum tersambung ke server. Pesanmu tersimpan di sini; sementara itu, bawa pertanyaan ini ke Guru BK atau lihat Info Kampus.', 'Error sending message: the AI discussion partner is not connected to a server yet. Your message is kept here; meanwhile, take this question to your counsellor or open Campus info.')
         : L('Kesalahan saat mengirim pesan. Periksa koneksimu lalu coba lagi.', 'Error sending message. Check your connection and try again.');
     }
     loading = false; LS.set('dh_chat', msgs); paint();

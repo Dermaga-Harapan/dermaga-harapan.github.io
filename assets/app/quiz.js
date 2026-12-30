@@ -130,7 +130,7 @@
       if (!box.hidden) { layoutDemo(); box.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' }); }
     };
     root.querySelectorAll('[data-start]').forEach(b => b.onclick = () => {
-      b.disabled = true; b.innerHTML = `<span class="spin" aria-hidden="true"></span>${L('Menyiapkan Asesmen...', 'Preparing the assessment...')}`;
+      b.disabled = true; b.innerHTML = `<span class="spin" aria-hidden="true"></span>${L('Menyiapkan tes...', 'Preparing the test...')}`;
       setTimeout(() => {
         const old = DH.run();
         LS.set('dh_run', old && old.order && old.order.length && !DH.result() ? old : Object.assign({ order: ['q01'], answers: {}, idx: 0, started: Date.now() }, DH.bankWanted && DH.bankWanted() === 'v2' ? { bank: 'v2' } : {}));
@@ -361,6 +361,14 @@
   /* a card's sentence always ends with a mark */
   const stop = s => /[.!?…]["”']?$/.test(s) ? s : s + '.';
 
+  /* long Indonesian words get invisible break points between syllables, added only to a card title that is wider than its card */
+  const suku = s => DH.lang !== 'id' ? s : s.replace(/[A-Za-z]{10,}/g, w => w.replace(/[aiueo](?:|ng|[b-df-hj-np-tv-z])(?=(?:ng|ny|sy|kh|[b-df-hj-np-tv-z])[aiueo])/gi, (m, i) => i + m.length > 2 && w.length - i - m.length > 2 ? m + '\u00AD' : m));
+
+  function muat() {
+    root.querySelectorAll('.tcard__pick').forEach(b => { if (b.scrollWidth <= b.clientWidth + 1) return; b.classList.add('is-tight'); b.lastChild.data = suku(b.lastChild.data); });
+  }
+  addEventListener('resize', () => { if (view === 'quiz') muat(); });
+
   /* one hanging card: the front (picture, title, two buttons) and the back (what the choice means) */
   function card(qid, o, on, i) {
     const id = `${qid}-${o.k}`; const [bg, ink] = PAL[i];
@@ -380,7 +388,7 @@
             <dl class="tcard__rows">
               <div><dt>${icon('lightbulb')}${L('Maksudnya', 'What it means')}</dt><dd>${esc(t(o.d.mean))}</dd></div>
               <div><dt>${icon('sun')}${L('Contoh sehari-hari', 'Everyday example')}</dt><dd>${esc(t(o.d.ex))}</dd></div>
-              <div><dt>${icon('info')}${L('Catatan penting', 'Worth knowing')}</dt><dd>${esc(t(o.d.note))}</dd></div>
+              ${o.d.note ? `<div><dt>${icon('info')}${L('Catatan penting', 'Worth knowing')}</dt><dd>${esc(t(o.d.note))}</dd></div>` : ''}
             </dl>
             <p class="tcard__calm">${esc(t(o.d.calm))}</p>
           </div>
@@ -408,6 +416,7 @@
   }
 
   function wire(run, qid) {
+    muat(); if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(muat);
     root.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => pick(b.dataset.pick));
     root.querySelectorAll('[data-flip]').forEach(b => b.onclick = () => flip(b.dataset.flip, true));
     root.querySelectorAll('[data-unflip]').forEach(b => b.onclick = () => flip(b.dataset.unflip, false));
@@ -466,7 +475,7 @@
     let d = document.getElementById('dh-slow');
     if (!d) { d = document.createElement('dialog'); d.id = 'dh-slow'; d.className = 'dlg'; d.setAttribute('aria-labelledby', 'dh-slow-h'); document.body.appendChild(d); }
     d.innerHTML = `<div class="dlg__body"><h2 id="dh-slow-h" class="dlg__title">${L('Pelan-pelan, baca dulu ya', 'Slow down and read first')}</h2>
-      <p>${L('Lima jawaban terakhirmu masuk sangat cepat. Kalau soalnya tidak dibaca, minat dan potensimu tidak akan terbaca, dan hasilnya tidak bisa kami tampilkan.', 'Your last five answers came in very fast. If the questions are not read, your interests and potential cannot be read either, and we will not be able to show a result.')}</p>
+      <p>${L('Lima jawaban terakhirmu masuk sangat cepat. Kalau soalnya tidak dibaca, minatmu tidak akan terbaca, dan hasilnya tidak bisa kami tampilkan.', 'Your last five answers came in very fast. If the questions are not read, your interests cannot be read either, and we will not be able to show a result.')}</p>
       <div class="btn-row" style="margin-top:20px"><button class="btn btn--primary" type="button" data-ok>${L('Oke, aku baca dulu', 'OK, I will read first')}</button></div></div>`;
     d.querySelector('[data-ok]').onclick = () => d.close();
     d.onclose = () => { quiz(); focusTop(); };
@@ -483,7 +492,7 @@
       <div class="unread__pic">${DH.camar()}</div>
       <div class="unread__body">
         <p class="eyebrow">${L('Hasil belum bisa dibuka', 'No result yet')}</p>
-        <h1 id="unread-h" tabindex="-1">${L('Potensi dan minatmu belum bisa terbaca dengan baik', 'We could not read your potential and interests properly')}</h1>
+        <h1 id="unread-h" tabindex="-1">${L('Minatmu belum bisa terbaca dengan baik', 'We could not read your interests properly')}</h1>
         <p class="unread__lead">${why === 'fast' ? L('Sebagian besar soal dijawab terlalu cepat untuk sempat dibaca.', 'Most questions were answered too fast to have been read.') : L('Jawabanmu mengikuti pola huruf yang sama terus, bukan isi soalnya.', 'Your answers follow a pattern of letters, not the questions.')} ${L('Kami tidak mau menebak-nebak jurusanmu. Tenangkan diri dulu, lalu isi lagi saat kamu bisa fokus.', 'We will not guess your major. Take a breath, then try again when you can focus.')}</p>
         <ul class="unread__tips">${TIPS.map(([i, a, b]) => `<li>${icon(i)}<span><b>${a}</b>${b}</span></li>`).join('')}</ul>
         <div class="btn-row"><button class="btn btn--primary" type="button" data-again>${L('Isi lagi dengan tenang', 'Take it again, calmly')}${arrow}</button><a class="btn btn--secondary" href="index.html">${L('Nanti saja', 'Maybe later')}</a></div>
@@ -549,10 +558,10 @@
     try {
       const out = DH.compute(res); res.brief = DH.brief(out);
       DH.sendToSheet(res, out);
-      DH.registerCert(res.cert, { name: bio.name, school: bio.school, grade: bio.grade, arch: res.brief.badge || res.brief.dna, at: res.at });
+      DH.registerCert(res.cert, { name: bio.name, school: bio.school, grade: bio.grade, arch: res.brief.badge || '', at: res.at });
     } catch (e) { console.warn(e); }
     LS.set('dh_result', res); LS.del('dh_run');
-    DH.toast(L('Asesmen selesai. Kapalmu hampir tiba.', 'Assessment complete. Your ship is almost in.'), 'ok');
+    DH.toast(L('Tes selesai. Kapalmu hampir tiba.', 'Test complete. Your ship is almost in.'), 'ok');
     setTimeout(() => location.href = 'hasil.html?kilas=1&tiba=1', 600);
   }
 

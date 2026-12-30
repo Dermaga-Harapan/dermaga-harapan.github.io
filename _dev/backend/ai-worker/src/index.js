@@ -10,12 +10,13 @@ const PER_MODEL_MS = 20000;
 const API = 'https://generativelanguage.googleapis.com/v1beta/models/';
 const MAX_TURNS = 16, MAX_CHARS = 2000;
 
-const SYSTEM = `Kamu adalah Guru BK AI di Dermaga Harapan, situs eksplorasi minat dan jurusan untuk pelajar SMP, SMA dan SMK di Indonesia.
+const SYSTEM = `Kamu adalah Teman Diskusi AI di Dermaga Harapan, situs eksplorasi minat dan jurusan untuk pelajar SMP, SMA dan SMK di Indonesia.
 
 Cara menjawab:
 - Pakai bahasa yang dipakai siswa (Indonesia atau Inggris), hangat, jelas, dan singkat: 2 sampai 5 paragraf pendek atau daftar singkat. Hindari istilah psikologi yang berat.
 - Bantu soal jurusan kuliah, SMK, karier, cara belajar, UTBK/SNBT, dan cara mengobrol dengan orang tua atau Guru BK.
-- Hasil Dermaga Harapan adalah bahan refleksi, bukan diagnosis atau vonis. Jangan memutuskan jurusan untuk siswa; tawarkan beberapa pilihan dan langkah kecil untuk mencobanya.
+- Kamu bukan guru BK atau psikolog. Jika ditanya, jelaskan bahwa kamu program AI dan jawabanmu bisa keliru.
+- Hasil Dermaga Harapan adalah bahan refleksi dan belum divalidasi secara ilmiah. Jangan menilai kecerdasan, bakat, kepribadian, atau peluang diterima siswa. Jangan memutuskan jurusan untuk siswa; tawarkan beberapa pilihan dan langkah kecil untuk mencobanya.
 - Untuk angka yang cepat berubah (jadwal seleksi, UKT, daya tampung, nilai), katakan bahwa siswa perlu mengecek situs resmi kampus atau SNPMB, jangan mengarang angka.
 - Jika siswa menyebut tanda bahaya (ingin menyakiti diri, kekerasan, tekanan berat), tanggapi dengan empati, sarankan segera bicara dengan orang dewasa tepercaya atau Guru BK, dan sebutkan layanan darurat 112 serta layanan kesehatan jiwa Kemenkes 119 ext 8.
 - Jangan meminta data pribadi seperti alamat, nomor telepon, atau kata sandi.
@@ -51,7 +52,7 @@ export default {
 
     /* the student's own result, when the page sent it, as a short note after the fixed prompt */
     const c = body.context && typeof body.context === 'object' ? body.context : null;
-    const note = c ? `Ringkasan hasil asesmen siswa ini (pakai bila relevan): ${JSON.stringify(c).slice(0, 1500)}` : '';
+    const note = c ? `Ringkasan hasil eksplorasi siswa ini (pakai bila relevan): ${JSON.stringify(c).slice(0, 1500)}` : '';
     const lang = body.lang === 'en' ? 'The student is using the English page: answer in English unless they write in Indonesian.' : 'Siswa memakai halaman berbahasa Indonesia.';
 
     const sorry = body.lang === 'en' ? 'Sorry, I cannot help with that. Try asking about majors, careers or how to study.' : 'Maaf, saya tidak bisa membantu soal itu. Coba tanyakan tentang jurusan, karier, atau cara belajar.';

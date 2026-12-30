@@ -486,7 +486,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "whatIsStudied": "Mempelajari benda-benda langit, astrofisika bintang, kosmologi, dinamika galaksi, mekanika orbit satelit, dan evolusi alam semesta menggunakan fisika dan komputasi data besar.",
     "whatIsStudied_en": "Explores celestial bodies, stellar astrophysics, cosmology, galactic dynamics, satellite orbital mechanics, and big data telescope telemetry.",
     "topInstitutions": [
-      "ITB (Bandung) (Satu-satunya prodi S1 Astronomi di Asia Tenggara)"
+      "ITB (Bandung)"
     ],
     "primaryCompetencies": [
       "scientific",
@@ -2871,7 +2871,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "whatIsStudied": "Mempelajari pengelolaan sumber daya air terintegrasi: perencanaan bendungan, sistem jaringan irigasi pertanian luas, drainase perkotaan pengendali banjir, konservasi daerah aliran sungai (DAS), dan pemodelan hidrologi sungai.",
     "whatIsStudied_en": "Studies integrated water resources management: multipurpose dam design, agricultural irrigation networks, urban flood alleviation drainage, watershed conservation, and river hydraulic modeling.",
     "topInstitutions": [
-      "Universitas Brawijaya (Malang) (Satu-satunya jurusan Teknik Pengairan tertua & terkemuka di Indonesia)",
+      "Universitas Brawijaya (Malang)",
       "ITB (Bandung)"
     ],
     "primaryCompetencies": [
@@ -3696,7 +3696,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
   },
   {
     "id": "agr_agriekoteknologi",
-    "name": "Agriekoteknologi & Proteksi Tanaman",
+    "name": "Agroekoteknologi & Proteksi Tanaman",
     "name_en": "Agroecotechnology & Plant Protection",
     "category": "Saintek",
     "category_en": "STEM",
@@ -4240,7 +4240,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "whatIsStudied": "Mempelajari hukum pajak materiil & formal, perencanaan pajak korporasi (tax planning), perbendaharaan negara, transfer pricing internasional, kepabeanan cukai, dan analisis kebijakan penerimaan APBN.",
     "whatIsStudied_en": "Studies substantive tax law, corporate tax planning, treasury management, international transfer pricing, customs excise, and national budget fiscal revenue policy.",
     "topInstitutions": [
-      "UI (Depok) (Satu-satunya program S1 Administrasi Fiskal prestisius di Indonesia)"
+      "UI (Depok)"
     ],
     "primaryCompetencies": [
       "structured",
@@ -8647,7 +8647,7 @@ export const INDONESIAN_MAJORS_CATALOG: MajorCatalogItem[] = [
     "whatIsStudied": "Mempelajari praktik operasional underwriting polis asuransi jiwa & umum, proses investigasi dan penyelesaian klaim (claim settlement), pemrosesan reasuransi, dan administrasi database premi aktuaria.",
     "whatIsStudied_en": "Studies operational policy underwriting, claims fraud investigation and settlement, reinsurance administration, and practical actuarial premium database processing.",
     "topInstitutions": [
-      "Universitas Indonesia (Vokasi UI) (Satu-satunya vokasi asuransi tertua di Indonesia)",
+      "Universitas Indonesia (Vokasi UI)",
       "Politeknik Negeri Bandung"
     ],
     "primaryCompetencies": [

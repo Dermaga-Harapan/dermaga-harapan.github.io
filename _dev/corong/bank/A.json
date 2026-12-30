@@ -5,8 +5,8 @@
     "rumpun": "A",
     "bidang": null,
     "q": {
-      "id": "Kelasmu akan tampil di pentas seni sekolah bulan depan dan semua orang dapat tugas. Kamu mau ambil tugas apa?",
-      "en": "Your class is performing at the school arts night next month and everyone gets a job. Which job would you take?"
+      "id": "Kelasmu akan tampil di pentas seni sekolah bulan depan. Tugas mana yang paling ingin kamu ambil?",
+      "en": "Your class performs at the school arts show next month. Which job would you most like?"
     },
     "img": {
       "scene": "Sekelompok siswa SMA di aula sekolah sibuk menyiapkan pentas: ada yang melukis kain latar, berlatih menari, memetik gitar, dan memegang kamera HP.",
@@ -20,8 +20,8 @@
           "en": "Painting the stage backdrop"
         },
         "full": {
-          "id": "Melukis kain latar panggung yang besar dengan gambar dan warna dari imajinasimu sendiri",
-          "en": "Paint the big stage backdrop with pictures and colours from your own imagination"
+          "id": "Melukis kain latar panggung dengan gambar dari imajinasimu",
+          "en": "Paint the stage backdrop with pictures from your imagination"
         },
         "mean": {
           "id": "Kamu senang mengubah bayangan di kepala menjadi gambar besar yang bisa dilihat banyak orang.",
@@ -31,13 +31,9 @@
           "id": "Halaman belakang buku tulismu penuh coretan pemandangan atau tokoh buatanmu sendiri.",
           "en": "The back pages of your notebooks are full of scenes or characters you made up."
         },
-        "note": {
-          "id": "Fokusnya pada gambar bebas dari imajinasimu sendiri, di bidang besar yang jadi latar seluruh pentas.",
-          "en": "The focus is free drawing from your own imagination, on a huge surface that backs the whole show."
-        },
         "calm": {
-          "id": "Gambar yang masih berantakan pun sudah menunjukkan dorongan kuat untuk berkarya.",
-          "en": "Even a messy drawing already shows a strong urge to create."
+          "id": "Gambar yang masih berantakan pun boleh disimpan.",
+          "en": "Even a messy drawing is worth keeping."
         },
         "icon": "paintbrush",
         "w": {
@@ -57,8 +53,8 @@
           "en": "Creating the opening dance"
         },
         "full": {
-          "id": "Menyusun gerakan tari pembuka, lalu melatih teman-teman sampai gerakannya kompak",
-          "en": "Make up the moves for the opening dance, then rehearse with friends until everyone moves as one"
+          "id": "Menyusun gerakan tari pembuka untuk ditampilkan bersama teman",
+          "en": "Creating the opening dance to perform with friends"
         },
         "mean": {
           "id": "Kamu menikmati berekspresi lewat gerak tubuh dan senang melihat banyak orang bergerak serempak.",
@@ -67,10 +63,6 @@
         "ex": {
           "id": "Saat mendengar lagu yang kamu suka, kamu spontan membayangkan gerakan yang cocok.",
           "en": "When you hear a song you like, you picture moves that would fit it."
-        },
-        "note": {
-          "id": "Yang membedakan kartu ini adalah gerak tubuh: kamu menciptakan gerakan lalu menyatukan teman-teman supaya kompak.",
-          "en": "What sets this apart is body movement: you create the moves, then bring friends together in sync."
         },
         "calm": {
           "id": "Gerakan yang masih kaku bisa dilatih, yang penting rasa senangnya ada.",
@@ -95,8 +87,8 @@
           "en": "Playing music for the song"
         },
         "full": {
-          "id": "Memainkan gitar, keyboard, atau kendang untuk mengiringi lagu kelas di atas panggung",
-          "en": "Play guitar, keyboard or drums to accompany your class song on stage"
+          "id": "Memainkan alat musik yang kamu bisa untuk mengiringi lagu kelas",
+          "en": "Playing an instrument you know to accompany the class song"
         },
         "mean": {
           "id": "Kamu senang membuat bunyi dan irama sendiri lewat alat musik dan rela berlatih sampai lancar.",
@@ -105,10 +97,6 @@
         "ex": {
           "id": "Kamu sering mengulang-ulang satu lagu di gitar atau HP sampai jarimu hafal.",
           "en": "You often repeat one song on a guitar or phone app until your fingers know it."
-        },
-        "note": {
-          "id": "Berbeda dengan kartu tari, serunya ada pada bunyi: menjaga lagu tetap mengalir lewat alat musik.",
-          "en": "Unlike the dance card, the fun is in sound: keeping the song flowing on an instrument."
         },
         "calm": {
           "id": "Salah nada saat latihan itu biasa dan justru bagian dari belajar.",
@@ -132,20 +120,16 @@
           "en": "Designing the poster and tickets"
         },
         "full": {
-          "id": "Merancang poster dan tiket pentas supaya orang langsung paham acaranya dan ingin datang",
-          "en": "Design the poster and tickets so people get the event at a glance and want to come"
+          "id": "Merancang poster dan tiket yang menarik dan mudah dipahami",
+          "en": "Design a poster and tickets that are attractive and easy to understand"
         },
         "mean": {
           "id": "Kamu senang menyusun gambar, huruf, dan warna supaya sebuah pesan cepat ditangkap orang lain.",
           "en": "You enjoy arranging pictures, letters and colours so a message reaches people quickly."
         },
         "ex": {
-          "id": "Kamu suka memperhatikan kenapa sebuah poster di jalan atau di media sosial terasa menarik.",
+          "id": "Kamu suka memperhatikan mengapa sebuah poster di jalan atau di media sosial terasa menarik.",
           "en": "You notice why some posters on the street or on social media catch your eye."
-        },
-        "note": {
-          "id": "Kunci pilihan ini adalah pesan yang cepat ditangkap; gambar dan tulisan diatur demi orang yang melihatnya.",
-          "en": "The key is a message people grasp quickly; images and words are arranged for whoever sees them."
         },
         "calm": {
           "id": "Poster pertamamu tidak harus sempurna; yang dilihat adalah caramu memikirkan orang yang membacanya.",
@@ -165,12 +149,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Merekam dan mengedit video",
+          "id": "Merekam dan menyunting video",
           "en": "Filming and editing the video"
         },
         "full": {
-          "id": "Merekam pentas dari beberapa sudut, lalu menyunting jadi video kenangan untuk grup kelas",
-          "en": "Film the show from several angles, then edit it into a keepsake video for the class group"
+          "id": "Merekam pentas, lalu menyuntingnya menjadi video kenangan kelas",
+          "en": "Film the show, then edit it into a class keepsake video"
         },
         "mean": {
           "id": "Kamu senang menangkap momen lewat kamera dan menyusunnya jadi cerita yang enak ditonton.",
@@ -180,13 +164,9 @@
           "id": "Setelah jalan-jalan bersama teman, kamu yang paling semangat merangkai klip jadi satu video.",
           "en": "After an outing with friends, you are the one eager to stitch the clips into one video."
         },
-        "note": {
-          "id": "Fokusnya pada menangkap momen lewat kamera lalu menyusunnya jadi cerita, bukan tampil di panggung.",
-          "en": "The focus is capturing moments on camera and shaping them into a story, not performing on stage."
-        },
         "calm": {
-          "id": "Video yang goyang di awal tetap menunjukkan matamu untuk mencari momen.",
-          "en": "A shaky first video still shows your eye for a moment."
+          "id": "Video yang goyang bisa direkam ulang.",
+          "en": "Shaky video can be filmed again."
         },
         "icon": "video",
         "w": {
@@ -207,8 +187,8 @@
           "en": "Doing the actors' make-up"
         },
         "full": {
-          "id": "Merias wajah pemain supaya benar-benar mirip tokohnya, misalnya jadi nenek tua atau raja",
-          "en": "Do the actors' faces so they really look like their roles, such as an old grandmother or a king"
+          "id": "Merias wajah pemain supaya mirip tokohnya, misalnya nenek tua atau raja",
+          "en": "Make up the actors' faces to look like their characters, such as an old grandmother or a king"
         },
         "mean": {
           "id": "Kamu tertarik mengubah wajah seseorang dengan riasan sampai ia tampak menjadi orang lain.",
@@ -218,13 +198,9 @@
           "id": "Saat menonton film, kamu penasaran bagaimana aktor muda bisa dibuat terlihat sangat tua.",
           "en": "When watching films, you wonder how young actors are made to look very old."
         },
-        "note": {
-          "id": "Pilihan ini soal mengubah penampilan orang lain; wajah teman yang tampil jadi bahan berkaryamu.",
-          "en": "This is about transforming how someone else looks; your fellow performers' faces become your canvas."
-        },
         "calm": {
-          "id": "Penasaran pada cara wajah bisa berubah menunjukkan matamu peka pada bentuk, warna, dan karakter.",
-          "en": "Being curious about how a face can change shows an eye for shape, colour and character."
+          "id": "Coba di punggung tangan dulu sebelum di wajah.",
+          "en": "Try it on the back of your hand before the face."
         },
         "icon": "wand-sparkles",
         "w": {
@@ -244,8 +220,8 @@
           "en": "Setting up lights and speakers"
         },
         "full": {
-          "id": "Menyambung kabel lampu dan pengeras suara, lalu memastikan semuanya menyala tepat waktu",
-          "en": "Connect the cables for lights and speakers, then make sure everything works on cue"
+          "id": "Membantu petugas memasang lampu dan pengeras suara, lalu mengaturnya saat pentas",
+          "en": "Helping staff set up lights and speakers, then running them during the show"
         },
         "mean": {
           "id": "Kamu senang memahami cara kerja alat dan memastikan semuanya tersambung dengan benar.",
@@ -254,10 +230,6 @@
         "ex": {
           "id": "Di rumah, kamu yang dipanggil saat sambungan speaker atau colokan bermasalah.",
           "en": "At home, you are the one called when a speaker or plug stops working."
-        },
-        "note": {
-          "id": "Kartu ini keluar dari dunia seni: serunya ada pada kabel dan alat yang harus menyala tepat waktu.",
-          "en": "This card steps outside the arts: the fun is in cables and gear that must work on cue."
         },
         "calm": {
           "id": "Tugas di belakang layar sama pentingnya dengan tampil di depan.",
@@ -281,8 +253,8 @@
           "en": "Writing the play script"
         },
         "full": {
-          "id": "Menulis jalan cerita dan dialog drama kelas supaya penonton ikut tertawa dan terharu",
-          "en": "Write the plot and dialogue of the class play so the audience laughs and is moved"
+          "id": "Menulis cerita dan percakapan para tokoh drama kelas",
+          "en": "Write the story and dialogue for the class play"
         },
         "mean": {
           "id": "Kamu senang merangkai kata dan cerita yang bisa menyentuh perasaan orang.",
@@ -291,10 +263,6 @@
         "ex": {
           "id": "Kamu sering membayangkan kelanjutan cerita film atau novel yang kamu baca.",
           "en": "You often imagine how a film or novel you read might continue."
-        },
-        "note": {
-          "id": "Di sini yang kamu bentuk adalah cerita dan kata-kata, bukan gambar, bunyi, atau gerak.",
-          "en": "Here what you shape is story and words, not images, sound or movement."
         },
         "calm": {
           "id": "Draf pertama yang masih kacau adalah awal semua naskah yang bagus.",
@@ -319,8 +287,8 @@
     "rumpun": "A",
     "bidang": null,
     "q": {
-      "id": "Sekolah mengadakan lomba menghias kelas menyambut 17 Agustus. Kelasmu ingin menang. Kamu ingin membuat apa supaya kelasmu menang?",
-      "en": "Your school holds a class-decorating contest for Independence Day and your class wants to win. What would you like to do to help your class win?"
+      "id": "Sekolah mengadakan lomba menghias kelas menyambut 17 Agustus. Hiasan mana yang paling ingin kamu buat?",
+      "en": "Your school holds a classroom decorating contest for Independence Day. Which decoration would you most like to make?"
     },
     "img": {
       "scene": "Siswa SMP berseragam putih-biru menghias ruang kelas dengan bendera kecil, anyaman, dan mural sederhana di dinding.",
@@ -330,12 +298,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Membuat hiasan anyaman tangan",
-          "en": "Making woven hand-made ornaments"
+          "id": "Menganyam hiasan",
+          "en": "Weaving decorations"
         },
         "full": {
-          "id": "Menganyam hiasan dari bambu, janur, atau kertas bekas dengan tanganmu sendiri",
-          "en": "Weave ornaments from bamboo, palm leaves or scrap paper with your own hands"
+          "id": "Menganyam hiasan dari janur, bambu, atau kertas bekas",
+          "en": "Weave decorations from palm leaves, bamboo or scrap paper"
         },
         "mean": {
           "id": "Kamu senang membuat benda indah lewat kerja tangan yang sabar dan teliti.",
@@ -344,10 +312,6 @@
         "ex": {
           "id": "Kamu betah melipat, menganyam, atau merangkai sesuatu sampai lupa waktu.",
           "en": "You can fold, weave or string things together for hours without noticing."
-        },
-        "note": {
-          "id": "Fokusnya pada kerja tangan dengan bahan alami; serunya ada saat bahan berubah bentuk di jarimu.",
-          "en": "The focus is handwork with natural materials; the fun is watching them take shape in your fingers."
         },
         "calm": {
           "id": "Anyaman yang belum rapi tetap melatih tangan dan kesabaranmu.",
@@ -367,12 +331,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Melukis mural di dinding kelas",
-          "en": "Painting a mural on the class wall"
+          "id": "Melukis dinding kelas",
+          "en": "Painting the classroom wall"
         },
         "full": {
-          "id": "Melukis mural di dinding kelas tentang arti kemerdekaan menurut perasaanmu sendiri",
-          "en": "Paint a mural on the class wall about what freedom means to you"
+          "id": "Melukis gambar besar di dinding kelas tentang kemerdekaan menurutmu",
+          "en": "Paint a big picture on the class wall about what independence means to you"
         },
         "mean": {
           "id": "Kamu senang menuangkan perasaan dan gagasan pribadi menjadi gambar.",
@@ -381,10 +345,6 @@
         "ex": {
           "id": "Saat diberi tema bebas, kamu ingin menggambar sesuatu yang benar-benar terasa milikmu.",
           "en": "Given a free theme, you want to draw something that truly feels like yours."
-        },
-        "note": {
-          "id": "Berbeda dengan anyaman, mural ini soal menyampaikan perasaan dan cara pandangmu lewat gambar.",
-          "en": "Unlike weaving, this mural is about expressing your feelings and point of view through pictures."
         },
         "calm": {
           "id": "Gambar yang jujur sering lebih kuat daripada gambar yang sempurna.",
@@ -404,12 +364,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Menata ulang isi ruang kelas",
+          "id": "Menata ulang ruang kelas",
           "en": "Rearranging the classroom"
         },
         "full": {
-          "id": "Menata ulang letak meja, rak, dan sudut baca supaya kelas terasa lega dan nyaman",
-          "en": "Rearrange the desks, shelves and reading corner so the room feels roomy and comfortable"
+          "id": "Mengatur letak meja, rak, dan sudut baca supaya kelas terasa lega",
+          "en": "Arrange the desks, shelves and reading corner so the class feels roomy"
         },
         "mean": {
           "id": "Kamu peka pada ruang dan senang mengatur letak benda supaya orang betah di dalamnya.",
@@ -418,10 +378,6 @@
         "ex": {
           "id": "Kamu sering memindah-mindah posisi kasur atau lemari di kamarmu.",
           "en": "You often move your bed or wardrobe around your room."
-        },
-        "note": {
-          "id": "Kunci pilihan ini adalah ruang: kamu mengatur letak barang supaya kelas lega dan enak dipakai.",
-          "en": "The key is space: you arrange things so the classroom feels roomy and easy to use."
         },
         "calm": {
           "id": "Mencoba susunan yang ternyata kurang pas adalah cara belajar menata ruang.",
@@ -445,8 +401,8 @@
           "en": "Designing the class sign and wall board"
         },
         "full": {
-          "id": "Merancang papan nama kelas dan mading dengan huruf dan warna yang jelas dibaca dari jauh",
-          "en": "Design the class sign and wall board with letters and colours that read clearly from afar"
+          "id": "Merancang papan nama kelas dan mading yang mudah dibaca dari jauh",
+          "en": "Design a class sign and notice board that are easy to read from afar"
         },
         "mean": {
           "id": "Kamu senang mengatur tulisan dan gambar supaya pesannya mudah dibaca orang lain.",
@@ -455,10 +411,6 @@
         "ex": {
           "id": "Kamu memperhatikan jenis huruf di bungkus jajan atau papan toko.",
           "en": "You notice the lettering on snack packs or shop signs."
-        },
-        "note": {
-          "id": "Yang membedakan kartu ini: huruf dan warna diatur supaya terbaca jelas dari jauh, bukan sekadar indah.",
-          "en": "What sets this apart: letters and colours are arranged to read clearly from afar, not just to look pretty."
         },
         "calm": {
           "id": "Tulisan yang awalnya miring bisa diperbaiki; yang penting kamu memikirkan pembacanya.",
@@ -479,30 +431,26 @@
       {
         "k": "E",
         "t": {
-          "id": "Membuat yel-yel bernada",
-          "en": "Making a class chant with a tune"
+          "id": "Membuat panggung boneka",
+          "en": "Making a puppet stage"
         },
         "full": {
-          "id": "Mengarang yel-yel kelas lengkap dengan nada dan tepukan, lalu mengajak semua menyanyikannya",
-          "en": "Make up a class chant with a tune and claps, then get everyone to sing it"
+          "id": "Menghias sudut kelas dengan panggung boneka kecil untuk memainkan cerita kemerdekaan",
+          "en": "Decorating a corner with a small puppet stage for an independence story"
         },
         "mean": {
-          "id": "Kamu senang bermain dengan nada dan irama, apalagi kalau bisa membuat orang ikut bernyanyi.",
-          "en": "You love playing with tune and rhythm, especially when it gets people singing along."
+          "id": "Kamu senang menghidupkan cerita lewat pertunjukan.",
+          "en": "You enjoy bringing stories to life by performing."
         },
         "ex": {
-          "id": "Kamu suka mengganti lirik lagu populer jadi lagu lucu tentang teman sekelas.",
-          "en": "You like rewriting popular songs into funny ones about classmates."
-        },
-        "note": {
-          "id": "Pilihan ini soal nada dan irama, dan serunya ada saat satu kelas ikut bernyanyi bersama.",
-          "en": "This is about tune and rhythm, and the fun is when the whole class sings along."
+          "id": "Kamu suka memainkan boneka sambil mengubah suara untuk tiap tokoh.",
+          "en": "You like playing puppets with a different voice for each character."
         },
         "calm": {
-          "id": "Nada yang belum pas bisa diubah bersama-sama, itu bagian serunya.",
-          "en": "An off tune can be fixed together; that is part of the fun."
+          "id": "Boneka dari kaus kaki bekas pun sudah bisa tampil.",
+          "en": "Even a puppet made from an old sock can perform."
         },
-        "icon": "music",
+        "icon": "drama",
         "w": {
           "creative": 3,
           "collaboration": 2
@@ -516,28 +464,24 @@
       {
         "k": "F",
         "t": {
-          "id": "Membuat video tur kelas",
-          "en": "Making a class tour video"
+          "id": "Membuat dinding cerita dari foto",
+          "en": "Making a photo story wall"
         },
         "full": {
-          "id": "Membuat video tur singkat yang memamerkan hiasan kelas dengan musik dan potongan gambar seru",
-          "en": "Make a short tour video showing off the class decorations with music and lively cuts"
+          "id": "Memotret kegiatan kelas dan menyusunnya menjadi cerita bergambar di dinding",
+          "en": "Photographing class life and arranging it as a picture story on the wall"
         },
         "mean": {
-          "id": "Kamu senang bercerita lewat gambar bergerak dan mengatur urutan supaya menarik ditonton.",
-          "en": "You enjoy telling stories through moving pictures and ordering shots so they are fun to watch."
+          "id": "Kamu suka bercerita lewat foto dan gambar.",
+          "en": "You like telling stories through photos."
         },
         "ex": {
-          "id": "Kamu suka membuat video pendek kegiatan sehari-hari lalu menambahkan musik.",
-          "en": "You like making short videos of everyday life and adding music."
-        },
-        "note": {
-          "id": "Fokusnya pada memamerkan hasil kerja kelas lewat potongan gambar dan musik yang seru.",
-          "en": "The focus is showing off the class's work through lively clips and music."
+          "id": "Kamu memilih beberapa foto perjalanan dan menyusunnya menjadi satu cerita.",
+          "en": "You pick a few trip photos and arrange them into a story."
         },
         "calm": {
-          "id": "Video pertamamu tidak perlu viral; yang penting kamu menikmati prosesnya.",
-          "en": "Your first video need not go viral; what matters is enjoying the process."
+          "id": "Foto yang tidak rapi pun boleh ikut ditempel.",
+          "en": "Photos that are not perfect can go up too."
         },
         "icon": "camera",
         "w": {
@@ -553,24 +497,20 @@
       {
         "k": "G",
         "t": {
-          "id": "Menjahit selempang kembar kelas",
-          "en": "Sewing matching class sashes"
+          "id": "Membuat hiasan kain merah putih",
+          "en": "Making red and white cloth decorations"
         },
         "full": {
-          "id": "Mengukur, memotong, dan menjahit ikat kepala serta selempang merah putih yang kembar untuk satu kelas",
-          "en": "Measure, cut and sew matching red-and-white headbands and sashes for the whole class"
+          "id": "Memotong dan menjahit kain merah putih menjadi hiasan untuk jendela kelas",
+          "en": "Cutting and sewing red and white cloth to decorate the windows"
         },
         "mean": {
-          "id": "Kamu tertarik pada kain dan senang mengubahnya menjadi sesuatu yang bisa dipakai orang.",
-          "en": "You are drawn to fabric and like turning it into something people can wear."
+          "id": "Kamu tertarik pada kain dan senang mengubahnya menjadi hiasan.",
+          "en": "You are drawn to fabric and enjoy turning it into decoration."
         },
         "ex": {
-          "id": "Kamu pernah mencoba memperbaiki atau mengubah baju sendiri dengan jarum dan benang.",
-          "en": "You have tried mending or changing your own clothes with needle and thread."
-        },
-        "note": {
-          "id": "Di sini serunya ada pada kain: mengukur, memotong, dan menjahit sampai semua selempang kembar.",
-          "en": "Here the fun is in fabric: measuring, cutting and sewing until every sash matches."
+          "id": "Kamu pernah menjahit kancing yang lepas atau membuat hiasan dari kain sisa.",
+          "en": "You have sewn on a loose button or made a decoration from leftover cloth."
         },
         "calm": {
           "id": "Jahitan yang belum lurus itu wajar di awal dan akan makin rapi.",
@@ -591,12 +531,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Merawat tanaman hias di kelas",
+          "id": "Menata tanaman hias",
           "en": "Caring for the class plants"
         },
         "full": {
-          "id": "Menanam dan merawat tanaman di pot jendela supaya kelas terlihat hijau dan segar",
-          "en": "Plant and look after potted plants by the window so the room looks green and fresh"
+          "id": "Menanam dan menata tanaman dalam pot supaya kelas terlihat segar",
+          "en": "Planting and arranging pots so the room looks fresh"
         },
         "mean": {
           "id": "Kamu senang merawat makhluk hidup dan melihatnya tumbuh dari hari ke hari.",
@@ -605,10 +545,6 @@
         "ex": {
           "id": "Kamu yang paling ingat menyiram tanaman di rumah atau di sekolah.",
           "en": "You are the one who remembers to water the plants at home or at school."
-        },
-        "note": {
-          "id": "Satu-satunya kartu yang mengurus makhluk hidup: kamu merawat tanaman supaya kelas terasa segar.",
-          "en": "The only card about living things: you look after plants so the classroom feels fresh."
         },
         "calm": {
           "id": "Tanaman yang layu pun mengajarkan sesuatu tentang cara merawatnya.",
@@ -633,7 +569,7 @@
     "rumpun": "A",
     "bidang": null,
     "q": {
-      "id": "Kantin sekolah sepi pembeli. Ibu kantin minta bantuan kelasmu supaya kantin ramai lagi. Ide mana yang paling ingin kamu coba?",
+      "id": "Kantin sekolah sepi pembeli. Ibu kantin meminta ide dari kelasmu. Ide mana yang paling ingin kamu coba?",
       "en": "The school canteen has few customers. The canteen owner asks your class to help bring people back. Which idea would you most like to try?"
     },
     "img": {
@@ -648,8 +584,8 @@
           "en": "Making a canteen promo video"
         },
         "full": {
-          "id": "Merekam dan menyunting video pendek yang membuat jajanan kantin terlihat menggoda",
-          "en": "Film and edit a short video that makes the canteen snacks look irresistible"
+          "id": "Merekam dan menyunting video pendek tentang jajanan kantin",
+          "en": "Film and edit a short video about canteen snacks"
         },
         "mean": {
           "id": "Kamu senang membuat orang tertarik lewat gambar bergerak yang tertata.",
@@ -658,10 +594,6 @@
         "ex": {
           "id": "Kamu suka memotret makanan dari sudut yang pas sebelum memakannya.",
           "en": "You like photographing food from the right angle before eating it."
-        },
-        "note": {
-          "id": "Fokusnya pada gambar bergerak: membuat jajanan tampak menggoda lewat rekaman dan suntingan.",
-          "en": "The focus is moving images: making snacks look tempting through filming and editing."
         },
         "calm": {
           "id": "Hasil yang belum bagus bisa diulang, itulah enaknya video.",
@@ -681,24 +613,20 @@
       {
         "k": "B",
         "t": {
-          "id": "Mencari slogan yang gampang nempel",
+          "id": "Mencari slogan yang mudah diingat",
           "en": "Finding a slogan that sticks"
         },
         "full": {
-          "id": "Mencari ide ajakan atau slogan lucu yang terus terngiang di kepala teman-teman",
-          "en": "Come up with a funny call or slogan that keeps ringing in your friends' heads"
+          "id": "Mencari kalimat ajakan lucu yang mudah diingat siswa",
+          "en": "Finding a funny line students will remember"
         },
         "mean": {
           "id": "Kamu senang memikirkan cara singkat dan kreatif supaya orang mau mencoba sesuatu.",
           "en": "You enjoy thinking of short, clever ways to get people to try something."
         },
         "ex": {
-          "id": "Kamu hafal banyak kalimat iklan dan suka membuat versi plesetannya.",
-          "en": "You know lots of ad lines by heart and like making parodies of them."
-        },
-        "note": {
-          "id": "Berbeda dengan video, kekuatan pilihan ini ada pada kata: satu kalimat pendek yang terus diingat.",
-          "en": "Unlike the video card, the strength here is words: one short line people keep remembering."
+          "id": "Kamu hafal kalimat iklan dan suka membuat versi lucunya.",
+          "en": "You remember ad lines and like making funny versions."
         },
         "calm": {
           "id": "Ide yang terdengar aneh kadang justru yang paling diingat.",
@@ -718,12 +646,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Merancang logo dan bungkus jajan",
+          "id": "Merancang bungkus jajanan",
           "en": "Designing a logo and snack wrap"
         },
         "full": {
-          "id": "Merancang logo kantin dan bungkus jajan yang mudah dikenali dan tidak gampang tumpah",
-          "en": "Design a canteen logo and a snack wrap that is easy to recognise and does not spill"
+          "id": "Merancang bungkus jajanan yang mudah dikenali dan tidak gampang tumpah",
+          "en": "Designing snack packs that are easy to recognise and do not spill"
         },
         "mean": {
           "id": "Kamu senang memikirkan tampilan sekaligus kegunaan sebuah benda.",
@@ -732,10 +660,6 @@
         "ex": {
           "id": "Kamu memperhatikan bungkus jajan mana yang paling enak dibuka dan dibawa.",
           "en": "You notice which snack packs are easiest to open and carry."
-        },
-        "note": {
-          "id": "Kunci pilihan ini adalah ciri yang mudah dikenali sekaligus bungkus yang nyaman dipakai.",
-          "en": "The key is a look that is easy to recognise plus packaging that is practical to use."
         },
         "calm": {
           "id": "Rancangan pertama yang gagal adalah bahan untuk rancangan berikutnya.",
@@ -760,8 +684,8 @@
           "en": "Rearranging canteen tables"
         },
         "full": {
-          "id": "Menata ulang meja, kursi, dan rak kantin supaya antrean lancar dan tempat duduk terasa nyaman",
-          "en": "Rearrange tables, chairs and shelves so the queue flows and seating feels comfortable"
+          "id": "Mengatur letak meja dan antrean supaya kantin lebih nyaman",
+          "en": "Arrange the tables and queue so the canteen is more comfortable"
         },
         "mean": {
           "id": "Kamu peka pada bagaimana ruang membuat orang merasa nyaman atau sesak.",
@@ -770,10 +694,6 @@
         "ex": {
           "id": "Kamu sering berpikir, \"Kalau meja ini digeser, pasti lebih enak.\"",
           "en": "You often think, \"If this table moved, it would be so much better.\""
-        },
-        "note": {
-          "id": "Yang membedakan kartu ini: kamu mengatur alur gerak orang, supaya antrean lancar dan tempat duduk nyaman.",
-          "en": "What sets this apart: you shape how people move, so queues flow and seats feel comfortable."
         },
         "calm": {
           "id": "Menggeser lalu mengembalikan barang itu bagian wajar dari menata ruang.",
@@ -793,12 +713,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Meracik menu jajanan baru",
-          "en": "Creating a new snack recipe"
+          "id": "Mencoba menu jajanan baru",
+          "en": "Trying a new snack"
         },
         "full": {
-          "id": "Meracik menu jajanan baru, mencoba bumbunya berkali-kali, lalu menatanya di piring",
-          "en": "Create a new snack, test the seasoning again and again, then plate it nicely"
+          "id": "Mencoba resep dan bumbu untuk membuat jajanan baru",
+          "en": "Trying recipes and seasoning for a new snack"
         },
         "mean": {
           "id": "Kamu senang bermain dengan rasa, bahan, dan tampilan makanan.",
@@ -807,10 +727,6 @@
         "ex": {
           "id": "Di rumah, kamu suka mencoba resep dari video lalu mengubahnya sesuai seleramu.",
           "en": "At home, you like trying recipes from videos and tweaking them to your taste."
-        },
-        "note": {
-          "id": "Pilihan ini soal rasa: mencoba bumbu berulang kali, lalu menyajikannya supaya menarik.",
-          "en": "This one is about taste: testing the seasoning again and again, then presenting it attractively."
         },
         "calm": {
           "id": "Masakan yang keasinan pun memberi pelajaran untuk percobaan berikutnya.",
@@ -831,12 +747,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Menciptakan lagu pendek kantin",
+          "id": "Membuat lagu pendek untuk kantin",
           "en": "Writing a short canteen jingle"
         },
         "full": {
-          "id": "Menciptakan lagu pendek yang ceria untuk diputar di kantin saat jam istirahat",
-          "en": "Write a cheerful short tune to play in the canteen at break time"
+          "id": "Membuat lagu ceria yang diputar saat jam istirahat",
+          "en": "Write a cheerful song to play at break time"
         },
         "mean": {
           "id": "Kamu senang menyusun nada dan irama yang bisa membangun suasana.",
@@ -845,10 +761,6 @@
         "ex": {
           "id": "Kamu sering bersenandung nada buatanmu sendiri tanpa sadar.",
           "en": "You often hum tunes you made up without noticing."
-        },
-        "note": {
-          "id": "Di sini kamu menarik pembeli lewat suara: lagu pendek yang membuat suasana kantin ceria.",
-          "en": "Here you draw customers in through sound: a short song that brightens the canteen."
         },
         "calm": {
           "id": "Lagu sederhana yang membuat orang tersenyum sudah merupakan karya.",
@@ -872,8 +784,8 @@
           "en": "Painting the canteen wall"
         },
         "full": {
-          "id": "Melukis gambar besar di dinding kantin dengan gaya dan warna pilihanmu sendiri",
-          "en": "Paint a big picture on the canteen wall in your own style and colours"
+          "id": "Melukis gambar besar di dinding kantin dengan gayamu sendiri",
+          "en": "Paint a big picture on the canteen wall in your own style"
         },
         "mean": {
           "id": "Kamu senang membuat karya gambar yang mencerminkan gaya pribadimu.",
@@ -883,13 +795,9 @@
           "id": "Kamu suka mencoba gaya gambar baru dari seniman yang kamu lihat di internet.",
           "en": "You like trying new drawing styles from artists you see online."
         },
-        "note": {
-          "id": "Berbeda dengan logo yang harus mudah dikenali, lukisan dinding ini bebas mengikuti gaya pribadimu.",
-          "en": "Unlike a logo that must be recognisable, this wall painting can freely follow your own style."
-        },
         "calm": {
-          "id": "Berani mencoba di dinding sebesar itu menunjukkan dorongan kuat untuk menampilkan gayamu sendiri.",
-          "en": "Daring to try on a wall that big shows a strong urge to show your own style."
+          "id": "Coba gambar kecil di kertas dulu sebelum di dinding.",
+          "en": "Try a small drawing on paper before the wall."
         },
         "icon": "brush",
         "w": {
@@ -905,12 +813,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Menghitung harga dan keuntungan",
-          "en": "Working out prices and profit"
+          "id": "Merancang paket harga yang menarik",
+          "en": "Planning an appealing value deal"
         },
         "full": {
-          "id": "Menghitung harga paket hemat supaya murah bagi siswa tetapi kantin tetap untung",
-          "en": "Work out a value-meal price that is cheap for students yet still profitable"
+          "id": "Menghitung paket harga yang menarik bagi pembeli dan tetap untung bagi kantin",
+          "en": "Working out a deal that attracts buyers and still earns for the canteen"
         },
         "mean": {
           "id": "Kamu senang menimbang angka dan untung-rugi untuk mengambil keputusan.",
@@ -919,10 +827,6 @@
         "ex": {
           "id": "Kamu yang paling cepat menghitung patungan saat jajan bersama teman.",
           "en": "You are the quickest to split the bill when snacking with friends."
-        },
-        "note": {
-          "id": "Satu-satunya kartu tentang angka: serunya ada pada mencari harga yang adil bagi pembeli dan kantin.",
-          "en": "The only card about numbers: the fun is finding a price that is fair to buyers and to the canteen."
         },
         "calm": {
           "id": "Hitungan yang meleset bisa dicek ulang; yang penting kamu suka memikirkannya.",
@@ -947,7 +851,7 @@
     "rumpun": "A",
     "bidang": null,
     "q": {
-      "id": "Kelasmu ikut pawai karnaval 17 Agustus dengan tema tokoh dan budaya daerah. Persiapan mana yang paling ingin kamu kerjakan?",
+      "id": "Kelasmu ikut pawai 17 Agustus dengan tema tokoh dan budaya daerah. Persiapan mana yang paling ingin kamu kerjakan?",
       "en": "Your class joins the Independence Day carnival parade with a theme of regional characters and culture. Which preparation would you most like to work on?"
     },
     "img": {
@@ -962,8 +866,8 @@
           "en": "Sewing costumes from old cloth"
         },
         "full": {
-          "id": "Merancang dan menjahit kostum tokoh daerah dari kain bekas dan sarung lama",
-          "en": "Design and sew regional character costumes from old cloth and sarongs"
+          "id": "Menjahit kostum tokoh daerah dari kain bekas dan sarung lama",
+          "en": "Sew regional character costumes from old cloth and sarongs"
         },
         "mean": {
           "id": "Kamu senang mengubah kain menjadi pakaian yang punya karakter.",
@@ -972,10 +876,6 @@
         "ex": {
           "id": "Kamu suka memadukan baju lama jadi gaya baru yang tidak terpikir orang lain.",
           "en": "You like mixing old clothes into new looks nobody else thought of."
-        },
-        "note": {
-          "id": "Fokusnya pada pakaian: mengubah kain bekas jadi kostum yang membuat tokoh daerah terlihat hidup.",
-          "en": "The focus is clothing: turning old fabric into costumes that bring regional characters to life."
         },
         "calm": {
           "id": "Kostum yang sederhana tetap bisa terlihat hidup kalau dibuat dengan niat.",
@@ -996,12 +896,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Merias wajah jadi tokoh",
+          "id": "Merias wajah menjadi tokoh",
           "en": "Making up faces into characters"
         },
         "full": {
-          "id": "Merias dan melukis wajah teman supaya mirip tokoh pahlawan, hewan, atau raksasa",
-          "en": "Paint and make up friends' faces to look like heroes, animals or giants"
+          "id": "Merias wajah teman supaya mirip pahlawan, hewan, atau raksasa",
+          "en": "Make up friends' faces to look like heroes, animals or giants"
         },
         "mean": {
           "id": "Kamu tertarik mengubah tampilan wajah orang sesuai tokoh yang ingin ditampilkan.",
@@ -1011,13 +911,9 @@
           "id": "Kamu pernah iseng melukis wajah adik atau teman dengan cat wajah atau spidol.",
           "en": "You have playfully painted a sibling's or friend's face with face paint."
         },
-        "note": {
-          "id": "Berbeda dengan kostum, di sini wajah yang diubah; kamu melukis langsung supaya teman mirip tokohnya.",
-          "en": "Unlike the costume card, here the face is transformed; you paint directly so friends look like their characters."
-        },
         "calm": {
-          "id": "Senang mengubah wajah teman jadi tokoh lain berarti kamu suka bermain dengan imajinasi dan detail.",
-          "en": "Enjoying turning a friend's face into another character means you love playing with imagination and detail."
+          "id": "Riasan yang kurang pas bisa dihapus dan diulang.",
+          "en": "Make-up that looks off can be wiped and redone."
         },
         "icon": "smile-plus",
         "w": {
@@ -1033,12 +929,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Membuat topeng dan hiasan tangan",
-          "en": "Making masks and hand-made props"
+          "id": "Membuat topeng",
+          "en": "Making masks"
         },
         "full": {
-          "id": "Membuat topeng, mahkota, dan hiasan dari kertas, bambu, atau kayu dengan tanganmu sendiri",
-          "en": "Make masks, crowns and decorations from paper, bamboo or wood with your own hands"
+          "id": "Membuat topeng dari kertas, bambu, atau kayu",
+          "en": "Making masks from paper, bamboo or wood"
         },
         "mean": {
           "id": "Kamu senang membentuk bahan mentah menjadi benda indah lewat kerja tangan.",
@@ -1047,10 +943,6 @@
         "ex": {
           "id": "Kamu betah mengamplas, menempel, atau mengukir sesuatu sampai halus.",
           "en": "You can sand, glue or carve something for hours until it is smooth."
-        },
-        "note": {
-          "id": "Kunci pilihan ini adalah benda buatan tangan yang dipakai atau dibawa, dari kertas, bambu, atau kayu.",
-          "en": "The key is handmade objects that are worn or carried, made from paper, bamboo or wood."
         },
         "calm": {
           "id": "Benda yang patah saat dibuat adalah bagian biasa dari belajar kerajinan.",
@@ -1074,8 +966,8 @@
           "en": "Creating a street dance"
         },
         "full": {
-          "id": "Menyusun gerakan tari sederhana yang ditampilkan barisan kelasmu di depan juri",
-          "en": "Create a simple dance your class line performs in front of the judges"
+          "id": "Menyusun gerakan tari sederhana untuk barisan kelasmu",
+          "en": "Create a simple dance for your class line"
         },
         "mean": {
           "id": "Kamu senang mewujudkan cerita atau suasana lewat gerak tubuh bersama.",
@@ -1084,10 +976,6 @@
         "ex": {
           "id": "Kamu cepat menghafal gerakan tari dan suka membuat variasinya sendiri.",
           "en": "You pick up dance moves quickly and like adding your own twists."
-        },
-        "note": {
-          "id": "Yang membedakan kartu ini: kamu menyusun gerakan yang menarik dilihat juri sambil barisan terus berjalan.",
-          "en": "What sets this apart: you create moves that catch the judges' eye while the line keeps walking."
         },
         "calm": {
           "id": "Gerakan yang belum kompak bisa dilatih bersama sampai rapi.",
@@ -1108,12 +996,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Menabuh iringan musik pawai",
+          "id": "Memainkan musik pengiring pawai",
           "en": "Drumming for the parade"
         },
         "full": {
-          "id": "Menabuh kendang, rebana, atau galon bekas untuk menjaga irama barisan sepanjang jalan",
-          "en": "Beat a drum, tambourine or old water jug to keep the parade's rhythm along the route"
+          "id": "Memainkan kendang, rebana, atau galon bekas untuk mengiringi barisan",
+          "en": "Play a drum, tambourine or old water jug to accompany the parade"
         },
         "mean": {
           "id": "Kamu senang menjaga irama dan merasakan musik yang dimainkan bersama.",
@@ -1122,10 +1010,6 @@
         "ex": {
           "id": "Jarimu sering mengetuk-ngetuk meja mengikuti lagu yang kamu dengar.",
           "en": "Your fingers often tap the desk to the songs you hear."
-        },
-        "note": {
-          "id": "Pilihan ini soal irama: menjaga ketukan supaya seluruh barisan bergerak bersama sepanjang jalan.",
-          "en": "This one is about rhythm: keeping the beat so the whole line moves together all the way."
         },
         "calm": {
           "id": "Ketukan yang sempat meleset akan makin mantap dengan latihan.",
@@ -1146,12 +1030,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Menyiarkan pawai langsung",
+          "id": "Menyiarkan pawai lewat HP",
           "en": "Streaming the parade live"
         },
         "full": {
-          "id": "Menyiarkan pawai secara langsung lewat HP dan mengatur gambar serta suaranya supaya jelas",
-          "en": "Stream the parade live from a phone and keep the picture and sound clear"
+          "id": "Menyiarkan pawai lewat HP dan mengatur gambar serta suaranya",
+          "en": "Stream the parade from a phone and manage the picture and sound"
         },
         "mean": {
           "id": "Kamu senang mengurus kamera dan suara supaya orang lain bisa ikut menonton dari jauh.",
@@ -1160,10 +1044,6 @@
         "ex": {
           "id": "Kamu yang biasanya merekam atau menyiarkan acara keluarga untuk saudara yang jauh.",
           "en": "You are usually the one filming or streaming family events for faraway relatives."
-        },
-        "note": {
-          "id": "Fokusnya pada siaran langsung: menjaga gambar dan suara tetap jelas saat semuanya sedang terjadi.",
-          "en": "The focus is live broadcasting: keeping picture and sound clear while everything is happening."
         },
         "calm": {
           "id": "Siaran yang sempat putus adalah pengalaman belajar yang biasa.",
@@ -1183,12 +1063,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Merancang spanduk barisan",
+          "id": "Merancang spanduk pawai",
           "en": "Designing the parade banner"
         },
         "full": {
-          "id": "Merancang spanduk dan bendera barisan kelas supaya tema kalian langsung terbaca penonton",
-          "en": "Design your class banner and flags so the crowd gets your theme at once"
+          "id": "Merancang spanduk supaya tema kelasmu mudah dikenali penonton",
+          "en": "Design a banner so the crowd recognises your class theme easily"
         },
         "mean": {
           "id": "Kamu senang menyampaikan pesan lewat gambar, huruf, dan warna yang tepat.",
@@ -1197,10 +1077,6 @@
         "ex": {
           "id": "Kamu suka membuat sampul tugas atau judul presentasi supaya menarik.",
           "en": "You like making your assignment covers or slide titles eye-catching."
-        },
-        "note": {
-          "id": "Di sini yang penting adalah tema yang langsung terbaca penonton dari kejauhan.",
-          "en": "Here what matters is a theme spectators can read instantly from a distance."
         },
         "calm": {
           "id": "Rancangan yang dicoret-coret dulu justru membantu menemukan ide terbaik.",
@@ -1224,8 +1100,8 @@
           "en": "Digging up the story behind the characters"
         },
         "full": {
-          "id": "Mencari tahu kisah dan asal-usul tokoh daerah yang kalian perankan, lalu menceritakannya ke juri",
-          "en": "Find out the story and origins of the regional figures you portray, then tell the judges"
+          "id": "Mencari tahu kisah tokoh daerah yang diperankan kelasmu",
+          "en": "Finding the story of the local figure your class portrays"
         },
         "mean": {
           "id": "Kamu senang menggali cerita, sejarah, dan makna di balik sebuah budaya.",
@@ -1234,10 +1110,6 @@
         "ex": {
           "id": "Kamu suka bertanya ke kakek-nenek tentang cerita zaman dulu.",
           "en": "You like asking grandparents about the old days."
-        },
-        "note": {
-          "id": "Pilihan ini lebih ke menggali cerita di balik tokoh daripada membuat atau menampilkannya.",
-          "en": "This is more about digging up the story behind the character than making or performing it."
         },
         "calm": {
           "id": "Cerita yang kamu temukan bisa membuat penampilan kelasmu jauh lebih bermakna.",
@@ -1262,8 +1134,8 @@
     "rumpun": "A",
     "bidang": null,
     "q": {
-      "id": "Keluarga besarmu akan berkumpul di rumah untuk acara reuni. Kamu diminta membantu persiapannya. Kamu ingin kebagian tugas apa?",
-      "en": "Your extended family is gathering at your home for a reunion and you are asked to help prepare. Which job would you hope to get?"
+      "id": "Keluarga besarmu akan berkumpul di rumah untuk reuni. Persiapan mana yang paling ingin kamu bantu?",
+      "en": "Your extended family is gathering at home for a reunion. Which preparation would you most like to help with?"
     },
     "img": {
       "scene": "Rumah sederhana yang sedang disiapkan untuk kumpul keluarga: remaja memasak di dapur, menata kursi di ruang tamu, dan merangkai hiasan.",
@@ -1277,8 +1149,8 @@
           "en": "Cooking for the guests"
         },
         "full": {
-          "id": "Memasak hidangan utama bersama para sepupu, mencicipi bumbunya, lalu menatanya supaya menggugah selera",
-          "en": "Cook the main dish with your cousins, taste the seasoning, then present it so it looks delicious"
+          "id": "Memasak hidangan bersama keluarga dan mencari rasa yang pas",
+          "en": "Cooking with family and getting the flavour right"
         },
         "mean": {
           "id": "Kamu senang mengolah bahan menjadi rasa yang pas dan tampilan yang menggoda.",
@@ -1288,13 +1160,9 @@
           "id": "Kamu dan saudara-saudaramu suka berebut mencicipi saat resep keluarga dimasak.",
           "en": "You and your siblings or cousins love jostling for a taste when family recipes are cooked."
         },
-        "note": {
-          "id": "Fokusnya pada rasa dan sajian: kamu mengolah bahan sampai hidangan siap dinikmati banyak orang.",
-          "en": "The focus is taste and presentation: you turn ingredients into a dish ready for many people."
-        },
         "calm": {
-          "id": "Betah mengolah rasa untuk orang banyak menunjukkan kamu suka berkarya sambil membuat orang lain senang.",
-          "en": "Enjoying cooking for a crowd shows you like creating while making others happy."
+          "id": "Cicipi sedikit demi sedikit sambil memasak.",
+          "en": "Taste a little at a time as you cook."
         },
         "icon": "cooking-pot",
         "w": {
@@ -1311,12 +1179,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Menata ruang tamu untuk keluarga",
+          "id": "Menata ruang untuk tamu",
           "en": "Arranging the living room"
         },
         "full": {
-          "id": "Menata ulang ruang tamu dan teras supaya banyak orang muat dan tetap nyaman mengobrol",
-          "en": "Rearrange the living room and porch so many people fit and can still chat comfortably"
+          "id": "Mengatur ruang tamu dan teras supaya banyak orang bisa duduk nyaman",
+          "en": "Arrange the living room and porch so many people can sit comfortably"
         },
         "mean": {
           "id": "Kamu senang membayangkan ruang dan mengatur isinya supaya pas untuk orang di dalamnya.",
@@ -1325,10 +1193,6 @@
         "ex": {
           "id": "Kamu suka mengubah suasana kamar dengan menggeser perabot atau lampu.",
           "en": "You like changing your room's mood by moving furniture or lamps."
-        },
-        "note": {
-          "id": "Kunci pilihan ini adalah ruang dan kenyamanan; banyak orang harus muat dan tetap enak mengobrol.",
-          "en": "The key is space and comfort; lots of people must fit and still chat easily."
         },
         "calm": {
           "id": "Susunan yang kurang pas bisa diubah lagi sampai terasa enak.",
@@ -1352,8 +1216,8 @@
           "en": "Making a digital invitation"
         },
         "full": {
-          "id": "Membuat undangan digital yang rapi, berisi waktu dan peta lokasi, untuk dikirim ke grup keluarga",
-          "en": "Make a neat digital invitation with the time and a map to send to the family group"
+          "id": "Merancang undangan digital yang berisi waktu dan tempat acara",
+          "en": "Designing a digital invitation with the time and place"
         },
         "mean": {
           "id": "Kamu senang menyusun informasi dan gambar supaya enak dilihat dan mudah dipahami.",
@@ -1362,10 +1226,6 @@
         "ex": {
           "id": "Kamu suka mengutak-atik templat di aplikasi HP untuk membuat ucapan atau pengumuman.",
           "en": "You like playing with phone app templates to make greetings or announcements."
-        },
-        "note": {
-          "id": "Berbeda dengan hiasan tangan, undangan ini harus jelas memberi informasi: waktu, tempat, dan arah.",
-          "en": "Unlike the handmade decorations, this invitation must inform clearly: time, place and directions."
         },
         "calm": {
           "id": "Desain yang sederhana tetapi jelas sering paling disukai orang.",
@@ -1385,12 +1245,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Merangkai hiasan dengan tangan",
+          "id": "Merangkai hiasan",
           "en": "Making decorations by hand"
         },
         "full": {
-          "id": "Merangkai hiasan dari janur, bunga kertas, atau kain perca dengan tanganmu sendiri",
-          "en": "Make decorations from palm leaves, paper flowers or cloth scraps with your own hands"
+          "id": "Merangkai hiasan dari janur, kertas, atau kain perca",
+          "en": "Make decorations from palm leaves, paper or cloth scraps"
         },
         "mean": {
           "id": "Kamu senang membuat benda indah lewat kerja tangan yang telaten.",
@@ -1399,10 +1259,6 @@
         "ex": {
           "id": "Kamu suka membuat kerajinan dari barang bekas saat libur.",
           "en": "You like making crafts from leftover materials during holidays."
-        },
-        "note": {
-          "id": "Yang membedakan kartu ini: semuanya dibuat dengan tangan dari bahan sederhana seperti janur dan kain perca.",
-          "en": "What sets this apart: everything is handmade from simple materials like young palm leaves and fabric scraps."
         },
         "calm": {
           "id": "Hiasan yang tidak sempurna tetap membuat suasana lebih hangat.",
@@ -1426,8 +1282,8 @@
           "en": "Preparing the family music show"
         },
         "full": {
-          "id": "Menyiapkan hiburan: memilih lagu, berlatih bernyanyi atau main alat musik bersama sepupu",
-          "en": "Prepare the entertainment: choose songs and rehearse singing or playing with your cousins"
+          "id": "Berlatih menyanyi atau bermain musik bersama sepupu untuk menghibur keluarga",
+          "en": "Practising singing or playing music with cousins to entertain the family"
         },
         "mean": {
           "id": "Kamu senang membuat suasana hidup lewat musik dan suara.",
@@ -1436,10 +1292,6 @@
         "ex": {
           "id": "Kamu yang biasanya memegang gitar atau mikrofon saat kumpul keluarga.",
           "en": "You are usually the one with the guitar or mic at family get-togethers."
-        },
-        "note": {
-          "id": "Pilihan ini soal menghibur lewat suara; kamu memilih lagu dan berlatih bersama sepupu.",
-          "en": "This is about entertaining through sound; you pick songs and rehearse with your cousins."
         },
         "calm": {
           "id": "Penampilan sederhana di depan keluarga adalah latihan yang menyenangkan.",
@@ -1463,8 +1315,8 @@
           "en": "Making a family memories video"
         },
         "full": {
-          "id": "Menyusun foto lama dan video baru menjadi film pendek kenangan keluarga yang menyentuh",
-          "en": "Put old photos and new clips together into a short, moving film of family memories"
+          "id": "Menyusun foto lama dan video baru menjadi film pendek keluarga",
+          "en": "Put old photos and new videos together into a short family film"
         },
         "mean": {
           "id": "Kamu senang merangkai gambar dan suara menjadi cerita yang menyentuh perasaan.",
@@ -1473,10 +1325,6 @@
         "ex": {
           "id": "Kamu suka membuat video ulang tahun teman berisi potongan momen bersama.",
           "en": "You like making birthday videos for friends from shared moments."
-        },
-        "note": {
-          "id": "Fokusnya pada menyusun gambar lama dan baru jadi satu cerita yang menyentuh perasaan keluarga.",
-          "en": "The focus is weaving old and new footage into one story that moves the family."
         },
         "calm": {
           "id": "Video pertama yang sederhana tetap bisa membuat orang terharu.",
@@ -1500,8 +1348,8 @@
           "en": "Handling shopping and costs"
         },
         "full": {
-          "id": "Membuat daftar belanja, membandingkan harga di pasar, dan menjaga uang acara tetap cukup",
-          "en": "Make the shopping list, compare market prices and keep the event money on budget"
+          "id": "Membuat daftar belanja dan menghitung biaya acara",
+          "en": "Making the shopping list and working out the cost"
         },
         "mean": {
           "id": "Kamu senang mengatur uang dan barang supaya semuanya cukup dan tidak boros.",
@@ -1510,10 +1358,6 @@
         "ex": {
           "id": "Kamu suka mencatat uang jajan dan tahu ke mana saja uangmu pergi.",
           "en": "You like tracking your pocket money and know where it goes."
-        },
-        "note": {
-          "id": "Berbeda dengan tugas yang menghias atau menghibur, ini soal daftar belanja, harga, dan uang yang harus cukup.",
-          "en": "Unlike the tasks that decorate or entertain, this is about the shopping list, prices and making the money last."
         },
         "calm": {
           "id": "Salah hitung sedikit bisa diperbaiki; ketelitianmu akan makin terasah.",
@@ -1533,12 +1377,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Mengajak sepupu kecil bermain",
-          "en": "Playing with the little cousins"
+          "id": "Mengajari sepupu permainan baru",
+          "en": "Teaching cousins a new game"
         },
         "full": {
-          "id": "Mengajak sepupu kecil bermain dan mengajari mereka lagu atau permainan baru",
-          "en": "Keep the little cousins busy and teach them a new song or game"
+          "id": "Mengajari sepupu kecil lagu atau permainan baru",
+          "en": "Teaching little cousins a new song or game"
         },
         "mean": {
           "id": "Kamu senang menemani anak-anak dan membantu mereka mempelajari hal baru.",
@@ -1548,15 +1392,11 @@
           "id": "Anak-anak di keluargamu sering menempel padamu saat acara keluarga.",
           "en": "The kids in your family often stick close to you at gatherings."
         },
-        "note": {
-          "id": "Di sini perhatianmu ada pada anak-anak: mengajari mereka permainan dan lagu baru dengan sabar.",
-          "en": "Here your attention is on the children: teaching them new games and songs patiently."
-        },
         "calm": {
           "id": "Membuat anak kecil tertawa sudah merupakan keterampilan yang berharga.",
           "en": "Making a little child laugh is already a valuable skill."
         },
-        "icon": "baby",
+        "icon": "dices",
         "w": {
           "social": 3,
           "communication": 2
@@ -1575,7 +1415,7 @@
     "rumpun": "A",
     "bidang": null,
     "q": {
-      "id": "Sekolahmu mengadakan pameran karya akhir tahun dan setiap siswa boleh memilih peran. Kamu ingin ikut dengan cara apa?",
+      "id": "Sekolahmu mengadakan pameran karya akhir tahun, dan setiap siswa boleh memilih peran. Peran mana yang paling kamu inginkan?",
       "en": "Your school is holding an end-of-year showcase and every student can pick a role. How would you like to take part?"
     },
     "img": {
@@ -1590,8 +1430,8 @@
           "en": "Making a piece about your feelings"
         },
         "full": {
-          "id": "Membuat lukisan atau patung kecil yang menggambarkan perasaan dan pikiranmu sendiri",
-          "en": "Make a painting or small sculpture that shows your own feelings and thoughts"
+          "id": "Membuat lukisan atau patung kecil yang menggambarkan perasaanmu",
+          "en": "Make a painting or small sculpture that shows your feelings"
         },
         "mean": {
           "id": "Kamu senang mengungkapkan isi hati lewat karya rupa yang bebas.",
@@ -1600,10 +1440,6 @@
         "ex": {
           "id": "Saat sedih atau senang, kamu ingin menggambar atau membentuk sesuatu.",
           "en": "When you feel sad or happy, you want to draw or shape something."
-        },
-        "note": {
-          "id": "Fokusnya pada ungkapan pribadi: karya ini lahir dari isi hatimu, bukan dari pesanan orang lain.",
-          "en": "The focus is personal expression: this work comes from your own heart, not from someone else's request."
         },
         "calm": {
           "id": "Karya yang berbeda dari orang lain justru menunjukkan suaramu sendiri.",
@@ -1627,8 +1463,8 @@
           "en": "Choosing and arranging the exhibits"
         },
         "full": {
-          "id": "Memilih karya teman, mengurutkan letaknya, dan menulis keterangan supaya pengunjung paham ceritanya",
-          "en": "Pick classmates' works, decide their order and write labels so visitors follow the story"
+          "id": "Memilih karya dan mengatur letaknya supaya pengunjung mudah memahami ceritanya",
+          "en": "Choose works and arrange them so visitors easily follow the story"
         },
         "mean": {
           "id": "Kamu senang melihat banyak karya lalu menyusunnya menjadi satu cerita yang utuh.",
@@ -1637,10 +1473,6 @@
         "ex": {
           "id": "Kamu suka menyusun foto di galeri HP atau album menurut tema dan urutan.",
           "en": "You like sorting photos on your phone or in albums by theme and order."
-        },
-        "note": {
-          "id": "Berbeda dengan membuat karya, pilihan ini soal memilih, mengurutkan, dan menjelaskan karya orang lain.",
-          "en": "Unlike making art, this choice is about selecting, ordering and explaining other people's work."
         },
         "calm": {
           "id": "Mata yang jeli memilih karya sama berharganya dengan tangan yang membuatnya.",
@@ -1661,12 +1493,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Merancang benda yang praktis",
+          "id": "Merancang benda yang mudah dipakai",
           "en": "Designing a handier everyday object"
         },
         "full": {
-          "id": "Merancang tempat pensil atau gantungan tas yang lebih praktis dari barang bekas",
-          "en": "Design a handier pencil case or bag hook made from used materials"
+          "id": "Merancang tempat pensil atau gantungan tas dari barang bekas yang mudah dipakai",
+          "en": "Design a pencil case or bag charm from used materials that is easy to use"
         },
         "mean": {
           "id": "Kamu senang memikirkan bentuk benda supaya lebih enak dipakai sehari-hari.",
@@ -1675,10 +1507,6 @@
         "ex": {
           "id": "Kamu sering kesal pada benda yang susah dipakai dan membayangkan versi yang lebih baik.",
           "en": "Awkward objects bug you, and you picture a better version."
-        },
-        "note": {
-          "id": "Kunci pilihan ini adalah kegunaan: benda yang kamu rancang harus memudahkan hidup sehari-hari.",
-          "en": "The key is usefulness: what you design has to make daily life easier."
         },
         "calm": {
           "id": "Contoh pertama yang kurang pas memberi petunjuk untuk perbaikan.",
@@ -1702,8 +1530,8 @@
           "en": "Designing posters and signs"
         },
         "full": {
-          "id": "Merancang poster pameran dan papan petunjuk arah supaya pengunjung tidak bingung",
-          "en": "Design the showcase posters and direction signs so visitors never get lost"
+          "id": "Merancang poster dan papan petunjuk supaya pengunjung tidak bingung",
+          "en": "Design posters and direction signs so visitors do not get lost"
         },
         "mean": {
           "id": "Kamu senang membuat tampilan yang menolong orang memahami sesuatu dengan cepat.",
@@ -1712,10 +1540,6 @@
         "ex": {
           "id": "Kamu suka memperhatikan tanda dan papan petunjuk di stasiun atau pusat belanja.",
           "en": "You notice the signs in stations or shopping centres."
-        },
-        "note": {
-          "id": "Yang membedakan kartu ini: tampilan diatur supaya pengunjung tidak bingung, bukan untuk dipandang lama.",
-          "en": "What sets this apart: the visuals are there to keep visitors from getting lost, not to be gazed at."
         },
         "calm": {
           "id": "Tanda yang jelas sering tidak disadari, tetapi sangat dirasakan manfaatnya.",
@@ -1740,8 +1564,8 @@
           "en": "Designing an outfit from batik"
         },
         "full": {
-          "id": "Merancang baju dari kain batik atau tenun dengan gaya kekinian untuk dipajang di manekin",
-          "en": "Design a modern outfit from batik or woven cloth to show on the mannequin"
+          "id": "Merancang baju dari kain batik atau tenun dengan gaya masa kini",
+          "en": "Design a modern outfit from batik or woven cloth"
         },
         "mean": {
           "id": "Kamu senang memadukan kain, warna, dan potongan baju menjadi gaya baru.",
@@ -1750,10 +1574,6 @@
         "ex": {
           "id": "Kamu suka mencoret-coret rancangan baju di belakang buku tulis.",
           "en": "You like sketching outfits in the back of your notebook."
-        },
-        "note": {
-          "id": "Pilihan ini soal pakaian: memadukan kain tradisional dengan gaya yang kamu sukai.",
-          "en": "This is about clothing: blending traditional fabric with a style you like."
         },
         "calm": {
           "id": "Gayamu yang berbeda justru bisa jadi ciri khas.",
@@ -1777,8 +1597,8 @@
           "en": "Dancing at the opening"
         },
         "full": {
-          "id": "Menampilkan tarian singkat di pembukaan pameran setelah berlatih berhari-hari",
-          "en": "Perform a short dance at the opening after days of rehearsal"
+          "id": "Menampilkan tarian singkat saat pameran dibuka",
+          "en": "Perform a short dance when the exhibition opens"
         },
         "mean": {
           "id": "Kamu senang menyampaikan rasa dan cerita lewat gerak tubuh di depan orang.",
@@ -1787,10 +1607,6 @@
         "ex": {
           "id": "Kamu suka meniru dan berlatih gerakan tari dari video sampai hafal.",
           "en": "You like copying and practising dance moves from videos until you know them."
-        },
-        "note": {
-          "id": "Di sini kamu yang tampil: serunya ada pada berlatih lalu menari di depan pengunjung.",
-          "en": "Here you are the performer: the fun is rehearsing, then dancing in front of visitors."
         },
         "calm": {
           "id": "Gugup sebelum tampil itu wajar dan tanda kamu peduli.",
@@ -1814,8 +1630,8 @@
           "en": "Making a short animation"
         },
         "full": {
-          "id": "Membuat animasi pendek dari gambar-gambar yang kamu buat satu per satu sampai bergerak",
-          "en": "Make a short animation from drawings you make one by one until they move"
+          "id": "Membuat banyak gambar yang tampak bergerak kalau diputar berurutan",
+          "en": "Making many drawings that seem to move when played in order"
         },
         "mean": {
           "id": "Kamu senang menghidupkan gambar menjadi tokoh yang bergerak dan bercerita.",
@@ -1824,10 +1640,6 @@
         "ex": {
           "id": "Kamu pernah membuat gambar di ujung halaman buku lalu membaliknya cepat supaya bergerak.",
           "en": "You have drawn in a book's corner and flipped the pages to make it move."
-        },
-        "note": {
-          "id": "Fokusnya pada membuat gambar diam jadi bergerak, satu demi satu, sampai tercipta cerita.",
-          "en": "The focus is making still drawings move, one by one, until they tell a story."
         },
         "calm": {
           "id": "Gerakan yang masih patah-patah tetap langkah awal yang seru.",
@@ -1851,8 +1663,8 @@
           "en": "Building a gadget that moves"
         },
         "full": {
-          "id": "Merakit lampu kedip atau mainan bergerak sederhana dari kabel, baterai, dan dinamo bekas",
-          "en": "Build a blinking light or simple moving toy from wires, batteries and an old motor"
+          "id": "Merakit mainan bergerak dari kabel, baterai, dan motor kecil bekas",
+          "en": "Build a moving toy from wires, batteries and a small old motor"
         },
         "mean": {
           "id": "Kamu senang memahami cara benda bekerja dan merakitnya sendiri.",
@@ -1861,10 +1673,6 @@
         "ex": {
           "id": "Kamu suka membongkar mainan rusak untuk melihat isinya.",
           "en": "You like taking broken toys apart to see inside."
-        },
-        "note": {
-          "id": "Pilih ini kalau yang paling menarik bagimu adalah merakit kabel dan baterai sampai benda bisa bergerak.",
-          "en": "Pick this if what draws you most is wiring cables and batteries until something moves."
         },
         "calm": {
           "id": "Rakitan yang belum menyala adalah bagian biasa dari mencoba.",
@@ -1889,7 +1697,7 @@
     "rumpun": "A",
     "bidang": "A1",
     "q": {
-      "id": "Sekolahmu menyediakan satu ruang kosong untuk pameran seni selama seminggu. Kamu boleh memilih tugas. Apa yang paling ingin kamu kerjakan untuk ruang itu?",
+      "id": "Sekolahmu menyediakan satu ruang kosong untuk pameran seni selama seminggu. Tugas mana yang paling ingin kamu kerjakan?",
       "en": "Your school gives one empty room for a week-long art show and you can pick your job. What would you most like to do for that room?"
     },
     "img": {
@@ -1900,12 +1708,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Melukis isi hatimu di kanvas",
+          "id": "Melukis perasaanmu",
           "en": "Painting a canvas about your feelings"
         },
         "full": {
-          "id": "Melukis di kanvas tentang hal yang sedang kamu rasakan, tanpa perlu menjelaskannya dengan kata",
-          "en": "Paint on canvas about what you are feeling, without needing words to explain it"
+          "id": "Membuat lukisan tentang hal yang sedang kamu rasakan",
+          "en": "Make a painting about something you are feeling"
         },
         "mean": {
           "id": "Kamu senang menjadikan perasaan dan pikiranmu sebagai karya rupa yang bebas.",
@@ -1914,10 +1722,6 @@
         "ex": {
           "id": "Kamu suka menggambar saat pikiranmu penuh, dan hasilnya sering terasa pribadi.",
           "en": "You like drawing when your mind is full, and the results often feel personal."
-        },
-        "note": {
-          "id": "Fokusnya pada perasaan yang dituangkan lewat warna; lukisan ini berbicara sendiri tanpa kata-kata.",
-          "en": "The focus is feelings poured out through colour; the painting speaks for itself without words."
         },
         "calm": {
           "id": "Karya yang jujur selalu punya tempat, walau belum rapi.",
@@ -1941,8 +1745,8 @@
           "en": "Making a sculpture from scrap"
         },
         "full": {
-          "id": "Membentuk patung atau susunan benda bekas yang membuat pengunjung berhenti dan berpikir",
-          "en": "Shape a sculpture or arrangement of found objects that makes visitors stop and think"
+          "id": "Menyusun benda bekas menjadi patung yang menarik perhatian pengunjung",
+          "en": "Arrange used objects into a sculpture that catches visitors' attention"
         },
         "mean": {
           "id": "Kamu senang bereksperimen dengan bentuk dan bahan untuk menyampaikan gagasan.",
@@ -1951,10 +1755,6 @@
         "ex": {
           "id": "Kamu sering menyusun benda-benda di meja menjadi bentuk yang menurutmu menarik.",
           "en": "You often arrange things on your desk into shapes you find interesting."
-        },
-        "note": {
-          "id": "Berbeda dengan lukisan, karya ini berbentuk tiga dimensi dan dibuat untuk membuat pengunjung berhenti dan berpikir.",
-          "en": "Unlike a painting, this work is three-dimensional and made to stop visitors and make them think."
         },
         "calm": {
           "id": "Percobaan yang aneh sering membuka ide yang tak terduga.",
@@ -1974,12 +1774,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Membuat gerabah dari tanah liat",
+          "id": "Membuat cangkir dari tanah liat",
           "en": "Making clay pottery"
         },
         "full": {
-          "id": "Membentuk cangkir atau piring dari tanah liat yang indah sekaligus bisa dipakai",
-          "en": "Shape a cup or plate from clay that is both beautiful and usable"
+          "id": "Membentuk cangkir atau piring dari tanah liat yang bisa dipakai",
+          "en": "Shape a clay cup or plate that can be used"
         },
         "mean": {
           "id": "Kamu senang membuat benda indah yang juga berguna lewat kerja tangan.",
@@ -1988,10 +1788,6 @@
         "ex": {
           "id": "Kamu suka memperhatikan kerajinan di pasar dan membayangkan cara membuatnya.",
           "en": "You notice crafts at the market and imagine how they are made."
-        },
-        "note": {
-          "id": "Kunci pilihan ini adalah karya yang indah sekaligus bisa dipakai sehari-hari, dibentuk langsung dengan tangan.",
-          "en": "The key is work that is beautiful and also usable every day, shaped directly by hand."
         },
         "calm": {
           "id": "Bentuk yang miring di awal itu wajar; tanganmu akan makin terlatih.",
@@ -2015,8 +1811,8 @@
           "en": "Batik-making or weaving cloth"
         },
         "full": {
-          "id": "Membuat motif di kain dengan canting atau menenun benang sedikit demi sedikit sampai jadi",
-          "en": "Draw patterns on cloth with a wax pen or weave threads bit by bit until it is done"
+          "id": "Membuat motif kain dengan canting, alat untuk membatik",
+          "en": "Draw fabric patterns with a canting, the tool used for batik"
         },
         "mean": {
           "id": "Kamu menikmati kerja tangan yang pelan, teliti, dan menghasilkan motif yang indah.",
@@ -2026,13 +1822,9 @@
           "id": "Kamu betah mewarnai pola rumit atau membuat gelang benang berjam-jam.",
           "en": "You can colour intricate patterns or make thread bracelets for hours."
         },
-        "note": {
-          "id": "Yang membedakan kartu ini adalah kesabaran: motif di kain tumbuh pelan-pelan, titik demi titik.",
-          "en": "What sets this apart is patience: the pattern on the cloth grows slowly, dot by dot."
-        },
         "calm": {
-          "id": "Betah pada kerja yang pelan dan teliti menunjukkan kesabaran yang tidak dimiliki semua orang.",
-          "en": "Enjoying slow, careful work shows a patience not everyone has."
+          "id": "Kerja yang pelan boleh diselesaikan besok.",
+          "en": "Slow work can be finished tomorrow."
         },
         "icon": "swatch-book",
         "w": {
@@ -2049,12 +1841,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Menentukan tema dan urutan karya",
+          "id": "Memilih dan mengurutkan karya",
           "en": "Setting the theme and order"
         },
         "full": {
-          "id": "Memilih karya mana yang dipajang, menentukan temanya, dan mengatur urutan jalan pengunjung",
-          "en": "Choose which works to show, set the theme and plan the order visitors walk through"
+          "id": "Memilih karya yang dipajang dan mengatur urutannya",
+          "en": "Choose the works to display and set their order"
         },
         "mean": {
           "id": "Kamu senang menimbang banyak karya lalu merangkainya menjadi pameran yang bermakna.",
@@ -2063,10 +1855,6 @@
         "ex": {
           "id": "Kamu suka membuat daftar putar lagu atau album foto dengan urutan yang punya cerita.",
           "en": "You like making playlists or photo albums whose order tells a story."
-        },
-        "note": {
-          "id": "Pilihan ini lebih ke memilih dan menyusun karya daripada membuatnya; kamu menentukan cerita pameran.",
-          "en": "This is more about choosing and arranging works than making them; you decide the exhibition's story."
         },
         "calm": {
           "id": "Pilihan yang diperdebatkan teman justru bagian seru dari tugas ini.",
@@ -2086,12 +1874,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Menjelaskan karya ke pengunjung",
+          "id": "Menjelaskan karya kepada pengunjung",
           "en": "Writing labels and guiding visitors"
         },
         "full": {
-          "id": "Menulis keterangan tiap karya lalu mengajak pengunjung berkeliling dan menjelaskan maknanya",
-          "en": "Write a label for each work, then walk visitors around and explain what the pieces mean"
+          "id": "Mengajak pengunjung berkeliling dan menceritakan arti tiap karya",
+          "en": "Walk visitors around and explain what each work means"
         },
         "mean": {
           "id": "Kamu senang menjembatani karya seni dengan orang yang melihatnya.",
@@ -2100,10 +1888,6 @@
         "ex": {
           "id": "Saat ke museum, kamu yang paling rajin membaca papan keterangan lalu menceritakannya.",
           "en": "At a museum, you read every label and then tell others about it."
-        },
-        "note": {
-          "id": "Berbeda dengan menyusun tema, di sini kamu berhadapan dengan pengunjung dan membantu mereka memahami karya.",
-          "en": "Unlike setting the theme, here you meet visitors face to face and help them understand the works."
         },
         "calm": {
           "id": "Penjelasan sederhana sering paling mudah diterima pengunjung.",
@@ -2127,8 +1911,8 @@
           "en": "Designing the show poster"
         },
         "full": {
-          "id": "Merancang poster dan undangan pameran supaya teman-teman dari kelas lain penasaran datang",
-          "en": "Design the show poster and invitation so students from other classes want to come"
+          "id": "Merancang poster supaya siswa lain tertarik datang ke pameran",
+          "en": "Design a poster so other students want to come to the show"
         },
         "mean": {
           "id": "Kamu senang membuat gambar yang tugasnya menyampaikan pesan ke banyak orang.",
@@ -2137,10 +1921,6 @@
         "ex": {
           "id": "Kamu suka membuat sampul atau unggahan pengumuman yang menarik.",
           "en": "You like making covers or announcement posts that grab attention."
-        },
-        "note": {
-          "id": "Fokusnya pada mengundang orang datang: tampilan dibuat supaya teman dari kelas lain penasaran.",
-          "en": "The focus is drawing people in: the design makes friends from other classes curious."
         },
         "calm": {
           "id": "Desain pertama yang sederhana bisa terus disempurnakan.",
@@ -2160,12 +1940,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Menelusuri asal-usul motif",
+          "id": "Mencari asal-usul motif",
           "en": "Tracing the origins of traditional patterns"
         },
         "full": {
-          "id": "Menelusuri asal-usul motif dan benda tradisional yang dipamerkan lewat buku dan cerita orang tua",
-          "en": "Trace the origins of the traditional patterns and objects on show through books and elders' stories"
+          "id": "Mencari arti dan asal motif tradisional yang dipamerkan",
+          "en": "Find out the meaning and origin of the traditional patterns on show"
         },
         "mean": {
           "id": "Kamu senang menggali sejarah dan makna budaya di balik sebuah benda.",
@@ -2174,10 +1954,6 @@
         "ex": {
           "id": "Kamu suka bertanya, \"Motif ini dari mana, dan apa artinya?\"",
           "en": "You like asking, \"Where does this pattern come from, and what does it mean?\""
-        },
-        "note": {
-          "id": "Di sini serunya ada pada menelusuri sejarah motif dan benda lewat buku dan cerita orang tua, bukan membuatnya.",
-          "en": "Here the fun is tracing the history of patterns and objects through books and elders' stories, not making them."
         },
         "calm": {
           "id": "Cerita yang kamu temukan bisa membuat karya terasa lebih hidup.",
@@ -2202,7 +1978,7 @@
     "rumpun": "A",
     "bidang": "A1",
     "q": {
-      "id": "Karang taruna di lingkunganmu mengadakan pekan seni dan bazar kerajinan. Kamu ikut membantu. Bantuan seperti apa yang ingin kamu berikan?",
+      "id": "Karang taruna di lingkunganmu mengadakan pekan seni dan bazar kerajinan. Bagian mana yang paling ingin kamu bantu?",
       "en": "The youth group in your neighbourhood is holding an arts week and craft fair, and you are helping out. What kind of help would you like to give?"
     },
     "img": {
@@ -2213,12 +1989,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Mengatur acara dan seniman tamu",
+          "id": "Mengatur acara dan pengisi acara",
           "en": "Planning the event and inviting artists"
         },
         "full": {
-          "id": "Menyusun jadwal pekan seni dan menghubungi warga yang suka berkarya supaya mau tampil dan memamerkan karya",
-          "en": "Plan the arts week schedule and contact local makers so they agree to perform and show their work"
+          "id": "Menyusun jadwal dan mengajak warga memamerkan karyanya",
+          "en": "Plan the schedule and invite residents to show their work"
         },
         "mean": {
           "id": "Kamu senang mengatur jalannya kegiatan seni supaya karya dan senimannya bisa dilihat banyak orang.",
@@ -2227,10 +2003,6 @@
         "ex": {
           "id": "Kamu suka mengatur rencana acara kelas dan menghubungi orang yang terlibat.",
           "en": "You like planning class events and contacting the people involved."
-        },
-        "note": {
-          "id": "Fokusnya pada menyiapkan acara dan menghubungi orang supaya warga yang berkarya mau ikut tampil.",
-          "en": "The focus is setting up the event and reaching out so local makers agree to take part."
         },
         "calm": {
           "id": "Acara kecil yang lancar adalah awal yang bagus.",
@@ -2254,8 +2026,8 @@
           "en": "Finding support for the show"
         },
         "full": {
-          "id": "Mendatangi warung dan tokoh warga untuk mencari dukungan supaya pameran karya warga bisa terlaksana",
-          "en": "Visit local shops and community figures to find support so the residents' art show can happen"
+          "id": "Mengajak warung dan warga mendukung pameran karya",
+          "en": "Invite stalls and residents to support the art show"
         },
         "mean": {
           "id": "Kamu senang memperjuangkan supaya karya seni punya tempat dan dukungan.",
@@ -2264,10 +2036,6 @@
         "ex": {
           "id": "Kamu berani meminta bantuan orang dewasa untuk kegiatan yang kamu yakini.",
           "en": "You are willing to ask adults for help with activities you believe in."
-        },
-        "note": {
-          "id": "Berbeda dengan mengatur jadwal, pilihan ini soal meyakinkan orang lain untuk ikut mendukung pameran.",
-          "en": "Unlike scheduling, this is about persuading others to back the exhibition."
         },
         "calm": {
           "id": "Ditolak sekali itu biasa; yang penting kamu menikmati usahanya.",
@@ -2291,8 +2059,8 @@
           "en": "Carving wood into keychains"
         },
         "full": {
-          "id": "Mengukir potongan kayu menjadi gantungan kunci bermotif untuk dijual di bazar",
-          "en": "Carve pieces of wood into patterned keychains to sell at the fair"
+          "id": "Mengukir kayu menjadi gantungan kunci untuk dijual di bazar",
+          "en": "Carve wood into keychains to sell at the bazaar"
         },
         "mean": {
           "id": "Kamu senang membentuk bahan keras menjadi benda kecil yang indah dengan tanganmu.",
@@ -2301,10 +2069,6 @@
         "ex": {
           "id": "Kamu suka mengamati tukang kayu atau perajin bekerja di sekitar rumah.",
           "en": "You like watching woodworkers or craftspeople near your home."
-        },
-        "note": {
-          "id": "Kunci pilihan ini adalah kayu dan pisau raut: kamu membentuk motif kecil yang bisa dijual.",
-          "en": "The key is wood and a whittling knife: you carve small patterns that can be sold."
         },
         "calm": {
           "id": "Goresan yang meleset akan makin jarang seiring latihan.",
@@ -2328,8 +2092,8 @@
           "en": "Weaving bags from pandan"
         },
         "full": {
-          "id": "Menganyam tas atau tempat tisu dari daun pandan, bambu, atau plastik bekas",
-          "en": "Weave bags or tissue boxes from pandan leaves, bamboo or used plastic"
+          "id": "Menganyam tas dari daun pandan atau plastik bekas",
+          "en": "Weave bags from pandan leaves or used plastic"
         },
         "mean": {
           "id": "Kamu menikmati pekerjaan tangan yang berulang dan teliti sampai menghasilkan benda rapi.",
@@ -2338,10 +2102,6 @@
         "ex": {
           "id": "Kamu pernah belajar menganyam ketupat dan ingin mencoba bentuk lain.",
           "en": "You have learned to weave rice-cake cases and want to try other shapes."
-        },
-        "note": {
-          "id": "Yang membedakan kartu ini: bahan lentur seperti pandan dianyam jadi benda yang berguna.",
-          "en": "What sets this apart: flexible materials like pandan leaves are woven into useful objects."
         },
         "calm": {
           "id": "Anyaman yang longgar adalah bagian biasa dari belajar.",
@@ -2365,8 +2125,8 @@
           "en": "Sketching visitors' portraits"
         },
         "full": {
-          "id": "Menggambar sketsa wajah pengunjung secara langsung dengan gaya gambarmu sendiri",
-          "en": "Sketch visitors' faces on the spot in your own drawing style"
+          "id": "Menggambar wajah pengunjung dengan gayamu sendiri",
+          "en": "Draw visitors' faces in your own style"
         },
         "mean": {
           "id": "Kamu senang mengamati orang dan menangkap ciri mereka lewat goresan.",
@@ -2375,10 +2135,6 @@
         "ex": {
           "id": "Kamu sering diam-diam menggambar teman sekelas di buku tulis.",
           "en": "You often secretly sketch classmates in your notebook."
-        },
-        "note": {
-          "id": "Pilihan ini menuntut kecepatan dan keberanian, karena kamu menggambar wajah orang yang duduk di depanmu.",
-          "en": "This calls for speed and nerve, because you draw the face of the person sitting right in front of you."
         },
         "calm": {
           "id": "Setiap sketsa yang kamu buat melatih mata dan tanganmu.",
@@ -2398,12 +2154,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Melukis mural bertema bebas",
+          "id": "Melukis tembok kampung",
           "en": "Painting a free-theme mural"
         },
         "full": {
-          "id": "Melukis mural besar di tembok kampung dengan gagasan dan gaya yang kamu pilih sendiri",
-          "en": "Paint a large mural on a neighbourhood wall with ideas and a style you choose"
+          "id": "Melukis gambar besar di tembok kampung dengan tema pilihanmu",
+          "en": "Paint a big picture on a neighbourhood wall with a theme you choose"
         },
         "mean": {
           "id": "Kamu senang membuat karya rupa besar yang lahir dari gagasanmu sendiri.",
@@ -2413,13 +2169,9 @@
           "id": "Kamu suka berhenti memperhatikan mural atau grafiti di jalan.",
           "en": "You like stopping to look at murals or street art."
         },
-        "note": {
-          "id": "Berbeda dengan sketsa wajah, di sini gagasanmu sendiri tumbuh besar di tembok kampung.",
-          "en": "Unlike the portrait sketch, here your own idea grows large on a village wall."
-        },
         "calm": {
-          "id": "Warna yang tertimpa bisa diulang; tembok itu sabar.",
-          "en": "Colours can be painted over; walls are patient."
+          "id": "Warna yang tertimpa bisa dicat ulang.",
+          "en": "Colours that overlap can be repainted."
         },
         "icon": "paint-roller",
         "w": {
@@ -2435,24 +2187,20 @@
       {
         "k": "G",
         "t": {
-          "id": "Membuat kerajinan lebih praktis",
+          "id": "Merancang kerajinan yang praktis",
           "en": "Making crafts handier"
         },
         "full": {
-          "id": "Merancang ulang bentuk kerajinan supaya lebih praktis dipakai, misalnya tas yang mudah dilipat",
-          "en": "Redesign a craft so it is handier to use, such as a bag that folds easily"
+          "id": "Merancang kerajinan yang mudah dipakai, misalnya tas yang bisa dilipat",
+          "en": "Design a craft that is easy to use, such as a folding bag"
         },
         "mean": {
-          "id": "Kamu senang memikirkan kegunaan benda, bukan hanya keindahannya.",
-          "en": "You enjoy thinking about how objects work, not just how they look."
+          "id": "Kamu senang memikirkan kegunaan benda sejak merancangnya.",
+          "en": "You enjoy thinking about how an object will be used as you design it."
         },
         "ex": {
           "id": "Kamu sering berpikir cara membuat barang sehari-hari lebih nyaman dipakai.",
           "en": "You often think of ways to make everyday things easier to use."
-        },
-        "note": {
-          "id": "Fokusnya mengubah bentuk kerajinan yang sudah ada supaya lebih praktis dipakai.",
-          "en": "The focus is reshaping existing crafts so they are more practical to use."
         },
         "calm": {
           "id": "Rancangan yang belum pas memberi petunjuk perbaikan.",
@@ -2472,12 +2220,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Menjual kerajinan di lapak",
+          "id": "Berjualan kerajinan",
           "en": "Selling crafts at the stall"
         },
         "full": {
-          "id": "Menjaga lapak, menawarkan kerajinan ke pembeli, dan mencatat barang yang paling laku",
-          "en": "Run the stall, offer the crafts to buyers and note which items sell best"
+          "id": "Menawarkan kerajinan dan mencatat barang yang paling laku",
+          "en": "Offer the crafts and note which ones sell best"
         },
         "mean": {
           "id": "Kamu senang bertemu pembeli dan mencari tahu apa yang mereka suka.",
@@ -2486,10 +2234,6 @@
         "ex": {
           "id": "Kamu pernah ikut berjualan saat acara sekolah dan menikmatinya.",
           "en": "You have sold things at school events and enjoyed it."
-        },
-        "note": {
-          "id": "Satu-satunya kartu soal jual beli: serunya ada pada menawarkan barang dan mencatat mana yang laku.",
-          "en": "The only card about selling: the fun is offering items and noting which ones sell."
         },
         "calm": {
           "id": "Hari yang sepi pembeli juga memberi pelajaran.",
@@ -2515,7 +2259,7 @@
     "rumpun": "A",
     "bidang": "A2",
     "q": {
-      "id": "Kelasmu akan tampil di pensi dan berlatih setiap sore. Bagian latihan mana yang paling membuatmu semangat?",
+      "id": "Kelasmu akan tampil di pentas seni dan berlatih setiap sore. Bagian mana yang paling ingin kamu latih?",
       "en": "Your class is performing at the school show and rehearses every afternoon. Which part of rehearsal gets you most excited?"
     },
     "img": {
@@ -2526,12 +2270,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Memainkan alat musik di panggung",
+          "id": "Memainkan alat musik",
           "en": "Playing an instrument on stage"
         },
         "full": {
-          "id": "Berlatih bagian sulit di gitar atau keyboard sampai lancar, lalu memainkannya di depan penonton",
-          "en": "Practise the hard part on guitar or keyboard until it flows, then play it for the audience"
+          "id": "Berlatih bagian lagu yang sulit sampai lancar dimainkan",
+          "en": "Practise the hard part of a song until you can play it smoothly"
         },
         "mean": {
           "id": "Kamu senang mengasah permainan alat musik dan menampilkannya secara langsung.",
@@ -2540,10 +2284,6 @@
         "ex": {
           "id": "Kamu bisa berjam-jam mengulang satu bagian lagu sampai jarimu benar-benar hafal.",
           "en": "You can spend hours repeating one passage until your fingers truly know it."
-        },
-        "note": {
-          "id": "Fokusnya pada menguasai bagian sulit di alat musik sampai siap dimainkan di depan penonton.",
-          "en": "The focus is mastering the hard part on an instrument until it is ready for an audience."
         },
         "calm": {
           "id": "Grogi di panggung itu wajar, bahkan bagi pemain yang sudah lama.",
@@ -2563,12 +2303,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Melatih suara untuk solo",
+          "id": "Melatih suara untuk menyanyi sendiri",
           "en": "Singing a solo"
         },
         "full": {
-          "id": "Melatih napas dan suara setiap hari supaya bisa menyanyikan bagian solo dengan mantap",
-          "en": "Train your breath and voice every day so you can sing the solo with confidence"
+          "id": "Melatih napas dan suara untuk bagian yang dinyanyikan sendiri",
+          "en": "Train your breath and voice for the solo part"
         },
         "mean": {
           "id": "Kamu senang menjadikan suaramu sendiri sebagai alat musik yang terus dilatih.",
@@ -2577,10 +2317,6 @@
         "ex": {
           "id": "Kamu sering bernyanyi sambil memperhatikan nada tinggi yang belum bisa kamu capai.",
           "en": "You often sing while noticing the high notes you cannot reach yet."
-        },
-        "note": {
-          "id": "Berbeda dengan alat musik, yang kamu latih di sini adalah suaramu sendiri, dari napas sampai nada.",
-          "en": "Unlike the instrument card, here you train your own voice, from breathing to pitch."
         },
         "calm": {
           "id": "Suara yang sempat fals adalah bagian dari setiap latihan.",
@@ -2605,8 +2341,8 @@
           "en": "Arranging each instrument's part"
         },
         "full": {
-          "id": "Mengatur siapa memainkan bagian apa, kapan gitar masuk, dan kapan semua alat berhenti bersama",
-          "en": "Decide who plays which part, when the guitar comes in and when everyone stops together"
+          "id": "Mengatur kapan tiap alat musik mulai dan berhenti",
+          "en": "Decide when each instrument starts and stops"
         },
         "mean": {
           "id": "Kamu senang menyusun banyak bunyi menjadi satu lagu yang terdengar utuh.",
@@ -2615,10 +2351,6 @@
         "ex": {
           "id": "Saat mendengar lagu, kamu memperhatikan alat apa saja yang bermain di belakang.",
           "en": "When listening to a song, you notice which instruments play in the background."
-        },
-        "note": {
-          "id": "Kunci pilihan ini adalah gambaran besar: kamu mengatur kapan tiap alat masuk dan berhenti.",
-          "en": "The key is the big picture: you decide when each instrument comes in and stops."
         },
         "calm": {
           "id": "Susunan yang terdengar kacau bisa dirapikan sedikit demi sedikit.",
@@ -2644,8 +2376,8 @@
           "en": "Writing your own song"
         },
         "full": {
-          "id": "Menciptakan lagu baru untuk kelasmu, mulai dari nada sampai liriknya",
-          "en": "Write a brand-new song for your class, from the tune to the lyrics"
+          "id": "Membuat nada dan lirik lagu baru untuk kelasmu",
+          "en": "Write the tune and lyrics of a new song for your class"
         },
         "mean": {
           "id": "Kamu senang melahirkan musik baru dari ide dan perasaanmu sendiri.",
@@ -2654,10 +2386,6 @@
         "ex": {
           "id": "Kamu sering merekam nada yang tiba-tiba muncul di kepala ke HP.",
           "en": "You often record tunes that pop into your head on your phone."
-        },
-        "note": {
-          "id": "Yang membedakan kartu ini: kamu menciptakan lagu yang belum pernah ada, bukan memainkan lagu orang lain.",
-          "en": "What sets this apart: you create a song that did not exist before, rather than playing someone else's."
         },
         "calm": {
           "id": "Lagu pertama tidak harus hebat; yang penting kamu menikmati membuatnya.",
@@ -2681,8 +2409,8 @@
           "en": "Creating new dance moves"
         },
         "full": {
-          "id": "Menciptakan gerakan tari baru yang cocok dengan lagu dan mengatur posisi penari di panggung",
-          "en": "Create new dance moves to fit the song and place the dancers on stage"
+          "id": "Membuat gerakan baru yang cocok dengan lagu kelas",
+          "en": "Create new moves that fit the class song"
         },
         "mean": {
           "id": "Kamu senang merancang gerak tubuh dan susunan penari supaya enak ditonton.",
@@ -2691,10 +2419,6 @@
         "ex": {
           "id": "Kamu sering membayangkan gerakan saat mendengar lagu baru.",
           "en": "You often picture moves when you hear a new song."
-        },
-        "note": {
-          "id": "Pilihan ini soal menciptakan gerak dan mengatur posisi di panggung, bukan menghafal tarian yang sudah ada.",
-          "en": "This is about creating movement and placing everyone on stage, not learning an existing dance."
         },
         "calm": {
           "id": "Gerakan yang belum pas bisa diubah sampai terasa benar.",
@@ -2714,12 +2438,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Menari tarian daerah",
+          "id": "Berlatih tari daerah",
           "en": "Performing a regional dance"
         },
         "full": {
-          "id": "Berlatih tarian daerah sampai gerak tangan, lirikan mata, dan langkahmu halus dan tepat",
-          "en": "Practise a regional dance until your hand moves, glances and steps are smooth and precise"
+          "id": "Berlatih gerak tangan dan langkah tari daerah sampai luwes",
+          "en": "Practise the hand movements and steps of a regional dance until they flow"
         },
         "mean": {
           "id": "Kamu menikmati kedalaman gerak tari dan rela berlatih detailnya.",
@@ -2728,10 +2452,6 @@
         "ex": {
           "id": "Kamu kagum melihat penari daerah yang gerakannya terasa hidup.",
           "en": "You admire regional dancers whose movement feels alive."
-        },
-        "note": {
-          "id": "Berbeda dengan menciptakan gerak, di sini serunya ada pada menyempurnakan tarian yang sudah diwariskan.",
-          "en": "Unlike creating moves, the fun here is perfecting a dance that has been passed down."
         },
         "calm": {
           "id": "Gerak yang masih kaku akan luwes seiring waktu.",
@@ -2751,12 +2471,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Merekam latihan dan mengeditnya",
+          "id": "Merekam dan menyunting latihan",
           "en": "Filming and editing rehearsals"
         },
         "full": {
-          "id": "Merekam latihan dari berbagai sudut, lalu menyuntingnya jadi video persiapan yang seru",
-          "en": "Film rehearsals from different angles, then edit them into a fun behind-the-scenes video"
+          "id": "Merekam latihan dan menyuntingnya menjadi video pendek",
+          "en": "Film rehearsals and edit them into a short video"
         },
         "mean": {
           "id": "Kamu senang menangkap proses di balik layar lewat kamera.",
@@ -2765,10 +2485,6 @@
         "ex": {
           "id": "Kamu suka membuat video kegiatan bersama teman.",
           "en": "You like making videos of things you do with friends."
-        },
-        "note": {
-          "id": "Fokusnya pada kamera: kamu mengabadikan latihan dan menyuntingnya jadi cerita persiapan.",
-          "en": "The focus is the camera: you capture rehearsals and edit them into a behind-the-scenes story."
         },
         "calm": {
           "id": "Rekaman yang kurang bagus pun bisa jadi bahan belajar.",
@@ -2830,7 +2546,7 @@
     "rumpun": "A",
     "bidang": "A2",
     "q": {
-      "id": "Sanggar seni di sekolahmu akan ikut festival budaya antarsekolah. Persiapan mana yang paling ingin kamu tekuni?",
+      "id": "Sanggar seni di sekolahmu akan mengikuti festival budaya. Persiapan mana yang paling ingin kamu kerjakan?",
       "en": "Your school arts club is entering an inter-school culture festival. Which part of the preparation would you most like to dig into?"
     },
     "img": {
@@ -2841,12 +2557,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Berlatih alat musik sampai mahir",
+          "id": "Berlatih alat musik",
           "en": "Mastering your instrument"
         },
         "full": {
-          "id": "Berlatih memainkan kendang, gamelan, atau gitar setiap hari sampai bisa tampil tanpa salah",
-          "en": "Practise drums, gamelan or guitar every day until you can perform without a slip"
+          "id": "Berlatih kendang, gamelan, atau gitar sampai siap tampil",
+          "en": "Practise drums, gamelan or guitar until you are ready to perform"
         },
         "mean": {
           "id": "Kamu senang mengasah keterampilan bermain musik sampai benar-benar mantap.",
@@ -2855,10 +2571,6 @@
         "ex": {
           "id": "Kamu tidak bosan mengulang latihan yang sama demi tampil lebih baik.",
           "en": "You never tire of repeating practice to perform better."
-        },
-        "note": {
-          "id": "Fokusnya pada ketekunan berlatih satu alat musik sampai bisa tampil tanpa salah.",
-          "en": "The focus is practising one instrument steadily until you can perform without mistakes."
         },
         "calm": {
           "id": "Kesalahan saat latihan adalah jalan menuju tampil yang mantap.",
@@ -2882,8 +2594,8 @@
           "en": "Making a new version of a folk song"
         },
         "full": {
-          "id": "Mengubah lagu daerah lama menjadi versi baru, misalnya dipadukan dengan gitar dan ketukan modern",
-          "en": "Turn an old regional song into a new version, for example mixing it with guitar and modern beats"
+          "id": "Mengubah lagu daerah dengan iringan musik yang baru",
+          "en": "Give a regional song a new musical arrangement"
         },
         "mean": {
           "id": "Kamu senang mengolah dan memadukan musik menjadi sesuatu yang segar.",
@@ -2892,10 +2604,6 @@
         "ex": {
           "id": "Kamu suka mendengar lagu lama yang dibuat ulang dengan gaya baru.",
           "en": "You like hearing old songs remade in a new style."
-        },
-        "note": {
-          "id": "Yang membedakan kartu ini: lagu lama kamu olah ulang dengan bunyi baru, bukan dimainkan apa adanya.",
-          "en": "What sets this apart: you rework an old song with new sounds rather than playing it as it is."
         },
         "calm": {
           "id": "Campuran yang terdengar aneh dulu bisa jadi ciri khas nanti.",
@@ -2919,8 +2627,8 @@
           "en": "Making background music for mood"
         },
         "full": {
-          "id": "Membuat musik latar yang membuat bagian cerita terasa tegang, sedih, atau gembira",
-          "en": "Make background music that makes parts of the story feel tense, sad or joyful"
+          "id": "Membuat musik yang cocok untuk bagian cerita yang sedih atau gembira",
+          "en": "Make music that fits the sad or happy parts of the story"
         },
         "mean": {
           "id": "Kamu senang memakai musik untuk membangun suasana dan perasaan.",
@@ -2929,10 +2637,6 @@
         "ex": {
           "id": "Saat menonton film, kamu memperhatikan bagaimana musik membuat adegan terasa hidup.",
           "en": "When watching films, you notice how music brings scenes to life."
-        },
-        "note": {
-          "id": "Berbeda dengan lagu untuk dinyanyikan, musik ini bertugas membangun suasana sebuah cerita.",
-          "en": "Unlike a song to sing, this music is there to set the mood of a story."
         },
         "calm": {
           "id": "Musik yang belum pas bisa diganti sampai rasanya tepat.",
@@ -2953,12 +2657,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Melatih tari supaya serempak",
+          "id": "Melatih kekompakan tari",
           "en": "Getting the dance in sync"
         },
         "full": {
-          "id": "Melatih kelompok tari sampai setiap gerakan, hitungan, dan posisi benar-benar serempak",
-          "en": "Rehearse the dance group until every move, count and position is perfectly in sync"
+          "id": "Melatih kelompok tari sampai gerakannya serempak",
+          "en": "Rehearse the dance group until the moves are in sync"
         },
         "mean": {
           "id": "Kamu senang melihat banyak tubuh bergerak sebagai satu kesatuan.",
@@ -2967,10 +2671,6 @@
         "ex": {
           "id": "Kamu peka saat ada teman yang gerakannya terlambat satu hitungan.",
           "en": "You notice when a friend is one count late."
-        },
-        "note": {
-          "id": "Kunci pilihan ini adalah ketelitian: kamu memperhatikan hitungan dan posisi sampai semua gerakan serempak.",
-          "en": "The key is precision: you watch counts and positions until every move is in unison."
         },
         "calm": {
           "id": "Latihan yang berulang-ulang memang bagian dari kekompakan.",
@@ -2994,8 +2694,8 @@
           "en": "Creating a dance that tells a story"
         },
         "full": {
-          "id": "Menyusun tarian yang menceritakan kisah daerahmu hanya lewat gerak tanpa kata-kata",
-          "en": "Create a dance that tells a story from your region through movement alone, with no words"
+          "id": "Menyusun tarian yang menceritakan kisah daerahmu",
+          "en": "Create a dance that tells a story from your area"
         },
         "mean": {
           "id": "Kamu senang menyampaikan cerita dan perasaan lewat gerak tubuh.",
@@ -3004,10 +2704,6 @@
         "ex": {
           "id": "Kamu sering memperagakan cerita dengan gerakan saat bercanda dengan teman.",
           "en": "You often act out stories with gestures when joking with friends."
-        },
-        "note": {
-          "id": "Pilihan ini soal menyampaikan kisah hanya lewat gerak, tanpa satu kata pun.",
-          "en": "This is about telling a story through movement alone, without a single word."
         },
         "calm": {
           "id": "Gerak yang sederhana pun bisa sangat bercerita.",
@@ -3027,12 +2723,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Tampil menari di depan penonton",
+          "id": "Tampil menari di festival",
           "en": "Dancing in front of an audience"
         },
         "full": {
-          "id": "Tampil menari di depan penonton festival dan membawa semangat tarian sampai ke barisan belakang",
-          "en": "Dance before the festival crowd and carry the dance's energy to the back row"
+          "id": "Menari di depan penonton festival",
+          "en": "Dance in front of the festival crowd"
         },
         "mean": {
           "id": "Kamu senang tampil dengan tubuhmu dan merasakan reaksi penonton.",
@@ -3041,10 +2737,6 @@
         "ex": {
           "id": "Kamu bersemangat setiap ada kesempatan menari di acara sekolah atau kampung.",
           "en": "You get excited whenever there is a chance to dance at school or local events."
-        },
-        "note": {
-          "id": "Di sini kamu yang berada di panggung; serunya ada pada membawa semangat tarian sampai ke penonton.",
-          "en": "Here you are the one on stage; the fun is carrying the dance's energy out to the audience."
         },
         "calm": {
           "id": "Gugup sebelum tampil itu wajar dan akan berkurang.",
@@ -3101,12 +2793,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Mengatur mikrofon dan speaker",
+          "id": "Mengatur mikrofon dan pengeras suara",
           "en": "Handling mics and speakers"
         },
         "full": {
-          "id": "Mengatur letak mikrofon dan pengeras suara supaya musik dan penari terdengar jernih di lapangan",
-          "en": "Set up the mics and speakers so the music sounds clear across the field"
+          "id": "Mengatur letak mikrofon supaya musik terdengar jelas",
+          "en": "Place the microphones so the music is heard clearly"
         },
         "mean": {
           "id": "Kamu senang mengurus sisi teknis suara supaya pertunjukan terdengar baik.",
@@ -3115,10 +2807,6 @@
         "ex": {
           "id": "Kamu yang biasa menyetel speaker saat acara di rumah atau sekolah.",
           "en": "You are the one who sets up speakers at home or school events."
-        },
-        "note": {
-          "id": "Berbeda dengan kartu lain, serunya ada pada peralatan: menata mikrofon dan pengeras suara supaya terdengar jernih.",
-          "en": "Unlike the other cards, the fun is in the equipment: placing mics and speakers so everything sounds clear."
         },
         "calm": {
           "id": "Suara yang sempat berdenging bisa diatasi dengan mencoba.",
@@ -3143,7 +2831,7 @@
     "rumpun": "A",
     "bidang": "A3",
     "q": {
-      "id": "OSIS akan mengadakan festival sekolah dan butuh tim desain. Kamu ingin mengerjakan yang mana?",
+      "id": "OSIS mengadakan festival sekolah dan membutuhkan tim desain. Bagian mana yang paling ingin kamu kerjakan?",
       "en": "The student council is holding a school festival and needs a design team. Which one would you like to work on?"
     },
     "img": {
@@ -3154,24 +2842,20 @@
       {
         "k": "A",
         "t": {
-          "id": "Merancang logo dan ciri acara",
+          "id": "Merancang logo festival",
           "en": "Designing the festival logo and look"
         },
         "full": {
-          "id": "Merancang logo dan warna khas festival supaya acaranya mudah diingat dan punya kepribadian",
-          "en": "Design a logo and colour scheme so the festival is memorable and has its own personality"
+          "id": "Merancang logo dan warna khas supaya festival mudah dikenali",
+          "en": "Design a logo and signature colours so the festival is easy to recognise"
         },
         "mean": {
           "id": "Kamu senang merumuskan ide besar lalu mewujudkannya menjadi tampilan yang khas.",
           "en": "You enjoy shaping a big idea into a distinctive look."
         },
         "ex": {
-          "id": "Kamu sering memperhatikan kenapa logo tertentu sangat mudah dikenali.",
+          "id": "Kamu sering memperhatikan mengapa logo tertentu sangat mudah dikenali.",
           "en": "You often notice why certain logos are so easy to recognise."
-        },
-        "note": {
-          "id": "Fokusnya pada ciri khas acara: logo dan warna yang membuat festival punya kepribadian.",
-          "en": "The focus is the event's identity: a logo and colours that give the festival a personality."
         },
         "calm": {
           "id": "Banyak logo terkenal lahir dari coretan sederhana.",
@@ -3191,12 +2875,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Menyiapkan file siap cetak",
+          "id": "Menyiapkan gambar untuk dicetak",
           "en": "Preparing print-ready banners"
         },
         "full": {
-          "id": "Menyiapkan file spanduk, stiker, dan kaus dengan ukuran dan warna yang pas supaya hasil cetaknya rapi",
-          "en": "Prepare banner, sticker and T-shirt files at the right size and colour so the prints come out neat"
+          "id": "Mengatur ukuran dan warna spanduk supaya hasil cetaknya rapi",
+          "en": "Set the banner's size and colours so it prints neatly"
         },
         "mean": {
           "id": "Kamu senang mengerjakan desain dengan teliti sampai siap dipakai di dunia nyata.",
@@ -3205,10 +2889,6 @@
         "ex": {
           "id": "Kamu kesal kalau hasil cetak warnanya beda atau tulisannya terpotong.",
           "en": "It bugs you when print colours come out wrong or text gets cut off."
-        },
-        "note": {
-          "id": "Berbeda dengan merancang logo, pilihan ini soal ketelitian ukuran dan warna supaya hasil cetak rapi.",
-          "en": "Unlike designing the logo, this is about getting sizes and colours exact so the prints come out neat."
         },
         "calm": {
           "id": "Salah ukuran sekali akan membuatmu makin teliti.",
@@ -3232,8 +2912,8 @@
           "en": "Arranging the hall for the festival"
         },
         "full": {
-          "id": "Menata letak panggung, kursi, stan, dan lampu di aula supaya pengunjung nyaman bergerak",
-          "en": "Lay out the stage, chairs, stalls and lights in the hall so visitors move around comfortably"
+          "id": "Mengatur letak panggung, kursi, dan lampu supaya pengunjung nyaman",
+          "en": "Arrange the stage, chairs and lights so visitors are comfortable"
         },
         "mean": {
           "id": "Kamu senang mengatur ruang supaya terasa enak dan berfungsi baik bagi orang di dalamnya.",
@@ -3242,10 +2922,6 @@
         "ex": {
           "id": "Kamu suka membayangkan bagaimana kamar atau kelas bisa ditata lebih baik.",
           "en": "You like imagining how a room or classroom could be arranged better."
-        },
-        "note": {
-          "id": "Kunci pilihan ini adalah ruang: panggung, kursi, dan lampu diatur supaya orang nyaman bergerak.",
-          "en": "The key is space: stage, seats and lights arranged so people move around comfortably."
         },
         "calm": {
           "id": "Tata letak bisa terus dicoba sampai terasa pas.",
@@ -3265,12 +2941,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Merancang suvenir yang berguna",
+          "id": "Merancang suvenir yang bisa dipakai",
           "en": "Designing a useful souvenir"
         },
         "full": {
-          "id": "Merancang suvenir yang benar-benar terpakai, misalnya penyangga HP lipat atau tempat pensil unik",
-          "en": "Design a souvenir people actually use, such as a folding phone stand or a clever pencil holder"
+          "id": "Merancang suvenir yang berguna, misalnya penyangga HP",
+          "en": "Design a useful souvenir, such as a phone stand"
         },
         "mean": {
           "id": "Kamu senang memikirkan bentuk benda supaya berguna sekaligus menarik.",
@@ -3279,10 +2955,6 @@
         "ex": {
           "id": "Kamu sering membayangkan cara membuat barang sehari-hari lebih praktis.",
           "en": "You often picture how to make everyday things handier."
-        },
-        "note": {
-          "id": "Yang membedakan kartu ini: yang kamu rancang adalah benda yang dipegang dan dipakai, bukan gambar.",
-          "en": "What sets this apart: you design an object people hold and use, not an image."
         },
         "calm": {
           "id": "Contoh yang gagal berdiri adalah bahan untuk perbaikan.",
@@ -3306,8 +2978,8 @@
           "en": "Making direction signs"
         },
         "full": {
-          "id": "Membuat rangkaian gambar dan tanda petunjuk supaya pengunjung langsung paham harus ke mana",
-          "en": "Create a set of pictures and signs so visitors instantly know where to go"
+          "id": "Merancang tanda bergambar supaya pengunjung tahu arah",
+          "en": "Design picture signs so visitors know where to go"
         },
         "mean": {
           "id": "Kamu senang menyampaikan pesan dengan gambar yang bisa dipahami tanpa banyak kata.",
@@ -3316,10 +2988,6 @@
         "ex": {
           "id": "Kamu memperhatikan simbol-simbol di bandara, stasiun, atau jalan raya.",
           "en": "You notice the symbols in airports, stations or on roads."
-        },
-        "note": {
-          "id": "Pilihan ini soal membuat orang paham tanpa bertanya; tanda dibuat dari sudut pandang pengunjung.",
-          "en": "This is about helping people understand without asking; the signs are made from the visitor's point of view."
         },
         "calm": {
           "id": "Tanda yang jelas memang perlu dicoba dan diperbaiki beberapa kali.",
@@ -3339,12 +3007,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Membuat unggahan yang seragam",
+          "id": "Membuat gambar promosi yang seragam",
           "en": "Making posts in one style"
         },
         "full": {
-          "id": "Membuat banyak unggahan media sosial festival setiap hari dengan gaya yang tetap seragam",
-          "en": "Make many festival social media posts every day while keeping the same style"
+          "id": "Membuat gambar promosi setiap hari dengan gaya yang sama",
+          "en": "Make daily promotional images in the same style"
         },
         "mean": {
           "id": "Kamu senang mengerjakan banyak desain dengan cepat, rapi, dan konsisten.",
@@ -3353,10 +3021,6 @@
         "ex": {
           "id": "Kamu suka mengatur feed media sosial supaya tampak rapi dan senada.",
           "en": "You like keeping a social media feed tidy and matching."
-        },
-        "note": {
-          "id": "Fokusnya pada keajekan: membuat banyak unggahan setiap hari dengan gaya yang tetap sama.",
-          "en": "The focus is consistency: making many posts every day in the same style."
         },
         "calm": {
           "id": "Kecepatan dan kerapian akan tumbuh bersama latihan.",
@@ -3378,12 +3042,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Melukis latar panggung bebas",
+          "id": "Melukis latar panggung",
           "en": "Painting a free stage backdrop"
         },
         "full": {
-          "id": "Melukis latar panggung besar sesuai imajinasimu tanpa perlu mengikuti aturan merek acara",
-          "en": "Paint a big stage backdrop from your imagination without following the festival's style rules"
+          "id": "Melukis latar panggung besar dari imajinasimu sendiri",
+          "en": "Paint a big stage backdrop from your own imagination"
         },
         "mean": {
           "id": "Kamu senang berkarya dengan bebas dari gagasanmu sendiri.",
@@ -3392,10 +3056,6 @@
         "ex": {
           "id": "Kamu lebih suka tema bebas daripada mengikuti contoh.",
           "en": "You prefer free themes to following examples."
-        },
-        "note": {
-          "id": "Satu-satunya kartu yang bebas dari aturan tampilan acara: kamu melukis sesuai imajinasimu sendiri.",
-          "en": "The only card free of the event's look rules: you paint from your own imagination."
         },
         "calm": {
           "id": "Kebebasan berkarya adalah kekuatan tersendiri.",
@@ -3415,12 +3075,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Memastikan panggung kuat",
-          "en": "Making sure the stage is safe"
+          "id": "Mempelajari panggung yang kuat",
+          "en": "Learning what makes a stage strong"
         },
         "full": {
-          "id": "Menghitung ukuran dan memastikan panggung kayu cukup kuat untuk banyak penampil",
-          "en": "Work out the measurements and make sure the wooden stage is strong enough for many performers"
+          "id": "Bersama tukang, menghitung ukuran panggung supaya cukup kuat",
+          "en": "With a builder, working out stage sizes so it is strong enough"
         },
         "mean": {
           "id": "Kamu senang memastikan bangunan atau susunan benda kuat dan aman.",
@@ -3429,10 +3089,6 @@
         "ex": {
           "id": "Kamu suka memperhatikan bagaimana tenda atau panggung acara dipasang.",
           "en": "You like watching how event tents or stages go up."
-        },
-        "note": {
-          "id": "Di sini serunya ada pada ukuran dan kekuatan, memastikan panggung aman untuk banyak orang.",
-          "en": "Here the fun is in measurements and strength, making sure the stage is safe for many people."
         },
         "calm": {
           "id": "Mengecek ulang ukuran adalah kebiasaan yang baik.",
@@ -3458,7 +3114,7 @@
     "rumpun": "A",
     "bidang": "A3",
     "q": {
-      "id": "Warung makan keluarga tetanggamu ingin tampil lebih menarik dan kamu diminta membantu. Apa yang ingin kamu benahi lebih dulu?",
+      "id": "Warung makan tetanggamu ingin tampil lebih menarik dan meminta bantuanmu. Bagian mana yang paling ingin kamu benahi?",
       "en": "Your neighbour's family food stall wants a fresher look and asks for your help. What would you like to improve first?"
     },
     "img": {
@@ -3473,8 +3129,8 @@
           "en": "Designing the sign and logo"
         },
         "full": {
-          "id": "Merancang papan nama dan logo baru yang membuat warung mudah diingat orang yang lewat",
-          "en": "Design a new sign and logo that make the stall stick in passers-by's minds"
+          "id": "Merancang papan nama dan logo supaya warung mudah diingat",
+          "en": "Design a sign and logo so the stall is easy to remember"
         },
         "mean": {
           "id": "Kamu senang membangun kesan sebuah tempat lewat gambar dan huruf.",
@@ -3483,10 +3139,6 @@
         "ex": {
           "id": "Kamu sering memperhatikan papan nama toko yang menarik di jalan.",
           "en": "You often notice eye-catching shop signs on the street."
-        },
-        "note": {
-          "id": "Fokusnya pada kesan pertama: logo dan papan nama yang membuat warung mudah diingat orang lewat.",
-          "en": "The focus is first impressions: a logo and sign that make the place easy to remember for passers-by."
         },
         "calm": {
           "id": "Rancangan pertama bisa diperbaiki berkali-kali.",
@@ -3510,8 +3162,8 @@
           "en": "Laying out a neat menu"
         },
         "full": {
-          "id": "Menyusun daftar menu dan harga yang rapi, jelas dibaca, lalu mencetaknya dengan ukuran yang pas",
-          "en": "Lay out a neat, readable menu with prices, then print it at the right size"
+          "id": "Menata daftar menu dan harga supaya mudah dibaca, lalu mencetaknya",
+          "en": "Lay out a menu and price list that is easy to read, then print it"
         },
         "mean": {
           "id": "Kamu senang membuat tampilan yang rapi dan siap dipakai sehari-hari.",
@@ -3520,10 +3172,6 @@
         "ex": {
           "id": "Kamu suka merapikan tulisan dan tabel di tugas sekolah supaya enak dibaca.",
           "en": "You like tidying text and tables in schoolwork so they read well."
-        },
-        "note": {
-          "id": "Berbeda dengan logo, pilihan ini soal kerapian informasi: menu dan harga yang jelas dibaca dan pas dicetak.",
-          "en": "Unlike the logo, this is about tidy information: a menu and prices that read clearly and print right."
         },
         "calm": {
           "id": "Ukuran huruf yang kekecilan bisa diperbaiki di cetakan berikutnya.",
@@ -3547,8 +3195,8 @@
           "en": "Arranging tables and shelves"
         },
         "full": {
-          "id": "Mengatur letak meja, rak, dan jalur antre supaya warung terasa lega walau tempatnya sempit",
-          "en": "Arrange tables, shelves and the queue path so the small stall feels roomy"
+          "id": "Mengatur meja dan jalan antre supaya warung kecil terasa lega",
+          "en": "Arrange the tables and queue path so the small stall feels roomy"
         },
         "mean": {
           "id": "Kamu senang membuat ruang kecil terasa lapang dan nyaman.",
@@ -3557,10 +3205,6 @@
         "ex": {
           "id": "Kamu sering berpikir cara membuat kamarmu terasa lebih luas.",
           "en": "You often think about how to make your room feel bigger."
-        },
-        "note": {
-          "id": "Kunci pilihan ini adalah alur gerak orang di tempat sempit supaya warung terasa lega.",
-          "en": "The key is how people move through a tight space so the place feels roomy."
         },
         "calm": {
           "id": "Menggeser barang berkali-kali itu wajar saat menata ruang.",
@@ -3584,20 +3228,16 @@
           "en": "Choosing wall colours and lights"
         },
         "full": {
-          "id": "Memilih warna dinding, lantai, dan lampu supaya suasana warung terasa hangat dan bersih",
-          "en": "Choose wall, floor and light colours so the stall feels warm and clean"
+          "id": "Memilih warna dinding dan lampu supaya warung terasa hangat",
+          "en": "Choose wall colours and lights so the stall feels warm"
         },
         "mean": {
           "id": "Kamu peka pada suasana yang tercipta dari warna, bahan, dan cahaya di sebuah ruangan.",
           "en": "You are sensitive to the mood that colour, material and light create in a room."
         },
         "ex": {
-          "id": "Kamu memperhatikan kenapa sebuah kafe atau rumah terasa nyaman.",
+          "id": "Kamu memperhatikan mengapa sebuah kafe atau rumah terasa nyaman.",
           "en": "You notice why a café or home feels cosy."
-        },
-        "note": {
-          "id": "Yang membedakan kartu ini: kamu mengatur suasana lewat warna dan cahaya, bukan lewat letak barang.",
-          "en": "What sets this apart: you shape the mood through colour and light, not by moving furniture."
         },
         "calm": {
           "id": "Warna yang kurang cocok bisa dicat ulang.",
@@ -3618,12 +3258,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Merancang rak sendok praktis",
+          "id": "Merancang tempat sendok",
           "en": "Designing a handy cutlery rack"
         },
         "full": {
-          "id": "Merancang tempat sendok dan sambal yang hemat tempat, kokoh, dan mudah dibersihkan",
-          "en": "Design a cutlery and chilli-sauce holder that saves space, stands firm and is easy to clean"
+          "id": "Merancang tempat sendok yang hemat ruang dan mudah dibersihkan",
+          "en": "Design a cutlery holder that saves space and is easy to clean"
         },
         "mean": {
           "id": "Kamu senang membuat benda sehari-hari lebih enak dipakai.",
@@ -3632,10 +3272,6 @@
         "ex": {
           "id": "Kamu kesal pada benda yang gampang jatuh atau susah dibersihkan.",
           "en": "Objects that tip over or are hard to clean bug you."
-        },
-        "note": {
-          "id": "Pilihan ini soal benda kecil yang dipakai tiap hari: hemat tempat, kokoh, dan mudah dibersihkan.",
-          "en": "This is about a small everyday object: space-saving, sturdy and easy to clean."
         },
         "calm": {
           "id": "Contoh yang kurang kokoh memberi petunjuk perbaikan.",
@@ -3655,12 +3291,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Membuat bungkus anti tumpah",
+          "id": "Merancang bungkus yang tidak tumpah",
           "en": "Making spill-proof packaging"
         },
         "full": {
-          "id": "Membuat contoh bungkus makanan bawa pulang yang tidak mudah tumpah dan tetap menarik dilihat",
-          "en": "Make a sample takeaway pack that does not spill and still looks appealing"
+          "id": "Membuat contoh bungkus makanan yang tidak mudah tumpah",
+          "en": "Make a sample food pack that does not spill easily"
         },
         "mean": {
           "id": "Kamu senang memadukan bentuk, kegunaan, dan tampilan sebuah benda.",
@@ -3669,10 +3305,6 @@
         "ex": {
           "id": "Kamu memperhatikan bungkus makanan mana yang paling praktis dibawa.",
           "en": "You notice which food packs are easiest to carry."
-        },
-        "note": {
-          "id": "Berbeda dengan rak sendok, benda ini dibawa pulang pembeli, jadi harus kuat sekaligus menarik.",
-          "en": "Unlike the spoon rack, this goes home with customers, so it must be sturdy and appealing."
         },
         "calm": {
           "id": "Kemasan yang bocor saat dicoba adalah bagian dari merancang.",
@@ -3698,8 +3330,8 @@
           "en": "Making a stall promo video"
         },
         "full": {
-          "id": "Membuat video pendek yang memperlihatkan masakan warung dan cerita pemiliknya",
-          "en": "Make a short video showing the stall's food and the owner's story"
+          "id": "Membuat video pendek tentang masakan warung dan pemiliknya",
+          "en": "Make a short video about the stall's food and its owner"
         },
         "mean": {
           "id": "Kamu senang bercerita lewat gambar bergerak.",
@@ -3708,10 +3340,6 @@
         "ex": {
           "id": "Kamu suka menonton dan membuat video kuliner pendek.",
           "en": "You like watching and making short food videos."
-        },
-        "note": {
-          "id": "Fokusnya pada cerita: masakan dan kisah pemilik warung disampaikan lewat video pendek.",
-          "en": "The focus is story: the food and the owners' tale told through a short video."
         },
         "calm": {
           "id": "Video sederhana pun bisa menarik banyak orang.",
@@ -3731,24 +3359,20 @@
       {
         "k": "H",
         "t": {
-          "id": "Membuat pembeli ingin kembali",
+          "id": "Membuat pembeli datang lagi",
           "en": "Getting customers to come back"
         },
         "full": {
-          "id": "Memikirkan cara supaya pembeli datang lagi, misalnya kartu langganan atau paket hemat",
-          "en": "Think of ways to bring customers back, such as a loyalty card or value meals"
+          "id": "Merancang kartu langganan atau paket hemat untuk pembeli",
+          "en": "Design a loyalty card or value meal for customers"
         },
         "mean": {
           "id": "Kamu senang memikirkan kebutuhan pembeli dan cara menjalankan usaha.",
           "en": "You enjoy thinking about customers' needs and how to run a business."
         },
         "ex": {
-          "id": "Kamu memperhatikan kenapa warung tertentu selalu ramai.",
+          "id": "Kamu memperhatikan mengapa warung tertentu selalu ramai.",
           "en": "You notice why some stalls are always busy."
-        },
-        "note": {
-          "id": "Satu-satunya kartu yang memikirkan pembeli, bukan tampilan: bagaimana caranya mereka mau datang lagi.",
-          "en": "The only card about customers rather than looks: how to make them want to come back."
         },
         "calm": {
           "id": "Ide yang belum berhasil bisa dicoba dengan cara lain.",
@@ -3774,7 +3398,7 @@
     "rumpun": "A",
     "bidang": "A4",
     "q": {
-      "id": "Kelasmu mendapat tugas membuat video pendek tentang sekolah untuk lomba. Kamu ingin mengerjakan apa untuk video itu?",
+      "id": "Kelasmu membuat video pendek tentang sekolah untuk lomba. Bagian mana yang paling ingin kamu kerjakan?",
       "en": "Your class must make a short video about your school for a competition. What would you like to do for the video?"
     },
     "img": {
@@ -3785,12 +3409,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Menghidupkan tokoh gambaranmu",
-          "en": "Drawing characters and animating them"
+          "id": "Membuat tokoh gambar bergerak",
+          "en": "Making a drawn character move"
         },
         "full": {
-          "id": "Menggambar tokoh maskot sekolah lalu membuatnya bergerak gambar demi gambar",
-          "en": "Draw a school mascot and make it move drawing by drawing"
+          "id": "Menggambar tokoh, lalu membuatnya bergerak dalam animasi",
+          "en": "Drawing a character, then making it move in an animation"
         },
         "mean": {
           "id": "Kamu senang menghidupkan gambar buatanmu menjadi tokoh yang bergerak.",
@@ -3799,10 +3423,6 @@
         "ex": {
           "id": "Kamu suka menonton kartun sambil memperhatikan cara tokohnya bergerak.",
           "en": "You like watching cartoons and noticing how characters move."
-        },
-        "note": {
-          "id": "Fokusnya pada menghidupkan gambar buatanmu sendiri, satu gerakan demi satu gerakan.",
-          "en": "The focus is bringing your own drawings to life, one movement at a time."
         },
         "calm": {
           "id": "Gerakan yang patah-patah adalah awal setiap animasi.",
@@ -3826,8 +3446,8 @@
           "en": "Directing friends' acting"
         },
         "full": {
-          "id": "Mengarahkan teman berakting dan menentukan dari mana kamera mengambil setiap adegan",
-          "en": "Direct your friends' acting and decide where the camera shoots each scene from"
+          "id": "Mengarahkan pemain dan menentukan letak kamera untuk setiap adegan",
+          "en": "Direct the actors and decide where the camera goes for each scene"
         },
         "mean": {
           "id": "Kamu senang membayangkan sebuah adegan lalu mewujudkannya bersama orang lain.",
@@ -3836,10 +3456,6 @@
         "ex": {
           "id": "Saat menonton film, kamu memperhatikan cara kamera bergerak dan memotong adegan.",
           "en": "When watching films, you notice how the camera moves and cuts."
-        },
-        "note": {
-          "id": "Berbeda dengan kartu lain, kamu memimpin di lokasi: mengatur akting teman dan arah kamera.",
-          "en": "Unlike the other cards, you lead on set: guiding friends' acting and where the camera points."
         },
         "calm": {
           "id": "Adegan yang harus diulang adalah hal biasa saat syuting.",
@@ -3861,12 +3477,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Merekam kisah nyata di sekolah",
+          "id": "Merekam kisah warga sekolah",
           "en": "Filming real stories at school"
         },
         "full": {
-          "id": "Merekam kisah nyata penjaga sekolah atau ibu kantin menjadi video yang menyentuh",
-          "en": "Film the true story of the school caretaker or the canteen owner as a moving video"
+          "id": "Membuat video tentang keseharian penjaga sekolah atau ibu kantin",
+          "en": "Make a video about a day in the life of the school caretaker or canteen owner"
         },
         "mean": {
           "id": "Kamu senang menangkap kehidupan nyata lewat kamera dan menyajikannya sebagai cerita.",
@@ -3875,10 +3491,6 @@
         "ex": {
           "id": "Kamu suka menonton video tentang kehidupan orang biasa yang inspiratif.",
           "en": "You like watching videos about the inspiring lives of ordinary people."
-        },
-        "note": {
-          "id": "Kunci pilihan ini adalah kehidupan nyata: tidak ada akting, hanya cerita orang sungguhan di sekolah.",
-          "en": "The key is real life: no acting, just the true stories of real people at school."
         },
         "calm": {
           "id": "Gambar yang sedikit goyang tetap bisa menyimpan cerita yang kuat.",
@@ -3899,12 +3511,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Mengurus suara saat rekaman",
+          "id": "Mengatur suara rekaman",
           "en": "Handling sound during recording"
         },
         "full": {
-          "id": "Mengatur mikrofon dan memeriksa rekaman suara supaya ucapan pemain terdengar jernih",
-          "en": "Set up the microphone and check the recording so everyone's voice comes through clearly"
+          "id": "Mengatur mikrofon supaya suara pemain terdengar jelas",
+          "en": "Set up the microphone so the actors' voices are clear"
         },
         "mean": {
           "id": "Kamu senang mengurus sisi teknis rekaman supaya hasilnya enak didengar.",
@@ -3913,10 +3525,6 @@
         "ex": {
           "id": "Kamu langsung sadar kalau suara di sebuah video berisik atau terlalu kecil.",
           "en": "You notice at once when a video's sound is noisy or too quiet."
-        },
-        "note": {
-          "id": "Yang membedakan kartu ini: perhatianmu ada pada suara, bukan gambar, supaya setiap ucapan jernih.",
-          "en": "What sets this apart: your attention is on sound, not picture, so every word is clear."
         },
         "calm": {
           "id": "Suara yang kurang jelas bisa direkam ulang.",
@@ -3940,8 +3548,8 @@
           "en": "Writing a catchy line"
         },
         "full": {
-          "id": "Menulis kalimat ajakan singkat di akhir video yang membuat orang ingin bersekolah di sana",
-          "en": "Write a short closing line for the video that makes people want to join the school"
+          "id": "Menulis kalimat penutup yang membuat orang tertarik pada sekolahmu",
+          "en": "Write a closing line that makes people interested in your school"
         },
         "mean": {
           "id": "Kamu senang memikirkan pesan singkat yang membuat orang tergerak.",
@@ -3950,10 +3558,6 @@
         "ex": {
           "id": "Kamu sering mengingat dan menirukan kalimat iklan yang lucu.",
           "en": "You often remember and repeat funny ad lines."
-        },
-        "note": {
-          "id": "Pilihan ini soal satu kalimat yang membujuk; kata-katanya harus membuat orang ingin datang.",
-          "en": "This is about one persuasive line; the words must make people want to come."
         },
         "calm": {
           "id": "Kalimat yang terdengar biasa bisa diasah sampai berkesan.",
@@ -3973,12 +3577,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Menambahkan efek ajaib di video",
+          "id": "Menambahkan efek gambar",
           "en": "Adding magic effects to the video"
         },
         "full": {
-          "id": "Menambahkan efek ajaib di video, misalnya teman bisa terbang atau tiba-tiba menghilang",
-          "en": "Add magic effects to the video, such as a friend flying or suddenly vanishing"
+          "id": "Membuat efek seolah-olah temanmu bisa terbang atau menghilang",
+          "en": "Create effects that make a friend seem to fly or vanish"
         },
         "mean": {
           "id": "Kamu senang membuat hal mustahil terlihat nyata di layar.",
@@ -3987,10 +3591,6 @@
         "ex": {
           "id": "Kamu penasaran bagaimana adegan ajaib di film dibuat.",
           "en": "You wonder how magical film scenes are made."
-        },
-        "note": {
-          "id": "Fokusnya pada keajaiban di layar: membuat hal mustahil, seperti terbang, terlihat nyata.",
-          "en": "The focus is screen magic: making the impossible, like flying, look real."
         },
         "calm": {
           "id": "Efek yang masih kasar adalah langkah awal yang seru.",
@@ -4014,8 +3614,8 @@
           "en": "Making an eye-catching thumbnail"
         },
         "full": {
-          "id": "Membuat gambar sampul video dengan judul dan warna yang membuat orang ingin menonton",
-          "en": "Make a video thumbnail with a title and colours that make people want to watch"
+          "id": "Merancang gambar sampul dan judul yang membuat orang ingin menonton",
+          "en": "Design a cover image and title that make people want to watch"
         },
         "mean": {
           "id": "Kamu senang membuat satu gambar diam yang menyampaikan pesan dengan cepat.",
@@ -4024,10 +3624,6 @@
         "ex": {
           "id": "Kamu memperhatikan sampul video mana yang membuatmu ingin mengeklik.",
           "en": "You notice which thumbnails make you want to click."
-        },
-        "note": {
-          "id": "Berbeda dengan kartu video, ini satu gambar diam yang harus membuat orang ingin menekan tombol putar.",
-          "en": "Unlike the video cards, this is one still image that must make people want to press play."
         },
         "calm": {
           "id": "Sampul bisa diganti kapan saja sampai terasa pas.",
@@ -4051,8 +3647,8 @@
           "en": "Writing the report script"
         },
         "full": {
-          "id": "Mengumpulkan fakta tentang sekolah dan menulis naskah liputan yang dibacakan di video",
-          "en": "Gather facts about the school and write the report script read out in the video"
+          "id": "Mengumpulkan fakta tentang sekolah dan menulis naskah videonya",
+          "en": "Gather facts about the school and write the video script"
         },
         "mean": {
           "id": "Kamu senang mencari informasi lalu menuliskannya dengan jelas untuk orang lain.",
@@ -4061,10 +3657,6 @@
         "ex": {
           "id": "Kamu suka membaca berita dan menceritakannya kembali.",
           "en": "You like reading the news and retelling it."
-        },
-        "note": {
-          "id": "Di sini serunya ada pada mengumpulkan fakta dan menuliskannya jadi naskah yang dibacakan.",
-          "en": "Here the fun is gathering facts and writing them into a script to be read aloud."
         },
         "calm": {
           "id": "Naskah yang dicoret-coret adalah tanda kamu sedang menyempurnakannya.",
@@ -4089,8 +3681,8 @@
     "rumpun": "A",
     "bidang": "A4",
     "q": {
-      "id": "Sekolahmu menyiarkan lomba classmeeting secara langsung di internet dan butuh tim media. Saat siaran berlangsung, kamu ingin sibuk apa?",
-      "en": "Your school is streaming the inter-class games live online and needs a media team. What would you like to be busy with during the stream?"
+      "id": "Sekolahmu menyiarkan lomba antarkelas secara langsung dan membutuhkan tim media. Tugas mana yang paling ingin kamu ambil?",
+      "en": "Your school streams its inter-class games live and needs a media team. Which job would you most like?"
     },
     "img": {
       "scene": "Pinggir lapangan sekolah dengan meja berisi HP, laptop, mikrofon, dan kabel; siswa menyiarkan pertandingan futsal antarkelas.",
@@ -4100,12 +3692,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Memindah kamera saat siaran",
+          "id": "Mengatur pergantian kamera",
           "en": "Switching cameras live"
         },
         "full": {
-          "id": "Memindah-mindah tampilan dua kamera saat siaran langsung supaya momen penting tidak terlewat",
-          "en": "Switch between two cameras during the live stream so no key moment is missed"
+          "id": "Mengganti tampilan dua kamera supaya momen penting terlihat",
+          "en": "Switch between two cameras so key moments are seen"
         },
         "mean": {
           "id": "Kamu senang bekerja cepat dengan alat siaran saat semuanya berlangsung langsung.",
@@ -4114,10 +3706,6 @@
         "ex": {
           "id": "Kamu tenang dan sigap saat harus mengurus banyak hal sekaligus.",
           "en": "You stay calm and quick when juggling many things at once."
-        },
-        "note": {
-          "id": "Fokusnya pada keputusan cepat saat siaran langsung: kamera mana yang tayang di detik itu.",
-          "en": "The focus is split-second choices during a live stream: which camera goes on air right now."
         },
         "calm": {
           "id": "Siaran yang tersendat adalah pengalaman biasa bagi tim baru.",
@@ -4137,12 +3725,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Membuat siaran obrolan suara",
-          "en": "Making a talk audio show"
+          "id": "Menyiapkan siaran percakapan audio",
+          "en": "Preparing an audio talk show"
         },
         "full": {
-          "id": "Merekam dan mengatur siaran obrolan suara tentang pertandingan untuk didengar lewat HP",
-          "en": "Record and produce an audio talk show about the games for people to hear on their phones"
+          "id": "Merekam percakapan tentang pertandingan untuk didengarkan seperti radio",
+          "en": "Recording talk about the matches to be heard like radio"
         },
         "mean": {
           "id": "Kamu senang mengurus acara suara dari rekaman sampai siap didengar.",
@@ -4151,10 +3739,6 @@
         "ex": {
           "id": "Kamu suka mendengarkan siaran obrolan atau radio sambil beraktivitas.",
           "en": "You like listening to talk shows or radio while doing other things."
-        },
-        "note": {
-          "id": "Berbeda dengan siaran video, pilihan ini hanya mengandalkan suara dan obrolan untuk didengar.",
-          "en": "Unlike the video stream, this relies only on voices and conversation for listeners."
         },
         "calm": {
           "id": "Rekaman pertama yang canggung adalah awal yang wajar.",
@@ -4174,12 +3758,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Membuat iklan sponsor saat jeda",
+          "id": "Membuat iklan untuk jeda siaran",
           "en": "Making sponsor ads for the breaks"
         },
         "full": {
-          "id": "Membuat iklan singkat untuk jajanan sponsor yang diputar di jeda pertandingan",
-          "en": "Make a short ad for the sponsor's snack to play between matches"
+          "id": "Membuat iklan pendek untuk jajanan yang mendukung acara",
+          "en": "Make a short ad for the snack that supports the event"
         },
         "mean": {
           "id": "Kamu senang memikirkan cara kreatif membuat orang tertarik pada sebuah produk.",
@@ -4188,10 +3772,6 @@
         "ex": {
           "id": "Kamu suka menebak ide di balik iklan yang kamu tonton.",
           "en": "You like guessing the idea behind ads you watch."
-        },
-        "note": {
-          "id": "Kunci pilihan ini adalah ide singkat yang menjual: iklan pendek untuk jajanan sponsor.",
-          "en": "The key is a short idea that sells: a quick ad for the sponsor's snacks."
         },
         "calm": {
           "id": "Ide yang belum lucu bisa diasah bersama tim.",
@@ -4212,24 +3792,20 @@
       {
         "k": "D",
         "t": {
-          "id": "Mengajak penonton ramai di medsos",
+          "id": "Membuat tantangan untuk penonton",
           "en": "Getting viewers active online"
         },
         "full": {
-          "id": "Memikirkan tantangan atau tagar seru supaya penonton ikut ramai mendukung kelasnya di media sosial",
-          "en": "Think up a fun challenge or hashtag so viewers cheer for their class on social media"
+          "id": "Merancang tantangan seru supaya penonton ikut mendukung kelasnya",
+          "en": "Design a fun challenge so viewers cheer for their class"
         },
         "mean": {
           "id": "Kamu senang merancang ajakan yang membuat banyak orang ikut terlibat.",
           "en": "You enjoy designing calls that get lots of people involved."
         },
         "ex": {
-          "id": "Kamu tahu tren apa yang sedang ramai dan kenapa orang ikut.",
+          "id": "Kamu tahu tren apa yang sedang ramai dan mengapa orang ikut.",
           "en": "You know which trends are hot and why people join in."
-        },
-        "note": {
-          "id": "Yang membedakan kartu ini: kamu menggerakkan penonton untuk ikut serta, bukan hanya menonton.",
-          "en": "What sets this apart: you get viewers to take part, not just watch."
         },
         "calm": {
           "id": "Ajakan yang sepi peminat tetap memberi pelajaran.",
@@ -4253,8 +3829,8 @@
           "en": "Editing the best highlights"
         },
         "full": {
-          "id": "Memilih momen terbaik pertandingan lalu menyuntingnya jadi video ringkas dengan alur yang seru",
-          "en": "Pick the best moments of the games and edit them into a short, exciting highlights video"
+          "id": "Memilih momen terbaik dan menyuntingnya menjadi video ringkas",
+          "en": "Pick the best moments and edit them into a short video"
         },
         "mean": {
           "id": "Kamu senang menyusun potongan gambar menjadi cerita yang menegangkan.",
@@ -4263,10 +3839,6 @@
         "ex": {
           "id": "Kamu suka memperhatikan cara video cuplikan pertandingan dibuat.",
           "en": "You like noticing how match highlight videos are made."
-        },
-        "note": {
-          "id": "Pilihan ini terjadi setelah pertandingan: memilih momen terbaik dan merangkainya jadi alur seru.",
-          "en": "This happens after the match: choosing the best moments and stringing them into an exciting cut."
         },
         "calm": {
           "id": "Menyunting memang butuh mencoba berkali-kali.",
@@ -4287,12 +3859,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Membuat papan skor bergerak",
+          "id": "Membuat animasi pembuka",
           "en": "Making an animated intro and scoreboard"
         },
         "full": {
-          "id": "Membuat animasi pembuka siaran dan papan skor yang bergerak dengan gambar buatanmu",
-          "en": "Make an animated opening and moving scoreboard from your own drawings"
+          "id": "Membuat gambar bergerak untuk pembuka siaran dan papan skor",
+          "en": "Make moving pictures for the opening and the scoreboard"
         },
         "mean": {
           "id": "Kamu senang membuat gambar dan tulisan bergerak dengan gaya sendiri.",
@@ -4301,10 +3873,6 @@
         "ex": {
           "id": "Kamu memperhatikan animasi pembuka di acara TV atau video favoritmu.",
           "en": "You notice the opening animations of your favourite shows."
-        },
-        "note": {
-          "id": "Fokusnya pada gambar bergerak buatanmu sendiri yang jadi wajah tampilan siaran.",
-          "en": "The focus is your own moving graphics, which become the face of the broadcast."
         },
         "calm": {
           "id": "Gerakan yang belum mulus bisa diperhalus sedikit demi sedikit.",
@@ -4324,12 +3892,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Merekam kisah di balik layar",
+          "id": "Merekam cerita para pemain",
           "en": "Filming the story behind the scenes"
         },
         "full": {
-          "id": "Merekam kisah di balik layar para pemain dan suporter menjadi film pendek tentang kerja sama",
-          "en": "Film the behind-the-scenes story of players and fans as a short film about teamwork"
+          "id": "Membuat film pendek tentang persiapan pemain dan pendukungnya",
+          "en": "Make a short film about how players and supporters prepare"
         },
         "mean": {
           "id": "Kamu senang menemukan cerita manusia di balik sebuah peristiwa.",
@@ -4338,10 +3906,6 @@
         "ex": {
           "id": "Kamu lebih tertarik pada cerita pemain daripada skor akhirnya.",
           "en": "You care more about the players' stories than the final score."
-        },
-        "note": {
-          "id": "Berbeda dengan sorotan pertandingan, di sini serunya ada pada cerita manusia di balik layar.",
-          "en": "Unlike match highlights, the fun here is the human story behind the scenes."
         },
         "calm": {
           "id": "Cerita sederhana yang jujur sering paling menyentuh.",
@@ -4362,24 +3926,20 @@
       {
         "k": "H",
         "t": {
-          "id": "Menjaga internet siaran",
-          "en": "Keeping the stream's internet steady"
+          "id": "Menjaga siaran tetap lancar",
+          "en": "Keeping the stream running"
         },
         "full": {
-          "id": "Mengatur jaringan internet dan aplikasi siaran supaya tayangan tidak putus di tengah jalan",
-          "en": "Set up the internet connection and streaming app so the broadcast never drops"
+          "id": "Memastikan sambungan internet tetap stabil selama siaran",
+          "en": "Making sure the connection stays stable during the stream"
         },
         "mean": {
           "id": "Kamu senang memecahkan masalah teknis di balik layar komputer.",
           "en": "You enjoy solving technical problems behind the screen."
         },
         "ex": {
-          "id": "Kamu yang dicari teman saat WiFi atau aplikasi bermasalah.",
+          "id": "Kamu yang dicari teman saat Wi-Fi atau aplikasi bermasalah.",
           "en": "Friends come to you when the WiFi or an app acts up."
-        },
-        "note": {
-          "id": "Satu-satunya kartu soal jaringan: serunya ada pada menjaga sambungan dan aplikasi supaya tayangan tidak putus.",
-          "en": "The only card about networks: the fun is keeping the connection and app running so the stream never drops."
         },
         "calm": {
           "id": "Masalah teknis yang muncul adalah teka-teki untuk dipecahkan.",
@@ -4404,7 +3964,7 @@
     "rumpun": "A",
     "bidang": "A5",
     "q": {
-      "id": "Kelasmu mementaskan drama untuk acara perpisahan, dan kamu ada di tim belakang panggung. Kamu ingin kebagian kerja apa?",
+      "id": "Kelasmu mementaskan drama untuk acara perpisahan, dan kamu bekerja di belakang panggung. Tugas mana yang paling ingin kamu ambil?",
       "en": "Your class is staging a play for the farewell event, and you are on the backstage crew. Which work would you hope to get?"
     },
     "img": {
@@ -4415,12 +3975,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Menjahit kostum sesuai tokoh",
+          "id": "Menjahit kostum pemain",
           "en": "Sewing costumes for each role"
         },
         "full": {
-          "id": "Mengukur badan pemain, memotong kain, lalu menjahit kostum yang pas sesuai tokohnya",
-          "en": "Measure the actors, cut the cloth and sew costumes that fit each character"
+          "id": "Mengukur kain dan menjahit kostum yang pas untuk pemain",
+          "en": "Measure cloth and sew costumes that fit the actors"
         },
         "mean": {
           "id": "Kamu senang mengubah kain menjadi pakaian yang pas di badan dan berkarakter.",
@@ -4429,10 +3989,6 @@
         "ex": {
           "id": "Kamu suka memperhatikan potongan dan jahitan baju yang kamu pakai.",
           "en": "You like noticing the cut and stitching of the clothes you wear."
-        },
-        "note": {
-          "id": "Fokusnya pada membuat kostum benar-benar pas di badan, dari mengukur sampai menjahit.",
-          "en": "The focus is making costumes fit properly, from measuring to sewing."
         },
         "calm": {
           "id": "Kostum yang kebesaran bisa diperbaiki, itu bagian dari belajar.",
@@ -4453,12 +4009,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Menggambar rancangan baju",
+          "id": "Merancang kostum",
           "en": "Sketching outfit designs"
         },
         "full": {
-          "id": "Menggambar rancangan baju setiap tokoh dan memilih kain serta warna yang cocok",
-          "en": "Sketch an outfit for each character and choose the right fabric and colours"
+          "id": "Menggambar rancangan kostum dan memilih warnanya",
+          "en": "Sketch costume designs and choose the colours"
         },
         "mean": {
           "id": "Kamu senang membayangkan gaya busana dan memadukan kain serta warna.",
@@ -4467,10 +4023,6 @@
         "ex": {
           "id": "Kamu sering menggambar baju atau memadupadankan pakaian di kepala.",
           "en": "You often sketch outfits or mix and match clothes in your head."
-        },
-        "note": {
-          "id": "Berbeda dengan menjahit, pilihan ini berhenti di gagasan: menggambar baju dan memilih kain serta warna.",
-          "en": "Unlike sewing, this stays with the idea: sketching outfits and choosing fabrics and colours."
         },
         "calm": {
           "id": "Gayamu yang berbeda bisa jadi kekuatan.",
@@ -4495,8 +4047,8 @@
           "en": "Making batik shawls"
         },
         "full": {
-          "id": "Membuat motif batik sendiri dengan canting untuk selendang dan ikat kepala para pemain",
-          "en": "Draw your own batik pattern with a wax pen for the actors' shawls and headbands"
+          "id": "Membuat motif batik untuk selendang penari",
+          "en": "Make a batik pattern for the dancers' shawls"
         },
         "mean": {
           "id": "Kamu menikmati membuat motif kain dengan tangan secara sabar dan teliti.",
@@ -4505,10 +4057,6 @@
         "ex": {
           "id": "Kamu suka memperhatikan motif batik dan membayangkan motif buatanmu.",
           "en": "You like studying batik patterns and imagining your own."
-        },
-        "note": {
-          "id": "Kunci pilihan ini adalah motif buatanmu sendiri, dilukis dengan canting di kain para pemain.",
-          "en": "The key is a pattern of your own, drawn with a wax pen on the cast's cloth."
         },
         "calm": {
           "id": "Tetesan malam yang meleset itu biasa, dan kesabaranmu membuat motif makin rapi.",
@@ -4529,12 +4077,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Merias wajah pemain jadi tokoh",
+          "id": "Merias pemain menjadi tokoh",
           "en": "Making up actors' faces"
         },
         "full": {
-          "id": "Merias wajah pemain jadi kakek tua atau raksasa, lengkap dengan kerutan, bekas luka, dan rambut",
-          "en": "Make up actors as an old man or a giant, complete with wrinkles, scars and hair"
+          "id": "Merias pemain menjadi kakek tua atau raksasa",
+          "en": "Make up an actor as an old man or a giant"
         },
         "mean": {
           "id": "Kamu tertarik mengubah wajah dan rambut seseorang sampai tampak menjadi tokoh lain.",
@@ -4544,13 +4092,9 @@
           "id": "Kamu penasaran bagaimana riasan di film bisa membuat aktor terlihat sangat berbeda.",
           "en": "You wonder how film make-up makes actors look so different."
         },
-        "note": {
-          "id": "Yang membedakan kartu ini: wajah teman jadi bahan berkarya, diubah sampai tampak seperti tokoh lain.",
-          "en": "What sets this apart: a friend's face becomes your material, changed until they look like someone else."
-        },
         "calm": {
-          "id": "Ketertarikanmu mengubah penampilan seseorang menunjukkan rasa yang kuat pada detail dan karakter.",
-          "en": "Your interest in transforming how someone looks shows a strong feel for detail and character."
+          "id": "Riasan yang kurang pas bisa dihapus dan diulang.",
+          "en": "Make-up that looks off can be wiped and redone."
         },
         "icon": "wand-sparkles",
         "w": {
@@ -4570,8 +4114,8 @@
           "en": "Cooking for the cast"
         },
         "full": {
-          "id": "Memasak makan bersama untuk para pemain dengan teman satu tim, sambil terus mencicipi sampai rasanya pas",
-          "en": "Cook a shared meal for the cast with your crew mates, tasting all along until the flavour is right"
+          "id": "Memasak makanan untuk para pemain dan mencari rasa yang pas",
+          "en": "Cook for the cast and find the right flavour"
         },
         "mean": {
           "id": "Kamu senang mengolah bahan menjadi masakan yang enak untuk banyak orang.",
@@ -4581,13 +4125,9 @@
           "id": "Saat kerja kelompok di rumah teman, kamu yang paling semangat memasak mi untuk semua.",
           "en": "When your group works at a friend's house, you are the keenest to cook noodles for everyone."
         },
-        "note": {
-          "id": "Pilihan ini soal rasa untuk banyak orang: memasak makan bersama dan mencicipi sampai pas.",
-          "en": "This is about flavour for a crowd: cooking a shared meal and tasting until it is right."
-        },
         "calm": {
-          "id": "Rasa senang saat masakanmu habis dimakan teman adalah tanda energi kreatif yang hangat.",
-          "en": "Feeling happy when friends finish your food is a sign of warm creative energy."
+          "id": "Kalau masih sisa, tanyakan rasa apa yang kurang.",
+          "en": "If there are leftovers, ask what flavour was missing."
         },
         "icon": "soup",
         "w": {
@@ -4604,12 +4144,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Membuat kue bertema pentas",
+          "id": "Menghias kue bertema drama",
           "en": "Making a themed cake"
         },
         "full": {
-          "id": "Membuat dan menghias kue bertema cerita drama untuk dibagikan setelah pentas",
-          "en": "Bake and decorate a cake themed on the play to share after the show"
+          "id": "Membuat dan menghias kue sesuai cerita drama",
+          "en": "Bake and decorate a cake that matches the play"
         },
         "mean": {
           "id": "Kamu senang bermain dengan rasa dan tampilan makanan sekaligus.",
@@ -4618,10 +4158,6 @@
         "ex": {
           "id": "Kamu suka menonton video menghias kue lalu mencobanya di rumah.",
           "en": "You like watching cake-decorating videos and trying them at home."
-        },
-        "note": {
-          "id": "Berbeda dengan masak makan bersama, kue ini juga soal tampilan yang mengikuti tema cerita.",
-          "en": "Unlike the shared meal, this cake is also about looks that follow the play's theme."
         },
         "calm": {
           "id": "Kue yang bantat pun tetap pelajaran berharga.",
@@ -4645,8 +4181,8 @@
           "en": "Making masks and crowns"
         },
         "full": {
-          "id": "Membuat topeng, mahkota, dan properti panggung dari kertas, kardus, dan bambu",
-          "en": "Make masks, crowns and stage props from paper, cardboard and bamboo"
+          "id": "Membuat topeng dan mahkota dari kardus atau kertas",
+          "en": "Make masks and crowns from cardboard or paper"
         },
         "mean": {
           "id": "Kamu senang membentuk benda dengan tanganmu sendiri.",
@@ -4655,10 +4191,6 @@
         "ex": {
           "id": "Kamu suka membuat kerajinan dari barang bekas.",
           "en": "You like making crafts from leftover materials."
-        },
-        "note": {
-          "id": "Fokusnya pada benda panggung buatan tangan dari kertas, kardus, dan bambu.",
-          "en": "The focus is handmade stage props from paper, cardboard and bamboo."
         },
         "calm": {
           "id": "Properti sederhana bisa membuat panggung terasa hidup.",
@@ -4682,8 +4214,8 @@
           "en": "Selling snacks and souvenirs"
         },
         "full": {
-          "id": "Menjual makanan dan suvenir kepada penonton untuk menambah kas kelas",
-          "en": "Sell snacks and souvenirs to the audience to boost the class fund"
+          "id": "Menjual makanan dan suvenir untuk menambah kas kelas",
+          "en": "Sell food and souvenirs to add to the class fund"
         },
         "mean": {
           "id": "Kamu senang berjualan dan menghitung hasilnya.",
@@ -4693,13 +4225,9 @@
           "id": "Kamu bersemangat setiap ada bazar di sekolah.",
           "en": "You get excited whenever there is a school bazaar."
         },
-        "note": {
-          "id": "Di sini kamu berhadapan dengan penonton sebagai pembeli, bukan menyiapkan pentas.",
-          "en": "Here you deal with the audience as customers rather than preparing the show."
-        },
         "calm": {
-          "id": "Senang bertemu dan melayani banyak orang menunjukkan kamu nyaman berada di tengah keramaian.",
-          "en": "Enjoying meeting and serving many people shows you are at ease in a crowd."
+          "id": "Senyum dan sapaan pertama biasanya yang paling sulit.",
+          "en": "The first smile and greeting are usually the hardest."
         },
         "icon": "store",
         "w": {
@@ -4721,7 +4249,7 @@
     "rumpun": "A",
     "bidang": "A5",
     "q": {
-      "id": "Keluarga besarmu akan mengadakan pesta pernikahan sepupu di rumah. Kamu ingin membantu menyiapkan apa?",
+      "id": "Keluarga besarmu mengadakan pesta pernikahan sepupu di rumah. Persiapan mana yang paling ingin kamu bantu?",
       "en": "Your extended family is holding a cousin's wedding at home. What would you like to help prepare?"
     },
     "img": {
@@ -4732,12 +4260,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Meracik bumbu masakan pesta",
+          "id": "Mencampur bumbu masakan pesta",
           "en": "Mixing spices for the feast"
         },
         "full": {
-          "id": "Meracik bumbu masakan pesta dan mencicipinya berulang kali sampai rasanya pas",
-          "en": "Mix the spices for the feast and taste again and again until the flavour is just right"
+          "id": "Mencampur bumbu dan mencicipinya sampai rasanya pas",
+          "en": "Mix spices and taste them until the flavour is right"
         },
         "mean": {
           "id": "Kamu senang menyeimbangkan rasa dan mengolah bahan dengan teliti.",
@@ -4746,10 +4274,6 @@
         "ex": {
           "id": "Kamu bisa menebak bumbu apa saja yang ada di sebuah masakan.",
           "en": "You can guess which spices are in a dish."
-        },
-        "note": {
-          "id": "Fokusnya pada lidah yang peka: menyeimbangkan bumbu sampai rasa masakan pesta pas.",
-          "en": "The focus is a sensitive palate: balancing spices until the feast tastes right."
         },
         "calm": {
           "id": "Rasa yang belum pas bisa terus diperbaiki.",
@@ -4770,12 +4294,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Mencoba resep kue sampai jadi",
+          "id": "Mencoba resep kue",
           "en": "Perfecting a cake recipe"
         },
         "full": {
-          "id": "Mencoba resep kue untuk tamu berkali-kali sampai teksturnya lembut dan bentuknya cantik",
-          "en": "Try a cake recipe for the guests again and again until it is soft and looks lovely"
+          "id": "Mencoba resep kue untuk tamu sampai hasilnya lembut",
+          "en": "Try a cake recipe for the guests until it turns out soft"
         },
         "mean": {
           "id": "Kamu menikmati proses mengulang resep sampai hasilnya benar-benar bagus.",
@@ -4785,13 +4309,9 @@
           "id": "Kamu suka menonton video resep dan langsung ingin mencobanya.",
           "en": "You like watching recipe videos and immediately want to try them."
         },
-        "note": {
-          "id": "Berbeda dengan meracik bumbu, kue menuntut resep yang tepat dan diulang sampai tekstur dan bentuknya cantik.",
-          "en": "Unlike mixing spices, baking needs an exact recipe, repeated until the texture and shape are lovely."
-        },
         "calm": {
-          "id": "Mau mengulang resep sampai berhasil menunjukkan ketekunan yang berharga di bidang apa pun.",
-          "en": "Being willing to repeat a recipe until it works shows persistence that matters anywhere."
+          "id": "Catat perubahan takarannya setiap kali mencoba.",
+          "en": "Note the changes in amounts each time you try."
         },
         "icon": "croissant",
         "w": {
@@ -4807,12 +4327,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Merias kedua mempelai secara adat",
-          "en": "Traditional wedding make-up and hair"
+          "id": "Menata rias pengantin adat",
+          "en": "Traditional bridal styling"
         },
         "full": {
-          "id": "Merias wajah dan menata rambut kedua mempelai sesuai adat daerah, lengkap dengan hiasan kepalanya",
-          "en": "Do both newlyweds' make-up and hair in your region's traditional style, complete with headdresses"
+          "id": "Membantu perias menata riasan dan hiasan kepala sesuai adat",
+          "en": "Helping the stylist with make-up and headdress by custom"
         },
         "mean": {
           "id": "Kamu tertarik pada seni merias wajah dan menata rambut sesuai tradisi.",
@@ -4822,13 +4342,9 @@
           "id": "Kamu suka memperhatikan riasan dan hiasan kepala pengantin adat yang berbeda-beda di tiap daerah.",
           "en": "You love noticing how wedding make-up and headdresses differ from region to region."
         },
-        "note": {
-          "id": "Kunci pilihan ini adalah tradisi: riasan dan tatanan rambut mengikuti adat daerah, lengkap dengan hiasan kepala.",
-          "en": "The key is tradition: make-up and hair follow regional custom, complete with headdresses."
-        },
         "calm": {
-          "id": "Tertarik pada riasan adat berarti kamu menghargai keindahan sekaligus tradisi.",
-          "en": "Being drawn to traditional make-up means you value beauty and tradition together."
+          "id": "Kamu bisa mulai dari mengenal arti setiap hiasannya.",
+          "en": "You can start by learning what each ornament means."
         },
         "icon": "smile-plus",
         "w": {
@@ -4844,12 +4360,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Mewarnai batik dari bahan alami",
-          "en": "Dyeing batik with natural colours"
+          "id": "Mewarnai kain dengan pewarna alami",
+          "en": "Dyeing cloth with natural colours"
         },
         "full": {
-          "id": "Membuat kain batik seragam keluarga dan mewarnainya dengan bahan alami seperti daun dan kulit kayu",
-          "en": "Make batik cloth for the family's matching outfits and dye it with natural materials like leaves and bark"
+          "id": "Mencoba mewarnai kain batik dengan daun atau kulit kayu",
+          "en": "Trying to dye batik with leaves or bark"
         },
         "mean": {
           "id": "Kamu senang mengolah kain dengan cara tradisional sampai jadi bahan busana.",
@@ -4858,10 +4374,6 @@
         "ex": {
           "id": "Kamu penasaran bagaimana warna batik dibuat dari tumbuhan.",
           "en": "You wonder how batik colours are made from plants."
-        },
-        "note": {
-          "id": "Yang membedakan kartu ini: warnanya diambil dari alam, seperti daun dan kulit kayu.",
-          "en": "What sets this apart: the colours come from nature, like leaves and bark."
         },
         "calm": {
           "id": "Warna yang belum rata adalah bagian dari belajar.",
@@ -4882,12 +4394,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Mengukur dan menjahit seragam",
+          "id": "Menjahit seragam keluarga",
           "en": "Measuring and sewing outfits"
         },
         "full": {
-          "id": "Mengukur badan saudara satu per satu lalu menjahit baju seragam keluarga supaya pas semua",
-          "en": "Measure each relative and sew the family's matching outfits so they all fit"
+          "id": "Mengukur dan menjahit baju seragam untuk keluarga",
+          "en": "Measure and sew matching outfits for the family"
         },
         "mean": {
           "id": "Kamu senang membuat pakaian yang pas di badan dengan ketelitian.",
@@ -4896,10 +4408,6 @@
         "ex": {
           "id": "Kamu sering memperhatikan baju yang kebesaran atau kekecilan dan tahu cara memperbaikinya.",
           "en": "You notice clothes that are too big or small and know how to fix them."
-        },
-        "note": {
-          "id": "Pilihan ini soal ukuran banyak orang; baju yang sama harus pas di badan setiap saudara.",
-          "en": "This is about many body sizes; the same outfit must fit every relative."
         },
         "calm": {
           "id": "Jahitan yang dibongkar ulang adalah bagian biasa dari menjahit.",
@@ -4919,12 +4427,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Merancang baju tradisional modern",
+          "id": "Merancang baju tradisional masa kini",
           "en": "Designing modern traditional wear"
         },
         "full": {
-          "id": "Merancang baju dari kain tradisional dengan model kekinian supaya disukai sepupu yang muda",
-          "en": "Design outfits from traditional cloth in a modern cut that young cousins will love"
+          "id": "Merancang baju dari batik atau tenun dengan model masa kini",
+          "en": "Design clothes from batik or woven cloth in a modern cut"
         },
         "mean": {
           "id": "Kamu senang membuat kain tradisional terasa segar dan cocok dipakai anak muda.",
@@ -4933,10 +4441,6 @@
         "ex": {
           "id": "Kamu suka memadukan batik atau tenun dengan pakaian sehari-hari.",
           "en": "You like pairing batik or woven cloth with everyday clothes."
-        },
-        "note": {
-          "id": "Berbeda dengan menjahit seragam, fokusnya pada gaya: kain tradisional dipadukan dengan model yang disukai anak muda.",
-          "en": "Unlike sewing uniforms, the focus is style: traditional fabric matched with designs young people like."
         },
         "calm": {
           "id": "Paduan yang terlihat berani bisa jadi tren berikutnya.",
@@ -4957,12 +4461,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Menata pelaminan dan ruang tamu",
+          "id": "Menata pelaminan dan ruangan",
           "en": "Arranging the wedding stage and room"
         },
         "full": {
-          "id": "Menata pelaminan, kursi tamu, dan hiasan ruangan supaya terlihat indah dan tamu nyaman bergerak",
-          "en": "Arrange the wedding stage, guest chairs and room decorations so it looks lovely and guests move easily"
+          "id": "Menata pelaminan dan kursi supaya ruangan indah dan nyaman",
+          "en": "Arrange the wedding stage and chairs so the room is lovely and comfortable"
         },
         "mean": {
           "id": "Kamu senang menata ruang supaya indah dan nyaman dipakai.",
@@ -4971,10 +4475,6 @@
         "ex": {
           "id": "Kamu suka mengubah suasana ruangan dengan memindah barang.",
           "en": "You like changing a room's mood by moving things."
-        },
-        "note": {
-          "id": "Fokusnya pada ruang acara: pelaminan, kursi, dan hiasan ditata supaya indah dan tamu nyaman.",
-          "en": "The focus is the venue: the wedding dais, seats and decorations arranged to look lovely and keep guests comfortable."
         },
         "calm": {
           "id": "Susunan yang kurang pas bisa dicoba ulang.",
@@ -4994,12 +4494,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Menyiapkan menu sehat lansia",
+          "id": "Merancang menu sehat untuk lansia",
           "en": "Preparing healthy food for elders"
         },
         "full": {
-          "id": "Memastikan ada menu yang aman dan sehat untuk kakek-nenek yang harus menjaga gula atau garam",
-          "en": "Make sure there is safe, healthy food for grandparents who must watch their sugar or salt"
+          "id": "Mencari resep yang tidak terlalu manis atau asin untuk kakek dan nenek",
+          "en": "Finding recipes low in sugar and salt for grandparents"
         },
         "mean": {
           "id": "Kamu peduli pada hubungan makanan dan kesehatan orang yang memakannya.",
@@ -5008,10 +4508,6 @@
         "ex": {
           "id": "Kamu suka membaca keterangan gizi di bungkus makanan.",
           "en": "You like reading nutrition labels on food packs."
-        },
-        "note": {
-          "id": "Kartu ini memikirkan kesehatan, bukan rasa atau tampilan: makanan yang aman untuk kakek-nenek.",
-          "en": "This card thinks about health rather than taste or looks: food that is safe for grandparents."
         },
         "calm": {
           "id": "Perhatian kecil pada makanan bisa sangat berarti bagi keluarga.",

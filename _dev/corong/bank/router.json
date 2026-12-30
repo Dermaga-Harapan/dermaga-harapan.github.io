@@ -5,8 +5,8 @@
     "rumpun": null,
     "bidang": null,
     "q": {
-      "id": "Sabtu ini tidak ada PR dan tidak ada acara. Kamu boleh mengisi seharian dengan satu kegiatan. Mana yang paling seru buatmu?",
-      "en": "This Saturday there is no homework and nothing planned. You can fill the whole day with one activity. Which one sounds most fun to you?"
+      "id": "Sabtu ini tidak ada PR dan tidak ada acara. Kegiatan mana yang paling seru untuk mengisi harimu?",
+      "en": "This Saturday there is no homework and nothing planned. Which activity sounds like the most fun way to fill your day?"
     },
     "img": {
       "scene": "Seorang remaja duduk santai di teras rumah pada Sabtu pagi, dikelilingi buku catatan, pot tanaman, kardus, dan kipas angin.",
@@ -20,20 +20,20 @@
           "en": "Practising first aid"
         },
         "full": {
-          "id": "Berlatih membalut luka dan menghitung denyut nadi bersama kakak PMR atau lewat video panduan",
-          "en": "Practising how to bandage a cut and count a pulse with an older Red Cross club member or a how-to video"
+          "id": "Berlatih membalut luka pada boneka atau teman bersama kakak PMR",
+          "en": "Practising bandaging on a doll or a friend with an older Red Cross club member"
         },
         "mean": {
           "id": "Kamu tertarik pada cara tubuh bekerja dan senang tahu apa yang bisa dilakukan saat seseorang terluka atau sakit.",
           "en": "You are curious about how the body works and like knowing what to do when someone gets hurt or feels unwell."
         },
         "ex": {
-          "id": "Saat ada teman terkilir di lapangan, kamu ikut sigap mengambil es dan bertanya bagian mana yang sakit.",
-          "en": "When a friend twists an ankle on the field, you quickly fetch ice and ask where it hurts."
+          "id": "Kamu pernah memperhatikan cara petugas UKS membersihkan luka temanmu yang jatuh.",
+          "en": "You have watched how the school health room cleans a friend's scraped knee."
         },
         "note": {
-          "id": "Fokus pilihan ini ada pada tubuh manusia dan cara menolongnya, bukan pada membuat barang atau mengamati alam.",
-          "en": "The focus here is the human body and how to help it, not making things or watching nature."
+          "id": "Kegiatannya berupa latihan. Kalau ada yang benar-benar terluka, panggil orang dewasa atau petugas UKS.",
+          "en": "This is practice. If someone is really hurt, call an adult or the school health staff."
         },
         "calm": {
           "id": "Kalau kamu takut melihat darah, tidak apa-apa; banyak cara merawat tubuh yang tidak berhubungan dengan luka.",
@@ -68,10 +68,6 @@
           "id": "Buku catatanmu penuh coretan tokoh kecil, atau kamu suka menghias status dengan desain buatan sendiri.",
           "en": "Your notebook is full of little doodled characters, or you like decorating your status with your own designs."
         },
-        "note": {
-          "id": "Yang membedakan pilihan ini adalah kesempatan menciptakan cerita dan gambarmu sendiri, bukan meneliti atau memperbaiki sesuatu.",
-          "en": "What sets this apart is the chance to create your own story and pictures, rather than investigate or fix something."
-        },
         "calm": {
           "id": "Gaya karyamu boleh sederhana, yang penting kamu menikmati proses membuatnya.",
           "en": "Your style can be simple; what matters is that you enjoy making it."
@@ -90,24 +86,20 @@
       {
         "k": "C",
         "t": {
-          "id": "Mencoba percobaan sains di rumah",
-          "en": "Trying a science test at home"
+          "id": "Melihat es mencair",
+          "en": "Watching ice melt"
         },
         "full": {
-          "id": "Menaburkan garam ke es batu, mencatat berapa lama es itu mencair, lalu mencari tahu sebabnya",
-          "en": "Sprinkling salt on ice cubes, timing how long they take to melt, then finding out why"
+          "id": "Menaburkan garam ke es batu, lalu mencatat apakah es itu mencair lebih cepat",
+          "en": "Sprinkling salt on ice cubes and noting whether they melt faster"
         },
         "mean": {
           "id": "Kamu senang mencari tahu alasan di balik kejadian sehari-hari dan membuktikannya sendiri dengan mengamati dan mencatat.",
           "en": "You like finding the reason behind everyday things and checking it yourself by watching and taking notes."
         },
         "ex": {
-          "id": "Kamu pernah penasaran kenapa langit sore berwarna jingga, lalu mencari jawabannya sampai ketemu.",
+          "id": "Kamu pernah penasaran mengapa langit sore berwarna jingga, lalu mencari jawabannya sampai ketemu.",
           "en": "You once wondered why the evening sky turns orange and kept looking until you found the answer."
-        },
-        "note": {
-          "id": "Pilihan ini lebih ke menyelidiki kenapa alam bekerja seperti itu daripada memakai jawabannya untuk orang lain.",
-          "en": "This one is more about finding out why nature behaves as it does than putting the answer to use for others."
         },
         "calm": {
           "id": "Percobaan yang gagal tetap berharga, karena dari situ kamu tahu apa yang perlu diubah.",
@@ -127,12 +119,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Jualan kecil di depan rumah",
-          "en": "A small stall at home"
+          "id": "Membuka lapak kecil di depan rumah",
+          "en": "Opening a small stall outside the house"
         },
         "full": {
-          "id": "Membuka lapak es teh di depan rumah, menentukan harga, dan menghitung untung di sore hari",
-          "en": "Setting up an iced-tea stall in front of your house, choosing the price and counting the profit in the afternoon"
+          "id": "Berjualan es teh di depan rumah, lalu menghitung untungnya pada sore hari",
+          "en": "Selling iced tea outside the house, then counting the profit in the afternoon"
         },
         "mean": {
           "id": "Kamu senang memikirkan cara membuat sesuatu laku, mengatur uang, dan melihat hasil usaha kecilmu bertambah.",
@@ -141,10 +133,6 @@
         "ex": {
           "id": "Saat bazar kelas, kamu yang paling semangat menghitung modal dan memikirkan cara menarik pembeli.",
           "en": "At the class bazaar, you are the most excited about counting costs and thinking of ways to draw in buyers."
-        },
-        "note": {
-          "id": "Kunci pilihan ini adalah jual-beli: menentukan harga, menarik pembeli, dan melihat apakah usahamu untung.",
-          "en": "The key here is buying and selling: setting a price, drawing customers and seeing whether you made a profit."
         },
         "calm": {
           "id": "Kalau dagangan belum habis, itu bahan belajar untuk mencoba harga atau tempat yang lain.",
@@ -179,10 +167,6 @@
           "id": "Kamu sabar mengulang penjelasan PR matematika untuk sepupu sampai ia bisa mengerjakannya sendiri.",
           "en": "You patiently go over a maths homework problem with your cousin until they can do it alone."
         },
-        "note": {
-          "id": "Berbeda dengan sekadar pintar sendiri, keseruan pilihan ini muncul saat orang lain akhirnya paham berkat caramu.",
-          "en": "Unlike just being good at something yourself, the fun here comes when someone else finally gets it thanks to you."
-        },
         "calm": {
           "id": "Kalau penjelasan pertamamu belum dimengerti, mencoba cara lain justru bagian yang paling seru.",
           "en": "If your first explanation does not land, trying another way is actually the most fun part."
@@ -216,10 +200,6 @@
           "id": "Kamu yang paling rajin menyiram tanaman kelas atau memberi makan ikan di kolam rumah.",
           "en": "You are the one who never forgets to water the class plants or feed the fish in the pond at home."
         },
-        "note": {
-          "id": "Pilihan ini menyoroti merawat makhluk hidup yang tumbuh pelan, bukan percobaan yang selesai dalam sehari.",
-          "en": "This pick is about caring for living things that grow slowly, not an experiment that is over in a day."
-        },
         "calm": {
           "id": "Kalau tanamanmu layu, kamu jadi belajar apa yang ia butuhkan, dan itu bagian dari serunya.",
           "en": "If your plant wilts, you learn what it needs, and that is part of the fun."
@@ -238,12 +218,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Menggali cerita orang tua",
-          "en": "Collecting stories from elders"
+          "id": "Mendengarkan cerita masa lalu kakek atau nenek",
+          "en": "Listening to a grandparent's stories of the past"
         },
         "full": {
-          "id": "Mewawancarai kakek, nenek, atau tetangga lama tentang kampungmu dulu, lalu menuliskan ceritanya",
-          "en": "Interviewing grandparents or long-time neighbours about how your area used to be, then writing their stories down"
+          "id": "Mengobrol dengan kakek, nenek, atau tetangga tentang keadaan kampung zaman dulu",
+          "en": "Talking with a grandparent or neighbour about what the neighbourhood was like long ago"
         },
         "mean": {
           "id": "Kamu tertarik pada orang: cerita hidup mereka, kebiasaan di masyarakat, dan alasan di balik cara mereka berpikir.",
@@ -252,10 +232,6 @@
         "ex": {
           "id": "Kamu betah mendengarkan cerita masa muda kakek atau penasaran asal-usul nama jalan di dekat rumah.",
           "en": "You could listen to your grandparents talk about their youth for hours, or wonder where a street name near home came from."
-        },
-        "note": {
-          "id": "Fokusnya pada manusia dan kisah hidup mereka; yang kamu kumpulkan adalah cerita, bukan angka atau benda.",
-          "en": "The focus is people and their life stories; what you gather is stories, not numbers or objects."
         },
         "calm": {
           "id": "Cerita yang kamu kumpulkan tidak perlu panjang; satu kisah kecil pun sudah berarti.",
@@ -276,12 +252,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Memperbaiki kipas yang macet",
-          "en": "Fixing a stuck fan"
+          "id": "Memperbaiki kipas angin yang tidak berputar",
+          "en": "Fixing a fan that will not spin"
         },
         "full": {
-          "id": "Membongkar kipas angin yang berisik, mencari bagian yang aus, lalu merakitnya sampai berputar lagi",
-          "en": "Taking apart a noisy fan, finding the worn-out part and putting it back together until it spins again"
+          "id": "Membuka kipas angin yang kabelnya sudah dicabut, membersihkan debunya, lalu mencari bagian yang seret",
+          "en": "Opening an unplugged fan, cleaning out the dust and finding the part that sticks"
         },
         "mean": {
           "id": "Kamu senang tahu cara kerja mesin dan alat, lalu membuatnya berfungsi lebih baik.",
@@ -292,12 +268,12 @@
           "en": "You like adjusting your own bike brakes or tweaking phone settings to make it faster."
         },
         "note": {
-          "id": "Di sini yang menarik adalah benda buatan: cara bagian-bagiannya bekerja dan cara membuatnya jalan lagi.",
-          "en": "Here the draw is human-made objects: how their parts work and how to get them running again."
+          "id": "Kegiatan ini tentang cara kerja alat. Pastikan kabelnya sudah dicabut dan ada orang dewasa yang mendampingi.",
+          "en": "This is about how a device works. Make sure it is unplugged and an adult is with you."
         },
         "calm": {
-          "id": "Kalau ada sekrup yang tersisa setelah dirakit, itu cerita lucu, bukan kegagalan.",
-          "en": "If a screw is left over after you put it back together, that is a funny story, not a failure."
+          "id": "Kalau kipasnya belum berputar lagi, kamu tetap jadi tahu bagian-bagian di dalamnya.",
+          "en": "Even if the fan still does not spin, you now know the parts inside."
         },
         "icon": "wrench",
         "w": {
@@ -318,8 +294,8 @@
     "rumpun": null,
     "bidang": null,
     "q": {
-      "id": "Minggu depan ada pekan proyek sekolah bertema \"Kampung Kita\". Setiap siswa memilih satu tugas. Tugas mana yang paling ingin kamu pegang?",
-      "en": "Next week is school project week with the theme \"Our Neighbourhood\". Each student picks one task. Which task would you most like to take on?"
+      "id": "Kelasmu menyiapkan pameran tentang kampung di sekitar sekolah. Setiap siswa memegang satu bagian. Bagian mana yang paling ingin kamu kerjakan?",
+      "en": "Your class is preparing an exhibition about the neighbourhood around your school. Each student takes one part. Which part would you most like to work on?"
     },
     "img": {
       "scene": "Sekelompok siswa SMP berseragam putih-biru berkumpul di kelas dengan kertas karton, maket kardus, dan catatan wawancara untuk proyek tentang kampung mereka.",
@@ -333,8 +309,8 @@
           "en": "Building a model of the area"
         },
         "full": {
-          "id": "Membuat maket kampung dari kardus, lengkap dengan jalan, selokan, dan jembatan yang kuat ditekan",
-          "en": "Building a cardboard model of the neighbourhood with roads, drains and a bridge strong enough to press on"
+          "id": "Membuat maket jalan, selokan, dan jembatan kampung dari kardus bekas",
+          "en": "Making a cardboard model of the neighbourhood's roads, drains and bridge"
         },
         "mean": {
           "id": "Kamu senang merancang dan membangun sesuatu, lalu memastikan bentuknya kuat dan benar-benar bisa dipakai.",
@@ -343,10 +319,6 @@
         "ex": {
           "id": "Waktu tugas prakarya, kamu sibuk memikirkan cara agar menara stik es krimmu tidak roboh.",
           "en": "In craft class, you are busy working out how to keep your ice-cream-stick tower from falling over."
-        },
-        "note": {
-          "id": "Yang membedakan tugas ini adalah membangun bentuk nyata lalu mengujinya, bukan mendata atau menggambar poster.",
-          "en": "What sets this task apart is building a real structure and testing it, not collecting data or drawing posters."
         },
         "calm": {
           "id": "Maket yang miring di percobaan pertama itu biasa; memperbaikinya justru bagian yang paling seru.",
@@ -366,24 +338,20 @@
       {
         "k": "B",
         "t": {
-          "id": "Mewawancarai warga",
-          "en": "Interviewing residents"
+          "id": "Mendengarkan cerita warga",
+          "en": "Listening to residents' stories"
         },
         "full": {
-          "id": "Mewawancarai warga tentang aturan kampung yang menurut mereka sudah adil atau belum",
-          "en": "Interviewing residents about which neighbourhood rules they feel are fair and which are not"
+          "id": "Mendengarkan cerita warga tentang kehidupan dan kebutuhan mereka di kampung itu",
+          "en": "Listening to residents talk about their lives and what they need there"
         },
         "mean": {
-          "id": "Kamu tertarik memahami bagaimana orang hidup bersama: aturan, pendapat, dan cara mereka menyelesaikan perbedaan.",
-          "en": "You want to understand how people live together: their rules, their opinions and how they settle differences."
+          "id": "Kamu tertarik memahami kehidupan orang lain dan cara mereka hidup bersama.",
+          "en": "You are interested in other people's lives and how they live together."
         },
         "ex": {
-          "id": "Saat kelas ribut soal pembagian piket, kamu penasaran apa alasan tiap pihak dan mencari jalan tengahnya.",
-          "en": "When the class argues about the cleaning rota, you wonder what each side is thinking and look for a middle way."
-        },
-        "note": {
-          "id": "Pilihan ini lebih ke soal adil-tidaknya aturan bagi warga daripada soal bangunan, uang, atau kesehatan.",
-          "en": "This one is more about whether rules are fair to people than about buildings, money or health."
+          "id": "Kamu betah mengobrol dengan penjual di depan sekolah tentang pekerjaannya sehari-hari.",
+          "en": "You enjoy chatting with a seller outside school about their daily work."
         },
         "calm": {
           "id": "Kalau wawancaramu canggung di awal, itu wajar; orang biasanya makin terbuka setelah mengobrol sebentar.",
@@ -404,24 +372,20 @@
       {
         "k": "C",
         "t": {
-          "id": "Mendata kebun dan kolam warga",
-          "en": "Surveying gardens and fishponds"
+          "id": "Menampilkan tanaman dan ternak warga",
+          "en": "Showing residents' crops and animals"
         },
         "full": {
-          "id": "Mendata kebun, kolam ikan, dan ternak warga, lalu mencari tahu mana yang paling mudah dirawat",
-          "en": "Listing the gardens, fishponds and animals people keep, and finding out which are easiest to look after"
+          "id": "Mengunjungi kebun dan kolam warga, lalu mencatat tanaman dan hewan yang mereka pelihara",
+          "en": "Visiting residents' gardens and ponds and noting the plants and animals they raise"
         },
         "mean": {
           "id": "Kamu tertarik pada asal-usul makanan kita: tanaman, ikan, dan hewan ternak, serta cara merawatnya agar hasilnya baik.",
           "en": "You are interested in where our food comes from: plants, fish and farm animals, and how to care for them so they do well."
         },
         "ex": {
-          "id": "Kamu penasaran kenapa tomat tetangga berbuah lebat sementara punyamu hanya sedikit.",
+          "id": "Kamu penasaran mengapa tomat tetangga berbuah lebat sementara punyamu hanya sedikit.",
           "en": "You wonder why the neighbour's tomatoes fruit so heavily while yours only give a few."
-        },
-        "note": {
-          "id": "Fokusnya pada tanaman dan hewan yang menghasilkan makanan, dan cara merawatnya supaya hasilnya baik.",
-          "en": "The focus is plants and animals that produce food, and how to look after them so they do well."
         },
         "calm": {
           "id": "Kamu tidak perlu sudah tahu nama-nama pupuk; bertanya pada warga yang merawatnya sudah langkah yang bagus.",
@@ -456,13 +420,9 @@
           "id": "Kamu yang biasanya dimintai teman untuk menghias papan mading atau memilih warna spanduk kelas.",
           "en": "Friends usually ask you to decorate the wall magazine board or pick the colours for the class banner."
         },
-        "note": {
-          "id": "Kunci tugas ini adalah tampilan: membuat orang berhenti dan melirik, bukan menghitung atau meneliti isinya.",
-          "en": "The key here is the look: making people stop and glance, rather than counting or researching the content."
-        },
         "calm": {
-          "id": "Selera desain tiap orang berbeda, dan gayamu sendiri sudah cukup berharga.",
-          "en": "Everyone has different taste in design, and your own style is already worth a lot."
+          "id": "Selera desain tiap orang berbeda, jadi gayamu boleh berbeda juga.",
+          "en": "Everyone's taste in design differs, so yours can differ too."
         },
         "icon": "pen-tool",
         "w": {
@@ -478,12 +438,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Mengolah angka hasil survei",
-          "en": "Working with survey numbers"
+          "id": "Mengolah hasil survei",
+          "en": "Working on survey results"
         },
         "full": {
-          "id": "Menghitung hasil survei warga dan menemukan pola mengejutkan di balik angka-angkanya",
-          "en": "Counting up the residents' survey answers and finding surprising patterns behind the numbers"
+          "id": "Menghitung jawaban survei warga dan mencari pola yang muncul",
+          "en": "Counting residents' survey answers and looking for patterns"
         },
         "mean": {
           "id": "Kamu senang menemukan pola dan jawaban yang tersembunyi di balik angka, data, atau hasil pengamatan.",
@@ -493,13 +453,9 @@
           "id": "Kamu suka menebak skor pertandingan dari catatan pertandingan sebelumnya, lalu mengecek apakah tebakanmu benar.",
           "en": "You like predicting a match score from earlier results, then checking whether you were right."
         },
-        "note": {
-          "id": "Berbeda dengan mengelola kas, angka di sini dipakai untuk menemukan pola tersembunyi, bukan untuk menghitung uang.",
-          "en": "Unlike handling the budget, the numbers here are for finding hidden patterns, not counting money."
-        },
         "calm": {
-          "id": "Salah hitung itu biasa; kebiasaan mengecek ulang justru kekuatanmu.",
-          "en": "Miscounting happens to everyone; your habit of checking again is a strength."
+          "id": "Salah hitung itu biasa; mengecek ulang akan membantumu.",
+          "en": "Miscounting is normal; checking again will help you."
         },
         "icon": "chart-bar",
         "w": {
@@ -515,12 +471,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Mengajak anak SD ikut belajar",
-          "en": "Getting primary kids involved"
+          "id": "Memandu anak SD yang berkunjung",
+          "en": "Guiding primary pupils who visit"
         },
         "full": {
-          "id": "Menyiapkan permainan belajar untuk anak SD sekitar sekolah supaya mereka ikut paham isi proyek",
-          "en": "Preparing learning games for primary school kids nearby so they also understand what the project is about"
+          "id": "Menyiapkan permainan supaya anak SD yang datang memahami isi pameran",
+          "en": "Preparing games so visiting primary pupils understand the exhibition"
         },
         "mean": {
           "id": "Kamu senang menyusun cara belajar yang seru agar orang lain, terutama anak-anak, ikut paham.",
@@ -529,10 +485,6 @@
         "ex": {
           "id": "Saat kerja kelompok, kamu sering membuat kuis kecil supaya teman lebih mudah menghafal.",
           "en": "During group work, you often make little quizzes so friends can remember things more easily."
-        },
-        "note": {
-          "id": "Tugas ini menonjol karena sasarannya anak-anak; tantangannya membuat isi proyek mudah dipahami lewat permainan.",
-          "en": "This task stands out because it is aimed at children; the challenge is making the project easy to grasp through games."
         },
         "calm": {
           "id": "Kalau anak-anak ribut saat bermain, itu tanda mereka sedang asyik belajar.",
@@ -553,12 +505,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Mengatur dana proyek",
-          "en": "Managing the project money"
+          "id": "Mengatur uang pameran",
+          "en": "Managing the exhibition money"
         },
         "full": {
-          "id": "Mengelola uang kas proyek, mencari harga bahan termurah, dan membuat laporan pengeluaran yang rapi",
-          "en": "Looking after the project funds, finding the cheapest materials and keeping a tidy record of spending"
+          "id": "Membandingkan harga bahan dan mencatat pengeluaran supaya uang kelas cukup",
+          "en": "Comparing prices and noting spending so the class money is enough"
         },
         "mean": {
           "id": "Kamu senang mengatur uang dan sumber daya supaya sebuah rencana berjalan hemat dan tetap jadi.",
@@ -567,10 +519,6 @@
         "ex": {
           "id": "Saat iuran kelas, kamu yang teliti mencatat siapa yang sudah bayar dan berapa sisa uangnya.",
           "en": "When the class collects money, you are the careful one noting who has paid and how much is left."
-        },
-        "note": {
-          "id": "Pilihan ini soal uang yang dipakai dengan cermat: membandingkan harga dan mencatat pengeluaran sampai rapi.",
-          "en": "This is about spending money wisely: comparing prices and recording what goes out until it adds up neatly."
         },
         "calm": {
           "id": "Kalau catatanmu sempat selisih seribu rupiah, mencari sumbernya bisa jadi teka-teki yang seru.",
@@ -590,12 +538,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Mengecek kebiasaan sehat warga",
-          "en": "Checking healthy habits"
+          "id": "Membuat sudut hidup sehat",
+          "en": "Making a healthy-living corner"
         },
         "full": {
-          "id": "Mencatat kebiasaan cuci tangan dan jajan warga, lalu membuat saran sederhana agar lebih sehat",
-          "en": "Noting how often people wash their hands and what snacks they buy, then making simple tips to stay healthier"
+          "id": "Menyiapkan sudut pameran tentang cuci tangan dan jajanan sehat",
+          "en": "Preparing an exhibition corner about hand washing and healthy snacks"
         },
         "mean": {
           "id": "Kamu peduli pada kesehatan orang di sekitarmu dan senang mencari cara kecil agar mereka tetap bugar.",
@@ -605,13 +553,9 @@
           "id": "Kamu yang suka mengingatkan teman untuk minum air putih atau tidak melewatkan sarapan.",
           "en": "You are the one who reminds friends to drink water or not to skip breakfast."
         },
-        "note": {
-          "id": "Yang dicari di sini adalah kebiasaan sehari-hari yang memengaruhi kesehatan warga, bukan bangunan atau aturannya.",
-          "en": "What you look for here is everyday habits that affect people's health, not the buildings or the rules."
-        },
         "calm": {
-          "id": "Saranmu tidak harus besar; satu kebiasaan kecil yang berubah sudah berarti.",
-          "en": "Your tips do not have to be big; one small habit that changes already matters."
+          "id": "Isinya bisa kamu tanyakan dulu kepada guru atau petugas UKS.",
+          "en": "You can check the content with a teacher or the school health staff."
         },
         "icon": "activity",
         "w": {
@@ -633,8 +577,8 @@
     "rumpun": null,
     "bidang": null,
     "q": {
-      "id": "Kamu membuka media sosial sebelum tidur. Video mana yang paling mungkin kamu tonton sampai habis, bahkan ingin kamu ulang?",
-      "en": "You open social media before bed. Which video are you most likely to watch to the end, and maybe even replay?"
+      "id": "Saat sedang mencari video untuk ditonton, topik mana yang paling membuatmu penasaran?",
+      "en": "When you are looking for a video to watch, which topic makes you most curious?"
     },
     "img": {
       "scene": "Seorang remaja berbaring di kasur pada malam hari, menatap layar HP dengan wajah penasaran.",
@@ -659,13 +603,9 @@
           "id": "Kamu sering menonton video di balik layar pembuatan film atau klip musik kesukaanmu.",
           "en": "You often watch behind-the-scenes videos of your favourite films or music clips."
         },
-        "note": {
-          "id": "Yang menarik di sini adalah proses berkaryanya, saat ide yang masih berupa coretan diolah menjadi lagu atau film.",
-          "en": "The draw here is the making itself, as a scribbled idea is worked into a song or film."
-        },
         "calm": {
-          "id": "Banyak pembuat karya hebat memulai dari sekadar menonton dan meniru, sama sepertimu.",
-          "en": "Many great makers started by simply watching and copying, just like you."
+          "id": "Meniru karya yang kamu suka juga cara belajar.",
+          "en": "Copying work you like is also a way to learn."
         },
         "icon": "clapperboard",
         "w": {
@@ -693,12 +633,8 @@
           "en": "You are interested in how a business grows: what makes people buy and how small decisions change the result."
         },
         "ex": {
-          "id": "Kamu suka menebak kenapa satu kedai selalu antre sementara kedai di sebelahnya sepi.",
+          "id": "Kamu suka menebak mengapa satu kedai selalu antre sementara kedai di sebelahnya sepi.",
           "en": "You like guessing why one café always has a queue while the one next door is empty."
-        },
-        "note": {
-          "id": "Pilihan ini menyoroti keputusan dagang, yaitu bagaimana menu dan promosi bisa mengubah nasib sebuah usaha.",
-          "en": "This one highlights business decisions: how a menu and promotion can change a shop's fortunes."
         },
         "calm": {
           "id": "Rasa penasaranmu pada hal sehari-hari seperti harga dan antrean adalah bekal yang bagus.",
@@ -733,10 +669,6 @@
           "id": "Kamu penasaran isi remote mobil-mobilan atau cara lampu jalan menyala sendiri saat gelap.",
           "en": "You wonder what is inside a toy car remote, or how street lights switch on by themselves when it gets dark."
         },
-        "note": {
-          "id": "Fokusnya pada mesin yang dirakit: bagaimana bagian-bagian kecil disusun sampai bisa bergerak sendiri.",
-          "en": "The focus is the machine being built: how small parts are put together until it moves on its own."
-        },
         "calm": {
           "id": "Semua perakit alat pernah memulai dengan bertanya, \"Ini kok bisa gerak, ya?\"",
           "en": "Everyone who builds gadgets started by asking, \"How does this even move?\""
@@ -755,30 +687,26 @@
       {
         "k": "D",
         "t": {
-          "id": "Cara kerja tubuh kita saat tidur",
-          "en": "How our body works while we sleep"
+          "id": "Apa yang terjadi pada tubuh saat kita tidur?",
+          "en": "What happens to the body while we sleep?"
         },
         "full": {
-          "id": "Menonton animasi tentang apa yang terjadi di dalam tubuh saat kita tidur, sakit, atau berolahraga",
-          "en": "Watching an animation of what happens inside the body when we sleep, get sick or exercise"
+          "id": "Menonton penjelasan sederhana tentang alasan tubuh membutuhkan tidur dan mengapa kita bermimpi",
+          "en": "Watching a simple explanation of why the body needs sleep and why we dream"
         },
         "mean": {
-          "id": "Kamu penasaran pada tubuh manusia: bagaimana ia bekerja, kenapa bisa sakit, dan bagaimana ia pulih.",
-          "en": "You are curious about the human body: how it works, why it gets sick and how it recovers."
+          "id": "Kamu penasaran dengan tubuh manusia dan hal yang terjadi di dalamnya.",
+          "en": "You are curious about the human body and what goes on inside it."
         },
         "ex": {
-          "id": "Kamu pernah mencari tahu kenapa badan pegal setelah olahraga atau kenapa demam membuat kita menggigil.",
-          "en": "You have looked up why your body aches after sport, or why a fever makes you shiver."
-        },
-        "note": {
-          "id": "Berbeda dengan video tentang alam atau mesin, yang membuatmu penasaran di sini adalah tubuh manusia dari dalam.",
-          "en": "Unlike videos about nature or machines, what grabs you here is the human body from the inside."
+          "id": "Kamu bertanya-tanya mengapa badan terasa segar setelah tidur cukup.",
+          "en": "You wonder why the body feels fresh after enough sleep."
         },
         "calm": {
           "id": "Pertanyaan sederhana tentang tubuh sering jadi pintu ke hal-hal yang sangat menarik.",
           "en": "Simple questions about the body often open the door to fascinating things."
         },
-        "icon": "thermometer",
+        "icon": "moon",
         "w": {
           "scientific": 2,
           "curiosity": 2
@@ -796,7 +724,7 @@
           "en": "Where customs and words come from"
         },
         "full": {
-          "id": "Menonton penjelasan asal-usul tradisi atau bahasa daerah, dan kenapa tiap daerah berbeda",
+          "id": "Menonton penjelasan asal-usul tradisi atau bahasa daerah, dan mengapa tiap daerah berbeda",
           "en": "Watching an explainer on where a tradition or local language came from, and why each region is different"
         },
         "mean": {
@@ -804,12 +732,8 @@
           "en": "You are interested in people and society: history, language, customs and the reasons behind how people live."
         },
         "ex": {
-          "id": "Kamu penasaran kenapa satu kata bisa beda arti di daerah lain, atau dari mana nama kotamu berasal.",
+          "id": "Kamu penasaran mengapa satu kata bisa beda arti di daerah lain, atau dari mana nama kotamu berasal.",
           "en": "You wonder why one word means something different in another region, or where your town's name came from."
-        },
-        "note": {
-          "id": "Kunci pilihan ini adalah manusia dan kebiasaannya: kenapa tiap kelompok punya bahasa dan tradisi sendiri.",
-          "en": "The key here is people and their ways: why each group has its own language and traditions."
         },
         "calm": {
           "id": "Cerita kecil tentang orang biasa pun bisa sama menariknya dengan kisah tokoh besar.",
@@ -829,28 +753,24 @@
       {
         "k": "F",
         "t": {
-          "id": "Teka-teki bulan dan bintang",
-          "en": "The puzzle of moon and stars"
+          "id": "Mengapa bentuk bulan berubah?",
+          "en": "Why does the moon change shape?"
         },
         "full": {
-          "id": "Menonton penjelasan kenapa bulan berubah bentuk dan kenapa bintang tampak berkedip di malam hari",
-          "en": "Watching an explainer on why the moon changes shape and why stars seem to twinkle at night"
+          "id": "Menonton penjelasan mengapa bulan kadang terlihat bulat dan kadang seperti sabit",
+          "en": "Watching an explanation of why the moon looks round at times and like a crescent at others"
         },
         "mean": {
-          "id": "Kamu senang mencari jawaban \"kenapa\" tentang alam, dari langit dan cuaca sampai benda-benda kecil di sekitar.",
+          "id": "Kamu senang mencari jawaban \"mengapa\" tentang alam, dari langit dan cuaca sampai benda-benda kecil di sekitar.",
           "en": "You like finding the \"why\" behind nature, from the sky and the weather to tiny things around you."
         },
         "ex": {
-          "id": "Kamu suka memandangi langit malam atau penasaran kenapa pelangi muncul setelah hujan.",
+          "id": "Kamu suka memandangi langit malam atau penasaran mengapa pelangi muncul setelah hujan.",
           "en": "You like gazing at the night sky or wondering why a rainbow appears after rain."
         },
-        "note": {
-          "id": "Pilihan ini lebih ke rasa heran pada alam semesta daripada ke benda atau orang di sekitarmu.",
-          "en": "This is more about wonder at the universe than about the objects or people around you."
-        },
         "calm": {
-          "id": "Pertanyaan yang belum terjawab bukan kekurangan, justru itu yang membuat semuanya seru.",
-          "en": "An unanswered question is not a weakness; it is what makes it exciting."
+          "id": "Pertanyaan yang belum terjawab boleh kamu simpan dulu.",
+          "en": "You can keep an unanswered question for later."
         },
         "icon": "telescope",
         "w": {
@@ -866,12 +786,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Ikan dan padi di satu sawah",
-          "en": "Fish and rice in one field"
+          "id": "Cara petani memelihara ikan di sawah",
+          "en": "How farmers raise fish in rice fields"
         },
         "full": {
-          "id": "Menonton warga desa memelihara ikan di sela tanaman padi sampai keduanya bisa dipanen bersama",
-          "en": "Watching villagers raise fish between rice plants until both can be harvested together"
+          "id": "Menonton petani memelihara ikan sambil menanam padi di sawah yang sama",
+          "en": "Watching farmers raise fish while growing rice in the same field"
         },
         "mean": {
           "id": "Kamu tertarik pada cara manusia menumbuhkan makanan dari alam: menanam, beternak, dan memanen dengan cerdik.",
@@ -880,10 +800,6 @@
         "ex": {
           "id": "Kamu betah menonton video panen buah, cara membuat kompos, atau orang merawat ayam di halaman.",
           "en": "You could happily watch videos of fruit harvests, making compost or people looking after backyard chickens."
-        },
-        "note": {
-          "id": "Yang membedakan video ini adalah asal makanan: cara tanaman dan hewan dibesarkan bersama sampai bisa dipanen.",
-          "en": "What sets this video apart is where food comes from: how plants and animals are raised together until harvest."
         },
         "calm": {
           "id": "Kamu tetap bisa menikmati topik ini walau belum pernah ke sawah sekali pun.",
@@ -903,12 +819,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Cara unik menjelaskan pelajaran",
-          "en": "A clever way to explain a lesson"
+          "id": "Cara seru menjelaskan pelajaran sulit",
+          "en": "Fun ways to explain a hard lesson"
         },
         "full": {
-          "id": "Menonton orang menjelaskan pelajaran sulit memakai sulap, lagu, atau permainan sampai semua paham",
-          "en": "Watching someone explain a hard lesson with magic tricks, songs or games until everyone gets it"
+          "id": "Menonton orang menjelaskan pelajaran sulit lewat lagu atau permainan",
+          "en": "Watching someone explain a hard lesson through a song or a game"
         },
         "mean": {
           "id": "Kamu tertarik pada cara orang belajar dan senang melihat penjelasan yang membuat hal sulit jadi mudah.",
@@ -918,13 +834,9 @@
           "id": "Kamu suka menyimpan video penjelasan yang enak dipahami untuk dibagikan ke grup kelas.",
           "en": "You like saving clear explainer videos to share in the class group chat."
         },
-        "note": {
-          "id": "Fokusnya bukan pada isi pelajarannya, melainkan pada cara cerdik membuat orang lain paham.",
-          "en": "The focus is not the lesson itself but the clever way it is made clear to others."
-        },
         "calm": {
-          "id": "Rasa kagummu pada penjelasan yang bagus menunjukkan kamu peka pada cara orang memahami sesuatu.",
-          "en": "Admiring a good explanation shows you notice how people come to understand things."
+          "id": "Coba ingat penjelasan yang paling mudah kamu pahami, lalu tiru caranya.",
+          "en": "Think of the explanation you found easiest to follow, then borrow its approach."
         },
         "icon": "presentation",
         "w": {
@@ -946,8 +858,8 @@
     "rumpun": null,
     "bidang": null,
     "q": {
-      "id": "Kampungmu mengadakan lomba 17 Agustus dan makan bersama. Kalau kamu mendaftar jadi panitia, pekerjaan mana yang akan kamu suka?",
-      "en": "Your neighbourhood is holding Independence Day games and a shared meal. If you signed up as an organiser, which job would you enjoy?"
+      "id": "Kampungmu mengadakan lomba 17 Agustus dan makan bersama. Kalau ikut menjadi panitia, tugas mana yang paling ingin kamu pegang?",
+      "en": "Your neighbourhood is holding Independence Day games and a shared meal. If you joined the committee, which job would you most like to have?"
     },
     "img": {
       "scene": "Suasana lomba 17 Agustus di kampung: gapura dihias bendera, anak-anak lomba balap karung, remaja membantu panitia di sekitar panggung kecil.",
@@ -957,24 +869,20 @@
       {
         "k": "A",
         "t": {
-          "id": "Mengurus bahan dari kebun",
-          "en": "Handling produce from gardens"
+          "id": "Menyiapkan hasil kebun untuk makan bersama",
+          "en": "Preparing garden produce for the meal"
         },
         "full": {
-          "id": "Memetik pisang, kelapa, dan sayur dari kebun warga, lalu menjaganya tetap segar sampai acara",
-          "en": "Picking bananas, coconuts and vegetables from residents' gardens and keeping them fresh until the event"
+          "id": "Memetik pisang dan sayur dari kebun warga, lalu menyimpannya supaya tetap segar",
+          "en": "Picking bananas and vegetables from residents' gardens and keeping them fresh"
         },
         "mean": {
           "id": "Kamu peduli pada asal dan mutu makanan: dari mana ia datang, bagaimana memilihnya, dan cara menjaganya tetap segar.",
           "en": "You care about where food comes from and its quality: how to pick it and how to keep it fresh."
         },
         "ex": {
-          "id": "Kamu tahu cara memilih mangga yang manis atau penasaran kenapa sayur di kulkas cepat layu.",
+          "id": "Kamu tahu cara memilih mangga yang manis atau penasaran mengapa sayur di kulkas cepat layu.",
           "en": "You know how to pick a sweet mango, or wonder why vegetables in the fridge wilt so fast."
-        },
-        "note": {
-          "id": "Pilihan ini menyoroti bahan pangan dari kebun, sejak dipetik sampai tetap segar saat dihidangkan.",
-          "en": "This pick is about food straight from the garden, from picking to keeping it fresh for the meal."
         },
         "calm": {
           "id": "Tidak apa-apa kalau sesekali salah pilih; mata yang jeli tumbuh dari kebiasaan mencoba.",
@@ -1009,10 +917,6 @@
           "id": "Saat sepupu kecil berkunjung, kamu yang mengajak mereka bermain sambil belajar sesuatu.",
           "en": "When little cousins visit, you are the one who gets them playing and learning something along the way."
         },
-        "note": {
-          "id": "Berbeda dengan sekadar menjaga lomba, kuncinya di sini adalah membimbing anak-anak dan membuat mereka tetap semangat.",
-          "en": "Unlike just running a game, the key here is guiding the children and keeping their spirits up."
-        },
         "calm": {
           "id": "Kalau anak-anak sulit diatur, mencoba cara baru untuk menarik perhatian mereka adalah bagian dari serunya.",
           "en": "If the kids are hard to manage, trying new ways to catch their attention is part of the fun."
@@ -1032,12 +936,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Menjaga pos pertolongan",
-          "en": "Staffing the first-aid post"
+          "id": "Membantu di pos kesehatan",
+          "en": "Helping at the first-aid post"
         },
         "full": {
-          "id": "Menjaga pos minum dan pertolongan pertama, memastikan peserta lomba tidak kelelahan atau terluka",
-          "en": "Running the water and first-aid post, making sure no one in the games gets exhausted or hurt"
+          "id": "Membagikan air minum dan memanggil petugas kesehatan kalau ada peserta yang terluka",
+          "en": "Handing out water and calling the health staff if someone gets hurt"
         },
         "mean": {
           "id": "Kamu ingin semua orang tetap sehat dan aman, dan kamu sigap bertindak saat ada yang tidak enak badan.",
@@ -1048,12 +952,12 @@
           "en": "You always carry balm or plasters in your bag, and friends know who to come to."
         },
         "note": {
-          "id": "Fokusnya pada keadaan tubuh peserta: memperhatikan tanda lelah atau cedera sebelum jadi masalah.",
-          "en": "The focus is the players' bodies: spotting signs of tiredness or injury before they become a problem."
+          "id": "Kamu membantu petugas. Luka tetap ditangani oleh orang yang sudah terlatih.",
+          "en": "You help the staff. Injuries are still treated by trained people."
         },
         "calm": {
-          "id": "Kepedulianmu pada keadaan orang lain adalah kekuatan, bahkan sebelum kamu tahu banyak caranya.",
-          "en": "Caring about how others are doing is a strength, even before you know much about how to help."
+          "id": "Mendengarkan sebentar saja sudah termasuk peduli.",
+          "en": "Listening for a moment already counts as caring."
         },
         "icon": "bandage",
         "w": {
@@ -1069,12 +973,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Memasang lampu dan mikrofon",
-          "en": "Setting up lights and mics"
+          "id": "Menyiapkan lampu dan pengeras suara",
+          "en": "Setting up lights and speakers"
         },
         "full": {
-          "id": "Memasang lampu, kabel, dan pengeras suara agar panggung terang dan suaranya jernih sampai belakang",
-          "en": "Setting up lights, cables and speakers so the stage is bright and the sound is clear all the way to the back"
+          "id": "Membantu teknisi memasang lampu dan mencoba suara mikrofon sebelum acara",
+          "en": "Helping a technician set up lights and test the microphone before the event"
         },
         "mean": {
           "id": "Kamu senang mengatur alat dan perangkat supaya semuanya tersambung dan berfungsi dengan baik.",
@@ -1084,12 +988,8 @@
           "id": "Di rumah, kamu yang dicari saat Wi-Fi mati atau colokan TV tidak tersambung.",
           "en": "At home, you are the one people call when the Wi-Fi drops or the TV will not connect."
         },
-        "note": {
-          "id": "Yang membedakan tugas ini adalah urusan alat dan listrik di balik panggung, bukan tampilan panggungnya.",
-          "en": "What sets this task apart is the equipment and wiring behind the stage, not how the stage looks."
-        },
         "calm": {
-          "id": "Mencari tahu kenapa satu lampu tidak menyala itu seperti memecahkan teka-teki kecil.",
+          "id": "Mencari tahu mengapa satu lampu tidak menyala itu seperti memecahkan teka-teki kecil.",
           "en": "Finding out why one light will not switch on is like solving a little puzzle."
         },
         "icon": "plug",
@@ -1121,10 +1021,6 @@
           "id": "Kamu yang paling bersemangat menghias kelas saat lomba kebersihan atau ulang tahun teman.",
           "en": "You are the most excited one when decorating the classroom for a cleanliness contest or a friend's birthday."
         },
-        "note": {
-          "id": "Tugas ini lebih ke rasa dan keindahan tempat daripada ke alat, uang, atau jumlah barang.",
-          "en": "This task is more about the feel and beauty of the place than about equipment, money or quantities."
-        },
         "calm": {
           "id": "Hiasan sederhana dari bahan bekas pun bisa membuat orang tersenyum.",
           "en": "Even simple decorations from scrap materials can make people smile."
@@ -1143,28 +1039,24 @@
       {
         "k": "F",
         "t": {
-          "id": "Mengelola bazar dan hadiah",
-          "en": "Running the bazaar and prizes"
+          "id": "Mengurus bazar",
+          "en": "Running the bazaar"
         },
         "full": {
-          "id": "Mencari sponsor hadiah dari warung sekitar dan mengatur bazar supaya kas acara tidak tekor",
-          "en": "Finding prize sponsors among local shops and running the bazaar so the event budget does not fall short"
+          "id": "Mengatur barang yang dijual di bazar supaya kas acara bertambah",
+          "en": "Arranging what the bazaar sells so the event fund grows"
         },
         "mean": {
-          "id": "Kamu senang memikirkan cara mengumpulkan dana, mengatur jual-beli, dan memastikan uang cukup untuk semua kebutuhan.",
+          "id": "Kamu senang memikirkan cara mengumpulkan dana, mengatur jual beli, dan memastikan uang cukup untuk semua kebutuhan.",
           "en": "You like thinking about how to raise funds, run buying and selling, and make sure there is enough money for everything."
         },
         "ex": {
           "id": "Saat acara kelas, kamu yang punya ide jualan kue untuk menambah uang kas.",
           "en": "For class events, you are the one with the idea of selling snacks to top up the class fund."
         },
-        "note": {
-          "id": "Kunci pilihan ini adalah dana: mencari dukungan dari usaha sekitar dan mengatur bazar supaya kas aman.",
-          "en": "The key here is funds: getting local shops on board and running the bazaar so the budget stays safe."
-        },
         "calm": {
-          "id": "Ditolak satu warung itu biasa; mencoba warung berikutnya adalah bagian dari prosesnya.",
-          "en": "Being turned down by one shop is normal; trying the next one is part of the process."
+          "id": "Kalau ada barang yang belum laku, kamu bisa mencoba harga atau susunan lain.",
+          "en": "If something does not sell, you can try another price or display."
         },
         "icon": "coins",
         "w": {
@@ -1181,12 +1073,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Memperkirakan kebutuhan acara",
-          "en": "Estimating what the event needs"
+          "id": "Memperkirakan jumlah makanan dan kursi",
+          "en": "Estimating how much food and seating"
         },
         "full": {
-          "id": "Memperkirakan jumlah nasi, gelas, dan kursi dari data tahun lalu supaya semuanya pas",
-          "en": "Estimating how much rice and how many cups and chairs are needed from last year's numbers so it all fits"
+          "id": "Memakai data tahun lalu untuk memperkirakan jumlah nasi, gelas, dan kursi",
+          "en": "Using last year's data to estimate how much rice and how many cups and chairs"
         },
         "mean": {
           "id": "Kamu senang memakai angka dan data untuk menebak dengan cermat, lalu melihat apakah perkiraanmu tepat.",
@@ -1195,10 +1087,6 @@
         "ex": {
           "id": "Kamu suka menebak lama perjalanan dari jarak dan kecepatan, lalu mencocokkannya saat tiba.",
           "en": "You like guessing how long a trip will take from distance and speed, then checking when you arrive."
-        },
-        "note": {
-          "id": "Berbeda dengan mengurus uang, di sini angka dipakai untuk memperkirakan kebutuhan dengan cermat sebelum acara.",
-          "en": "Unlike managing money, the numbers here are used to estimate what is needed carefully before the event."
         },
         "calm": {
           "id": "Perkiraan yang meleset sedikit tetap berguna, dan tahun depan bisa kamu perbaiki.",
@@ -1218,12 +1106,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Menjaga keamanan, jadi penengah",
-          "en": "Security and keeping the peace"
+          "id": "Mengatur kesepakatan antarwarga",
+          "en": "Helping residents agree"
         },
         "full": {
-          "id": "Bertugas di bagian keamanan acara dan menjadi penengah saat ada warga atau peserta yang berselisih",
-          "en": "Joining the event security team and mediating when residents or contestants fall out"
+          "id": "Mendengar usul warga tentang jadwal dan aturan lomba, lalu mencari pilihan yang disetujui bersama",
+          "en": "Hearing residents' ideas about the schedule and rules, then finding what everyone accepts"
         },
         "mean": {
           "id": "Kamu peduli pada keadilan dan senang membantu orang yang berbeda pendapat menemukan kesepakatan.",
@@ -1233,13 +1121,9 @@
           "id": "Saat dua temanmu bertengkar, kamu yang mengajak mereka duduk dan bicara baik-baik.",
           "en": "When two friends argue, you are the one who gets them to sit down and talk it over."
         },
-        "note": {
-          "id": "Pilihan ini soal hubungan antarorang: menimbang pendapat yang berbeda sampai ada jalan tengah yang adil.",
-          "en": "This one is about how people get along: weighing different views until there is a fair middle ground."
-        },
         "calm": {
-          "id": "Tidak semua perselisihan selesai tuntas, dan usaha untuk adil tetap berarti.",
-          "en": "Not every disagreement ends neatly, and trying to be fair still matters."
+          "id": "Kalau ada yang bertengkar, serahkan kepada panitia dewasa.",
+          "en": "If people argue, leave it to the adult organisers."
         },
         "icon": "scale",
         "w": {
@@ -1261,8 +1145,8 @@
     "rumpun": null,
     "bidang": null,
     "q": {
-      "id": "Dalam perjalanan ke sekolah, kamu menemui beberapa hal yang mengganjal. Masalah mana yang paling ingin kamu cari tahu dan bantu atasi?",
-      "en": "On your way to school, you notice a few things that bother you. Which problem would you most like to look into and help fix?"
+      "id": "Di jalan menuju sekolah, kamu melihat beberapa hal yang membuatmu berpikir. Mana yang paling ingin kamu cari tahu lebih jauh?",
+      "en": "On the way to school, you notice several things that make you think. Which one do you most want to look into?"
     },
     "img": {
       "scene": "Seorang siswi berjilbab dan seorang siswa berseragam putih-abu berjalan ke sekolah, melewati jalan tergenang, sungai kecil, warung, dan tembok penuh coretan.",
@@ -1272,24 +1156,20 @@
       {
         "k": "A",
         "t": {
-          "id": "Kabar bohong yang ramai di angkot",
-          "en": "Fake news spreading on the bus"
+          "id": "Kabar bohong yang dipercaya banyak orang",
+          "en": "False news many people believe"
         },
         "full": {
-          "id": "Mendengar penumpang angkot ramai membahas kabar bohong, lalu mencari tahu kenapa banyak yang percaya dan cara meluruskannya dengan sopan",
-          "en": "Hearing passengers discuss a fake story, then finding out why so many believe it and how to correct it politely"
+          "id": "Mencari tahu mengapa kabar bohong yang dibicarakan orang di jalan mudah dipercaya",
+          "en": "Finding out why false news people talk about on the street is easy to believe"
         },
         "mean": {
           "id": "Kamu tertarik pada cara orang berpikir, berbicara, dan saling memengaruhi, serta peduli agar informasi tetap jujur.",
           "en": "You are interested in how people think, talk and influence each other, and you care about information staying honest."
         },
         "ex": {
-          "id": "Kamu suka mengecek dulu kebenaran berita sebelum ikut membagikannya ke grup kelas.",
-          "en": "You like checking whether a story is true before sharing it in the class group."
-        },
-        "note": {
-          "id": "Yang membedakan masalah ini adalah cara orang berbagi dan memercayai informasi, bukan masalah benda atau alam.",
-          "en": "What sets this problem apart is how people share and believe information, not a problem with objects or nature."
+          "id": "Kamu mengecek dulu kebenaran berita sebelum menceritakannya kepada orang lain.",
+          "en": "You check whether a story is true before passing it on."
         },
         "calm": {
           "id": "Meluruskan informasi pelan-pelan, satu orang demi satu orang, tetap membawa perubahan.",
@@ -1310,24 +1190,24 @@
       {
         "k": "B",
         "t": {
-          "id": "Sungai yang tiba-tiba keruh",
-          "en": "A river that turned murky"
+          "id": "Sungai yang mendadak keruh",
+          "en": "A river that suddenly turned murky"
         },
         "full": {
-          "id": "Mengambil contoh air sungai yang keruh, mengamati endapannya, dan mencari tahu dari mana asalnya",
-          "en": "Taking a sample of murky river water, watching what settles and working out where it came from"
+          "id": "Membandingkan warna air dan cuaca beberapa hari untuk mencari penyebab sungai menjadi keruh",
+          "en": "Comparing the water's colour and the weather over several days to find why it turned murky"
         },
         "mean": {
           "id": "Kamu senang menyelidiki kejadian di alam dengan mengamati, mengukur, dan mencari penyebab yang sebenarnya.",
           "en": "You like investigating things in nature by watching, measuring and finding the real cause."
         },
         "ex": {
-          "id": "Kamu penasaran kenapa air sumur berubah rasa saat kemarau, lalu mencari jawabannya.",
+          "id": "Kamu penasaran mengapa air sumur berubah rasa saat kemarau, lalu mencari jawabannya.",
           "en": "You wonder why well water tastes different in the dry season, and go looking for the answer."
         },
         "note": {
-          "id": "Fokusnya pada penyelidikan alam: mencari bukti dari air dan endapan sampai ketemu asal masalahnya.",
-          "en": "The focus is investigating nature: gathering clues from the water and silt until you find the source."
+          "id": "Pengamatannya cukup dari tepi yang aman, bersama guru atau orang dewasa.",
+          "en": "You can observe from a safe spot with a teacher or an adult."
         },
         "calm": {
           "id": "Tidak semua pertanyaan langsung terjawab, dan itu justru yang membuat penyelidikan seru.",
@@ -1347,24 +1227,20 @@
       {
         "k": "C",
         "t": {
-          "id": "Teman yang tertinggal pelajaran",
-          "en": "A friend falling behind"
+          "id": "Adik kelas yang kesulitan membaca",
+          "en": "A younger pupil who finds reading hard"
         },
         "full": {
-          "id": "Mencari cara supaya teman yang sering tertinggal pelajaran bisa mengejar tanpa merasa malu",
-          "en": "Finding ways for a friend who often falls behind in class to catch up without feeling embarrassed"
+          "id": "Mencari cara belajar yang lebih mudah untuk adik kelas yang kamu temani berjalan",
+          "en": "Finding an easier way to learn for a younger pupil you walk with"
         },
         "mean": {
           "id": "Kamu peduli pada cara orang belajar dan ingin setiap orang punya kesempatan untuk paham.",
           "en": "You care about how people learn and want everyone to have a chance to understand."
         },
         "ex": {
-          "id": "Kamu pernah membuat ringkasan berwarna untuk teman yang tidak masuk menjelang ulangan.",
-          "en": "You once made colourful summary notes for a friend who missed class before a test."
-        },
-        "note": {
-          "id": "Pilihan ini menyoroti cara orang belajar, terutama teman yang tertinggal, dan bagaimana membuat mereka tetap percaya diri.",
-          "en": "This highlights how people learn, especially classmates who fall behind, and how to keep them confident."
+          "id": "Kamu pernah membuat kartu kata bergambar supaya adikmu lebih mudah menghafal.",
+          "en": "You once made picture word cards so your younger sibling could remember them."
         },
         "calm": {
           "id": "Bantuan kecil yang rutin sering lebih berarti daripada penjelasan panjang sekali saja.",
@@ -1388,7 +1264,7 @@
           "en": "A neighbour's quiet shop"
         },
         "full": {
-          "id": "Mencari tahu kenapa warung tetangga sepi pembeli dan mencoba ide supaya dagangannya laku lagi",
+          "id": "Mencari tahu mengapa warung tetangga sepi pembeli dan mencoba ide supaya dagangannya laku lagi",
           "en": "Finding out why a neighbour's shop has few customers and trying ideas to get things selling again"
         },
         "mean": {
@@ -1398,10 +1274,6 @@
         "ex": {
           "id": "Kamu pernah memberi usul pada keluarga soal harga paket atau cara memajang dagangan.",
           "en": "You have suggested bundle prices or new ways to display goods to your family."
-        },
-        "note": {
-          "id": "Kunci pilihan ini adalah pembeli dan dagangan: kenapa orang memilih belanja di satu tempat dan tidak di tempat lain.",
-          "en": "The key here is customers and goods: why people shop in one place and not another."
         },
         "calm": {
           "id": "Ide yang belum berhasil tetap memberi petunjuk tentang apa yang perlu dicoba berikutnya.",
@@ -1425,8 +1297,8 @@
           "en": "A road that always floods"
         },
         "full": {
-          "id": "Mengamati kenapa jalan depan sekolah selalu tergenang dan membuat rancangan saluran air sederhana",
-          "en": "Working out why the road in front of school always floods and sketching a simple drain to fix it"
+          "id": "Mencari tahu mengapa jalan depan sekolah tergenang, lalu menggambar saluran air sederhana",
+          "en": "Finding out why the road outside school floods, then sketching a simple drain"
         },
         "mean": {
           "id": "Kamu senang mencari jalan keluar yang bisa dibangun atau dipasang, agar masalah sehari-hari benar-benar teratasi.",
@@ -1435,10 +1307,6 @@
         "ex": {
           "id": "Kamu pernah mengakali rak sepatu yang goyang atau membuat penampung air hujan dari botol bekas.",
           "en": "You have fixed a wobbly shoe rack or made a rainwater catcher from old bottles."
-        },
-        "note": {
-          "id": "Berbeda dengan sekadar mengamati, pilihan ini mengajakmu merancang perbaikan fisik yang bisa dibangun dan diuji.",
-          "en": "Unlike just observing, this pick asks you to design a physical fix that can be built and tested."
         },
         "calm": {
           "id": "Rancangan pertama jarang langsung berhasil, dan memperbaikinya adalah inti dari serunya.",
@@ -1458,24 +1326,24 @@
       {
         "k": "F",
         "t": {
-          "id": "Teman yang sering pusing",
-          "en": "Friends who keep getting dizzy"
+          "id": "Teman yang sering lemas di pagi hari",
+          "en": "Friends who often feel weak in the morning"
         },
         "full": {
-          "id": "Mencari tahu kenapa banyak teman sering pusing di siang hari, dari pola tidur sampai kebiasaan minum",
-          "en": "Finding out why many friends feel dizzy at midday, from how they sleep to how much they drink"
+          "id": "Mencari tahu bagaimana tidur dan sarapan berpengaruh pada tubuh di pagi hari",
+          "en": "Finding out how sleep and breakfast affect the body in the morning"
         },
         "mean": {
           "id": "Kamu peka pada keluhan tubuh orang di sekitarmu dan ingin tahu penyebabnya agar mereka bisa lebih sehat.",
           "en": "You notice when people around you feel unwell and want to know why so they can be healthier."
         },
         "ex": {
-          "id": "Kamu memperhatikan kalau teman pucat atau lemas, lalu bertanya apakah ia sudah makan.",
-          "en": "You notice when a friend looks pale or tired and ask whether they have eaten."
+          "id": "Kamu merasa lebih segar saat sempat sarapan, lalu mencari tahu alasannya.",
+          "en": "You feel better when you have breakfast and look up why."
         },
         "note": {
-          "id": "Fokusnya pada kesehatan teman sehari-hari, dari tidur sampai minum, bukan pada lingkungan atau pelajaran.",
-          "en": "The focus is friends' everyday health, from sleep to drinking water, not the surroundings or lessons."
+          "id": "Kamu belajar tentang kesehatan sehari-hari. Kalau temanmu sakit, antar ke UKS.",
+          "en": "You learn about everyday health. If a friend is unwell, take them to the school health room."
         },
         "calm": {
           "id": "Pertanyaan sederhana seperti \"tadi sudah sarapan?\" bisa jadi awal yang sangat berarti.",
@@ -1510,10 +1378,6 @@
           "id": "Kamu suka membayangkan bagaimana sudut sekolah yang membosankan bisa jadi lebih berwarna.",
           "en": "You like imagining how a boring corner of school could become more colourful."
         },
-        "note": {
-          "id": "Pilihan ini lebih ke mengubah suasana lewat gambar dan warna daripada memperbaiki fungsi sebuah tempat.",
-          "en": "This is more about changing the mood through pictures and colour than fixing how a place works."
-        },
         "calm": {
           "id": "Karya bersama tidak perlu sempurna; justru coretan banyak tangan membuatnya punya cerita.",
           "en": "A shared artwork does not need to be perfect; many hands give it a story."
@@ -1532,24 +1396,24 @@
       {
         "k": "H",
         "t": {
-          "id": "Sisa makanan di kantin",
-          "en": "Leftover food at the canteen"
+          "id": "Daun dan sisa sayur yang menumpuk",
+          "en": "Piles of leaves and vegetable scraps"
         },
         "full": {
-          "id": "Mengolah sisa makanan kantin menjadi pupuk kompos untuk kebun sayur atau pakan ikan sekolah",
-          "en": "Turning canteen leftovers into compost for the school vegetable garden or feed for its fish"
+          "id": "Mencari tahu cara mengubah daun kering dan sisa sayur di pinggir jalan menjadi pupuk tanaman",
+          "en": "Finding out how dry leaves and vegetable scraps by the road can become plant fertiliser"
         },
         "mean": {
           "id": "Kamu senang memikirkan bagaimana alam dan makanan saling terhubung, dari sisa makanan dan tanah sampai tanaman dan hewan.",
           "en": "You like thinking about how nature and food connect, from leftovers and soil to plants and animals."
         },
         "ex": {
-          "id": "Kamu penasaran kenapa kulit buah bisa menyuburkan tanah, atau pernah mencoba membuat kompos di rumah.",
+          "id": "Kamu penasaran mengapa kulit buah bisa menyuburkan tanah, atau pernah mencoba membuat kompos di rumah.",
           "en": "You wonder how fruit peel makes soil richer, or have tried making compost at home."
         },
         "note": {
-          "id": "Yang membedakan pilihan ini adalah daur makanan: sisa kantin kembali menjadi pupuk atau pakan untuk makhluk hidup.",
-          "en": "What sets this apart is the food cycle: canteen leftovers turn back into compost or feed for living things."
+          "id": "Daun dan sisa sayur bisa menjadi pupuk yang disebut kompos.",
+          "en": "Leaves and vegetable scraps can turn into a fertiliser called compost."
         },
         "calm": {
           "id": "Kalau kompos pertamamu bau, itu tanda kamu sedang belajar mengatur campurannya.",
@@ -1574,8 +1438,8 @@
     "rumpun": null,
     "bidang": null,
     "q": {
-      "id": "Di akhir tahun, sekolahmu memberi piala kecil kepada siswa yang sudah membantu orang lain. Kamu paling ingin mendapat piala itu karena apa?",
-      "en": "At the end of the year, your school gives a small trophy to students who have helped others. What would you most like to earn it for?"
+      "id": "Akhir tahun ini, sekolahmu memberi piala kecil untuk siswa yang pernah membantu orang lain. Karena bantuan apa kamu paling ingin menerimanya?",
+      "en": "At the end of the year, your school gives a small trophy to students who have helped others. For what kind of help would you most like to receive it?"
     },
     "img": {
       "scene": "Seorang siswa menerima piala kecil dari guru di halaman sekolah; orang-orang yang pernah ia bantu bertepuk tangan.",
@@ -1585,12 +1449,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Membuat dagangan kantin laris",
-          "en": "Making the canteen sell out"
+          "id": "Membantu kantin lebih ramai",
+          "en": "Helping the canteen get busier"
         },
         "full": {
-          "id": "Membantu penjual kantin menyusun harga paket hemat sampai dagangannya laris dan untungnya naik",
-          "en": "Helping the canteen seller put together budget bundles until the food sells out and the profit goes up"
+          "id": "Membantu penjual kantin menyusun paket makanan yang harganya cocok untuk siswa",
+          "en": "Helping a canteen seller put together meals at a price that suits students"
         },
         "mean": {
           "id": "Kamu senang ketika ide dan hitunganmu membuat usaha orang lain berjalan lebih baik.",
@@ -1599,10 +1463,6 @@
         "ex": {
           "id": "Kamu pernah membantu kakak atau orang tua mencatat penjualan online dan memikirkan promosinya.",
           "en": "You have helped an older sibling or parent track online sales and think up promotions."
-        },
-        "note": {
-          "id": "Rasa bangga di pilihan ini datang dari usaha orang lain yang tumbuh, terutama lewat harga dan untung yang membaik.",
-          "en": "The pride here comes from someone's business growing, especially through better prices and profit."
         },
         "calm": {
           "id": "Bantuan kecil seperti ide nama paket pun bisa membuat perbedaan besar.",
@@ -1626,8 +1486,8 @@
           "en": "Saving a garden from pests"
         },
         "full": {
-          "id": "Membantu tetangga mengatasi hama sampai tanaman cabai dan tomatnya bisa dipanen lagi",
-          "en": "Helping a neighbour deal with pests until their chilli and tomato plants can be harvested again"
+          "id": "Membantu tetangga mengatasi hama supaya tanaman cabainya bisa dipanen",
+          "en": "Helping a neighbour deal with pests so the chillies can be harvested"
         },
         "mean": {
           "id": "Kamu senang ketika tanaman atau hewan yang kamu bantu rawat kembali sehat dan memberi hasil.",
@@ -1637,13 +1497,9 @@
           "id": "Kamu ikut mencari cara mengusir semut dari pohon jambu atau merawat ayam yang sakit.",
           "en": "You have looked for ways to keep ants off a guava tree or helped care for a sick chicken."
         },
-        "note": {
-          "id": "Fokusnya pada tanaman yang kembali sehat dan berbuah, hasil dari merawat dan mencari tahu penyebab hama.",
-          "en": "The focus is plants that recover and bear fruit again, thanks to care and finding out what caused the pests."
-        },
         "calm": {
-          "id": "Merawat makhluk hidup butuh sabar, dan kesabaranmu adalah kekuatan.",
-          "en": "Caring for living things takes patience, and your patience is a strength."
+          "id": "Kalau lupa menyiram sehari, kamu bisa melanjutkannya besok.",
+          "en": "If you forget to water for a day, you can carry on tomorrow."
         },
         "icon": "sprout",
         "w": {
@@ -1673,10 +1529,6 @@
         "ex": {
           "id": "Kamu yang biasanya diminta mengedit video ulang tahun teman atau memilih lagu untuk acara kelas.",
           "en": "You are usually the one asked to edit a friend's birthday video or choose songs for class events."
-        },
-        "note": {
-          "id": "Yang membedakan pilihan ini adalah perasaan penonton: karyamu membuat orang tertawa lalu terharu.",
-          "en": "What sets this apart is how the audience feels: your work makes people laugh and then tear up."
         },
         "calm": {
           "id": "Karyamu tidak harus viral; satu orang yang tersentuh sudah sangat berarti.",
@@ -1711,13 +1563,9 @@
           "id": "Kamu pernah membantu teman menyusun kata-kata untuk menyampaikan keberatan kepada wali kelas dengan sopan.",
           "en": "You have helped a friend find the right words to raise a concern with the homeroom teacher politely."
         },
-        "note": {
-          "id": "Pilihan ini menyoroti suara warga yang akhirnya didengar, lewat kata-kata yang tersusun jelas dan sopan.",
-          "en": "This highlights people's voices finally being heard, through words put together clearly and politely."
-        },
         "calm": {
-          "id": "Perubahan kecil seperti satu lampu jalan yang menyala lagi tetap patut dibanggakan.",
-          "en": "A small change, like one street light working again, is still worth being proud of."
+          "id": "Satu usulan kecil pun boleh disampaikan.",
+          "en": "Even one small suggestion can be raised."
         },
         "icon": "megaphone",
         "w": {
@@ -1733,28 +1581,28 @@
       {
         "k": "E",
         "t": {
-          "id": "Membantu guru yang sudah lanjut usia",
-          "en": "Helping an elderly teacher"
+          "id": "Menemani guru yang sudah sepuh",
+          "en": "Keeping an elderly teacher company"
         },
         "full": {
-          "id": "Menuntun guru yang sudah lanjut usia naik tangga dan mengingatkan jam minum obatnya sampai beliau sehat lagi",
-          "en": "Helping an elderly teacher up the stairs and reminding them to take their medicine until they are well again"
+          "id": "Menemani guru yang sudah sepuh berjalan pelan setiap pagi di halaman sekolah",
+          "en": "Walking slowly around the school yard each morning with an elderly teacher"
         },
         "mean": {
-          "id": "Kamu bangga ketika perhatianmu membantu seseorang pulih, lebih kuat, atau lebih nyaman dengan tubuhnya.",
-          "en": "You feel proud when your care helps someone recover, get stronger or feel more comfortable in their body."
+          "id": "Kamu suka membantu orang supaya tubuhnya tetap bergerak dan nyaman.",
+          "en": "You like helping people stay active and comfortable."
         },
         "ex": {
-          "id": "Kamu sabar menemani keluarga yang sakit, mengingatkan minum obat, atau memijat pundak yang pegal.",
-          "en": "You patiently keep a sick family member company, remind them to take medicine or rub their sore shoulders."
+          "id": "Kamu berjalan pelan di samping nenek dan berhenti saat beliau ingin istirahat.",
+          "en": "You walk slowly beside your grandmother and stop when she wants to rest."
         },
         "note": {
-          "id": "Berbeda dengan membantu lewat benda atau uang, di sini kamu menjaga kesehatan seseorang secara langsung.",
-          "en": "Unlike helping with objects or money, here you look after someone's health directly."
+          "id": "Bantuanmu berupa menemani. Urusan obat tetap ditangani keluarga dan tenaga kesehatan.",
+          "en": "Your help is company. Medicine is still handled by family and health workers."
         },
         "calm": {
-          "id": "Kemajuan kecil setiap hari sama berharganya dengan kesembuhan besar.",
-          "en": "Small progress each day is just as valuable as a full recovery."
+          "id": "Berjalan sebentar saja sudah berarti.",
+          "en": "Even a short walk is good."
         },
         "icon": "hand-heart",
         "w": {
@@ -1770,12 +1618,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Membuat pengingat tugas otomatis",
-          "en": "Making an automatic task reminder"
+          "id": "Membuat pengingat tugas untuk kelas",
+          "en": "Making homework reminders for the class"
         },
         "full": {
-          "id": "Membuat pengingat jadwal otomatis untuk grup kelas sehingga tidak ada lagi yang lupa tugas",
-          "en": "Setting up an automatic schedule reminder for the class group so no one forgets assignments any more"
+          "id": "Mengatur pengingat otomatis di grup kelas supaya tidak ada yang lupa tugas",
+          "en": "Setting up automatic reminders in the class group so nobody forgets homework"
         },
         "mean": {
           "id": "Kamu bangga ketika alat atau sistem yang kamu atur membuat pekerjaan orang lain lebih mudah dan cepat.",
@@ -1785,13 +1633,9 @@
           "id": "Kamu pernah mengatur ulang HP orang tua supaya tidak lemot atau membuat tabel yang menghitung sendiri.",
           "en": "You have reset a parent's phone so it is not slow, or made a spreadsheet that does the sums itself."
         },
-        "note": {
-          "id": "Kunci pilihan ini adalah alat digital yang bekerja sendiri sehingga masalah kecil tidak terulang.",
-          "en": "The key here is a digital tool that runs by itself so a small problem does not happen again."
-        },
         "calm": {
-          "id": "Tidak apa-apa kalau caramu masih coba-coba; banyak alat hebat lahir dari utak-atik.",
-          "en": "It is fine if you are still experimenting; many great tools come from tinkering."
+          "id": "Tidak apa-apa kalau caramu masih coba-coba.",
+          "en": "It is fine if you are still trying things out."
         },
         "icon": "calendar-clock",
         "w": {
@@ -1811,8 +1655,8 @@
           "en": "Teaching a younger student"
         },
         "full": {
-          "id": "Menemani adik kelas belajar tiap minggu sampai nilai ulangannya naik dan ia lebih percaya diri",
-          "en": "Studying with a younger student every week until their test marks go up and they feel more confident"
+          "id": "Menemani adik kelas belajar tiap minggu sampai ia lebih percaya diri",
+          "en": "Studying with a younger pupil every week until they feel more confident"
         },
         "mean": {
           "id": "Kamu bangga ketika orang yang kamu bimbing akhirnya paham dan percaya pada kemampuannya sendiri.",
@@ -1821,10 +1665,6 @@
         "ex": {
           "id": "Kamu senang saat teman yang kamu ajari soal sulit akhirnya bilang, \"Oh, ternyata gitu!\"",
           "en": "You love it when a friend you helped with a hard question finally says, \"Oh, so that's how it works!\""
-        },
-        "note": {
-          "id": "Fokusnya pada perkembangan seseorang yang sedang belajar: bukan hanya nilainya, tetapi juga rasa percaya dirinya.",
-          "en": "The focus is how a learner grows: not just the marks but the confidence too."
         },
         "calm": {
           "id": "Setiap orang belajar dengan kecepatan berbeda, dan sabarmu sangat berarti.",
@@ -1845,12 +1685,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Mengukur tinggi tiang bendera",
-          "en": "Measuring the flagpole"
+          "id": "Mengukur tiang untuk tali bendera baru",
+          "en": "Measuring the pole for a new flag rope"
         },
         "full": {
-          "id": "Menghitung tinggi tiang bendera dari panjang bayangannya supaya tali baru yang dibeli sekolah pas ukurannya",
-          "en": "Working out the flagpole's height from its shadow so the new rope the school buys is the right length"
+          "id": "Menghitung tinggi tiang dari bayangannya supaya tali bendera yang dibeli sekolah pas",
+          "en": "Working out the pole's height from its shadow so the school buys the right rope"
         },
         "mean": {
           "id": "Kamu bangga ketika pengamatan dan hitunganmu yang teliti terbukti benar di dunia nyata.",
@@ -1859,10 +1699,6 @@
         "ex": {
           "id": "Kamu suka menebak berapa butir permen dalam toples atau berapa lama lilin akan habis, lalu mengeceknya.",
           "en": "You like guessing how many sweets are in a jar or how long a candle will last, then checking."
-        },
-        "note": {
-          "id": "Bantuanmu di sini berupa hitungan yang tepat, sehingga sekolah tidak salah membeli.",
-          "en": "Your help here is an accurate sum, so the school does not buy the wrong thing."
         },
         "calm": {
           "id": "Kalau hitunganmu meleset, kamu bisa mengukur lagi dan mencari tahu letak kelirunya.",

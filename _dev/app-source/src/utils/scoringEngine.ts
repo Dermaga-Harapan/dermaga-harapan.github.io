@@ -254,7 +254,37 @@ export function calculateAssessmentResult(
     };
   });
 
+  /* one sentence per habit, so what is noticed matches what the student chose (v146) */
+  const NOTICE: Record<string, string> = {
+    "social": "Kamu peka pada perasaan orang lain dan memikirkannya sebelum bertindak.",
+    "collaboration": "Kamu nyaman mengerjakan sesuatu bersama orang lain, berbagi tugas, dan mencari jalan keluar berdua atau bertiga.",
+    "communication": "Kamu senang menyampaikan ide, lewat obrolan, tulisan, atau cerita, sampai orang lain ikut paham.",
+    "analytical": "Kamu suka menimbang alasan sebelum setuju. Kamu membandingkan beberapa kemungkinan dulu, baru menarik kesimpulan.",
+    "scientific": "Kamu suka menguji dugaan. Kamu ingin melihat sendiri buktinya lewat percobaan atau pengamatan.",
+    "curiosity": "Kamu selalu ingin tahu alasan di balik sesuatu. Setelah tahu 'apa', kamu lanjut bertanya 'kenapa' dan 'bagaimana'.",
+    "systems": "Kamu bisa melihat gambaran besarnya, lalu menemukan bagaimana tiap bagian saling memengaruhi.",
+    "structured": "Kamu nyaman bekerja dengan urutan yang jelas, catatan yang rapi, dan tugas yang selesai satu per satu.",
+    "problem_solving": "Saat ada masalah, kamu cepat mencari cara yang bisa langsung dicoba, lalu memperbaikinya sambil jalan.",
+    "initiative": "Kamu punya dorongan dari dalam diri dan berani mengambil langkah pertama tanpa menunggu disuruh.",
+    "adaptability": "Kamu luwes. Saat rencana awal tidak jalan, kamu mencari cara lain yang lebih pas dengan keadaan.",
+    "persistence": "Kamu bertahan saat menemui kesulitan dan terus mencoba sampai menemukan caranya."
+  };
+  const NOTICE_EN: Record<string, string> = {
+    "social": "You are sensitive to how other people feel, and you think about it before you act.",
+    "collaboration": "You are comfortable working on something with other people, sharing tasks and finding a way out together.",
+    "communication": "You enjoy getting ideas across, in talk, writing or stories, until other people understand them too.",
+    "analytical": "You like to weigh the reasons before you agree. You compare a few possibilities first, then draw a conclusion.",
+    "scientific": "You like to test a guess. You want to see the evidence yourself, by trying it out or watching closely.",
+    "curiosity": "You always want to know the reason behind things. Once you know 'what', you go on to ask 'why' and 'how'.",
+    "systems": "You can see the whole picture, then find how each part affects the others.",
+    "structured": "You are comfortable with a clear order, tidy notes and tasks finished one by one.",
+    "problem_solving": "When there is a problem, you quickly look for something you can try right away, then improve it as you go.",
+    "initiative": "You have your own inner drive, and you dare to take the first step without waiting to be told.",
+    "adaptability": "You are flexible. When the first plan does not work, you look for another way that suits the situation.",
+    "persistence": "You hold on when things get hard, and you keep trying until you find the way."
+  };
   const whatWeNotice = topN.slice(0, 3).map(id => {
+    if (NOTICE[id]) return NOTICE[id];
     if (id === 'social' || id === 'collaboration' || id === 'communication') {
       return "Kamu terlihat nyaman melibatkan orang lain saat menghadapi hal baru. Daripada bekerja sendiri, kamu lebih suka berdiskusi, bertukar ide, dan memahami perasaan orang lain untuk menemukan jalan keluar. Ini bekal yang baik untuk memimpin kelak.";
     }
@@ -280,6 +310,7 @@ export function calculateAssessmentResult(
   });
 
   const whatWeNotice_en = topN.slice(0, 3).map(id => {
+    if (NOTICE_EN[id]) return NOTICE_EN[id];
     if (id === 'social' || id === 'collaboration' || id === 'communication') {
       return "You appear very natural when engaging others in new challenges. Rather than working in isolation, you view dialogue, perspective-sharing, and empathy as the core keys to unlocking superior outcomes. This is an exceptional foundation for future leadership.";
     }

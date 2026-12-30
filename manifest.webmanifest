@@ -1,7 +1,7 @@
 {
   "name": "Dermaga Harapan: Eksplorasi Potensi Pelajar",
   "short_name": "Dermaga Harapan",
-  "description": "Asesmen minat dan gaya berpikir untuk pelajar SMP, SMA, dan SMK. Bisa dikerjakan tanpa internet setelah dibuka sekali.",
+  "description": "Eksplorasi minat dan jurusan untuk pelajar SMP, SMA, dan SMK. Bisa dikerjakan tanpa internet setelah dibuka sekali.",
   "lang": "id",
   "start_url": "./index.html?app=1",
   "scope": "./",

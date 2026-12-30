@@ -19,10 +19,13 @@
   } else {
     const hm = /[#&]h=([\w-]+)/.exec(location.hash); const fromLink = hm && DH.unpackResult(hm[1]);
     const own = DH.result();
-    if (fromLink) R = own && own.cert && own.cert === fromLink.cert ? own : fromLink;
+    const same = fromLink && own && (own.cert && own.cert === fromLink.cert || JSON.stringify(own.answers) === JSON.stringify(fromLink.answers));
+    if (fromLink) R = same ? own : fromLink;
     else R = own;
     if (!R) { location.replace('index.html#mulai'); return; }
   }
+  /* a shared link carries no name or school (DH.shareLink) */
+  if (R.bio.name === '-') { R.anon = true; R.bio = { ...R.bio, name: L('Siswa', 'Student'), school: L('Dari tautan', 'From a link') }; }
   const P = DH.compute(R);
   /* straight from the test (tiba=1; peti=1 from older links): the arrival cinematic plays, then Kilas 1 */
   const arrive = !!(url.searchParams.get('tiba') || url.searchParams.get('peti'));
@@ -806,7 +809,7 @@
     return pages;
   }
   /* the link that opens these results on any device (samples: their own page) */
-  const link = () => R.sample ? location.origin + location.pathname.replace(/[^/]*$/, '') + 'hasil.html?profil=' + encodeURIComponent(R.sampleId) : DH.resultLink(R);
+  const link = () => R.sample ? location.origin + location.pathname.replace(/[^/]*$/, '') + 'hasil.html?profil=' + encodeURIComponent(R.sampleId) : DH.shareLink(R);
   /* the two-page report for parents and the school counsellor, with the result link as a QR code */
   async function parentPages() {
     await document.fonts.ready; const W = 1240, H = 1754, M0 = 96, CW = W - M0 * 2; const pages = []; let x, y;
@@ -839,7 +842,7 @@
     body(`${stageLabel()}: ${stageValue()}`, 22, 2, colW); if (targetDirection() !== stageValue()) body(targetDirection(), 22, 2, colW); y += 8;
     tiers.slice(0, 3).forEach(m => { body(`• ${X(m, 'tierLabel')}: ${X(m, 'majorName')} (${m.matchScore}%)`, 22, 2, colW); y += 6; });
     careers.slice(0, 2).forEach(c => { body(`• ${L('Bidang kerja', 'Field of work')}: ${X(c, 'title')} (${c.matchScore}%)`, 22, 2, colW); y += 6; });
-    DH.qrDraw(x, R.sample ? link() : DH.qrLink(R), qx, yDir - 8, qr); x.strokeStyle = K.ink; x.lineWidth = 2; x.strokeRect(qx, yDir - 8, qr, qr);
+    DH.qrDraw(x, link(), qx, yDir - 8, qr); x.strokeStyle = K.ink; x.lineWidth = 2; x.strokeRect(qx, yDir - 8, qr, qr);
     x.fillStyle = K.muted; x.font = F(500, 17, 't'); x.textAlign = 'center'; x.fillText(L('Pindai untuk membuka', 'Scan to open the'), qx + qr / 2, yDir + qr + 24); x.fillText(L('hasil lengkap', 'full results'), qx + qr / 2, yDir + qr + 46); x.textAlign = 'left';
     /* page 2: for parents, things to talk about, this week, notes and signatures */
     pg(2); const ps = P.parentSummary || {};
@@ -873,7 +876,7 @@
       <div class="btn-row"><a class="btn btn--secondary" href="${DH.esc(wa)}" target="_blank" rel="noopener">${L('Kirim lewat WhatsApp', 'Send on WhatsApp')}</a>${navigator.share ? `<button class="btn btn--secondary" type="button" data-share-link>${L('Bagikan…', 'Share…')}</button>` : ''}<button class="btn btn--secondary" type="button" data-qr-dl>${L('Unduh QR', 'Download QR')}</button></div>
       ${R.sample ? '' : `<p class="t-small muted linkdlg__warn">${icon('shield')}<span>${L('Seluruh hasil ada di dalam tautan ini. Salinannya juga masuk ke catatan tim Dermaga Harapan untuk ditinjau ulang. Siapa pun yang memegang tautan atau QR ini bisa membuka hasilmu, jadi bagikan hanya ke orang yang kamu percaya.', 'The whole result is inside this link. A copy also goes to the records of the Dermaga Harapan team for review. Anyone holding this link or QR code can open your results, so share it only with people you trust.')}</span></p>`}
       <div class="btn-row"><button class="btn btn--secondary" type="button" data-close>${L('Tutup', 'Close')}</button></div></div>`;
-    const qc = DH.qrCanvas(R.sample ? u : DH.qrLink(R), 720); qc.setAttribute('role', 'img'); qc.setAttribute('aria-label', L('Kode QR tautan hasil', 'QR code of the result link')); dlg.querySelector('[data-qr]').appendChild(qc);
+    const qc = DH.qrCanvas(u, 720); qc.setAttribute('role', 'img'); qc.setAttribute('aria-label', L('Kode QR tautan hasil', 'QR code of the result link')); dlg.querySelector('[data-qr]').appendChild(qc);
     const st = dlg.querySelector('[data-link-st]');
     dlg.querySelector('[data-copy-link]').onclick = async () => { try { await navigator.clipboard.writeText(u); st.textContent = L('Tautan tersalin.', 'Link copied.'); } catch (e) { dlg.querySelector('input').select(); st.textContent = L('Tekan Ctrl/⌘ + C untuk menyalin.', 'Press Ctrl/⌘ + C to copy.'); } };
     const sh = dlg.querySelector('[data-share-link]'); if (sh) sh.onclick = async () => { try { await navigator.share({ title: 'Dermaga Harapan', text: L(`Hasil asesmen ${name}`, `${name}'s results`), url: u }); } catch (e) { /* closed */ } };
@@ -912,7 +915,7 @@
     const sharedNote = R.shared ? `<p class="shared-note">${icon('link')}<span>${L('Kamu membuka hasil ini dari tautan. Hasil belum tersimpan di perangkat ini.', 'You opened these results from a link. They are not saved on this device yet.')}</span><button class="btn btn--sm btn--secondary" type="button" data-save-shared>${L('Simpan di perangkat ini', 'Save on this device')}</button></p>` : '';
     const smp = phase === 'smp' && stage.smpTrack, tk = smp ? smpTrack() : '', used = new Set();
     const rows = tk === 'SMK' ? stage.smpTrack.smkMajors.slice(0, 3).map(m => [X(m, 'name'), X(m, 'whyFit')]) : tiers.slice(0, 3).map(m => [X(m, 'majorName'), whyLine(m, used)]);
-    const h = !smp ? L(`${esc(name)}, ini 3 jurusan yang paling dekat denganmu`, `${esc(name)}, these 3 majors are closest to you`)
+    const h = R.anon ? L('Hasil eksplorasi siswa ini', 'This student\'s results') : !smp ? L(`${esc(name)}, ini 3 jurusan yang paling dekat denganmu`, `${esc(name)}, these 3 majors are closest to you`)
       : tk === 'both' ? L(`${esc(name)}, SMA dan SMK sama-sama cocok untukmu`, `${esc(name)}, SMA and SMK both suit you`) : L(`${esc(name)}, ${tk} lebih cocok untukmu`, `${esc(name)}, ${tk} suits you better`);
     const sb = !smp ? '' : tk === 'SMK' ? L('Tiga jurusan SMK yang paling dekat dengan kebiasaanmu:', 'The three SMK programmes closest to your habits:') : L('Jurusan kuliah yang bisa kamu tuju nanti:', 'University majors you could aim for later:');
     const x = (stage.weeklyExperiments || [])[0];
@@ -928,7 +931,7 @@
   /* certificate, downloads and the link: at the end of the report */
   function saveBlock() {
     const certLine = R.cert ? `<p class="cert"><span>${L('No. sertifikat', 'Certificate no.')} ${esc(R.cert)}</span><button type="button" data-verify-cert>${L('Verifikasi Keaslian', 'Verify authenticity')}</button></p>`
-      : `<p class="cert">${L('Profil contoh: tidak ada sertifikat.', 'Sample profile: no certificate.')}</p>`;
+      : `<p class="cert">${R.sample ? L('Profil contoh: tidak ada sertifikat.', 'Sample profile: no certificate.') : L('Hasil dari tautan: tidak ada sertifikat.', 'Result from a link: no certificate.')}</p>`;
     return `<section class="simpan" id="simpan" aria-labelledby="simpan-h"><div class="banner"><span class="banner__orn" aria-hidden="true"><i class="orn-compass"></i><i class="banner__waves"></i></span>
         <div><h2 id="simpan-h" tabindex="-1">${L('Simpan atau bagikan hasilmu', 'Save or share your results')}</h2><p>${R.cert ? L('Laporan 2 halaman paling cocok dibawa ke orang tua atau guru BK. PDF lengkap memuat infografis, sertifikat, dan laporanmu.', 'The 2-page report is the best one to bring to parents or a counsellor. The full PDF holds your infographic, certificate and report.') : L('Laporan 2 halaman paling cocok dibawa ke orang tua atau guru BK.', 'The 2-page report is the best one to bring to parents or a counsellor.')}</p>${certLine}</div>
         <div class="dlbtns"><button class="btn btn--primary" type="button" data-dl="parent">${L('Laporan untuk Orang Tua & Guru BK', 'Report for parents & counsellor')}</button>

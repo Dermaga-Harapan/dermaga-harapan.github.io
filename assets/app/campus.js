@@ -77,7 +77,7 @@
     const held = root.contains(document.activeElement) && ['filter', 'dgroup'].find(k => k in document.activeElement.dataset), heldV = held && document.activeElement.dataset[held];
     root.innerHTML = `
       <div class="cbar" id="cari"><div><p class="slate"><span class="slate__n">01</span><span>${L('Cari rute', 'Find your route')}</span></p><h2 class="cbar__h">${L('Cari agenda, beasiswa, atau tautan resmi', 'Search the timeline, scholarships or official links')}</h2></div>
-        ${hasResult ? `<a class="btn btn--secondary" href="hasil.html">← ${L('Kembali ke hasil asesmenmu', 'Back to my assessment results')}</a>` : ''}</div>
+        ${hasResult ? `<a class="btn btn--secondary" href="hasil.html">← ${L('Kembali ke hasilmu', 'Back to my results')}</a>` : ''}</div>
       <div class="controls">
         <form class="search" role="search" data-search>
           <div class="search__box"><label class="sr-only" for="cq">${L('Cari jadwal atau tautan resmi', 'Search the timeline or official links')}</label><input id="cq" value="${esc(query)}" autocomplete="off" placeholder="${L('Contoh: KIP Kuliah, jadwal UI, biaya UKT ITB', 'For example: KIP Kuliah, UI dates, ITB tuition')}">

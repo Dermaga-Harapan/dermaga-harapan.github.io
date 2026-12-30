@@ -48,15 +48,16 @@
     let d = document.getElementById('dh-terms');
     if (!d) { d = document.createElement('dialog'); d.id = 'dh-terms'; d.className = 'dlg dlg--terms'; d.setAttribute('aria-labelledby', 'dh-terms-h'); document.body.appendChild(d); }
     const rows = [
-      [L('Yang dicatat', 'What we record'), L('Nama, sekolah, kelas, jenjang, cita-cita, jawaban, serta tautan dan QR hasilmu. Penilaian dan komentarmu juga, kalau kamu mengirimnya.', 'Your name, school, grade, level, aspiration, answers, and the link and QR code to your result. Your rating and comment too, if you send them.')],
+      [L('Yang dicatat', 'What we record'), L('Nama, sekolah, kelas, jenjang, cita-cita, jawaban, serta tautan dan QR hasilmu. Penilaian dan komentarmu juga, kalau kamu mengirimnya. Nama panggilan sudah cukup, dan cita-cita boleh dikosongkan.', 'Your name, school, grade, level, aspiration, answers, and the link and QR code to your result. Your rating and comment too, if you send them. A nickname is enough, and the aspiration can be left empty.')],
       [L('Disimpan di mana', 'Where it is kept'), L('Di browser ini, lalu dikirim ke catatan tim Dermaga Harapan saat tes selesai.', 'In this browser, then sent to the Dermaga Harapan team\'s records when you finish.')],
-      [L('Siapa yang bisa membaca', 'Who can read it'), L('Hanya tim kami. Guru dan orang tuamu baru bisa melihat hasilmu kalau kamu yang membagikannya.', 'Only our team. Your teachers and parents see your result only if you share it.')],
+      [L('Siapa yang bisa membaca', 'Who can read it'), L('Hanya tim kami. Guru dan orang tuamu baru bisa melihat hasilmu kalau kamu yang membagikannya. Tautan yang kamu bagikan tidak memuat nama dan sekolahmu.', 'Only our team. Your teachers and parents see your result only if you share it. The link you share does not carry your name or school.')],
       [L('Untuk apa', 'What it is for'), L('Meninjau ulang hasil, melihat sebaran peserta, dan mendukung pendampingan BK di sekolahmu. Tidak pernah ditampilkan ke publik.', 'To review results, see how widely the tool is used and support counselling at your school. Never shown publicly.')],
+      [L('Belum 18 tahun?', 'Under 18?'), L('Beri tahu orang tua, wali, atau gurumu dulu sebelum mengisi.', 'Tell a parent, guardian or teacher before you take it.')],
       [L('Mau datamu dihapus?', 'Want it deleted?'), L('Kirim email ke dermagaharapan2026@gmail.com.', 'Email dermagaharapan2026@gmail.com.')]
     ];
     d.innerHTML = `<div class="dlg__body"><h2 id="dh-terms-h" class="dlg__title" tabindex="-1">${L('Sebelum berlayar, baca ini dulu', 'Before you sail, read this')}</h2>
       <dl class="terms">${rows.map(([a, c]) => `<div><dt>${esc(a)}</dt><dd>${esc(c)}</dd></div>`).join('')}</dl>
-      <p class="terms__note">${L('Ini alat refleksi, bukan diagnosis psikologis atau penentu masa depanmu.', 'This is a reflection tool, not a psychological diagnosis or a decision on your future.')}</p></div>
+      <p class="terms__note">${L('Tes ini dipakai untuk mengenali minat dan belum divalidasi secara ilmiah. Hasilnya tidak menilai kemampuanmu.', 'This test is for exploring interests and has not been scientifically validated. It does not judge your ability.')}</p></div>
       <div class="terms__foot"><button class="btn btn--primary" type="button" data-ok>${L('Setuju dan berlayar', 'Agree and set sail')}</button><button class="btn btn--secondary" type="button" data-no>${L('Kembali', 'Go back')}</button></div>`;
     let ok = false;
     d.querySelector('[data-ok]').onclick = () => { ok = true; d.close(); }; d.querySelector('[data-no]').onclick = () => d.close();

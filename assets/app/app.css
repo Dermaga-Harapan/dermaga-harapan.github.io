@@ -3568,3 +3568,8 @@ html.dh-loop::view-transition-new(root), html[data-motion="off"]::view-transitio
 /* About: the test has not been validated yet */
 .ab-valid { display: flex; gap: 12px; align-items: flex-start; margin: var(--sp-4) 0 0; max-width: 68ch; line-height: 1.55; }
 .ab-valid .ic { flex: none; width: 22px; height: 22px; margin-top: 2px; }
+
+.ailabs a.link.t-small, .app--ai a.link.t-small { min-height: 26px; }
+/* v155: long words in a card title break between syllables instead of running past a narrow card */
+.tcard__pick.is-tight { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+@media (max-width: 400px) { .tcard__pick { font-size: 14px; } }

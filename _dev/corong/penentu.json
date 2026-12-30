@@ -12,19 +12,19 @@
  },
  "mipa_statistika": {
   "t": {
-   "id": "Membaca cerita di balik data",
-   "en": "Reading the story in data"
+   "id": "Mencari pola dari data",
+   "en": "Finding patterns in data"
   },
   "full": {
-   "id": "Mengumpulkan catatan dari banyak orang lalu menemukan pola yang tidak terlihat sekilas",
+   "id": "Mengumpulkan catatan dari banyak orang, lalu menemukan pola yang tidak terlihat sekilas",
    "en": "Gather records from many people and find patterns you cannot see at a glance"
   },
   "icon": "chart-column"
  },
  "mipa_aktuaria": {
   "t": {
-   "id": "Menghitung hal tak terduga",
-   "en": "Pricing the unexpected"
+   "id": "Memperkirakan biaya musibah",
+   "en": "Estimating the cost of misfortune"
   },
   "full": {
    "id": "Menghitung seberapa mungkin musibah terjadi dan berapa dana yang perlu disiapkan",
@@ -34,8 +34,8 @@
  },
  "mipa_fisika": {
   "t": {
-   "id": "Mengungkap aturan gerak",
-   "en": "Uncovering rules of motion"
+   "id": "Mempelajari gerak dan cahaya",
+   "en": "Studying motion and light"
   },
   "full": {
    "id": "Menguji gerak, cahaya, dan bunyi untuk menemukan aturan alam di baliknya",
@@ -49,7 +49,7 @@
    "en": "Mixing and changing matter"
   },
   "full": {
-   "id": "Mencampur bahan dan mencari tahu kenapa warna, bau, atau bentuknya berubah",
+   "id": "Mencampur bahan dan mencari tahu mengapa warna, bau, atau bentuknya berubah",
    "en": "Mix materials and find out why their colour, smell or form changes"
   },
   "icon": "flask-conical"
@@ -60,7 +60,7 @@
    "en": "Exploring the night sky"
   },
   "full": {
-   "id": "Mengamati bintang dan planet lalu menghitung jarak serta geraknya",
+   "id": "Mengamati bintang dan planet, lalu menghitung jarak serta geraknya",
    "en": "Watch stars and planets, then work out how far they are and how they move"
   },
   "icon": "telescope"
@@ -78,8 +78,8 @@
  },
  "agr_bioteknologi": {
   "t": {
-   "id": "Mengajak kuman baik bekerja",
-   "en": "Putting good germs to work"
+   "id": "Memanfaatkan makhluk hidup kecil",
+   "en": "Putting tiny living things to use"
   },
   "full": {
    "id": "Memakai makhluk hidup sangat kecil untuk membuat obat, pangan, atau bahan baru",
@@ -100,8 +100,8 @@
  },
  "mipa_geofisika": {
   "t": {
-   "id": "Mengintip isi bumi",
-   "en": "Peering inside the earth"
+   "id": "Mengukur isi bumi dari permukaan",
+   "en": "Measuring what lies underground"
   },
   "full": {
    "id": "Memakai getaran dan alat ukur untuk mengetahui apa yang ada jauh di bawah tanah",
@@ -111,8 +111,8 @@
  },
  "mipa_geologi": {
   "t": {
-   "id": "Membaca cerita batu",
-   "en": "Reading the rocks' story"
+   "id": "Meneliti batu dan lapisan tanah",
+   "en": "Studying rocks and soil layers"
   },
   "full": {
    "id": "Mengumpulkan batu dan meneliti lapisan tanah untuk mengetahui sejarah bumi",
@@ -137,14 +137,14 @@
    "en": "Linking places and people"
   },
   "full": {
-   "id": "Memetakan kenapa orang tinggal, bekerja, dan berpindah di suatu tempat",
+   "id": "Memetakan mengapa orang tinggal, bekerja, dan berpindah di suatu tempat",
    "en": "Map why people live, work and move in a certain place"
   },
   "icon": "map"
  },
  "eng_teknik_informatika": {
   "t": {
-   "id": "Mengubah ide jadi aplikasi",
+   "id": "Mengubah ide menjadi aplikasi",
    "en": "Turning ideas into apps"
   },
   "full": {
@@ -155,8 +155,8 @@
  },
  "comp_ilmu_komputer": {
   "t": {
-   "id": "Mencari cara pikir komputer",
-   "en": "Teaching computers to think"
+   "id": "Mencari langkah tercepat untuk komputer",
+   "en": "Finding the fastest steps for a computer"
   },
   "full": {
    "id": "Menemukan langkah paling cerdik supaya komputer bisa memecahkan masalah sulit",
@@ -166,8 +166,8 @@
  },
  "comp_teknologi_informasi": {
   "t": {
-   "id": "Menjaga sambungan tetap hidup",
-   "en": "Keeping connections alive"
+   "id": "Menjaga jaringan tetap lancar",
+   "en": "Keeping networks running"
   },
   "full": {
    "id": "Mengurus jaringan, perangkat, dan keamanan data supaya semua orang bisa bekerja",
@@ -181,7 +181,7 @@
    "en": "Tidying work with systems"
   },
   "full": {
-   "id": "Memahami cara kerja sebuah kantor lalu merancang sistem yang memudahkannya",
+   "id": "Memahami cara kerja sebuah kantor, lalu merancang sistem yang memudahkannya",
    "en": "Understand how an office works, then design a system that makes it easier"
   },
   "icon": "workflow"
@@ -192,7 +192,7 @@
    "en": "Building smart devices"
   },
   "full": {
-   "id": "Merakit alat elektronik lalu memberinya perintah supaya bisa bekerja sendiri",
+   "id": "Merakit alat elektronik, lalu memberinya perintah supaya bisa bekerja sendiri",
    "en": "Assemble electronic devices, then program them to work by themselves"
   },
   "icon": "drone"
@@ -276,8 +276,8 @@
  },
  "arch_arsitektur_interior": {
   "t": {
-   "id": "Menyempurnakan isi bangunan",
-   "en": "Perfecting a building's inside"
+   "id": "Merancang bagian dalam bangunan",
+   "en": "Designing the inside of buildings"
   },
   "full": {
    "id": "Merancang ruang dalam yang menyatu dengan dinding, cahaya, dan bentuk bangunannya",
@@ -342,12 +342,12 @@
  },
  "eng_teknik_perkapalan": {
   "t": {
-   "id": "Menaklukkan ombak dengan hitungan",
-   "en": "Beating the waves with maths"
+   "id": "Merancang kapal yang stabil",
+   "en": "Designing stable ships"
   },
   "full": {
-   "id": "Merancang kapal yang seimbang, kuat, dan sanggup mengarungi ombak",
-   "en": "Design ships that are balanced, strong and able to ride the waves"
+   "id": "Merancang kapal yang seimbang, kuat, dan aman di laut",
+   "en": "Designing ships that are balanced, strong and safe at sea"
   },
   "icon": "ship"
  },
@@ -386,8 +386,8 @@
  },
  "eng_teknologi_bioproses": {
   "t": {
-   "id": "Pabrik dengan makhluk kecil",
-   "en": "Factories run by tiny life"
+   "id": "Mengolah bahan dengan makhluk kecil",
+   "en": "Making things with tiny organisms"
   },
   "full": {
    "id": "Mengatur tangki berisi makhluk kecil yang menghasilkan bahan bakar atau obat",
@@ -441,12 +441,12 @@
  },
  "eng_teknik_nuklir": {
   "t": {
-   "id": "Tenaga besar dari benda kecil",
-   "en": "Great power from tiny things"
+   "id": "Mengolah tenaga dari inti atom",
+   "en": "Using energy from the atom"
   },
   "full": {
-   "id": "Mengendalikan tenaga dari benda sangat kecil untuk listrik dan pengobatan",
-   "en": "Control energy from very tiny particles for electricity and medicine"
+   "id": "Mengendalikan tenaga dari inti atom untuk listrik dan pengobatan",
+   "en": "Controlling energy from the atom for electricity and treatment"
   },
   "icon": "radiation"
  },
@@ -463,8 +463,8 @@
  },
  "med_kedokteran_gigi": {
   "t": {
-   "id": "Memulihkan senyum orang",
-   "en": "Restoring smiles"
+   "id": "Merawat gigi dan mulut",
+   "en": "Caring for teeth and mouths"
   },
   "full": {
    "id": "Merawat gigi dan mulut dengan tangan yang teliti sampai nyaman lagi",
@@ -474,8 +474,8 @@
  },
  "med_kedokteran_hewan": {
   "t": {
-   "id": "Menolong yang tak bisa bercerita",
-   "en": "Helping those who can't tell you"
+   "id": "Menolong hewan yang sakit",
+   "en": "Helping sick animals"
   },
   "full": {
    "id": "Memeriksa dan mengobati hewan yang tidak bisa bercerita soal sakitnya",
@@ -742,7 +742,7 @@
    "en": "Finding why prices change"
   },
   "full": {
-   "id": "Mempelajari kenapa harga, kerja, dan kebiasaan belanja orang berubah",
+   "id": "Mempelajari mengapa harga, kerja, dan kebiasaan belanja orang berubah",
    "en": "Study why prices, jobs and people's shopping habits change"
   },
   "icon": "trending-up"
@@ -793,8 +793,8 @@
  },
  "econ_bisnis_digital": {
   "t": {
-   "id": "Usaha di dalam ponsel",
-   "en": "A business inside a phone"
+   "id": "Membuat usaha lewat aplikasi",
+   "en": "Building a business on an app"
   },
   "full": {
    "id": "Merancang usaha yang seluruhnya berjalan lewat aplikasi dan catatan digital",
@@ -892,8 +892,8 @@
  },
  "econ_keuangan_perbankan": {
   "t": {
-   "id": "Membuat uang bekerja",
-   "en": "Making money work"
+   "id": "Mengatur simpanan dan pinjaman",
+   "en": "Managing savings and loans"
   },
   "full": {
    "id": "Menimbang ke mana uang sebaiknya disimpan, dipinjamkan, atau ditanam",
@@ -1002,8 +1002,8 @@
  },
  "soshum_ilmu_politik": {
   "t": {
-   "id": "Membaca kekuasaan dan suara",
-   "en": "Reading power and votes"
+   "id": "Mempelajari pemilu dan keputusan politik",
+   "en": "Studying elections and political decisions"
   },
   "full": {
    "id": "Mempelajari bagaimana dukungan didapat dan keputusan besar terjadi",
@@ -1072,7 +1072,7 @@
    "en": "Understanding a mind"
   },
   "full": {
-   "id": "Mempelajari kenapa seseorang merasa, berpikir, dan bertindak seperti itu",
+   "id": "Mempelajari mengapa seseorang merasa, berpikir, dan bertindak seperti itu",
    "en": "Study why a person feels, thinks and acts the way they do"
   },
   "icon": "brain"
@@ -1083,7 +1083,7 @@
    "en": "Reading patterns in society"
   },
   "full": {
-   "id": "Mencari tahu kenapa kelompok orang hidup dan berhubungan dengan cara tertentu",
+   "id": "Mencari tahu mengapa kelompok orang hidup dan berhubungan dengan cara tertentu",
    "en": "Find out why groups of people live and relate in certain ways"
   },
   "icon": "users"
@@ -1105,7 +1105,7 @@
    "en": "Untangling causes of crime"
   },
   "full": {
-   "id": "Mencari tahu kenapa pelanggaran terjadi dan cara mencegahnya",
+   "id": "Mencari tahu mengapa pelanggaran terjadi dan cara mencegahnya",
    "en": "Find out why wrongdoing happens and how to prevent it"
   },
   "icon": "shield-alert"
@@ -1127,7 +1127,7 @@
    "en": "Finding how messages land"
   },
   "full": {
-   "id": "Mempelajari kenapa sebuah pesan bisa menyentuh banyak orang",
+   "id": "Mempelajari mengapa sebuah pesan bisa menyentuh banyak orang",
    "en": "Study why a message can reach and move many people"
   },
   "icon": "message-square"
@@ -1200,7 +1200,7 @@
  },
  "vokasi_manajemen_informasi": {
   "t": {
-   "id": "Mengolah data jadi rapi",
+   "id": "Mengolah data menjadi rapi",
    "en": "Turning data into order"
   },
   "full": {
@@ -1211,8 +1211,8 @@
  },
  "hum_sastra": {
   "t": {
-   "id": "Menyelami bahasa dan sastra asing",
-   "en": "Exploring foreign literature"
+   "id": "Mempelajari bahasa dan sastra asing",
+   "en": "Studying foreign languages and literature"
   },
   "full": {
    "id": "Membaca, menerjemahkan, dan memahami cerita dari negeri lain",
@@ -1259,7 +1259,7 @@
    "en": "Piecing the past together"
   },
   "full": {
-   "id": "Mencari surat, catatan, dan saksi untuk menceritakan masa lalu dengan jujur",
+   "id": "Mencari surat, catatan, dan saksi untuk menceritakan masa, lalu dengan jujur",
    "en": "Find letters, records and witnesses to tell the past honestly"
   },
   "icon": "hourglass"
@@ -1420,12 +1420,12 @@
  },
  "edu_pend_sejarah": {
   "t": {
-   "id": "Menghidupkan masa lalu di kelas",
-   "en": "Bringing the past to class"
+   "id": "Mengajar sejarah lewat cerita",
+   "en": "Teaching history through stories"
   },
   "full": {
-   "id": "Membuat murid merasa hadir di peristiwa masa lalu",
-   "en": "Make pupils feel they were there when the past happened"
+   "id": "Menceritakan peristiwa masa, lalu supaya murid mudah membayangkannya",
+   "en": "Telling past events so pupils can picture them easily"
   },
   "icon": "scroll"
  },
@@ -1530,12 +1530,12 @@
  },
  "edu_pendidikan_khusus": {
   "t": {
-   "id": "Mendampingi anak istimewa",
-   "en": "Supporting special learners"
+   "id": "Mendampingi anak berkebutuhan khusus",
+   "en": "Supporting children with special needs"
   },
   "full": {
-   "id": "Mencari cara belajar yang pas untuk anak berkebutuhan khusus",
-   "en": "Find the right way to learn for children with special needs"
+   "id": "Mencari cara belajar yang cocok untuk setiap anak",
+   "en": "Finding a way of learning that suits each child"
   },
   "icon": "ear"
  },
@@ -1607,7 +1607,7 @@
  },
  "art_seni_musik": {
   "t": {
-   "id": "Mengubah bunyi jadi lagu",
+   "id": "Mengubah bunyi menjadi lagu",
    "en": "Turning sounds into songs"
   },
   "full": {
@@ -1622,8 +1622,8 @@
    "en": "Performing music"
   },
   "full": {
-   "id": "Berlatih alat musik atau suara sampai memukau penonton",
-   "en": "Practise an instrument or voice until you captivate an audience"
+   "id": "Berlatih alat musik atau suara sampai siap tampil",
+   "en": "Practising an instrument or your voice until you are ready to perform"
   },
   "icon": "guitar"
  },
@@ -1684,8 +1684,8 @@
  },
  "art_film_animasi": {
   "t": {
-   "id": "Menghidupkan gambar dan khayalan",
-   "en": "Animating imagination"
+   "id": "Membuat gambar bergerak",
+   "en": "Making pictures move"
   },
   "full": {
    "id": "Membuat tokoh dan dunia khayalan bergerak di layar",
@@ -1728,7 +1728,7 @@
  },
  "art_tata_busana": {
   "t": {
-   "id": "Mengubah sketsa jadi pakaian",
+   "id": "Mengubah sketsa menjadi pakaian",
    "en": "Turning sketches into clothes"
   },
   "full": {

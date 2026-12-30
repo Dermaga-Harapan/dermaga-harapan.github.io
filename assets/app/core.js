@@ -134,6 +134,8 @@
     } catch (e) { return null; }
   };
   DH.resultLink = r => location.origin + location.pathname.replace(/[^/]*$/, '') + 'hasil.html#h=' + DH.packResult(r);
+  /* the link a student shares: the same answers and grade, without name, school, dream or certificate number. The name "-" marks it. */
+  DH.shareLink = r => DH.resultLink({ ...r, cert: '', bio: { name: '-', school: '', grade: (r.bio || {}).grade, level: (r.bio || {}).level, dream: '' } });
   /* the same link for a QR code, which holds at most 666 characters: only a very long dream has to be shortened for it */
   DH.qrLink = r => { let u = DH.resultLink(r), d = String((r.bio || {}).dream || ''); while (u.length > 660 && d) { d = d.slice(0, -10); u = DH.resultLink({ ...r, bio: { ...r.bio, dream: d } }); } return u; };
   /* Dema, the voyage mascot (a seagull) (assets/css/animasi.css). cls: '' still, 'dh-wave' waving, 'dh-cheer' cheering.
@@ -222,7 +224,7 @@
   DH.x = (o, k) => o == null ? '' : DH.lang === 'en' ? (o[k + '_en'] ?? o[k] ?? o[k + '_id'] ?? '') : (o[k] ?? o[k + '_id'] ?? '');
   DH.q = id => QS().find(q => q.id === id);
   DH.chapter = n => (window.DH_CHAPTERS || []).find(c => c.n === n);
-  DH.CH_SHORT = [null, 'Minat Alami|Natural interests', 'Gaya Berpikir|Thinking style', 'Daya Tahan|Resilience', 'Sosial & Tim|People and teams', 'Karya & Cipta|Making things', 'Penajaman Jurusan|Choosing a field'].map(s => s && b(s));
+  DH.CH_SHORT = [null, 'Minat Alami|Natural interests', 'Cara Mengerjakan|How you go about it', 'Saat Ada Hambatan|When things get hard', 'Sosial & Tim|People and teams', 'Karya & Cipta|Making things', 'Penajaman Jurusan|Choosing a field'].map(s => s && b(s));
   DH.MAX = 30;
   DH.stageOf = pos => pos <= 10 ? 1 : pos <= 23 ? 2 : 3;
   DH.STAGES = [null, 'Kenali Minat Dasar|Core interest foundations', 'Soal Mengikuti Jawabanmu|Adaptive exploration', 'Mengerucut ke Jurusan|Sharpening your field'].map(s => s && b(s));
@@ -276,12 +278,12 @@
   };
   /* the few lines other pages (AI Labs) need, saved with the result so they need no engine */
   DH.brief = res => {
-    const top = Object.values(res.scores).sort((a, c) => c.normalizedScore - a.normalizedScore).slice(0, 3).map(s => ({ id: E().COMPETENCIES[s.id].name, en: E().COMPETENCIES[s.id].name_en || E().COMPETENCIES[s.id].name }));
-    const pf = res.curatedPathways && res.curatedPathways.primaryFit;
-    return { badge: res.badge ? { id: res.badge.title_id, en: res.badge.title_en } : null, dna: res.dna[0] ? { id: res.dna[0].name, en: res.dna[0].name_en } : null, top,
-      learn: res.learningPreference ? { id: res.learningPreference.title, en: res.learningPreference.title_en } : null,
-      career: res.careerPathways[0] ? { id: res.careerPathways[0].title, en: res.careerPathways[0].title_en } : null,
-      major: pf ? { id: pf.majorName, en: pf.majorName_en } : null, phase: res.stageGuidance && res.stageGuidance.phase };
+    const EV = E().EVERYDAY_COMPETENCY_TRANSLATIONS, few = ['reflective', 'initiative', 'adaptability', 'persistence'];
+    const top = Object.values(res.scores).filter(s => !few.includes(s.id) && new Set((s.evidencePoints || []).map(e => e.questionId)).size > 1).sort((a, c) => c.normalizedScore - a.normalizedScore).slice(0, 3).map(s => ({ id: EV[s.id].everydayName, en: EV[s.id].everydayName_en || EV[s.id].everydayName }));
+    const cp = res.curatedPathways || {}, lp = res.learningPreference;
+    const majors = [cp.primaryFit, cp.alternativePathway, cp.exploratoryPathway].filter(Boolean).map(m => ({ id: m.majorName, en: m.majorName_en || m.majorName })).sort((a, c) => a.id.localeCompare(c.id));
+    return { v: 'v2.1', badge: res.badge ? { id: res.badge.title_id, en: res.badge.title_en } : null, top,
+      learn: lp && lp.optionId ? { id: lp.title, en: lp.title_en } : null, majors, phase: res.stageGuidance && res.stageGuidance.phase };
   };
 
   const isoLocal = at => {
@@ -352,13 +354,13 @@
       const rec = state === 'ok' ? DH.findCert(no) : null;
       dlg.innerHTML = `<div class="dlg__body">
         <p class="t-label muted">${DH.L('Verifikasi resmi keaslian', 'Official verification')}</p>
-        <h2 id="verify-h" class="dlg__title">${DH.L('Keabsahan Sertifikat Asesmen', 'Certificate Authenticity')}</h2>
+        <h2 id="verify-h" class="dlg__title">${DH.L('Keabsahan Sertifikat', 'Certificate Authenticity')}</h2>
         <p class="dlg__no">${esc(no)}</p>
         ${state === 'load' ? `<p class="state state--load">${window.DHMuat ? DHMuat.art(true) : ""}${DH.L('Memverifikasi keabsahan sertifikat...', 'Verifying certificate authenticity...')}</p>` : ''}
-        ${state === 'ok' ? `<p class="state state--ok">${DH.L('Dokumen Terverifikasi Sah di Basis Data', 'Authentic & Verified in Dermaga Harapan Database')}</p>
+        ${state === 'ok' ? `<p class="state state--ok">${DH.L('Nomor ini tercatat di perangkat ini', 'This number is on record on this device')}</p>
           <dl class="kv"><div><dt>${DH.L('Nama Siswa', 'Student Name')}</dt><dd>${esc(rec.name)}</dd></div>
           <div><dt>${DH.L('Sekolah / Kelas', 'School & Grade')}</dt><dd>${esc(rec.school)} · ${esc(DH.gradeLabel(rec.grade))}</dd></div>
-          <div><dt>${DH.L('Profil Potensi Diri', 'Potential Profile')}</dt><dd>${esc(DH.t(rec.arch))}</dd></div>
+          <div><dt>${DH.L('Lencana', 'Badge')}</dt><dd>${esc(DH.t(rec.arch))}</dd></div>
           <div><dt>${DH.L('Penandatangan Resmi', 'Authorized Signatories')}</dt><dd>Muhammad Jodi Avansyah, Founder<br>Muhammad Haykal Ardiaz, Co-Founder</dd></div></dl>` : ''}
         ${state === 'none' ? `<p class="state state--err">${DH.L('Data sertifikat tidak ditemukan atau belum tercatat.', 'Certificate record not found or format unrecognized.')}</p>
           <p class="t-small muted">${DH.L('Pemeriksaan ini membaca catatan sertifikat yang tersimpan di perangkat tempat sertifikat diterbitkan.', 'This check reads the certificate records saved on the device where the certificate was issued.')}</p>` : ''}
