@@ -48,29 +48,29 @@
 
   /* ---------- C00: the confirmation, built from the stage-1 answers ---------- */
   const RDESC = {
-    S: ['Mencari tahu kenapa alam bekerja seperti itu: angka, zat, makhluk hidup, bumi, dan langit.', 'Finding out why nature works the way it does: numbers, matter, living things, the earth and the sky.', 'Kamu menghitung curah hujan sebulan lalu menebak kapan banjir datang.', 'You count a month of rainfall and guess when the next flood will come.'],
-    T: ['Merancang atau memperbaiki sesuatu yang dipakai orang, seperti alat, bangunan, atau program.', 'Designing or fixing things people use, such as tools, buildings or programs.', 'Kamu membongkar kipas yang mati lalu merakitnya sampai berputar lagi.', 'You take apart a broken fan and put it back until it spins again.'],
-    K: ['Membantu orang tetap sehat, misalnya menemani yang sakit atau menyiapkan makanan bergizi.', 'Helping people stay healthy, for example keeping a sick person company or preparing nutritious food.', 'Kamu memanggil guru dan menemani teman yang pusing saat upacara.', 'You call a teacher and stay with a friend who feels dizzy at the flag ceremony.'],
-    P: ['Mengurus tanaman, hewan, ikan, dan makanan dari ladang sampai ke meja.', 'Looking after plants, animals, fish and food from the field to the table.', 'Kamu senang merawat tanaman cabai di pot sampai berbuah.', 'You enjoy tending a chilli plant in a pot until it bears fruit.'],
-    E: ['Mengatur uang atau jualan supaya usahanya berjalan lancar.', 'Handling money or sales so a business runs smoothly.', 'Kamu ikut menghitung untung stan bazar kelas.', 'You help count the class bazaar stall\'s profit.'],
-    H: ['Memahami orang di sekitarmu, misalnya lewat berita, sejarah, atau kebiasaan mereka.', 'Understanding the people around you, for example through news, history or their habits.', 'Kamu penasaran mengapa satu kabar bisa membuat grup kelas ribut.', 'You wonder why one piece of news can set the class group chat alight.'],
-    D: ['Membantu orang lain belajar dan tumbuh: anak-anak, teman sebaya, sampai warga dewasa.', 'Helping others learn and grow: children, classmates and grown-ups too.', 'Kamu menjelaskan PR adikmu sampai ia paham.', 'You explain your sibling\'s homework until they understand it.'],
-    A: ['Membuat karya yang bisa dinikmati orang, seperti gambar, musik, atau pakaian.', 'Making works people can enjoy, such as pictures, music or clothes.', 'Kamu ikut mendesain poster atau menata panggung pentas seni.', 'You help design the poster or set up the stage for the school show.']
+    S: ['Dari hal kecil di rumah sampai kejadian di langit dan laut.', 'From small things at home to what goes on in the sky and sea.', 'Kamu menghitung curah hujan sebulan lalu menebak kapan banjir datang.', 'You count a month of rainfall and guess when the next flood will come.'],
+    T: ['Alat, bangunan, atau program yang dipakai orang setiap hari.', 'Tools, buildings or programs people use every day.', 'Kamu membongkar kipas yang mati lalu merakitnya sampai berputar lagi.', 'You take apart a broken fan and put it back until it spins again.'],
+    K: ['Dari makanan, tidur, dan gerak sampai menemani orang yang sedang pulih.', 'From food, sleep and movement to being with someone who is recovering.', 'Kamu memanggil guru dan menemani teman yang pusing saat upacara.', 'You call a teacher and stay with a friend who feels dizzy at the flag ceremony.'],
+    P: ['Tanaman, hewan, ikan, dan perjalanannya sampai ke piring.', 'Plants, animals, fish and how they reach the plate.', 'Kamu senang merawat tanaman cabai di pot sampai berbuah.', 'You enjoy tending a chilli plant in a pot until it bears fruit.'],
+    E: ['Dari menentukan harga sampai membuat pembeli mau kembali.', 'From setting a price to making buyers come back.', 'Kamu ikut menghitung untung stan bazar kelas.', 'You help count the class bazaar stall\'s profit.'],
+    H: ['Lewat obrolan, berita, kebiasaan, aturan, dan cerita masa lalu.', 'Through talk, news, habits, rules and stories from the past.', 'Kamu penasaran kenapa satu kabar bisa membuat grup kelas ribut.', 'You wonder why one piece of news can set the class group chat alight.'],
+    D: ['Anak kecil, teman sebaya, sampai orang dewasa yang baru mulai.', 'Small children, friends your age and adults just starting out.', 'Kamu menjelaskan PR adikmu sampai ia paham.', 'You explain your sibling\'s homework until they understand it.'],
+    A: ['Gambar, musik, gerak, tulisan, pakaian, atau film.', 'Pictures, music, movement, writing, clothes or film.', 'Kamu ikut mendesain poster atau menata panggung pentas seni.', 'You help design the poster or set up the stage for the school show.']
   };
-  const RACT = { S: ['Menyelidiki cara kerja alam', 'Finding out how nature works'], T: ['Merancang dan membuat alat', 'Designing and making things'], K: ['Merawat orang supaya sehat', 'Helping people stay healthy'],
-    P: ['Mengurus tanaman dan hewan', 'Looking after plants and animals'], E: ['Mengatur uang dan jualan', 'Handling money and sales'], H: ['Memahami orang dan masyarakat', 'Understanding people and society'],
-    D: ['Membantu orang lain belajar', 'Helping others learn'], A: ['Menciptakan karya', 'Creating works of art'] };
+  const RACT = { S: ['Mencari tahu kenapa sesuatu bisa terjadi', 'Finding out why things happen'], T: ['Membuat sesuatu bekerja lebih baik', 'Making something work better'], K: ['Menjaga badan dan pikiran tetap sehat', 'Keeping body and mind healthy'],
+    P: ['Mengurus yang tumbuh sampai jadi makanan', 'Tending what grows until it\'s food'], E: ['Membuat usaha kecil jadi jalan', 'Getting a small business going'], H: ['Memahami kenapa orang berbeda pendapat', 'Understanding why people disagree'],
+    D: ['Membantu orang dari belum bisa jadi bisa', 'Helping people go from can\'t to can'], A: ['Mengubah ide jadi karya', 'Turning ideas into works'] };
   const RICON = { S: 'microscope', T: 'cog', K: 'stethoscope', P: 'sprout', E: 'chart-line', H: 'scale', D: 'graduation-cap', A: 'palette' };
   function confirmOrder(answers) { return ranked(rumpunShares(answers)); }
   function confirmQ(answers) {
     const ord = confirmOrder(answers);
     window.DH_OPT_ICON.C00 = ord.map(r => RICON[r]);
     return { id: 'C00', n: 99, ch: 1, stage: 'confirm', art: 'q01',
-      q: { id: 'Bayangkan bulan depan kamu punya lebih banyak waktu luang. Kegiatan seperti apa yang paling ingin kamu perbanyak?', en: 'Imagine you have more free time next month. What kind of activity would you most like to do more of?' },
+      q: { id: 'Dua belas soal sudah lewat. Soal berikutnya bisa mengikuti pilihanmu. Kamu mau lanjut ke mana dulu?', en: 'That\'s twelve questions done. The next ones can follow your choice. Where do you want to go first?' },
       opts: ord.map((r, i) => { const d = RDESC[r]; return { k: KEYS[i], rumpun: r,
         t: { id: RACT[r][0], en: RACT[r][1] },
         full: { id: d[0], en: d[1] },
-        d: { mean: { id: 'Kegiatan seperti ini yang ingin lebih sering kamu lakukan.', en: 'This is the kind of thing you would like to do more often.' }, ex: { id: d[2], en: d[3] },
+        d: { mean: { id: 'Soal berikutnya akan banyak bercerita tentang kegiatan seperti ini.', en: 'The next questions will be mostly about things like this.' }, ex: { id: d[2], en: d[3] },
           note: { id: 'Tidak harus yang sudah kamu kuasai. Pilih yang paling membuatmu ingin mencoba.', en: 'It need not be something you are good at yet. Pick the one you most want to try.' },
           calm: { id: 'Pilihan ini hanya menentukan soal berikutnya, bukan jurusan akhirmu.', en: 'This choice only decides the next questions, not your final major.' } } }; }) };
   }
@@ -118,7 +118,7 @@
     const ms = finalMajors(R.order || [], R.answers || {});
     window.DH_OPT_ICON.P00 = ms.map(m => F.pen[m].icon);
     return { id: 'P00', n: 98, ch: 8, stage: 'final', art: 'P00',
-      q: { id: 'Bayangkan kamu boleh menekuni satu kegiatan selama setahun penuh. Dari semuanya, mana yang paling ingin kamu pilih?', en: 'Imagine you may spend a whole year on one activity. Of all these, which would you most like to choose?' },
+      q: { id: 'Setahun ke depan kamu boleh mendalami satu kegiatan, lengkap dengan orang yang siap mengajari. Hari pertama kamu datang ke mana?', en: 'For the next year you may dive into one activity, with someone ready to teach you. Where do you go on the first day?' },
       opts: ms.map((m, i) => { const c = F.pen[m]; return { k: KEYS[i], major: m, t: c.t, full: c.full, d: { mean: c.mean, ex: c.ex,
         note: { id: 'Delapan kartu ini disusun dari jawabanmu sendiri, dengan urutan acak.', en: 'These eight cards come from your own answers, in no particular order.' },
         calm: { id: 'Pilihan ini membantu saat beberapa jurusan sama kuat; jawabanmu yang lain tetap dihitung.', en: 'This choice helps when several majors are equally strong; your other answers still count.' } } }; }) };

@@ -5,8 +5,8 @@
     "rumpun": "T",
     "bidang": null,
     "q": {
-      "id": "Sekolahmu ikut lomba \"Sekolah Hemat dan Nyaman\". Kelasmu boleh memilih satu tugas untuk dikerjakan bersama. Ide mana yang paling ingin kamu kerjakan?",
-      "en": "Your school joins a \"Thrifty and Comfortable School\" contest. Your class may pick one task to work on together. Which idea would you most like to work on?"
+      "id": "Lomba Sekolah Nyaman tinggal dua minggu. Keluhan mana yang kamu bereskan bareng teman-teman?",
+      "en": "The Comfortable School contest is two weeks away. Which complaint would you and your friends fix?"
     },
     "img": {
       "scene": "Siswa-siswi SMP berseragam putih-biru berkumpul di depan kelas, membagi tugas lomba sekolah hemat dan nyaman.",
@@ -16,12 +16,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Papan informasi digital tentang penggunaan air",
-          "en": "A digital display of water use"
+          "id": "“Tagihan air naik, tapi nggak ada yang tahu”",
+          "en": "“The water bill's up and nobody knew”"
         },
         "full": {
-          "id": "Membuat tampilan di layar yang menunjukkan jumlah air yang dipakai sekolah setiap minggu",
-          "en": "Making a screen display that shows how much water the school uses each week"
+          "id": "Membuat papan digital yang menampilkan pemakaian air tiap hari",
+          "en": "Making a digital board that shows the water used each day"
         },
         "mean": {
           "id": "Kamu suka membuat sesuatu di layar yang bekerja sendiri dan membantu orang melihat informasi dengan cepat.",
@@ -49,12 +49,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Formulir online untuk melaporkan kerusakan",
-          "en": "An online form to report damage"
+          "id": "“Lapor keran rusak ke siapa, sih?”",
+          "en": "“Who do I tell about a broken tap?”"
         },
         "full": {
-          "id": "Membuat formulir di HP untuk melaporkan keran bocor atau lampu yang mati",
-          "en": "Making a phone form to report a leaking tap or a dead light"
+          "id": "Membuat formulir di HP yang laporannya langsung sampai ke petugas",
+          "en": "Making a phone form that goes straight to the caretaker"
         },
         "mean": {
           "id": "Kamu senang mengubah cara kerja yang ribet menjadi lebih rapi lewat alat digital.",
@@ -82,12 +82,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Menata kelas supaya terang dan sejuk",
-          "en": "Arrange the room to be bright and cool"
+          "id": "“Kelas ini panas banget habis Zuhur”",
+          "en": "“This class is boiling after noon”"
         },
         "full": {
-          "id": "Mengubah letak meja dan rak supaya cahaya dan angin lebih mudah masuk",
-          "en": "Moving desks and shelves so light and air come in more easily"
+          "id": "Mengatur jendela, tirai, dan letak meja supaya angin bisa lewat",
+          "en": "Rearranging windows, curtains and desks so air can flow"
         },
         "mean": {
           "id": "Kamu suka membayangkan ruang dan mencari susunan yang membuatnya nyaman dipakai.",
@@ -115,12 +115,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Penampung air hujan untuk taman",
-          "en": "Rainwater catcher for the garden"
+          "id": "“Halaman becek, tapi tamannya kering”",
+          "en": "“The yard floods but the garden is dry”"
         },
         "full": {
-          "id": "Membuat penampung air hujan dari talang atap untuk menyiram taman sekolah",
-          "en": "Build a rainwater catcher from the roof gutter to water the school garden"
+          "id": "Merancang saluran yang membawa genangan ke tanaman",
+          "en": "Designing a channel that takes puddles to the plants"
         },
         "mean": {
           "id": "Kamu tertarik mengatur aliran air dan membuat sesuatu yang berguna bagi lingkungan sekitar.",
@@ -148,15 +148,15 @@
       {
         "k": "E",
         "t": {
-          "id": "Mencari tahu mengapa kipas kelas mati",
-          "en": "Finding out why the class fan stopped"
+          "id": "“Kipasnya muter, tapi nggak berasa”",
+          "en": "“The fan spins but does nothing”"
         },
         "full": {
-          "id": "Membantu teknisi sekolah memeriksa kipas angin yang tidak berputar",
-          "en": "Helping the school technician check a fan that will not spin"
+          "id": "Memeriksa baling-baling dan putarannya bersama teknisi sekolah",
+          "en": "Checking the blades and speed with the school technician"
         },
         "mean": {
-          "id": "Kamu suka mencari tahu mengapa sebuah alat tidak bekerja dan membuatnya hidup lagi.",
+          "id": "Kamu suka mencari tahu kenapa sebuah alat tidak bekerja dan membuatnya hidup lagi.",
           "en": "You like finding out why a device stops working and getting it running again."
         },
         "ex": {
@@ -185,12 +185,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Mengatur urutan kerja bersih-bersih",
-          "en": "Organising the clean-up steps"
+          "id": "“Piketnya lama karena rebutan sapu”",
+          "en": "“Clean-up drags on, we fight over brooms”"
         },
         "full": {
-          "id": "Mencoba beberapa urutan kerja untuk menemukan cara membersihkan kelas yang paling cepat",
-          "en": "Trying different orders of work to find the quickest way to clean the room"
+          "id": "Mengatur urutan dan pembagian alat sampai kerjanya lebih cepat",
+          "en": "Reordering steps and tools until the work goes faster"
         },
         "mean": {
           "id": "Kamu senang melihat bagaimana orang, alat, dan waktu bisa diatur supaya pekerjaan lebih lancar.",
@@ -218,12 +218,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Membuat bata dari sampah plastik",
-          "en": "Mould bricks from plastic waste"
+          "id": "“Sayang, plastiknya cuma jadi sampah”",
+          "en": "“All that plastic just gets binned”"
         },
         "full": {
-          "id": "Mencampur pasir dan potongan plastik bersama guru, lalu menguji kekuatan batanya",
-          "en": "Mixing sand and plastic pieces with a teacher, then testing how strong the brick is"
+          "id": "Mencoba beberapa campuran untuk mengubah plastik jadi batako ringan",
+          "en": "Trying several mixes to turn plastic into light paving blocks"
         },
         "mean": {
           "id": "Kamu tertarik mengolah bahan sisa menjadi bahan baru dan mencari campuran yang paling kuat dan murah.",
@@ -251,23 +251,23 @@
       {
         "k": "H",
         "t": {
-          "id": "Mengukur suhu tiap kelas",
-          "en": "Measure each room's temperature"
+          "id": "“Katanya kelas ujung paling panas. Masa?”",
+          "en": "“The end classroom is the hottest. Really?”"
         },
         "full": {
-          "id": "Mengukur suhu setiap kelas, lalu mencari tahu mengapa ada kelas yang lebih panas",
-          "en": "Measuring each room's temperature and finding out why some are hotter"
+          "id": "Mengukur suhu semua kelas pada jam yang sama untuk mengeceknya",
+          "en": "Measuring every classroom at the same hour to check"
         },
         "mean": {
           "id": "Kamu suka mengamati, mencatat, lalu mencari penjelasan di balik pola yang kamu temukan.",
           "en": "You like observing, recording, and then looking for the reason behind the patterns you find."
         },
         "ex": {
-          "id": "Kamu mungkin penasaran mengapa lantai keramik terasa lebih dingin daripada karpet.",
+          "id": "Kamu mungkin penasaran kenapa lantai keramik terasa lebih dingin daripada karpet.",
           "en": "You may wonder why a tiled floor feels colder than a rug."
         },
         "calm": {
-          "id": "Rasa ingin tahu \"mengapa begitu\" adalah awal yang baik untuk banyak bidang.",
+          "id": "Rasa ingin tahu \"kenapa begitu\" adalah awal yang baik untuk banyak bidang.",
           "en": "Asking \"why is it like that\" is a good start for many fields."
         },
         "icon": "thermometer",
@@ -289,8 +289,8 @@
     "rumpun": "T",
     "bidang": null,
     "q": {
-      "id": "OSIS menyiapkan pentas seni di lapangan sekolah. Kamu ikut dalam tim persiapan. Bagian mana yang paling ingin kamu urus?",
-      "en": "The student council is preparing an arts show on the school field. You join the preparation team. Which part would you most like to handle?"
+      "id": "Dua jam sebelum pentas seni dan ada saja yang bermasalah. Masalah mana yang kamu pegang?",
+      "en": "Two hours before the show and things are going wrong. Which problem do you take?"
     },
     "img": {
       "scene": "Lapangan sekolah sore hari: siswa SMA memasang panggung kayu, lampu, dan dekorasi untuk pentas seni.",
@@ -300,12 +300,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Membuat pendaftaran penonton lewat HP",
-          "en": "Making phone sign-up for the audience"
+          "id": "Daftar penontonnya dobel semua",
+          "en": "The guest list is full of doubles"
         },
         "full": {
-          "id": "Membuat pendaftaran lewat HP supaya penonton bisa masuk tanpa antre lama",
-          "en": "Making phone sign-up so the audience can enter without a long queue"
+          "id": "Membersihkan data di HP dan membuat kode masuk yang tidak bisa dipakai dua kali",
+          "en": "Cleaning the list on your phone and making entry codes that work only once"
         },
         "mean": {
           "id": "Kamu suka merancang langkah-langkah yang bisa dijalankan oleh layar untuk memudahkan banyak orang.",
@@ -333,12 +333,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Mengatur letak panggung dan penonton",
-          "en": "Lay out the stage and audience"
+          "id": "Penonton belakang tidak bisa melihat",
+          "en": "The back rows can't see"
         },
         "full": {
-          "id": "Menggambar denah panggung dan tempat duduk supaya semua penonton bisa melihat",
-          "en": "Drawing a plan of the stage and seats so everyone can see"
+          "id": "Menggeser kursi dan panggung sampai semua barisan kebagian pandangan",
+          "en": "Shifting chairs and stage until every row has a view"
         },
         "mean": {
           "id": "Kamu senang membayangkan sebuah tempat dari atas dan mengatur letak setiap bagiannya.",
@@ -366,12 +366,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Menghitung kekuatan panggung",
-          "en": "Working out how strong the stage must be"
+          "id": "Panggung bergoyang saat dilompati",
+          "en": "The stage wobbles when you jump"
         },
         "full": {
-          "id": "Menghitung berat sepuluh penari bersama guru untuk menentukan jumlah tiang panggung",
-          "en": "Working out ten dancers' weight with a teacher to decide how many posts the stage needs"
+          "id": "Mencari tiang yang kurang topangan dan menambah penyangganya bersama tukang",
+          "en": "Finding the weak support and bracing it with the builder"
         },
         "mean": {
           "id": "Kamu tertarik pada pertanyaan \"apakah ini cukup kuat?\" dan suka mengujinya dengan teliti.",
@@ -399,12 +399,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Menyiapkan lampu dan pengeras suara",
-          "en": "Preparing lights and speakers"
+          "id": "Mikrofon berdenging terus",
+          "en": "The microphone keeps squealing"
         },
         "full": {
-          "id": "Membantu teknisi mengatur lampu dan pengeras suara supaya menyala bersamaan",
-          "en": "Helping the technician set lights and speakers to come on together"
+          "id": "Mengecek kabel, jarak, dan arah pengeras suara satu per satu",
+          "en": "Checking cables, distance and speaker direction one by one"
         },
         "mean": {
           "id": "Kamu suka mengikuti jalur listrik dan membuat banyak alat bekerja serempak.",
@@ -432,12 +432,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Alat untuk mengganti gambar latar",
-          "en": "A device to change the backdrop"
+          "id": "Latar harus berganti dalam lima detik",
+          "en": "The backdrop must change in five seconds"
         },
         "full": {
-          "id": "Membuat papan beroda yang bisa diputar supaya gambar latar panggung cepat berganti",
-          "en": "Building a wheeled board that turns so the backdrop changes quickly"
+          "id": "Membuat gulungan kain dengan tali dan katrol yang ditarik satu orang",
+          "en": "Making a fabric roll with rope and pulley that one person can pull"
         },
         "mean": {
           "id": "Kamu senang membuat benda yang bergerak dan memikirkan cara agar gerakannya ringan.",
@@ -465,15 +465,15 @@
       {
         "k": "F",
         "t": {
-          "id": "Memilih bahan hiasan yang tahan hujan",
-          "en": "Choosing decorations that survive rain"
+          "id": "Langit mendung, hiasannya dari kertas",
+          "en": "It's cloudy and the props are paper"
         },
         "full": {
-          "id": "Membasahi dan menjemur beberapa bahan untuk melihat mana yang paling awet",
-          "en": "Wetting and sun-drying several materials to see which lasts best"
+          "id": "Mencoba lapisan lilin dan plastik untuk mencari yang tahan air",
+          "en": "Testing wax and plastic coatings to find what keeps water out"
         },
         "mean": {
-          "id": "Kamu penasaran pada sifat bahan: mana yang kuat, lentur, atau cepat rusak, dan mengapa.",
+          "id": "Kamu penasaran pada sifat bahan: mana yang kuat, lentur, atau cepat rusak, dan kenapa.",
           "en": "You are curious about what materials are like: which are strong, flexible or quick to wear out, and why."
         },
         "ex": {
@@ -498,12 +498,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Membuat cat dari bahan alami",
-          "en": "Making paint from natural materials"
+          "id": "Cat latar habis di tengah jalan",
+          "en": "The backdrop paint has run out"
         },
         "full": {
-          "id": "Mencoba campuran kunyit dan daun suji sampai menjadi cat yang tidak cepat pudar",
-          "en": "Trying mixes of turmeric and pandan-like leaves until the paint does not fade quickly"
+          "id": "Meracik warna pengganti dari kunyit, arang, dan tepung",
+          "en": "Mixing new colours from turmeric, charcoal and flour"
         },
         "mean": {
           "id": "Kamu suka mengolah bahan mentah menjadi barang jadi dan memikirkan cara membuatnya lebih banyak.",
@@ -531,12 +531,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Mendesain poster acara",
-          "en": "Designing the event poster"
+          "id": "Posternya salah tanggal",
+          "en": "The poster has the wrong date"
         },
         "full": {
-          "id": "Membuat poster dengan warna dan gambar yang sesuai dengan tema acara",
-          "en": "Making a poster with colours and pictures that suit the theme"
+          "id": "Menata ulang posternya supaya tanggal yang benar langsung terlihat",
+          "en": "Redesigning it so the right date stands out"
         },
         "mean": {
           "id": "Kamu senang mengolah warna, bentuk, dan gambar agar orang tertarik melihat.",
@@ -569,8 +569,8 @@
     "rumpun": "T",
     "bidang": null,
     "q": {
-      "id": "Kampungmu mengadakan kerja bakti hari Minggu dan anak muda diajak membantu. Bagian mana yang paling ingin kamu bantu?",
-      "en": "Your neighbourhood holds a clean-up on Sunday and young people are asked to help. Which part would you most like to help with?"
+      "id": "Kerja bakti Minggu pagi. Tiap kelompok cuma dapat satu urusan sampai beres. Kelompokmu memilih yang mana?",
+      "en": "It's Sunday clean-up. Each group gets one job to finish. Which does yours pick?"
     },
     "img": {
       "scene": "Pagi hari di gang kampung: warga dan remaja bergotong royong membersihkan selokan, memperbaiki lampu, dan menanam pohon.",
@@ -580,12 +580,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Membuat daftar tugas warga di HP",
-          "en": "Making the residents' task list on a phone"
+          "id": "Bikin pembagian tugas yang bisa dicek di HP",
+          "en": "A task list people check by phone"
         },
         "full": {
-          "id": "Membuat formulir di HP supaya warga bisa memilih tugasnya sendiri",
-          "en": "Making a phone form so residents can choose their own task"
+          "id": "Warga tinggal membuka satu tautan untuk melihat bagian yang belum selesai",
+          "en": "Residents open one link to see what isn't done yet"
         },
         "mean": {
           "id": "Kamu suka membuat alat digital yang membuat kegiatan banyak orang lebih tertata.",
@@ -613,12 +613,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Memperbaiki Wi-Fi balai warga",
-          "en": "Fix the hall's Wi-Fi"
+          "id": "Cari titik Wi-Fi yang selalu putus",
+          "en": "Find where the Wi-Fi always drops"
         },
         "full": {
-          "id": "Mencari tahu mengapa Wi-Fi balai warga sering putus, lalu mencoba pengaturan yang lebih baik",
-          "en": "Finding out why the hall's Wi-Fi keeps dropping, then trying better settings"
+          "id": "Berjalan dengan HP di balai warga untuk mencari tempat sinyalnya hilang",
+          "en": "Walking the hall with a phone to find where the signal disappears"
         },
         "mean": {
           "id": "Kamu senang menelusuri sambungan yang tak terlihat dan membuatnya bekerja dengan baik.",
@@ -646,12 +646,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Memetakan selokan yang mampet",
-          "en": "Map the blocked drains"
+          "id": "Telusuri selokan sampai ketemu sumbatannya",
+          "en": "Trace the drain to the blockage"
         },
         "full": {
-          "id": "Menandai selokan yang sering mampet di peta dan mencari arah aliran airnya",
-          "en": "Marking blocked drains on a map and finding which way the water should flow"
+          "id": "Mengikuti arah air dan menggambar jalur yang perlu diperbaiki",
+          "en": "Following the water and sketching the parts that need repair"
         },
         "mean": {
           "id": "Kamu suka melihat gambaran besar sebuah tempat dan mencari letak masalahnya.",
@@ -679,12 +679,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Memperbaiki gerobak yang macet",
-          "en": "Fixing a stuck cart"
+          "id": "Bikin gerobak berat jadi ringan didorong",
+          "en": "Make the heavy cart easy to push"
         },
         "full": {
-          "id": "Membuka roda gerobak sampah yang macet, lalu mencari bagian yang seret",
-          "en": "Opening the wheel of a stuck rubbish cart to find the part that sticks"
+          "id": "Memeriksa roda dan porosnya, lalu menata muatan di atasnya",
+          "en": "Checking the wheels and axle, then balancing the load"
         },
         "mean": {
           "id": "Kamu senang mengutak-atik benda yang bergerak dan mencari bagian yang membuatnya macet.",
@@ -712,12 +712,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Memasang lampu jalan tenaga surya",
-          "en": "Solar street lamps"
+          "id": "Nyalakan lampu gang yang tidak punya kabel",
+          "en": "Light the lane that has no wiring"
         },
         "full": {
-          "id": "Membantu petugas memasang lampu tenaga surya di gang yang gelap",
-          "en": "Helping workers put up solar lights in a dark alley"
+          "id": "Membantu teknisi memasang panel surya dan mencari arah sinar terbaik",
+          "en": "Helping a technician fit a solar panel and find the best angle"
         },
         "mean": {
           "id": "Kamu tertarik pada cara listrik dibuat, disimpan, dan dialirkan ke tempat yang membutuhkan.",
@@ -745,19 +745,19 @@
       {
         "k": "F",
         "t": {
-          "id": "Mengolah minyak goreng bekas",
-          "en": "Turn used cooking oil into something"
+          "id": "Ubah jelantah jadi lilin buat ronda",
+          "en": "Turn used oil into night-watch candles"
         },
         "full": {
-          "id": "Membantu warga mengolah minyak goreng bekas menjadi sabun",
-          "en": "Helping residents turn used cooking oil into soap"
+          "id": "Menyaring minyak bekas dan mencoba campuran yang nyalanya tahan lama",
+          "en": "Filtering used oil and trying mixes that burn longer"
         },
         "mean": {
           "id": "Kamu senang mengubah bahan sisa menjadi barang berguna dan memikirkan cara membuatnya lebih banyak.",
           "en": "You enjoy turning leftovers into useful products and thinking how to make more."
         },
         "ex": {
-          "id": "Kamu mungkin penasaran mengapa minyak bekas tidak boleh dibuang ke selokan.",
+          "id": "Kamu mungkin penasaran kenapa minyak bekas tidak boleh dibuang ke selokan.",
           "en": "You may wonder why used oil shouldn't be poured down the drain."
         },
         "note": {
@@ -782,15 +782,15 @@
       {
         "k": "G",
         "t": {
-          "id": "Mencari tahu mengapa tanah longsor",
-          "en": "Finding out why the ground slips"
+          "id": "Cari tahu tanah mana yang gampang ambles",
+          "en": "Find which soil gives way easily"
         },
         "full": {
-          "id": "Membandingkan tanah di tempat yang pernah longsor dan yang tetap kokoh",
-          "en": "Comparing the soil where the ground slipped and where it held"
+          "id": "Membandingkan tanah gembur dan tanah liat saat disiram air",
+          "en": "Comparing loose soil and clay when water is poured on"
         },
         "mean": {
-          "id": "Kamu penasaran pada apa yang ada di bawah kakimu dan mengapa tanah bisa bergerak.",
+          "id": "Kamu penasaran pada apa yang ada di bawah kakimu dan kenapa tanah bisa bergerak.",
           "en": "You are curious about what lies under your feet and why ground can move."
         },
         "ex": {
@@ -815,19 +815,19 @@
       {
         "k": "H",
         "t": {
-          "id": "Menanam pohon dan sayur",
-          "en": "Plant trees and vegetables"
+          "id": "Isi pojok kosong dengan pohon dan sayur",
+          "en": "Fill an empty corner with trees and greens"
         },
         "full": {
-          "id": "Menanam pohon dan sayuran di lahan kosong kampung lalu merawatnya bersama warga",
-          "en": "Plant trees and vegetables on the empty lot and look after them with neighbours"
+          "id": "Memilih tanaman yang kuat di tempat teduh dan mudah dirawat warga",
+          "en": "Choosing plants that cope with shade and are easy to tend"
         },
         "mean": {
           "id": "Kamu senang merawat makhluk hidup dan melihatnya tumbuh dari hari ke hari.",
           "en": "You enjoy caring for living things and watching them grow day by day."
         },
         "ex": {
-          "id": "Kamu mungkin rajin menyiram tanaman di rumah atau penasaran mengapa daun menguning.",
+          "id": "Kamu mungkin rajin menyiram tanaman di rumah atau penasaran kenapa daun menguning.",
           "en": "You may water plants at home faithfully or wonder why leaves turn yellow."
         },
         "calm": {
@@ -853,8 +853,8 @@
     "rumpun": "T",
     "bidang": null,
     "q": {
-      "id": "Saat libur sekolah, kamu menginap seminggu di rumah nenek. Hal mana yang paling ingin kamu cari tahu atau coba di sana?",
-      "en": "On school holiday you stay a week at your grandmother's. What would you most like to explore or try there?"
+      "id": "Seminggu di rumah nenek, sinyal lemah, waktu banyak. Barang atau tempat mana yang kamu dekati duluan?",
+      "en": "A week at Grandma's: weak signal, lots of time. Which thing or place do you go to first?"
     },
     "img": {
       "scene": "Rumah nenek yang sederhana: remaja duduk di teras, ada radio tua, sumur, tabung gas, dan pagar besi.",
@@ -864,12 +864,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Membuat HP nenek aman dari penipuan",
-          "en": "Keeping grandma's phone safe from scams"
+          "id": "HP nenek yang penuh pesan mencurigakan",
+          "en": "Grandma's phone, full of odd messages"
         },
         "full": {
-          "id": "Mengatur HP nenek supaya pesan penipuan lebih mudah dikenali dan dihindari",
-          "en": "Setting up grandma's phone so scam messages are easier to spot and avoid"
+          "id": "Memilah pesan palsu dan mengatur HP supaya nenek tidak gampang tertipu",
+          "en": "Sorting fake messages and setting it up so she isn't easily fooled"
         },
         "mean": {
           "id": "Kamu suka menjaga perangkat dan data supaya tetap aman tanpa menyulitkan pemakainya.",
@@ -883,7 +883,7 @@
           "id": "Menjaga orang lain tetap aman di dunia digital adalah bantuan yang berarti.",
           "en": "Keeping others safe online is help that really matters."
         },
-        "icon": "shield-check",
+        "icon": "message-circle",
         "w": {
           "problem_solving": 3,
           "social": 1
@@ -897,12 +897,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Membuat permainan di HP",
-          "en": "Make a game on the phone"
+          "id": "Laptop lama yang masih bisa dipakai",
+          "en": "The old laptop that still works"
         },
         "full": {
-          "id": "Membuat permainan sederhana di HP untuk sepupu yang masih kecil",
-          "en": "Making a simple phone game for younger cousins"
+          "id": "Membuat game tebak-tebakan sederhana yang bisa dimainkan tanpa internet",
+          "en": "Making a simple guessing game that runs without internet"
         },
         "mean": {
           "id": "Kamu senang menyusun aturan dan langkah sehingga layar bisa melakukan apa yang kamu bayangkan.",
@@ -913,8 +913,8 @@
           "en": "You may wonder how your favourite games are made."
         },
         "calm": {
-          "id": "Aturan permainannya boleh diubah setelah dicoba.",
-          "en": "The rules of the game can change after a trial."
+          "id": "Kalau laptopnya tetap lambat, setidaknya kamu tahu bagian mana yang membebaninya.",
+          "en": "If the laptop stays slow, at least you know what weighs it down."
         },
         "icon": "gamepad-2",
         "w": {
@@ -930,12 +930,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Mengapa rumah nenek terasa sejuk?",
-          "en": "Why does grandma's house feel cool?"
+          "id": "Langit-langit tinggi yang bikin adem",
+          "en": "The high ceiling that keeps it cool"
         },
         "full": {
-          "id": "Mencari tahu bagaimana jendela dan atap membuat rumah sejuk tanpa kipas",
-          "en": "Finding out how windows and roof keep the house cool without a fan"
+          "id": "Mencari jalur angin dan menggambar kenapa rumah ini tidak panas",
+          "en": "Finding the airflow and sketching why this house isn't hot"
         },
         "mean": {
           "id": "Kamu suka memperhatikan bentuk bangunan dan bagaimana ruangnya membuat orang nyaman.",
@@ -963,12 +963,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Mengapa air sumur kadang keruh?",
-          "en": "Why is the well water sometimes cloudy?"
+          "id": "Sumur yang keruh setelah hujan",
+          "en": "The well that clouds after rain"
         },
         "full": {
-          "id": "Mencari penyebab air sumur keruh dan mencoba saringan dari pasir",
-          "en": "Finding why the well water is cloudy and trying a sand filter"
+          "id": "Mencari dari mana air kotor masuk dan membuat rancangan saringannya",
+          "en": "Finding where dirty water gets in and planning a filter"
         },
         "mean": {
           "id": "Kamu tertarik pada kebersihan air dan lingkungan, lalu ingin membuat cara memperbaikinya.",
@@ -996,12 +996,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Membongkar radio tua",
-          "en": "Open up the old radio"
+          "id": "Radio tua di atas lemari",
+          "en": "The old radio on the wardrobe"
         },
         "full": {
-          "id": "Membuka radio tua yang sudah dicabut kabelnya untuk melihat bagian-bagian di dalamnya",
-          "en": "Opening an unplugged old radio to see the parts inside"
+          "id": "Mencabut listriknya, membuka penutupnya, dan mengikuti kabelnya",
+          "en": "Unplugging it, opening the back and following the wires"
         },
         "mean": {
           "id": "Kamu penasaran pada isi sebuah alat dan senang menemukan bagian mana yang rusak.",
@@ -1029,15 +1029,15 @@
       {
         "k": "F",
         "t": {
-          "id": "Mengapa pagar berkarat, tetapi panci tidak?",
-          "en": "Why does the fence rust but not the pan?"
+          "id": "Pagar yang karatan di satu sisi saja",
+          "en": "The fence rusting on one side only"
         },
         "full": {
-          "id": "Mencari tahu mengapa pagar besi nenek berkarat tapi panci di dapurnya tetap mengilap",
-          "en": "Find out why grandma's iron fence rusts but her kitchen pots stay shiny"
+          "id": "Membandingkan sisi yang terkena hujan, tanah, dan sinar matahari",
+          "en": "Comparing the sides that meet rain, soil and sun"
         },
         "mean": {
-          "id": "Kamu penasaran pada sifat bahan dan mengapa benda yang mirip bisa bertahan berbeda.",
+          "id": "Kamu penasaran pada sifat bahan dan kenapa benda yang mirip bisa bertahan berbeda.",
           "en": "You are curious about materials and why similar objects last differently."
         },
         "ex": {
@@ -1062,12 +1062,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Dari mana gas untuk memasak berasal?",
-          "en": "Where does cooking gas come from?"
+          "id": "Kompor yang apinya biru",
+          "en": "The stove with the blue flame"
         },
         "full": {
-          "id": "Mencari tahu perjalanan gas dari dalam bumi sampai ke dapur",
-          "en": "Finding out how gas travels from underground to the kitchen"
+          "id": "Mencari tahu dari mana gasnya datang dan kenapa apinya tidak kuning",
+          "en": "Finding out where the gas comes from and why the flame isn't yellow"
         },
         "mean": {
           "id": "Kamu tertarik pada sumber energi dan bagaimana ia diambil lalu diolah sampai siap dipakai.",
@@ -1095,12 +1095,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Membantu nenek ingat jadwal kontrol",
-          "en": "Helping grandma remember check-ups"
+          "id": "Kalender yang penuh catatan kontrol",
+          "en": "The calendar full of check-up notes"
         },
         "full": {
-          "id": "Menulis jadwal periksa nenek di kalender dan menemaninya jalan pagi",
-          "en": "Writing grandma's check-up dates on a calendar and joining her morning walk"
+          "id": "Menata ulang jadwalnya dengan huruf besar supaya nenek mudah membaca",
+          "en": "Rewriting the dates in big letters so she can read them easily"
         },
         "mean": {
           "id": "Kamu peduli pada kesehatan orang di sekitarmu dan senang membantu mereka merasa lebih baik.",
@@ -1114,7 +1114,7 @@
           "id": "Kertas jadwal di pintu kulkas atau dinding pun sudah membantu.",
           "en": "Even a schedule stuck on the wall helps."
         },
-        "icon": "heart-pulse",
+        "icon": "calendar-days",
         "w": {
           "social": 3,
           "structured": 2
@@ -1133,8 +1133,8 @@
     "rumpun": "T",
     "bidang": null,
     "q": {
-      "id": "Kantin sekolahmu akan ditata ulang dan siswa boleh mengusulkan ide. Ide mana yang paling ingin kamu ajukan?",
-      "en": "Your school canteen will be rearranged and students can suggest ideas. Which idea would you most like to put forward?"
+      "id": "Kantin mau ditata ulang, tapi cuma satu ide yang dicoba minggu ini. Ide mana yang kamu bela?",
+      "en": "The canteen is being redone, but only one idea gets tried this week. Which do you argue for?"
     },
     "img": {
       "scene": "Kantin sekolah yang ramai saat istirahat; siswa mencatat ide di buku sambil mengamati antrean dan meja.",
@@ -1144,12 +1144,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Pesan makanan lewat aplikasi",
-          "en": "Ordering food through an app"
+          "id": "Pesan dari kelas, ambil tanpa antre",
+          "en": "Order from class, skip the queue"
         },
         "full": {
-          "id": "Membuat aplikasi sederhana di komputer kelas untuk memesan makanan sebelum istirahat",
-          "en": "Making a simple app on the class computer to order food before break"
+          "id": "Membuat halaman pesanan yang memberi nomor dan jam ambil",
+          "en": "Making an order page that gives a number and pick-up time"
         },
         "mean": {
           "id": "Kamu senang membangun alat digital yang mengubah kebiasaan sehari-hari menjadi lebih mudah.",
@@ -1177,12 +1177,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Catatan penjualan di komputer",
-          "en": "Sales records on a computer"
+          "id": "Ibu kantin tahu stok tanpa membuka lemari",
+          "en": "Stock you can check without the cupboard"
         },
         "full": {
-          "id": "Membuat tabel di komputer yang menghitung makanan terjual dan sisa stok",
-          "en": "Making a computer table that counts food sold and stock left"
+          "id": "Membuat catatan di komputer yang berkurang sendiri tiap ada penjualan",
+          "en": "Making a record that drops by itself with every sale"
         },
         "mean": {
           "id": "Kamu suka membuat cara kerja yang tertib agar sebuah usaha berjalan lancar.",
@@ -1210,12 +1210,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Mengatur ulang denah kantin",
-          "en": "Redo the canteen layout"
+          "id": "Jalan masuk dan keluar dibedakan",
+          "en": "Separate ways in and out"
         },
         "full": {
-          "id": "Menggambar denah baru supaya antrean dan meja makan tidak berdesakan",
-          "en": "Drawing a new layout so the queue and tables are not crowded"
+          "id": "Menggambar ulang letak meja dan pintu supaya orang tidak bertabrakan",
+          "en": "Redrawing tables and doors so people don't collide"
         },
         "mean": {
           "id": "Kamu senang membayangkan bagaimana orang bergerak di sebuah ruang dan menatanya supaya nyaman.",
@@ -1243,12 +1243,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Tempat pemilahan sampah dan penampungan air bekas",
-          "en": "Waste sorting and a used-water tank"
+          "id": "Air cuci piring dipakai lagi buat taman",
+          "en": "Dishwater reused for the garden"
         },
         "full": {
-          "id": "Merancang tempat memilah sampah dan menampung air bekas cucian supaya kantin tidak bau",
-          "en": "Designing a place to sort waste and collect washing water so the canteen does not smell"
+          "id": "Merancang saringan dan pipa sederhana dari tempat cuci ke tanaman",
+          "en": "Planning a simple filter and pipe from the sink to the plants"
         },
         "mean": {
           "id": "Kamu peduli pada kebersihan lingkungan dan ingin membuat cara nyata untuk menjaganya.",
@@ -1262,7 +1262,7 @@
           "id": "Kepedulian pada kebersihan selalu membawa manfaat bagi semua orang.",
           "en": "Caring about cleanliness always benefits everyone."
         },
-        "icon": "trash-2",
+        "icon": "droplets",
         "w": {
           "problem_solving": 3,
           "systems": 2
@@ -1276,12 +1276,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Cara agar antrean lebih cepat",
-          "en": "Making the queue move faster"
+          "id": "Satu loket cuma buat minuman",
+          "en": "One counter just for drinks"
         },
         "full": {
-          "id": "Mencoba beberapa cara antre dan menghitung mana yang paling cepat",
-          "en": "Trying different ways to queue and timing which is fastest"
+          "id": "Mencatat waktu antre, lalu mengatur ulang pembagian loketnya",
+          "en": "Timing the queue, then rearranging what each counter does"
         },
         "mean": {
           "id": "Kamu suka mencari cara agar orang, waktu, dan tempat bekerja sama dengan efisien.",
@@ -1309,12 +1309,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Kemasan pengganti plastik",
-          "en": "Packaging that replaces plastic"
+          "id": "Bungkus daun yang tidak bocor",
+          "en": "Leaf wraps that don't leak"
         },
         "full": {
-          "id": "Mencoba beberapa bahan alami untuk membuat kemasan yang kuat dan tidak bocor",
-          "en": "Trying natural materials to make packaging that is strong and does not leak"
+          "id": "Menguji daun, kertas, dan lapisan pati dengan makanan berkuah",
+          "en": "Testing leaves, paper and starch coatings with soupy food"
         },
         "mean": {
           "id": "Kamu penasaran pada sifat bahan dan senang mencoba membuat bahan baru yang lebih baik.",
@@ -1342,12 +1342,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Menentukan harga paket makanan",
-          "en": "Setting the price of meal deals"
+          "id": "Paket makan siang harga pas",
+          "en": "A lunch set at the right price"
         },
         "full": {
-          "id": "Menghitung harga paket supaya terjangkau siswa dan penjual tetap untung",
-          "en": "Working out meal prices students can afford while sellers still earn"
+          "id": "Mencari isi paket yang terjangkau siswa dan tetap ada untungnya",
+          "en": "Finding a combo students can afford that still makes a profit"
         },
         "mean": {
           "id": "Kamu senang memikirkan untung, rugi, dan cara membuat jualan tetap ramai.",
@@ -1375,23 +1375,23 @@
       {
         "k": "H",
         "t": {
-          "id": "Makanan apa yang paling cepat basi?",
-          "en": "Which food spoils fastest?"
+          "id": "Tanda “habiskan sebelum jam segini”",
+          "en": "A “best before this hour” sign"
         },
         "full": {
-          "id": "Membandingkan beberapa makanan pada suhu ruang untuk melihat mana yang lebih dulu basi",
-          "en": "Comparing several foods at room temperature to see which spoils first"
+          "id": "Mencari tahu makanan mana yang lebih dulu berubah bau dan teksturnya",
+          "en": "Finding out which food changes smell and texture first"
         },
         "mean": {
           "id": "Kamu suka mengamati perubahan, mencatatnya, lalu mencari penjelasan yang masuk akal.",
           "en": "You like watching changes, recording them and finding a sensible explanation."
         },
         "ex": {
-          "id": "Kamu mungkin penasaran mengapa nasi lebih cepat basi saat cuaca panas.",
+          "id": "Kamu mungkin penasaran kenapa nasi lebih cepat basi saat cuaca panas.",
           "en": "You may wonder why rice goes off faster in hot weather."
         },
         "calm": {
-          "id": "Bertanya \"mengapa\" pada hal sehari-hari adalah awal yang baik.",
+          "id": "Bertanya \"kenapa\" pada hal sehari-hari adalah awal yang baik.",
           "en": "Asking \"why\" about everyday things is a good start."
         },
         "icon": "microscope",
@@ -1413,8 +1413,8 @@
     "rumpun": "T",
     "bidang": null,
     "q": {
-      "id": "Ada pameran sains di sekolahmu dengan banyak stan yang boleh dicoba. Stan mana yang paling ingin kamu datangi lebih dulu?",
-      "en": "There is a science fair at your school with many stands to try. Which one would you visit first?"
+      "id": "Pameran sains tutup sepuluh menit lagi dan kamu cuma sempat mampir ke satu stan. Stan mana?",
+      "en": "The science fair closes in ten minutes and you can visit one stall. Which?"
     },
     "img": {
       "scene": "Aula sekolah penuh stan pameran sains: maket kota, perahu dan pesawat mini, tangan robot, batu-batuan, dan alat pengolah sampah.",
@@ -1424,12 +1424,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Stan membuat instruksi untuk komputer",
-          "en": "Giving instructions to a computer"
+          "id": "Robot yang salah jalan kalau salah perintah",
+          "en": "The robot that goes wrong if you do"
         },
         "full": {
-          "id": "Menyusun balok perintah di laptop sampai tokoh permainannya bergerak",
-          "en": "Arranging command blocks on a laptop until the game character moves"
+          "id": "Menyusun kartu perintah sampai robotnya keluar dari labirin",
+          "en": "Ordering command cards until the robot gets out of the maze"
         },
         "mean": {
           "id": "Kamu suka menyusun langkah demi langkah sampai layar melakukan persis seperti yang kamu mau.",
@@ -1457,12 +1457,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Stan maket kota mini",
-          "en": "Model city stand"
+          "id": "Kota mini yang bisa kebanjiran",
+          "en": "The mini city that can flood"
         },
         "full": {
-          "id": "Menyusun maket kota mini dengan jalan, taman, jembatan, dan saluran air",
-          "en": "Build a mini model city with roads, parks, bridges and water channels"
+          "id": "Memindahkan rumah, jalan, dan saluran air, lalu menuang hujan buatan",
+          "en": "Moving homes, roads and drains, then pouring on fake rain"
         },
         "mean": {
           "id": "Kamu senang membayangkan tempat tinggal banyak orang dan menyusun bagian-bagiannya agar serasi.",
@@ -1490,12 +1490,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Stan pesawat dan perahu mini",
-          "en": "Mini planes and boats stand"
+          "id": "Sayap kertas di depan kipas besar",
+          "en": "Paper wings in front of a big fan"
         },
         "full": {
-          "id": "Mengubah bentuk pesawat mini sampai bisa terbang lebih jauh",
-          "en": "Changing a mini plane's shape until it flies further"
+          "id": "Mengubah lekukan sayap sampai pesawatnya terangkat",
+          "en": "Changing the wing's curve until the plane lifts"
         },
         "mean": {
           "id": "Kamu penasaran bagaimana benda bisa terbang atau mengapung dan senang mengubah bentuknya.",
@@ -1523,12 +1523,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Stan menggerakkan lengan robot",
-          "en": "Moving a robot arm"
+          "id": "Tangan robot pengambil telur",
+          "en": "The robot hand that picks up eggs"
         },
         "full": {
-          "id": "Menggerakkan lengan robot dengan tombol sampai bisa mengambil bola",
-          "en": "Moving a robot arm with buttons until it picks up a ball"
+          "id": "Mengatur kekuatan jepitan supaya telurnya terangkat tanpa retak",
+          "en": "Setting the grip so the egg lifts without cracking"
         },
         "mean": {
           "id": "Kamu senang melihat listrik, kabel, dan gerakan bekerja sama dalam satu alat.",
@@ -1556,12 +1556,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Stan batu dan logam dari dalam bumi",
-          "en": "Rocks and metals from underground"
+          "id": "Batu biasa yang ternyata isi HP-mu",
+          "en": "Plain rocks that end up in your phone"
         },
         "full": {
-          "id": "Membandingkan batu yang mengandung logam dan mencari tahu benda yang dibuat darinya",
-          "en": "Comparing metal-bearing rocks and finding out what is made from them"
+          "id": "Mencocokkan bongkahan batu dengan logam di dalam barang sehari-hari",
+          "en": "Matching lumps of rock with the metals inside everyday things"
         },
         "mean": {
           "id": "Kamu penasaran pada bahan-bahan dari dalam bumi dan bagaimana bahan itu menjadi barang.",
@@ -1589,19 +1589,19 @@
       {
         "k": "F",
         "t": {
-          "id": "Stan gas dari sisa makanan",
-          "en": "Gas from food waste"
+          "id": "Sisa nasi yang bisa menyalakan api",
+          "en": "Leftover rice that can make fire"
         },
         "full": {
-          "id": "Melihat sisa makanan diolah menjadi biogas, yaitu gas yang bisa dipakai untuk memasak",
-          "en": "Seeing food waste turned into biogas, a gas that can be used for cooking"
+          "id": "Melihat gas dari sisa makanan ditampung dan dipakai memasak",
+          "en": "Seeing gas from food waste collected and used to cook"
         },
         "mean": {
           "id": "Kamu tertarik mengubah bahan sisa menjadi energi atau barang berguna.",
           "en": "You are interested in turning leftovers into energy or useful products."
         },
         "ex": {
-          "id": "Kamu mungkin penasaran mengapa tumpukan sampah basah bisa terasa hangat.",
+          "id": "Kamu mungkin penasaran kenapa tumpukan sampah basah bisa terasa hangat.",
           "en": "You may wonder why a pile of wet waste can feel warm."
         },
         "calm": {
@@ -1622,12 +1622,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Stan lampu hias barang bekas",
-          "en": "Upcycled lamp stand"
+          "id": "Lampu dari sendok plastik bekas",
+          "en": "A lamp made of old plastic spoons"
         },
         "full": {
-          "id": "Merancang bentuk lampu hias yang cantik dari botol dan kaleng bekas",
-          "en": "Design a pretty decorative lamp from old bottles and cans"
+          "id": "Menyusun lapisannya sampai cahayanya membentuk bayangan cantik",
+          "en": "Layering them until the light throws lovely shadows"
         },
         "mean": {
           "id": "Kamu senang mengolah bentuk, warna, dan bahan menjadi karya yang indah dilihat.",
@@ -1655,12 +1655,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Memandu pengunjung mencoba alat",
-          "en": "Guiding visitors through the tools"
+          "id": "Meja bantuan buat yang bingung",
+          "en": "The help desk for puzzled visitors"
         },
         "full": {
-          "id": "Menjelaskan cara mencoba alat di stan kepada adik kelas",
-          "en": "Explaining to younger pupils how to try the tools"
+          "id": "Menemani pengunjung mencoba alat dan menjelaskan dengan bahasa gampang",
+          "en": "Guiding visitors through the devices in plain words"
         },
         "mean": {
           "id": "Kamu senang membantu orang lain memahami sesuatu dan melihat mereka ikut penasaran.",
@@ -2267,8 +2267,8 @@
     "rumpun": "T",
     "bidang": "T2",
     "q": {
-      "id": "Sekolahmu akan membangun gedung kelas baru di lahan dekat sungai, dan siswa boleh memberi masukan. Hal mana yang paling ingin kamu bahas?",
-      "en": "Your school will build new classrooms near a river and students may give input. Which would you most like to discuss?"
+      "id": "Gedung baru sekolahmu mau dibangun dekat sungai. Arsiteknya cuma menjawab satu pertanyaan siswa. Kamu tanya apa?",
+      "en": "The new school block will go up by the river. The architect will take one student question. What do you ask?"
     },
     "img": {
       "scene": "Lahan kosong di samping sekolah dekat sungai kecil; siswa dan guru melihat patok batas dan gambar rencana gedung.",
@@ -2278,19 +2278,19 @@
       {
         "k": "A",
         "t": {
-          "id": "Lantai dua yang kuat",
-          "en": "A strong upper floor"
+          "id": "“Kalau 300 anak lompat bareng, lantainya kuat?”",
+          "en": "“What if 300 kids jump at once?”"
         },
         "full": {
-          "id": "Mencari tahu cara membuat lantai dua kuat menahan banyak siswa dan aman saat gempa",
-          "en": "Learning how to make an upper floor hold many students and stay safe in an earthquake"
+          "id": "Mencari tahu bagaimana beban dibagi ke balok dan tiang",
+          "en": "Finding out how loads pass to beams and columns"
         },
         "mean": {
           "id": "Kamu tertarik pada kekuatan bangunan dan senang memastikan semuanya aman lewat hitungan.",
           "en": "You are drawn to how strong buildings are and like making sure everything is safe through calculation."
         },
         "ex": {
-          "id": "Kamu mungkin penasaran mengapa jembatan atau gedung tinggi tidak roboh.",
+          "id": "Kamu mungkin penasaran kenapa jembatan atau gedung tinggi tidak roboh.",
           "en": "You may wonder why bridges or tall buildings don't fall down."
         },
         "calm": {
@@ -2311,12 +2311,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Cara memasang dinding dan pipa",
-          "en": "How walls and pipes are fitted"
+          "id": "“Pipa masuk dulu atau temboknya dulu?”",
+          "en": "“Pipes first or walls first?”"
         },
         "full": {
-          "id": "Mempelajari urutan tukang memasang dinding, pipa, dan kabel",
-          "en": "Learning the order in which builders fit walls, pipes and cables"
+          "id": "Menyelidiki urutan kerja tukang supaya tidak bongkar ulang",
+          "en": "Learning the building order that avoids rework"
         },
         "mean": {
           "id": "Kamu senang melihat langsung proses membangun dan memastikan setiap tahap dikerjakan dengan benar.",
@@ -2345,12 +2345,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Mengatur aliran air hujan",
-          "en": "Guide the rainwater"
+          "id": "“Air hujan dari atap ini larinya ke mana?”",
+          "en": "“Where does the roof's rainwater go?”"
         },
         "full": {
-          "id": "Merancang aliran air dari atap dan halaman supaya sekolah tidak banjir",
-          "en": "Designing how water flows from roof and yard so the school does not flood"
+          "id": "Menelusuri talang dan saluran sampai ke sungai",
+          "en": "Tracing gutters and drains to the river"
         },
         "mean": {
           "id": "Kamu tertarik pada cara air bergerak dan senang mengaturnya supaya tidak merugikan.",
@@ -2378,12 +2378,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Mengukur lahan dengan tepat",
-          "en": "Measure the land precisely"
+          "id": "“Dari mana tahu batas tanahnya pas?”",
+          "en": "“How do you know the exact boundary?”"
         },
         "full": {
-          "id": "Mengukur luas dan tinggi lahan, lalu menandainya di peta",
-          "en": "Measuring the plot's area and height and marking them on a map"
+          "id": "Melihat alat yang mengukur jarak dan tinggi dengan tepat",
+          "en": "Seeing the tools that measure distance and height precisely"
         },
         "mean": {
           "id": "Kamu senang mengukur dengan teliti dan mengubah hasil ukuran menjadi peta yang jelas.",
@@ -2411,12 +2411,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Mengolah air bekas kamar mandi",
-          "en": "Treating bathroom waste water"
+          "id": "“Air bekas toilet nanti jadi apa?”",
+          "en": "“What happens to the toilet water?”"
         },
         "full": {
-          "id": "Merancang tempat mengolah air bekas kamar mandi supaya sungai tetap bersih",
-          "en": "Designing a place to treat bathroom water so the river stays clean"
+          "id": "Mencari cara mengolahnya supaya sungainya tetap bersih",
+          "en": "Finding ways to treat it so the river stays clean"
         },
         "mean": {
           "id": "Kamu peduli pada kebersihan alam dan senang membuat cara teknis untuk menjaganya.",
@@ -2444,12 +2444,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Menggambar bentuk gedung",
-          "en": "Sketch the building's shape"
+          "id": "“Kenapa bentuknya harus kotak?”",
+          "en": "“Why does it have to be a box?”"
         },
         "full": {
-          "id": "Menggambar bentuk gedung dan memilih letak jendela agar kelas terang dan terlihat indah",
-          "en": "Sketch the building's shape and choose window positions so rooms are bright and look good"
+          "id": "Mencorat-coret bentuk lain yang tetap enak dipakai",
+          "en": "Sketching other shapes that still work well"
         },
         "mean": {
           "id": "Kamu senang memadukan keindahan dan kenyamanan dalam bentuk sebuah bangunan.",
@@ -2477,12 +2477,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Jalan masuk dan tempat parkir",
-          "en": "The entrance and parking"
+          "id": "“Pagi-pagi 40 motor lewat mana?”",
+          "en": "“Where will 40 motorbikes go at 7 am?”"
         },
         "full": {
-          "id": "Mengatur jalan masuk dan tempat parkir supaya warga sekitar tidak terganggu",
-          "en": "Arranging the entrance and parking so neighbours are not disturbed"
+          "id": "Mengatur jalan masuk, parkir, dan jalur pejalan kaki",
+          "en": "Planning entrance, parking and footpaths"
         },
         "mean": {
           "id": "Kamu senang melihat gambaran besar: bagaimana satu bangunan memengaruhi lingkungan dan warganya.",
@@ -2510,12 +2510,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Menata isi ruang kelas",
-          "en": "Arrange the inside of the classroom"
+          "id": "“Boleh papan tulisnya tidak di depan?”",
+          "en": "“Can the board not be at the front?”"
         },
         "full": {
-          "id": "Memilih letak rak, warna dinding, dan lampu supaya kelas terasa nyaman",
-          "en": "Choosing shelves, wall colours and lights so the room feels good"
+          "id": "Membayangkan susunan meja, cahaya, dan sudut santai di dalam kelas",
+          "en": "Imagining desks, light and cosy corners inside"
         },
         "mean": {
           "id": "Kamu senang membuat ruang dalam terasa nyaman, rapi, dan punya suasana.",
@@ -2549,8 +2549,8 @@
     "rumpun": "T",
     "bidang": "T2",
     "q": {
-      "id": "Daerahmu mengadakan lomba ide \"Kampung Nyaman 10 Tahun Lagi\", dan kamu ikut bersama teman. Ide mana yang paling ingin kamu ajukan?",
-      "en": "Your village or ward runs an ideas contest called \"A Comfortable Neighbourhood in 10 Years\". You join with friends. Which idea would you put forward?"
+      "id": "Lomba “Kampung Nyaman 10 Tahun Lagi”. Maketmu cuma boleh menonjolkan satu hal. Apa yang kamu bikin paling besar?",
+      "en": "It's the “Cosy Village in 10 Years” contest. Your model may highlight one thing. What do you make the biggest?"
     },
     "img": {
       "scene": "Balai desa dengan papan ide; remaja menempelkan gambar jembatan, sawah, taman, dan peta kampung.",
@@ -2560,12 +2560,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Jembatan yang kuat untuk pejalan kaki",
-          "en": "A strong footbridge"
+          "id": "Jembatan yang tidak goyang saat ramai",
+          "en": "A bridge that won't sway in a crowd"
         },
         "full": {
-          "id": "Merancang jembatan penyeberangan yang kuat dan hemat bahan untuk anak sekolah",
-          "en": "Design a strong, material-saving footbridge for schoolchildren"
+          "id": "Mencoba beberapa bentuk rangka dari stik sampai kuat menahan beban",
+          "en": "Testing stick frames until one holds the load"
         },
         "mean": {
           "id": "Kamu senang memikirkan bagaimana sebuah bangunan bisa kuat dengan bahan secukupnya.",
@@ -2593,12 +2593,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Memperbaiki balai warga yang retak",
-          "en": "Fix the cracked community hall"
+          "id": "Balai warga lama yang diselamatkan",
+          "en": "The old hall, rescued"
         },
         "full": {
-          "id": "Mempelajari letak retakan balai warga bersama tukang dan menyusun rencana perbaikannya",
-          "en": "Studying the cracks with a builder and planning the repair"
+          "id": "Menunjukkan retaknya dan langkah memperbaikinya tanpa merobohkan",
+          "en": "Showing its cracks and how to fix them without knocking it down"
         },
         "mean": {
           "id": "Kamu senang merawat bangunan yang sudah ada dan memastikan perbaikannya tepat.",
@@ -2627,12 +2627,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Membagi air untuk sawah",
-          "en": "Sharing water among the fields"
+          "id": "Pintu air yang membagi adil",
+          "en": "A water gate that shares fairly"
         },
         "full": {
-          "id": "Merancang saluran supaya semua sawah mendapat air saat kemarau",
-          "en": "Designing channels so every field gets water in the dry season"
+          "id": "Mengatur supaya sawah di ujung pun tetap kebagian",
+          "en": "Making sure even the farthest field gets its share"
         },
         "mean": {
           "id": "Kamu tertarik mengatur air untuk kebutuhan banyak orang dan memastikan pembagiannya adil.",
@@ -2660,12 +2660,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Membuat peta kampung dari foto udara",
-          "en": "Mapping the village from aerial photos"
+          "id": "Peta kampung dilihat dari drone",
+          "en": "The village map seen by drone"
         },
         "full": {
-          "id": "Menyusun foto udara dari petugas menjadi peta kampung yang tepat",
-          "en": "Joining aerial photos from surveyors into an accurate map"
+          "id": "Menyusun foto udara jadi gambar yang ukurannya bisa dipercaya",
+          "en": "Joining aerial photos into a picture with true measurements"
         },
         "mean": {
           "id": "Kamu senang melihat tempat dari atas dan mengubah hasil pengamatan menjadi peta yang akurat.",
@@ -2693,12 +2693,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Mengolah sampah pasar",
-          "en": "Handle the market rubbish"
+          "id": "Tempat sampah pasar jadi kebun",
+          "en": "The market dump turned garden"
         },
         "full": {
-          "id": "Merancang cara mengolah sampah pasar supaya tidak menumpuk dan mencemari sumur",
-          "en": "Designing a way to treat market waste so it does not pile up or foul wells"
+          "id": "Merancang jalur sampah dari lapak sampai jadi kompos dan gas",
+          "en": "Planning the path of waste from stall to compost and gas"
         },
         "mean": {
           "id": "Kamu senang mencari jalan keluar teknis untuk masalah lingkungan yang dirasakan warga.",
@@ -2726,12 +2726,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Merancang pos ronda dan taman",
-          "en": "Designing a guard post and playground"
+          "id": "Pos ronda yang bikin orang mau duduk",
+          "en": "A guard post people love to sit in"
         },
         "full": {
-          "id": "Menggambar bentuk pos ronda dan taman yang teduh dan nyaman",
-          "en": "Drawing a shady, comfortable guard post and park"
+          "id": "Merancang bentuk, bayangan, dan bangku untuk siang dan malam",
+          "en": "Designing shape, shade and seats for day and night"
         },
         "mean": {
           "id": "Kamu senang menciptakan bentuk bangunan yang indah sekaligus berguna.",
@@ -2759,12 +2759,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Menentukan letak sekolah dan pasar",
-          "en": "Deciding where school and market go"
+          "id": "Letak pasar, sekolah, dan jalan yang ditukar",
+          "en": "Market, school and roads rearranged"
         },
         "full": {
-          "id": "Menentukan letak sekolah, pasar, dan jalan baru di peta kampung",
-          "en": "Deciding where the school, market and new road go on the map"
+          "id": "Menghitung siapa yang jadi lebih dekat dan siapa yang jauh",
+          "en": "Working out who ends up closer and who farther"
         },
         "mean": {
           "id": "Kamu senang memikirkan masa depan sebuah wilayah dan menata letaknya untuk banyak orang.",
@@ -2792,12 +2792,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Menata ruang perpustakaan desa",
-          "en": "Arranging the village library"
+          "id": "Perpustakaan desa dilihat dari dalam",
+          "en": "The village library from the inside"
         },
         "full": {
-          "id": "Memilih letak rak, kursi, dan cahaya supaya pengunjung betah membaca",
-          "en": "Choosing shelves, chairs and light so visitors enjoy reading"
+          "id": "Memilih rak, warna, dan cahaya yang bikin orang betah",
+          "en": "Choosing shelves, colours and light that make people stay"
         },
         "mean": {
           "id": "Kamu senang membuat ruang dalam terasa nyaman dan mengundang orang untuk tinggal lama.",
@@ -3405,8 +3405,8 @@
     "rumpun": "T",
     "bidang": "T4",
     "q": {
-      "id": "Kelasmu membuat proyek tentang asal benda dan energi yang dipakai sehari-hari. Bagian mana yang paling ingin kamu pelajari?",
-      "en": "Your class makes a project on where everyday things and energy come from. Which part would you most like to learn about?"
+      "id": "Guru meletakkan delapan benda di meja dan bertanya, “Sebelum sampai di sini, dia lewat apa saja?” Benda mana yang kamu ambil?",
+      "en": "The teacher puts eight objects on the table and asks, “What did it go through to get here?” Which do you pick up?"
     },
     "img": {
       "scene": "Meja kelas berisi botol sampo, tapai singkong, rangka sepeda, bongkahan batu bara, botol bensin kosong, dan batu berlapis.",
@@ -3416,12 +3416,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Cara pabrik membuat sampo",
-          "en": "How a factory makes shampoo"
+          "id": "Botol sampo yang isinya tidak pernah pisah",
+          "en": "Shampoo that never separates"
         },
         "full": {
-          "id": "Mencari tahu bagaimana pabrik membuat banyak sampo dengan campuran yang sama",
-          "en": "Finding out how a factory makes lots of shampoo with the same mix"
+          "id": "Mencari cara pabrik mencampur minyak dan air dalam tangki besar",
+          "en": "Finding how factories blend oil and water in big tanks"
         },
         "mean": {
           "id": "Kamu penasaran bagaimana campuran kecil bisa dibuat dalam jumlah raksasa dengan hasil sama.",
@@ -3449,19 +3449,19 @@
       {
         "k": "B",
         "t": {
-          "id": "Cara ragi mengubah singkong",
-          "en": "How yeast changes cassava"
+          "id": "Tapai yang tadinya singkong keras",
+          "en": "Tapai that was once hard cassava"
         },
         "full": {
-          "id": "Mencari tahu bagaimana ragi mengubah singkong menjadi tapai dalam jumlah banyak",
-          "en": "Finding out how yeast turns lots of cassava into tapai"
+          "id": "Mencari tahu bagaimana makhluk kecil dipakai untuk membuat banyak makanan",
+          "en": "Finding how tiny organisms are used to make lots of food"
         },
         "mean": {
           "id": "Kamu tertarik pada makhluk sangat kecil yang bisa \"bekerja\" mengubah bahan menjadi barang berguna.",
           "en": "You are interested in tiny living things that can \"work\" to turn materials into useful products."
         },
         "ex": {
-          "id": "Kamu mungkin penasaran mengapa adonan roti mengembang atau tempe bisa jadi.",
+          "id": "Kamu mungkin penasaran kenapa adonan roti mengembang atau tempe bisa jadi.",
           "en": "You may wonder why bread dough rises or how tempeh forms."
         },
         "calm": {
@@ -3482,12 +3482,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Mengapa rangka sepeda ringan dan kuat?",
-          "en": "Why is a bicycle frame light and strong?"
+          "id": "Rangka sepeda yang bisa diangkat satu tangan",
+          "en": "A bike frame you lift with one hand"
         },
         "full": {
-          "id": "Mencari tahu bahan yang membuat rangka sepeda ringan, tetapi tidak mudah patah",
-          "en": "Finding out what makes a frame light yet hard to break"
+          "id": "Membandingkan besi, aluminium, dan serat karbon",
+          "en": "Comparing steel, aluminium and carbon fibre"
         },
         "mean": {
           "id": "Kamu penasaran pada sifat bahan dan bagaimana bahan bisa diolah supaya lebih kuat.",
@@ -3515,12 +3515,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Cara timah diambil dari tanah",
-          "en": "How tin is taken from the ground"
+          "id": "Kaleng yang lahir dari pasir timah",
+          "en": "A can born from tin sand"
         },
         "full": {
-          "id": "Mencari tahu bagaimana timah ditambang dan bagaimana lahannya dipulihkan",
-          "en": "Finding out how tin is mined and how the land is restored"
+          "id": "Menelusuri dari tambang sampai lembaran logam yang tipis",
+          "en": "Tracing it from mine to thin metal sheet"
         },
         "mean": {
           "id": "Kamu tertarik pada kerja lapangan besar untuk mengambil kekayaan bumi dengan aman dan bertanggung jawab.",
@@ -3548,12 +3548,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Perjalanan minyak bumi sampai ke SPBU",
-          "en": "Crude oil's journey to the fuel station"
+          "id": "Sebotol kecil minyak yang masih hitam",
+          "en": "A small bottle of black crude"
         },
         "full": {
-          "id": "Mencari tahu bagaimana minyak bumi diolah menjadi bahan bakar sampai ke SPBU",
-          "en": "Finding out how crude oil becomes fuel and reaches the station"
+          "id": "Mengikuti perjalanannya dari bawah laut sampai jadi bensin",
+          "en": "Following it from under the sea to petrol"
         },
         "mean": {
           "id": "Kamu penasaran pada cairan dan gas yang tersimpan jauh di bawah tanah dan cara mengalirkannya ke atas.",
@@ -3581,12 +3581,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Mengapa batu di tebing berlapis warna?",
-          "en": "Why do cliff rocks have coloured layers?"
+          "id": "Batu bergaris merah dan abu-abu",
+          "en": "A rock striped red and grey"
         },
         "full": {
-          "id": "Menelusuri mengapa ada lapisan batu berwarna-warni di tebing pinggir jalan dan apa artinya",
-          "en": "Trace why roadside cliffs have colourful rock layers and what they mean"
+          "id": "Membaca kejadian apa saja yang tersimpan di lapisannya",
+          "en": "Reading the events stored in its layers"
         },
         "mean": {
           "id": "Kamu senang membaca \"cerita\" dari batuan dan tanah tentang apa yang terjadi di bawah permukaan.",
@@ -3614,12 +3614,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Listrik dari reaksi nuklir",
-          "en": "Electricity from nuclear reactions"
+          "id": "Foto pil sebesar kuku yang menyalakan kota",
+          "en": "A photo of a fingernail-sized fuel pellet"
         },
         "full": {
-          "id": "Mencari tahu bagaimana reaksi nuklir menghasilkan panas yang diubah menjadi listrik",
-          "en": "Finding out how nuclear reactions make heat that becomes electricity"
+          "id": "Menyelidiki bagaimana bahan bakar nuklir menghasilkan panas",
+          "en": "Finding out how nuclear fuel makes heat"
         },
         "mean": {
           "id": "Kamu penasaran pada hal yang tak terlihat mata tapi menyimpan energi sangat besar.",
@@ -3647,15 +3647,15 @@
       {
         "k": "H",
         "t": {
-          "id": "Mengapa minyak dan air terpisah?",
-          "en": "Why do oil and water separate?"
+          "id": "Gelas berisi air dan minyak",
+          "en": "A glass of water and oil"
         },
         "full": {
-          "id": "Mencari tahu mengapa garam larut di air, sedangkan minyak tidak",
-          "en": "Finding out why salt dissolves in water but oil does not"
+          "id": "Mengaduk, menambah sabun, dan mencari alasan keduanya berubah",
+          "en": "Stirring, adding soap and finding why they change"
         },
         "mean": {
-          "id": "Kamu senang bertanya \"mengapa begitu\" dan membuktikannya dengan percobaan sederhana.",
+          "id": "Kamu senang bertanya \"kenapa begitu\" dan membuktikannya dengan percobaan sederhana.",
           "en": "You enjoy asking \"why is it like that\" and proving it with simple experiments."
         },
         "ex": {
@@ -3685,8 +3685,8 @@
     "rumpun": "T",
     "bidang": "T4",
     "q": {
-      "id": "Kamu ikut kemah sains tiga hari bersama peneliti yang membawa alatnya sendiri. Kegiatan mana yang paling ingin kamu coba?",
-      "en": "You join a three-day science camp with researchers who bring their own equipment. Which activity would you most like to try?"
+      "id": "Kemah sains dan tiap tenda punya satu tantangan. Peneliti memanggil, “Siapa mau coba?” Kamu angkat tangan di tenda mana?",
+      "en": "At science camp each tent has a challenge. The researcher calls, “Who wants a go?” In which tent do you raise your hand?"
     },
     "img": {
       "scene": "Perkemahan sains di kaki bukit: tenda, tungku tanah liat, kelapa, kandang ternak di kejauhan, lereng tanah, dan bekas galian yang mulai hijau.",
@@ -3696,12 +3696,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Membuat minyak dari kelapa",
-          "en": "Making oil from coconuts"
+          "id": "Memeras kelapa jadi minyak bening",
+          "en": "Turning coconut into clear oil"
         },
         "full": {
-          "id": "Mengolah kelapa menjadi minyak dan mencari cara supaya hasilnya lebih banyak",
-          "en": "Turning coconuts into oil and finding how to get more"
+          "id": "Mengatur panas dan waktu supaya minyaknya tidak gosong",
+          "en": "Controlling heat and time so the oil doesn't burn"
         },
         "mean": {
           "id": "Kamu senang mengatur proses pengolahan supaya hasilnya banyak, bersih, dan hemat bahan.",
@@ -3729,19 +3729,19 @@
       {
         "k": "B",
         "t": {
-          "id": "Membuat gas dari kotoran ternak",
-          "en": "Making gas from animal manure"
+          "id": "Menyalakan kompor dari kotoran sapi",
+          "en": "Lighting a stove with cow dung"
         },
         "full": {
-          "id": "Melihat kotoran ternak diolah menjadi biogas, yaitu gas untuk memasak",
-          "en": "Seeing manure turned into biogas, a gas for cooking"
+          "id": "Menjaga tabungnya supaya bakteri di dalam tetap bekerja",
+          "en": "Keeping the tank right so the bacteria inside keep working"
         },
         "mean": {
           "id": "Kamu tertarik memakai makhluk hidup sangat kecil untuk mengubah sisa menjadi barang berguna.",
           "en": "You are interested in using tiny living things to turn waste into useful products."
         },
         "ex": {
-          "id": "Kamu mungkin penasaran mengapa kompos bisa menjadi hangat dan berubah warna.",
+          "id": "Kamu mungkin penasaran kenapa kompos bisa menjadi hangat dan berubah warna.",
           "en": "You may wonder why compost warms up and changes colour."
         },
         "calm": {
@@ -3762,12 +3762,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Mencari bahan yang tahan panas",
-          "en": "Finding heat-proof material"
+          "id": "Menemukan bahan yang tidak meleleh",
+          "en": "Finding what won't melt"
         },
         "full": {
-          "id": "Membandingkan campuran tanah liat dan pasir yang paling tahan panas untuk tungku",
-          "en": "Comparing clay and sand mixes for a stove that resists heat"
+          "id": "Memanaskan contoh logam, keramik, dan plastik bersama peneliti",
+          "en": "Heating metal, ceramic and plastic samples with the researcher"
         },
         "mean": {
           "id": "Kamu penasaran pada sifat bahan dan senang mengujinya sampai menemukan yang paling kuat.",
@@ -3795,12 +3795,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Memulihkan bekas galian batu",
-          "en": "Restoring an old quarry"
+          "id": "Menghijaukan bekas galian",
+          "en": "Making an old quarry green"
         },
         "full": {
-          "id": "Mempelajari bekas galian bersama pemandu dan merancang cara menghijaukannya",
-          "en": "Studying an old quarry with a guide and planning how to green it"
+          "id": "Mencari cara mengembalikan tanah supaya rumput mau tumbuh",
+          "en": "Finding ways to restore soil so grass will grow"
         },
         "mean": {
           "id": "Kamu tertarik pada kerja lapangan besar yang mengambil kekayaan bumi sekaligus memulihkan lahannya.",
@@ -3829,19 +3829,19 @@
       {
         "k": "E",
         "t": {
-          "id": "Melihat cara sumur dalam dibor",
-          "en": "Seeing how a deep well is drilled"
+          "id": "Mengebor tanpa bikin lubangnya runtuh",
+          "en": "Drilling without the hole collapsing"
         },
         "full": {
-          "id": "Melihat pengeboran sumur dan mencari tahu bagaimana air atau gas bisa naik",
-          "en": "Watching a well being drilled and learning how water or gas rises"
+          "id": "Mencoba model kecil dengan pasir, air, dan pipa",
+          "en": "Trying a small model with sand, water and pipe"
         },
         "mean": {
           "id": "Kamu penasaran pada isi bumi yang dalam dan cara membawanya ke permukaan.",
           "en": "You are curious about what lies deep in the earth and how to bring it to the surface."
         },
         "ex": {
-          "id": "Kamu mungkin penasaran mengapa air sumur bor bisa memancar sendiri.",
+          "id": "Kamu mungkin penasaran kenapa air sumur bor bisa memancar sendiri.",
           "en": "You may wonder why water from a drilled well can gush up by itself."
         },
         "calm": {
@@ -3862,12 +3862,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Mengenali tanda lereng rawan longsor",
-          "en": "Spotting signs of a landslide"
+          "id": "Menebak lereng mana yang bakal longsor",
+          "en": "Guessing which slope will slide"
         },
         "full": {
-          "id": "Mengamati retakan dan jenis tanah untuk mengenali lereng yang rawan longsor",
-          "en": "Looking at cracks and soil to recognise slopes likely to slip"
+          "id": "Mencari retakan, rembesan air, dan pohon yang miring",
+          "en": "Looking for cracks, seeping water and tilted trees"
         },
         "mean": {
           "id": "Kamu senang membaca petunjuk dari tanah dan batu untuk memahami apa yang akan terjadi.",
@@ -3895,12 +3895,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Mengukur radiasi yang tidak terlihat",
-          "en": "Measuring invisible radiation"
+          "id": "Mendengar bunyi dari batu biasa",
+          "en": "Hearing a sound from a plain rock"
         },
         "full": {
-          "id": "Mengukur radiasi alami dari beberapa batu dengan alat milik peneliti",
-          "en": "Measuring natural radiation from rocks with the researchers' device"
+          "id": "Memakai alat pendeteksi untuk mengenal radiasi alami yang kecil",
+          "en": "Using a detector to meet small natural radiation"
         },
         "mean": {
           "id": "Kamu penasaran pada energi yang tidak terlihat dan senang mengukurnya dengan teliti.",
@@ -3928,12 +3928,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Mencatat cuaca setiap pagi",
-          "en": "Recording the weather each morning"
+          "id": "Menebak hujan sore dari alat sederhana",
+          "en": "Predicting afternoon rain with simple tools"
         },
         "full": {
-          "id": "Mengamati awan, angin, dan suhu setiap pagi lalu menebak cuaca siang harinya",
-          "en": "Watch the clouds, wind and temperature each morning, then predict the afternoon weather"
+          "id": "Membaca tekanan udara, angin, dan awan sejak pagi",
+          "en": "Reading pressure, wind and clouds since morning"
         },
         "mean": {
           "id": "Kamu senang mengamati alam secara rutin dan mencari pola dari catatanmu.",

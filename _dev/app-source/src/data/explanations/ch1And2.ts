@@ -3,7 +3,7 @@ import { OptionExplanationDetail } from '../optionExplanations';
 export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
   // === Q01: Kalau sekolah memberimu satu hari bebas untuk mencoba hal baru, apa yang paling ingin kamu coba? ===
   q01_opt0: {
-    label_en: 'Mixing a few materials in the science room and seeing what happens',
+    label_en: 'Mixing warm milk and vinegar in the lab, then testing if the lumps stick paper',
     meaning: 'Kamu suka melihat perubahan saat beberapa bahan dicampur, lalu mencari tahu penyebabnya.',
     meaning_en: 'You like watching what changes when materials are mixed, then finding out why.',
     dailyExample: 'Kamu pernah mencampur soda kue dengan cuka hanya karena ingin melihat busanya.',
@@ -14,7 +14,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'Your science grades do not have to be high. Being curious is enough to start.'
   },
   q01_opt1: {
-    label_en: 'Opening something broken, looking inside, then trying to put it back together',
+    label_en: 'Taking out the battery, opening the back and finding why the hands stopped',
     meaning: 'Kamu lebih suka memegang bendanya langsung supaya tahu cara bagian-bagiannya bekerja.',
     meaning_en: 'You prefer handling the object itself to see how its parts work.',
     dailyExample: 'Kamu pernah menyetel rantai sepeda sendiri atau membuka mainan yang mati untuk mencari bagian yang lepas.',
@@ -25,7 +25,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'Not managing to put something back together is normal when you are learning.'
   },
   q01_opt2: {
-    label_en: 'Making a picture story from your own idea',
+    label_en: 'Cutting out figures, darkening the room and telling the story by torchlight',
     meaning: 'Kamu suka mengubah hal yang ada di pikiranmu menjadi gambar atau cerita yang bisa dinikmati orang lain.',
     meaning_en: 'You like turning what is in your mind into pictures or stories others can enjoy.',
     dailyExample: 'Buku catatanmu penuh gambar tokoh buatanmu, atau kamu suka membuat poster untuk acara kelas.',
@@ -36,7 +36,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'You do not have to have drawn well since childhood to like this.'
   },
   q01_opt3: {
-    label_en: 'Talking with friends who disagree until there is a choice everyone can accept',
+    label_en: 'Half want the beach, half the mountains. You talk it through until you find a middle way',
     meaning: 'Kamu suka mendengar pendapat orang lain dan membantu mencari pilihan yang cocok untuk semua.',
     meaning_en: 'You like hearing other people\'s opinions and helping find a choice that suits everyone.',
     dailyExample: 'Saat kelas bingung memilih tujuan jalan-jalan, kamu mendengar usul teman lalu membantu mencari pilihan yang disetujui bersama.',
@@ -47,7 +47,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'It is fine if you are not used to public speaking, since this can happen in a small group.'
   },
   q01_opt4: {
-    label_en: 'Trying an app you have never used and finding out what each feature does',
+    label_en: 'Opening one app and trying each button until you know what it does',
     meaning: 'Kamu penasaran bagaimana aplikasi atau komputer menjalankan perintah yang kamu berikan.',
     meaning_en: 'You are curious how an app or a computer carries out what you tell it to do.',
     dailyExample: 'Kamu mencoba aplikasi baru dan membuka menu yang belum pernah kamu pakai untuk melihat gunanya.',
@@ -58,7 +58,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'Not having your own laptop is fine too. You can try this on a school computer.'
   },
   q01_opt5: {
-    label_en: 'Walking around the school garden to observe the plants and small animals there',
+    label_en: 'Peeking under stones and leaves to see who lives there',
     meaning: 'Kamu suka memperhatikan makhluk hidup dan perubahan kecil di sekitarnya.',
     meaning_en: 'You like noticing living things and the small changes around them.',
     dailyExample: 'Kamu berhenti sebentar untuk melihat semut membawa makanan atau daun yang baru tumbuh.',
@@ -69,7 +69,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'It is fine not to know the plant names yet; you can look them up as you go.'
   },
   q01_opt6: {
-    label_en: 'Reading a book about events and people\'s lives in the past',
+    label_en: 'Finding photos and stories from decades ago to see what your school was like',
     meaning: 'Kamu suka mengetahui kehidupan orang zaman dulu dan alasan mereka mengambil keputusan.',
     meaning_en: 'You like learning how people used to live and why they made their choices.',
     dailyExample: 'Kamu betah membaca kisah asal-usul kotamu atau menonton film tentang tokoh sejarah.',
@@ -80,7 +80,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'You do not need to memorise the dates to enjoy the story.'
   },
   q01_opt7: {
-    label_en: 'Planning a simple activity with friends, such as a second-hand book sale for people nearby',
+    label_en: 'Choosing a day, place and way to collect books so neighbours can come too',
     meaning: 'Kamu suka menyusun rencana dan membagi tugas sampai sebuah kegiatan bisa berjalan.',
     meaning_en: 'You like making plans and sharing out tasks until an activity can happen.',
     dailyExample: 'Saat kelas mau mengadakan bazar, kamu ikut menentukan barang yang dijual dan siapa yang menjaga meja.',
@@ -93,7 +93,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
 
   // === Q02: Saat melihat sesuatu yang belum pernah kamu lihat sebelumnya, apa yang biasanya paling membuat kamu penasaran? ===
   q02_opt0: {
-    label_en: 'Finding out which part you turn and what moves with it',
+    label_en: 'You find out how one press prints one letter on paper',
     meaning: 'Kamu ingin tahu cara sebuah alat bekerja dari bagian ke bagian.',
     meaning_en: 'You want to know how a tool works, part by part.',
     dailyExample: 'Kamu memperhatikan gir sepeda saat pedalnya diputar pelan.',
@@ -104,10 +104,10 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'You do not need the answer right away. Making a guess first is fine.'
   },
   q02_opt1: {
-    label_en: 'Finding out why metal that used to shine changes colour after decades',
+    label_en: 'Parts are rusty and parts still shine. You want to know the difference',
     meaning: 'Kamu ingin tahu penyebab suatu perubahan bisa terjadi.',
     meaning_en: 'You want to know what causes a change to happen.',
-    dailyExample: 'Kamu bertanya-tanya mengapa apel yang sudah dipotong berubah cokelat.',
+    dailyExample: 'Kamu bertanya-tanya kenapa apel yang sudah dipotong berubah cokelat.',
     dailyExample_en: 'You wonder why a cut apple turns brown.',
     clarification: 'Yang dicari di sini adalah penyebab perubahan pada bahannya.',
     clarification_en: 'What you look for here is the cause of the change in the material.',
@@ -115,7 +115,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'You can look for the answer slowly, through books, a teacher or a small experiment.'
   },
   q02_opt2: {
-    label_en: 'Asking who first owned it and what they used it for',
+    label_en: 'You ask the caretaker who used it and what they wrote',
     meaning: 'Kamu tertarik pada orang dan cerita di balik sebuah benda.',
     meaning_en: 'You are interested in the people and stories behind an object.',
     dailyExample: 'Saat melihat foto lama keluarga, kamu bertanya siapa saja orang di dalamnya.',
@@ -126,7 +126,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'Even a short story is worth hearing.'
   },
   q02_opt3: {
-    label_en: 'Imagining the shape, colours and decoration if it were remade today',
+    label_en: 'You sketch colours, key shapes and details for a new version',
     meaning: 'Kamu suka membayangkan tampilan baru dari benda yang sudah ada.',
     meaning_en: 'You like imagining a new look for something that already exists.',
     dailyExample: 'Kamu melihat tas lama di rumah dan terpikir untuk menambahkan gambar atau tambalan kain.',
@@ -137,7 +137,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'Your idea does not have to be something you can build right away.'
   },
   q02_opt4: {
-    label_en: 'Comparing data on similar instruments to estimate its age and price',
+    label_en: 'You match the brand with photos online and compare selling prices',
     meaning: 'Kamu suka memakai angka dan data untuk memperkirakan sesuatu.',
     meaning_en: 'You like using numbers and data to estimate things.',
     dailyExample: 'Sebelum membeli HP bekas, kamu membandingkan umur, kondisi, dan harganya di beberapa tempat.',
@@ -148,7 +148,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'You do not have to like every kind of maths to choose this.'
   },
   q02_opt5: {
-    label_en: 'Finding out what changed in people\'s lives once it came into use',
+    label_en: 'You want to know how the school worked when letters were no longer handwritten',
     meaning: 'Kamu tertarik pada pengaruh sebuah alat terhadap kehidupan orang banyak.',
     meaning_en: 'You are interested in how a tool affects many people\'s lives.',
     dailyExample: 'Kamu bertanya kepada orang tua apa yang berubah setelah HP mulai dipakai di kampungnya.',
@@ -159,10 +159,10 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'The change can be welcome or a bother. Both are interesting to learn about.'
   },
   q02_opt6: {
-    label_en: 'Finding out whether everyone could use it or only certain people',
+    label_en: 'You wonder whether anyone could touch it or only certain staff',
     meaning: 'Kamu tertarik pada aturan yang menentukan siapa boleh melakukan sesuatu.',
     meaning_en: 'You are interested in the rules that decide who may do what.',
-    dailyExample: 'Kamu bertanya mengapa lapangan sekolah hanya boleh dipakai kelas tertentu pada jam istirahat.',
+    dailyExample: 'Kamu bertanya kenapa lapangan sekolah hanya boleh dipakai kelas tertentu pada jam istirahat.',
     dailyExample_en: 'You ask why only certain classes may use the school field at break.',
     clarification: 'Pilihan ini tentang aturan dan kesempatan yang diterima tiap orang.',
     clarification_en: 'This choice is about rules and the chances each person gets.',
@@ -170,7 +170,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'You can ask first without needing an opinion of your own.'
   },
   q02_opt7: {
-    label_en: 'Comparing the time and effort it needs with a modern tool',
+    label_en: 'You type the same line on both and note the time and typos',
     meaning: 'Kamu suka mencari cara yang lebih hemat waktu, biaya, atau tenaga.',
     meaning_en: 'You like finding ways that save time, money or effort.',
     dailyExample: 'Kamu membandingkan dua jalan ke sekolah untuk tahu mana yang lebih cepat.',
@@ -183,7 +183,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
 
   // === Q03: Kalau kamu tiba-tiba menemukan video yang menarik di internet, video seperti apa yang paling mungkin kamu tonton sampai selesai? ===
   q03_opt0: {
-    label_en: 'An experiment that tests whether a claim is true or just a myth',
+    label_en: 'A few people test a common claim and show what they found',
     meaning: 'Kamu suka melihat sebuah dugaan diuji sampai terlihat hasilnya.',
     meaning_en: 'You like seeing a guess tested until the result is clear.',
     dailyExample: 'Kamu menonton orang menguji apakah telur bisa berdiri tegak hanya pada hari tertentu.',
@@ -194,7 +194,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'Your guess can be wrong, and that often makes the result more surprising.'
   },
   q03_opt1: {
-    label_en: 'Someone building an object from the first part until it can move',
+    label_en: 'Someone builds a small boat from scratch and tries it on water',
     meaning: 'Kamu suka melihat bagian-bagian kecil disusun sampai menjadi alat yang berfungsi.',
     meaning_en: 'You like watching small parts come together into a working tool.',
     dailyExample: 'Kamu betah menonton orang merakit sepeda atau memperbaiki jam yang mati.',
@@ -205,7 +205,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'If you want to try one day, you can start with something simple.'
   },
   q03_opt2: {
-    label_en: 'The story of how a film or an animation is made',
+    label_en: 'Animators show it all, from first sketch to finished scene',
     meaning: 'Kamu suka mengetahui cara sebuah ide diolah menjadi karya yang bisa ditonton.',
     meaning_en: 'You like knowing how an idea becomes something people can watch.',
     dailyExample: 'Setelah menonton film animasi, kamu mencari video tentang cara tokohnya digambar.',
@@ -216,7 +216,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'Enjoying other people\'s work can give you ideas too.'
   },
   q03_opt3: {
-    label_en: 'Two people with different views discussing something happening in society',
+    label_en: 'Two people who disagree answer each other with their reasons',
     meaning: 'Kamu suka mendengar alasan orang yang pendapatnya berbeda.',
     meaning_en: 'You like hearing the reasons of people who disagree.',
     dailyExample: 'Kamu menyimak obrolan tentang aturan membawa HP ke sekolah sampai kedua pihak selesai bicara.',
@@ -227,8 +227,8 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'If the topic is new to you, start with something close to your own life.'
   },
   q03_opt4: {
-    label_en: 'An explanation with charts of how many people follow a trend and how that changes',
-    meaning: 'Kamu suka melihat data untuk memahami mengapa sesuatu menjadi ramai.',
+    label_en: 'Charts and maps show how a trend spread from city to city',
+    meaning: 'Kamu suka melihat data untuk memahami kenapa sesuatu menjadi ramai.',
     meaning_en: 'You like using data to understand why something becomes popular.',
     dailyExample: 'Kamu melihat grafik jumlah penonton lagu yang sedang ramai dan mencari kapan jumlahnya mulai naik.',
     dailyExample_en: 'You look at a chart of plays for a popular song and find when it started to rise.',
@@ -238,7 +238,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'The chart does not have to be complicated. Comparing two numbers can be interesting enough.'
   },
   q03_opt5: {
-    label_en: 'A story of people working together to help someone in difficulty',
+    label_en: 'People in a lane share their time to help a family with a broken roof',
     meaning: 'Kamu suka mengetahui cara orang bekerja sama untuk membantu sesamanya.',
     meaning_en: 'You like learning how people work together to help one another.',
     dailyExample: 'Kamu menonton video warga yang bergantian memasak untuk tetangga yang rumahnya kebanjiran.',
@@ -249,7 +249,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'Watching is enough. Nobody expects you to do the same.'
   },
   q03_opt6: {
-    label_en: 'Someone\'s journey from childhood to reaching their dream',
+    label_en: 'A runner\'s life from childhood to the national team',
     meaning: 'Kamu suka mengikuti pengalaman hidup seseorang dan pilihan yang pernah ia buat.',
     meaning_en: 'You like following someone\'s life and the choices they made.',
     dailyExample: 'Kamu menonton kisah atlet yang kembali bertanding setelah cedera.',
@@ -260,7 +260,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'You do not need to compare someone else\'s life with yours.'
   },
   q03_opt7: {
-    label_en: 'Someone teaching a new skill step by step so viewers can follow along',
+    label_en: 'Someone teaches it slowly until viewers can join in',
     meaning: 'Kamu suka penjelasan yang runtut dan memperhatikan cara orang mengajarkannya.',
     meaning_en: 'You like clear step-by-step explanations and notice how people teach.',
     dailyExample: 'Kamu mengikuti video cara melipat kertas menjadi burung, lalu mengulang bagian yang sulit.',
@@ -273,7 +273,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
 
   // === Q04: Dari kegiatan berikut, mana yang paling membuat kamu lupa waktu saat melakukannya? ===
   q04_opt0: {
-    label_en: 'Reading about one topic that interests you, from one source to the next',
+    label_en: 'You looked up one thing, then kept reading as you got more curious',
     meaning: 'Kamu suka mencari penjelasan sampai rasa penasaranmu terjawab.',
     meaning_en: 'You like looking for explanations until your question is answered.',
     dailyExample: 'Awalnya kamu hanya mencari satu istilah untuk PR, lalu ikut membaca cerita tentang dasar laut.',
@@ -284,7 +284,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'You do not have to like thick books. Short articles count too.'
   },
   q04_opt1: {
-    label_en: 'Turning an idea into your own drawing or story',
+    label_en: 'You follow your own ideas and stop only when it feels right',
     meaning: 'Kamu suka membuat karya dari hal yang kamu bayangkan.',
     meaning_en: 'You like making things out of what you imagine.',
     dailyExample: 'Kamu mulai menggambar sepulang sekolah, lalu baru sadar hari sudah gelap.',
@@ -295,7 +295,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'You can enjoy the process even when the work is not finished.'
   },
   q04_opt2: {
-    label_en: 'Making something by hand, such as a model house from ice cream sticks',
+    label_en: 'You cut, glue or assemble until you forget someone\'s calling',
     meaning: 'Kamu suka bekerja dengan tangan sampai sebuah benda jadi.',
     meaning_en: 'You like working with your hands until an object is finished.',
     dailyExample: 'Kamu betah menempel, memotong, dan mencocokkan bagian miniatur untuk tugas prakarya.',
@@ -306,7 +306,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'An untidy result can be improved on the next try.'
   },
   q04_opt3: {
-    label_en: 'Listening to a friend and talking about what is on their mind',
+    label_en: 'It drifts from funny things to what\'s on their mind',
     meaning: 'Kamu suka mendengar cerita orang lain dan mencoba memahami sudut pandangnya.',
     meaning_en: 'You like hearing other people\'s stories and trying to see things their way.',
     dailyExample: 'Kamu dan temanmu mengobrol di depan sekolah sampai lupa kalau sudah sore.',
@@ -317,7 +317,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'If your friend\'s problem feels heavy, you can both go to the school counsellor or an adult you trust.'
   },
   q04_opt4: {
-    label_en: 'Thinking about the next move in chess or solving a puzzle',
+    label_en: 'You keep trying other moves because the answer feels close',
     meaning: 'Kamu suka mencari pola dan memikirkan langkah sebelum bertindak.',
     meaning_en: 'You like finding patterns and thinking ahead before you act.',
     dailyExample: 'Kamu terus mencoba satu soal Sudoku sampai kotak terakhirnya terisi.',
@@ -328,7 +328,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'Asking for a hint when you are stuck is fine.'
   },
   q04_opt5: {
-    label_en: 'Making a schedule and a to-do list so your activities run more easily',
+    label_en: 'You work out the order, times and things needed for an event or trip',
     meaning: 'Kamu suka mengatur langkah dan waktu sebelum sebuah kegiatan dimulai.',
     meaning_en: 'You like arranging the steps and the time before something starts.',
     dailyExample: 'Kamu menulis jadwal belajar sebelum ulangan dan mencoret bagian yang sudah selesai.',
@@ -339,7 +339,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'Your schedule can change when something unexpected comes up.'
   },
   q04_opt6: {
-    label_en: 'Sorting things or notes by type so they are easy to find',
+    label_en: 'You group them one by one until everything\'s easy to find',
     meaning: 'Kamu suka menemukan cara menyimpan sesuatu supaya mudah dicari lagi.',
     meaning_en: 'You like finding ways to store things so they can be found again.',
     dailyExample: 'Kamu menyusun foto lama menurut tahun atau memisahkan catatan pelajaran per bab.',
@@ -350,7 +350,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'Your room does not have to be tidy for you to choose this.'
   },
   q04_opt7: {
-    label_en: 'Explaining a lesson in a simpler way to a friend who has not understood it',
+    label_en: 'You find another example whenever they\'re still lost',
     meaning: 'Kamu suka mencari cara supaya orang lain memahami sesuatu.',
     meaning_en: 'You like finding ways to help others understand something.',
     dailyExample: 'Sebelum ulangan, kamu memakai contoh uang jajan untuk menjelaskan persen kepada temanmu.',
@@ -363,7 +363,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
 
   // === Q05: Kalau boleh memilih satu proyek bebas selama sebulan, proyek mana yang paling ingin kamu coba? ===
   q05_opt0: {
-    label_en: 'Watching one plant or animal near home and noting how it changes each day',
+    label_en: 'You shoot it from the same spot daily and note what changes',
     meaning: 'Kamu suka mengamati alam dengan sabar sampai terlihat polanya.',
     meaning_en: 'You like watching nature patiently until a pattern appears.',
     dailyExample: 'Kamu mencatat jam berapa burung mulai ramai di pohon depan rumah selama beberapa hari.',
@@ -374,18 +374,18 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'If you miss a day, mark it and carry on tomorrow.'
   },
   q05_opt1: {
-    label_en: 'Making one picture story from the first idea to the end',
+    label_en: 'You plan scenes, film on a phone and edit until it\'s fun to watch',
     meaning: 'Kamu suka mengembangkan ide sendiri menjadi karya yang utuh.',
     meaning_en: 'You like growing your own idea into a finished piece.',
     dailyExample: 'Kamu merancang tokoh untuk komik pendek, lalu menggambar beberapa halaman setiap minggu.',
     dailyExample_en: 'You design a character for a short comic, then draw a few pages every week.',
     clarification: 'Ceritanya bebas, dari kejadian lucu di kelas sampai dunia khayalan.',
     clarification_en: 'The story can be anything, from a funny moment in class to an imaginary world.',
-    reassurance: 'Gambarnya boleh sederhana dan karyanya boleh kamu simpan sendiri.',
-    reassurance_en: 'The drawings can be simple and you may keep the work to yourself.'
+    reassurance: 'Rekaman HP yang goyang pun boleh, dan filmnya boleh kamu simpan sendiri.',
+    reassurance_en: 'Shaky phone footage is fine, and you may keep the film to yourself.'
   },
   q05_opt2: {
-    label_en: 'Making a tool from used items to make one household job easier',
+    label_en: 'You build it from scrap and improve it until it\'s really used',
     meaning: 'Kamu suka membuat benda yang bisa langsung dipakai.',
     meaning_en: 'You like making things that can be used right away.',
     dailyExample: 'Kamu membuat penyiram tanaman dari botol bekas supaya tanaman tetap basah saat rumah kosong.',
@@ -396,7 +396,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'If your first version is not right, you can change its shape.'
   },
   q05_opt3: {
-    label_en: 'Getting friends to collect good used books for a children\'s reading corner near school',
+    label_en: 'You and friends collect good books and lend them lane to lane',
     meaning: 'Kamu suka mengajak orang lain mengerjakan sesuatu untuk kebutuhan warga sekitar.',
     meaning_en: 'You like getting others to work on something people nearby need.',
     dailyExample: 'Kamu bertanya kepada pengurus taman baca buku apa yang dibutuhkan, lalu menyebarkan daftarnya ke teman.',
@@ -407,7 +407,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'Starting with just a few books is enough.'
   },
   q05_opt4: {
-    label_en: 'Collecting simple data, then showing it in charts and pictures that are easy to read',
+    label_en: 'You log a month of activities and turn them into an eye-catching picture',
     meaning: 'Kamu suka mengolah data supaya polanya mudah dilihat orang lain.',
     meaning_en: 'You like working with data so others can see its pattern easily.',
     dailyExample: 'Kamu mencatat cuaca setiap pagi, lalu membuat grafiknya untuk mading kelas.',
@@ -418,7 +418,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'Paper and markers will do. You do not need a design app.'
   },
   q05_opt5: {
-    label_en: 'Sharing out tasks and making a schedule so a group project finishes on time',
+    label_en: 'You set the schedule, share out jobs and see that every match is played',
     meaning: 'Kamu suka mengatur siapa mengerjakan apa dan kapan harus selesai.',
     meaning_en: 'You like arranging who does what and when it is due.',
     dailyExample: 'Saat ada tugas kelompok, kamu membuat daftar pekerjaan dan bertanya siapa yang butuh bantuan.',
@@ -429,7 +429,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'You can share this role with a friend.'
   },
   q05_opt6: {
-    label_en: 'Writing about something that matters to you, from your own experience to events around you',
+    label_en: 'You write what you often think about, from funny moments to nagging ones',
     meaning: 'Kamu suka memikirkan suatu hal lebih dalam lewat tulisan.',
     meaning_en: 'You like thinking something through by writing about it.',
     dailyExample: 'Kamu menulis pendapat tentang aturan sekolah atau cerita tentang persahabatanmu.',
@@ -440,7 +440,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'You can keep your writing or share it; it is up to you.'
   },
   q05_opt7: {
-    label_en: 'Making a campaign so classmates keep the classroom cleaner',
+    label_en: 'You get friends to keep one place litter-free and photograph the change',
     meaning: 'Kamu suka mengajak orang mengubah kebiasaan supaya tempat bersama lebih sehat dan nyaman.',
     meaning_en: 'You like encouraging people to change habits so shared places are healthier and nicer.',
     dailyExample: 'Kamu membuat poster tentang memisahkan sampah dan menempelkannya di dekat tempat sampah kelas.',
@@ -813,7 +813,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
 
   // === Q10: Kamu harus mempelajari sesuatu yang benar-benar baru. Cara mana yang paling nyaman bagi kamu? ===
   q10_opt0: {
-    label_en: 'Looking at pictures, charts or videos about it first',
+    label_en: 'You notice the spice colours and how the sauce changes before lighting the stove',
     meaning: 'Kamu merasa lebih nyaman memulai dari gambar sebelum membaca penjelasan panjang.',
     meaning_en: 'You feel more comfortable starting with pictures before a long explanation.',
     dailyExample: 'Sebelum memakai aplikasi baru, kamu menonton video singkat tentang cara memakainya.',
@@ -824,7 +824,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'You can still read or try it yourself after seeing the pictures.'
   },
   q10_opt1: {
-    label_en: 'Listening to someone explain it from the start',
+    label_en: 'You listen to every step from start to finish, reasons included',
     meaning: 'Kamu merasa lebih nyaman memulai dengan mendengar penjelasan orang.',
     meaning_en: 'You feel more comfortable starting by hearing someone explain.',
     dailyExample: 'Kamu mendengarkan penjelasan guru sampai selesai sebelum membuka buku.',
@@ -835,7 +835,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'If you miss something, you can ask to hear it again.'
   },
   q10_opt2: {
-    label_en: 'Trying it straight away, then asking or checking a guide when stuck',
+    label_en: 'You begin with what\'s there and open the recipe when needed',
     meaning: 'Kamu merasa lebih nyaman memulai dengan praktik.',
     meaning_en: 'You feel more comfortable starting with practice.',
     dailyExample: 'Kamu mencoba resep baru sambil sesekali melihat langkahnya.',
@@ -846,7 +846,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'Getting it wrong the first time is normal.'
   },
   q10_opt3: {
-    label_en: 'Reading the explanation, then writing a summary in your own words',
+    label_en: 'You put the steps in your own words so they\'re easy to follow',
     meaning: 'Kamu merasa lebih nyaman memulai dengan membaca dan mencatat.',
     meaning_en: 'You feel more comfortable starting by reading and taking notes.',
     dailyExample: 'Sebelum masuk bab baru, kamu membaca halaman awalnya dan menulis hal yang penting.',
@@ -857,7 +857,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'Your notes do not have to be neat or colourful.'
   },
   q10_opt4: {
-    label_en: 'Talking it over with a friend, then explaining it in your own words',
+    label_en: 'You know you\'ve got it when you can explain it to someone else',
     meaning: 'Kamu merasa lebih nyaman memulai dengan membicarakannya bersama orang lain.',
     meaning_en: 'You feel more comfortable starting by talking about it with others.',
     dailyExample: 'Kamu dan temanmu membaca bab yang berbeda, lalu saling menjelaskan isinya.',
@@ -868,7 +868,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'You can look at your notes while you explain.'
   },
   q10_opt5: {
-    label_en: 'Looking at several examples until you see the pattern, then reading the explanation',
+    label_en: 'You spot steps found in every recipe and find out why',
     meaning: 'Kamu merasa lebih nyaman memulai dari contoh nyata.',
     meaning_en: 'You feel more comfortable starting with real examples.',
     dailyExample: 'Saat belajar rumus baru, kamu melihat beberapa soal yang sudah dikerjakan lebih dulu.',
@@ -879,7 +879,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'If you do not see the pattern yet, look at one or two more examples.'
   },
   q10_opt6: {
-    label_en: 'Finding out where it came from and why people needed it',
+    label_en: 'You start from its origins and why people made it that way',
     meaning: 'Kamu merasa lebih nyaman memulai setelah tahu cerita dan alasannya.',
     meaning_en: 'You feel more comfortable starting once you know the story and the reason.',
     dailyExample: 'Sebelum belajar rumus, kamu ingin tahu masalah apa yang dulu mau dipecahkan dengan rumus itu.',
@@ -890,7 +890,7 @@ export const CH1_2_EXPLANATIONS: Record<string, OptionExplanationDetail> = {
     reassurance_en: 'A short story from a teacher or a book is enough.'
   },
   q10_opt7: {
-    label_en: 'Choosing one real problem, then learning what you need to solve it',
+    label_en: 'Say it\'s for a relative living far away, so you look for ways it will survive the trip',
     meaning: 'Kamu merasa lebih nyaman memulai kalau ada masalah yang harus diselesaikan.',
     meaning_en: 'You feel more comfortable starting when there is a problem to solve.',
     dailyExample: 'Kamu belajar membuat tabel di komputer karena perlu menghitung uang kas kelas.',

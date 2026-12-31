@@ -5,8 +5,8 @@
     "rumpun": "H",
     "bidang": null,
     "q": {
-      "id": "Kelasmu ramai membahas jadwal piket yang dianggap tidak adil. Apa yang paling ingin kamu lakukan?",
-      "en": "Your class is arguing over a cleaning rota that seems unfair. What would you most like to do?"
+      "id": "Ribut soal piket pecah di grup kelas. Kamu mengetik satu chat, lalu berhenti sebentar. Isinya apa?",
+      "en": "A row about cleaning duty breaks out in the class chat. You type one message, then pause. What does it say?"
     },
     "img": {
       "scene": "Beberapa siswa SMP duduk di bangku kelas sambil menatap ponsel, seorang siswi berjilbab menunjuk layar, jadwal piket tertempel di dinding.",
@@ -16,12 +16,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Membaca lagi aturan piket",
-          "en": "Rereading the rota rules"
+          "id": "“Kita dulu sepakatnya gimana, sih?”",
+          "en": "“What did we agree on again?”"
         },
         "full": {
-          "id": "Membaca kesepakatan kelas untuk melihat bagian mana yang jelas dan mana yang belum",
-          "en": "Rereading the class agreement to see what is clear and what is not"
+          "id": "Membuka lagi aturan yang pernah disetujui supaya acuannya sama",
+          "en": "Going back to the agreed rules so everyone starts from the same point"
         },
         "mean": {
           "id": "Kamu senang menimbang masalah dengan aturan yang sudah disepakati, lalu memutuskan mana yang adil dengan alasan yang jelas.",
@@ -49,12 +49,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Menyusun jadwal piket baru",
-          "en": "Making a new rota"
+          "id": "“Aku bikin usulan jadwal, tolong dicek ya”",
+          "en": "“I've drafted a schedule, have a look”"
         },
         "full": {
-          "id": "Menyusun jadwal baru dan mengusulkannya dalam rapat kelas",
-          "en": "Making a new rota and proposing it at a class meeting"
+          "id": "Mengajukan pembagian baru yang bisa ditawar bersama",
+          "en": "Offering a new split that everyone can negotiate"
         },
         "mean": {
           "id": "Kamu suka membuat urusan bersama berjalan lancar lewat aturan dan jadwal yang jelas, bisa dijalankan, dan adil untuk semua.",
@@ -82,12 +82,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Memahami mengapa teman tersinggung",
-          "en": "Understand why friends feel hurt"
+          "id": "“Kayaknya dia kesal bukan karena sapu”",
+          "en": "“I don't think it's about the broom”"
         },
         "full": {
-          "id": "Bertanya baik-baik kepada teman yang tersinggung tentang perasaannya",
-          "en": "Gently asking an upset friend how they feel"
+          "id": "Mencari tahu apa yang sebenarnya membuat teman tersinggung",
+          "en": "Finding out what really upset your friend"
         },
         "mean": {
           "id": "Kamu penasaran pada apa yang terjadi di dalam diri seseorang: perasaan, pikiran, dan alasan di balik sikapnya.",
@@ -115,12 +115,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Menulis pesan yang menenangkan",
-          "en": "Writing a calming message"
+          "id": "“Teman-teman, ini ringkasan masalahnya”",
+          "en": "“Everyone, here's the issue in short”"
         },
         "full": {
-          "id": "Menulis penjelasan yang singkat supaya teman sekelas tidak salah paham",
-          "en": "Writing a short explanation so classmates do not misunderstand"
+          "id": "Menulis pesan pendek yang membuat semua orang paham duduk perkaranya",
+          "en": "Writing a brief message that helps everyone see what happened"
         },
         "mean": {
           "id": "Kamu senang merangkai kata supaya pesan sampai dengan tepat dan diterima baik oleh banyak orang sekaligus.",
@@ -148,12 +148,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Memperhatikan pilihan kata",
-          "en": "Noticing word choice"
+          "id": "“Kata 'malas' tadi maksudnya apa?”",
+          "en": "“What did you mean by 'lazy'?”"
         },
         "full": {
-          "id": "Mencari tahu kata apa yang membuat sebuah pesan terdengar kasar",
-          "en": "Finding which words make a message sound harsh"
+          "id": "Memperhatikan satu kata yang diartikan berbeda oleh dua orang",
+          "en": "Noticing one word two people read differently"
         },
         "mean": {
           "id": "Kamu tertarik pada bahasa itu sendiri: bagaimana satu kata, nada, atau logat bisa mengubah arti sebuah kalimat.",
@@ -181,12 +181,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Mengapa ribut piket sering terjadi?",
-          "en": "Why are rota arguments common?"
+          "id": "“Kok ributnya selalu tiap awal bulan?”",
+          "en": "“Why does this blow up every month?”"
         },
         "full": {
-          "id": "Bertanya ke kelas lain untuk melihat mengapa masalah yang sama sering muncul",
-          "en": "Asking other classes to see why the same problem keeps appearing"
+          "id": "Mencari pola kenapa masalah yang sama terus berulang",
+          "en": "Looking for the pattern behind a problem that keeps returning"
         },
         "mean": {
           "id": "Kamu senang melihat pola yang terjadi pada banyak orang dan kelompok.",
@@ -215,15 +215,15 @@
       {
         "k": "G",
         "t": {
-          "id": "Bagaimana kelas mengambil keputusan?",
-          "en": "How does the class decide?"
+          "id": "“Kita voting atau ngobrol dulu?”",
+          "en": "“Do we vote or talk first?”"
         },
         "full": {
-          "id": "Memperhatikan bagaimana sebuah usulan akhirnya disetujui satu kelas",
-          "en": "Watching how a proposal ends up agreed by the class"
+          "id": "Menimbang cara mengambil keputusan yang bisa diterima semua",
+          "en": "Weighing ways to decide that everyone can accept"
         },
         "mean": {
-          "id": "Kamu tertarik pada pengaruh: siapa yang memegang keputusan dalam kelompok, bagaimana caranya, dan mengapa orang mengikutinya.",
+          "id": "Kamu tertarik pada pengaruh: siapa yang memegang keputusan dalam kelompok, bagaimana caranya, dan kenapa orang mengikutinya.",
           "en": "You are drawn to influence: who holds the decisions in a group, how they do it and why people follow."
         },
         "ex": {
@@ -249,12 +249,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Menemani teman yang sedang kesal",
-          "en": "Keep the most upset friend company"
+          "id": "“Yang lagi kesal, ngobrol sama aku yuk”",
+          "en": "“If you're upset, come talk to me”"
         },
         "full": {
-          "id": "Mengobrol dengan teman yang kesal dan membantunya memikirkan langkah berikutnya",
-          "en": "Talking with an upset friend and helping them think of a next step"
+          "id": "Mengajak bicara berdua dan membantu mencari langkah berikutnya",
+          "en": "Offering a one-on-one chat and helping find the next step"
         },
         "mean": {
           "id": "Kamu senang mendampingi satu orang secara langsung sampai ia lebih tenang dan bisa memilih langkahnya sendiri.",
@@ -287,8 +287,8 @@
     "rumpun": "H",
     "bidang": null,
     "q": {
-      "id": "Sebuah video tentang sekolahmu ramai dibicarakan orang yang tidak mengenal sekolahmu. Apa yang paling ingin kamu lakukan?",
-      "en": "A video about your school is widely discussed by people who do not know it. What would you most like to do?"
+      "id": "Video 15 detik dari sekolahmu ditonton sejuta orang dan komentarnya panas. Kamu penasaran pada yang mana?",
+      "en": "A 15-second clip from your school hits a million views and the comments are heated. What are you curious about?"
     },
     "img": {
       "scene": "Sekelompok siswa SMA berseragam putih-abu berkumpul di koridor sekolah, menatap ponsel yang menampilkan video ramai komentar; seorang siswi berjilbab memegang buku catatan.",
@@ -298,12 +298,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Mencari tahu kejadian sebenarnya",
-          "en": "Finding out what really happened"
+          "id": "Apa yang terjadi di detik ke-16",
+          "en": "What happened at second 16"
         },
         "full": {
-          "id": "Bertanya kepada beberapa orang yang ada di sana dan membandingkan ceritanya",
-          "en": "Asking several people who were there and comparing their accounts"
+          "id": "Mencari saksi dan rekaman utuh sebelum percaya potongannya",
+          "en": "Finding witnesses and the full footage before trusting the clip"
         },
         "mean": {
           "id": "Kamu senang mengejar fakta yang belum diketahui banyak orang dan memastikan ceritanya benar sebelum disebarkan.",
@@ -331,12 +331,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Membantu menulis penjelasan sekolah",
-          "en": "Helping write the school's explanation"
+          "id": "Kalimat apa yang bisa meluruskan ini",
+          "en": "What sentence could set it straight"
         },
         "full": {
-          "id": "Membantu guru menulis penjelasan yang jujur dan mudah dipahami",
-          "en": "Helping teachers write an honest, clear explanation"
+          "id": "Menyusun penjelasan sekolah yang jelas dan tidak terdengar membela diri",
+          "en": "Drafting a school statement that's clear and not defensive"
         },
         "mean": {
           "id": "Kamu senang menjaga hubungan baik antara kelompokmu dan orang luar, terutama saat keadaan sedang tidak enak.",
@@ -364,12 +364,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Mengapa orang ikut marah?",
-          "en": "Why do people join in the anger?"
+          "id": "Kenapa orang marah pada yang tidak dikenal",
+          "en": "Why people rage at strangers"
         },
         "full": {
-          "id": "Mencari tahu mengapa orang yang tidak mengenal sekolahmu bisa ikut marah",
-          "en": "Finding out why people who do not know your school get angry too"
+          "id": "Membaca pola komentar dan mencari tahu dari mana emosinya datang",
+          "en": "Reading comment patterns and finding where the emotion comes from"
         },
         "mean": {
           "id": "Kamu penasaran pada perilaku manusia: apa yang membuat orang mudah terpancing, ikut-ikutan, atau berubah sikap.",
@@ -397,12 +397,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Bolehkah video itu disebarkan?",
-          "en": "Is it all right to share the video?"
+          "id": "Siapa yang memberi izin merekam",
+          "en": "Who gave permission to film"
         },
         "full": {
-          "id": "Mencari tahu aturan tentang menyebarkan video orang tanpa izinnya",
-          "en": "Finding the rules on sharing videos of people without consent"
+          "id": "Mencari tahu hak orang yang wajahnya tersebar",
+          "en": "Finding out the rights of those whose faces got shared"
         },
         "mean": {
           "id": "Kamu tertarik pada batas hak dan kewajiban: apa yang boleh, apa yang tidak, dan apa akibatnya bila dilanggar.",
@@ -430,12 +430,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Mengusulkan aturan merekam di sekolah",
-          "en": "Proposing rules on filming at school"
+          "id": "Aturan apa yang bisa mencegahnya",
+          "en": "What rule might prevent this"
         },
         "full": {
-          "id": "Menyusun usulan aturan merekam di sekolah untuk dibahas bersama OSIS",
-          "en": "Drafting rules on filming at school to discuss with the student council"
+          "id": "Menyiapkan usulan soal rekam-merekam untuk dibahas bersama sekolah",
+          "en": "Preparing a proposal on filming to discuss with the school"
         },
         "mean": {
           "id": "Kamu senang memikirkan keputusan yang berlaku untuk banyak orang sekaligus dan bagaimana keputusan itu dijalankan.",
@@ -464,12 +464,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Bagaimana kabar menyebar zaman dulu?",
-          "en": "How did news spread long ago?"
+          "id": "Seperti apa gosip sebelum ada HP",
+          "en": "What gossip was like before phones"
         },
         "full": {
-          "id": "Membandingkan cara kabar menyebar sekarang dengan zaman sebelum ada HP",
-          "en": "Comparing how news spreads now with the time before mobile phones"
+          "id": "Membandingkan selebaran, kabar pasar, dan video zaman sekarang",
+          "en": "Comparing leaflets, market talk and today's videos"
         },
         "mean": {
           "id": "Kamu senang menghubungkan kejadian hari ini dengan masa lalu untuk melihat apa yang berubah dan apa yang tetap sama.",
@@ -497,12 +497,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Mendengar pendapat warga sekitar",
-          "en": "Listen to the neighbourhood’s talk"
+          "id": "Apa kata orang yang tinggal di dekat sini",
+          "en": "What people nearby think"
         },
         "full": {
-          "id": "Bertanya kepada warga sekitar sekolah bagaimana mereka melihat kejadian itu",
-          "en": "Asking people near the school how they see the event"
+          "id": "Mendengar warga yang tahu sekolahmu dari dulu",
+          "en": "Listening to neighbours who've long known the school"
         },
         "mean": {
           "id": "Kamu tertarik pada cara sebuah kelompok atau lingkungan bereaksi bersama terhadap satu kejadian.",
@@ -530,12 +530,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Membuat video tentang keseharian sekolah",
-          "en": "Making a video about school life"
+          "id": "Video apa yang bisa jadi jawabannya",
+          "en": "What video could answer it"
         },
         "full": {
-          "id": "Merekam kegiatan sehari-hari di sekolah dan menyuntingnya menjadi video pendek",
-          "en": "Filming daily school life and editing it into a short video"
+          "id": "Merekam keseharian sekolah yang tidak pernah masuk kamera",
+          "en": "Filming the everyday school life no camera shows"
         },
         "mean": {
           "id": "Kamu senang mengubah pesan menjadi karya yang bisa dilihat dan didengar, dengan gambar, musik, dan potongan yang pas.",
@@ -568,8 +568,8 @@
     "rumpun": "H",
     "bidang": null,
     "q": {
-      "id": "Saat membereskan rumah nenek, kamu menemukan kotak berisi surat, foto, dan benda lama. Nenek mengizinkanmu melihatnya. Apa yang paling ingin kamu lakukan?",
-      "en": "Tidying your grandmother's house, you find a box of letters, photos and old things. She lets you look. What would you most like to do?"
+      "id": "Di rumah nenek ada kotak kayu yang puluhan tahun tidak dibuka. Nenek memberimu kuncinya. Benda mana yang kamu ambil duluan?",
+      "en": "Grandma hands you the key to a wooden box unopened for decades. Which item do you take out first?"
     },
     "img": {
       "scene": "Seorang remaja dan sepupunya yang berjilbab duduk di lantai rumah nenek, membuka kotak kayu berisi surat, foto hitam-putih, dan piring tua.",
@@ -579,19 +579,19 @@
       {
         "k": "A",
         "t": {
-          "id": "Membaca surat lama keluarga",
-          "en": "Read the old letters"
+          "id": "Surat dengan ejaan lama",
+          "en": "A letter in old spelling"
         },
         "full": {
-          "id": "Membaca surat lama dan menyusun cerita keluarga menurut tanggalnya",
-          "en": "Reading old letters and ordering the family story by date"
+          "id": "Membacanya pelan-pelan sambil menebak perasaan penulisnya",
+          "en": "Reading slowly and guessing how the writer felt"
         },
         "mean": {
           "id": "Kamu senang merangkai cerita masa lalu dari catatan tertulis, seperti menyusun kepingan teka-teki.",
           "en": "You enjoy building a story of the past from written records, like fitting puzzle pieces together."
         },
         "ex": {
-          "id": "Dari tiga surat, kamu jadi tahu tahun berapa kakek pindah ke kota dan mengapa.",
+          "id": "Dari tiga surat, kamu jadi tahu tahun berapa kakek pindah ke kota dan kenapa.",
           "en": "From three letters you work out what year your grandfather moved to town and why."
         },
         "calm": {
@@ -612,12 +612,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Menebak umur dan asal benda kuno",
-          "en": "Guess the age of the old objects"
+          "id": "Piring retak dengan cap asing",
+          "en": "A cracked plate with a foreign stamp"
         },
         "full": {
-          "id": "Memperhatikan tanda di piring lama untuk menebak umur dan asalnya",
-          "en": "Studying marks on an old plate to guess its age and origin"
+          "id": "Mencari tahu umur dan dari mana ia datang",
+          "en": "Finding out its age and where it came from"
         },
         "mean": {
           "id": "Kamu tertarik memahami masa lalu lewat benda yang bisa diamati.",
@@ -645,12 +645,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Menata dan memberi label",
-          "en": "Sort and label everything"
+          "id": "Tumpukan foto tanpa nama",
+          "en": "A pile of photos with no names"
         },
         "full": {
-          "id": "Menata foto dan surat dengan label supaya mudah dicari lagi",
-          "en": "Sorting photos and letters with labels so they are easy to find"
+          "id": "Memberi label dan urutan supaya keluarga mudah mencarinya",
+          "en": "Labelling and ordering them so the family can find them"
         },
         "mean": {
           "id": "Kamu senang membuat kumpulan informasi jadi teratur dan mudah ditemukan oleh orang lain.",
@@ -678,12 +678,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Bertanya tentang kebiasaan dulu",
-          "en": "Asking about old customs"
+          "id": "Alat dapur yang tidak kamu kenal",
+          "en": "A kitchen tool you don't recognise"
         },
         "full": {
-          "id": "Bertanya kepada nenek tentang adat keluarga dulu dan membandingkannya dengan sekarang",
-          "en": "Asking grandma about family customs and comparing them with today"
+          "id": "Bertanya bagaimana satu rumah dulu makan dan berbagi pekerjaan",
+          "en": "Asking how a household ate and shared chores back then"
         },
         "mean": {
           "id": "Kamu tertarik pada cara hidup sebuah keluarga atau kampung: kebiasaan, adat, dan alasan di baliknya.",
@@ -697,7 +697,7 @@
           "id": "Obrolan sederhana dengan orang tua bisa membuka dunia yang luas.",
           "en": "A simple chat with older relatives can open up a wide world."
         },
-        "icon": "house",
+        "icon": "utensils",
         "w": {
           "social": 2,
           "curiosity": 2
@@ -711,12 +711,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Memahami isi surat perjanjian lama",
-          "en": "Understanding an old agreement"
+          "id": "Kertas bermeterai yang sudah menguning",
+          "en": "A yellowed paper with a stamp duty"
         },
         "full": {
-          "id": "Mencari tahu arti surat perjanjian lama dan mengapa orang membuatnya",
-          "en": "Finding out what an old agreement means and why people made it"
+          "id": "Mencari tahu janji apa yang dibuat dan siapa yang menandatangani",
+          "en": "Finding out what was promised and who signed"
         },
         "mean": {
           "id": "Kamu senang membaca tulisan resmi dengan teliti untuk tahu hak dan kewajiban setiap orang.",
@@ -748,12 +748,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Bagaimana desa diatur zaman dulu?",
-          "en": "How was the village run long ago?"
+          "id": "Undangan rapat desa tahun 1970-an",
+          "en": "A 1970s village meeting notice"
         },
         "full": {
-          "id": "Membaca pengumuman desa lama untuk mengetahui bagaimana kampung dulu diatur",
-          "en": "Reading old village notices to learn how it used to be run"
+          "id": "Membayangkan siapa yang boleh bicara dan bagaimana keputusannya dibuat",
+          "en": "Picturing who could speak and how decisions were made"
         },
         "mean": {
           "id": "Kamu tertarik pada cara sebuah wilayah dipimpin dan diatur, dan bagaimana warga ikut menentukan pemimpinnya.",
@@ -767,7 +767,7 @@
           "id": "Pertanyaan tentang siapa yang mengatur dan bagaimana caranya adalah pertanyaan penting.",
           "en": "Asking who runs things and how is an important question."
         },
-        "icon": "flag",
+        "icon": "mail",
         "w": {
           "curiosity": 2,
           "systems": 2
@@ -781,12 +781,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Membagikan cerita kepada keluarga",
-          "en": "Share the story with family"
+          "id": "Kaset rekaman suara kakek",
+          "en": "A cassette of Grandpa's voice"
         },
         "full": {
-          "id": "Menulis cerita singkat dari foto lama untuk dibagikan kepada keluarga",
-          "en": "Writing short stories from old photos to share with family"
+          "id": "Memutarnya dan membagikan ceritanya ke grup keluarga",
+          "en": "Playing it and sharing the story in the family chat"
         },
         "mean": {
           "id": "Kamu senang menyampaikan sesuatu supaya banyak orang ikut tahu, tertarik, dan merasa terhubung.",
@@ -800,7 +800,7 @@
           "id": "Menghubungkan orang lewat cerita adalah kemampuan yang menyenangkan untuk dilatih.",
           "en": "Connecting people through stories is a fun skill to practise."
         },
-        "icon": "share-2",
+        "icon": "mic",
         "w": {
           "communication": 3,
           "creative": 1
@@ -814,12 +814,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Memperindah bingkai foto lama",
-          "en": "Making old frames beautiful"
+          "id": "Bingkai kosong yang masih cantik",
+          "en": "An empty frame, still lovely"
         },
         "full": {
-          "id": "Membersihkan dan menghias bingkai foto lama supaya terlihat bagus lagi",
-          "en": "Cleaning and decorating old frames so they look good again"
+          "id": "Memilih foto dan hiasan supaya bingkai itu hidup lagi",
+          "en": "Choosing a photo and trim to bring it back to life"
         },
         "mean": {
           "id": "Kamu senang bekerja dengan tangan untuk membuat benda terlihat indah dan layak dipajang.",
@@ -833,7 +833,7 @@
           "id": "Tangan yang mau mencoba akan makin terampil seiring waktu.",
           "en": "Hands that keep trying grow more skilful over time."
         },
-        "icon": "palette",
+        "icon": "frame",
         "w": {
           "creative": 3,
           "spatial": 2
@@ -852,8 +852,8 @@
     "rumpun": "H",
     "bidang": null,
     "q": {
-      "id": "Ada teman baru dari daerah lain yang masih canggung di kelasmu. Apa yang paling ingin kamu lakukan bersamanya?",
-      "en": "A new classmate from another region still feels awkward. What would you most like to do with them?"
+      "id": "Teman baru dari pulau lain duduk di sebelahmu. Jam istirahat cuma 15 menit. Obrolan kalian mulai dari mana?",
+      "en": "A new classmate from another island sits next to you. Break is 15 minutes. How does your chat start?"
     },
     "img": {
       "scene": "Di kelas, seorang siswa baru duduk agak canggung sementara dua teman, salah satunya siswi berjilbab, menghampirinya sambil tersenyum.",
@@ -863,12 +863,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Bertanya apa yang membuatnya nyaman",
-          "en": "Asking what makes them comfortable"
+          "id": "“Kalau lagi kangen rumah, biasanya ngapain?”",
+          "en": "“What do you do when you miss home?”"
         },
         "full": {
-          "id": "Mengajaknya mengobrol berdua dan bertanya apa yang membuatnya lebih nyaman",
-          "en": "Chatting one to one and asking what would help them feel at ease"
+          "id": "Mencari tahu apa yang bikin dia nyaman tanpa memaksa bercerita",
+          "en": "Finding out what puts them at ease without pushing"
         },
         "mean": {
           "id": "Kamu penasaran pada perasaan dan pikiran seseorang, dan pada apa yang membuat sikapnya berubah.",
@@ -896,12 +896,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Belajar bahasa daerahnya",
-          "en": "Learn their regional words"
+          "id": "“Ajari aku satu kata yang susah diucapkan”",
+          "en": "“Teach me a word that's hard to say”"
         },
         "full": {
-          "id": "Belajar beberapa kata dari bahasa daerahnya dan membandingkannya dengan bahasamu",
-          "en": "Learning words from their language and comparing them with yours"
+          "id": "Menukar kata dari bahasa daerah kalian dan menertawakan logatnya",
+          "en": "Swapping words from your home languages and laughing at accents"
         },
         "mean": {
           "id": "Kamu tertarik pada bahasa: bunyi, arti kata, dan bagaimana tiap daerah punya cara bicara sendiri.",
@@ -929,12 +929,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Mengenal adat daerah asalnya",
-          "en": "Get to know their home customs"
+          "id": "“Di sana kalau ada hajatan kayak gimana?”",
+          "en": "“What are big celebrations like there?”"
         },
         "full": {
-          "id": "Bertanya tentang adat dan perayaan di daerahnya",
-          "en": "Asking about customs and celebrations where they come from"
+          "id": "Membandingkan kebiasaan yang ternyata mirip atau jauh berbeda",
+          "en": "Comparing customs that turn out similar or very different"
         },
         "mean": {
           "id": "Kamu senang memahami cara hidup kelompok lain dari dekat, termasuk kebiasaan dan makna di baliknya.",
@@ -962,12 +962,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Menjelaskan cara sekolah berjalan",
-          "en": "Explaining how school works"
+          "id": "“Kalau butuh surat, ke ruang yang itu ya”",
+          "en": "“For letters, go to that office”"
         },
         "full": {
-          "id": "Membuat panduan singkat tentang jadwal, ruang, dan tempat mengurus keperluan sekolah",
-          "en": "Making a short guide to schedules, rooms and where to get things done"
+          "id": "Menjelaskan siapa mengurus apa supaya dia tidak bingung",
+          "en": "Explaining who handles what so they aren't lost"
         },
         "mean": {
           "id": "Kamu senang membuat urusan resmi berjalan lancar dan memastikan layanan untuk orang lain tidak berbelit.",
@@ -995,12 +995,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Mengusulkan aturan saling menghargai",
-          "en": "Proposing rules on respect"
+          "id": "“Kalau ada yang ngeledek logatmu, bilang ya”",
+          "en": "“Tell me if anyone mocks your accent”"
         },
         "full": {
-          "id": "Menyusun kesepakatan kelas supaya tidak ada yang diejek karena asal daerahnya",
-          "en": "Drafting a class agreement so nobody is teased for where they come from"
+          "id": "Mengajak kelas membuat kesepakatan supaya semua saling menghargai",
+          "en": "Getting the class to agree on treating each other with respect"
         },
         "mean": {
           "id": "Kamu senang menjaga keadilan lewat aturan yang jelas, sehingga setiap orang terlindungi dengan cara yang sama.",
@@ -1029,12 +1029,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Menulis perkenalan bersamanya",
-          "en": "Writing an introduction together"
+          "id": "“Boleh aku tulis perkenalanmu buat mading?”",
+          "en": "“May I write your intro for the board?”"
         },
         "full": {
-          "id": "Membantunya menulis perkenalan singkat untuk mading kelas kalau ia mau",
-          "en": "Helping them write a short introduction for the class board if they wish"
+          "id": "Menyusun cerita pendek dan memintanya mengecek dulu",
+          "en": "Drafting a short piece and asking them to check it first"
         },
         "mean": {
           "id": "Kamu senang menyampaikan sesuatu dengan cara yang menarik sehingga banyak orang mau mendengar.",
@@ -1062,15 +1062,15 @@
       {
         "k": "G",
         "t": {
-          "id": "Bertanya cara desanya mengambil keputusan",
-          "en": "Asking how their village decides"
+          "id": "“Kepala desa di sana dipilihnya gimana?”",
+          "en": "“How do you choose a village head there?”"
         },
         "full": {
-          "id": "Bertanya bagaimana warga di daerahnya bermusyawarah dan membandingkannya dengan daerahmu",
-          "en": "Asking how people there hold meetings and comparing it with your area"
+          "id": "Membandingkan cara dua daerah mengambil keputusan bersama",
+          "en": "Comparing how two places decide things together"
         },
         "mean": {
-          "id": "Kamu tertarik pada cara tiap daerah mengatur warganya dan mengapa aturan di satu tempat bisa berbeda dengan tempat lain.",
+          "id": "Kamu tertarik pada cara tiap daerah mengatur warganya dan kenapa aturan di satu tempat bisa berbeda dengan tempat lain.",
           "en": "You are interested in how each region organises its people and why rules differ from place to place."
         },
         "ex": {
@@ -1095,12 +1095,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Membantu mengejar pelajaran",
-          "en": "Help them catch up on lessons"
+          "id": "“Pelajaran di sekolah lamamu sampai mana?”",
+          "en": "“How far did your old school get?”"
         },
         "full": {
-          "id": "Menjelaskan pelajaran yang belum ia dapatkan di sekolah lamanya",
-          "en": "Explaining lessons they did not cover at their old school"
+          "id": "Mencocokkan catatan dan membantu bagian yang belum sempat dipelajari",
+          "en": "Matching notes and helping with what they haven't covered"
         },
         "mean": {
           "id": "Kamu senang membantu orang lain memahami sesuatu sampai ia bisa melakukannya sendiri.",
@@ -1134,8 +1134,8 @@
     "rumpun": "H",
     "bidang": null,
     "q": {
-      "id": "Sekolahmu membuat aturan baru: HP dikumpulkan setiap pagi. Pendapat siswa berbeda-beda. Apa yang paling ingin kamu lakukan?",
-      "en": "Your school has a new rule: phones are collected every morning. Students have different opinions. What would you most like to do?"
+      "id": "Mulai besok, HP dikumpulkan tiap pagi. Kamu diminta bicara dua menit di depan kelas. Kamu bahas dari sisi mana?",
+      "en": "From tomorrow, phones get collected each morning. You have two minutes to speak to the class. What's your angle?"
     },
     "img": {
       "scene": "Di depan kelas, sebuah kotak berisi ponsel siswa diletakkan di meja guru; beberapa siswa SMA, termasuk siswi berjilbab, berdiskusi dengan wajah serius.",
@@ -1145,12 +1145,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Apakah aturan ini adil?",
-          "en": "Is this rule fair?"
+          "id": "Adil nggak kalau yang salah cuma sebagian?",
+          "en": "Is it fair if only some misused them?"
         },
         "full": {
-          "id": "Menulis alasan aturan itu dibuat dan hak siswa yang perlu diperhatikan",
-          "en": "Writing why the rule was made and which student rights matter"
+          "id": "Menimbang aturan yang berlaku buat semua karena ulah beberapa orang",
+          "en": "Weighing a rule that covers everyone because of a few"
         },
         "mean": {
           "id": "Kamu senang menguji sebuah aturan dengan alasan yang runtut dan menyusun pendapat yang bisa dipertanggungjawabkan.",
@@ -1178,12 +1178,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Mengumpulkan pendapat tiap kelas",
-          "en": "Gather everyone’s views"
+          "id": "Tiap kelas ternyata maunya beda",
+          "en": "Each class wants something different"
         },
         "full": {
-          "id": "Mengumpulkan pendapat dari tiap kelas dan menyampaikannya kepada sekolah",
-          "en": "Collecting each class's views and passing them to the school"
+          "id": "Membawa suara dari kelas lain supaya keputusannya tidak sepihak",
+          "en": "Bringing voices from other classes so it isn't one-sided"
         },
         "mean": {
           "id": "Kamu senang menyatukan suara banyak orang dan memperjuangkannya di depan pihak yang memegang keputusan.",
@@ -1211,12 +1211,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Mengatur cara mengumpulkan HP",
-          "en": "Set up a tidy collection system"
+          "id": "Biar tidak hilang dan tidak antre lama",
+          "en": "So none go missing and queues are short"
         },
         "full": {
-          "id": "Merancang cara mengumpulkan dan mengembalikan HP supaya tidak tertukar",
-          "en": "Designing a way to collect and return phones without mix-ups"
+          "id": "Mengusulkan cara mengumpulkan dan mengambil yang gampang diawasi",
+          "en": "Suggesting a hand-in system that's easy to manage"
         },
         "mean": {
           "id": "Kamu senang membuat sebuah aturan bisa dijalankan dengan lancar sehari-hari, untuk banyak orang sekaligus.",
@@ -1244,12 +1244,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Bertanya pengaruhnya bagi siswa",
-          "en": "Ask many students about the effects"
+          "id": "Ada yang lega, ada yang cemas",
+          "en": "Some feel relieved, some anxious"
         },
         "full": {
-          "id": "Menanyai siswa bagaimana aturan itu mengubah kegiatan sehari-hari mereka",
-          "en": "Asking students how the rule changed their days"
+          "id": "Menceritakan alasan di balik perasaan yang berbeda-beda itu",
+          "en": "Sharing the reasons behind those different feelings"
         },
         "mean": {
           "id": "Kamu senang memahami bagaimana satu perubahan memengaruhi kelompok besar orang dengan cara yang berbeda-beda.",
@@ -1278,12 +1278,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Menulis berita untuk mading",
-          "en": "Write a report for the wall magazine"
+          "id": "Fakta dulu, baru ribut",
+          "en": "Facts first, then the shouting"
         },
         "full": {
-          "id": "Menulis berita yang memuat pendapat siswa, guru, dan orang tua",
-          "en": "Writing a news piece with students', teachers' and parents' views"
+          "id": "Menyampaikan isi aturan dan pendapat kedua pihak secara seimbang",
+          "en": "Presenting the rule and both sides in balance"
         },
         "mean": {
           "id": "Kamu senang menyampaikan kabar dengan adil, memberi ruang pada beberapa pihak, dan membuat orang paham duduk perkaranya.",
@@ -1311,12 +1311,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Kapan sebuah aturan boleh dipertanyakan?",
-          "en": "When may a rule be questioned?"
+          "id": "Kapan kita boleh bilang tidak?",
+          "en": "When may we say no?"
         },
         "full": {
-          "id": "Memikirkan mengapa orang mematuhi aturan dan kapan aturan boleh dipertanyakan",
-          "en": "Thinking about why people follow rules and when they may question them"
+          "id": "Membahas bedanya patuh, setuju, dan ikut-ikutan",
+          "en": "Discussing obeying, agreeing and just going along"
         },
         "mean": {
           "id": "Kamu senang memikirkan pertanyaan dasar tentang benar, salah, dan adil, lalu menguji jawabannya dengan teliti.",
@@ -1344,12 +1344,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Bagaimana rasanya tanpa HP seharian?",
-          "en": "What is a day without a phone like?"
+          "id": "Dulu orang nongkrong ngapain, ya?",
+          "en": "What did people do when hanging out?"
         },
         "full": {
-          "id": "Mengajak teman bercerita tentang perasaannya saat HP dikumpulkan",
-          "en": "Inviting friends to share how they feel when phones are collected"
+          "id": "Membayangkan apa yang berubah pada pertemanan saat layar dimatikan",
+          "en": "Picturing how friendships change once screens are off"
         },
         "mean": {
           "id": "Kamu penasaran pada perasaan dan kebiasaan seseorang, dan bagaimana perubahan kecil bisa memengaruhi suasana hatinya.",
@@ -1367,7 +1367,7 @@
           "id": "Tidak ada jawaban yang salah untuk pertanyaan ini.",
           "en": "There is no wrong answer to this question."
         },
-        "icon": "heart",
+        "icon": "history",
         "w": {
           "social": 2,
           "reflective": 2
@@ -1381,12 +1381,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Pengaruh HP terhadap tidur",
-          "en": "Phones and sleep"
+          "id": "Siapa di sini yang tidur lewat tengah malam?",
+          "en": "Who here sleeps after midnight?"
         },
         "full": {
-          "id": "Mencari tahu bagaimana memakai HP sebelum tidur berpengaruh pada tubuh",
-          "en": "Finding out how using a phone before bed affects the body"
+          "id": "Mengajak kelas mencatat jam tidur dengan dan tanpa HP",
+          "en": "Asking the class to log sleep with and without phones"
         },
         "mean": {
           "id": "Kamu tertarik pada kesehatan tubuh dan pikiran, dan senang mencari bukti apakah sebuah kebiasaan baik atau buruk untuk kita.",
@@ -1419,8 +1419,8 @@
     "rumpun": "H",
     "bidang": null,
     "q": {
-      "id": "Perpustakaan sekolahmu sepi, dan siswa diajak membuatnya ramai lagi. Cara mana yang paling ingin kamu coba?",
-      "en": "Your school library is quiet and students are asked to bring it back to life. Which way would you most like to try?"
+      "id": "Perpustakaan sekolah cuma didatangi tiga orang seminggu. Kamu boleh mencoba satu hal selama sebulan. Apa?",
+      "en": "The school library gets three visitors a week. You may try one thing for a month. What is it?"
     },
     "img": {
       "scene": "Perpustakaan sekolah yang sederhana dengan rak kayu; beberapa siswa SMP, termasuk siswi berjilbab, menata buku, menempel poster, dan mengobrol di meja baca.",
@@ -1430,12 +1430,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Menata rak dan daftar buku",
-          "en": "Rearrange the shelves and catalogue"
+          "id": "Bikin buku ketemu dalam sepuluh detik",
+          "en": "Make any book findable in ten seconds"
         },
         "full": {
-          "id": "Menata rak dan daftar buku supaya buku lebih mudah ditemukan",
-          "en": "Organising shelves and the catalogue so books are easier to find"
+          "id": "Menata ulang rak dan daftarnya supaya tidak ada yang menyerah mencari",
+          "en": "Redoing shelves and lists so nobody gives up looking"
         },
         "mean": {
           "id": "Kamu senang membuat informasi mudah ditemukan, dengan urutan dan tanda yang jelas bagi semua orang.",
@@ -1463,12 +1463,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Membuat klub membaca cerita",
-          "en": "Start a story reading club"
+          "id": "Kencan buta dengan buku",
+          "en": "Blind date with a book"
         },
         "full": {
-          "id": "Membaca cerpen bersama teman, lalu membicarakan isinya",
-          "en": "Reading short stories with friends and talking about them"
+          "id": "Membungkus buku dan menulis satu kalimat yang bikin orang ingin membuka",
+          "en": "Wrapping books with one line that makes people want to open them"
         },
         "mean": {
           "id": "Kamu menikmati cerita dan puisi, dan senang menggali makna serta perasaan di balik kata-katanya.",
@@ -1497,12 +1497,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Mengapa perpustakaan sepi?",
-          "en": "Why is the library quiet?"
+          "id": "Bertanya kepada yang tidak pernah datang",
+          "en": "Ask those who never come"
         },
         "full": {
-          "id": "Bertanya kepada siswa mengapa mereka jarang datang, lalu mencari alasan yang sering muncul",
-          "en": "Asking students why they rarely come and finding common reasons"
+          "id": "Mengobrol di kantin untuk tahu alasan mereka sebenarnya",
+          "en": "Chatting in the canteen to learn their real reasons"
         },
         "mean": {
           "id": "Kamu senang memahami kebiasaan sekelompok orang dan alasannya.",
@@ -1531,12 +1531,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Mempromosikan buku pilihan",
-          "en": "Promoting chosen books"
+          "id": "Satu buku, satu video sehari",
+          "en": "One book, one video a day"
         },
         "full": {
-          "id": "Membuat poster atau unggahan tentang buku pilihan setiap minggu",
-          "en": "Making a weekly poster or post about a chosen book"
+          "id": "Merekam teman bercerita soal buku dalam 30 detik",
+          "en": "Filming friends talking about a book in 30 seconds"
         },
         "mean": {
           "id": "Kamu senang memikirkan cara menyampaikan pesan supaya orang tertarik dan mau datang.",
@@ -1564,12 +1564,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Membuka perpustakaan untuk warga",
-          "en": "Opening the library to residents"
+          "id": "Buka pintu buat warga hari Sabtu",
+          "en": "Open the doors to locals on Saturday"
         },
         "full": {
-          "id": "Menulis usulan kepada sekolah dan desa supaya warga boleh memakai perpustakaan",
-          "en": "Writing a proposal so residents may use the library"
+          "id": "Mengurus izin dan jadwal supaya tetangga sekolah ikut membaca",
+          "en": "Sorting permission and times so neighbours can read too"
         },
         "mean": {
           "id": "Kamu senang memikirkan bagaimana layanan bersama bisa menjangkau lebih banyak orang lewat kerja sama dengan pemerintah setempat.",
@@ -1598,12 +1598,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Menyusun aturan pinjam buku",
-          "en": "Write fair borrowing rules"
+          "id": "Hapus denda, ganti dengan cara lain",
+          "en": "Drop the fines, try something else"
         },
         "full": {
-          "id": "Menyusun aturan pinjam dan pengembalian buku yang adil",
-          "en": "Drafting fair borrowing and return rules"
+          "id": "Menyusun aturan pinjam yang adil supaya buku tetap kembali",
+          "en": "Writing fair lending rules so books still come back"
         },
         "mean": {
           "id": "Kamu senang menyusun aturan yang jelas dan adil, termasuk apa yang terjadi kalau ada yang melanggar.",
@@ -1631,12 +1631,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Membacakan cerita untuk adik SD",
-          "en": "Read stories to primary pupils"
+          "id": "Jam dongeng untuk anak SD sebelah",
+          "en": "Story hour for the primary next door"
         },
         "full": {
-          "id": "Membacakan cerita dengan suara yang berbeda untuk tiap tokoh",
-          "en": "Reading stories with a different voice for each character"
+          "id": "Memilih cerita dan memainkan suaranya sampai mereka minta lagi",
+          "en": "Picking tales and doing the voices until they ask for more"
         },
         "mean": {
           "id": "Kamu senang menemani anak-anak belajar dan membuat mereka suka pada hal baru.",
@@ -1664,12 +1664,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Menghias sudut baca",
-          "en": "Decorating a reading corner"
+          "id": "Ubah pojok gelap jadi tempat favorit",
+          "en": "Turn the dark corner into a favourite"
         },
         "full": {
-          "id": "Menghias sudut baca dengan gambar supaya ruangan terasa nyaman",
-          "en": "Decorating a reading corner so the room feels cosy"
+          "id": "Memilih lampu, karpet, dan gambar yang bikin orang betah",
+          "en": "Choosing lamps, rugs and art that make people stay"
         },
         "mean": {
           "id": "Kamu senang mengubah ruang dan tampilan supaya terasa indah dan membuat orang betah.",
@@ -1702,8 +1702,8 @@
     "rumpun": "H",
     "bidang": "H1",
     "q": {
-      "id": "Sekolahmu sedang memilih ketua OSIS dan pada saat yang sama kedatangan pelajar dari negara tetangga. Tugas mana yang paling ingin kamu ambil?",
-      "en": "Your student council is electing a new leader and is also hosting visiting students from a neighbouring country. Which task would you take?"
+      "id": "Pekan ini sekolahmu memilih ketua OSIS, dan tamu pelajar dari negara tetangga ikut menonton. Kamu sibuk dengan apa?",
+      "en": "It's student council election week, and visiting students from a neighbouring country are watching. What keeps you busy?"
     },
     "img": {
       "scene": "Aula sekolah dengan papan calon ketua OSIS di satu sisi dan rombongan pelajar tamu dari luar negeri di sisi lain; siswa Indonesia, termasuk siswi berjilbab, menyambut mereka.",
@@ -1713,12 +1713,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Menyusun acara dengan tamu",
-          "en": "Negotiate with the foreign guests"
+          "id": "Meja makan yang dicampur dua negara",
+          "en": "A lunch table mixing both countries"
         },
         "full": {
-          "id": "Berdiskusi dengan tamu untuk memilih kegiatan yang cocok bagi kedua sekolah",
-          "en": "Talking with the guests to choose activities that suit both schools"
+          "id": "Mengatur tempat duduk dan topik supaya obrolannya jalan",
+          "en": "Planning seats and topics so the talk flows"
         },
         "mean": {
           "id": "Kamu senang menjembatani dua pihak yang berbeda bahasa dan kebiasaan sampai mereka menemukan kesepakatan.",
@@ -1746,12 +1746,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Membandingkan sekolah dua negara",
-          "en": "Compare schools in two countries"
+          "id": "Papan “di sini begini, di sana begitu”",
+          "en": "A “here we do this, there you do that” board"
         },
         "full": {
-          "id": "Mencari tahu kebiasaan sekolah di negara tamu dan membandingkannya dengan sekolahmu",
-          "en": "Finding out how schools work in the guests' country and comparing them with yours"
+          "id": "Membandingkan aturan sekolah kedua negara bersama para tamu",
+          "en": "Comparing both countries' school rules with the guests"
         },
         "mean": {
           "id": "Kamu tertarik pada apa yang terjadi di luar negeri dan bagaimana negara-negara saling memengaruhi.",
@@ -1779,15 +1779,15 @@
       {
         "k": "C",
         "t": {
-          "id": "Mengapa calon ini banyak didukung?",
-          "en": "Why is this candidate popular?"
+          "id": "Calon yang mendadak naik daun",
+          "en": "A candidate who's suddenly popular"
         },
         "full": {
-          "id": "Mencari tahu apa yang membuat siswa memilih seorang calon ketua",
-          "en": "Finding out what makes students choose a candidate"
+          "id": "Bertanya kepada pendukungnya apa yang mengubah pilihan mereka",
+          "en": "Asking supporters what changed their minds"
         },
         "mean": {
-          "id": "Kamu tertarik pada kekuasaan dan dukungan: bagaimana seseorang meraih suara dan mengapa orang memilihnya.",
+          "id": "Kamu tertarik pada kekuasaan dan dukungan: bagaimana seseorang meraih suara dan kenapa orang memilihnya.",
           "en": "You are drawn to power and support: how someone wins votes and why people choose them."
         },
         "ex": {
@@ -1812,12 +1812,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Memperkirakan hasil pemilihan",
-          "en": "Predict the election result"
+          "id": "Tebakan pemenang yang kamu simpan di amplop",
+          "en": "A guess at the winner, sealed away"
         },
         "full": {
-          "id": "Menanyai sebagian siswa dari tiap kelas, lalu memperkirakan calon yang menang",
-          "en": "Asking some students from each class, then estimating who will win"
+          "id": "Menghitungnya dari obrolan dan polling kecil tiap kelas",
+          "en": "Working it out from chats and small class polls"
         },
         "mean": {
           "id": "Kamu senang membaca arah pendapat banyak orang dan menebak hasil sebuah pilihan bersama.",
@@ -1845,12 +1845,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Mengatur jalannya pemilihan",
-          "en": "Run the election smoothly"
+          "id": "Antrean suara yang harus selesai sebelum Zuhur",
+          "en": "A voting queue to finish before noon"
         },
         "full": {
-          "id": "Menyusun langkah pemilihan dari pendaftaran sampai penghitungan suara",
-          "en": "Setting out the election steps from registration to vote counting"
+          "id": "Mengatur bilik, daftar nama, dan petugasnya",
+          "en": "Organising booths, name lists and staff"
         },
         "mean": {
           "id": "Kamu senang membuat urusan bersama berjalan tertib lewat langkah-langkah yang jelas dan bisa diikuti semua orang.",
@@ -1879,12 +1879,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Mencatat janji ketua terpilih",
-          "en": "Follow up the winner’s promises"
+          "id": "Janji para calon yang kamu tempel berderet",
+          "en": "Candidates' promises, posted in a row"
         },
         "full": {
-          "id": "Mencatat janji ketua terpilih dan melaporkan mana yang sudah berjalan",
-          "en": "Noting the elected leader's promises and reporting which are under way"
+          "id": "Menyiapkan tabel untuk mengecek mana yang nanti dijalankan",
+          "en": "Making a table to check later which get done"
         },
         "mean": {
           "id": "Kamu senang memastikan pemimpin dan pengurus melayani orang yang dipimpinnya dengan baik.",
@@ -1898,7 +1898,7 @@
           "id": "Ketekunan mengawal hal kecil membuat sebuah kelompok jadi lebih baik.",
           "en": "Patiently following up small things makes a group better."
         },
-        "icon": "building-2",
+        "icon": "list-checks",
         "w": {
           "persistence": 2,
           "structured": 2,
@@ -1914,12 +1914,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Menyusun aturan pemilihan yang adil",
-          "en": "Drafting fair election rules"
+          "id": "Aturan soal kampanye lewat chat",
+          "en": "Rules on campaigning by chat"
         },
         "full": {
-          "id": "Menyusun aturan pemilihan dan langkah yang diambil panitia kalau ada pelanggaran",
-          "en": "Drafting election rules and what the committee does if they are broken"
+          "id": "Menulis batas yang jelas dan berlaku sama buat semua calon",
+          "en": "Writing clear limits that apply equally to all"
         },
         "mean": {
           "id": "Kamu senang menimbang benar-salah berdasarkan aturan yang disepakati dan memutuskan dengan adil.",
@@ -1947,12 +1947,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Memandu debat calon",
-          "en": "Host the candidates’ debate"
+          "id": "Debat yang tidak boleh jadi ajang ejekan",
+          "en": "A debate that mustn't turn nasty"
         },
         "full": {
-          "id": "Memandu debat supaya setiap calon mendapat waktu bicara yang sama",
-          "en": "Moderating the debate so each candidate gets equal speaking time"
+          "id": "Memandu waktu bicara dan memilih pertanyaan yang tajam",
+          "en": "Keeping time and choosing sharp questions"
         },
         "mean": {
           "id": "Kamu senang mengatur jalannya percakapan di depan banyak orang supaya jelas dan adil.",
@@ -1985,8 +1985,8 @@
     "rumpun": "H",
     "bidang": "H1",
     "q": {
-      "id": "Jalan di depan sekolahmu rusak dan sering membuat siswa jatuh. Warga dan sekolah ingin jalan itu diperbaiki. Apa yang paling ingin kamu lakukan?",
-      "en": "The road in front of your school is damaged and students often fall. Residents and the school want it fixed soon. What would you like to do to get the road fixed?"
+      "id": "Sudah tiga siswa jatuh di jalan rusak depan sekolah. Semua cuma mengeluh, dan kamu mulai bergerak. Langkahmu apa?",
+      "en": "Three students have fallen on the broken road outside school. Everyone just complains, so you act. What do you do?"
     },
     "img": {
       "scene": "Jalan berlubang di depan gerbang sekolah; beberapa siswa SMP, termasuk siswi berjilbab, memotret lubang dan berbicara dengan seorang warga.",
@@ -1996,12 +1996,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Menyiapkan surat ke kelurahan",
-          "en": "Handle the letter to the local office"
+          "id": "Menulis surat yang susah diabaikan",
+          "en": "Write a letter that's hard to ignore"
         },
         "full": {
-          "id": "Mencari tahu surat yang diperlukan dan ke mana mengantarnya",
-          "en": "Finding out which letter is needed and where to take it"
+          "id": "Melampirkan foto, ukuran lubang, dan tanda tangan warga",
+          "en": "Attaching photos, hole sizes and residents' signatures"
         },
         "mean": {
           "id": "Kamu senang memahami jalur urusan resmi dan membuatnya berjalan lancar sampai selesai.",
@@ -2030,12 +2030,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Siapa yang mengurus jalan ini?",
-          "en": "Who looks after this road?"
+          "id": "Mencari kantor mana yang punya jalan ini",
+          "en": "Find which office owns this road"
         },
         "full": {
-          "id": "Mencari tahu apakah jalan itu diurus desa, kota, atau provinsi",
-          "en": "Finding out whether the road is managed by the village, city or province"
+          "id": "Menelusuri apakah urusannya di desa, kota, atau provinsi",
+          "en": "Tracing whether it's a village, city or provincial matter"
         },
         "mean": {
           "id": "Kamu tertarik pada cara pemerintah dibagi-bagi tugasnya dan siapa yang mengurus apa.",
@@ -2064,12 +2064,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Membandingkan cara perbaikan",
-          "en": "Pick the best way to fix it"
+          "id": "Membandingkan tambal cepat dan perbaikan total",
+          "en": "Compare a quick patch with a full repair"
         },
         "full": {
-          "id": "Membandingkan beberapa cara memperbaiki jalan dari biaya dan manfaatnya bagi warga",
-          "en": "Comparing ways to fix the road by cost and benefit to residents"
+          "id": "Menimbang biaya, waktu, dan siapa yang terganggu",
+          "en": "Weighing cost, time and who gets disrupted"
         },
         "mean": {
           "id": "Kamu senang menimbang beberapa pilihan untuk kepentingan banyak orang dan memilih yang paling masuk akal.",
@@ -2098,12 +2098,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Mengumpulkan suara warga",
-          "en": "Rally residents’ voices"
+          "id": "Mendatangi rumah yang belum mau bicara",
+          "en": "Visit homes that haven't spoken up"
         },
         "full": {
-          "id": "Mengajak warga dan guru menyampaikan permintaan bersama kepada pemimpin daerah",
-          "en": "Inviting residents and teachers to make a joint request to local leaders"
+          "id": "Mengumpulkan pendapat supaya suaranya tidak cuma dari sekolah",
+          "en": "Collecting views so it isn't only the school's voice"
         },
         "mean": {
           "id": "Kamu senang menyatukan banyak orang di balik satu tujuan dan mendorong pengambil keputusan untuk bertindak.",
@@ -2131,12 +2131,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Memantau perkembangan perbaikan",
-          "en": "Following the repairs"
+          "id": "Mengingat siapa yang dulu berjanji",
+          "en": "Remember who once promised"
         },
         "full": {
-          "id": "Memantau apakah perbaikan jalan berjalan sesuai rencana yang disampaikan pemimpin daerah",
-          "en": "Following whether repairs go as local leaders planned"
+          "id": "Mencatat janji pejabat dan mengecek kelanjutannya tiap bulan",
+          "en": "Logging officials' promises and checking on them monthly"
         },
         "mean": {
           "id": "Kamu tertarik pada hubungan antara pemimpin dan rakyatnya, termasuk janji, dukungan, dan kepercayaan.",
@@ -2150,7 +2150,7 @@
           "id": "Bertanya dengan sopan kepada pemimpin adalah bagian penting dari hidup bersama.",
           "en": "Asking leaders polite questions is an important part of living together."
         },
-        "icon": "list-checks",
+        "icon": "history",
         "w": {
           "analytical": 2,
           "reflective": 2,
@@ -2165,12 +2165,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Mempelajari contoh dari negara lain",
-          "en": "Learning from another country"
+          "id": "Melihat cara kota di negara lain mengurus lubang",
+          "en": "See how cities abroad deal with potholes"
         },
         "full": {
-          "id": "Mencari contoh penataan jalan sekolah yang aman di negara lain",
-          "en": "Finding examples of safe school roads in other countries"
+          "id": "Memilih contoh yang mungkin dicoba di sini",
+          "en": "Picking an example that could be tried here"
         },
         "mean": {
           "id": "Kamu senang melihat bagaimana negara-negara lain menghadapi masalah dan apa yang bisa dipelajari dari mereka.",
@@ -2198,12 +2198,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Menulis berita tentang jalan rusak",
-          "en": "Photograph it and write the story"
+          "id": "Menulis berita dari cerita yang jatuh",
+          "en": "Report the story of those who fell"
         },
         "full": {
-          "id": "Memotret jalan dan menulis beritanya supaya lebih banyak orang tahu",
-          "en": "Photographing the road and writing a story so more people know"
+          "id": "Mewawancarai korban, warga, dan petugas sebelum menerbitkannya",
+          "en": "Interviewing victims, residents and officials before publishing"
         },
         "mean": {
           "id": "Kamu senang membuat sebuah masalah diketahui banyak orang lewat gambar dan tulisan yang jelas.",
@@ -2231,12 +2231,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Apa pengaruhnya bagi warga?",
-          "en": "How does it affect residents?"
+          "id": "Berdiri sejam di pinggir jalan",
+          "en": "Stand by the road for an hour"
         },
         "full": {
-          "id": "Bertanya kepada warga bagaimana jalan rusak mengubah kegiatan mereka",
-          "en": "Asking residents how the damaged road has changed their activities"
+          "id": "Mengamati siapa yang memutar, siapa yang nekat, dan alasannya",
+          "en": "Watching who detours, who risks it and why"
         },
         "mean": {
           "id": "Kamu tertarik pada kehidupan sehari-hari warga dan bagaimana sebuah keadaan memengaruhi mereka.",
@@ -2250,7 +2250,7 @@
           "id": "Mendengar cerita warga membuat masalah terlihat lebih manusiawi.",
           "en": "Listening to residents makes a problem feel more human."
         },
-        "icon": "ear",
+        "icon": "eye",
         "w": {
           "social": 2,
           "curiosity": 2
@@ -2269,8 +2269,8 @@
     "rumpun": "H",
     "bidang": "H2",
     "q": {
-      "id": "Temanmu menjual barang bekas kepada teman sekelas, tetapi pembelinya merasa barang itu tidak sesuai. Wali kelas mengajak kalian membahasnya. Apa yang paling ingin kamu lakukan?",
-      "en": "A friend sold a used item to a classmate, who feels it was not as described. Your teacher invites everyone to talk. What would you most like to do?"
+      "id": "Teman sekelas ribut soal sepatu bekas yang ternyata tidak sesuai foto. Wali kelas mengajak semua duduk. Kamu membantu dengan cara apa?",
+      "en": "Classmates are fighting over used shoes that don't match the photo. The teacher sits everyone down. How do you help?"
     },
     "img": {
       "scene": "Dua siswa SMA saling menunjukkan layar ponsel di bangku taman sekolah, sementara seorang siswi berjilbab dan seorang siswa lain ikut menyimak.",
@@ -2280,12 +2280,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Membaca lagi kesepakatannya",
-          "en": "Check the promises in the chat"
+          "id": "Membuka lagi chat jual belinya",
+          "en": "Reopening the sale chat"
         },
         "full": {
-          "id": "Membaca lagi pesan mereka untuk melihat apa yang sudah disepakati",
-          "en": "Rereading their messages to see what was agreed"
+          "id": "Mencari kalimat mana yang jadi janji antara mereka",
+          "en": "Finding which lines counted as a promise between them"
         },
         "mean": {
           "id": "Kamu senang membaca bukti dengan teliti untuk tahu apa yang sebenarnya dijanjikan setiap pihak.",
@@ -2313,12 +2313,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Mendengarkan kedua pihak",
-          "en": "Hearing both sides"
+          "id": "Memberi waktu bicara yang sama",
+          "en": "Giving each the same time to speak"
         },
         "full": {
-          "id": "Mendengarkan cerita penjual dan pembeli, lalu merangkum perbedaannya",
-          "en": "Hearing seller and buyer and summing up where they differ"
+          "id": "Mencatat bagian yang disepakati dan yang masih dibantah",
+          "en": "Noting what they agree on and what's still disputed"
         },
         "mean": {
           "id": "Kamu senang mendengarkan cerita yang berbeda dan menimbangnya dengan adil.",
@@ -2347,12 +2347,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Menyusun alasan yang jelas",
-          "en": "Building a clear case"
+          "id": "Mencoba membela pihak yang kurang didukung",
+          "en": "Arguing for the less popular side"
         },
         "full": {
-          "id": "Membantu teman menyusun bukti dan alasan untuk disampaikan kepada wali kelas",
-          "en": "Helping a friend put evidence and reasons in order for the teacher"
+          "id": "Menyusun alasan dari bukti, termasuk hal yang melemahkannya",
+          "en": "Building a case from evidence, weak points included"
         },
         "mean": {
           "id": "Kamu senang menyusun alasan dan bukti sampai mudah dipahami orang lain.",
@@ -2366,7 +2366,7 @@
           "id": "Membela dengan tenang dan berdasar bukti adalah kekuatan yang bisa diasah.",
           "en": "Defending calmly with evidence is a strength you can sharpen."
         },
-        "icon": "file-text",
+        "icon": "scale",
         "w": {
           "communication": 3,
           "analytical": 2
@@ -2380,12 +2380,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Membuat contoh perjanjian",
-          "en": "Draft a sample sales agreement"
+          "id": "Membuat perjanjian setengah halaman",
+          "en": "Drafting a half-page agreement"
         },
         "full": {
-          "id": "Membuat contoh perjanjian jual beli yang sederhana untuk siswa",
-          "en": "Drafting a simple sample sales agreement for students"
+          "id": "Menulis syarat jual beli yang bisa dipakai lagi di kelas",
+          "en": "Writing sale terms the class can use again"
         },
         "mean": {
           "id": "Kamu senang mencegah masalah dengan menuliskan kesepakatan yang jelas sejak awal.",
@@ -2413,12 +2413,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Mempelajari jual beli yang adil menurut agama",
-          "en": "Learning what religion says on fair trade"
+          "id": "Mencari aturan agama soal barang cacat",
+          "en": "Looking up faith rules on faulty goods"
         },
         "full": {
-          "id": "Mempelajari pandangan agama tentang jual beli yang jujur dan adil",
-          "en": "Learning what religion teaches about honest, fair trade"
+          "id": "Bertanya kepada guru agama kapan pembeli boleh membatalkan",
+          "en": "Asking the religion teacher when buyers may cancel"
         },
         "mean": {
           "id": "Kamu tertarik pada aturan yang bersumber dari ajaran agama dan bagaimana aturan itu dipakai untuk menyelesaikan urusan sehari-hari.",
@@ -2447,20 +2447,20 @@
       {
         "k": "F",
         "t": {
-          "id": "Mengapa jual beli bisa menimbulkan salah paham?",
-          "en": "Why do sales cause misunderstandings?"
+          "id": "Menanyakan apa yang mereka bayangkan",
+          "en": "Asking what each had pictured"
         },
         "full": {
-          "id": "Mencari tahu mengapa orang bisa berbeda pendapat tentang barang yang sama",
-          "en": "Finding out why people see the same item differently"
+          "id": "Mencari tahu kenapa satu foto dipahami dengan dua cara",
+          "en": "Finding out why one photo was read two ways"
         },
         "mean": {
           "id": "Kamu tertarik pada alasan orang berbeda pendapat dan cara mencegah masalahnya.",
           "en": "You are interested in why people disagree and how to prevent the problem."
         },
         "ex": {
-          "id": "Kamu dan teman melihat baju yang sama, tetapi berbeda pendapat tentang kondisinya.",
-          "en": "You and a friend disagree on the condition of the same shirt."
+          "id": "Kamu dan teman melihat foto sepatu yang sama, tetapi berbeda pendapat soal kondisinya.",
+          "en": "You and a friend see the same photo of shoes but disagree about their condition."
         },
         "calm": {
           "id": "Memahami penyebab adalah langkah penting untuk mencegah hal buruk.",
@@ -2480,12 +2480,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Mengatur cara jualan yang nyaman",
-          "en": "Set up a smoother way to sell"
+          "id": "Merancang cara jualan yang bebas drama",
+          "en": "Designing a drama-free way to sell"
         },
         "full": {
-          "id": "Mengusulkan cara menjual barang di kelas supaya penjual dan pembeli sama-sama senang",
-          "en": "Suggesting a way to sell in class that suits everyone"
+          "id": "Menambah pengecekan barang dan waktu untuk mengembalikan",
+          "en": "Adding an item check and a return window"
         },
         "mean": {
           "id": "Kamu senang memikirkan cara berjualan yang lancar, menarik, dan membuat pelanggan puas.",
@@ -2513,12 +2513,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Membagikan tips jual beli aman",
-          "en": "Share safe-trading tips"
+          "id": "Membuat daftar “tanya ini sebelum beli”",
+          "en": "Making an “ask this before buying” list"
         },
         "full": {
-          "id": "Menulis tips singkat tentang jual beli yang aman untuk teman sekelas",
-          "en": "Writing short safe-trading tips for classmates"
+          "id": "Mengubah kejadian ini jadi tips singkat buat satu sekolah",
+          "en": "Turning it into short tips for the whole school"
         },
         "mean": {
           "id": "Kamu senang menyampaikan informasi berguna dengan cara yang mudah dipahami banyak orang.",
@@ -2551,8 +2551,8 @@
     "rumpun": "H",
     "bidang": "H2",
     "q": {
-      "id": "Keluarga besarmu membahas pembagian rumah peninggalan kakek bersama orang yang paham hukum. Kamu boleh ikut mendengarkan. Apa yang paling menarik perhatianmu?",
-      "en": "Your extended family discusses your grandfather's house with someone who knows the law. You may listen in. What interests you most?"
+      "id": "Keluarga besar membahas rumah peninggalan kakek ditemani orang yang paham hukum. Kamu duduk di pojok. Telingamu tegak saat siapa bicara?",
+      "en": "The family discusses Grandpa's house with someone who knows the law. You sit in the corner. Whose words make you listen up?"
     },
     "img": {
       "scene": "Ruang tamu rumah keluarga; beberapa orang dewasa duduk melingkar membahas map berisi surat, sementara seorang remaja dan sepupunya yang berjilbab menyimak dari dekat.",
@@ -2562,19 +2562,19 @@
       {
         "k": "A",
         "t": {
-          "id": "Mempelajari aturan warisan menurut agama",
-          "en": "Learn faith rules on inheritance"
+          "id": "Paman yang bertanya soal bagian warisan",
+          "en": "An uncle asking about shares"
         },
         "full": {
-          "id": "Mencari tahu bagaimana agama mengatur pembagian warisan",
-          "en": "Finding out how religion sets out the sharing of an inheritance"
+          "id": "Menyimak bagaimana aturan agama menghitung bagian tiap orang",
+          "en": "Hearing how religious rules work out each person's part"
         },
         "mean": {
           "id": "Kamu tertarik pada aturan keluarga yang bersumber dari ajaran agama, seperti warisan, pernikahan, dan hak anak.",
           "en": "You are drawn to family rules that come from religious teaching, such as inheritance, marriage and children’s rights."
         },
         "ex": {
-          "id": "Kamu bertanya ke guru agamamu mengapa tiap anggota keluarga bisa mendapat bagian yang berbeda.",
+          "id": "Kamu bertanya ke guru agamamu kenapa tiap anggota keluarga bisa mendapat bagian yang berbeda.",
           "en": "You ask your religion teacher why each family member may receive a different share."
         },
         "calm": {
@@ -2596,12 +2596,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Musyawarah keluarga menurut agama",
-          "en": "Family talks guided by religion"
+          "id": "Ustaz yang mengajak semua sepakat dulu",
+          "en": "The religious teacher seeking agreement"
         },
         "full": {
-          "id": "Mempelajari cara musyawarah keluarga yang dianjurkan agama supaya semua didengar",
-          "en": "Learning how religion advises families to talk so everyone is heard"
+          "id": "Memperhatikan caranya mengarahkan musyawarah keluarga",
+          "en": "Noticing how they steer the family talk"
         },
         "mean": {
           "id": "Kamu tertarik pada cara keluarga bermusyawarah menurut ajaran agamanya.",
@@ -2631,12 +2631,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Mempelajari isi surat rumah",
-          "en": "Learning what house papers say"
+          "id": "Bibi yang membawa map surat rumah",
+          "en": "An aunt with a folder of house papers"
         },
         "full": {
-          "id": "Mencari tahu informasi apa saja yang tertulis pada surat kepemilikan rumah",
-          "en": "Finding out what information a house deed contains"
+          "id": "Melihat nama, tanggal, dan bagian mana yang belum lengkap",
+          "en": "Checking names, dates and what's missing"
         },
         "mean": {
           "id": "Kamu tertarik mempelajari isi dokumen resmi dan artinya.",
@@ -2664,12 +2664,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Membandingkan aturan negara dan adat",
-          "en": "Compare state and customary rules"
+          "id": "Tetua yang bilang, “Adat kita beda”",
+          "en": "An elder saying, “Our custom differs”"
         },
         "full": {
-          "id": "Membandingkan aturan negara, adat, dan agama tentang warisan",
-          "en": "Comparing state, customary and religious rules on inheritance"
+          "id": "Membandingkan aturan adat, agama, dan negara",
+          "en": "Comparing custom, religion and state law"
         },
         "mean": {
           "id": "Kamu tertarik pada bagaimana berbagai aturan hidup berdampingan dan bagaimana memilih yang berlaku.",
@@ -2698,12 +2698,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Mempelajari hak anak dalam warisan",
-          "en": "Learning about children's inheritance rights"
+          "id": "Sepupu kecil yang ayahnya sudah tiada",
+          "en": "A small cousin whose father has died"
         },
         "full": {
-          "id": "Mencari tahu bagaimana hukum melindungi hak anak yang belum dewasa",
-          "en": "Finding out how the law protects children who are under age"
+          "id": "Mencari tahu hak apa yang tetap ia punya",
+          "en": "Finding out what rights they still have"
         },
         "mean": {
           "id": "Kamu tertarik mempelajari hak anak dan cara melindunginya.",
@@ -2732,12 +2732,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Memahami perasaan nenek",
-          "en": "Understanding grandma's feelings"
+          "id": "Nenek yang cuma diam sejak tadi",
+          "en": "Grandma, silent all along"
         },
         "full": {
-          "id": "Duduk bersama nenek dan mendengarkan perasaannya tentang rumah itu",
-          "en": "Sitting with Grandma and listening to how she feels about the house"
+          "id": "Memikirkan apa arti rumah itu buatnya",
+          "en": "Thinking about what the house means to her"
         },
         "mean": {
           "id": "Kamu tertarik pada perasaan dan hubungan antaranggota keluarga.",
@@ -2765,12 +2765,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Mencari sejarah rumah",
-          "en": "Trace the house’s history"
+          "id": "Kakek buyut dalam cerita lama",
+          "en": "Great-grandpa in the old stories"
         },
         "full": {
-          "id": "Mencari tahu siapa yang membangun dan pernah tinggal di rumah itu",
-          "en": "Finding out who built the house and who has lived there"
+          "id": "Menelusuri kapan rumah itu dibangun dan siapa saja penghuninya",
+          "en": "Tracing when it was built and who has lived there"
         },
         "mean": {
           "id": "Kamu senang menggali cerita masa lalu di balik sebuah tempat dan orang-orangnya.",
@@ -2798,12 +2798,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Menghitung contoh pembagian",
-          "en": "Work out the shares"
+          "id": "Kakak yang mulai mencorat-coret angka",
+          "en": "A sibling scribbling numbers"
         },
         "full": {
-          "id": "Berlatih menghitung contoh pembagian nilai rumah sesuai aturan",
-          "en": "Practising a sample split of the house's value by the rules"
+          "id": "Menghitung beberapa contoh pembagian supaya mudah dibandingkan",
+          "en": "Working out sample splits so they're easy to compare"
         },
         "mean": {
           "id": "Kamu senang berhitung dengan teliti supaya pembagian uang atau harta jelas dan bisa dicek siapa saja.",
@@ -2836,8 +2836,8 @@
     "rumpun": "H",
     "bidang": "H3",
     "q": {
-      "id": "Temanmu yang biasanya ceria sekarang lebih sering diam. Kamu ingin peduli tanpa memaksanya bercerita. Apa yang paling ingin kamu lakukan?",
-      "en": "A cheerful friend has become quieter. You want to care without forcing them to talk. What would you most like to do?"
+      "id": "Temanmu yang biasanya ramai sekarang banyak diam. Kamu tidak mau memaksa. Apa yang kamu lakukan minggu ini?",
+      "en": "Your usually lively friend has gone quiet. You don't want to push. What do you do this week?"
     },
     "img": {
       "scene": "Seorang remaja duduk sendirian di bangku pojok kelas saat istirahat, sementara dua teman, salah satunya siswi berjilbab, memperhatikannya dari pintu.",
@@ -2847,12 +2847,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Belajar mendengarkan dengan baik",
-          "en": "Learning to listen well"
+          "id": "Belajar jadi pendengar yang tidak buru-buru",
+          "en": "Learn to listen without rushing"
         },
         "full": {
-          "id": "Mempelajari cara mendengarkan yang membuat orang merasa nyaman bercerita",
-          "en": "Learning ways of listening that help people feel at ease"
+          "id": "Mencari tahu bedanya mendengar, menasihati, dan menghakimi",
+          "en": "Finding out how listening differs from advising or judging"
         },
         "mean": {
           "id": "Kamu tertarik pada perasaan dan cara orang berkomunikasi.",
@@ -2880,12 +2880,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Memperhatikan perubahan suasana hati",
-          "en": "Noticing changes in mood"
+          "id": "Mencari tahu kenapa suasana hati berubah",
+          "en": "Find out why moods change"
         },
         "full": {
-          "id": "Memperhatikan perubahan suasana hati teman seperlunya, tanpa mengawasinya",
-          "en": "Noticing a friend's changing mood without watching over them"
+          "id": "Membaca hubungan antara tidur, pikiran, dan perasaan",
+          "en": "Reading how sleep, thoughts and feelings connect"
         },
         "mean": {
           "id": "Kamu peka terhadap perasaan orang di sekitarmu.",
@@ -2913,12 +2913,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Apakah banyak remaja mengalaminya?",
-          "en": "Do many teenagers feel this?"
+          "id": "Bertanya apakah remaja lain juga begini",
+          "en": "Ask if other teens feel it too"
         },
         "full": {
-          "id": "Membaca informasi tentang hal yang sering membuat remaja lebih pendiam",
-          "en": "Reading about what often makes teenagers quieter"
+          "id": "Mencari hasil survei tentang rasa sepi di sekolah",
+          "en": "Looking up surveys on loneliness at school"
         },
         "mean": {
           "id": "Kamu senang melihat pola pada banyak orang dan bertanya apa yang di lingkungan membuat hal itu terjadi.",
@@ -2947,12 +2947,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Memahami hubungan pertemanan",
-          "en": "Understanding friendships"
+          "id": "Memikirkan posisi dia di antara teman-teman",
+          "en": "Think about their place in the group"
         },
         "full": {
-          "id": "Mencari tahu bagaimana hubungan pertemanan di kelas bisa berubah dari waktu ke waktu",
-          "en": "Finding out how class friendships change over time"
+          "id": "Mengingat apakah ada yang berubah di kelompok kalian",
+          "en": "Recalling whether something shifted among your friends"
         },
         "mean": {
           "id": "Kamu tertarik pada cara pertemanan terbentuk dan berubah.",
@@ -2980,12 +2980,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Mengajak bercerita kalau ia nyaman",
-          "en": "Inviting them to talk if they wish"
+          "id": "Mengajaknya makan di rumahmu",
+          "en": "Invite them to eat at yours"
         },
         "full": {
-          "id": "Mengajaknya bercerita kalau ia nyaman dan memahami cara tiap keluarga mengungkapkan perasaan",
-          "en": "Inviting them to talk if comfortable, and learning how families differ in showing feelings"
+          "id": "Bertukar cerita soal kebiasaan keluarga kalau ia nyaman",
+          "en": "Swapping stories of family habits if they feel at ease"
         },
         "mean": {
           "id": "Kamu menghargai perbedaan cara orang bercerita.",
@@ -2999,7 +2999,7 @@
           "id": "Ia boleh memilih untuk tidak bercerita.",
           "en": "They may choose not to talk."
         },
-        "icon": "message-circle",
+        "icon": "utensils",
         "w": {
           "curiosity": 3,
           "social": 2
@@ -3013,12 +3013,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Mengenalkan orang yang bisa membantu",
-          "en": "Connect them to the right help"
+          "id": "Mencari orang dewasa yang bisa dipercaya",
+          "en": "Find an adult you both trust"
         },
         "full": {
-          "id": "Memberi tahu teman bahwa Guru BK atau wali kelas siap mendengarkan",
-          "en": "Letting them know the school counsellor or teacher is ready to listen"
+          "id": "Menyimpan kontak guru BK atau layanan bantuan untuk ditawarkan",
+          "en": "Keeping the counsellor's or a helpline's contact to offer"
         },
         "mean": {
           "id": "Kamu senang memastikan orang yang sedang kesulitan mendapat bantuan nyata yang sesuai kebutuhannya.",
@@ -3046,15 +3046,15 @@
       {
         "k": "G",
         "t": {
-          "id": "Mempelajari cara mencegah perundungan",
-          "en": "Learning to prevent bullying"
+          "id": "Memastikan tidak ada yang mengganggunya",
+          "en": "Make sure nobody's bothering them"
         },
         "full": {
-          "id": "Mempelajari ciri perundungan dan cara melaporkannya kepada guru",
-          "en": "Learning the signs of bullying and how to report it to a teacher"
+          "id": "Mempelajari cara sekolah mencegah dan menangani perundungan",
+          "en": "Learning how schools prevent and handle bullying"
         },
         "mean": {
-          "id": "Kamu tertarik pada perbuatan yang menyakiti orang lain: mengapa terjadi, siapa korbannya, dan bagaimana mencegahnya.",
+          "id": "Kamu tertarik pada perbuatan yang menyakiti orang lain: kenapa terjadi, siapa korbannya, dan bagaimana mencegahnya.",
           "en": "You are interested in acts that hurt others: why they happen, who gets hurt and how to prevent them."
         },
         "ex": {
@@ -3080,12 +3080,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Menemani tanpa memaksa",
-          "en": "Stay with them until they know what to do"
+          "id": "Duduk di sebelahnya seperti biasa",
+          "en": "Sit beside them as usual"
         },
         "full": {
-          "id": "Menemaninya mengobrol atau berjalan ke kantin tanpa memaksanya bercerita",
-          "en": "Chatting or walking to the canteen without pushing them to share"
+          "id": "Mengerjakan tugas bareng tanpa menuntut ia bercerita",
+          "en": "Doing homework together without asking for the story"
         },
         "mean": {
           "id": "Kamu senang mendampingi seseorang dengan sabar.",
@@ -3118,8 +3118,8 @@
     "rumpun": "H",
     "bidang": "H3",
     "q": {
-      "id": "Kampungmu bersiap mengadakan kerja bakti dan lomba 17 Agustus, tetapi beberapa warga jarang ikut. Apa yang paling ingin kamu lakukan?",
-      "en": "Your neighbourhood is getting ready for a clean-up day and Independence Day games, but some residents rarely take part. What would you like to do before the day comes?"
+      "id": "Persiapan 17-an di kampungmu sepi, padahal dulu heboh. Kamu keliling cari jawabannya. Rumah mana yang kamu ketuk duluan?",
+      "en": "Independence Day prep in your area is quiet, though it used to be big. You go looking for answers. Whose door do you knock on first?"
     },
     "img": {
       "scene": "Jalan kampung dihiasi bendera merah putih; remaja, termasuk siswi berjilbab, membawa sapu dan karung lomba sambil mengobrol dengan warga di teras rumah.",
@@ -3129,26 +3129,26 @@
       {
         "k": "A",
         "t": {
-          "id": "Mengenal keseharian warga",
-          "en": "Understand residents’ ways of life"
+          "id": "Rumah yang jadwalnya kebalikan dari kita",
+          "en": "A home on the opposite schedule"
         },
         "full": {
-          "id": "Mengobrol dengan warga di ujung kampung untuk memahami kesehariannya",
-          "en": "Chatting with residents at the far end of the neighbourhood to understand their daily life"
+          "id": "Ikut melihat keseharian keluarga yang bekerja malam",
+          "en": "Seeing the daily life of a family who works nights"
         },
         "mean": {
           "id": "Kamu senang memahami sebuah komunitas dari dalam dengan ikut hadir, mendengar, dan mengamati kebiasaannya.",
           "en": "You enjoy understanding a community from the inside by being there, listening and observing its ways."
         },
         "ex": {
-          "id": "Kamu ikut membantu warga menjemur hasil kebun dan baru tahu jadwal kerja mereka bentrok dengan kerja bakti.",
-          "en": "You help residents dry their harvest and learn their work hours clash with the clean-up."
+          "id": "Kamu baru tahu ada tetangga yang tidur siang karena bekerja semalaman, jadi kerja bakti pagi selalu terlewat.",
+          "en": "You learn that a neighbour sleeps by day after working all night, so they always miss the morning clean-up."
         },
         "calm": {
           "id": "Hadir dan mendengar dengan tulus adalah cara belajar yang dalam.",
           "en": "Being present and listening sincerely is a deep way to learn."
         },
-        "icon": "tent-tree",
+        "icon": "moon",
         "w": {
           "social": 2,
           "curiosity": 2,
@@ -3163,19 +3163,19 @@
       {
         "k": "B",
         "t": {
-          "id": "Mencari asal-usul tradisi",
-          "en": "Record where local traditions come from"
+          "id": "Rumah pembuat gapura pertama",
+          "en": "The home of the first arch-maker"
         },
         "full": {
-          "id": "Mencatat asal-usul lomba dan kebiasaan yang ada di kampung setiap tahun",
-          "en": "Recording the origins of the games and customs your neighbourhood holds every year"
+          "id": "Menelusuri dari mana kebiasaan menghias gang ini berasal",
+          "en": "Tracing where the lane-decorating habit began"
         },
         "mean": {
           "id": "Kamu tertarik pada tradisi dan makna di baliknya, serta bagaimana sebuah kebiasaan bertahan dari generasi ke generasi.",
           "en": "You are drawn to traditions and their meaning, and how a custom lasts across generations."
         },
         "ex": {
-          "id": "Kamu bertanya ke tetua kampung mengapa lomba panjat pinang selalu jadi acara penutup.",
+          "id": "Kamu bertanya ke tetua kampung kenapa lomba panjat pinang selalu jadi acara penutup.",
           "en": "You ask the neighbourhood elders why the greased-pole climb is always the closing event."
         },
         "calm": {
@@ -3196,12 +3196,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Apa yang membuat warga sulit ikut?",
-          "en": "What makes it hard to join?"
+          "id": "Rumah kontrakan di ujung gang",
+          "en": "The rented house at the lane's end"
         },
         "full": {
-          "id": "Mencari tahu hal yang membuat warga kesulitan ikut kegiatan, misalnya jam kerja",
-          "en": "Finding out what makes joining hard, such as working hours"
+          "id": "Bertanya apakah pendatang merasa ikut diajak",
+          "en": "Asking whether newcomers feel invited"
         },
         "mean": {
           "id": "Kamu senang memahami pola dalam masyarakat: siapa ikut, siapa tidak, dan apa yang membuat perbedaan itu.",
@@ -3212,10 +3212,10 @@
           "en": "You find that newly arrived residents rarely join because no one has invited them in person."
         },
         "calm": {
-          "id": "Pertanyaan \"mengapa\" tentang masyarakat bisa membawa perubahan yang tepat.",
+          "id": "Pertanyaan \"kenapa\" tentang masyarakat bisa membawa perubahan yang tepat.",
           "en": "Asking \"why\" about a community can lead to the right change."
         },
-        "icon": "chart-column",
+        "icon": "house",
         "w": {
           "analytical": 3,
           "social": 2
@@ -3229,12 +3229,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Membantu lansia ikut kegiatan",
-          "en": "Make sure older people are included"
+          "id": "Rumah nenek yang susah berjalan",
+          "en": "The home of a gran who can't walk far"
         },
         "full": {
-          "id": "Menyiapkan kegiatan yang bisa diikuti lansia dan warga penyandang disabilitas",
-          "en": "Preparing activities that older residents and people with disabilities can join"
+          "id": "Mencari cara supaya ia tetap bisa ikut meramaikan",
+          "en": "Finding a way for her to join in"
         },
         "mean": {
           "id": "Kamu peduli pada warga yang paling mudah terlupakan dan senang membuat mereka bisa ikut serta.",
@@ -3262,12 +3262,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Membantu pembagian bantuan",
-          "en": "Helping hand out support"
+          "id": "Rumah yang kena musibah bulan lalu",
+          "en": "A home hit by trouble last month"
         },
         "full": {
-          "id": "Membantu pengurus RT menyiapkan paket bantuan dan mengatur pembagiannya",
-          "en": "Helping neighbourhood leaders pack and hand out support"
+          "id": "Mengecek apakah bantuannya sampai dan masih kurang apa",
+          "en": "Checking whether help arrived and what's still needed"
         },
         "mean": {
           "id": "Kamu senang mengubah kepedulian menjadi bantuan yang teratur dan benar-benar sampai ke yang membutuhkan.",
@@ -3297,12 +3297,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Apa yang membuat orang bersemangat?",
-          "en": "What makes people keen?"
+          "id": "Rumah anak yang selalu paling semangat",
+          "en": "The home of the keenest kid"
         },
         "full": {
-          "id": "Mencari tahu mengapa orang bersemangat mengikuti kegiatan bersama",
-          "en": "Finding out why people are keen to join group activities"
+          "id": "Mencari tahu apa yang membuat orang mau bergerak bareng",
+          "en": "Finding out what makes people want to join in"
         },
         "mean": {
           "id": "Kamu penasaran pada dorongan di dalam diri seseorang: apa yang membuatnya mau bergerak atau memilih diam.",
@@ -3330,12 +3330,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Membuat kampung lebih aman",
-          "en": "Making the village safer"
+          "id": "Rumah di dekat gang yang gelap",
+          "en": "The home by the dark lane"
         },
         "full": {
-          "id": "Mencari tahu mengapa tempat gelap terasa kurang aman dan mengusulkan lampu",
-          "en": "Finding out why dark spots feel unsafe and suggesting lights"
+          "id": "Bertanya di mana warga merasa kurang aman saat malam",
+          "en": "Asking where people feel unsafe at night"
         },
         "mean": {
           "id": "Kamu tertarik pada penyebab perbuatan yang merugikan warga dan cara mencegahnya bersama-sama.",
@@ -3363,12 +3363,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Mengusulkan jadwal yang adil",
-          "en": "Propose a fair neighbourhood rule"
+          "id": "Rumah ketua RT",
+          "en": "The neighbourhood head's home"
         },
         "full": {
-          "id": "Mengusulkan jadwal kerja bakti yang adil kepada ketua RT",
-          "en": "Proposing a fair clean-up schedule to the neighbourhood head"
+          "id": "Mengusulkan jadwal yang pas buat pekerja, pelajar, dan pedagang",
+          "en": "Proposing a schedule for workers, students and traders"
         },
         "mean": {
           "id": "Kamu senang memikirkan aturan dan keputusan bersama yang membuat urusan warga berjalan adil.",
@@ -3401,8 +3401,8 @@
     "rumpun": "H",
     "bidang": "H4",
     "q": {
-      "id": "Sekolahmu mengadakan pentas seni dan mengundang warga sekitar. Tugas mana yang paling ingin kamu ambil?",
-      "en": "Your school is holding a big arts show and inviting the local community. Which job would you take on?"
+      "id": "Pentas seni sekolah tinggal seminggu dan warga sekitar belum ada yang tahu. Meja panitia penuh. Kamu ambil kertas yang mana?",
+      "en": "The school show is a week off and no neighbour knows. The team's desk is full of papers. Which do you pick up?"
     },
     "img": {
       "scene": "Halaman sekolah yang sedang disiapkan untuk pentas seni; siswa SMA, termasuk siswi berjilbab, menempel poster, memegang map, dan menyusun kursi.",
@@ -3412,12 +3412,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Merancang ajakan untuk warga",
-          "en": "Design an invitation that lands"
+          "id": "Coretan “kalimat apa yang bikin orang datang?”",
+          "en": "A note: “What words make people come?”"
         },
         "full": {
-          "id": "Mencari kata dan cara menyampaikan ajakan supaya warga tertarik datang",
-          "en": "Finding the words and way of inviting that make residents want to come"
+          "id": "Mencoba beberapa pesan ke warga dan melihat mana yang mengena",
+          "en": "Testing several messages on residents to see which lands"
         },
         "mean": {
           "id": "Kamu senang memikirkan bagaimana sebuah pesan dibentuk, sampai ke orang, dan diterima oleh mereka.",
@@ -3445,12 +3445,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Meliput persiapan pentas",
-          "en": "Report behind the scenes"
+          "id": "Daftar orang yang belum diwawancarai",
+          "en": "A list of people not yet interviewed"
         },
         "full": {
-          "id": "Mewawancarai pemain dan menulis berita tentang persiapan pentas",
-          "en": "Interviewing the players and writing news about the show's preparations"
+          "id": "Meliput latihan dan mencari cerita yang jarang terlihat penonton",
+          "en": "Covering rehearsals and finding stories the audience won't see"
         },
         "mean": {
           "id": "Kamu senang mencari cerita nyata, bertanya ke banyak orang, dan menuliskannya dengan tepat waktu.",
@@ -3478,12 +3478,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Menjalin hubungan dengan warga",
-          "en": "Keep good relations with residents"
+          "id": "Nomor ketua RT dan pemilik warung",
+          "en": "Numbers for local leaders and stalls"
         },
         "full": {
-          "id": "Memberi tahu warga tentang acara dan menjawab keluhan soal parkir",
-          "en": "Telling residents about the event and answering complaints about parking"
+          "id": "Mendatangi mereka supaya pentas ini terasa milik bersama",
+          "en": "Visiting them so the show feels like everyone's"
         },
         "mean": {
           "id": "Kamu senang menjaga nama baik kelompokmu dan hubungan yang hangat dengan orang-orang di luar.",
@@ -3512,12 +3512,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Menyamakan informasi panitia",
-          "en": "Keep the team’s info consistent"
+          "id": "Tiga jadwal yang isinya berbeda",
+          "en": "Three schedules that don't match"
         },
         "full": {
-          "id": "Mengatur supaya semua panitia menerima informasi yang sama",
-          "en": "Making sure every committee member gets the same information"
+          "id": "Menyatukannya supaya semua panitia memegang kabar yang sama",
+          "en": "Merging them so the whole team has the same facts"
         },
         "mean": {
           "id": "Kamu senang mengatur alur informasi di dalam sebuah kelompok besar supaya semua bergerak searah.",
@@ -3546,12 +3546,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Mencari bahan bacaan untuk panitia",
-          "en": "Find reference material for the team"
+          "id": "Pertanyaan soal asal cerita drama",
+          "en": "A question on the play's origins"
         },
         "full": {
-          "id": "Mengumpulkan contoh pentas dari buku dan internet, lalu menyusunnya",
-          "en": "Collecting show examples from books and the internet, then organising them"
+          "id": "Mencarikan buku dan sumber yang dibutuhkan tim naskah",
+          "en": "Finding the books and sources the script team needs"
         },
         "mean": {
           "id": "Kamu senang mencari informasi yang tepat dan menyusunnya supaya orang lain mudah memakainya.",
@@ -3580,12 +3580,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Menyimpan berkas acara",
-          "en": "Keep the event records safe"
+          "id": "Tumpukan surat izin tanpa urutan",
+          "en": "Permits in no order"
         },
         "full": {
-          "id": "Menyimpan surat dan foto acara dengan rapi supaya masih bisa dicari bertahun-tahun lagi",
-          "en": "Storing letters and event photos neatly so they can be found years later"
+          "id": "Memindai dan menamainya supaya ketemu saat dibutuhkan",
+          "en": "Scanning and naming them so they're found when needed"
         },
         "mean": {
           "id": "Kamu senang menjaga catatan penting supaya utuh, asli, dan bisa dipercaya di masa depan.",
@@ -3613,12 +3613,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Memindahkan formulir ke komputer",
-          "en": "Turn paper forms into digital files"
+          "id": "Formulir penonton yang ditulis tangan",
+          "en": "Handwritten audience forms"
         },
         "full": {
-          "id": "Memindai formulir pendaftaran supaya mudah dicari di komputer",
-          "en": "Scanning registration forms so they are easy to find on a computer"
+          "id": "Memindahkannya ke tabel yang bisa dicari dan dihitung",
+          "en": "Moving them into a table you can search and count"
         },
         "mean": {
           "id": "Kamu senang mengubah tumpukan kertas menjadi data digital yang tertata dan cepat dicari.",
@@ -3647,12 +3647,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Merekam dan menyunting video",
-          "en": "Film and edit the show"
+          "id": "Sketsa video undangan 30 detik",
+          "en": "A sketch for a 30-second invite video"
         },
         "full": {
-          "id": "Merekam pentas dan menyuntingnya supaya enak ditonton",
-          "en": "Filming the show and editing it so it is pleasant to watch"
+          "id": "Merekam cuplikan latihan dan menyuntingnya supaya bikin penasaran",
+          "en": "Filming rehearsal clips and cutting them to tease"
         },
         "mean": {
           "id": "Kamu senang membuat karya gambar bergerak, dari mengambil gambar sampai menyunting hasil akhirnya.",
@@ -3685,8 +3685,8 @@
     "rumpun": "H",
     "bidang": "H4",
     "q": {
-      "id": "Angkatanmu membuat kenangan sebelum lulus: buku tahunan, media sosial angkatan, dan acara perpisahan. Bagian mana yang paling ingin kamu kerjakan?",
-      "en": "Your year group is making a farewell project before graduating: a yearbook, a social media account for the year and a farewell event. Which would you like to work on?"
+      "id": "Sebulan lagi lulus. Angkatanmu mau meninggalkan kenangan yang tidak cuma numpuk di galeri HP. Kamu mengurus apa?",
+      "en": "Graduation is a month away. Your year wants memories that don't just pile up in phone galleries. What do you handle?"
     },
     "img": {
       "scene": "Ruang kelas penuh foto tercetak, laptop, dan draf buku tahunan; siswa SMA, termasuk siswi berjilbab, berbagi tugas sambil tertawa.",
@@ -3696,12 +3696,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Membawakan acara perpisahan",
-          "en": "Host the farewell event"
+          "id": "Mikrofon di malam perpisahan",
+          "en": "The microphone on farewell night"
         },
         "full": {
-          "id": "Menjadi pembawa acara dan menyapa tamu dengan ramah",
-          "en": "Hosting the event and greeting guests warmly"
+          "id": "Membawakan acara dan menjaga suasana saat ada yang meleset",
+          "en": "Hosting and keeping the mood when things slip"
         },
         "mean": {
           "id": "Kamu senang tampil mewakili kelompok di depan orang banyak dengan bahasa yang rapi dan suasana yang terjaga.",
@@ -3730,12 +3730,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Menjawab pertanyaan tentang acara",
-          "en": "Protect the year group’s name"
+          "id": "Kotak tanya buat orang tua dan guru",
+          "en": "A question box for parents and teachers"
         },
         "full": {
-          "id": "Menjawab komentar dan kritik tentang acara dengan tenang dan terbuka",
-          "en": "Answering comments and criticism about the event calmly and openly"
+          "id": "Menjawab pertanyaan soal acara dengan jelas dan ramah",
+          "en": "Answering queries about the event clearly and kindly"
         },
         "mean": {
           "id": "Kamu senang menjaga bagaimana kelompokmu dilihat orang lain dan merawat kepercayaan mereka.",
@@ -3765,15 +3765,15 @@
       {
         "k": "C",
         "t": {
-          "id": "Mengapa unggahan ini banyak disukai?",
-          "en": "Why is this post popular?"
+          "id": "Unggahan yang bikin alumni ikut nimbrung",
+          "en": "A post that gets alumni chatting"
         },
         "full": {
-          "id": "Membandingkan unggahan angkatan untuk mencari tahu mengapa ada yang banyak dibagikan",
-          "en": "Comparing your year group's posts to find out why some get shared a lot"
+          "id": "Mencari tahu kenapa satu foto ramai dan foto lain dilewati",
+          "en": "Finding out why one photo takes off and another is skipped"
         },
         "mean": {
-          "id": "Kamu penasaran pada cara pesan dan media memengaruhi orang, dan mengapa sebagian pesan lebih kena dari yang lain.",
+          "id": "Kamu penasaran pada cara pesan dan media memengaruhi orang, dan kenapa sebagian pesan lebih kena dari yang lain.",
           "en": "You are curious how messages and media affect people, and why some messages hit harder than others."
         },
         "ex": {
@@ -3798,12 +3798,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Menulis kisah guru dan teman",
-          "en": "Write true stories of teachers and friends"
+          "id": "Kisah satpam yang hafal nama semua siswa",
+          "en": "The guard who knows every name"
         },
         "full": {
-          "id": "Mewawancarai guru dan teman, lalu menulis kisahnya untuk buku tahunan",
-          "en": "Interviewing teachers and friends, then writing their stories for the yearbook"
+          "id": "Mewawancarai dan menulis orang-orang yang jarang disorot",
+          "en": "Interviewing and writing up people rarely noticed"
         },
         "mean": {
           "id": "Kamu senang menggali kisah nyata lewat pertanyaan yang baik dan menuliskannya dengan jujur.",
@@ -3831,12 +3831,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Menyusun rencana pengumuman",
-          "en": "Plan how news gets shared"
+          "id": "Urutan kabar dari sekarang sampai hari H",
+          "en": "The order of news until the day"
         },
         "full": {
-          "id": "Mengatur kapan dan lewat apa setiap kabar disampaikan",
-          "en": "Arranging when and through what each piece of news is sent"
+          "id": "Menentukan apa diumumkan kapan dan lewat siapa",
+          "en": "Deciding what's announced when, and by whom"
         },
         "mean": {
           "id": "Kamu senang merencanakan alur pesan dalam kelompok besar supaya tepat waktu dan tidak membingungkan.",
@@ -3865,12 +3865,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Menyusun daftar isi dan daftar nama",
-          "en": "Make the contents and name index"
+          "id": "Daftar nama yang tidak boleh salah",
+          "en": "The name list that can't be wrong"
         },
         "full": {
-          "id": "Menyusun daftar isi dan daftar nama supaya halaman seseorang cepat ditemukan",
-          "en": "Building the contents page and name list so a person's page is quick to find"
+          "id": "Menyusun indeks supaya setiap orang gampang ditemukan di buku",
+          "en": "Building an index so everyone's easy to find in the book"
         },
         "mean": {
           "id": "Kamu senang menata informasi supaya mudah ditemukan, dengan urutan dan penanda yang jelas.",
@@ -3898,12 +3898,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Menyimpan foto dan dokumen angkatan",
-          "en": "Preserve the year’s documents"
+          "id": "Ribuan foto dari 30 HP",
+          "en": "Thousands of photos from 30 phones"
         },
         "full": {
-          "id": "Memilih foto dan dokumen, lalu menyimpannya supaya tahan puluhan tahun",
-          "en": "Choosing photos and documents, then storing them so they last for decades"
+          "id": "Menamai dan menyimpannya supaya masih bisa dibuka sepuluh tahun lagi",
+          "en": "Naming and storing them to open in ten years"
         },
         "mean": {
           "id": "Kamu senang memilah mana catatan yang penting dan memastikan catatan itu tetap utuh untuk masa depan.",
@@ -3933,12 +3933,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Merancang sampul buku tahunan",
-          "en": "Design the yearbook cover"
+          "id": "Sampul buku yang bikin orang ingin memegang",
+          "en": "A cover people want to hold"
         },
         "full": {
-          "id": "Merancang sampul dan tata letak halaman supaya enak dilihat",
-          "en": "Designing the yearbook cover and page layout so it looks good"
+          "id": "Memilih gambar, huruf, dan kertas yang terasa seperti angkatanmu",
+          "en": "Choosing image, type and paper that feel like your year"
         },
         "mean": {
           "id": "Kamu senang menata gambar, warna, dan huruf supaya sebuah pesan tampil menarik.",
@@ -3971,8 +3971,8 @@
     "rumpun": "H",
     "bidang": "H5",
     "q": {
-      "id": "Saat liburan, kamu mengunjungi kota tua dengan museum, rumah ibadah kuno, dan toko buku bekas. Apa yang paling ingin kamu lakukan?",
-      "en": "On holiday you visit an old town with a museum, old houses of worship and a second-hand bookshop. What would you most like to do there?"
+      "id": "Sehari di kota tua. Teman-teman mau makan, tapi kamu minta “lima menit lagi”. Kamu lagi terpaku di mana?",
+      "en": "A day in the old town. Friends want lunch but you beg “five more minutes”. Where are you stuck?"
     },
     "img": {
       "scene": "Jalan kota tua di Indonesia dengan museum, toko buku bekas, dan beberapa rumah ibadah berbeda; remaja, termasuk siswi berjilbab, berjalan sambil melihat-lihat.",
@@ -3982,12 +3982,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Membaca cerita berbahasa asing",
-          "en": "Read a story in another language"
+          "id": "Rak novel berbahasa asing yang murah",
+          "en": "A cheap shelf of foreign novels"
         },
         "full": {
-          "id": "Membaca buku cerita berbahasa asing dan mencari arti serta budayanya",
-          "en": "Reading a foreign-language storybook and looking up its meaning and culture"
+          "id": "Menerjemahkan halaman pertama dan menebak kelanjutannya",
+          "en": "Translating page one and guessing what's next"
         },
         "mean": {
           "id": "Kamu tertarik pada bahasa dan karya dari bangsa lain, dan senang memahami budaya lewat cerita mereka.",
@@ -4015,12 +4015,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Membaca novel lama Indonesia",
-          "en": "Read an old Indonesian novel"
+          "id": "Buku cerita Indonesia yang kertasnya cokelat",
+          "en": "An Indonesian novel gone brown"
         },
         "full": {
-          "id": "Membaca novel lama dan memikirkan mengapa ceritanya masih terasa dekat",
-          "en": "Reading an old novel and thinking about why its story still feels close"
+          "id": "Membaca dialognya dan membayangkan cara orang dulu merayu",
+          "en": "Reading the dialogue and picturing how people once flirted"
         },
         "mean": {
           "id": "Kamu menikmati karya tulis berbahasa Indonesia dan senang menggali makna serta cara pengarang bercerita.",
@@ -4049,12 +4049,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Membaca aksara daerah",
-          "en": "Read regional script"
+          "id": "Papan toko dengan aksara daerah",
+          "en": "A shop sign in a local script"
         },
         "full": {
-          "id": "Mencoba membaca aksara daerah di papan jalan dan naskah lama",
-          "en": "Trying to read the regional script on street signs and old manuscripts"
+          "id": "Mencocokkan hurufnya satu per satu sampai terbaca",
+          "en": "Matching letter by letter until you can read it"
         },
         "mean": {
           "id": "Kamu tertarik pada bahasa, tulisan, dan cerita daerah, serta senang menjaga agar semua itu tetap hidup.",
@@ -4082,12 +4082,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Mengapa hukuman dulu dianggap adil?",
-          "en": "Why did old punishments seem fair?"
+          "id": "Bekas penjara dan aturan hukumannya",
+          "en": "An old jail and its list of penalties"
         },
         "full": {
-          "id": "Memikirkan mengapa hukuman zaman dulu dianggap adil dan apakah sekarang masih begitu",
-          "en": "Thinking about why old punishments seemed fair and whether they still do"
+          "id": "Memikirkan kenapa hal yang dulu dianggap adil sekarang terasa kejam",
+          "en": "Wondering why what once seemed fair now feels cruel"
         },
         "mean": {
           "id": "Kamu senang memikirkan pertanyaan dasar tentang hidup, pengetahuan, dan nilai, lalu mengujinya dengan nalar.",
@@ -4101,7 +4101,7 @@
           "id": "Pertanyaan besar tidak harus segera dijawab; menikmatinya sudah berarti.",
           "en": "Big questions need not be answered at once; enjoying them already means something."
         },
-        "icon": "lightbulb",
+        "icon": "scale",
         "w": {
           "reflective": 3,
           "analytical": 2
@@ -4115,12 +4115,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Menyusun urutan peristiwa kota",
-          "en": "Piece together the town’s timeline"
+          "id": "Foto jalan yang sama dari empat zaman",
+          "en": "One street in photos from four eras"
         },
         "full": {
-          "id": "Menyusun urutan peristiwa kota dari catatan di museum",
-          "en": "Putting the town's events in order from the museum's notes"
+          "id": "Menyusun apa yang terjadi di antara satu foto dan foto berikutnya",
+          "en": "Working out what happened between each picture"
         },
         "mean": {
           "id": "Kamu senang merangkai masa lalu dari catatan dan cerita tertulis sampai menjadi kisah yang utuh.",
@@ -4149,12 +4149,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Mengamati pecahan benda kuno",
-          "en": "Examine ancient fragments"
+          "id": "Pecahan keramik di kotak kaca",
+          "en": "Pottery pieces in a glass case"
         },
         "full": {
-          "id": "Mengamati pecahan tembikar, lalu memperkirakan umur dan kegunaannya",
-          "en": "Examining pottery shards, then estimating their age and use"
+          "id": "Mencari tanda yang memberi tahu umur dan asalnya",
+          "en": "Looking for marks that reveal age and origin"
         },
         "mean": {
           "id": "Kamu tertarik memahami kehidupan masa lampau lewat benda dan sisa-sisa yang bisa diamati langsung.",
@@ -4182,19 +4182,19 @@
       {
         "k": "G",
         "t": {
-          "id": "Mencari kisah masjid tua",
-          "en": "Trace the old mosque’s story"
+          "id": "Beduk tua di halaman masjid",
+          "en": "An old drum in the mosque yard"
         },
         "full": {
-          "id": "Mencari tahu siapa yang membangun masjid tua dan bagaimana Islam datang ke kota itu",
-          "en": "Finding out who built the old mosque and how Islam came to the town"
+          "id": "Bertanya siapa yang membawanya dan kapan masjid itu berdiri",
+          "en": "Asking who brought it and when the mosque was built"
         },
         "mean": {
           "id": "Kamu tertarik pada sejarah dan budaya Islam di Nusantara, dari bangunan dan seni sampai kisah orang-orangnya.",
           "en": "You are interested in the history and culture of Islam in the archipelago, from buildings and art to its people."
         },
         "ex": {
-          "id": "Kamu memperhatikan atap bertingkat masjid itu mirip bangunan adat setempat dan bertanya mengapa.",
+          "id": "Kamu memperhatikan atap bertingkat masjid itu mirip bangunan adat setempat dan bertanya kenapa.",
           "en": "You notice the mosque’s tiered roof looks like local traditional buildings and ask why."
         },
         "calm": {
@@ -4215,12 +4215,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Mengunjungi beberapa rumah ibadah",
-          "en": "Compare several houses of worship"
+          "id": "Dua rumah ibadah yang bertetangga",
+          "en": "Two houses of worship side by side"
         },
         "full": {
-          "id": "Mengunjungi beberapa rumah ibadah dan membandingkan tradisinya",
-          "en": "Visiting several houses of worship and comparing their traditions"
+          "id": "Memperhatikan apa yang mirip dari cara orang berdoa",
+          "en": "Noticing what's alike in how people pray"
         },
         "mean": {
           "id": "Kamu tertarik pada agama-agama, makna di balik ajarannya, dan bagaimana umat yang berbeda bisa hidup berdampingan.",
@@ -4234,7 +4234,7 @@
           "id": "Rasa ingin tahu yang disertai hormat adalah bekal yang sangat baik.",
           "en": "Curiosity joined with respect is a very good foundation."
         },
-        "icon": "landmark",
+        "icon": "heart-handshake",
         "w": {
           "reflective": 3,
           "social": 2
@@ -4253,8 +4253,8 @@
     "rumpun": "H",
     "bidang": "H5",
     "q": {
-      "id": "Kelasmu membuat pameran kecil bertema \"Dari Mana Kita Berasal\". Bagian mana yang paling ingin kamu siapkan?",
-      "en": "Your class is putting on a small exhibition called \"Where We Come From\". What would you like to prepare for it?"
+      "id": "Pameran “Dari Mana Kita Berasal”. Tiap siswa membawa satu hal yang bikin pengunjung bilang, “Aku baru tahu!” Kamu bawa apa?",
+      "en": "The exhibition is “Where We Come From”. Each student brings one thing that makes visitors say, “I never knew!” Yours?"
     },
     "img": {
       "scene": "Ruang kelas yang disulap jadi pameran kecil dengan meja berisi benda lama, kertas cerita, dan foto keluarga; siswa SMP, termasuk siswi berjilbab, menata pajangan.",
@@ -4264,12 +4264,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Mencari asal kata sehari-hari",
-          "en": "Trace where everyday words come from"
+          "id": "Peta perjalanan kata “sepatu” dan “jendela”",
+          "en": "A map of how everyday words travelled"
         },
         "full": {
-          "id": "Mencari kata dalam bahasa Indonesia yang berasal dari bahasa asing",
-          "en": "Looking for Indonesian words that came from other languages"
+          "id": "Menunjukkan dari bahasa mana kata sehari-hari kita datang",
+          "en": "Showing which languages gave us words like ‘sepatu’"
         },
         "mean": {
           "id": "Kamu tertarik pada bahasa itu sendiri: asal kata, perubahan arti, dan pertemuan antarbangsa lewat bahasa.",
@@ -4298,12 +4298,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Menulis cerita asal-usul keluarga",
-          "en": "Write your family’s origin story"
+          "id": "Cerita pendek tentang nama keluargamu",
+          "en": "A short story about your family's name"
         },
         "full": {
-          "id": "Menulis cerpen atau puisi tentang asal-usul keluargamu",
-          "en": "Writing a short story or poem about where your family comes from"
+          "id": "Menulis ulang kisah yang selama ini cuma diceritakan saat kumpul",
+          "en": "Rewriting a tale only told at gatherings"
         },
         "mean": {
           "id": "Kamu senang mengolah pengalaman menjadi tulisan berbahasa Indonesia yang indah dan bermakna.",
@@ -4331,12 +4331,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Mengumpulkan pantun dan dongeng",
-          "en": "Collect rhymes and folk tales"
+          "id": "Pantun yang cuma dipahami orang kampungmu",
+          "en": "A rhyme only your village gets"
         },
         "full": {
-          "id": "Mengumpulkan pantun dan cerita rakyat dalam bahasa daerah",
-          "en": "Collecting rhymes and folk tales in a regional language"
+          "id": "Merekam pengucapannya dan menjelaskan leluconnya",
+          "en": "Recording how it's said and explaining the joke"
         },
         "mean": {
           "id": "Kamu senang menjaga bahasa dan sastra daerah supaya tetap dikenal dan dinikmati generasi baru.",
@@ -4365,12 +4365,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Berdiskusi tentang jati diri",
-          "en": "Discussing who we are"
+          "id": "Cermin dengan tulisan “kamu ini siapa?”",
+          "en": "A mirror asking “who are you?”"
         },
         "full": {
-          "id": "Mengajak pengunjung berdiskusi: apakah orang tetap sama kalau kebiasaannya berubah?",
-          "en": "Asking visitors: is a person still the same if their habits change?"
+          "id": "Memancing obrolan apakah kita dibentuk asal, pilihan, atau teman",
+          "en": "Sparking talk on whether origins, choices or friends make us"
         },
         "mean": {
           "id": "Kamu senang memikirkan pertanyaan mendasar dan mengajak orang lain menimbangnya dengan nalar yang jernih.",
@@ -4384,7 +4384,7 @@
           "id": "Pendapatmu boleh berubah setelah mendengar orang lain.",
           "en": "Your view can change after hearing others."
         },
-        "icon": "lightbulb",
+        "icon": "circle-help",
         "w": {
           "reflective": 3,
           "communication": 2
@@ -4398,12 +4398,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Menyusun garis waktu keluarga",
-          "en": "Build a timeline from stories"
+          "id": "Tali panjang berisi tahun penting keluarga",
+          "en": "A long string of family dates"
         },
         "full": {
-          "id": "Mewawancarai orang tua, lalu menyusun peristiwa penting menurut tahunnya",
-          "en": "Interviewing older relatives, then arranging key events by year"
+          "id": "Menghubungkan pindah rumah dan kelahiran dengan kejadian di negara",
+          "en": "Linking moves and births with national events"
         },
         "mean": {
           "id": "Kamu senang mengumpulkan kesaksian tentang masa lalu dan merangkainya menjadi kisah yang runtut.",
@@ -4432,26 +4432,26 @@
       {
         "k": "F",
         "t": {
-          "id": "Meneliti benda lama",
-          "en": "Study the old objects on display"
+          "id": "Batu gilingan dari halaman belakang",
+          "en": "A grinding stone from the back yard"
         },
         "full": {
-          "id": "Mengamati alat dapur kuno dan memperkirakan cara orang dulu memakainya",
-          "en": "Examining old kitchen tools and working out how people used them"
+          "id": "Mencari jejak aus untuk menebak cara memakainya",
+          "en": "Reading wear marks to guess how it was used"
         },
         "mean": {
           "id": "Kamu senang memahami kehidupan orang dulu lewat benda yang mereka tinggalkan.",
           "en": "You enjoy understanding how people lived through the objects they left behind."
         },
         "ex": {
-          "id": "Kamu membandingkan ulekan batu tua dengan yang baru dan menebak mengapa bentuknya berubah.",
+          "id": "Kamu membandingkan ulekan batu tua dengan yang baru dan menebak kenapa bentuknya berubah.",
           "en": "You compare an old stone mortar with a new one and guess why its shape changed."
         },
         "calm": {
           "id": "Setiap benda tua menyimpan cerita yang menunggu ditemukan.",
           "en": "Every old object holds a story waiting to be found."
         },
-        "icon": "pickaxe",
+        "icon": "amphora",
         "w": {
           "analytical": 3,
           "curiosity": 2
@@ -4465,12 +4465,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Mencari jejak budaya Islam di daerahmu",
-          "en": "Find local traces of Islamic culture"
+          "id": "Motif ukiran yang dibawa para pedagang",
+          "en": "A carved motif brought by traders"
         },
         "full": {
-          "id": "Mencari tahu bagaimana budaya Islam bertemu adat setempat, misalnya pada bangunan",
-          "en": "Finding out how Islamic culture met local customs, for example in buildings"
+          "id": "Menelusuri pengaruh Islam pada masjid dan rumah di daerahmu",
+          "en": "Tracing Islam's influence on local mosques and homes"
         },
         "mean": {
           "id": "Kamu tertarik pada perjalanan sejarah dan budaya Islam di Nusantara, serta perpaduannya dengan budaya setempat.",
@@ -4498,12 +4498,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Mengumpulkan cerita perayaan agama",
-          "en": "Collect stories from many faiths"
+          "id": "Kalender berisi hari raya teman sekelas",
+          "en": "A calendar of classmates' holy days"
         },
         "full": {
-          "id": "Mengumpulkan cerita teman dari berbagai agama tentang perayaan mereka",
-          "en": "Collecting stories from friends of different faiths about their celebrations"
+          "id": "Mengumpulkan cerita di balik cara tiap agama merayakannya",
+          "en": "Gathering the stories behind each faith's celebrations"
         },
         "mean": {
           "id": "Kamu tertarik pada makna ajaran dan perayaan berbagai agama, dan senang membangun saling pengertian.",

@@ -5,8 +5,8 @@
     "rumpun": "P",
     "bidang": null,
     "q": {
-      "id": "Sekolahmu punya lahan kosong untuk proyek kelas selama satu semester. Tugas mana yang paling ingin kamu kerjakan?",
-      "en": "Your school has an empty plot for a class project this semester. Which task would you most like to do?"
+      "id": "Lahan kosong di belakang kantin jadi milik kelasmu satu semester. Hari pertama, kamu datang membawa apa?",
+      "en": "The empty land behind the canteen is your class's for a term. What do you bring on day one?"
     },
     "img": {
       "scene": "Siswa SMP berseragam putih-biru berdiri di lahan kosong di belakang kantin sekolah sambil membawa cangkul kecil, polybag, dan ember.",
@@ -16,12 +16,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Merawat cabai sampai berbuah",
-          "en": "Growing chillies until they fruit"
+          "id": "Biji cabai dari dapur rumah",
+          "en": "Chilli seeds from the kitchen"
         },
         "full": {
-          "id": "Memilih bibit cabai dan merawatnya setiap hari sampai berbuah lebat",
-          "en": "Choose chilli seedlings and tend them every day until they bear plenty of fruit"
+          "id": "Mau membuktikan apakah cabai sisa masak bisa tumbuh dan berbuah",
+          "en": "To see whether leftover chillies can grow and bear fruit"
         },
         "mean": {
           "id": "Kamu senang mengurus tanaman dari kecil dan melihatnya tumbuh sedikit demi sedikit.",
@@ -49,12 +49,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Menanam pohon peneduh",
-          "en": "Planting shade trees"
+          "id": "Bibit pohon yang baru besar nanti",
+          "en": "A sapling that grows up later"
         },
         "full": {
-          "id": "Menanam pohon peneduh di pinggir lahan dan mencatat burung yang mulai datang",
-          "en": "Plant shade trees along the edge and record the birds that start to visit"
+          "id": "Memilih tempatnya hati-hati karena pohon ini akan tinggal lama setelah kamu lulus",
+          "en": "Choosing its spot with care, since it will outlast your school days"
         },
         "mean": {
           "id": "Kamu tertarik pada pohon dan makhluk yang hidup bersamanya dalam waktu panjang.",
@@ -83,12 +83,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Memelihara lele di kolam kecil",
-          "en": "Raising catfish in a small pond"
+          "id": "Ember dan benih lele",
+          "en": "A bucket and young catfish"
         },
         "full": {
-          "id": "Memelihara lele di kolam terpal sampai siap dipanen",
-          "en": "Raising catfish in a tarpaulin pond until harvest"
+          "id": "Menyiapkan air dulu dan mencari tahu kenapa lele kuat di tempat sempit",
+          "en": "Preparing the water first and finding out why catfish cope in tight spaces"
         },
         "mean": {
           "id": "Kamu senang mengurus hewan air dan menjaga tempat hidupnya tetap nyaman.",
@@ -116,12 +116,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Memelihara ayam petelur",
-          "en": "Raising laying hens"
+          "id": "Papan bekas buat rumah ayam",
+          "en": "Old boards for a chicken coop"
         },
         "full": {
-          "id": "Memberi makan ayam petelur setiap hari dan mencatat jumlah telurnya",
-          "en": "Feeding laying hens daily and noting how many eggs they give"
+          "id": "Merancang tempat bertelur yang nyaman dan mudah dibersihkan",
+          "en": "Planning a nesting spot that's comfy and easy to clean"
         },
         "mean": {
           "id": "Kamu senang mengurus hewan secara rutin dan melihat hasilnya dari hari ke hari.",
@@ -135,7 +135,7 @@
           "id": "Kandangnya bisa dibersihkan bergantian dengan teman.",
           "en": "You can take turns with friends to clean the coop."
         },
-        "icon": "egg",
+        "icon": "hammer",
         "w": {
           "structured": 2,
           "persistence": 2
@@ -149,12 +149,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Mengolah hasil panen menjadi sambal",
-          "en": "Turning the harvest into chilli sauce"
+          "id": "Botol kosong buat sambal kelas",
+          "en": "Empty bottles for class chilli sauce"
         },
         "full": {
-          "id": "Mengolah cabai menjadi sambal kemasan yang enak dan tahan lama",
-          "en": "Making chillies into packaged sauce that tastes good and keeps"
+          "id": "Belum ada panen, tapi kamu sudah memikirkan cara mengolahnya supaya awet",
+          "en": "No harvest yet, but you're already thinking how to make it keep"
         },
         "mean": {
           "id": "Kamu tertarik mengubah hasil kebun menjadi makanan yang tahan lama dan siap dibagikan.",
@@ -168,7 +168,7 @@
           "id": "Rasa sambalnya boleh diubah sampai cocok.",
           "en": "You can adjust the sambal until it tastes right."
         },
-        "icon": "package",
+        "icon": "cooking-pot",
         "w": {
           "creative": 2,
           "scientific": 2
@@ -182,12 +182,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Membuat penyiram otomatis",
-          "en": "Building an automatic waterer"
+          "id": "Selang dan botol berlubang",
+          "en": "A hose and pierced bottles"
         },
         "full": {
-          "id": "Merakit penyiram otomatis dari botol bekas dan selang supaya tanaman tetap basah saat libur",
-          "en": "Rig an automatic waterer from old bottles and hoses so plants stay watered during the holidays"
+          "id": "Mencoba menyiram sendiri secara pelan saat semua orang libur",
+          "en": "Trying slow watering that works while everyone's away"
         },
         "mean": {
           "id": "Kamu senang membuat alat sederhana yang meringankan pekerjaan merawat tanaman.",
@@ -215,12 +215,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Menjual hasil panen sepulang sekolah",
-          "en": "Selling the harvest after school"
+          "id": "Daftar guru yang suka sayur segar",
+          "en": "A list of teachers who like fresh greens"
         },
         "full": {
-          "id": "Menjual hasil panen kepada guru dan orang tua murid, lalu menghitung untungnya",
-          "en": "Selling the harvest to teachers and parents, then counting the profit"
+          "id": "Menanyakan apa yang mereka mau sebelum menentukan yang ditanam",
+          "en": "Asking what they'd buy before deciding what to plant"
         },
         "mean": {
           "id": "Kamu senang membawa hasil kerja ke pembeli dan melihat apakah usahanya menguntungkan.",
@@ -248,12 +248,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Mengamati serangga dan cacing",
-          "en": "Observing insects and worms"
+          "id": "Kaca pembesar dan buku gambar",
+          "en": "A magnifier and a sketchbook"
         },
         "full": {
-          "id": "Mengamati serangga dan cacing dengan kaca pembesar, lalu mencatat jenisnya",
-          "en": "Looking at insects and worms with a magnifying glass and noting the kinds"
+          "id": "Mencatat penghuni lahan sebelum semuanya berubah",
+          "en": "Recording what lives there before it all changes"
         },
         "mean": {
           "id": "Kamu penasaran pada makhluk kecil dan ingin tahu cara mereka hidup.",
@@ -286,8 +286,8 @@
     "rumpun": "P",
     "bidang": null,
     "q": {
-      "id": "Desa nenekmu akan mengadakan bazar hasil panen dan kamu diajak menjadi panitia. Bagian mana yang paling ingin kamu urus?",
-      "en": "Your grandmother's village is holding a harvest fair and you are asked to join the committee. Which part would you most like to handle?"
+      "id": "Satu jam sebelum bazar panen desa dibuka, panitia panik. Kamu lari ke mana?",
+      "en": "An hour before the village harvest fair opens, the team panics. Where do you run?"
     },
     "img": {
       "scene": "Lapangan desa penuh lapak sayur, ikan, dan jajanan; remaja panitia memakai kaus seragam dan tanda pengenal.",
@@ -297,12 +297,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Membagikan bibit sayur",
-          "en": "Handing out vegetable seedlings"
+          "id": "Ke bibit sayur yang mulai layu",
+          "en": "To the wilting seedlings"
         },
         "full": {
-          "id": "Membagikan bibit sayur kepada pengunjung sambil menunjukkan cara menanamnya",
-          "en": "Giving visitors seedlings and showing how to plant them"
+          "id": "Memindahkannya ke tempat teduh dan memilih yang masih kuat untuk dibagikan",
+          "en": "Moving them to shade and picking the strong ones to give away"
         },
         "mean": {
           "id": "Kamu senang menumbuhkan tanaman dan berbagi cara merawatnya.",
@@ -330,12 +330,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Merawat kambing dan ayam",
-          "en": "Caring for goats and chickens"
+          "id": "Ke kambing yang gelisah",
+          "en": "To the restless goat"
         },
         "full": {
-          "id": "Memberi makan dan minum kambing serta ayam yang dibawa warga ke bazar",
-          "en": "Feeding and watering the goats and chickens brought to the fair"
+          "id": "Mencari tahu apakah ia haus, kepanasan, atau cuma kaget keramaian",
+          "en": "Working out if it's thirsty, hot or just startled by the crowd"
         },
         "mean": {
           "id": "Kamu senang memastikan hewan terurus dan tidak stres di tempat ramai.",
@@ -349,7 +349,7 @@
           "id": "Kalau belum berani mendekat, mulai dari mengisi air minumnya.",
           "en": "If you are not ready to get close, start by filling their water."
         },
-        "icon": "egg",
+        "icon": "paw-print",
         "w": {
           "structured": 2,
           "persistence": 2
@@ -363,12 +363,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Menjaga ikan nila tetap segar",
-          "en": "Keeping the tilapia fresh"
+          "id": "Ke ember ikan yang airnya hangat",
+          "en": "To the fish in warm water"
         },
         "full": {
-          "id": "Mengganti air ember supaya ikan nila di lapak tetap hidup sampai dibeli",
-          "en": "Changing the water so the tilapia stay alive until sold"
+          "id": "Mengganti sebagian air dan mengatur jumlah ikannya supaya tetap segar",
+          "en": "Changing some water and spreading out the fish so they stay fresh"
         },
         "mean": {
           "id": "Kamu tertarik pada cara ikan dibesarkan dan senang menceritakannya.",
@@ -396,19 +396,19 @@
       {
         "k": "D",
         "t": {
-          "id": "Membuat keripik singkong",
-          "en": "Making cassava chips"
+          "id": "Ke wajan keripik yang melempem",
+          "en": "To the soggy cassava chips"
         },
         "full": {
-          "id": "Mengolah singkong menjadi keripik yang renyah dan tahan lama",
-          "en": "Making cassava into crisp chips that keep"
+          "id": "Mengatur irisan dan panasnya sampai keripiknya renyah lagi",
+          "en": "Adjusting slices and heat until they're crisp again"
         },
         "mean": {
           "id": "Kamu senang mengubah hasil kebun menjadi produk yang bisa dijual dan tahan lama.",
           "en": "You enjoy turning farm produce into products that can be sold and kept."
         },
         "ex": {
-          "id": "Kamu penasaran mengapa kerupuk bisa melempem kalau toplesnya lupa ditutup.",
+          "id": "Kamu penasaran kenapa kerupuk bisa melempem kalau toplesnya lupa ditutup.",
           "en": "You wonder why crackers go soft when the jar is left open."
         },
         "calm": {
@@ -430,12 +430,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Membuat alat pengering hasil panen",
-          "en": "Building a crop dryer"
+          "id": "Ke hasil panen yang masih basah",
+          "en": "To the harvest that's still damp"
         },
         "full": {
-          "id": "Membuat kotak pengering tenaga surya supaya jagung lebih cepat kering",
-          "en": "Building a solar drying box so corn dries faster"
+          "id": "Merakit rak pengering dari bambu dan jaring supaya anginnya lewat",
+          "en": "Building a drying rack from bamboo and net so air gets through"
         },
         "mean": {
           "id": "Kamu senang membuat alat yang membantu mengurus hasil panen.",
@@ -463,12 +463,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Menentukan harga hasil panen",
-          "en": "Setting the price of the harvest"
+          "id": "Ke lapak yang belum punya harga",
+          "en": "To the stall with no prices"
         },
         "full": {
-          "id": "Membandingkan harga pasar supaya petani untung dan pembeli tetap mampu membeli",
-          "en": "Comparing market prices so farmers profit and buyers can still afford it"
+          "id": "Membandingkan harga pasar dan ongkos petani sebelum menulis angkanya",
+          "en": "Comparing market prices and farmers' costs before writing numbers"
         },
         "mean": {
           "id": "Kamu peduli supaya hasil kerja petani dihargai dengan pantas.",
@@ -496,12 +496,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Mengumpulkan pesanan dari pembeli",
-          "en": "Collecting orders from buyers"
+          "id": "Ke pembeli yang pesanannya belum dicatat",
+          "en": "To buyers whose orders weren't noted"
         },
         "full": {
-          "id": "Mencatat pesanan warga lebih dulu supaya petani tahu berapa yang perlu dibawa",
-          "en": "Taking residents' orders in advance so farmers know how much to bring"
+          "id": "Merapikan siapa pesan apa dan petani mana yang bisa memenuhinya",
+          "en": "Sorting who ordered what and which farmer can supply it"
         },
         "mean": {
           "id": "Kamu senang mempertemukan penjual dengan pembeli lewat cara yang praktis.",
@@ -529,12 +529,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Mencatat uang kas bazar",
-          "en": "Recording the fair's money"
+          "id": "Ke kotak uang yang selisih",
+          "en": "To the cash box that doesn't add up"
         },
         "full": {
-          "id": "Membantu bendahara mencatat uang masuk dan keluar selama bazar",
-          "en": "Helping the treasurer note money in and out during the fair"
+          "id": "Mencocokkan uang kembalian dengan catatan sebelum pembeli datang",
+          "en": "Matching the float with the records before buyers arrive"
         },
         "mean": {
           "id": "Kamu senang mengatur uang dan memastikan catatannya rapi dan cocok.",
@@ -567,8 +567,8 @@
     "rumpun": "P",
     "bidang": null,
     "q": {
-      "id": "Kantin sekolahmu ingin memakai bahan makanan dari petani dan peternak sekitar. Kamu ikut tim siswa yang membantu. Apa yang paling ingin kamu kerjakan?",
-      "en": "Your canteen wants to use food from nearby farmers. You join the student team that helps. What would you most like to do?"
+      "id": "Kantin mau memakai bahan dari petani sekitar mulai Senin. Surat untukmu berisi satu pertanyaan. Kamu berharap ditanya soal apa?",
+      "en": "The canteen will use local farm produce from Monday. You get one question by letter. What do you hope it asks?"
     },
     "img": {
       "scene": "Kantin sekolah yang ramai; tim siswa membawa keranjang sayur, telur, dan buku catatan sambil berbincang dengan ibu kantin.",
@@ -578,19 +578,19 @@
       {
         "k": "A",
         "t": {
-          "id": "Mengusir ulat dengan cara alami",
-          "en": "Keeping caterpillars off naturally"
+          "id": "“Sayur kami dimakan ulat. Harus bagaimana?”",
+          "en": "“Caterpillars eat our greens. What now?”"
         },
         "full": {
-          "id": "Mencoba cara alami untuk menjauhkan ulat dari sayur kebun sekolah",
-          "en": "Trying natural ways to keep caterpillars off the school vegetables"
+          "id": "Mencari cara mengusir ulat yang tetap aman untuk sayurnya",
+          "en": "Finding ways to drive them off that keep the greens safe"
         },
         "mean": {
           "id": "Kamu penasaran pada penyebab tanaman rusak dan cara menjaganya tetap sehat.",
           "en": "You are curious about what damages plants and how to keep them healthy."
         },
         "ex": {
-          "id": "Kamu pernah heran mengapa daun tanaman di rumah tiba-tiba bolong-bolong.",
+          "id": "Kamu pernah heran kenapa daun tanaman di rumah tiba-tiba bolong-bolong.",
           "en": "You have wondered why the leaves of a plant at home suddenly had holes."
         },
         "calm": {
@@ -611,12 +611,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Menanam sayur bersama petani",
-          "en": "Growing vegetables with farmers"
+          "id": "“Sayur apa yang bisa dipanen tiap minggu?”",
+          "en": "“What can we harvest every week?”"
         },
         "full": {
-          "id": "Belajar menanam kangkung bersama petani untuk memasok kantin",
-          "en": "Learning to grow water spinach with farmers to supply the canteen"
+          "id": "Menyusun giliran tanam supaya kantin tidak pernah kehabisan",
+          "en": "Planning staggered planting so the canteen never runs out"
         },
         "mean": {
           "id": "Kamu tertarik pada cara tanaman pangan ditanam dan dirawat sampai siap dimasak.",
@@ -644,26 +644,26 @@
       {
         "k": "C",
         "t": {
-          "id": "Mengunjungi peternakan sapi perah dan ayam",
-          "en": "Visiting a dairy and egg farm"
+          "id": "“Kenapa produksi telur kami turun?”",
+          "en": "“Why are our hens laying less?”"
         },
         "full": {
-          "id": "Mengunjungi peternakan sapi perah dan ayam petelur untuk melihat cara merawat ternaknya",
-          "en": "Visiting dairy cows and laying hens to see how they are cared for"
+          "id": "Mencari tahu soal pakan, cahaya, dan kandang dari peternaknya",
+          "en": "Asking the farmer about feed, light and the coop"
         },
         "mean": {
           "id": "Kamu penasaran bagaimana hewan dirawat supaya bisa menghasilkan makanan untuk banyak orang.",
           "en": "You wonder how animals are cared for so they can produce food for many people."
         },
         "ex": {
-          "id": "Kamu pernah bertanya-tanya mengapa ada telur yang kuningnya lebih oranye.",
+          "id": "Kamu pernah bertanya-tanya kenapa ada telur yang kuningnya lebih oranye.",
           "en": "You have wondered why some eggs have more orange yolks."
         },
         "calm": {
           "id": "Kamu boleh melihat dari luar kandang dulu.",
           "en": "You can watch from outside the pen first."
         },
-        "icon": "milk",
+        "icon": "egg",
         "w": {
           "curiosity": 2,
           "systems": 2
@@ -677,12 +677,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Mencoba resep roti singkong",
-          "en": "Trying a cassava bread recipe"
+          "id": "“Singkong bisa jadi roti nggak?”",
+          "en": "“Can cassava become bread?”"
         },
         "full": {
-          "id": "Menguji resep roti dari tepung singkong supaya enak dan tidak cepat berjamur",
-          "en": "Test a cassava flour bread recipe so it tastes good and does not go mouldy quickly"
+          "id": "Mencoba takaran tepung singkong sampai rotinya tetap empuk",
+          "en": "Trying amounts of cassava flour until the bread stays soft"
         },
         "mean": {
           "id": "Kamu senang mencoba-coba resep sampai rasa dan daya tahannya pas.",
@@ -710,12 +710,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Mengatur urutan kerja dapur",
-          "en": "Organising the kitchen steps"
+          "id": "“Kenapa dapur selalu telat masak?”",
+          "en": "“Why is the kitchen always late?”"
         },
         "full": {
-          "id": "Mengatur urutan memasak supaya makanan siap sebelum istirahat",
-          "en": "Arranging the cooking steps so food is ready before break"
+          "id": "Mengatur urutan mencuci, memotong, dan memasak supaya tidak saling tunggu",
+          "en": "Reordering washing, cutting and cooking so nothing has to wait"
         },
         "mean": {
           "id": "Kamu senang membuat pekerjaan besar berjalan lancar dan rapi.",
@@ -743,12 +743,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Membandingkan harga dari petani",
-          "en": "Comparing farmers' prices"
+          "id": "“Harga berapa yang adil buat dua pihak?”",
+          "en": "“What price is fair to both sides?”"
         },
         "full": {
-          "id": "Menanyakan harga dari beberapa petani, lalu menyampaikannya kepada pengelola kantin",
-          "en": "Asking several farmers their prices and passing them to the canteen manager"
+          "id": "Menghitung ongkos petani dan kemampuan kantin sampai ketemu angkanya",
+          "en": "Working out farmers' costs and the canteen's budget to find a number"
         },
         "mean": {
           "id": "Kamu senang mencari jalan tengah yang menguntungkan semua pihak.",
@@ -776,12 +776,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Memetakan jalur kirim dari desa",
-          "en": "Mapping the route from the village"
+          "id": "“Siapa yang mengantar kalau jalannya rusak?”",
+          "en": "“Who delivers if the road's bad?”"
         },
         "full": {
-          "id": "Memetakan jalur pengiriman hasil pertanian dari desa supaya tiba dalam keadaan segar",
-          "en": "Mapping the delivery route from the village so produce arrives fresh"
+          "id": "Mencari jalur dan jadwal antar yang paling masuk akal",
+          "en": "Finding the route and schedule that make most sense"
         },
         "mean": {
           "id": "Kamu tertarik pada perjalanan bahan makanan dari ladang sampai ke piring.",
@@ -809,12 +809,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Menyusun menu yang bergizi",
-          "en": "Planning nutritious menus"
+          "id": "“Menu apa yang enak dan bikin kuat?”",
+          "en": "“Which meals taste good and fuel us?”"
         },
         "full": {
-          "id": "Menyusun menu bersama petugas UKS, termasuk pilihan untuk siswa yang punya alergi",
-          "en": "Planning menus with the health staff, including choices for students with allergies"
+          "id": "Memadukan bahan setempat supaya gizinya lengkap dan anak-anak mau makan",
+          "en": "Combining local foods so they're balanced and students eat them"
         },
         "mean": {
           "id": "Kamu peduli pada apa yang dibutuhkan tubuh tiap orang dari makanannya.",
@@ -847,8 +847,8 @@
     "rumpun": "P",
     "bidang": null,
     "q": {
-      "id": "Kelasmu berkunjung dua hari ke desa di kaki gunung. Di sana ada hutan, sawah, kolam ikan, dan peternakan sapi. Kegiatan mana yang paling ingin kamu ikuti?",
-      "en": "Your class visits a village near a mountain for two days. It has forest, rice fields, fish ponds and a cattle farm. Which activity would you most like to join?"
+      "id": "Dua hari di desa kaki gunung, warga mengajakmu bangun pagi. Demi apa kamu rela bangun jam lima?",
+      "en": "You spend two days in a village below a mountain. What would get you up at five?"
     },
     "img": {
       "scene": "Rombongan siswa turun dari bus di desa kaki gunung; tampak sawah, hutan, kolam, dan kandang sapi di kejauhan.",
@@ -858,12 +858,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Mengukur tinggi dan lebar batang pohon",
-          "en": "Measuring trees"
+          "id": "Memeluk pohon yang umurnya ratusan tahun",
+          "en": "Hugging a tree centuries old"
         },
         "full": {
-          "id": "Membantu petugas hutan mengukur tinggi dan diameter batang pohon",
-          "en": "Helping forest staff measure tree height and trunk diameter"
+          "id": "Mengukur batangnya bersama penjaga hutan dan menebak usianya",
+          "en": "Measuring its trunk with a ranger and guessing its age"
         },
         "mean": {
           "id": "Kamu senang berada di hutan dan ikut menjaga pohon yang umurnya panjang.",
@@ -891,19 +891,19 @@
       {
         "k": "B",
         "t": {
-          "id": "Menanam padi bersama petani",
-          "en": "Planting rice with farmers"
+          "id": "Turun ke sawah sebelum panas",
+          "en": "Going into the paddy before the heat"
         },
         "full": {
-          "id": "Menanam padi bersama petani dan bertanya mengapa jarak tanamnya diatur",
-          "en": "Planting rice with farmers and asking why the spacing matters"
+          "id": "Belajar menancapkan bibit padi supaya barisnya lurus",
+          "en": "Learning to set rice seedlings in straight rows"
         },
         "mean": {
           "id": "Kamu penasaran pada alasan di balik cara petani menanam.",
           "en": "You are curious about the reasons behind how farmers plant."
         },
         "ex": {
-          "id": "Kamu suka bertanya ke orang tua mengapa tanaman di rumah ditaruh di tempat tertentu.",
+          "id": "Kamu suka bertanya ke orang tua kenapa tanaman di rumah ditaruh di tempat tertentu.",
           "en": "You like asking your parents why plants at home are put in certain spots."
         },
         "calm": {
@@ -924,12 +924,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Membantu merawat sapi perah",
-          "en": "Helping care for dairy cows"
+          "id": "Bertemu sapi yang minta diperah",
+          "en": "Meeting cows ready for milking"
         },
         "full": {
-          "id": "Memberi pakan sapi dan belajar memerah susu bersama peternak",
-          "en": "Feeding the cows and learning to milk with the farmer"
+          "id": "Memperhatikan cara peternak menenangkan sapinya dan menjaga susunya bersih",
+          "en": "Watching how the farmer calms them and keeps the milk clean"
         },
         "mean": {
           "id": "Kamu tertarik pada cara merawat hewan ternak supaya sehat dan menghasilkan.",
@@ -958,12 +958,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Menebar benih ikan ke kolam",
-          "en": "Releasing fish fry into ponds"
+          "id": "Melihat kolam saat ikan naik ke permukaan",
+          "en": "Seeing the pond when fish come up"
         },
         "full": {
-          "id": "Ikut menebar benih ikan ke kolam dan memeriksa apakah airnya cocok untuk mereka",
-          "en": "Help release fish fry into the ponds and check whether the water suits them"
+          "id": "Memberi pakan dan mencari tahu kenapa mereka berkumpul pagi-pagi",
+          "en": "Feeding them and finding out why they gather so early"
         },
         "mean": {
           "id": "Kamu penasaran pada cara ikan kecil dibesarkan dan air yang membuatnya tumbuh baik.",
@@ -974,10 +974,10 @@
           "en": "You like watching fish in ponds at places of worship or city parks."
         },
         "calm": {
-          "id": "Benihnya ditebar pelan-pelan supaya tidak kaget.",
-          "en": "Release the young fish slowly so they can adjust."
+          "id": "Lihat dari tepi dulu, lalu tanyakan kebiasaan ikannya kepada pemilik kolam.",
+          "en": "Watch from the edge first, then ask the owner about the fish's habits."
         },
-        "icon": "droplet",
+        "icon": "fish",
         "w": {
           "scientific": 2,
           "systems": 2
@@ -991,12 +991,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Mengolah biji kopi petani",
-          "en": "Processing farmers' coffee beans"
+          "id": "Mencium kopi yang baru disangrai",
+          "en": "Smelling freshly roasted coffee"
         },
         "full": {
-          "id": "Mengikuti cara biji kopi dijemur dan disangrai sampai menjadi bubuk",
-          "en": "Following how coffee beans are dried and roasted into powder"
+          "id": "Mencoba beberapa lama sangrai dan membandingkan aromanya",
+          "en": "Trying different roasting times and comparing the aroma"
         },
         "mean": {
           "id": "Kamu senang mengikuti perjalanan hasil panen sampai menjadi produk jadi.",
@@ -1024,12 +1024,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Bertanya cara petani menjual panennya",
-          "en": "Asking how farmers sell their harvest"
+          "id": "Ikut mobil bak ke pasar",
+          "en": "Riding the truck to market"
         },
         "full": {
-          "id": "Bertanya kepada petani ke mana hasil panennya dijual dan bagaimana harganya ditentukan",
-          "en": "Asking farmers where they sell and how prices are set"
+          "id": "Melihat bagaimana petani menawarkan panen dan kapan harganya turun",
+          "en": "Seeing how farmers offer their crops and when prices drop"
         },
         "mean": {
           "id": "Kamu tertarik pada cerita di balik harga hasil panen dan orang-orang yang terlibat.",
@@ -1043,7 +1043,7 @@
           "id": "Dua atau tiga pertanyaan sudah cukup untuk membuka obrolan.",
           "en": "Two or three questions are enough to open a conversation."
         },
-        "icon": "notebook-pen",
+        "icon": "truck",
         "w": {
           "social": 2,
           "analytical": 2
@@ -1057,15 +1057,15 @@
       {
         "k": "G",
         "t": {
-          "id": "Mengamati mata air dan batuan",
-          "en": "Looking at the spring and rocks"
+          "id": "Mencari sumber mata air",
+          "en": "Looking for the spring"
         },
         "full": {
-          "id": "Berjalan ke mata air bersama pemandu dan mengamati batuan di sekitarnya",
-          "en": "Walking to the spring with a guide and looking at the rocks around it"
+          "id": "Menyusuri bebatuan bersama warga untuk melihat dari mana airnya keluar",
+          "en": "Following the rocks with residents to see where the water comes out"
         },
         "mean": {
-          "id": "Kamu penasaran pada bentuk alam: dari mana air datang dan mengapa batu berbeda-beda.",
+          "id": "Kamu penasaran pada bentuk alam: dari mana air datang dan kenapa batu berbeda-beda.",
           "en": "You are curious about the land itself: where water comes from and why rocks differ."
         },
         "ex": {
@@ -1090,12 +1090,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Melihat kincir air penghasil listrik",
-          "en": "Seeing a waterwheel make electricity"
+          "id": "Melihat sungai menyalakan lampu desa",
+          "en": "Seeing a river light the village"
         },
         "full": {
-          "id": "Mencari tahu bagaimana kincir air bisa menghasilkan listrik untuk rumah warga",
-          "en": "Finding out how a waterwheel makes electricity for homes"
+          "id": "Mengikuti air dari saluran sampai memutar kincirnya",
+          "en": "Following the water down the channel until it turns the wheel"
         },
         "mean": {
           "id": "Kamu tertarik pada cara kerja mesin dan alat yang dipakai banyak orang.",
@@ -1128,8 +1128,8 @@
     "rumpun": "P",
     "bidang": null,
     "q": {
-      "id": "Halaman rumah di lingkunganmu sempit, tetapi warga ingin punya kebun bersama. Kamu ikut kelompok remaja yang mengurusnya. Bagian mana yang paling ingin kamu kerjakan?",
-      "en": "Yards in your neighbourhood are small, but residents want a shared garden. You join the youth group that runs it. Which part would you most like to do?"
+      "id": "Gang sempit, tidak ada halaman, tapi warga mau kebun bersama. Kamu punya jurus apa?",
+      "en": "A narrow lane, no yards, yet people want a shared garden. What's your move?"
     },
     "img": {
       "scene": "Gang sempit di perkotaan dengan rak tanaman bertingkat, ember ikan, dan kandang ayam kecil; remaja dan warga bekerja bersama.",
@@ -1139,12 +1139,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Menanam sayur di rak bertingkat",
-          "en": "Growing greens on tiered racks"
+          "id": "Sayur yang tumbuh ke atas",
+          "en": "Greens that grow upwards"
         },
         "full": {
-          "id": "Menanam sayur di rak bertingkat dan memberi pupuk dari sisa dapur",
-          "en": "Growing vegetables on tiered racks and feeding them with compost"
+          "id": "Menyusun rak supaya tanaman paling bawah tetap kebagian cahaya",
+          "en": "Stacking racks so the lowest plants still get light"
         },
         "mean": {
           "id": "Kamu senang mencari cara supaya tanaman tumbuh subur meski tempatnya terbatas.",
@@ -1173,19 +1173,19 @@
       {
         "k": "B",
         "t": {
-          "id": "Memelihara lele dalam ember",
-          "en": "Keeping catfish in a bucket"
+          "id": "Satu ember, dua hasil",
+          "en": "One bucket, two harvests"
         },
         "full": {
-          "id": "Memelihara lele di ember dengan kangkung yang tumbuh di atasnya",
-          "en": "Raising catfish in a bucket with water spinach growing on top"
+          "id": "Lele di bawah dan kangkung di atas, lalu kamu menjaga airnya",
+          "en": "Catfish below, water spinach on top, and you keep the water right"
         },
         "mean": {
           "id": "Kamu tertarik pada cara memelihara ikan di tempat kecil dengan hasil yang nyata.",
           "en": "You are interested in raising fish in small spaces with real results."
         },
         "ex": {
-          "id": "Kamu penasaran mengapa air akuarium bisa keruh dan bau.",
+          "id": "Kamu penasaran kenapa air akuarium bisa keruh dan bau.",
           "en": "You wonder why aquarium water turns cloudy and smelly."
         },
         "calm": {
@@ -1206,12 +1206,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Merawat ayam petelur warga",
-          "en": "Caring for the shared hens"
+          "id": "Kandang kecil yang tidak bau",
+          "en": "A small coop that doesn't smell"
         },
         "full": {
-          "id": "Membersihkan kandang dan memberi pakan supaya ayam tetap sehat",
-          "en": "Cleaning the coop and feeding the hens so they stay healthy"
+          "id": "Mengatur alas dan jumlah ayam supaya tetangga ikut senang",
+          "en": "Managing bedding and numbers so the neighbours stay happy"
         },
         "mean": {
           "id": "Kamu senang merawat hewan dengan rutin sampai hasilnya terlihat.",
@@ -1225,7 +1225,7 @@
           "id": "Kalau berhalangan, kamu bisa bergantian dengan teman.",
           "en": "If you cannot make it, you can swap with a friend."
         },
-        "icon": "egg",
+        "icon": "house",
         "w": {
           "structured": 2,
           "persistence": 2
@@ -1239,12 +1239,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Membuat alat penyiram otomatis",
-          "en": "Building an automatic waterer"
+          "id": "Kebun yang menyiram dirinya sendiri",
+          "en": "A garden that waters itself"
         },
         "full": {
-          "id": "Membuat alat yang menyiram tanaman saat tanah mulai kering",
-          "en": "Building a tool that waters plants when the soil gets dry"
+          "id": "Memasang selang tetes dan pengatur waktu di sepanjang tembok",
+          "en": "Fitting drip hoses and a timer along the wall"
         },
         "mean": {
           "id": "Kamu senang merancang alat yang memudahkan pekerjaan merawat kebun.",
@@ -1272,12 +1272,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Mengolah sayur menjadi acar",
-          "en": "Turning vegetables into pickles"
+          "id": "Panen lebih yang jadi acar",
+          "en": "Extra harvest turned to pickles"
         },
         "full": {
-          "id": "Mengolah sayur yang berlebih menjadi acar supaya tahan lama",
-          "en": "Pickling extra vegetables so they keep"
+          "id": "Mencoba takaran cuka dan garam supaya rasanya pas dan tahan lama",
+          "en": "Trying vinegar and salt amounts for good taste that keeps"
         },
         "mean": {
           "id": "Kamu tertarik pada cara membuat makanan lebih awet tanpa kehilangan rasanya.",
@@ -1305,12 +1305,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Mengatur jadwal panen dan penjualan",
-          "en": "Scheduling harvests and sales"
+          "id": "Papan “minggu ini panen apa”",
+          "en": "A “what's ripe this week” board"
         },
         "full": {
-          "id": "Mengatur jadwal panen dan mencatat warga yang ingin membeli",
-          "en": "Scheduling harvests and noting residents who want to buy"
+          "id": "Mencocokkan jadwal panen dengan pesanan warga supaya semua laku",
+          "en": "Matching harvests with neighbours' orders so everything sells"
         },
         "mean": {
           "id": "Kamu senang mengatur supaya hasil kebun sampai ke pembeli tepat waktu.",
@@ -1338,19 +1338,19 @@
       {
         "k": "G",
         "t": {
-          "id": "Mencari tanaman obat untuk kebun",
-          "en": "Finding herbs for the garden"
+          "id": "Pojok jahe dan daun sirih",
+          "en": "A ginger and betel corner"
         },
         "full": {
-          "id": "Mencari tahu manfaat jahe dan kunyit dari sumber kesehatan tepercaya sebelum menanamnya",
-          "en": "Learning about ginger and turmeric from trusted health sources before planting them"
+          "id": "Mencari tahu kegunaan tanaman yang sering dipakai orang tua di gang ini",
+          "en": "Finding out the uses of plants older neighbours rely on"
         },
         "mean": {
           "id": "Kamu tertarik pada hubungan tanaman dan kesehatan tubuh.",
           "en": "You are interested in how plants relate to health."
         },
         "ex": {
-          "id": "Kamu penasaran mengapa orang membuat minuman jahe saat cuaca dingin.",
+          "id": "Kamu penasaran kenapa orang membuat minuman jahe saat cuaca dingin.",
           "en": "You wonder why people make ginger drinks in cold weather."
         },
         "note": {
@@ -1375,12 +1375,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Melukis mural di kebun",
-          "en": "Painting a garden mural"
+          "id": "Tembok yang ikut jadi kebun",
+          "en": "A wall that joins the garden"
         },
         "full": {
-          "id": "Melukis mural di dinding kebun supaya warga senang berkumpul di sana",
-          "en": "Painting a mural so residents enjoy gathering there"
+          "id": "Melukis akar dan daun raksasa di belakang rak tanaman",
+          "en": "Painting giant roots and leaves behind the plant racks"
         },
         "mean": {
           "id": "Kamu senang membuat tempat terlihat menarik dan nyaman.",
@@ -1413,8 +1413,8 @@
     "rumpun": "P",
     "bidang": null,
     "q": {
-      "id": "Kamu berlibur di kampung nelayan tempat sepupumu tinggal. Kalian ingin membuat satu proyek selama liburan. Proyek mana yang paling ingin kamu kerjakan?",
-      "en": "You are on holiday in the fishing village where your cousin lives. You want to do one project together. Which would you most like to do?"
+      "id": "Liburan di kampung nelayan. Sepupumu menantang: selesaikan satu misi sebelum pulang. Misi mana yang kamu terima?",
+      "en": "You're on holiday in a fishing village. Your cousin dares you to finish one mission. Which do you accept?"
     },
     "img": {
       "scene": "Pantai kampung nelayan dengan perahu kayu, jaring, hutan bakau, dan tempat pelelangan ikan; dua remaja berjalan di dermaga.",
@@ -1424,12 +1424,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Menanam bakau di pantai",
-          "en": "Planting mangroves on the shore"
+          "id": "Membuat 50 bibit bakau tetap berdiri",
+          "en": "Keep 50 mangrove seedlings standing"
         },
         "full": {
-          "id": "Menanam bakau di pantai yang terkikis dan menjaga bibitnya sampai kuat",
-          "en": "Plant mangroves on the eroding shore and look after the saplings until they are strong"
+          "id": "Mencari cara menanam yang tidak hanyut terbawa ombak pertama",
+          "en": "Finding a way to plant them so the first waves don't take them"
         },
         "mean": {
           "id": "Kamu tertarik menjaga pepohonan yang melindungi kampung dan tempat ikan bertelur.",
@@ -1457,19 +1457,19 @@
       {
         "k": "B",
         "t": {
-          "id": "Mencari tanaman yang tahan tanah asin",
-          "en": "Finding plants for salty soil"
+          "id": "Menemukan sayur yang mau hidup di tanah asin",
+          "en": "Find a vegetable that likes salty soil"
         },
         "full": {
-          "id": "Mencoba menanam beberapa sayur di tanah pesisir yang asin",
-          "en": "Trying to grow vegetables in salty coastal soil"
+          "id": "Mencoba beberapa jenis tanaman di pot berisi pasir pantai",
+          "en": "Trying several plants in pots of beach sand"
         },
         "mean": {
           "id": "Kamu penasaran tanaman apa yang tetap bisa tumbuh di tempat yang sulit.",
           "en": "You are curious which plants can still grow in difficult places."
         },
         "ex": {
-          "id": "Kamu pernah heran mengapa tanaman tertentu bisa hidup di pinggir jalan berdebu.",
+          "id": "Kamu pernah heran kenapa tanaman tertentu bisa hidup di pinggir jalan berdebu.",
           "en": "You have wondered how some plants survive on dusty roadsides."
         },
         "calm": {
@@ -1490,12 +1490,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Belajar cara nelayan menjaga ikan segar",
-          "en": "Learning how fishers keep fish fresh"
+          "id": "Menjaga ikan tetap segar tanpa kulkas",
+          "en": "Keep fish fresh without a fridge"
         },
         "full": {
-          "id": "Membantu nelayan di dermaga dan belajar menyimpan ikan supaya tetap segar",
-          "en": "Helping fishers at the pier and learning to keep fish fresh"
+          "id": "Belajar dari nelayan soal es, garam, dan cara menyusunnya",
+          "en": "Learning from fishers about ice, salt and how to stack them"
         },
         "mean": {
           "id": "Kamu tertarik pada cara ikan ditangkap dan dijaga mutunya dari laut sampai pasar.",
@@ -1523,12 +1523,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Mengolah ikan menjadi abon",
-          "en": "Turning fish into floss or crackers"
+          "id": "Bikin abon yang dikira daging",
+          "en": "Make fish floss that passes for meat"
         },
         "full": {
-          "id": "Mengolah ikan yang belum terjual menjadi abon yang tahan lama",
-          "en": "Making unsold fish into floss that keeps"
+          "id": "Mencoba bumbu dan lama memasak sampai tidak ada yang bisa menebak",
+          "en": "Trying spices and cooking times until no one can tell"
         },
         "mean": {
           "id": "Kamu senang mengubah bahan yang hampir terbuang jadi produk baru.",
@@ -1556,12 +1556,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Mengamati harga di tempat lelang ikan",
-          "en": "Watching prices at the fish auction"
+          "id": "Menebak harga ikan besok",
+          "en": "Guess tomorrow's fish price"
         },
         "full": {
-          "id": "Mencatat harga ikan setiap pagi dan mencari tahu mengapa naik turun",
-          "en": "Noting fish prices each morning and finding out why they change"
+          "id": "Mencatat cuaca, jumlah perahu, dan harga lelang selama beberapa pagi",
+          "en": "Noting weather, boats and auction prices over several mornings"
         },
         "mean": {
           "id": "Kamu penasaran pada hal yang membuat harga berubah dan siapa yang diuntungkan.",
@@ -1589,12 +1589,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Menghubungkan nelayan dengan pembeli",
-          "en": "Linking fishers with buyers"
+          "id": "Mencarikan pembeli tetap buat paman",
+          "en": "Find Uncle a regular buyer"
         },
         "full": {
-          "id": "Membuat daftar warung yang ingin membeli ikan langsung dari nelayan",
-          "en": "Listing food stalls that want to buy directly from fishers"
+          "id": "Menghubungi warung dan mencocokkan kebutuhan mereka dengan tangkapan",
+          "en": "Contacting food stalls and matching their needs with the catch"
         },
         "mean": {
           "id": "Kamu senang mencari jalan supaya penjual dan pembeli sama-sama puas.",
@@ -1622,12 +1622,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Mengamati hewan di air dangkal",
-          "en": "Watching animals in shallow water"
+          "id": "Memotret sepuluh hewan saat air surut",
+          "en": "Photograph ten animals at low tide"
         },
         "full": {
-          "id": "Mengamati ikan dan hewan kecil di tepi pantai saat air surut",
-          "en": "Watching fish and small animals by the shore at low tide"
+          "id": "Mengenali kepiting, siput, dan ikan kecil yang terjebak di kolam karang",
+          "en": "Identifying crabs, snails and small fish left in rock pools"
         },
         "mean": {
           "id": "Kamu penasaran pada kehidupan bawah laut dan cara lautnya bekerja.",
@@ -1655,12 +1655,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Memandu wisatawan keliling kampung",
-          "en": "Guiding visitors around the village"
+          "id": "Membawa lima wisatawan keliling",
+          "en": "Show five visitors around"
         },
         "full": {
-          "id": "Mengajak wisatawan berkeliling sambil bercerita tentang kehidupan nelayan",
-          "en": "Showing visitors around while telling them about fishers' lives"
+          "id": "Memilih tempat singgah dan cerita yang membuat mereka mau kembali",
+          "en": "Choosing stops and stories that make them want to return"
         },
         "mean": {
           "id": "Kamu senang menyambut orang baru dan membuat mereka betah.",
@@ -1674,7 +1674,7 @@
           "id": "Rute pendek dulu akan lebih mudah.",
           "en": "A short route is easier at first."
         },
-        "icon": "sailboat",
+        "icon": "map",
         "w": {
           "social": 2,
           "communication": 2
@@ -1693,8 +1693,8 @@
     "rumpun": "P",
     "bidang": "P1",
     "q": {
-      "id": "Sekolahmu ikut lomba sekolah hijau. Tugas mana yang paling ingin kamu kerjakan di kebun dan taman sekolah?",
-      "en": "Your school enters a green school contest. Each student may pick one task in the school garden and grounds. Which task would you most like to do?"
+      "id": "Kebun sekolahmu masuk lomba. Juri bertanya, “Apa yang membuat kebun ini beda?” Kamu mau bisa menunjuk ke mana?",
+      "en": "Your school garden is in a contest. The judge asks, “What makes this garden different?” What do you want to point to?"
     },
     "img": {
       "scene": "Kebun dan taman sekolah dengan pot cabai, rak pipa berisi sayur, pohon peneduh, dan siswa yang membawa alat kebun.",
@@ -1704,12 +1704,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Membandingkan beberapa pupuk",
-          "en": "Comparing fertilisers"
+          "id": "Tiga petak dengan tiga pupuk berbeda",
+          "en": "Three beds with three fertilisers"
         },
         "full": {
-          "id": "Mencoba beberapa pupuk dan mencatat tanaman mana yang tumbuh paling baik",
-          "en": "Try several fertilisers and note which plants grow best"
+          "id": "Memperlihatkan hasil perbandingan yang kamu catat sendiri",
+          "en": "Showing a comparison you recorded yourself"
         },
         "mean": {
           "id": "Kamu senang menguji cara merawat tanaman dan melihat mana yang paling berhasil.",
@@ -1737,12 +1737,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Memilih bibit yang cocok",
-          "en": "Choosing the right seeds"
+          "id": "Bibit yang cocok dengan tanah di sini",
+          "en": "Seedlings suited to this soil"
         },
         "full": {
-          "id": "Memilih bibit cabai yang cocok dengan cuaca di daerahmu",
-          "en": "Choose chilli seeds that suit the weather in your area"
+          "id": "Menceritakan kenapa jenis lain gagal dan jenis ini berhasil",
+          "en": "Telling why others failed and these thrived"
         },
         "mean": {
           "id": "Kamu tertarik pada tanaman mana yang paling cocok untuk tempat dan musim tertentu.",
@@ -1770,12 +1770,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Menanam sayur tanpa tanah",
-          "en": "Growing greens without soil"
+          "id": "Sayur yang akarnya menggantung di air",
+          "en": "Greens with roots hanging in water"
         },
         "full": {
-          "id": "Menanam sayur di pipa berisi air yang diberi pupuk",
-          "en": "Grow vegetables in pipes of water with fertiliser added"
+          "id": "Mengatur air dan nutrisinya setiap beberapa hari",
+          "en": "Adjusting water and nutrients every few days"
         },
         "mean": {
           "id": "Kamu penasaran pada cara baru menanam yang hemat tempat dan rapi.",
@@ -1804,12 +1804,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Mengapa daun tomat berbintik?",
-          "en": "Why do tomato leaves get spots?"
+          "id": "Tomat yang sembuh dari bintik",
+          "en": "Tomatoes cured of spots"
         },
         "full": {
-          "id": "Mencari penyebab daun tomat berbintik dan cara mengatasinya",
-          "en": "Find out why tomato leaves get spots and how to deal with it"
+          "id": "Menunjukkan foto sebelum dan sesudah penyakitnya ketemu",
+          "en": "Showing photos before and after you found the disease"
         },
         "mean": {
           "id": "Kamu senang menyelidiki penyebab tanaman sakit dan mencari jalan keluarnya.",
@@ -1837,12 +1837,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Mengundang serangga pemakan hama",
-          "en": "Bringing in pest-eating ladybirds"
+          "id": "Kepik yang menjaga kebun",
+          "en": "Ladybirds on guard"
         },
         "full": {
-          "id": "Menanam bunga yang disukai kepik, serangga kecil pemakan hama",
-          "en": "Planting flowers for ladybirds, small insects that eat pests"
+          "id": "Menanam bunga supaya serangga pemakan hama mau tinggal",
+          "en": "Planting flowers so pest-eating insects move in"
         },
         "mean": {
           "id": "Kamu tertarik pada cara alam saling menjaga keseimbangan.",
@@ -1870,12 +1870,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Menanam pohon peneduh",
-          "en": "Planting school shade trees"
+          "id": "Barisan pohon muda di pinggir pagar",
+          "en": "Young trees along the fence"
         },
         "full": {
-          "id": "Menanam pohon peneduh dan merawatnya sampai tumbuh besar",
-          "en": "Plant shade trees and look after them until they grow tall"
+          "id": "Memilih jenis yang bakal meneduhkan sekolah sepuluh tahun lagi",
+          "en": "Choosing kinds that will shade the school in ten years"
         },
         "mean": {
           "id": "Kamu senang merawat sesuatu yang hasilnya baru terasa bertahun-tahun kemudian.",
@@ -1903,12 +1903,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Mendata pohon dan burung",
-          "en": "Surveying trees and birds"
+          "id": "Papan nama tiap pohon dan burungnya",
+          "en": "Name signs for each tree and its birds"
         },
         "full": {
-          "id": "Mencatat jenis pohon dan burung di sekitar sekolah, lalu membuat petanya",
-          "en": "Note the trees and birds around the school, then make a map"
+          "id": "Mendata siapa saja yang hidup di halaman ini",
+          "en": "Recording everything that lives in this yard"
         },
         "mean": {
           "id": "Kamu senang mengenali isi alam di sekitarmu dan mencatatnya rapi.",
@@ -1936,12 +1936,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Mengeringkan dan mengemas panen",
-          "en": "Drying and packing the harvest"
+          "id": "Rak keripik daun dan bunga kering",
+          "en": "A shelf of leaf crisps and dried flowers"
         },
         "full": {
-          "id": "Mengeringkan dan mengemas cabai dari kebun untuk dijual di bazar",
-          "en": "Dry and pack chillies from the garden to sell at the bazaar"
+          "id": "Mengeringkan dan mengemas panen supaya bisa disimpan",
+          "en": "Drying and packing the harvest so it keeps"
         },
         "mean": {
           "id": "Kamu tertarik pada apa yang terjadi pada hasil kebun setelah dipanen.",
@@ -1974,8 +1974,8 @@
     "rumpun": "P",
     "bidang": "P1",
     "q": {
-      "id": "Desa kakekmu dekat hutan. Akhir-akhir ini sering terjadi longsor kecil dan hasil kebun menurun. Apa yang paling ingin kamu lakukan bersama warga?",
-      "en": "Your grandfather's village is near a forest. Lately there are small landslides and poorer harvests. What would you most like to do with residents?"
+      "id": "Kebun kakek di pinggir hutan makin susah panen dan lerengnya mulai longsor. Kakek bilang, “Coba kamu lihat sendiri.” Kamu mulai dari mana?",
+      "en": "Grandpa's garden by the forest yields less and the slope is slipping. “Go see for yourself,” he says. Where do you start?"
     },
     "img": {
       "scene": "Desa di lereng bukit dekat hutan, dengan kebun kopi, sawah, dan lereng gundul; remaja dan warga membawa bibit pohon.",
@@ -1985,12 +1985,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Menghijaukan lereng gundul",
-          "en": "Replanting the bare slope"
+          "id": "Dari lereng yang gundul",
+          "en": "From the bare slope"
         },
         "full": {
-          "id": "Menanam pohon berakar kuat di lereng yang gundul",
-          "en": "Plant trees with strong roots on a bare slope"
+          "id": "Mencari pohon yang akarnya bisa mengikat tanah",
+          "en": "Finding trees whose roots can hold the soil"
         },
         "mean": {
           "id": "Kamu senang memulihkan alam yang rusak dengan cara yang hasilnya bertahan lama.",
@@ -2018,12 +2018,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Ikut menjaga hutan desa",
-          "en": "Helping guard the village forest"
+          "id": "Dari jalan setapak penjaga hutan",
+          "en": "From the forest guard's trail"
         },
         "full": {
-          "id": "Berkeliling hutan bersama petugas dan mencatat jejak satwa",
-          "en": "Walking the forest with rangers and noting animal tracks"
+          "id": "Ikut berkeliling untuk tahu bagian mana yang sering ditebang",
+          "en": "Joining the patrol to see where trees get cut"
         },
         "mean": {
           "id": "Kamu tertarik pada hutan, satwanya, dan cara warga menjaganya bersama.",
@@ -2051,12 +2051,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Mempelajari peran lebah hutan",
-          "en": "Learning what forest bees do"
+          "id": "Dari sarang lebah di pohon tua",
+          "en": "From the bees' nest in an old tree"
         },
         "full": {
-          "id": "Mencari tahu bagaimana lebah membantu penyerbukan pohon dan mengapa hutannya perlu dijaga",
-          "en": "Finding out how bees pollinate trees and why their forest needs care"
+          "id": "Mencari hubungan lebah, bunga hutan, dan hasil kebun",
+          "en": "Finding the link between bees, forest flowers and crops"
         },
         "mean": {
           "id": "Kamu tertarik pada hubungan hewan dan pohon di hutan.",
@@ -2085,12 +2085,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Membuat kebun bertingkat",
-          "en": "Building terraced beds"
+          "id": "Dari tanah yang bisa dibuat bertingkat",
+          "en": "From ground that could be terraced"
         },
         "full": {
-          "id": "Mengubah lahan miring menjadi kebun bertingkat supaya tanah tidak terbawa hujan",
-          "en": "Turn a sloping plot into terraces so rain does not wash the soil away"
+          "id": "Menggambar teras supaya air dan pupuk tidak hanyut",
+          "en": "Sketching terraces so water and feed don't wash off"
         },
         "mean": {
           "id": "Kamu senang mengatur lahan supaya tanaman tumbuh baik dan tanahnya terjaga.",
@@ -2118,12 +2118,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Memeriksa tanah kebun warga",
-          "en": "Checking the garden soil"
+          "id": "Dari segenggam tanah kebun",
+          "en": "From a handful of garden soil"
         },
         "full": {
-          "id": "Memeriksa tanah kebun dan mencoba campuran kompos yang cocok",
-          "en": "Check the garden soil and try a compost mix that suits it"
+          "id": "Membandingkan warna, bau, dan airnya dengan kebun sebelah",
+          "en": "Comparing its colour, smell and moisture with next door's"
         },
         "mean": {
           "id": "Kamu penasaran pada apa yang membuat tanah subur atau tidak.",
@@ -2151,19 +2151,19 @@
       {
         "k": "F",
         "t": {
-          "id": "Mengapa tanaman kopi layu?",
-          "en": "Why are the coffee plants wilting?"
+          "id": "Dari pohon kopi yang daunnya menguning",
+          "en": "From the coffee with yellow leaves"
         },
         "full": {
-          "id": "Mencari penyebab tanaman kopi layu supaya tidak menyebar ke kebun lain",
-          "en": "Find out why coffee plants wilt so it does not spread to other gardens"
+          "id": "Mencari tahu apakah penyebabnya jamur, serangga, atau akarnya",
+          "en": "Finding out if it's fungus, insects or the roots"
         },
         "mean": {
           "id": "Kamu senang menyelidiki masalah tanaman sampai ketemu penyebabnya.",
           "en": "You enjoy tracking down what is wrong with plants."
         },
         "ex": {
-          "id": "Kamu suka menebak mengapa tanaman di rumah tiba-tiba layu.",
+          "id": "Kamu suka menebak kenapa tanaman di rumah tiba-tiba layu.",
           "en": "You like guessing why a plant at home suddenly wilts."
         },
         "calm": {
@@ -2184,12 +2184,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Membuat kompos untuk kebun warga",
-          "en": "Making compost for the farms"
+          "id": "Dari tumpukan daun yang selalu dibakar",
+          "en": "From the leaves that always get burned"
         },
         "full": {
-          "id": "Mengolah daun kering dan kotoran kambing menjadi kompos",
-          "en": "Turn dry leaves and goat manure into compost"
+          "id": "Mengubahnya jadi kompos untuk mengembalikan kesuburan",
+          "en": "Turning them into compost to restore the soil"
         },
         "mean": {
           "id": "Kamu tertarik pada cara menyuburkan tanaman dengan bahan yang tersedia di sekitar.",
@@ -2217,12 +2217,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Menjernihkan mata air",
-          "en": "Cleaning the village spring"
+          "id": "Dari mata air yang mulai keruh",
+          "en": "From the spring that's clouding"
         },
         "full": {
-          "id": "Membuat saringan sederhana untuk mata air yang keruh setelah longsor",
-          "en": "Make a simple filter for a spring that turned muddy after a landslide"
+          "id": "Mencari sumber kotorannya dan membuat saringan bersama warga",
+          "en": "Finding what dirties it and building a filter with residents"
         },
         "mean": {
           "id": "Kamu tertarik membuat alat yang menjaga air dan lingkungan tetap bersih.",
@@ -2255,8 +2255,8 @@
     "rumpun": "P",
     "bidang": "P2",
     "q": {
-      "id": "Pamanmu punya kandang ayam, beberapa kambing, dan kolam ikan. Selama liburan kamu boleh membantu. Apa yang paling ingin kamu urus?",
-      "en": "Your uncle in the village keeps chickens, a few goats and a fish pond. During the holidays you can help out. What would you like to look after while there?"
+      "id": "Pamanmu menitipkan ayam, kambing, dan kolam ikannya selama lima hari. Pesan suaranya panjang, tapi satu bagian kamu putar ulang. Bagian mana?",
+      "en": "Your uncle leaves you his chickens, goats and fish pond for five days. You replay one part of his long voice note. Which?"
     },
     "img": {
       "scene": "Pekarangan desa dengan kandang ayam, kambing, dan kolam ikan; seorang remaja membantu pamannya membawa ember pakan.",
@@ -2266,19 +2266,19 @@
       {
         "k": "A",
         "t": {
-          "id": "Mencampur pakan kambing",
-          "en": "Mixing goat feed"
+          "id": "“Kambing yang kecil makannya beda, ya”",
+          "en": "“The small goat eats differently”"
         },
         "full": {
-          "id": "Mencampur pakan dan menimbang berat kambing setiap minggu",
-          "en": "Mix feed and weigh the goats every week"
+          "id": "Mencari campuran rumput dan pakan yang pas untuk tiap umur",
+          "en": "Finding the right mix of grass and feed for each age"
         },
         "mean": {
           "id": "Kamu senang mencari cara supaya hewan tumbuh sehat dan besar.",
           "en": "You enjoy finding ways to help animals grow healthy and strong."
         },
         "ex": {
-          "id": "Kamu penasaran mengapa kucingmu gemuk saat makanannya diganti.",
+          "id": "Kamu penasaran kenapa kucingmu gemuk saat makanannya diganti.",
           "en": "You wondered why your cat got chubby when its food changed."
         },
         "calm": {
@@ -2299,12 +2299,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Menata kandang ayam",
-          "en": "Setting up the hen house"
+          "id": "“Kalau panas, buka sisi kandang yang kiri”",
+          "en": "“If it's hot, open the left side”"
         },
         "full": {
-          "id": "Mengatur kandang supaya sejuk dan bersih untuk ayam",
-          "en": "Arrange the coop so it is cool and clean for the chickens"
+          "id": "Mengatur udara dan alas supaya ayamnya tidak stres",
+          "en": "Managing air and bedding so the hens don't stress"
         },
         "mean": {
           "id": "Kamu tertarik pada cara membuat tempat hidup hewan nyaman dan teratur.",
@@ -2318,7 +2318,7 @@
           "id": "Kandang bisa ditata ulang setelah melihat ayamnya bergerak.",
           "en": "You can rearrange the coop after watching the chickens move."
         },
-        "icon": "egg",
+        "icon": "fan",
         "w": {
           "systems": 2,
           "structured": 2
@@ -2332,12 +2332,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Memilih induk kambing",
-          "en": "Choosing the best breeding goats"
+          "id": "“Nanti bantu paman pilih induk yang bagus”",
+          "en": "“Help me choose a good mother goat”"
         },
         "full": {
-          "id": "Memilih induk kambing yang sehat supaya anaknya tumbuh kuat",
-          "en": "Choose healthy parent goats so their kids grow strong"
+          "id": "Mencatat anak kambing mana yang tumbuh sehat dan dari induk siapa",
+          "en": "Noting which kids grow well and from which mother"
         },
         "mean": {
           "id": "Kamu penasaran bagaimana sifat baik bisa diturunkan dari induk ke anaknya.",
@@ -2365,12 +2365,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Memeriksa air kolam",
-          "en": "Keeping the pond water clear"
+          "id": "“Airnya jangan sampai hijau pekat”",
+          "en": "“Don't let the water go thick green”"
         },
         "full": {
-          "id": "Memeriksa air kolam setiap pagi supaya ikan tetap sehat",
-          "en": "Check the pond water every morning so the fish stay healthy"
+          "id": "Memeriksa warna, bau, dan ikan yang naik ke permukaan",
+          "en": "Checking colour, smell and fish coming up for air"
         },
         "mean": {
           "id": "Kamu senang merawat tempat hidup ikan supaya mereka tumbuh dengan baik.",
@@ -2398,12 +2398,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Memilih benih ikan",
-          "en": "Picking tilapia fry"
+          "id": "“Benihnya datang Rabu, pilih yang lincah”",
+          "en": "“Fry arrive Wednesday, pick lively ones”"
         },
         "full": {
-          "id": "Memilih benih ikan nila yang sehat untuk dipelihara di kolam",
-          "en": "Choosing healthy tilapia fry for the pond"
+          "id": "Memisahkan ukuran supaya yang kecil tidak kalah makan",
+          "en": "Sorting sizes so small ones aren't outeaten"
         },
         "mean": {
           "id": "Kamu tertarik pada cara membesarkan ikan dari kecil sampai siap panen.",
@@ -2431,12 +2431,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Menangkap ikan di waduk",
-          "en": "Netting fish in the reservoir"
+          "id": "“Kalau mau, ikut Pak Dar ke waduk”",
+          "en": "“Go to the reservoir with Pak Dar”"
         },
         "full": {
-          "id": "Ikut paman menjala ikan di waduk dan mengukur ikan yang boleh diambil",
-          "en": "Netting fish in the reservoir with your uncle and measuring which may be kept"
+          "id": "Belajar memasang jaring tanpa mengambil ikan yang masih kecil",
+          "en": "Learning to set nets without taking young fish"
         },
         "mean": {
           "id": "Kamu senang menangkap ikan di alam sambil menjaga supaya ikannya tidak habis.",
@@ -2450,7 +2450,7 @@
           "id": "Pulang tanpa ikan juga sering terjadi.",
           "en": "Coming home without fish happens often too."
         },
-        "icon": "waves",
+        "icon": "sailboat",
         "w": {
           "adaptability": 2,
           "curiosity": 2
@@ -2464,12 +2464,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Menjaga ikan tetap segar",
-          "en": "Keeping the catch fresh"
+          "id": "“Ikan hasil panen langsung masuk es”",
+          "en": "“Put the catch on ice at once”"
         },
         "full": {
-          "id": "Menyimpan ikan dengan es supaya tetap segar sampai ke pasar",
-          "en": "Keep fish on ice so they are still fresh at the market"
+          "id": "Mengatur lapisan es supaya tetap segar sampai pembeli datang",
+          "en": "Layering ice so it stays fresh until buyers come"
         },
         "mean": {
           "id": "Kamu tertarik pada cara menjaga mutu ikan dari air sampai ke pembeli.",
@@ -2497,12 +2497,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Membantu dokter hewan",
-          "en": "Helping the vet"
+          "id": "“Dokter hewan datang Kamis”",
+          "en": "“The vet comes Thursday”"
         },
         "full": {
-          "id": "Membantu dokter hewan yang datang memeriksa kambing pincang",
-          "en": "Helping the vet who comes to see a limping goat"
+          "id": "Menyiapkan catatan makan dan batuk kambing untuk ditanyakan",
+          "en": "Preparing notes on the goat's eating and cough"
         },
         "mean": {
           "id": "Kamu paling tergerak saat ada hewan yang sakit dan butuh pertolongan.",
@@ -2535,8 +2535,8 @@
     "rumpun": "P",
     "bidang": "P2",
     "q": {
-      "id": "Kelasmu berkunjung ke desa pesisir yang punya pelabuhan ikan, tambak, dan kandang ternak warga. Kegiatan mana yang paling ingin kamu ikuti?",
-      "en": "Your class visits a coastal village with a fishing harbour, ponds and livestock pens. Which activity would you most like to join?"
+      "id": "Di desa pesisir ada pelabuhan ikan, tambak, dan kandang. Kamu pulang dengan satu foto terbaik. Fotonya tentang apa?",
+      "en": "The coastal village has a fishing port, ponds and pens. You go home with one best photo. What's it of?"
     },
     "img": {
       "scene": "Pelabuhan ikan dengan perahu nelayan, tambak udang, tali rumput laut, kandang bebek, dan siswa berseragam membawa buku catatan.",
@@ -2546,12 +2546,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Mengenal jaring yang aman bagi penyu",
-          "en": "Choosing turtle-safe nets"
+          "id": "Penyu yang lolos lewat pintu jaring",
+          "en": "A turtle slipping out of a net"
         },
         "full": {
-          "id": "Mencari tahu bentuk jaring yang tidak ikut menangkap penyu dan ikan kecil",
-          "en": "Learning which nets do not catch turtles and small fish"
+          "id": "Mencari tahu bagaimana alat tangkap bisa dibuat lebih ramah",
+          "en": "Finding out how gear can be made kinder"
         },
         "mean": {
           "id": "Kamu ingin ikan tetap bisa ditangkap tanpa merusak laut.",
@@ -2565,7 +2565,7 @@
           "id": "Kamu bisa mulai dari melihat gambar jaringnya.",
           "en": "You can start by looking at pictures of the nets."
         },
-        "icon": "anchor",
+        "icon": "fish",
         "w": {
           "reflective": 2,
           "problem_solving": 2
@@ -2579,12 +2579,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Menghitung hasil tangkapan",
-          "en": "Counting the monthly catch"
+          "id": "Papan tulis penuh angka tangkapan",
+          "en": "A board full of catch numbers"
         },
         "full": {
-          "id": "Mencatat hasil tangkapan supaya nelayan tahu kapan ikan perlu waktu untuk berkembang biak",
-          "en": "Recording catches so fishers know when fish need time to breed"
+          "id": "Menghitung jenis ikan yang makin jarang dibawa pulang",
+          "en": "Counting which fish are brought in less and less"
         },
         "mean": {
           "id": "Kamu senang membaca angka untuk menjaga sesuatu tetap cukup di masa depan.",
@@ -2612,12 +2612,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Merawat tambak udang",
-          "en": "Looking after shrimp ponds"
+          "id": "Kincir di tambak udang saat fajar",
+          "en": "Paddle wheels at dawn on a shrimp pond"
         },
         "full": {
-          "id": "Membantu di tambak udang dan mencari tahu pengaruh cuaca pada udang",
-          "en": "Helping at a shrimp pond and learning how weather affects shrimp"
+          "id": "Menyelidiki kenapa udang butuh air yang terus bergerak",
+          "en": "Finding out why shrimp need moving water"
         },
         "mean": {
           "id": "Kamu penasaran pada cara membesarkan hewan air dalam jumlah banyak.",
@@ -2645,12 +2645,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Merawat rumput laut",
-          "en": "Tending seaweed lines"
+          "id": "Tali panjang penuh rumput laut",
+          "en": "Long ropes heavy with seaweed"
         },
         "full": {
-          "id": "Membantu warga mengikat bibit rumput laut pada tali",
-          "en": "Helping residents tie seaweed seedlings to ropes"
+          "id": "Mengikuti petani mengikat bibit dan menjaga jaraknya",
+          "en": "Following farmers as they tie and space seedlings"
         },
         "mean": {
           "id": "Kamu senang ikut menanam dan memanen tanaman laut bersama warga.",
@@ -2678,12 +2678,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Memberi makan bebek",
-          "en": "Raising ducks by the ponds"
+          "id": "Seratus bebek yang pulang sendiri",
+          "en": "A hundred ducks walking home"
         },
         "full": {
-          "id": "Membuat pakan bebek dari sisa ikan",
-          "en": "Making duck feed from leftover fish"
+          "id": "Mempelajari makanan apa yang bikin telurnya asin enak",
+          "en": "Finding out what feed makes their eggs so good"
         },
         "mean": {
           "id": "Kamu tertarik pada cara beternak yang hemat dan memanfaatkan bahan sekitar.",
@@ -2711,12 +2711,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Mengamati cara merawat ternak",
-          "en": "Seeing how livestock are cared for"
+          "id": "Peternak yang mengelus sapinya",
+          "en": "A farmer stroking his cow"
         },
         "full": {
-          "id": "Mengamati cara warga memberi pakan supaya sapi tetap sehat saat kemarau",
-          "en": "Seeing how residents feed cattle so they stay healthy in the dry season"
+          "id": "Melihat bagaimana ia tahu sapinya sehat dari jauh",
+          "en": "Seeing how he knows from afar that she's healthy"
         },
         "mean": {
           "id": "Kamu senang memikirkan cara menjaga ternak tetap sehat dan produktif.",
@@ -2744,12 +2744,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Mengenal kesehatan satwa pesisir",
-          "en": "Learning about coastal animals' health"
+          "id": "Dokter hewan dan burung laut yang terluka",
+          "en": "A vet with an injured seabird"
         },
         "full": {
-          "id": "Mengikuti dokter hewan yang memeriksa hewan di sekitar pelabuhan",
-          "en": "Joining a vet who checks animals around the harbour"
+          "id": "Menyimak langkahnya sampai burung itu bisa dilepas lagi",
+          "en": "Following the steps until it can fly free"
         },
         "mean": {
           "id": "Kamu tertarik mempelajari kesehatan hewan di sekitar pantai.",
@@ -2777,12 +2777,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Mengapa karang memutih?",
-          "en": "Why does coral turn white?"
+          "id": "Karang yang memutih di air jernih",
+          "en": "Corals turned white in clear water"
         },
         "full": {
-          "id": "Mencari tahu mengapa sebagian karang di dekat pantai kehilangan warnanya",
-          "en": "Finding out why some coral near the shore loses its colour"
+          "id": "Menelusuri apa yang berubah di laut sekitarnya",
+          "en": "Finding out what changed in the sea around them"
         },
         "mean": {
           "id": "Kamu penasaran pada lautnya sendiri: arus, airnya, dan karang.",
@@ -2815,8 +2815,8 @@
     "rumpun": "P",
     "bidang": "P3",
     "q": {
-      "id": "Usaha keripik pisang keluargamu mulai menerima banyak pesanan dari luar kota. Bagian mana yang paling ingin kamu bantu?",
-      "en": "Your family's banana chip business is getting lots of orders from other towns. Everyone is busy helping. What would you like to help your family with?"
+      "id": "Keripik pisang keluargamu mendadak dipesan toko di luar kota. Ada satu hal yang bikin kamu kepikiran sampai mau tidur. Apa?",
+      "en": "Shops out of town suddenly order your family's banana chips. One thing stays on your mind at bedtime. What?"
     },
     "img": {
       "scene": "Dapur rumah yang dijadikan tempat produksi keripik pisang, dengan tandan pisang, wajan, dan tumpukan kemasan.",
@@ -2826,19 +2826,19 @@
       {
         "k": "A",
         "t": {
-          "id": "Membuat keripik tetap renyah",
-          "en": "Keeping chips crunchy"
+          "id": "“Sampai sana masih renyah nggak, ya?”",
+          "en": "“Will they still be crisp on arrival?”"
         },
         "full": {
-          "id": "Mencari cara menyimpan keripik supaya tetap renyah selama sebulan",
-          "en": "Find a way to store chips so they stay crunchy for a month"
+          "id": "Mencoba suhu goreng dan bungkus yang menahan udara lembap",
+          "en": "Testing frying heat and packs that keep damp out"
         },
         "mean": {
           "id": "Kamu penasaran pada apa yang membuat makanan tahan lama dan tetap aman.",
           "en": "You are curious about what keeps food lasting and safe."
         },
         "ex": {
-          "id": "Kamu pernah heran mengapa roti di rumah berjamur lebih cepat dari roti toko.",
+          "id": "Kamu pernah heran kenapa roti di rumah berjamur lebih cepat dari roti toko.",
           "en": "You have wondered why homemade bread goes mouldy faster than shop bread."
         },
         "calm": {
@@ -2859,12 +2859,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Mengadakan uji rasa",
-          "en": "Running a taste test"
+          "id": "“Rasa mana yang orang sana suka?”",
+          "en": "“Which flavour will they like?”"
         },
         "full": {
-          "id": "Meminta teman mencicipi beberapa bumbu dan mencatat yang paling disukai",
-          "en": "Ask friends to taste several seasonings and note the favourite"
+          "id": "Mengadakan uji rasa tanpa memberi tahu mereknya",
+          "en": "Running a blind taste test"
         },
         "mean": {
           "id": "Kamu senang meracik rasa dan mencari tahu apa yang disukai banyak orang.",
@@ -2892,12 +2892,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Mengatur urutan kerja",
-          "en": "Organising the production line"
+          "id": "“Kenapa bagian mengupas selalu numpuk?”",
+          "en": "“Why does peeling always pile up?”"
         },
         "full": {
-          "id": "Mengatur urutan dari mengupas sampai mengemas supaya pekerjaan lebih cepat",
-          "en": "Arrange the steps from peeling to packing so the work goes faster"
+          "id": "Mengatur ulang urutan kerja supaya semua bagian seimbang",
+          "en": "Reordering the work so every step keeps pace"
         },
         "mean": {
           "id": "Kamu senang membuat pekerjaan banyak orang berjalan lancar dan efisien.",
@@ -2926,12 +2926,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Memanfaatkan kulit pisang",
-          "en": "Using the leftover peels"
+          "id": "“Kulit pisang sekarung itu sayang banget”",
+          "en": "“A sackful of peel, what a waste”"
         },
         "full": {
-          "id": "Mengolah kulit pisang menjadi pakan ternak atau pupuk",
-          "en": "Turn banana peel into animal feed or fertiliser"
+          "id": "Mencari produk lain yang bisa dibuat dari sisanya",
+          "en": "Finding another product to make from the leftovers"
         },
         "mean": {
           "id": "Kamu tertarik mengubah sisa produksi menjadi sesuatu yang berguna.",
@@ -2959,12 +2959,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Menjaga mutu pisang",
-          "en": "Checking banana quality"
+          "id": "“Pisang hari ini kok beda sama kemarin?”",
+          "en": "“Why are today's bananas different?”"
         },
         "full": {
-          "id": "Memilih pisang dari petani supaya mutu keripik selalu sama",
-          "en": "Selecting farmers' bananas so chip quality stays the same"
+          "id": "Membuat patokan matang dan ukuran yang gampang dicek",
+          "en": "Setting ripeness and size standards that are easy to check"
         },
         "mean": {
           "id": "Kamu senang menjaga supaya hasil olahan selalu sama baiknya.",
@@ -2992,12 +2992,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Menghitung kebutuhan pisang",
-          "en": "Planning the banana supply"
+          "id": "“Butuh berapa tandan buat 500 bungkus?”",
+          "en": "“How many bunches for 500 packs?”"
         },
         "full": {
-          "id": "Menghitung berapa pisang yang perlu dibeli dari petani setiap minggu",
-          "en": "Work out how many bananas to buy from farmers each week"
+          "id": "Menghitung bahan, susut, dan waktu pemesanannya",
+          "en": "Working out supplies, shrinkage and order times"
         },
         "mean": {
           "id": "Kamu senang merencanakan bahan supaya produksi lancar dan tidak ada yang busuk.",
@@ -3026,12 +3026,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Merakit alat pengiris pisang",
-          "en": "Building a banana slicer"
+          "id": "“Ibu capek mengiris satu-satu”",
+          "en": "“Mum's tired of slicing by hand”"
         },
         "full": {
-          "id": "Merakit alat supaya irisan pisang sama tipis",
-          "en": "Build a tool that cuts banana slices evenly thin"
+          "id": "Merakit pengiris yang hasilnya sama tebal dan aman buat jari",
+          "en": "Building a slicer that cuts evenly and keeps fingers safe"
         },
         "mean": {
           "id": "Kamu senang membuat alat yang mempercepat pekerjaan tangan.",
@@ -3059,12 +3059,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Membuat pengering tenaga matahari",
-          "en": "Making a solar dryer"
+          "id": "“Musim hujan begini keringnya gimana?”",
+          "en": "“How do we dry them in the rains?”"
         },
         "full": {
-          "id": "Merancang kotak pengering yang memakai panas matahari untuk pisang",
-          "en": "Designing a box that dries bananas with the sun's heat"
+          "id": "Merancang kotak pengering yang memakai panas matahari",
+          "en": "Designing a drying box that uses the sun's heat"
         },
         "mean": {
           "id": "Kamu senang merancang alat yang memanfaatkan panas, udara, dan cahaya.",
@@ -3097,8 +3097,8 @@
     "rumpun": "P",
     "bidang": "P3",
     "q": {
-      "id": "Petani kopi di desa temanmu menjual biji mentah dengan harga murah. Kelasmu ingin membantu lewat proyek bersama. Bagian mana yang paling ingin kamu kerjakan?",
-      "en": "Coffee farmers in your friend's village sell raw beans cheaply. Your class wants to help them through a joint project. How would you like to help?"
+      "id": "Petani kopi di desa temanmu menjual biji mentah dengan harga murah. Kelasmu dikasih sekarung untuk dicoba. Kamu apakan?",
+      "en": "Coffee farmers near your friend's village sell raw beans for little. Your class gets one sack to play with. What do you do?"
     },
     "img": {
       "scene": "Halaman rumah petani kopi di desa dengan biji kopi dijemur di terpal, alat sangrai, dan siswa yang mencatat.",
@@ -3108,12 +3108,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Mencari cara menyangrai kopi",
-          "en": "Finding the best roast"
+          "id": "Menyangrainya dalam lima tingkat warna",
+          "en": "Roast it to five shades"
         },
         "full": {
-          "id": "Mencoba lama dan panas menyangrai supaya aroma kopinya harum",
-          "en": "Trying roasting times and heat for the best aroma"
+          "id": "Mencicip dan mencatat kapan rasa pahit mulai menutupi rasa buah",
+          "en": "Tasting and noting when bitter hides the fruity notes"
         },
         "mean": {
           "id": "Kamu penasaran bagaimana cara mengolah bisa mengubah rasa dan aroma makanan.",
@@ -3141,26 +3141,26 @@
       {
         "k": "B",
         "t": {
-          "id": "Membuat kopi botol yang tahan lama",
-          "en": "Making safe bottled coffee"
+          "id": "Mengubahnya jadi kopi botol yang awet",
+          "en": "Turn it into bottled coffee that keeps"
         },
         "full": {
-          "id": "Mencari cara supaya kopi dalam botol tetap aman diminum selama beberapa hari",
-          "en": "Find a way to keep bottled coffee safe to drink for several days"
+          "id": "Mencari cara menjaga rasa tanpa cepat asam",
+          "en": "Finding ways to hold the taste without souring"
         },
         "mean": {
           "id": "Kamu tertarik membuat minuman yang aman meski disimpan dan dikirim jauh.",
           "en": "You are interested in drinks that stay safe even when stored and shipped."
         },
         "ex": {
-          "id": "Kamu pernah melihat tanggal kedaluwarsa dan bertanya mengapa bisa selama itu.",
+          "id": "Kamu pernah melihat tanggal kedaluwarsa dan bertanya kenapa bisa selama itu.",
           "en": "You have looked at an expiry date and wondered how it can last so long."
         },
         "calm": {
           "id": "Botol yang bersih adalah langkah pertamanya.",
           "en": "A clean bottle is the first step."
         },
-        "icon": "milk",
+        "icon": "package",
         "w": {
           "scientific": 2,
           "structured": 2
@@ -3174,12 +3174,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Merancang tempat mengolah kopi",
-          "en": "Planning a village workshop"
+          "id": "Menggambar rumah olah kopi di desa",
+          "en": "Draw a coffee house for the village"
         },
         "full": {
-          "id": "Merancang urutan kerja di tempat pengolahan kopi kecil",
-          "en": "Planning the workflow of a small coffee workshop"
+          "id": "Mengatur alur dari ceri merah sampai biji kering",
+          "en": "Planning the flow from red cherry to dry bean"
         },
         "mean": {
           "id": "Kamu senang melihat gambaran besar: bagaimana bahan, alat, dan orang bekerja bersama.",
@@ -3209,12 +3209,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Memilah biji kopi",
-          "en": "Sorting beans for quality"
+          "id": "Memisahkan yang bagus dan yang cacat",
+          "en": "Sort good beans from flawed ones"
         },
         "full": {
-          "id": "Memilah biji yang cacat supaya mutu kopi tetap baik",
-          "en": "Sorting out flawed beans to keep quality good"
+          "id": "Membuat cara memilah yang bisa dipakai semua petani",
+          "en": "Making a sorting method every farmer can use"
         },
         "mean": {
           "id": "Kamu senang memastikan hasil panen diolah dengan cara yang tepat dan seragam.",
@@ -3243,12 +3243,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Merancang alat pengupas kopi",
-          "en": "Designing a coffee huller"
+          "id": "Mengupasnya dengan alat buatan sendiri",
+          "en": "Peel it with a home-made machine"
         },
         "full": {
-          "id": "Merancang alat pengupas kulit kopi yang bisa dipakai bergantian",
-          "en": "Design a coffee husking tool that people can take turns using"
+          "id": "Merakit pengupas dari barang yang mudah diperbaiki di desa",
+          "en": "Building a peeler from parts that are easy to fix locally"
         },
         "mean": {
           "id": "Kamu senang membayangkan dan membuat alat yang memudahkan kerja petani.",
@@ -3276,12 +3276,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Membuat alat pengukur kekeringan biji",
-          "en": "Making a dryness indicator"
+          "id": "Mengecek kering atau belum tanpa menebak",
+          "en": "Test dryness without guessing"
         },
         "full": {
-          "id": "Membuat alat sederhana yang memberi tanda saat biji kopi sudah kering",
-          "en": "Make a simple device that signals when the coffee beans are dry enough"
+          "id": "Membuat alat pengukur sederhana supaya bijinya tidak berjamur",
+          "en": "Making a simple gauge so beans don't go mouldy"
         },
         "mean": {
           "id": "Kamu tertarik pada alat yang membantu orang tahu kapan sesuatu sudah siap.",
@@ -3309,12 +3309,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Membuat kopi susu rendah gula",
-          "en": "Making low-sugar milk coffee"
+          "id": "Membuat kopi susu yang gulanya sedikit",
+          "en": "Make a low-sugar milk coffee"
         },
         "full": {
-          "id": "Mencari resep kopi susu yang tetap enak dengan gula lebih sedikit",
-          "en": "Finding a tasty milk coffee recipe with less sugar"
+          "id": "Mencari takaran yang tetap enak buat remaja",
+          "en": "Finding a mix teens still enjoy"
         },
         "mean": {
           "id": "Kamu peduli pada pengaruh makanan dan minuman terhadap tubuh orang.",
@@ -3328,7 +3328,7 @@
           "id": "Kurangi gulanya sedikit demi sedikit, lalu minta teman mencicipi.",
           "en": "Cut the sugar bit by bit, then ask friends to taste."
         },
-        "icon": "heart-pulse",
+        "icon": "milk",
         "w": {
           "social": 2,
           "scientific": 2
@@ -3342,12 +3342,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Mencoba fermentasi kopi",
-          "en": "Trying coffee fermentation"
+          "id": "Membiarkannya berfermentasi beda lama",
+          "en": "Let it ferment for different times"
         },
         "full": {
-          "id": "Merendam biji kopi dengan ragi, seperti pada tapai, untuk mencari rasa baru",
-          "en": "Soaking beans with yeast, as in tapai, to find a new flavour"
+          "id": "Membandingkan aroma setelah satu, dua, dan tiga hari",
+          "en": "Comparing the aroma after one, two and three days"
         },
         "mean": {
           "id": "Kamu penasaran pada makhluk kecil tak terlihat yang bisa mengubah rasa makanan.",
@@ -3380,8 +3380,8 @@
     "rumpun": "P",
     "bidang": "P4",
     "q": {
-      "id": "Kamu membantu bibimu berjualan sayur dan ikan di pasar pagi. Harganya sering naik turun. Bagian mana yang paling ingin kamu bantu?",
-      "en": "You help your aunt sell vegetables and fish at the morning market. Prices often change. Which part would you most like to help with?"
+      "id": "Subuh di pasar bersama bibimu yang jualan sayur dan ikan. Ia bertanya, “Menurutmu kita ubah apa?” Jawabanmu?",
+      "en": "It's dawn at the market with your aunt, who sells veg and fish. “What should we change?” she asks. Your answer?"
     },
     "img": {
       "scene": "Lapak pasar pagi dengan tumpukan sayur dan baskom ikan; seorang remaja membantu budenya melayani pembeli.",
@@ -3391,12 +3391,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Mencari pembeli tetap",
-          "en": "Finding direct buyers"
+          "id": "“Cari warung yang mau beli tiap hari”",
+          "en": "“Find stalls that buy every day”"
         },
         "full": {
-          "id": "Mencari warung atau katering yang mau membeli sayur secara rutin",
-          "en": "Look for food stalls or caterers who will buy vegetables regularly"
+          "id": "Menawarkan jadwal dan harga tetap supaya sayurnya pasti laku",
+          "en": "Offering a fixed schedule and price so the veg always sells"
         },
         "mean": {
           "id": "Kamu senang membuka jalan baru supaya hasil petani sampai ke pembeli yang tepat.",
@@ -3424,12 +3424,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Mencari musim yang paling untung",
-          "en": "Tracking the best seasons"
+          "id": "“Jangan jual cabai banyak di bulan ini”",
+          "en": "“Don't stock much chilli this month”"
         },
         "full": {
-          "id": "Membandingkan modal dan harga sayur untuk melihat musim yang paling untung",
-          "en": "Compare costs and vegetable prices to see which season pays best"
+          "id": "Membaca catatan harga untuk tahu kapan untungnya paling besar",
+          "en": "Reading price records to see when profit is highest"
         },
         "mean": {
           "id": "Kamu senang membaca angka untuk membantu orang mengambil keputusan.",
@@ -3457,12 +3457,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Membuat lapak bersama petani",
-          "en": "Setting up a shared farmers' stall"
+          "id": "“Ajak petaninya buka lapak bareng”",
+          "en": "“Share a stall with the farmers”"
         },
         "full": {
-          "id": "Menggabungkan beberapa petani dalam satu lapak supaya bisa berjualan bersama",
-          "en": "Bring several farmers together in one stall so they can sell side by side"
+          "id": "Menyusun kerja sama supaya harga tidak lewat banyak tangan",
+          "en": "Setting up a deal with fewer middlemen"
         },
         "mean": {
           "id": "Kamu senang menyatukan orang supaya mereka lebih kuat bersama.",
@@ -3490,12 +3490,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Berbagi cara berjualan kepada petani",
-          "en": "Sharing new ideas with farmers"
+          "id": "“Petani perlu tahu apa yang dicari pembeli”",
+          "en": "“Tell farmers what buyers want”"
         },
         "full": {
-          "id": "Membuat video pendek tentang cara menjual sayur untuk petani",
-          "en": "Making a short video for farmers on selling vegetables"
+          "id": "Berbagi catatan penjualan supaya mereka menanam yang laku",
+          "en": "Sharing sales notes so they grow what sells"
         },
         "mean": {
           "id": "Kamu senang menjelaskan hal baru supaya mudah dipahami dan dipakai orang lain.",
@@ -3523,12 +3523,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Mengapa harga ikan turun?",
-          "en": "Why do fish prices fall?"
+          "id": "“Cari tahu kenapa ikan murah tiap Senin”",
+          "en": "“Find out why fish is cheap on Mondays”"
         },
         "full": {
-          "id": "Bertanya kepada nelayan mengapa harga ikan turun saat tangkapan banyak",
-          "en": "Ask fishers why fish prices fall when catches are big"
+          "id": "Menghubungkan harga dengan cuaca, hari libur, dan jumlah kapal",
+          "en": "Linking price with weather, holidays and boats"
         },
         "mean": {
           "id": "Kamu penasaran pada hal yang membuat harga hasil laut berubah.",
@@ -3556,12 +3556,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Mengatur pembelian ikan",
-          "en": "Arranging purchases from fishers"
+          "id": "“Beli ikannya jangan dari satu orang”",
+          "en": "“Don't buy fish from just one person”"
         },
         "full": {
-          "id": "Mengatur jadwal pembelian supaya ikan segar sampai di lapak",
-          "en": "Scheduling purchases so fish arrive fresh"
+          "id": "Mengatur jumlah dan pemasok supaya tidak kehabisan",
+          "en": "Balancing amounts and suppliers so you don't run out"
         },
         "mean": {
           "id": "Kamu senang membuat kerja sama dengan pemasok berjalan adil dan teratur.",
@@ -3589,12 +3589,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Membuka layanan antar ikan",
-          "en": "Starting a fish delivery service"
+          "id": "“Antar ikan ke rumah sebelum jam tujuh”",
+          "en": "“Deliver fish before seven”"
         },
         "full": {
-          "id": "Mengatur pesanan dan pengantaran ikan segar ke rumah pelanggan",
-          "en": "Handling orders and delivery of fresh fish"
+          "id": "Membuat pesanan lewat chat dan jalur antar yang cepat",
+          "en": "Taking orders by chat with a quick delivery route"
         },
         "mean": {
           "id": "Kamu senang mencari cara baru menjual hasil laut supaya lebih mudah dibeli.",
@@ -3608,7 +3608,7 @@
           "id": "Mulai dari pelanggan yang rumahnya dekat.",
           "en": "Start with customers who live nearby."
         },
-        "icon": "smartphone",
+        "icon": "fish",
         "w": {
           "initiative": 2,
           "structured": 2
@@ -3622,12 +3622,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Mengolah sayur yang tidak laku",
-          "en": "Using unsold vegetables"
+          "id": "“Sayur sisa jangan dibuang”",
+          "en": "“Don't bin leftover veg”"
         },
         "full": {
-          "id": "Mengolah sayur yang belum laku menjadi asinan atau keripik",
-          "en": "Turn unsold vegetables into pickles or chips"
+          "id": "Mengolahnya jadi acar atau bumbu siap pakai",
+          "en": "Turning it into pickles or ready-made seasoning"
         },
         "mean": {
           "id": "Kamu tertarik mengubah hasil panen menjadi produk olahan.",
@@ -3660,8 +3660,8 @@
     "rumpun": "P",
     "bidang": "P4",
     "q": {
-      "id": "Karang taruna desamu ingin membuat usaha dari hasil kebun dan tambak warga. Tugas mana yang paling ingin kamu ambil?",
-      "en": "Your village youth group wants to start a shared business from local gardens and fish ponds. You join the planning meeting. What would you offer to do?"
+      "id": "Karang taruna mau bikin usaha dari kebun dan tambak. Kalian baru punya semangat, belum punya apa-apa. Kamu datang ke rapat membawa apa?",
+      "en": "The youth group wants a business from local farms and ponds. You've got energy and nothing else. What do you bring to the meeting?"
     },
     "img": {
       "scene": "Balai desa tempat remaja rapat dengan papan tulis, contoh hasil kebun, dan udang dalam baskom.",
@@ -3671,12 +3671,12 @@
       {
         "k": "A",
         "t": {
-          "id": "Menghitung untung dan rugi menanam",
-          "en": "Comparing crop profits"
+          "id": "Hitungan satu petak sampai panen",
+          "en": "The sums for one plot to harvest"
         },
         "full": {
-          "id": "Membandingkan untung dan rugi menanam melon dan jagung",
-          "en": "Compare the gains and losses of growing melons and corn"
+          "id": "Menunjukkan berapa modal, risiko, dan sisa untungnya",
+          "en": "Showing costs, risks and what profit remains"
         },
         "mean": {
           "id": "Kamu senang menimbang pilihan dengan angka sebelum mengambil keputusan.",
@@ -3704,12 +3704,12 @@
       {
         "k": "B",
         "t": {
-          "id": "Mengajari petani mencatat penjualan",
-          "en": "Teaching farmers phone records"
+          "id": "Buku catatan yang gampang dipakai petani",
+          "en": "A record book farmers can use"
         },
         "full": {
-          "id": "Mengajari petani mencatat penjualan di buku atau HP",
-          "en": "Teaching farmers to note sales in a book or on a phone"
+          "id": "Mengajari mencatat penjualan dengan contoh sehari-hari",
+          "en": "Teaching them to log sales with everyday examples"
         },
         "mean": {
           "id": "Kamu senang membantu orang lain memakai cara baru yang memudahkan.",
@@ -3737,12 +3737,12 @@
       {
         "k": "C",
         "t": {
-          "id": "Mencari pembeli di kota",
-          "en": "Finding city markets"
+          "id": "Nomor tiga toko di kota",
+          "en": "Contacts for three city shops"
         },
         "full": {
-          "id": "Mencari toko di kota yang mau membeli hasil desa secara rutin",
-          "en": "Look for shops in the city that will buy village produce regularly"
+          "id": "Menawarkan contoh panen dan mencari tahu syarat mereka",
+          "en": "Offering samples and learning their terms"
         },
         "mean": {
           "id": "Kamu senang membuka hubungan baru supaya hasil desa punya pembeli tetap.",
@@ -3770,12 +3770,12 @@
       {
         "k": "D",
         "t": {
-          "id": "Membantu koperasi petambak",
-          "en": "Running a fish farmers' co-op"
+          "id": "Cerita dari koperasi petambak yang bangkit",
+          "en": "The tale of a pond co-op that recovered"
         },
         "full": {
-          "id": "Membantu petambak membeli pakan bersama supaya harganya lebih murah",
-          "en": "Helping pond farmers buy feed together at a lower price"
+          "id": "Mencari cara supaya petambak bisa membeli pakan bersama",
+          "en": "Finding how pond farmers could buy feed together"
         },
         "mean": {
           "id": "Kamu senang mengatur kerja sama supaya banyak orang ikut untung.",
@@ -3803,12 +3803,12 @@
       {
         "k": "E",
         "t": {
-          "id": "Mempelajari cara lelang ikan",
-          "en": "Learning how fish auctions work"
+          "id": "Video lelang ikan subuh tadi",
+          "en": "A video of this morning's fish auction"
         },
         "full": {
-          "id": "Mencari tahu bagaimana harga ikan ditentukan dalam lelang",
-          "en": "Find out how fish prices are set at an auction"
+          "id": "Menjelaskan bagaimana harga terbentuk dalam hitungan detik",
+          "en": "Explaining how a price forms in seconds"
         },
         "mean": {
           "id": "Kamu tertarik pada aturan main yang membuat jual beli hasil laut lebih adil.",
@@ -3822,7 +3822,7 @@
           "id": "Mengamati satu kali lelang sudah memberi gambaran.",
           "en": "Watching one auction already gives a picture."
         },
-        "icon": "scale",
+        "icon": "video",
         "w": {
           "analytical": 2,
           "reflective": 2
@@ -3836,12 +3836,12 @@
       {
         "k": "F",
         "t": {
-          "id": "Menjual udang ke rumah makan",
-          "en": "Selling shrimp to restaurants"
+          "id": "Daftar rumah makan yang mencari udang",
+          "en": "A list of restaurants wanting shrimp"
         },
         "full": {
-          "id": "Menawarkan udang dari tambak warga ke rumah makan",
-          "en": "Offer shrimp from local ponds to restaurants"
+          "id": "Mencocokkan ukuran, jumlah, dan jadwal kirimnya",
+          "en": "Matching size, amount and delivery times"
         },
         "mean": {
           "id": "Kamu senang mencari pembeli tetap supaya hasil tambak warga cepat terjual.",
@@ -3869,12 +3869,12 @@
       {
         "k": "G",
         "t": {
-          "id": "Memilih tanaman yang cocok",
-          "en": "Choosing suitable crops"
+          "id": "Contoh tanah dan tiga jenis bibit",
+          "en": "Soil samples and three kinds of seed"
         },
         "full": {
-          "id": "Mencari tahu tanaman yang cocok dengan tanah dan cuaca desa",
-          "en": "Find out which crops suit the village's soil and weather"
+          "id": "Mencari tanaman yang cocok sebelum bicara soal jualan",
+          "en": "Finding what grows here before talking sales"
         },
         "mean": {
           "id": "Kamu tertarik pada tanamannya sendiri dan cara merawatnya.",
@@ -3902,12 +3902,12 @@
       {
         "k": "H",
         "t": {
-          "id": "Merancang merek usaha desa",
-          "en": "Creating the village brand"
+          "id": "Nama dan gambar untuk produknya",
+          "en": "A name and picture for the product"
         },
         "full": {
-          "id": "Merancang nama dan kemasan supaya usaha desa mudah dikenal",
-          "en": "Design a name and packaging so the village business is easy to recognise"
+          "id": "Membuat merek yang bikin orang ingat desa ini",
+          "en": "Creating a brand that makes people remember the village"
         },
         "mean": {
           "id": "Kamu senang membuat sebuah usaha punya wajah dan cerita yang menarik.",
