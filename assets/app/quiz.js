@@ -134,7 +134,7 @@
       setTimeout(() => {
         const old = DH.run();
         LS.set('dh_run', old && old.order && old.order.length && !DH.result() ? old : Object.assign({ order: ['q01'], answers: {}, idx: 0, started: Date.now() }, DH.bankWanted && DH.bankWanted() === 'v2' ? { bank: 'v2' } : {}));
-        view = 'quiz'; history.replaceState(null, '', 'tes.html?lanjut=1'); DH.sfx('step'); render(); window.scrollTo(0, 0);
+        view = 'quiz'; history.replaceState(null, '', 'tes.html?lanjut=1'); DH.sfx('step'); render(); focusTop();
       }, 650);
     });
   }
@@ -147,7 +147,7 @@
         <div class="qtrack" aria-hidden="true" style="--p:${demo.p}"><i class="qtrack__done"></i>${[10, 23, 30].map(n => `<b class="qtrack__isle" style="--p:${n / 30}"></b>`).join('')}<span class="qtrack__ship" data-t="track">${SHIP}</span></div>
         <button class="qbar__pause" type="button" data-t="pause" data-demo="pause">${L('Jeda', 'Pause')}</button></div>
       <header class="qhero">
-        <figure class="qhero__art"><img src="assets/app/harbour-pier.jpg" width="800" height="446" alt="" decoding="async"></figure>
+        <figure class="qhero__art">${DH.pic('assets/app/harbour-pier.jpg', 'width="800" height="446" alt="" decoding="async"')}</figure>
         <div class="qhero__text"><h3 class="qtext" data-t="q">${esc(t(DEMO_Q))}</h3></div>
       </header>
       <div class="opts tcards" role="radiogroup" aria-label="${L('Pilihan soal latihan', 'Practice question choices')}">${DEMO_OPTS.map((o, i) => card('demo', o, demo.picked === o.k, i)).join('')}</div>
@@ -333,14 +333,14 @@
           <button class="qbar__pause" type="button" data-pause>${L('Jeda', 'Pause')}</button>
         </div>
         <header class="qhero">
-          <figure class="qhero__art"><img src="${DH.art ? DH.art(qid) : `assets/art/q/${qid}.jpg`}" width="800" height="446" alt="" decoding="async"></figure>
+          <figure class="qhero__art">${DH.pic(DH.art ? DH.art(qid) : `assets/art/q/${qid}.jpg`, 'width="800" height="446" alt="" decoding="async"')}</figure>
           <div class="qhero__text">
             ${edit ? `<p class="chips"><span class="chip chip--coral">${L('Pilih jawaban penggantinya', 'Choose the new answer')}</span></p>` : isLast ? `<p class="chips"><span class="chip chip--coral">${L('Ini adalah pertanyaan penutup!', 'This is the closing question!')}</span></p>` : ''}
-            <h1 class="qtext" id="qtext">${esc(t(q.q))}</h1>
+            <h1 class="qtext" id="qtext"><span class="sr-only">${L(`Soal ${pos} dari ${DH.MAX}.`, `Question ${pos} of ${DH.MAX}.`)} </span><span id="qask">${esc(t(q.q))}</span></h1>
             <p class="qkeys" aria-hidden="true">${icon('keyboard')}<span>${L('Ketuk kartunya, atau ketik', 'Tap a card, or type')} <kbd>A</kbd>–<kbd>${q.opts[q.opts.length - 1].k}</kbd></span></p>
           </div>
         </header>
-        <div class="opts tcards" role="radiogroup" aria-labelledby="qtext">${q.opts.map((o, i) => card(qid, o, chosen === o.k, i)).join('')}</div>
+        <div class="opts tcards" role="radiogroup" aria-labelledby="qask">${q.opts.map((o, i) => card(qid, o, chosen === o.k, i)).join('')}</div>
         ${warn ? `<div class="alert alert--err" role="alert">${esc(warn)}</div>` : ''}
         ${info ? `<div class="alert alert--info" role="status">${esc(info)}</div>` : ''}
         <p class="qhint">${icon('circle-help')}<span>${L('Belum ada yang pas? Pilih yang paling membuatmu penasaran, meski belum pernah mencobanya.', 'Nothing quite fits? Pick the one you are most curious about, even if you have never tried it.')}</span></p>
@@ -486,7 +486,7 @@
   /* a run answered without reading gets no result, no certificate and no row in the team's sheet: only this page and a fresh start */
   function unread() {
     document.documentElement.classList.remove('is-focus');
-    const TIPS = [['clock', L('Sediakan sekitar 12 menit', 'Set aside about 12 minutes'), L('Isi saat tidak sedang terburu-buru.', 'Take the test when you are not in a hurry.')],
+    const TIPS = [['clock', L('Sediakan 8–12 menit', 'Set aside 8 to 12 minutes'), L('Isi saat tidak sedang terburu-buru.', 'Take the test when you are not in a hurry.')],
       ['book-open', L('Baca soal dan kartunya', 'Read the question and the cards'), L('Bingung? Ketuk "Apa maksudnya?" di kartu itu.', 'Unsure? Tap "What does it mean?" on that card.')],
       ['heart', L('Pilih yang paling mirip kamu', 'Choose what is most like you'), L('Bukan yang paling atas, bukan yang terlihat keren.', 'Not the first one, not the one that looks cool.')]];
     root.innerHTML = `<section class="unread" aria-labelledby="unread-h">
@@ -570,7 +570,7 @@
     const parts = [ids.slice(0, isl[0]), ids.slice(isl[0], isl[1]), ids.slice(isl[1])];
     const row = id => {
       const q = DH.q(id), i = 'ABCDEFGH'.indexOf(r.answers[id]), o = q.opts[i], n = r.order.indexOf(id) + 1, [bg, ink] = PAL[i];
-      return `<li class="rev__row"><img src="${DH.art ? DH.art(id) : `assets/art/q/${id}.jpg`}" width="96" height="54" alt="" loading="lazy" decoding="async">
+      return `<li class="rev__row">${DH.pic(DH.art ? DH.art(id) : `assets/art/q/${id}.jpg`, 'width="96" height="54" alt="" loading="lazy" decoding="async"')}
         <div class="rev__txt"><p class="rev__q"><b>${n}.</b> ${esc(t(q.q))}</p><p class="rev__a"><span class="rev__ic" style="--tc:${bg};--ti:${ink}" aria-hidden="true">${icon(((window.DH_OPT_ICON || {})[id] || [])[i] || 'sparkles')}</span><span class="sr-only">${L('Jawabanmu', 'Your answer')}: </span>${esc(t(o.t))}</p></div>
         <button class="btn btn--secondary btn--sm" type="button" data-change="${n - 1}">${L('Ganti', 'Change')}<span class="sr-only"> ${L('jawaban nomor', 'answer number')} ${n}</span></button></li>`;
     };

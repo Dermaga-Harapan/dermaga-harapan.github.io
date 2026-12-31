@@ -223,6 +223,10 @@
   /* the bilingual field of an engine object: o.key in Indonesian, o.key_en in English */
   DH.x = (o, k) => o == null ? '' : DH.lang === 'en' ? (o[k + '_en'] ?? o[k] ?? o[k + '_id'] ?? '') : (o[k] ?? o[k + '_id'] ?? '');
   DH.q = id => QS().find(q => q.id === id);
+  /* no signal and the question's picture is not on the device: the frame goes, the question stays */
+  document.addEventListener('error', e => { const f = e.target.closest && e.target.closest('.qhero__art'); if (f) f.hidden = true; }, true);
+  /* a picture with its lighter files (made by _dev/build/gambar.py): the phone size below 768 px, the original as the last resort */
+  DH.pic = (src, attrs) => { const b = src.replace(/\.\w+$/, ''); return `<picture class="pic"><source media="(max-width: 767px)" type="image/avif" srcset="${b}-hp.avif"><source type="image/avif" srcset="${b}.avif"><img src="${src}" ${attrs}></picture>`; };
   DH.chapter = n => (window.DH_CHAPTERS || []).find(c => c.n === n);
   DH.CH_SHORT = [null, 'Minat Alami|Natural interests', 'Cara Mengerjakan|How you go about it', 'Saat Ada Hambatan|When things get hard', 'Sosial & Tim|People and teams', 'Karya & Cipta|Making things', 'Penajaman Jurusan|Choosing a field'].map(s => s && b(s));
   DH.MAX = 30;
@@ -444,7 +448,35 @@
   /* ---------- boot ---------- */
   /* ---------- works offline, installs like an app ---------- */
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-    addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(luring).catch(() => {}));
+  }
+  /* what stays on the device: the files this page has just loaded (from the browser's own copy, so nothing is downloaded twice),
+     on the test page also what is needed to finish without signal, and the whole site only when the student asks for it */
+  async function luring(reg) {
+    const tanya = m => new Promise(res => { const ch = new MessageChannel(); ch.port1.onmessage = e => res(e.data); reg.active.postMessage(m, [ch.port2]); });
+    const bagi = async (list, tiap) => {
+      let n = 0, ok = 0; const antre = list.slice();
+      await Promise.all([1, 2, 3, 4].map(async () => { while (antre.length) { ok += (await tanya({ t: 'ambil', p: [antre.shift()] })).ok; n++; if (tiap) tiap(n / list.length); } }));
+      return ok === list.length;
+    };
+    const base = new URL('./', location.href).href;
+    const milik = [location.href, ...performance.getEntriesByType('resource').map(r => r.name)].filter(u => u.startsWith(base)).map(u => u.slice(base.length).replace(/[?#].*$/, '') || 'index.html');
+    await tanya({ t: 'ambil', p: [...new Set(milik)] });
+    if (/tes\.html$/.test(location.pathname)) await bagi((await tanya({ t: 'daftar', paket: 'tes' })).kurang);
+    const ul = document.querySelector('.sitefoot__cols ul'); if (!ul || ul.querySelector('[data-luring]')) return;
+    const avif = await new Promise(r => { const i = new Image(); i.onload = () => r(i.width > 0); i.onerror = () => r(false); i.src = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAE1pUHJhdmlmbWlhZm1pZjEAAAHobWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAkZGluZgAAABxkcmVmAAAAAAAAAAEAAAAMdXJsIAAAAAEAAAAOcGl0bQAAAAAAAQAAAE1paW5mAAAAAAADAAAAFWluZmUCAAAAAAEAAGF2MDEAAAAAFWluZmUCAAABAAIAAGF2MDEAAAAAFWluZmUCAAABAAMAAEV4aWYAAAAAKGlyZWYAAAAAAAAADmF1eGwAAgABAAEAAAAOY2RzYwADAAEAAQAAANppcHJwAAAAsWlwY28AAAATY29scm5jbHgAAgACAAaAAAAADGNsbGkAywBAAAAAFGlzcGUAAAAAAAAAAgAAAAIAAAAJaXJvdAAAAAAQcGl4aQAAAAADCAgIAAAADnBpeGkAAAAAAQgAAAA3YXV4QwAAAAB1cm46bXBlZzpoZXZjOjIwMTU6YXV4aWQ6MQAAAAAMAAAACE4BpQQAAf5AAAAADGF2MUOBAAwAAAAADGF2MUOBABwAAAAAIWlwbWEAAAAAAAAAAgABBoECAwWIhAACBQMGh4mEAAAAOmlsb2MAAAAARAAAAwABAAAAAQAAAmYAAAAcAAIAAAABAAACggAAABwAAwAAAAEAAAIYAAAATgAAAAFtZGF0AAAAAAAAAJYAAAAGRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAIKADAAQAAAABAAAAIAAAAAASAAoMAAAAAAZ//AgQEDQgMgoQAfyB///+IAVIEgAKCAAAAAAGf/wVMg4QAY4AIIgCr9qnZ0sOjA=='; });
+    const minta = () => tanya({ t: 'daftar', avif, hp: matchMedia('(max-width: 767px)').matches });
+    const li = document.createElement('li'); li.innerHTML = '<button type="button" class="sitefoot__luring" data-luring></button>'; const tb = li.firstChild;
+    let kb = 0, jalan = false;
+    const tulis = () => { if (jalan) return; tb.disabled = !kb; tb.textContent = kb ? DH.L(`Simpan untuk luring (${Math.max(1, Math.round(kb / 1024))} MB)`, `Save for offline (${Math.max(1, Math.round(kb / 1024))} MB)`) : DH.L('Tersimpan untuk luring', 'Saved for offline'); };
+    const hitung = async () => { kb = (await minta()).kb; tulis(); };
+    tb.onclick = async () => {
+      if (jalan) return; jalan = true; const { kurang } = await minta();
+      const ok = await bagi(kurang, f => { tb.textContent = DH.L('Menyimpan', 'Saving') + ` ${Math.round(f * 100)}%`; });
+      jalan = false; await hitung();
+      DH.toast(ok ? DH.L('Seluruh situs tersimpan. Tes bisa dikerjakan tanpa internet.', 'The whole site is saved. You can take the test without internet.') : DH.L('Sebagian belum tersimpan karena sinyal terputus. Tekan lagi untuk melanjutkan.', 'Some files are not saved because the signal dropped. Press again to continue.'), ok ? 'ok' : undefined);
+    };
+    await hitung(); ul.appendChild(li); document.addEventListener('dh:lang', tulis);
   }
   let installEvt = null;
   function installButtons() {
@@ -457,7 +489,7 @@
     });
   }
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; installButtons(); });
-  addEventListener('offline', () => DH.toast(DH.L('Kamu sedang offline. Tes dan hasil tetap jalan; AI Labs dan pencarian kampus butuh internet.', 'You are offline. The test and results still work; AI Labs and campus search need internet.')));
+  addEventListener('offline', () => DH.toast(DH.L('Kamu sedang offline. Halaman yang sudah kamu buka tetap bisa dipakai; AI Labs dan pencarian kampus butuh internet.', 'You are offline. Pages you have opened still work; AI Labs and campus search need internet.')));
   addEventListener('online', () => DH.toast(DH.L('Tersambung lagi ke internet.', 'Back online.'), 'ok'));
 
   document.addEventListener('DOMContentLoaded', () => {

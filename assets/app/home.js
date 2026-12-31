@@ -14,7 +14,7 @@
       const sm = DH.sample(s.id); const founder = s.id === 'demo_founder_baseline';
       const nm = founder ? L('Profil Uji Pendiri', 'Founder test profile') : s.name.replace(/\s*\(.*\)$/, '');
       return `<a class="profile profile--${COLS[i % COLS.length]}" href="hasil.html?profil=${s.id}">
-        <span class="profile__pic">${PORTRAIT[s.id] ? `<img src="assets/art/people/${s.id}.jpg" width="640" height="640" alt="" loading="lazy" decoding="async">` : `<span class="profile__ava">${icon('compass')}</span>`}</span>
+        <span class="profile__pic">${PORTRAIT[s.id] ? `<picture class="pic"><source type="image/avif" srcset="assets/art/people/${s.id}-hp.avif"><img src="assets/art/people/${s.id}-hp.jpg" width="240" height="240" alt="" loading="lazy" decoding="async"></picture>` : `<span class="profile__ava">${icon('compass')}</span>`}</span>
         <span class="profile__body">${founder ? `<span class="profile__badge">${L('Uji Pendiri', 'Founder test')}</span>` : ''}<span class="profile__name">${esc(nm)}</span><span class="profile__meta">${esc(DH.gradeLabel(sm.bio.grade))}</span>
         <span class="profile__label">${esc(DH.x(s, 'label'))}</span><span class="profile__tag">${esc(DH.x(s, 'tagline'))}</span>
         <span class="profile__go">${L('Buka laporannya', 'Open the report')} →</span></span>

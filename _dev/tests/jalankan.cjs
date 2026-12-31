@@ -77,6 +77,11 @@ uji('baris untuk spreadsheet masih berbentuk sama dengan v154', () => {
   pas(a.answers.map(x => x.map(y => typeof y)), b.answers.map(x => x.map(y => typeof y)));
 });
 uji('alamat pengiriman hanya yang terdaftar di config.js', () => { const js = fs.readdirSync(path.join(ROOT, 'assets/app')).filter(f => f.endsWith('.js') && f !== 'config.js'); js.forEach(f => { const t = fs.readFileSync(path.join(ROOT, 'assets/app', f), 'utf8'); const u = t.match(/(fetch|sendBeacon)\(\s*['"`]https?:/); if (u) throw new Error(f + ' ' + u[0]); }); });
+const SW = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8'), ambilDaftar = n => JSON.parse(SW.match(new RegExp('const ' + n + ' = ([\\[{][\\s\\S]*?[\\]}]);'))[1]);
+uji('kunjungan pertama hanya menyimpan inti yang kecil, tanpa gambar soal', () => { const I = ambilDaftar('ISI'), P = ambilDaftar('INTI'); const kb = P.reduce((n, p) => n + +I[p].split(' ')[1], 0); if (kb > 500 || P.some(p => /art\/q\//.test(p))) throw new Error(kb + ' KB'); });
+uji('paket tes memuat bank soal, mesin, dan halaman hasil', () => { const T = ambilDaftar('TES'); for (const p of ['tes.html', 'hasil.html', 'assets/data/questions-v2.js', 'assets/data/engine.js', 'assets/app/report.js']) if (!T.includes(p)) throw new Error(p); });
+uji('sidik berkas di sw.js cocok dengan berkasnya', () => { const I = ambilDaftar('ISI'), h = f => require('crypto').createHash('sha1').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8); for (const p in I) if (h(p) !== I[p].split(' ')[0]) throw new Error(p); });
+uji('setiap gambar soal punya versi ringan dan versi HP', () => { for (const f of fs.readdirSync(path.join(ROOT, 'assets/art/q')).filter(f => f.endsWith('.jpg'))) for (const x of ['.avif', '-hp.avif']) if (!fs.existsSync(path.join(ROOT, 'assets/art/q', f.replace('.jpg', x)))) throw new Error(f + x); });
 uji('dokumen audit tidak ikut diunduh ke perangkat siswa', () => { const t = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8'); const h = t.match(/["'](?:\.?\/)?(docs|_dev|research_notes|reports|presentasi)\/[^"']*/); if (h) throw new Error(h[0]); });
 
 fs.rmSync(lama, { recursive: true, force: true });
